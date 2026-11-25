@@ -1,6 +1,6 @@
 import { FieldPath, type Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import { isFirestoreDocumentId } from '../../../runtime/utils/firestore-document-id'
+import { isFirestoreDocumentId } from '../../utils/firestore-document-id'
 import { readAppDocument } from '../read-app-document'
 
 export async function readAppCollection(

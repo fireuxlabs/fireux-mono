@@ -1,48 +1,29 @@
 # fireux-core
 
-Shared FireUX foundations and Nuxt integration. Product domains belong to their
-owning Extension or Ecosystem packages; concrete Apps own deployment and branding.
+Core is a native Nuxt layer. It provides public App Detail and
+Ecosystem-scoped App Collection through two GET endpoints.
 
-## Package root
+- [Layer entry](src/nuxt.config.ts) declares runtime configuration defaults.
+- [App components](src/app/components/App/) acquire records through Nuxt
+  and present them with Nuxt UI. The Detail card also accepts acquired App fields.
+- [Shared entity contracts](src/shared/) define the canonical App model and stamps.
+- [Trusted server code](src/server/) uses native Firebase Admin and returns
+  explicitly selected public fields from active records in the configured Ecosystem.
+- The [package manifest](package.json) lists the supported imports and dependencies.
 
-```text
-fireux-core/
-├── src/                 # Authored package source
-├── build/               # Production configuration compiler
-├── build.config.ts      # Module-builder hook
-├── package.json         # Package identity, dependencies, exports and commands
-├── tsconfig.json        # Package type checking
-└── README.md            # Package entrypoints and commands
-```
+Consuming Apps use `extends: ['fireux-core/layer']`, install Nuxt UI, and own
+their app root and page composition. They explicitly configure the public App
+ID, the private Ecosystem ID, and the private Firebase target. The current
+Firebase connection requires a loopback Firestore emulator and a matching
+disposable project.
 
-`.nuxt/`, `dist/` and `node_modules/` are ignored generated or installed content.
-Package identity and metadata live in `package.json`.
+## Verification
 
-## Entry points
+Blank and Misebox passed Nuxt preparation, typechecking, production builds,
+and emulator-backed HTTP, SSR, hydration, and pagination checks with the
+installed dependencies.
 
-- [Source map](src/README.md) describes the native spine and retained source.
-- [Native Nuxt layer](src/nuxt.config.ts) is exported as `fireux-core/layer`.
-  It supplies the App Detail and Collection sections and their public GET
-  endpoints. Consuming Apps configure their identity and Firebase target.
-- The canonical model is exported as `fireux-core/app`. The presentation-only
-  Detail card is available as `fireux-core/app/detail-card`.
-- [Nuxt module](src/module.ts) remains separately exported as `fireux-core`.
-  The native layer does not install it.
-- [Package manifest](package.json) defines the public exports and dependencies.
-
-Production configuration exports resolve to compiled files under `dist/`.
-`build/config.mjs` compiles those files and their required local dependencies.
-Both the module-builder hook and `prepack` invoke that compiler.
-
-## Commands
-
-Run from this package directory:
-
-- `pnpm build`: build the module and production configuration exports.
-- `pnpm dev`: generate module development stubs.
-- `pnpm exec tsc --noEmit`: check package types.
-- `pnpm clean`: remove generated `dist/` output.
-
-Follow the [repo working rules](../../../AGENTS.md). Use the
-[runtime package map](../../../docs/concepts/runtime-package.md) for questions
-about package installation and registration.
+Fresh frozen installation remains outstanding. pnpm could not reach the npm
+registry during its supply-chain policy check. Production Firebase connectivity
+and migration of downstream consumers of the retired Core imports also remain
+outstanding.

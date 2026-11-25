@@ -3,140 +3,27 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "main": "./src/module.ts",
-  "types": "./src/module.ts",
   "exports": {
-    ".": "./src/module.ts",
     "./layer": "./src/nuxt.config.ts",
     "./app": "./src/shared/app/app.model.ts",
     "./app/detail-card": "./src/app/components/App/Detail/Card.vue",
     "./server/app/read-app-document": "./src/server/app/read-app-document.ts",
-    "./types/*": "./src/types/*.ts",
-    "./config/app/*": {
-      "types": "./src/config/app/*.ts",
-      "development": "./src/config/app/*.ts",
-      "production": "./dist/config/app/*.mjs",
-      "default": "./src/config/app/*.ts"
-    },
-    "./config/app/runtime": {
-      "types": "./src/config/app/runtime.ts",
-      "development": "./src/config/app/runtime.ts",
-      "production": "./dist/config/app/runtime.mjs",
-      "default": "./src/config/app/runtime.ts"
-    },
-    "./config/module/*": {
-      "types": "./src/config/module/*.ts",
-      "development": "./src/config/module/*.ts",
-      "production": "./dist/config/module/*.mjs",
-      "default": "./src/config/module/*.ts"
-    },
-    "./runtime/*.vue": {
-      "types": "./src/runtime/*.vue",
-      "default": "./src/runtime/*.vue"
-    },
-    "./runtime/*.css": {
-      "types": "./src/runtime/*.css",
-      "default": "./src/runtime/*.css"
-    },
-    "./runtime/*.scss": {
-      "types": "./src/runtime/*.scss",
-      "default": "./src/runtime/*.scss"
-    },
-    "./runtime/tools/files": {
-      "types": "./src/runtime/tools/files/index.ts",
-      "default": "./src/runtime/tools/files/index.ts"
-    },
-    "./runtime/*": {
-      "types": "./src/runtime/*.ts",
-      "default": "./src/runtime/*.ts"
-    },
     "./package.json": "./package.json"
   },
-  "typesVersions": {
-    "*": {
-      "runtime/*.vue": [
-        "src/runtime/*.vue"
-      ],
-      "runtime/*.css": [
-        "src/runtime/*.css"
-      ],
-      "runtime/*.scss": [
-        "src/runtime/*.scss"
-      ],
-      "runtime/*": [
-        "src/runtime/*.ts"
-      ],
-      "types/*": [
-        "src/types/*.ts"
-      ],
-      "config/app/*": [
-        "src/config/app/*.ts"
-      ],
-      "config/app/runtime": [
-        "src/config/app/runtime.ts"
-      ],
-      "config/module/*": [
-        "src/config/module/*.ts"
-      ]
-    }
-  },
   "files": [
-    "src/**/*",
-    "dist/config/**/*",
-    "dist/runtime/app/utils/page-layout.mjs",
-    "dist/types/theme.mjs",
-    "dist/utils/brandAssets.mjs",
-    "dist/utils/seo-indexing.mjs",
-    "dist/utils/public-slug-policy.mjs",
-    "dist/utils/sitemap-public-filters.mjs"
+    "src"
   ],
-  "scripts": {
-    "build": "nuxt-module-build build",
-    "dev": "nuxt-module-build --stub",
-    "postbuild": "rimraf src/**/*.map",
-    "clean": "rimraf dist",
-    "prepack": "node ./build/config.mjs"
-  },
   "engines": {
     "node": ">=22.23 <23",
     "pnpm": "11.9.0"
   },
   "dependencies": {
-    "@respeak/lucide-motion-vue": "^0.6.2",
-    "eventsource-parser": "^3.0.6",
-    "firebase": "^11.10.0",
     "firebase-admin": "^12.7.0",
-    "firebase-functions": "^6.3.2",
-    "google-auth-library": "^9.15.1",
-    "h3": "^1.15.4",
-    "image-size": "^2.0.2",
-    "jiti": "^2.7.0",
-    "motion-v": "2.6.0",
-    "nuxt-vuefire": "^1.1.0",
-    "ofetch": "1.5.1",
-    "sharp": "0.35.3",
-    "tailwindcss": "4.3.3",
-    "vuefire": "^3.2.2"
+    "h3": "^1.15.4"
   },
   "peerDependencies": {
-    "@nuxt/kit": "^4.6.1",
-    "@nuxt/schema": "^4.6.1",
     "@nuxt/ui": "^4.12.0",
-    "@vueuse/core": "*",
     "nuxt": "^4.6.1",
-    "sass": "^1.96.0",
-    "vue": "^3.5.43",
-    "vue-router": "^5.4.0"
-  },
-  "devDependencies": {
-    "@nuxt/kit": "4.6.1",
-    "@nuxt/module-builder": "^1.0.2",
-    "@nuxt/schema": "4.6.1",
-    "@nuxt/ui": "4.12.0",
-    "rimraf": "^6.0.1",
-    "sass": "^1.96.0",
-    "vue": "3.5.43",
-    "vue-router": "5.4.0",
-    "typescript": "^5.9.2"
+    "vue": "^3.5.43"
   }
 }

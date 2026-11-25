@@ -11,8 +11,9 @@ when their subject applies.
 
 ## UI implementation references
 
-Follow the [component convention](../../packages/core/fireux-core/src/runtime/components/README.md#vue-file-convention)
-and [layout admission rules](../../packages/core/fireux-core/src/runtime/layouts/README.md#layout-admission).
+Use the owning App or package’s component and layout guidance. Core’s
+[native layer and App component entry points](../../packages/core/fireux-core/README.md)
+are documented at the package root.
 
 ## Data and mutations
 

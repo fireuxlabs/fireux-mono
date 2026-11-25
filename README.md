@@ -9,12 +9,12 @@ See the [architecture map](docs/concepts/fireux-mono.md),
 
 ## Core
 
-Core provides the product-neutral framework, including identity, access, and Nuxt and Firebase integration.
-Apps can use Core and Extensions directly without an Ecosystem.
+The native Core layer provides App Detail and Ecosystem-scoped App Collection
+with server-side public reads through Firebase Admin.
 
 | Name          | Purpose                                      | Documentation                                 |
 | ------------- | -------------------------------------------- | --------------------------------------------- |
-| `fireux-core` | Shared App, User, and Ecosystem foundations. | [README](packages/core/fireux-core/README.md) |
+| `fireux-core` | Native Nuxt layer for public App Detail and Collection. | [README](packages/core/fireux-core/README.md) |
 
 ## Extensions
 
