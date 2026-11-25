@@ -1,13 +1,8 @@
 import { APP_ROLES, APP_STATUSES, type App } from 'fireux-core/app'
+import type { AppDetailDisplay } from 'fireux-core/runtime/app/components/Detail/Card.vue'
 
 export type AppSummary = Pick<App, 'id' | 'name' | 'tagline'> &
   Partial<Pick<App, 'role' | 'status'>>
-
-export type AppDetailDisplay = AppSummary & Pick<App, 'description'> & {
-  logoUrl?: string
-  coverUrl?: string
-  links: { label: string; to: string }[]
-}
 
 function displayText(value: unknown): string | undefined {
   return typeof value === 'string' ? value.trim() || undefined : undefined

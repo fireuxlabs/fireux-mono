@@ -15,6 +15,12 @@
         for native controls.
       </p>
       <UButton
+        to="/docs/components/app-detail-card"
+        label="App detail card example"
+        color="neutral"
+        variant="soft"
+      />
+      <UButton
         to="/docs/components/bookings"
         label="Booking component example"
         color="neutral"
