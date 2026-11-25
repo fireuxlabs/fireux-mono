@@ -10,8 +10,6 @@ const APP_FIELDS = new Set([
   'description',
   'social_links',
   'media',
-  'created',
-  'updated',
 ])
 const SOCIAL_LINK_FIELDS = [
   'website',
@@ -65,8 +63,13 @@ function isStamp(value: unknown, allowAppId = false): value is App['created'] {
   )
 }
 
-/** Read one canonical App document. Document identity is supplied by Firestore. */
-export function readAppDocument(raw: unknown, id: string): Omit<App, 'context'> | null {
+type PublicApp = Omit<App, 'context' | 'created' | 'updated'> & {
+  created: Omit<App['created'], 'by'>
+  updated: Omit<App['updated'], 'by'>
+}
+
+/** Validate a stored App and select its public fields. Firestore supplies the ID. */
+export function readAppDocument(raw: unknown, id: string): PublicApp | null {
   if (!id || !isRecord(raw)) return null
   if (
     typeof raw.ecosystem_id !== 'string' ||
@@ -93,7 +96,6 @@ export function readAppDocument(raw: unknown, id: string): Omit<App, 'context'> 
   )
   const projectStamp = (stamp: App['created']) => ({
     at: { seconds: stamp.at.seconds, nanoseconds: stamp.at.nanoseconds },
-    ...(stamp.by !== undefined ? { by: stamp.by } : {}),
   })
   return {
     ...fields,
@@ -105,5 +107,5 @@ export function readAppDocument(raw: unknown, id: string): Omit<App, 'context'> 
         : {}),
     },
     updated: projectStamp(raw.updated),
-  } as Omit<App, 'context'>
+  } as PublicApp
 }
