@@ -2,6 +2,7 @@
   <UCard>
     <template #header><h2>Authentication</h2></template>
 
+    <UBadge v-if="canProvision" color="warning">User provisioning emulator</UBadge>
     <UAlert v-if="error" color="error" :title="error" />
     <p v-if="!ready && !error">Checking sign-in…</p>
     <template v-if="ready">
@@ -24,9 +25,37 @@
     </template>
   </UCard>
   <UserDetail v-if="user" :user="profile" :failed="profileFailed" />
+  <UCard v-if="canProvision && user && profile === null">
+    <template #header><h2>Create your FireUX User profile</h2></template>
+
+    <form @submit.prevent="createProfile">
+      <UFormField label="Display name" required>
+        <UInput v-model="displayName" required maxlength="80" :disabled="creating" />
+      </UFormField>
+      <UFormField label="Handle" required>
+        <UInput v-model="handle" required pattern="[a-z0-9][a-z0-9-]{2,29}" :disabled="creating" />
+      </UFormField>
+      <UCheckbox v-model="acceptedTerms" :disabled="creating">
+        <template #label>
+          I accept the <ULink to="https://misebox.app/legal/terms" target="_blank">Terms of Service</ULink>
+          ({{ USER_CREATION_CONSENT.terms }}).
+        </template>
+      </UCheckbox>
+      <UCheckbox v-model="acknowledgedPrivacy" :disabled="creating">
+        <template #label>
+          I acknowledge the <ULink to="https://misebox.app/legal/privacy" target="_blank">Privacy Policy</ULink>
+          ({{ USER_CREATION_CONSENT.privacy }}).
+        </template>
+      </UCheckbox>
+      <UAlert v-if="creationError" color="error" :title="creationError" />
+      <UButton type="submit" label="Create profile" :loading="creating"
+        :disabled="!acceptedTerms || !acknowledgedPrivacy" />
+    </form>
+  </UCard>
 </template>
 
 <script setup lang="ts">
+import { USER_CREATION_CONSENT } from 'fireux-core/user-consent'
 import { getApps, initializeApp } from 'firebase/app'
 import {
   connectAuthEmulator,
@@ -43,6 +72,14 @@ const { emulatorUrl, ...firebase } = useRuntimeConfig().public.firebaseAuth
 const user = shallowRef<User | null>(null)
 const profile = shallowRef<Awaited<ReturnType<typeof readProfile>> | null>()
 const profileFailed = ref(false)
+const canProvision = ref(false)
+const displayName = ref('')
+const handle = ref('')
+const acceptedTerms = ref(false)
+const acknowledgedPrivacy = ref(false)
+const creating = ref(false)
+const creationError = ref('')
+let creationRequest: AbortController | undefined
 const ready = ref(false)
 const busy = ref(false)
 const error = ref('')
@@ -54,12 +91,29 @@ async function readProfile(token: string, signal: AbortSignal) {
     headers: { Authorization: `Bearer ${token}` },
     retry: 0,
     signal,
+    onResponse({ response }) {
+      if (signal.aborted || !import.meta.dev || !emulatorUrl) return
+
+      const binding = response.headers.get('X-FireUX-Data-Source')
+      if (!binding) return
+
+      const { source, databaseId } = JSON.parse(binding)
+      canProvision.value = source === 'emulator' && databaseId === 'user-provisioning'
+    },
   })
 }
 
 watch(user, async (current, _, onCleanup) => {
   profile.value = undefined
   profileFailed.value = false
+  canProvision.value = false
+  creationRequest?.abort()
+  creating.value = false
+  creationError.value = ''
+  displayName.value = current?.displayName ?? ''
+  handle.value = ''
+  acceptedTerms.value = false
+  acknowledgedPrivacy.value = false
   if (!current) return
 
   const controller = new AbortController()
@@ -106,7 +160,49 @@ onMounted(() => {
   }
 })
 
-onUnmounted(() => unsubscribe?.())
+onUnmounted(() => {
+  creationRequest?.abort()
+  unsubscribe?.()
+})
+
+async function createProfile() {
+  const current = user.value
+  if (!canProvision || !current || profile.value !== null || creating.value ||
+    !acceptedTerms.value || !acknowledgedPrivacy.value) return
+
+  const controller = new AbortController()
+  creationRequest = controller
+  creating.value = true
+  creationError.value = ''
+  try {
+    const token = await current.getIdToken()
+    if (controller.signal.aborted) return
+
+    const result = await $fetch('/api/users/me', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: {
+        handle: handle.value,
+        display_name: displayName.value,
+        terms_version: USER_CREATION_CONSENT.terms,
+        privacy_version: USER_CREATION_CONSENT.privacy,
+      },
+      retry: 0,
+      signal: controller.signal,
+    })
+    if (!controller.signal.aborted) profile.value = result
+  } catch (cause) {
+    if (!controller.signal.aborted) {
+      creationError.value = (cause as { statusMessage?: string } | null)?.statusMessage ??
+        'Could not create your profile.'
+    }
+  } finally {
+    if (creationRequest === controller) {
+      creationRequest = undefined
+      creating.value = false
+    }
+  }
+}
 
 async function changeSignIn() {
   if (!auth || busy.value) return

@@ -37,6 +37,17 @@ the verified UID. It returns only the root User identity fields, with a distinct
 Firestore emulator, the route also requires a loopback Firebase Auth emulator
 for the same demo project.
 
+## User creation
+
+`POST /api/users/me` is available in Nuxt development with the loopback
+Firestore and Auth emulators on the same demo project and the named
+`user-provisioning` database. It uses the verified Firebase UID. The request
+must carry the current Terms and Privacy versions selected by the person.
+A Firestore transaction creates `users/{uid}`, reserves the handle in
+`user_handles/{handle}`, and records both document versions and separate
+server timestamps in `users/{uid}/private/consent`. A conflicting handle
+or existing profile leaves all three documents untouched.
+
 ## Verification
 
 Blank and Misebox passed Nuxt preparation, typechecking, production builds,

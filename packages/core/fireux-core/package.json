@@ -6,6 +6,7 @@
   "exports": {
     "./layer": "./src/nuxt.config.ts",
     "./app": "./src/shared/app/app.model.ts",
+    "./user-consent": "./src/shared/user/user-consent.ts",
     "./app/detail-card": "./src/app/components/App/Detail/Card.vue",
     "./server/app/read-app-document": "./src/server/app/read-app-document.ts",
     "./package.json": "./package.json"
