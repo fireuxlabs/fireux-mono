@@ -9,19 +9,10 @@ Blank runs on native Nuxt and its loopback Firebase plugin. It supplies the
 configured App and Ecosystem IDs and owns the demo queries. Its App entity
 imports need neither the Core module nor its layer.
 
-The reset retains server handlers and their dependencies for authority,
-database routing, public reads and asset contracts. Existing App shells,
-dashboards and management routes still refer to deleted client code and
-remain outside the verified reset baseline.
+The reset exposes two public GET endpoints through Blank's native Nuxt server.
+They use an explicit disposable project and database, and apply the App public
+field allowlist. App status, provisioning, editing, asset sync and membership
+entry points were removed in this checkpoint.
 
-[Initialization](server/initialization/initialize.ts) requires an existing
-Ecosystem, then atomically creates the App and first administrator in the
-owning App database. A trusted developer entrypoint can first call the
-[Ecosystem provisioner](../ecosystem/server/identity/provision.ts) for the
-supported Main App bootstrap. Cross-database locators reconcile separately.
-Keep exact relationship validation, retry safety, and developer authority.
-
-[AppUser](records/app-user.ts) is one App-owned membership per App/User pair.
-Explicit Join uses the existing [membership commands](server/membership/).
-The App-owned document decides role and subscription. User-side locators
-support discovery and confer no authorization. Account setup belongs to User.
+AppUser contracts and server helpers that still enforce authority in other
+domains remain outside the public App read pipeline.

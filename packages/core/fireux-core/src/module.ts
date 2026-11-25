@@ -12,8 +12,6 @@ import { registerComposablesDirs } from './config/module/module-helpers.ts'
 import { configureComponents } from './config/module/components-config.ts'
 import { configureAssets } from './config/module/assets-config.ts'
 import { registerReservedRootRouteKeys } from './config/module/reserved-route-keys.ts'
-import { createJiti } from 'jiti'
-import { join } from 'node:path'
 
 const DEV_RESPONSE_MAX_LISTENERS = 32
 
@@ -36,17 +34,6 @@ export default defineNuxtModule({
 
   setup(_options, nuxt) {
     const resolver = createResolver(import.meta.url)
-    nuxt.hook('build:before', async () => {
-      // Independent Core consumers do not declare an App asset family.
-      if (nuxt.options.dev || !nuxt.options.runtimeConfig.public.fireux?.id)
-        return
-      const { assertAppBrandAssets } = await createJiti(
-        import.meta.url
-      ).import<{
-        assertAppBrandAssets(publicDir: string): Promise<unknown>
-      }>(resolver.resolve('./runtime/app/server/onboarding/brand-assets'))
-      await assertAppBrandAssets(join(nuxt.options.rootDir, 'public'))
-    })
     // External Apps receive the same public runtime types without repo aliases.
     nuxt.hook('prepare:types', ({ references }) => {
       references.push({ path: resolver.resolve('./types/runtime-config.d.ts') })
@@ -104,11 +91,6 @@ export default defineNuxtModule({
       handler: resolver.resolve(
         './runtime/server/sitemaps/[entity]-[page].xml.get'
       ),
-    })
-    addServerHandler({
-      route: '/manifest.webmanifest',
-      method: 'get',
-      handler: resolver.resolve('./runtime/server/manifest.webmanifest.get'),
     })
     nuxt.hook('fireux:seo:sitemaps:extend' as any, (ctx: any) => {
       ctx?.addEntity?.({

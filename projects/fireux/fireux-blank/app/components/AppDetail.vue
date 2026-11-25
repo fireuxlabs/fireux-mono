@@ -15,7 +15,7 @@ import { doc, getDoc } from 'firebase/firestore'
 import AppDetailCard from 'fireux-core/runtime/app/components/Detail/Card.vue'
 import { readAppDetail } from '../app-display'
 
-const { appId, ecosystemId } = useAppConfig().fireux
+const { appId, ecosystemId } = useRuntimeConfig().public.fireux
 const { $firestore } = useNuxtApp()
 
 const read = ref<

@@ -34,7 +34,7 @@
 import { collection, documentId, getDocs, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { readAppSummary, type AppSummary } from '../app-display'
 
-const { appId, ecosystemId } = useAppConfig().fireux
+const { appId, ecosystemId } = useRuntimeConfig().public.fireux
 const { $firestore } = useNuxtApp()
 const pageSize = 12
 
