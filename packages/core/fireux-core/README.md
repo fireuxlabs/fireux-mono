@@ -48,6 +48,14 @@ A Firestore transaction creates `users/{uid}`, reserves the handle in
 server timestamps in `users/{uid}/private/consent`. A conflicting handle
 or existing profile leaves all three documents untouched.
 
+## Current App membership
+
+`GET /api/app-users/me` verifies the Firebase ID token and uses the
+server-configured App ID to read `apps/{appId}/users/{uid}`. It returns the
+stored role and subscription for that membership. An absent membership returns
+404. Authentication and User provisioning create no AppUser record. This read
+grants no permissions.
+
 ## Verification
 
 Blank and Misebox passed Nuxt preparation, typechecking, production builds,

@@ -25,6 +25,7 @@
     </template>
   </UCard>
   <UserDetail v-if="user" :user="profile" :failed="profileFailed" />
+  <AppUserDetail v-if="user" :membership="membership" :failed="membershipFailed" />
   <UCard v-if="canProvision && user && profile === null">
     <template #header><h2>Create your FireUX User profile</h2></template>
 
@@ -72,6 +73,8 @@ const { emulatorUrl, ...firebase } = useRuntimeConfig().public.firebaseAuth
 const user = shallowRef<User | null>(null)
 const profile = shallowRef<Awaited<ReturnType<typeof readProfile>> | null>()
 const profileFailed = ref(false)
+const membership = shallowRef<Awaited<ReturnType<typeof readMembership>> | null>()
+const membershipFailed = ref(false)
 const canProvision = ref(false)
 const displayName = ref('')
 const handle = ref('')
@@ -103,9 +106,19 @@ async function readProfile(token: string, signal: AbortSignal) {
   })
 }
 
+async function readMembership(token: string, signal: AbortSignal) {
+  return $fetch('/api/app-users/me', {
+    headers: { Authorization: `Bearer ${token}` },
+    retry: 0,
+    signal,
+  })
+}
+
 watch(user, async (current, _, onCleanup) => {
   profile.value = undefined
   profileFailed.value = false
+  membership.value = undefined
+  membershipFailed.value = false
   canProvision.value = false
   creationRequest?.abort()
   creating.value = false
@@ -119,18 +132,35 @@ watch(user, async (current, _, onCleanup) => {
   const controller = new AbortController()
   onCleanup(() => controller.abort())
 
+  let token: string
   try {
-    const token = await current.getIdToken()
-    if (controller.signal.aborted) return
-
-    const result = await readProfile(token, controller.signal)
-    if (!controller.signal.aborted) profile.value = result
-  } catch (cause) {
-    if (controller.signal.aborted) return
-
-    if ((cause as { statusCode?: number } | null)?.statusCode === 404) profile.value = null
-    else profileFailed.value = true
+    token = await current.getIdToken()
+  } catch {
+    if (!controller.signal.aborted) {
+      profileFailed.value = true
+      membershipFailed.value = true
+    }
+    return
   }
+  if (controller.signal.aborted) return
+
+  const { signal } = controller
+  await Promise.all([
+    readProfile(token, signal).then((result) => {
+      if (!signal.aborted) profile.value = result
+    }).catch((cause: { statusCode?: number } | null) => {
+      if (signal.aborted) return
+      if (cause?.statusCode === 404) profile.value = null
+      else profileFailed.value = true
+    }),
+    readMembership(token, signal).then((result) => {
+      if (!signal.aborted) membership.value = result
+    }).catch((cause: { statusCode?: number } | null) => {
+      if (signal.aborted) return
+      if (cause?.statusCode === 404) membership.value = null
+      else membershipFailed.value = true
+    }),
+  ])
 }, { flush: 'sync' })
 
 onMounted(() => {
