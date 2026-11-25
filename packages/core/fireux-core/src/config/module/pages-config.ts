@@ -1,30 +1,4 @@
 import type { Nuxt } from '@nuxt/schema'
-import { pageLayoutName } from '../../runtime/app/utils/page-layout.ts'
-
-/** Keep shared frames stable and fragment-based Dashboard pages unanimated. */
-export function configurePageTransitions(nuxt: Nuxt, frame = 'dashboard') {
-  // The policy needs the layout name before Nuxt generates runtime routes.
-  nuxt.options.experimental.extraPageMetaExtractionKeys = [
-    ...new Set([
-      ...(nuxt.options.experimental.extraPageMetaExtractionKeys || []),
-      'layout',
-    ]),
-  ]
-  nuxt.hook('pages:resolved', (pages: any[]) => {
-    const applyPolicy = (items: any[], parentLayout?: string | false) => {
-      for (const page of items) {
-        const layout = pageLayoutName(page?.meta?.layout) ?? parentLayout
-        if (layout === frame) {
-          page.meta = { ...(page.meta || {}), pageTransition: false }
-        }
-        if (Array.isArray(page?.children)) {
-          applyPolicy(page.children, layout)
-        }
-      }
-    }
-    applyPolicy(pages)
-  })
-}
 
 function globToRegex(pattern: string) {
   let regex = '^'

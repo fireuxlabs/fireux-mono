@@ -1,16 +1,18 @@
 # App
 
 The [model](models/model.ts) owns App identity, Ecosystem relationship, role,
-status, and branding. Public reads project safe fields, and authored literature
-lives with its App. [FireuxApp](components/FireuxApp.vue) supplies the shared
-Nuxt shell. Blank uses its native Nuxt root, an emulator-only Firebase
-plugin and a configured App and Ecosystem ID. It supplies acquired records to
-the [Detail card](components/Detail/Card.vue). The reset removes the former
-client status, session, directory and setup orchestration. The server commands
-below remain the authority for provisioning and membership.
+status, and branding. [Public document interpretation](utils/readApp.ts)
+selects the fields readers may expose. The [Detail card](components/Detail/Card.vue)
+receives an acquired record and performs no reads.
 
-Core's [App configuration](../../config/app/README.md) explains its
-runtime binding.
+Blank runs on native Nuxt and its loopback Firebase plugin. It supplies the
+configured App and Ecosystem IDs and owns the demo queries. Its App entity
+imports need neither the Core module nor its layer.
+
+The reset retains server handlers and their dependencies for authority,
+database routing, public reads and asset contracts. Existing App shells,
+dashboards and management routes still refer to deleted client code and
+remain outside the verified reset baseline.
 
 [Initialization](server/initialization/initialize.ts) requires an existing
 Ecosystem, then atomically creates the App and first administrator in the

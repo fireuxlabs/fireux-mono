@@ -13,11 +13,8 @@
             <p v-if="app.tagline">{{ app.tagline }}</p>
             <p>{{ app.id }}</p>
           </template>
-          <template v-if="app.role || app.status" #footer>
-            <UBadge v-if="app.role" color="neutral">{{ app.role }}</UBadge>
-            <UBadge v-if="app.status" :color="app.status === 'active' ? 'success' : 'neutral'">
-              {{ app.status }}
-            </UBadge>
+          <template v-if="app.role" #footer>
+            <UBadge color="neutral">{{ app.role }}</UBadge>
           </template>
         </UPageCard>
       </li>

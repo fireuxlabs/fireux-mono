@@ -10,7 +10,6 @@ import {
 } from './config/app/seo-config.ts'
 import { registerComposablesDirs } from './config/module/module-helpers.ts'
 import { configureComponents } from './config/module/components-config.ts'
-import { configurePageTransitions } from './config/module/pages-config.ts'
 import { configureAssets } from './config/module/assets-config.ts'
 import { registerReservedRootRouteKeys } from './config/module/reserved-route-keys.ts'
 import { createJiti } from 'jiti'
@@ -164,7 +163,6 @@ export default defineNuxtModule({
     })
 
     registerReservedRootRouteKeys(nuxt, [])
-    configurePageTransitions(nuxt)
 
     registerComposablesDirs(resolver, [
       './runtime/composables',

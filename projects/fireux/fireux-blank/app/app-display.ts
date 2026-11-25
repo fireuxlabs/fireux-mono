@@ -1,7 +1,7 @@
 import { APP_ROLES, APP_STATUSES, type App } from 'fireux-core/app'
 
 export type AppSummary = Pick<App, 'id' | 'name' | 'tagline'> &
-  Partial<Pick<App, 'role' | 'status'>>
+  Partial<Pick<App, 'role'>>
 
 function displayText(value: unknown): string | undefined {
   return typeof value === 'string' ? value.trim() || undefined : undefined
@@ -16,7 +16,6 @@ export function readAppSummary(id: App['id'], data: Record<string, unknown>): Ap
     name,
     tagline: displayText(data.tagline),
     role: APP_ROLES.find(role => role === data.role),
-    status: APP_STATUSES.find(status => status === data.status),
   }
 }
 
@@ -30,6 +29,7 @@ export function readAppDetail(id: App['id'], data: Record<string, unknown>) {
 
   return {
     ...summary,
+    status: APP_STATUSES.find(status => status === data.status),
     description: displayText(data.description),
     media: {
       logo_url: displayText(images.logo_url),

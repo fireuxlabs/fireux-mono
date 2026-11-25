@@ -40,10 +40,6 @@
       "types": "./src/runtime/*.scss",
       "default": "./src/runtime/*.scss"
     },
-    "./runtime/app/components/ErrorPage": {
-      "types": "./src/runtime/app/components/ErrorPage.vue",
-      "default": "./src/runtime/app/components/ErrorPage.vue"
-    },
     "./runtime/tools/files": {
       "types": "./src/runtime/tools/files/index.ts",
       "default": "./src/runtime/tools/files/index.ts"

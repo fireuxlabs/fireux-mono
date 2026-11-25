@@ -23,16 +23,8 @@ Map App artwork ownership, local delivery, stored media, and User avatars.
   `packages/ecosystem/fireux-buenohost/src/runtime/public/img/ecosystem/brand`
 - Local paths and fallback resolver:
   `packages/core/fireux-core/src/utils/brandAssets.ts`
-- Asset catalogue:
-  `packages/core/fireux-core/src/runtime/pages/assets.vue`, with App-owned
-  presentation under `runtime/app/components/Assets` and the catalogue in
-  `runtime/app/media/catalogue.ts`
-- App logo and wordmark renderers:
-  `packages/core/fireux-core/src/runtime/app/components/Brand/Logo.vue` and
-  `packages/core/fireux-core/src/runtime/app/components/Brand/Wordmark.vue`
-- App profile and collection media consumers:
-  `packages/core/fireux-core/src/runtime/app/components/Public/Detail/Index.vue` and
-  `packages/extensions/fireux-ecosystem/src/runtime/components/landing/AppCollection.vue`
+- The App Detail card renders the recorded logo and cover after checking their
+  URLs. Its source is `packages/core/fireux-core/src/runtime/app/components/Detail/Card.vue`.
 - App role paths, dimensions and stored field names:
   `packages/core/fireux-core/src/runtime/app/media/requirements.ts`
 - App media editor and trusted sync command:
