@@ -63,6 +63,16 @@ active in its configured Ecosystem. A transaction creates only the membership
 with role `user` and subscription `free`. An existing membership is returned
 unchanged. No domain access is assigned.
 
+## App administration
+
+`GET /api/app-users/count` reads the aggregate membership count for the
+configured active App in its configured Ecosystem. The server verifies the
+Firebase ID token and reads the caller’s stored AppUser role. Only `admin`
+and `dev` can read the count. Subscription is independent of this check.
+Role verification and counting use the same read-only transaction. The
+response contains no individual membership records and establishes no domain
+authority.
+
 ## Verification
 
 Blank and Misebox passed Nuxt preparation, typechecking, production builds,
