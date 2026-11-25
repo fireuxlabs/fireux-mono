@@ -30,7 +30,6 @@ export async function readAppCollection(
   })
 
   return {
-    ok: true as const,
     items,
     nextCursor: snapshot.size > limit ? items.at(-1)!.id : null,
   }

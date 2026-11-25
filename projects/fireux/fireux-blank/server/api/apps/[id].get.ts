@@ -1,10 +1,11 @@
-import { defineEventHandler, getRouterParam, setResponseHeader } from 'h3'
+import { createError, defineEventHandler, getRouterParam, setResponseHeader } from 'h3'
 import { readAppDetail } from 'fireux-core/runtime/app/server/detail/read'
-import { appFirestore } from '../../utils/app-firestore'
+import { getRuntimeFirestore } from '../../utils/firebase-admin'
 
-export default defineEventHandler(async event => {
+export default defineEventHandler(event => {
   setResponseHeader(event, 'Cache-Control', 'no-store')
-  const { db, ecosystemId } = appFirestore(event)
-  const item = await readAppDetail(db, ecosystemId, getRouterParam(event, 'id', { decode: true }))
-  return { ok: true, generatedAt: new Date().toISOString(), item }
+  const ecosystemId = useRuntimeConfig(event).fireux.ecosystemId.trim()
+  if (!ecosystemId) throw createError({ statusCode: 503, statusMessage: 'App Ecosystem is not configured' })
+  const db = getRuntimeFirestore(event)
+  return readAppDetail(db, ecosystemId, getRouterParam(event, 'id', { decode: true }))
 })

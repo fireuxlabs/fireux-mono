@@ -66,7 +66,7 @@ function isStamp(value: unknown, allowAppId = false): value is App['created'] {
 }
 
 /** Read one canonical App document. Document identity is supplied by Firestore. */
-export function readAppDocument(raw: unknown, id: string): App | null {
+export function readAppDocument(raw: unknown, id: string): Omit<App, 'context'> | null {
   if (!id || !isRecord(raw)) return null
   if (
     typeof raw.ecosystem_id !== 'string' ||
@@ -105,5 +105,5 @@ export function readAppDocument(raw: unknown, id: string): App | null {
         : {}),
     },
     updated: projectStamp(raw.updated),
-  } as App
+  } as Omit<App, 'context'>
 }

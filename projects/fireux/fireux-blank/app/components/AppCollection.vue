@@ -30,12 +30,9 @@
 </template>
 
 <script setup lang="ts">
-import type { App } from 'fireux-core/app'
-import type { CollectionPage } from 'fireux-core/runtime/types/directory'
-
 const { appId } = useRuntimeConfig().public.fireux
-const { data, status, error } = await useFetch<CollectionPage<App>>('/api/apps', { retry: 0 })
-const appended = shallowRef<CollectionPage<App>>()
+const { data, status, error } = await useFetch('/api/apps', { retry: 0 })
+const appended = shallowRef<NonNullable<typeof data.value>>()
 const page = computed(() => appended.value ?? data.value)
 const apps = computed(() => page.value?.items.filter(app => app.id !== appId) ?? [])
 
@@ -49,7 +46,7 @@ async function loadMore() {
   loadingMore.value = true
   pageError.value = false
   try {
-    const next = await $fetch<CollectionPage<App>>('/api/apps', {
+    const next = await $fetch('/api/apps', {
       query: { cursor: current.nextCursor },
       retry: 0,
     })
