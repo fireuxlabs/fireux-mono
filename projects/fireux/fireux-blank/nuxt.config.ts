@@ -11,14 +11,6 @@ export default defineNuxtConfig({
         appId: 'fireux-blank',
         ecosystemId: 'fireux',
       },
-      firebase: {
-        apiKey: '',
-        appId: '',
-        projectId: '',
-        databaseId: '',
-        emulatorHost: '',
-        emulatorPort: '',
-      },
     },
   },
 })

@@ -5,9 +5,10 @@ status, and branding. [Public document interpretation](utils/readApp.ts)
 selects the fields readers may expose. The [Detail card](components/Detail/Card.vue)
 receives an acquired record and performs no reads.
 
-Blank runs on native Nuxt and its loopback Firebase plugin. It supplies the
-configured App and Ecosystem IDs and owns the demo queries. Its App entity
-imports need neither the Core module nor its layer.
+Blank runs on native Nuxt. Its public Detail and Collection sections use Nuxt
+`useFetch` against the two App GET endpoints during SSR. The shared card receives
+the acquired public App record directly. The prior native Firebase client proof
+is recoverable at `6beeefc50`.
 
 The reset exposes two public GET endpoints through Blank's native Nuxt server.
 They use an explicit disposable project and database, and apply the App public

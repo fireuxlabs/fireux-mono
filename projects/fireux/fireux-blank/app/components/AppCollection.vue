@@ -2,12 +2,10 @@
   <UCard>
     <template #header><h2>Other Apps in this Ecosystem</h2></template>
 
-    <UAlert v-if="read.status === 'loading'" title="Loading Apps" />
-    <UAlert v-else-if="read.status === 'setup'" title="Configure the local Firestore emulator" />
-    <UAlert v-else-if="read.status === 'ready' && !read.apps.length && !read.cursor" title="No other Apps in this Ecosystem" />
-    <UAlert v-else-if="read.status === 'error'" color="error" title="Could not read Apps" />
-    <UPageGrid v-else-if="read.status === 'ready' && read.apps.length" as="ul">
-      <li v-for="app in read.apps" :key="app.id">
+    <UAlert v-if="status === 'pending'" title="Loading Apps" />
+    <UAlert v-else-if="error" color="error" title="Could not read Apps" />
+    <UPageGrid v-else-if="apps.length" as="ul">
+      <li v-for="app in apps" :key="app.id">
         <UPageCard :as="{ title: 'h3' }" :title="app.name">
           <template #description>
             <p v-if="app.tagline">{{ app.tagline }}</p>
@@ -19,11 +17,12 @@
         </UPageCard>
       </li>
     </UPageGrid>
+    <UAlert v-else-if="page && !page.nextCursor" title="No other Apps in this Ecosystem" />
     <UAlert v-if="pageError" color="error" title="Could not load more Apps" />
     <UButton
-      v-if="read.status === 'ready' && read.cursor"
+      v-if="!error && page?.nextCursor"
       :loading="loadingMore"
-      @click="loadPage(read.cursor)"
+      @click="loadMore"
     >
       {{ pageError ? 'Retry' : 'Load more' }}
     </UButton>
@@ -31,61 +30,34 @@
 </template>
 
 <script setup lang="ts">
-import { collection, documentId, getDocs, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
-import { readAppSummary, type AppSummary } from '../app-display'
+import type { App } from 'fireux-core/app'
+import type { CollectionPage } from 'fireux-core/runtime/types/directory'
 
-const { appId, ecosystemId } = useRuntimeConfig().public.fireux
-const { $firestore } = useNuxtApp()
-const pageSize = 12
+const { appId } = useRuntimeConfig().public.fireux
+const { data, status, error } = await useFetch<CollectionPage<App>>('/api/apps', { retry: 0 })
+const appended = shallowRef<CollectionPage<App>>()
+const page = computed(() => appended.value ?? data.value)
+const apps = computed(() => page.value?.items.filter(app => app.id !== appId) ?? [])
 
-const read = ref<
-  | { status: 'loading' | 'setup' | 'error' }
-  | { status: 'ready'; apps: AppSummary[]; cursor: string | null }
->({ status: 'loading' })
 const loadingMore = ref(false)
 const pageError = ref(false)
 
-async function loadPage(cursor?: string) {
-  if (!$firestore) {
-    read.value = { status: 'setup' }
-    return
-  }
-  if (loadingMore.value) return
+async function loadMore() {
+  const current = page.value
+  if (!current?.nextCursor || loadingMore.value) return
 
-  loadingMore.value = Boolean(cursor)
+  loadingMore.value = true
   pageError.value = false
   try {
-    const snapshot = await getDocs(query(
-      collection($firestore, 'apps'),
-      where('ecosystem_id', '==', ecosystemId),
-      where('status', '==', 'active'),
-      orderBy(documentId()),
-      ...(cursor ? [startAfter(cursor)] : []),
-      limit(pageSize + 1),
-    ))
-    if (snapshot.metadata.fromCache) throw new Error('App page is unavailable')
-
-    const documents = snapshot.docs.slice(0, pageSize)
-    const apps = read.value.status === 'ready' ? [...read.value.apps] : []
-    for (const document of documents) {
-      if (document.id === appId) continue
-      const app = readAppSummary(document.id, document.data())
-      if (!app) throw new Error('App has no usable name')
-      apps.push(app)
-    }
-
-    read.value = {
-      status: 'ready',
-      apps,
-      cursor: snapshot.size > pageSize ? documents.at(-1)!.id : null,
-    }
+    const next = await $fetch<CollectionPage<App>>('/api/apps', {
+      query: { cursor: current.nextCursor },
+      retry: 0,
+    })
+    appended.value = { ...next, items: [...current.items, ...next.items] }
   } catch {
-    if (cursor) pageError.value = true
-    else read.value = { status: 'error' }
+    pageError.value = true
   } finally {
     loadingMore.value = false
   }
 }
-
-onMounted(() => loadPage())
 </script>
