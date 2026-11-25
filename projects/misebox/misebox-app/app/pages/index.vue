@@ -1,6 +1,7 @@
 <template>
   <UContainer>
     <UPageHeader title="Misebox" description="App identity and discovery" />
+    <MiseboxAuth />
     <AppDetail />
     <EcosystemDetail />
     <AppCollection />
