@@ -9,6 +9,10 @@ export async function readAppUserDetail(db: Firestore, appId: string, uid: strin
     throw createError({ statusCode: 404, statusMessage: 'App membership not found' })
   }
 
+  return projectAppUser(appId, data)
+}
+
+export function projectAppUser(appId: string, data: Record<string, unknown>) {
   const role = APP_USER_ROLES.find(value => value === data.role)
   const subscription = APP_USER_SUBSCRIPTIONS.find(value => value === data.subscription)
   if (!role || !subscription) {

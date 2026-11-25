@@ -56,6 +56,13 @@ stored role and subscription for that membership. An absent membership returns
 404. Authentication and User provisioning create no AppUser record. This read
 grants no permissions.
 
+`POST /api/app-users/me/join` is an explicit self-join available only on the
+provisioning emulator database. The server verifies the caller, requires an
+existing User for first-time membership, and checks that the configured App is
+active in its configured Ecosystem. A transaction creates only the membership
+with role `user` and subscription `free`. An existing membership is returned
+unchanged. No domain access is assigned.
+
 ## Verification
 
 Blank and Misebox passed Nuxt preparation, typechecking, production builds,

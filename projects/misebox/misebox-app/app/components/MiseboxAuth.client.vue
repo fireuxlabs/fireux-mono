@@ -25,7 +25,12 @@
     </template>
   </UCard>
   <UserDetail v-if="user" :user="profile" :failed="profileFailed" />
-  <AppUserDetail v-if="user" :membership="membership" :failed="membershipFailed" />
+  <AppUserDetail v-if="user" :membership="membership" :failed="membershipFailed">
+    <template v-if="canProvision && profile && membership === null" #actions>
+      <UAlert v-if="joinError" color="error" :title="joinError" />
+      <UButton label="Join this App" :loading="joining" @click="joinCurrentApp" />
+    </template>
+  </AppUserDetail>
   <UCard v-if="canProvision && user && profile === null">
     <template #header><h2>Create your FireUX User profile</h2></template>
 
@@ -75,6 +80,9 @@ const profile = shallowRef<Awaited<ReturnType<typeof readProfile>> | null>()
 const profileFailed = ref(false)
 const membership = shallowRef<Awaited<ReturnType<typeof readMembership>> | null>()
 const membershipFailed = ref(false)
+const joining = ref(false)
+const joinError = ref('')
+let joinRequest: AbortController | undefined
 const canProvision = ref(false)
 const displayName = ref('')
 const handle = ref('')
@@ -119,6 +127,9 @@ watch(user, async (current, _, onCleanup) => {
   profileFailed.value = false
   membership.value = undefined
   membershipFailed.value = false
+  joinRequest?.abort()
+  joining.value = false
+  joinError.value = ''
   canProvision.value = false
   creationRequest?.abort()
   creating.value = false
@@ -192,6 +203,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   creationRequest?.abort()
+  joinRequest?.abort()
   unsubscribe?.()
 })
 
@@ -230,6 +242,38 @@ async function createProfile() {
     if (creationRequest === controller) {
       creationRequest = undefined
       creating.value = false
+    }
+  }
+}
+
+async function joinCurrentApp() {
+  const current = user.value
+  if (!canProvision.value || !current || !profile.value || membership.value !== null || joining.value) return
+
+  const controller = new AbortController()
+  joinRequest = controller
+  joining.value = true
+  joinError.value = ''
+  try {
+    const token = await current.getIdToken()
+    if (controller.signal.aborted) return
+
+    const result = await $fetch('/api/app-users/me/join', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      retry: 0,
+      signal: controller.signal,
+    })
+    if (!controller.signal.aborted) membership.value = result
+  } catch (cause) {
+    if (!controller.signal.aborted) {
+      joinError.value = (cause as { statusMessage?: string } | null)?.statusMessage ??
+        'Could not join this App.'
+    }
+  } finally {
+    if (joinRequest === controller) {
+      joinRequest = undefined
+      joining.value = false
     }
   }
 }

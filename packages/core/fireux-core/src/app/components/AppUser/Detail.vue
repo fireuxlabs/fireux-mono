@@ -11,6 +11,7 @@
       <dt>Subscription</dt>
       <dd>{{ membership.subscription }}</dd>
     </dl>
+    <slot name="actions" />
   </UCard>
 </template>
 
