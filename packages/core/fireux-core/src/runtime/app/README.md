@@ -3,7 +3,13 @@
 The [model](models/model.ts) owns App identity, Ecosystem relationship, role,
 status, and branding. Public reads project safe fields, and authored literature
 lives with its App. [FireuxApp](components/FireuxApp.vue) supplies the shared
-Nuxt shell. Core's [App configuration](../../config/app/README.md) explains its
+Nuxt shell. Blank uses its native Nuxt root, an emulator-only Firebase
+plugin and a configured App and Ecosystem ID. It supplies acquired records to
+the [Detail card](components/Detail/Card.vue). The reset removes the former
+client status, session, directory and setup orchestration. The server commands
+below remain the authority for provisioning and membership.
+
+Core's [App configuration](../../config/app/README.md) explains its
 runtime binding.
 
 [Initialization](server/initialization/initialize.ts) requires an existing

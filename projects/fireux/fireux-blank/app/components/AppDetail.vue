@@ -15,7 +15,7 @@ import { doc, getDoc } from 'firebase/firestore'
 import AppDetailCard from 'fireux-core/runtime/app/components/Detail/Card.vue'
 import { readAppDetail } from '../app-display'
 
-const { appId } = useAppConfig().fireux
+const { appId, ecosystemId } = useAppConfig().fireux
 const { $firestore } = useNuxtApp()
 
 const read = ref<
@@ -40,7 +40,13 @@ onMounted(async () => {
       return
     }
 
-    const app = readAppDetail(snapshot.id, snapshot.data())
+    const data = snapshot.data()
+    if (data.ecosystem_id !== ecosystemId || data.status !== 'active') {
+      read.value = { status: 'missing' }
+      return
+    }
+
+    const app = readAppDetail(snapshot.id, data)
     read.value = app
       ? { status: 'ready', app }
       : { status: 'error' }
