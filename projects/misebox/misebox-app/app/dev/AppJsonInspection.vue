@@ -1,20 +1,25 @@
 <template>
-  <UButton label="Copy App Debug JSON" :disabled="!debugJson" @click="copyDebug" />
+  <UButton label="Copy Debug JSON" :disabled="!debugJson" @click="copyDebug" />
 </template>
 
 <script setup lang="ts">
 const { appId } = useRuntimeConfig().public.fireux
 const { data: detail } = useNuxtData(`app-detail:${appId}`)
 const { data: collection } = useNuxtData('app-collection')
+const { data: ecosystem } = useNuxtData('ecosystem-detail')
 
 const detailSource = useState<string | null>('app-detail-source')
 const collectionSource = useState<string | null>('app-collection-source')
+const ecosystemSource = useState<string | null>('ecosystem-detail-source')
 const source = computed(() => {
-  const detailBinding = detail.value == null ? null : detailSource.value
-  const collectionBinding = collection.value == null ? null : collectionSource.value
-  if (detailBinding && collectionBinding && detailBinding !== collectionBinding) return null
+  const bindings = [
+    detail.value == null ? null : detailSource.value,
+    collection.value == null ? null : collectionSource.value,
+    ecosystem.value == null ? null : ecosystemSource.value,
+  ].filter(Boolean)
+  const [binding] = bindings
+  if (bindings.some(value => value !== binding)) return null
 
-  const binding = detailBinding ?? collectionBinding
   return binding ? JSON.parse(binding) as {
     projectId: string
     databaseId: string
@@ -26,6 +31,7 @@ const debugJson = computed(() => source.value ? JSON.stringify({
   ...source.value,
   appDetail: detail.value ?? null,
   appCollection: collection.value ?? null,
+  ecosystemDetail: ecosystem.value ?? null,
 }, null, 2) : undefined)
 const toast = useToast()
 
@@ -46,9 +52,9 @@ async function copyDebug() {
 
   try {
     await navigator.clipboard.writeText(debugJson.value)
-    toast.add({ title: 'App debug JSON copied' })
+    toast.add({ title: 'Debug JSON copied' })
   } catch {
-    toast.add({ title: 'Could not copy App debug JSON', color: 'error' })
+    toast.add({ title: 'Could not copy Debug JSON', color: 'error' })
   }
 }
 </script>

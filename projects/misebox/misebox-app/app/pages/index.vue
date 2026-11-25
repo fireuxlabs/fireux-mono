@@ -2,6 +2,7 @@
   <UContainer>
     <UPageHeader title="Misebox" description="App identity and discovery" />
     <AppDetail />
+    <EcosystemDetail />
     <AppCollection />
     <ClientOnly v-if="DevAppJsonInspection">
       <DevAppJsonInspection />

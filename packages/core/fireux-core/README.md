@@ -1,12 +1,16 @@
 # fireux-core
 
-Core is a native Nuxt layer. It provides public App Detail and
-Ecosystem-scoped App Collection through two GET endpoints.
+Core is a native Nuxt layer. It provides public App Detail, Ecosystem-scoped
+App Collection, and Ecosystem Detail. `GET /api/ecosystem` reads the consuming
+App’s configured Ecosystem from the same Firebase connection as its App
+records. The server supplies the Ecosystem ID. A future
+`GET /api/ecosystems/:id` would be a caller-selected entity lookup, like
+`GET /api/apps/:id`, and would need its own lookup and scope requirements.
 
 - [Layer entry](src/nuxt.config.ts) declares runtime configuration defaults.
 - [App components](src/app/components/App/) acquire records through Nuxt
   and present them with Nuxt UI. The Detail card also accepts acquired App fields.
-- [Shared entity contracts](src/shared/) define the canonical App model and stamps.
+- [Shared entity contracts](src/shared/) define the canonical App and Ecosystem models and their stamps.
 - [Trusted server code](src/server/) uses native Firebase Admin and returns
   explicitly selected public fields from active records in the configured Ecosystem.
 - The [package manifest](package.json) lists the supported imports and dependencies.
