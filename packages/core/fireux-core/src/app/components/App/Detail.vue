@@ -13,8 +13,13 @@
 import AppDetailCard from './Detail/Card.vue'
 
 const { appId } = useRuntimeConfig().public.fireux
+const source = import.meta.dev ? useState<string | null>('app-detail-source', () => null) : undefined
 const { data, status, error } = await useFetch(
   `/api/apps/${encodeURIComponent(appId)}`,
-  { retry: 0 },
+  { key: `app-detail:${appId}`, retry: 0,
+    onResponse: source ? ({ response }) => {
+      source.value = response.headers.get('X-FireUX-Data-Source')
+    } : undefined,
+  },
 )
 </script>

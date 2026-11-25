@@ -32,7 +32,12 @@
 
 <script setup lang="ts">
 const { appId } = useRuntimeConfig().public.fireux
-const { data, status, error } = await useFetch('/api/apps', { retry: 0 })
+const source = import.meta.dev ? useState<string | null>('app-collection-source', () => null) : undefined
+const { data, status, error } = await useFetch('/api/apps', { key: 'app-collection', retry: 0,
+    onResponse: source ? ({ response }) => {
+      source.value = response.headers.get('X-FireUX-Data-Source')
+    } : undefined,
+  })
 const appended = shallowRef<NonNullable<typeof data.value>>()
 const page = computed(() => appended.value ?? data.value)
 const apps = computed(() => page.value?.items.filter(app => app.id !== appId) ?? [])

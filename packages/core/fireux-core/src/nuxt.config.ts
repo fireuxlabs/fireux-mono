@@ -4,6 +4,8 @@ export default defineNuxtConfig({
       projectId: '',
       databaseId: '',
       emulatorProjectId: '',
+      liveReads: false,
+      developmentDatabase: false,
     },
     fireux: {
       ecosystemId: '',
