@@ -34,13 +34,10 @@ async function render(file, homePath) {
       error: ref(null),
     }),
     useRouter: () => ({ getRoutes: () => [] }),
-    useAppView: () => ({
-      toCard: (app) => ({ ...app, to: '/apps/tenant-app', badges: [] }),
-    }),
   }
   const fields = file.startsWith('Dashboard')
     ? '{fireux,appOutcome,appSnapshot,appDisplayName,adminToolGroups}'
-    : '{homePath,appPending,appError,appCard}'
+    : '{homePath,appPending,appError,app}'
   const component = defineComponent({
     setup: () =>
       compileFunction(
@@ -59,9 +56,9 @@ async function render(file, homePath) {
   for (const name of ['UPageHeader', 'UPageCard'])
     app.component(name, container)
   const link = {
-    props: ['to', 'label', 'name'],
+    props: ['to', 'label', 'app'],
     setup: (props) => () =>
-      h('a', { href: props.to }, props.label || props.name),
+      h('a', { href: props.to }, props.label || props.app?.name),
   }
   app.component('UButton', link)
   app.component('AppCardsCell', link)

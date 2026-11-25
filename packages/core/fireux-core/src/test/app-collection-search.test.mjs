@@ -14,42 +14,20 @@ function compile(source, name, dependencies) {
     Object.keys(dependencies)
   )(...Object.values(dependencies))
 }
-const useCollectionSearch = compile(
-  readFileSync(
-    new URL(
-      '../runtime/composables/shared/useCollectionSearch.ts',
-      import.meta.url
-    ),
-    'utf8'
-  ),
-  'useCollectionSearch',
-  { computed, ref }
-)
 function collection(apps) {
   const props = reactive({ apps, hasMore: true })
-  const projections = []
   const source = readFileSync(
     new URL('../runtime/app/components/Collection/Index.vue', import.meta.url),
     'utf8'
   ).match(/<script setup[^>]*>([\s\S]*?)<\/script>/)[1]
-  const state = compile(source, '({ query, cardsFiltered, countLabel })', {
+  const state = compile(source, '({ query, visibleItems, countLabel })', {
     computed,
-    useCollectionSearch,
+    ref,
     defineProps: () => props,
-    useAppView: () => ({
-      toCard: (app) => {
-        projections.push(app.id)
-        return {
-          id: app.id,
-          displayName: app.name,
-          imageUrl: app.media?.logo_url,
-        }
-      },
-    }),
   })
-  return { state, props, projections }
+  return { state, props }
 }
-test('App discovery searches declared copy, excludes URLs/internal facts, and projects each match once', () => {
+test('App discovery searches declared copy and returns the original App records', () => {
   const apps = Array.from({ length: 1000 }, (_, i) => ({
     id: `private-record-${i}`,
     name: `Studio ${i}`,
@@ -63,6 +41,7 @@ test('App discovery searches declared copy, excludes URLs/internal facts, and pr
     media: { logo_url: 'https://hiddenassetkeyword.test/logo.png' },
   }))
   const h = collection(apps)
+  const originals = new Map(h.props.apps.map(app => [app.id, app]))
   for (const query of [
     '',
     '  RESTAURANT  ',
@@ -75,7 +54,6 @@ test('App discovery searches declared copy, excludes URLs/internal facts, and pr
     'private-record',
     'archived',
   ]) {
-    h.projections.length = 0
     h.state.query.value = query
     const term = query.trim().toLowerCase()
     const expected = apps.filter(
@@ -93,17 +71,18 @@ test('App discovery searches declared copy, excludes URLs/internal facts, and pr
           .includes(term)
     )
     assert.deepEqual(
-      h.state.cardsFiltered.value.map((card) => card.id),
+      h.state.visibleItems.value.map((card) => card.id),
       expected.map((app) => app.id)
     )
-    assert.equal(h.projections.length, expected.length)
-    assert.equal(new Set(h.projections).size, expected.length)
+    for (const [index, app] of h.state.visibleItems.value.entries()) {
+      assert.equal(app, originals.get(expected[index].id))
+    }
     assert.match(h.state.countLabel.value, /loaded$/)
   }
   h.state.query.value = 'Studio 999'
-  assert.equal(h.state.cardsFiltered.value.length, 1)
+  assert.equal(h.state.visibleItems.value.length, 1)
   h.props.apps = apps.filter((app) => app.id !== 'private-record-999')
-  assert.equal(h.state.cardsFiltered.value.length, 0)
+  assert.equal(h.state.visibleItems.value.length, 0)
   h.props.hasMore = false
   assert.doesNotMatch(h.state.countLabel.value, /loaded$/)
 })

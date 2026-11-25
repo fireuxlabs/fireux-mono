@@ -12,7 +12,7 @@
         countLabel
       }}</span>
     </div>
-    <AppCollectionList v-if="cardsFiltered.length" :cards="cardsFiltered" />
+    <AppCollectionList v-if="visibleItems.length" :apps="visibleItems" />
     <UPageCard
       v-else
       :title="hasMore ? 'No matches in loaded apps' : 'No matching apps'"
@@ -36,34 +36,27 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useAppView } from '../../composables/useAppView'
+import { computed, ref } from 'vue'
 import type { App } from '../../models/model'
-import { useCollectionSearch } from '../../../composables/shared/useCollectionSearch'
 
 const props = defineProps<{ apps: App[]; hasMore?: boolean }>()
-const { toCard: makeCard } = useAppView()
-const { query, visibleItems, visibleCount } = useCollectionSearch<
-  App,
-  NonNullable<ReturnType<typeof makeCard>>
->({
-  items: computed(() => props.apps),
-  // App search is discovery copy, not media URLs, internal context or status.
-  searchText: (app) =>
+const query = ref('')
+const visibleItems = computed(() => {
+  const term = query.value.trim().toLowerCase()
+  if (!term) return props.apps
+
+  return props.apps.filter(app =>
     [app.name, app.short_name, app.tagline, app.description, app.ecosystem_id]
       .filter(Boolean)
-      .join(' '),
-  makeCard,
+      .join(' ')
+      .toLowerCase()
+      .includes(term)
+  )
 })
-const cardsFiltered = computed(() =>
-  visibleItems.value
-    .map((app) => makeCard(app))
-    .filter((card): card is NonNullable<typeof card> => Boolean(card))
-)
 const countLabel = computed(
   () =>
     (query.value
-      ? `${visibleCount.value} of ${props.apps.length} apps`
+      ? `${visibleItems.value.length} of ${props.apps.length} apps`
       : `${props.apps.length} app${props.apps.length === 1 ? '' : 's'}`) +
     (props.hasMore ? ' loaded' : '')
 )

@@ -1,33 +1,34 @@
 <template>
   <UPageGrid as="ul" class="app-collection-list" aria-label="Apps">
-    <li v-for="cell in cells" :key="cell.to">
-      <FireCollectionCell :cell="cell" />
+    <li v-for="app in apps" :key="app.id">
+      <FireCollectionCell :cell="cellFor(app)" />
     </li>
   </UPageGrid>
   <FireDiagnosticsDebugPanel
     title="Apps collection surface"
-    context="Passed App cards and their final shared cell projection."
+    context="Passed Apps rendered as collection cells."
     object-origin="passed"
-    :objects="{ cards: props.cards }"
-    :derived="{ cells }"
+    :objects="{ apps }"
     launcher
   />
 </template>
 <script setup lang="ts">
-import { computed } from 'vue'
 import type { CollectionCellData } from '../../../types/collection-cell'
-import type { AppCard } from '../../composables/useAppView'
+import { resolveAppMediaForView } from '../../media/utils'
+import type { App } from '../../models/model'
 
-const props = defineProps<{ cards: AppCard[] }>()
-const cells = computed<CollectionCellData[]>(() =>
-  props.cards.map((card) => ({
-    title: card.name,
-    description: card.tagline || card.description || '',
-    image: card.logoUrl || card.thumbnailUrl,
-    imageText: card.avatarText,
-    to: card.to,
-  }))
-)
+type CollectionApp = Pick<App, 'id' | 'name' | 'tagline' | 'description' | 'media'>
+defineProps<{ apps: CollectionApp[] }>()
+
+function cellFor(app: CollectionApp): CollectionCellData {
+  const { logoUrl, thumbnailUrl } = resolveAppMediaForView(app.media, { owningAppBundle: false })
+  return {
+    title: app.name,
+    description: app.tagline || app.description || '',
+    image: logoUrl || thumbnailUrl,
+    to: `/apps/${encodeURIComponent(app.id)}`,
+  }
+}
 </script>
 
 <style scoped>

@@ -8,15 +8,14 @@
     <div class="card__media">
       <UAvatar
         :src="thumbnailUrl || undefined"
-        :text="avatarText || undefined"
-        :alt="name"
+        :alt="app.name"
         size="md"
       />
 
       <div class="card__content card__stack">
         <div class="card__header">
           <div>
-            <div class="card__title">{{ name }}</div>
+            <div class="card__title">{{ app.name }}</div>
           </div>
 
           <div v-if="showBadges && badges.length" class="card__badges">
@@ -32,8 +31,8 @@
           </div>
         </div>
 
-        <div v-if="showTagline && tagline" class="card__tagline">
-          <span v-if="tagline">{{ tagline }}</span>
+        <div v-if="showTagline && app.tagline" class="card__tagline">
+          <span>{{ app.tagline }}</span>
         </div>
       </div>
     </div>
@@ -41,16 +40,15 @@
 </template>
 
 <script setup lang="ts">
-import type { AppCard } from '../../composables/useAppView'
+import { computed } from 'vue'
+import { resolveAppMediaForView } from '../../media/utils'
+import type { App } from '../../models/model'
 
 defineOptions({ inheritAttrs: false })
 
-type Props = Partial<
-  Pick<
-    AppCard,
-    'to' | 'thumbnailUrl' | 'avatarText' | 'name' | 'badges' | 'tagline'
-  >
-> & {
+type Props = {
+  app: Pick<App, 'name' | 'media' | 'role' | 'ecosystem_id' | 'tagline'>
+  to?: string
   showBadges?: boolean
   showTagline?: boolean
   link?: boolean
@@ -61,16 +59,13 @@ const emit = defineEmits<{
   (event: 'action'): void
 }>()
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   to: '',
-  thumbnailUrl: '',
-  name: '',
-  badges: () => [],
-  tagline: '',
-  avatarText: '',
   showBadges: true,
   showTagline: true,
   link: false,
   action: false,
 })
+const thumbnailUrl = computed(() => resolveAppMediaForView(props.app.media, { owningAppBundle: false }).thumbnailUrl)
+const badges = computed(() => [props.app.role, props.app.ecosystem_id].filter(Boolean))
 </script>

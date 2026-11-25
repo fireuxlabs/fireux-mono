@@ -12,7 +12,7 @@
 
 <script setup lang="ts">
 import { doc, getDoc } from 'firebase/firestore'
-import AppDetailCard, { type AppDetailDisplay } from 'fireux-core/runtime/app/components/Detail/Card.vue'
+import AppDetailCard from 'fireux-core/runtime/app/components/Detail/Card.vue'
 import { readAppDetail } from '../app-display'
 
 const { appId } = useAppConfig().fireux
@@ -20,7 +20,7 @@ const { $firestore } = useNuxtApp()
 
 const read = ref<
   | { status: 'loading' | 'setup' | 'missing' | 'error' }
-  | { status: 'ready'; app: AppDetailDisplay }
+  | { status: 'ready'; app: NonNullable<ReturnType<typeof readAppDetail>> }
 >({ status: 'loading' })
 
 onMounted(async () => {

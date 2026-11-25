@@ -145,8 +145,8 @@ ordinary data; browser asset checks remain reactive composables. The required
 local-assets check is `app/composables/brand/useRequiredBrandAssetsStatus.ts`.
 Image components own actual load-failure fallback; the retired tenant placeholder
 flag could not infer fallback from fixed App paths. Cross-App cards
-use recorded `App.media` URLs through `useAppView`;
-another App's local bundle is not their source. Core fallback artwork supplies
+use recorded `App.media` URLs. The existing media resolver supplies cross-App
+image candidates from the record. Core fallback artwork supplies
 runtime resilience; it does not satisfy an App's authoring contract.
 
 `AppEditDev` composes `AppEditMedia`. Individual-image Sync, bulk sync and App

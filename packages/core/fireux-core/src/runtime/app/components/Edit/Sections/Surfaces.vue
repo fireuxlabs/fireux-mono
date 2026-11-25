@@ -9,19 +9,12 @@
       </div>
     </template>
 
-    <div v-if="appCard" class="section__item">
+    <div v-if="app" class="section__item">
       <div>
         <div>
           <UBadge size="xs" variant="soft" color="neutral">Cell</UBadge>
         </div>
-        <AppCardsCell
-          :to="appCard.to"
-          :thumbnail-url="appCard.thumbnailUrl"
-          :name="appCard.name"
-          :badges="appCard.badges"
-          :tagline="appCard.tagline"
-          :link="Boolean(appCard.to)"
-        />
+        <AppCardsCell :app="app" :to="to" :link="Boolean(to)" />
       </div>
 
       <div>
@@ -29,13 +22,13 @@
           <UBadge size="xs" variant="soft" color="neutral">Preview</UBadge>
         </div>
         <AppCardsPreview
-          :id="appCard.id"
-          :short-name="appCard.shortName"
-          :thumbnail-url="appCard.thumbnailUrl"
-          :name="appCard.name"
-          :ecosystem-id="appCard.ecosystemId"
-          :tagline="appCard.tagline"
-          :badges="appCard.badges"
+          :id="app.id"
+          :short-name="app.short_name"
+          :thumbnail-url="thumbnailUrl"
+          :name="app.name"
+          :ecosystem-id="app.ecosystem_id"
+          :tagline="app.tagline"
+          :badges="[app.role, app.ecosystem_id]"
         />
       </div>
     </div>
@@ -45,9 +38,14 @@
 </template>
 
 <script setup lang="ts">
-import type { AppCard } from '../../../composables/useAppView'
+import { computed } from 'vue'
+import { resolveAppMediaForView } from '../../../media/utils'
+import type { App } from '../../../models/model'
 
-defineProps<{
-  appCard: AppCard | null
+const props = defineProps<{
+  app: Pick<App, 'id' | 'name' | 'media' | 'role' | 'ecosystem_id' | 'tagline' | 'short_name'> | null
 }>()
+
+const to = computed(() => props.app ? `/apps/${encodeURIComponent(props.app.id)}` : undefined)
+const thumbnailUrl = computed(() => resolveAppMediaForView(props.app?.media, { owningAppBundle: false }).thumbnailUrl)
 </script>

@@ -8,24 +8,23 @@
       >All apps</UButton
     >
     <div>
-      <img v-if="card.coverUrl" :src="card.coverUrl" alt="" />
+      <img v-if="media.coverUrl" :src="media.coverUrl" alt="" />
       <div>
         <div>
           <UAvatar
-            :src="card.logoUrl || card.thumbnailUrl || undefined"
-            :text="card.avatarText"
-            :alt="card.name"
+            :src="media.logoUrl || media.thumbnailUrl || undefined"
+            :alt="app.name"
             size="3xl"
           />
           <h1>
-            {{ card.name }}
+            {{ app.name }}
           </h1>
         </div>
-        <p v-if="card.tagline">
-          {{ card.tagline }}
+        <p v-if="app.tagline">
+          {{ app.tagline }}
         </p>
-        <p v-if="card.description">
-          {{ card.description }}
+        <p v-if="app.description">
+          {{ app.description }}
         </p>
         <UButton
           v-if="entry"
@@ -36,7 +35,7 @@
           "
           trailing
           size="lg"
-          >Open {{ card.name }}</UButton
+          >Open {{ app.name }}</UButton
         >
         <p v-else>This app hasn’t added a public address yet.</p>
       </div>
@@ -47,14 +46,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useSeo } from '../../../composables/fireux/seo/useSeo'
-import { useAppView } from '../../composables/useAppView'
+import { resolveAppMediaForView } from '../../media/utils'
 import { useFireUXConfig } from '../../composables/config/FireUXConfig'
 import type { App } from '../../models/model'
 
 const props = defineProps<{ app: App }>()
 const config = useFireUXConfig()
-const { toCard } = useAppView()
-const card = computed(() => toCard(props.app)!)
+const media = computed(() => resolveAppMediaForView(props.app.media, { owningAppBundle: false }))
 const isCurrentApp = computed(() => props.app.id === config.appId)
 const entry = computed(() => {
   if (isCurrentApp.value) return config.homePath || '/'
