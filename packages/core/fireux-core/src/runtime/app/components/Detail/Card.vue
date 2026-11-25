@@ -1,5 +1,6 @@
 <template>
-  <UPageCard :as="{ title: 'h3' }" :title="app.name">
+  <UPageCard>
+    <template #title><h3>{{ app.name }}</h3></template>
     <template v-if="logoUrl" #leading>
       <UAvatar :src="logoUrl" :alt="app.name" />
     </template>

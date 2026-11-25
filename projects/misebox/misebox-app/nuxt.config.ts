@@ -1,39 +1,18 @@
-import { defineFireuxEcosystem } from 'fireux-ecosystem/config'
-
-export default defineFireuxEcosystem({
-  ecosystem: 'misebox',
-  projectId: 'misebox',
-  ecosystemId: 'misebox',
-  id: 'misebox-app',
-  context:
-    'Misebox connects public Kitchen and Menu discovery with a Kitchen Workspace for operators. Venue information, menu content and operational configuration have separate owners.',
-  name: 'Misebox',
-  shortName: 'Misebox',
-  homePath: '/',
-  contactEmail: 'misebox@misebox.app',
-  role: 'global',
-  domains: ['kitchens', 'jobs', 'chefs', 'ingredients'],
-  profiles: ['chef', 'professional', 'agent', 'customer', 'driver'],
-  seo: {
-    staticPaths: ['/', '/product', '/get-started', '/programme'],
+export default defineNuxtConfig({
+  modules: ['@nuxt/ui'],
+  css: ['~/assets/css/main.css'],
+  runtimeConfig: {
+    firebase: {
+      projectId: '',
+      databaseId: '',
+    },
+    fireux: {
+      ecosystemId: 'misebox',
+    },
+    public: {
+      fireux: {
+        appId: 'misebox-app',
+      },
+    },
   },
-  modules: [
-    [
-      'fireux-kitchens',
-      { ordering: { channels: ['pos', 'kiosk', 'website'] } },
-    ],
-    'fireux-places',
-    'fireux-businesses',
-    'fireux-go-qr',
-    'fireux-sproochli',
-    ['fireux-suppliers', { mode: 'consumer' }],
-    ['fireux-jobs', { categories: ['hospitality'] }],
-  ],
-  extends: [
-    'fireux-misebox/kitchen-layer',
-    'fireux-core/layer',
-    'fireux-places/layer',
-    'fireux-businesses/layer',
-    'fireux-jobs/layer',
-  ],
 })
