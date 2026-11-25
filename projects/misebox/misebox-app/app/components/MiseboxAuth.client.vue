@@ -23,6 +23,7 @@
       />
     </template>
   </UCard>
+  <UserDetail v-if="user" :user="profile" :failed="profileFailed" />
 </template>
 
 <script setup lang="ts">
@@ -40,11 +41,43 @@ import {
 
 const { emulatorUrl, ...firebase } = useRuntimeConfig().public.firebaseAuth
 const user = shallowRef<User | null>(null)
+const profile = shallowRef<Awaited<ReturnType<typeof readProfile>> | null>()
+const profileFailed = ref(false)
 const ready = ref(false)
 const busy = ref(false)
 const error = ref('')
 let auth: Auth | undefined
 let unsubscribe: (() => void) | undefined
+
+async function readProfile(token: string, signal: AbortSignal) {
+  return $fetch('/api/users/me', {
+    headers: { Authorization: `Bearer ${token}` },
+    retry: 0,
+    signal,
+  })
+}
+
+watch(user, async (current, _, onCleanup) => {
+  profile.value = undefined
+  profileFailed.value = false
+  if (!current) return
+
+  const controller = new AbortController()
+  onCleanup(() => controller.abort())
+
+  try {
+    const token = await current.getIdToken()
+    if (controller.signal.aborted) return
+
+    const result = await readProfile(token, controller.signal)
+    if (!controller.signal.aborted) profile.value = result
+  } catch (cause) {
+    if (controller.signal.aborted) return
+
+    if ((cause as { statusCode?: number } | null)?.statusCode === 404) profile.value = null
+    else profileFailed.value = true
+  }
+}, { flush: 'sync' })
 
 onMounted(() => {
   try {

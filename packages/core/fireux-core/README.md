@@ -28,6 +28,15 @@ In development, set `NUXT_FIREBASE_DEVELOPMENT_DATABASE=true` only when the
 configured live target is a development database. Emulator targets are
 identified automatically.
 
+## Current User
+
+`GET /api/users/me` verifies a Firebase ID token from the Authorization header,
+including revocation, and reads `users/{uid}` from the configured database using
+the verified UID. It returns only the root User identity fields, with a distinct
+404 for a missing record. Responses are private and uncached. When using the
+Firestore emulator, the route also requires a loopback Firebase Auth emulator
+for the same demo project.
+
 ## Verification
 
 Blank and Misebox passed Nuxt preparation, typechecking, production builds,

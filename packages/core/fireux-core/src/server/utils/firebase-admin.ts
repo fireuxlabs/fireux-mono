@@ -2,7 +2,7 @@ import { applicationDefault, getApps, initializeApp } from 'firebase-admin/app'
 import { getFirestore } from 'firebase-admin/firestore'
 import { createError, setResponseHeader, type H3Event } from 'h3'
 
-export function getRuntimeFirestore(event: H3Event) {
+export function getRuntimeFirebase(event: H3Event) {
   const { projectId, databaseId, emulatorProjectId, liveReads, developmentDatabase } = useRuntimeConfig(event).firebase
   const emulatorHost = process.env.FIRESTORE_EMULATOR_HOST
   const port = Number(/^127\.0\.0\.1:(\d{1,5})$/.exec(emulatorHost ?? '')?.[1])
@@ -29,5 +29,5 @@ export function getRuntimeFirestore(event: H3Event) {
       developmentDatabase: emulator || developmentDatabase === true,
     }))
   }
-  return db
+  return { app, db, emulator }
 }
