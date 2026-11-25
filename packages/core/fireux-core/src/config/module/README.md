@@ -15,7 +15,7 @@ Call Nuxt Kit directly where native layer discovery does not cover a registratio
   runtime defaults, as used by [Places](../../../../../extensions/fireux-places/src/config/module/places-config.ts).
 - [`runtime-layer.ts`](runtime-layer.ts) checks for a declared native Nuxt layer.
   Apps select layers through `extends`, including Core's
-  [native layer](../../runtime/nuxt.config.ts).
+  [native layer](../../nuxt.config.ts).
 
 Named Ecosystem modules, such as [Misebox](../../../../../ecosystem/fireux-misebox/src/module.ts),
 pass their Firebase binding to [`ecosystem-wiring.ts`](ecosystem-wiring.ts).

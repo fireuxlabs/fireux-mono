@@ -1,5 +1,5 @@
 import { createError, defineEventHandler, getQuery, setResponseHeader } from 'h3'
-import { readAppCollection } from 'fireux-core/runtime/app/server/collection/read'
+import { readAppCollection } from '../../app/collection/read'
 import { getRuntimeFirestore } from '../../utils/firebase-admin'
 
 export default defineEventHandler(event => {

@@ -1,4 +1,4 @@
-import type { FireuxStamps } from '../../models/utils/stamps.model'
+import type { FireuxStamps } from '../../runtime/models/utils/stamps.model'
 
 export const APP_ROLES = ['global', 'tenant', 'standalone'] as const
 export type AppRole = (typeof APP_ROLES)[number]

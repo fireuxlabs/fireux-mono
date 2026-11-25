@@ -1,7 +1,7 @@
 import type { NuxtConfig } from '@nuxt/schema'
 import type { FireuxSeoConfig } from './seo-config.ts'
 import type { FireuxMetaContent } from '../../runtime/app/literature/types.ts'
-import type { AppRole } from '../../runtime/app/models/model.ts'
+import type { AppRole } from '../../shared/app/app.model.ts'
 
 export type FireuxWorkspaceFamilyConfig = {
   /** Optional App-owned origin for this Workspace entrance. Home remains route-owned. */

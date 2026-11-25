@@ -1,4 +1,4 @@
-import type { AppRole } from 'fireux-core/runtime/app/models/model'
+import type { AppRole } from 'fireux-core/app'
 import type { FireuxWorkspaceConfig } from 'fireux-core/config/app/types'
 
 export function resolveWorkspaceCanCreate(

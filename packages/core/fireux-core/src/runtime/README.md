@@ -1,8 +1,8 @@
 # Core runtime
 
-Core supplies the neutral App shell, identity, access, and Firebase integration.
-Use the native [layer](nuxt.config.ts) and the [Core module](../module.ts) through
-their documented package exports.
+This directory retains Core implementations outside the active discovery path
+of the [native layer](../nuxt.config.ts). The separately exported
+[Core module](../module.ts) still references some of this source.
 
 - [App](app/README.md), [User](user/README.md), and [Ecosystem](ecosystem/README.md)
   own their records, reads, and trusted commands.

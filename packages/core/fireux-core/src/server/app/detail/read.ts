@@ -1,7 +1,7 @@
 import type { Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import { requireFirestoreDocumentId } from '../../../server/utils/ids/path'
-import { readAppDocument } from '../../utils/readApp'
+import { requireFirestoreDocumentId } from '../../../runtime/server/utils/ids/path'
+import { readAppDocument } from '../read-app-document'
 
 export async function readAppDetail(db: Firestore, ecosystemId: string, id: unknown) {
   const appId = requireFirestoreDocumentId(id, 'App id')

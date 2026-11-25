@@ -1,4 +1,4 @@
-import type { AppRole } from '../models/model'
+import type { AppRole } from '../../../shared/app/app.model'
 import type { FireuxEntityManagement } from '../../types/entity-management'
 
 const text = (value: unknown) => String(value ?? '').trim()

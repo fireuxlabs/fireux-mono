@@ -5,7 +5,7 @@ import {
   normaliseNavVisibility,
 } from '../utils/navigation/visibility'
 import type { NavMeta, NavVisibility } from '../types/navigation'
-import type { AppRole } from '../app/models/model'
+import type { AppRole } from '../../shared/app/app.model'
 
 type RouteMetaWithVisibility = {
   nav?: NavMeta

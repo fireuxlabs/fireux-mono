@@ -10,7 +10,7 @@
 </template>
 
 <script setup lang="ts">
-import AppDetailCard from 'fireux-core/runtime/app/components/Detail/Card.vue'
+import AppDetailCard from './Detail/Card.vue'
 
 const { appId } = useRuntimeConfig().public.fireux
 const { data, status, error } = await useFetch(

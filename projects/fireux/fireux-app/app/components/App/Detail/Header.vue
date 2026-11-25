@@ -22,7 +22,7 @@
 </template>
 
 <script setup lang="ts">
-import type { App } from 'fireux-core/runtime/app/models/model'
+import type { App } from 'fireux-core/app'
 
 defineProps<{ app: App }>()
 </script>

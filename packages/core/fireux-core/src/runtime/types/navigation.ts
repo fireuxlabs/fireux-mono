@@ -1,4 +1,4 @@
-import type { AppRole } from '../app/models/model'
+import type { AppRole } from '../../shared/app/app.model'
 
 export interface NavVisibility {
   apps?: string[]

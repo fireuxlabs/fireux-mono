@@ -18,7 +18,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { App } from 'fireux-core/runtime/app/models/model'
+import type { App } from 'fireux-core/app'
 import { useSeo } from 'fireux-core/runtime/composables/fireux/seo/useSeo'
 import { useEcosystemDetail } from 'fireux-core/runtime/ecosystem/composables/useEcosystemDetail'
 import { isDirectoryAppIndexable } from '../../../utils/directorySearchPolicy'

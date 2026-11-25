@@ -18,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-import AppDetailCard from 'fireux-core/runtime/app/components/Detail/Card.vue'
+import AppDetailCard from 'fireux-core/app/detail-card'
 
 definePageMeta({ layout: 'docs', title: 'App detail card' })
 
@@ -33,7 +33,7 @@ const app = {
 } as const
 
 const example = [
-  "import AppDetailCard from 'fireux-core/runtime/app/components/Detail/Card.vue'",
+  "import AppDetailCard from 'fireux-core/app/detail-card'",
   '',
   '<AppDetailCard :app="app" />',
 ].join('\n')

@@ -1,5 +1,5 @@
-import { createError, defineEventHandler, getQuery, setResponseHeader } from 'h3'
-import { readAppCollection } from 'fireux-core/runtime/app/server/collection/read'
+import { createError, defineEventHandler, getRouterParam, setResponseHeader } from 'h3'
+import { readAppDetail } from '../../app/detail/read'
 import { getRuntimeFirestore } from '../../utils/firebase-admin'
 
 export default defineEventHandler(event => {
@@ -7,5 +7,5 @@ export default defineEventHandler(event => {
   const ecosystemId = useRuntimeConfig(event).fireux.ecosystemId.trim()
   if (!ecosystemId) throw createError({ statusCode: 503, statusMessage: 'App Ecosystem is not configured' })
   const db = getRuntimeFirestore(event)
-  return readAppCollection(db, ecosystemId, getQuery(event))
+  return readAppDetail(db, ecosystemId, getRouterParam(event, 'id', { decode: true }))
 })

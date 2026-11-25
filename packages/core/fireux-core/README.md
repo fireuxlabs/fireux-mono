@@ -20,9 +20,14 @@ Package identity and metadata live in `package.json`.
 
 ## Entry points
 
-- [Source map](src/README.md) leads to Core's configuration, runtime and tests.
-- [Nuxt module](src/module.ts) is exported as `fireux-core`.
-- [Native Nuxt layer](src/runtime/nuxt.config.ts) is exported as `fireux-core/layer`.
+- [Source map](src/README.md) describes the native spine and retained source.
+- [Native Nuxt layer](src/nuxt.config.ts) is exported as `fireux-core/layer`.
+  It supplies the App Detail and Collection sections and their public GET
+  endpoints. Consuming Apps configure their identity and Firebase target.
+- The canonical model is exported as `fireux-core/app`. The presentation-only
+  Detail card is available as `fireux-core/app/detail-card`.
+- [Nuxt module](src/module.ts) remains separately exported as `fireux-core`.
+  The native layer does not install it.
 - [Package manifest](package.json) defines the public exports and dependencies.
 
 Production configuration exports resolve to compiled files under `dist/`.

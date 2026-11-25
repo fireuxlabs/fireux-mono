@@ -7,8 +7,10 @@
   "types": "./src/module.ts",
   "exports": {
     ".": "./src/module.ts",
-    "./layer": "./src/runtime/nuxt.config.ts",
-    "./app": "./src/runtime/app/models/model.ts",
+    "./layer": "./src/nuxt.config.ts",
+    "./app": "./src/shared/app/app.model.ts",
+    "./app/detail-card": "./src/app/components/App/Detail/Card.vue",
+    "./server/app/read-app-document": "./src/server/app/read-app-document.ts",
     "./types/*": "./src/types/*.ts",
     "./config/app/*": {
       "types": "./src/config/app/*.ts",

@@ -1,5 +1,5 @@
-import type { App } from 'fireux-core/runtime/app/models/model'
-import { readAppDocument } from 'fireux-core/runtime/app/utils/readApp'
+import type { App } from 'fireux-core/app'
+import { readAppDocument } from 'fireux-core/server/app/read-app-document'
 import { PLATFORM_APP_TARGETS } from '../config/platform-directory-targets'
 import { getFirestoreProjectDb } from './firebase-admin'
 
