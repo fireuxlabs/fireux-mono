@@ -8,8 +8,11 @@ Role: map, not canon
 
 Map the repository's package lanes and the shortest path from an App entrypoint
 to its owning package. For the platform stack, start at
-[FireUX](fireux.md). For Nuxt, Nuxt UI and Firebase behavior, use the official
-upstream docs linked there and the focused FireUX maps.
+[FireUX Canon](fireux.md). The native reset uses the
+[Core README](../../packages/core/fireux-core/README.md) and
+[development checkpoint](../handoffs/2026-11-26-native-core-checkpoint.md)
+for its active source and consumers. The wider workspace includes historical
+composition and imports awaiting migration.
 
 - [Repository ownership](lasagne.md)
 - [Runtime filesystem](runtime-filesystem.md)
@@ -53,9 +56,8 @@ and authority:
 - An Extension may consume lower Extensions and Core.
 - Core depends on external libraries, not product packages.
 
-The FireUX host uses published Ecosystem and App records for discovery. See
-the [platform boundary](fireux.md#package-and-data-ownership) for child
-Ecosystem package composition.
+For App records, Ecosystem membership and Core boundaries, see the
+[FireUX Canon](fireux.md#organisation-and-identity).
 
 An upper layer composes, configures, frames or adapts lower-owned behavior; it
 does not copy it for a route. An Ecosystem does not need a placeholder
@@ -65,7 +67,7 @@ Workspace when no owned product surface proves one.
 
 1. Follow [AGENTS.md](../../AGENTS.md) through the [README spine](../../README.md)
    to the owning App or package. Consult concept maps relevant to the task.
-2. Read the owning package manifest and Nuxt module entrypoint to establish
+2. Read the owning package manifest and Nuxt layer or module entrypoint to establish
    dependencies and registration.
 3. Start at the App route, layout, middleware or server adapter.
 4. Follow the adapter into its package runtime and domain owner.
@@ -99,8 +101,8 @@ brand or folder name alone.
   are local snapshots, not another ownership registry or authority for task
   completion.
 - `tools/firebase-release` owns shared Nuxt/Firebase artifact preparation and local
-  preflight mechanics. App manifests own targets, build origins and release policy;
-  Misebox retains its stricter App-owned Rules gates. See [release tooling](../../tools/firebase-release/README.md).
+  preflight mechanics. App manifests own targets, build origins and release
+  policy. The native Misebox reset still needs deployment verification. See [release tooling](../../tools/firebase-release/README.md).
 - Generated Nuxt output, dist and node_modules are not authored source.
 
 Use the [IDE workflow](../../tools/ide/README.md) for focused checks and the

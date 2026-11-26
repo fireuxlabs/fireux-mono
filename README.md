@@ -9,8 +9,12 @@ See the [architecture map](docs/concepts/fireux-mono.md),
 
 ## Core
 
-The native Core layer provides App Detail and Ecosystem-scoped App Collection
-with server-side public reads through Firebase Admin.
+The native Core reset is active in Blank and Misebox. Core provides public
+App and Ecosystem reads through Firebase Admin and protected User and AppUser
+operations. Start with the [FireUX Canon](docs/concepts/fireux.md) and the
+[development checkpoint](docs/handoffs/2026-11-26-native-core-checkpoint.md)
+for reset work. The package and App listings below also include historical
+consumers awaiting migration.
 
 | Name          | Purpose                                      | Documentation                                 |
 | ------------- | -------------------------------------------- | --------------------------------------------- |
@@ -90,7 +94,7 @@ Concrete Apps, the reusable starter, and local test harnesses.
 | `kjordi`                  | Kjordi’s personal sharing profile.                                 | [Directory](projects/sharer/kjordi/)                    |
 | `la-tap-berne`            | La Tap Berne venue and Menu.                                       | [Directory](projects/misebox/la-tap-berne/)             |
 | `lifeguard-community-app` | Discussion and learning for lifeguards.                            | [Directory](projects/fireux/lifeguard-community/)       |
-| `misebox-app`             | Kitchen Workspace and public Menu publishing.                      | [Directory](projects/misebox/misebox-app/)              |
+| `misebox-app`             | Maintained native reset App and Auth proof.                         | [Directory](projects/misebox/misebox-app/)              |
 | `no-fireux-embed-test`    | Static host for testing FireUX embeds.                             | [Directory](projects/fireux/no-fireux-embed-test/)      |
 | `richies-reinigung`       | Cleaning services around Interlaken.                               | [Directory](projects/werkbox/richies-reinigung/)        |
 | `sharer-app`              | Save and share links from an installable App.                      | [Directory](projects/sharer/sharer-app/)                |

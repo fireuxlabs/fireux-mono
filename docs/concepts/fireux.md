@@ -5,41 +5,43 @@ verification, see the [development checkpoint](../handoffs/2026-11-26-native-cor
 
 ## Purpose
 
-We are investing in FireUX so Apps are easier to build, maintain, and ship.
-Misebox is a proving ground for this investment. Nuxt owns application
-infrastructure, Nuxt UI provides foundational interface components, and
-Firebase provides backend services. FireUX extends those foundations with
+We are investing in FireUX so Apps are easier to build, maintain, and ship,
+including through AI-assisted development. Misebox is a proving ground. Nuxt
+owns application infrastructure, Nuxt UI provides foundational interface
+components, and Firebase provides backend services. FireUX extends those foundations with
 Firebase integration, consistent entity architecture, organisational
 relationships across Apps, and reusable user experiences.
 
 Use native mechanisms and explicit dependencies. A FireUX abstraction earns
 its place through a demonstrated responsibility. Eliminate unnecessary code
 before relocating it. Git is the reference for historical implementations.
-Historical consumers establish migration scope. They do not define the new
-architecture. The module, builder, VueFire and runtime conventions described
-in older maps apply to historical consumers outside the reset; they do not
-describe the active Core spine.
+The new architecture guides migration of historical consumers. Older module,
+builder, VueFire and runtime conventions document those consumers and their
+migration scope.
 
 ## Organisation and identity
 
 - **Project** is an organisational grouping of applications and source code.
 - **Firebase project** is technical infrastructure.
-- **Ecosystem** is a functional grouping of Apps that can share authentication,
-  data and services.
+- **Ecosystem** is an organisational grouping of separate Apps that can share
+  authentication, data and services.
 - **App** is an individual application. Each FireUX App declares an identity
-  and has a corresponding App document.
+  and has a corresponding App document in Firestore.
 
 One App model has three classifications: `global` is the principal App of an
 Ecosystem, `tenant` represents a business or organisation within an Ecosystem,
 and `standalone` functions independently. Global and tenant Apps require an
 Ecosystem. A standalone App can belong to one or operate outside one. App role
-does not select a builder, inject modules, or grant authority.
-`App.ecosystem_id` owns the membership relationship. Ecosystem records own
-their own facts; App lists and counts derive from the App relationship.
+classifies the App. Assembly and authority come from explicit configuration
+and operation-specific checks, respectively.
+The App document owns the membership relationship. The concept is
+`ecosystemId` and its stored field is `ecosystem_id`. Ecosystem records own
+their own facts. App lists and counts derive from the App relationship.
 
-Authentication establishes identity. User describes the person. AppUser is
-that person's membership in one App. AppUser role, subscription and domain
-grants each have separate authority. Server operations enforce permissions
+Authentication establishes identity and is available to every App role.
+Public functionality can be available without sign-in. User describes the
+person. AppUser is that person's membership in one App. AppUser role,
+subscription and domain grants each have separate authority. Server operations enforce permissions
 independently of the UI.
 
 ## Configuration and acquisition
@@ -51,17 +53,17 @@ App. Assign each fact a single authoritative owner.
   and credentials.
 - **Native Nuxt configuration** declares the running App ID, explicit modules
   and layers, runtime configuration keys, and native settings.
-- **The Firestore App document** owns App metadata: name, short name,
-  description, contact information, branding and published asset references,
-  role, status and Ecosystem relationship. The stored asset field remains
+- **The Firestore App document** owns authoritative App identity and
+  metadata, including name, short name, description, contact information,
+  branding and published asset references, role, status and Ecosystem membership. The stored asset field remains
   `media`. Bundled assets belong to the consuming App.
 - **Repository documentation** owns development context, product intent and
   working instructions.
 
-Build-time asset requirements and trusted deployment restrictions may need
-separate inputs. Derive or validate necessary copies and preserve existing
-security boundaries. Acquire the authoritative App record through its
-configured identity and Firebase target using native Nuxt SSR acquisition.
+Derive or validate any copies needed for build-time assets or trusted
+deployment restrictions. Preserve existing security boundaries. Use native
+Nuxt SSR to acquire the authoritative App record through its configured
+identity and Firebase target.
 Reuse SSR-compatible acquired state where multiple components need it.
 Add no replacement configuration or state framework.
 

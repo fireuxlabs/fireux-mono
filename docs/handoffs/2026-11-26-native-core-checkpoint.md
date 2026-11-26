@@ -2,21 +2,32 @@
 
 ## Verified repository state
 
-- Branch `codex/app-architecture-reset`, worktree `/private/tmp/fireux-app-architecture-reset`.
-- Verified implementation: `6f835870954f5d5a165f13eb2bad9f3796644320`.
-  Latest functional slice: stored AppUser role authorization. The worktree was
-  clean before this documentation handover.
+- Repository `fireuxlabs/fireux-mono`, branch `codex/app-architecture-reset`,
+  worktree `/private/tmp/fireux-app-architecture-reset`.
+- The worktree was clean at `b16192649dac13da0679385c9dd1a2654b23864c` before
+  context consolidation. The latest verified implementation is
+  `6f835870954f5d5a165f13eb2bad9f3796644320`, which added stored AppUser role
+  authorization for membership reporting.
+- Consolidation rechecked tracked source, manifests and Git history. Runtime
+  results below come from earlier verification passes. This audit ran no
+  browser, emulator, live Firebase or deployment checks.
 - Misebox configuration reset landed at `de247d1c5`. `a33671560` established
   the shared Core spine, `0d602225c` removed the historical Core runtime and
-  module, and `1ce1d5981` added native Firebase Auth configuration. Inspection
-  confirmed the requested reset was already in place. No second reset was made.
+  and module, and `1ce1d5981` added native Firebase Auth configuration.
 - Historical `main` calls `defineFireuxEcosystem`, which delegates to
   `defineFireuxApp`. In the reset, neither builder nor the historical
   Ecosystem, Kitchens, Jobs, Chefs, Ingredients or Workspace integration is
   present in Misebox's config, direct dependencies or active Core layer.
-  Historical packages remain elsewhere in the repository.
+  The former Misebox Workspace, Menu Express, docs and pricing surfaces were
+  removed from the App in that reset and are recoverable in Git. Historical
+  packages and Apps remain elsewhere in the workspace. For example,
+  [fireux-app assembly](../../packages/extensions/fireux-app/src/config.ts)
+  and [Misebox Ecosystem composition](../../packages/ecosystem/fireux-misebox/src/module.ts)
+  still import retired Core paths. Downstream migration is outstanding.
 
 ## Active packages and configuration
+
+Versions and ranges below are direct manifest declarations.
 
 | Owner | Active integration |
 | --- | --- |
@@ -26,7 +37,11 @@
 
 Both Apps use native `extends: ['fireux-core/layer']` and register
 `@nuxt/ui`. The Core layer registers no Nuxt modules. Both Apps retain
-their own root, stylesheet entry, page, and TypeScript configuration.
+their own root, stylesheet entry, page, and TypeScript configuration. Blank
+is excluded from the root pnpm workspace and has its own lockfile. This audit
+verified the active reset spine of Core and its two Apps. The
+[workspace manifest](../../pnpm-workspace.yaml) still includes historical
+package and project lanes.
 
 | Environment input | Responsibility |
 | --- | --- |
@@ -38,88 +53,29 @@ their own root, stylesheet entry, page, and TypeScript configuration.
 | `NUXT_FIREUX_ECOSYSTEM_ID`, `NUXT_PUBLIC_FIREUX_APP_ID` | Private trusted Ecosystem scope and public running App identity. |
 | `NUXT_PUBLIC_FIREBASE_AUTH_API_KEY`, `NUXT_PUBLIC_FIREBASE_AUTH_AUTH_DOMAIN`, `NUXT_PUBLIC_FIREBASE_AUTH_PROJECT_ID`, `NUXT_PUBLIC_FIREBASE_AUTH_EMULATOR_URL` | Misebox browser Auth configuration and optional development emulator. Never put Admin credentials in public runtime config. |
 
-### Complete Nuxt configurations
+### Configuration and acquisition in source
 
-The copies below omit only the Firebase Web API key value. The linked source
-files are authoritative.
+- [Blank Nuxt config](../../projects/fireux/fireux-blank/nuxt.config.ts) and
+  [Misebox Nuxt config](../../projects/misebox/misebox-app/nuxt.config.ts) own
+  App IDs, private Ecosystem scopes, demo project IDs and assembly. Misebox
+  also declares public browser Auth settings. [Core layer defaults](../../packages/core/fireux-core/src/nuxt.config.ts)
+  define runtime configuration keys.
+- [Core Firebase Admin](../../packages/core/fireux-core/src/server/utils/firebase-admin.ts)
+  validates private project and database settings, reuses a named Admin App
+  and selects the configured database. It accepts a matching demo project with
+  a loopback emulator, or a live project in Nuxt development with ADC and
+  explicit opt-in. The [server Auth guard](../../packages/core/fireux-core/src/server/utils/require-firebase-user.ts)
+  verifies bearer tokens against that Admin App with revocation checks.
+  [Misebox browser Auth](../../projects/misebox/misebox-app/app/components/MiseboxAuth.client.vue)
+  initializes Firebase JS on the client for Google sign-in.
+- [App Detail](../../packages/core/fireux-core/src/app/components/App/Detail.vue)
+  owns the current SSR fetch. It calls the same Ecosystem-scoped detail route
+  as a peer App lookup using the configured App ID and keyed Nuxt data.
+  Misebox's [development inspector](../../projects/misebox/misebox-app/app/dev/AppJsonInspection.vue)
+  already reuses that payload. Collection and Ecosystem Detail acquire
+  separate resources through their own endpoints.
 
-[fireux-blank](../../projects/fireux/fireux-blank/nuxt.config.ts)
-
-```ts
-export default defineNuxtConfig({
-  extends: ['fireux-core/layer'],
-  modules: ['@nuxt/ui'],
-  css: ['~/assets/css/main.css'],
-  runtimeConfig: {
-    firebase: {
-      emulatorProjectId: 'demo-fireux-blank',
-    },
-    fireux: {
-      ecosystemId: 'fireux',
-    },
-    public: {
-      fireux: {
-        appId: 'fireux-blank',
-      },
-    },
-  },
-})
-```
-
-[misebox-app](../../projects/misebox/misebox-app/nuxt.config.ts)
-
-```ts
-export default defineNuxtConfig({
-  extends: ['fireux-core/layer'],
-  modules: ['@nuxt/ui'],
-  css: ['~/assets/css/main.css'],
-  runtimeConfig: {
-    firebase: {
-      emulatorProjectId: 'demo-misebox',
-    },
-    fireux: {
-      ecosystemId: 'misebox',
-    },
-    public: {
-      firebaseAuth: {
-        apiKey: '[public Firebase Web API key omitted]',
-        authDomain: 'misebox-78f9c.firebaseapp.com',
-        projectId: 'misebox-78f9c',
-        emulatorUrl: '',
-      },
-      fireux: {
-        appId: 'misebox-app',
-      },
-    },
-  },
-})
-```
-
-[FireUX Core layer](../../packages/core/fireux-core/src/nuxt.config.ts)
-
-```ts
-export default defineNuxtConfig({
-  runtimeConfig: {
-    firebase: {
-      projectId: '',
-      databaseId: '',
-      emulatorProjectId: '',
-      liveReads: false,
-      developmentDatabase: false,
-    },
-    fireux: {
-      ecosystemId: '',
-    },
-    public: {
-      fireux: {
-        appId: '',
-      },
-    },
-  },
-})
-```
-
-## What works
+## Earlier runtime verification
 
 | Foundation | Current implementation and evidence |
 | --- | --- |
@@ -136,8 +92,9 @@ reads. Signed-out User, AppUser and count reads returned 401. The previous
 configuration pass verified typechecking, local production build and 503 on both
 live write routes. [Blank](http://localhost:3015/) reads
 `demo-fireux-blank/spine-http`. [Development Misebox](http://127.0.0.1:18397/)
-uses `demo-misebox/user-provisioning`. Both emulator previews returned 404
-for Ecosystem Detail because the corresponding fixture is absent.
+uses `demo-misebox/user-provisioning`. Earlier checks recorded 404 from the
+Ecosystem endpoint on both emulator targets because the fixture was absent.
+Blank's homepage composes App Detail and Collection only.
 
 Firefox verification of the new forms, fresh frozen installation, deployed
 Firebase Admin connectivity, and downstream migration are outstanding. The
@@ -146,15 +103,15 @@ check. Protected server actions still require operation-specific scope and
 authority. There is no verified deployment path or general domain permission
 policy. The handover did not alter services, Rules, records or deployment.
 
-## Next checkpoint — configuration ownership
+## Open gaps and decisions for configuration ownership
 
 | Current overlap or mismatch | Owner and proposed change |
 | --- | --- |
 | Misebox homepage hardcodes `Misebox`; App Detail separately renders the stored name. | The App document owns product metadata. Keep Blank's greeting as intentional fixture copy. Use the existing acquired App record for any header, head or branding consumer that needs the same metadata. |
-| Config repeats the current App's `ecosystem_id` as a private server scope. The same field is unconditionally required by the current model and public reader. | The App document owns membership. Use a trusted self-record read by configured App ID. Validate scope against the existing deployment binding before using it for other reads. |
+| The model and public reader require a nonempty `ecosystem_id` for every role. This prevents an Ecosystem-free standalone App from using the current detail path. Runtime config also requires a private Ecosystem scope. | The App document owns membership. Decide how the private deployment boundary should constrain a configured self-record read. The current config value is a trusted scope input. |
 | Browser Auth project ID and private Admin project ID repeat the expected infrastructure identity in live Misebox. | Environment owns the binding. Keep the public Web Auth configuration distinct from credentials, and validate project alignment for protected operations. Auth and Admin emulator targets must still match explicitly. |
 | Contact currently appears as `social_links.email`; the old builder also declared its own contact field. Brand metadata can appear in Firestore and bundled presentation. | The App document owns published contact and asset references. Build assets and trusted runtime restrictions have separate duties. There is no approved new contact field or data migration. |
-| The App collection response can contain the current App again even though the grid filters it. | This is scope overlap, not a second metadata authority. Decide whether a collection DTO or self-exclusion is needed separately, with pagination evidence. |
+| The App collection response can contain the current App again even though the grid filters it. | Treat this as collection scope and decide whether a collection DTO or self-exclusion is needed separately, with pagination evidence. |
 
 The current [App model](../../packages/core/fireux-core/src/shared/app/app.model.ts),
 [public Detail API](../../packages/core/fireux-core/src/server/api/apps/%5Bid%5D.get.ts),
