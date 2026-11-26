@@ -13,8 +13,6 @@ export type App = {
   context?: string
   created: FireuxStamps['created']
   updated: FireuxStamps['updated']
-  ecosystem_id: string
-  role: AppRole
   status: AppStatus
   name: string
   short_name?: string
@@ -37,4 +35,7 @@ export type App = {
     wordmark_dark_url?: string
     cover_url?: string
   }
-}
+} & (
+  | { role: 'standalone'; ecosystem_id?: string }
+  | { role: Exclude<AppRole, 'standalone'>; ecosystem_id: string }
+)

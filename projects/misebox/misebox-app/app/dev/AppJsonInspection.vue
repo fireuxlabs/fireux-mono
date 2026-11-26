@@ -3,8 +3,7 @@
 </template>
 
 <script setup lang="ts">
-const { appId } = useRuntimeConfig().public.fireux
-const { data: detail } = useNuxtData(`app-detail:${appId}`)
+const { data: detail } = useNuxtData('app-self')
 const { data: collection } = useNuxtData('app-collection')
 const { data: ecosystem } = useNuxtData('ecosystem-detail')
 

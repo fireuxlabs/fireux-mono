@@ -4,16 +4,14 @@
 
 - Repository `fireuxlabs/fireux-mono`, branch `codex/app-architecture-reset`,
   worktree `/private/tmp/fireux-app-architecture-reset`.
-- The worktree was clean at `b16192649dac13da0679385c9dd1a2654b23864c` before
-  context consolidation. The latest verified implementation is
-  `6f835870954f5d5a165f13eb2bad9f3796644320`, which added stored AppUser role
-  authorization for membership reporting.
-- Consolidation rechecked tracked source, manifests and Git history. Runtime
-  results below come from earlier verification passes. This audit ran no
-  browser, emulator, live Firebase or deployment checks.
+- The public self-acquisition slice started from clean documentation
+  checkpoint `03e4152b9`. The preceding implementation commit `6f8358709`
+  added stored AppUser role authorization for membership reporting.
+- The implementation and its verification are recorded below. The earlier
+  runtime evidence is kept separately.
 - Misebox configuration reset landed at `de247d1c5`. `a33671560` established
   the shared Core spine, `0d602225c` removed the historical Core runtime and
-  and module, and `1ce1d5981` added native Firebase Auth configuration.
+  module, and `1ce1d5981` added native Firebase Auth configuration.
 - Historical `main` calls `defineFireuxEcosystem`, which delegates to
   `defineFireuxApp`. In the reset, neither builder nor the historical
   Ecosystem, Kitchens, Jobs, Chefs, Ingredients or Workspace integration is
@@ -69,11 +67,13 @@ package and project lanes.
   [Misebox browser Auth](../../projects/misebox/misebox-app/app/components/MiseboxAuth.client.vue)
   initializes Firebase JS on the client for Google sign-in.
 - [App Detail](../../packages/core/fireux-core/src/app/components/App/Detail.vue)
-  owns the current SSR fetch. It calls the same Ecosystem-scoped detail route
-  as a peer App lookup using the configured App ID and keyed Nuxt data.
+  owns the keyed SSR fetch of [the running App](../../packages/core/fireux-core/src/server/api/app.get.ts).
+  The deployment App ID and private Firebase target select an exact record.
+  Blank and Misebox render the page heading and card from that one result.
   Misebox's [development inspector](../../projects/misebox/misebox-app/app/dev/AppJsonInspection.vue)
-  already reuses that payload. Collection and Ecosystem Detail acquire
-  separate resources through their own endpoints.
+  reuses the same payload. Both pages compose Ecosystem discovery only when
+  their acquired App has membership. Collection and Ecosystem Detail continue
+  to acquire their own resources.
 
 ## Earlier runtime verification
 
@@ -103,45 +103,42 @@ check. Protected server actions still require operation-specific scope and
 authority. There is no verified deployment path or general domain permission
 policy. The handover did not alter services, Rules, records or deployment.
 
-## Open gaps and decisions for configuration ownership
+## Public self-acquisition
 
-| Current overlap or mismatch | Owner and proposed change |
-| --- | --- |
-| Misebox homepage hardcodes `Misebox`; App Detail separately renders the stored name. | The App document owns product metadata. Keep Blank's greeting as intentional fixture copy. Use the existing acquired App record for any header, head or branding consumer that needs the same metadata. |
-| The model and public reader require a nonempty `ecosystem_id` for every role. This prevents an Ecosystem-free standalone App from using the current detail path. Runtime config also requires a private Ecosystem scope. | The App document owns membership. Decide how the private deployment boundary should constrain a configured self-record read. The current config value is a trusted scope input. |
-| Browser Auth project ID and private Admin project ID repeat the expected infrastructure identity in live Misebox. | Environment owns the binding. Keep the public Web Auth configuration distinct from credentials, and validate project alignment for protected operations. Auth and Admin emulator targets must still match explicitly. |
-| Contact currently appears as `social_links.email`; the old builder also declared its own contact field. Brand metadata can appear in Firestore and bundled presentation. | The App document owns published contact and asset references. Build assets and trusted runtime restrictions have separate duties. There is no approved new contact field or data migration. |
-| The App collection response can contain the current App again even though the grid filters it. | Treat this as collection scope and decide whether a collection DTO or self-exclusion is needed separately, with pagination evidence. |
+`GET /api/app` uses the configured kebab-case App ID and the existing
+Firebase connection to read exactly `apps/{appId}`. It ignores caller
+selectors. A configured private Ecosystem scope must match stored
+membership. If scope is empty, only the exact active standalone record
+with an absent `ecosystem_id` qualifies. The stored contract still requires
+membership for global and tenant Apps. Empty and null stored membership
+are invalid. Missing or invalid deployment identity fails closed. Invalid,
+inactive, missing and scope-mismatched records use the existing unavailable
+state. The successful API response retains `Cache-Control: no-store`.
 
-The current [App model](../../packages/core/fireux-core/src/shared/app/app.model.ts),
-[public Detail API](../../packages/core/fireux-core/src/server/api/apps/%5Bid%5D.get.ts),
-and [SSR Detail section](../../packages/core/fireux-core/src/app/components/App/Detail.vue)
-are the starting points. Both the current-App read and arbitrary App lookup
-use the same scoped route today. Keep that peer lookup bounded. A configured
-App read must validate the active record and its identity before any
-authoritative relationship can be reused. Never derive credential or database
-routing from an App document, query parameter or browser-provided scope.
+The [peer detail route](../../packages/core/fireux-core/src/server/api/apps/%5Bid%5D.get.ts),
+[collection](../../packages/core/fireux-core/src/server/api/apps/index.get.ts)
+and protected identity and membership operations retain their existing
+checks. The collection may still return self before the grid filters it.
+That pagination policy, additional metadata consumers, and all deployment
+work are outside this slice.
 
-### Proposed sequence, pending review
+## Self-acquisition verification
 
-1. Decide the trusted deployment boundary: keep the configured Ecosystem as
-   a server allowlist or explicitly define the equivalent boundary for a
-   self-record read. Decide what a standalone App without an Ecosystem may
-   acquire. A standalone scope must never fall through to an unscoped scan.
-2. Establish one SSR self-record acquisition and reuse its stable data in the
-   existing Detail and any metadata consumers. Keep closed failure states for
-   absent, inactive, invalid and mismatched records.
-3. Adjust model and projection only after the standalone contract is settled.
-   Global and tenant Apps require Ecosystem membership; standalone Apps may
-   omit it. Preserve existing stored records and use the existing public
-   projection fields. Leave peer lookup, joins and admin authorization
-   fail-closed when their scope cannot be established.
-4. Verify both Apps, no duplicate hydration requests, mismatch and
-   standalone cases, current pagination, and absence of private data.
-   Verify the existing development write guards independently.
+- Nuxt type checking and production builds passed for Blank and Misebox.
+- Isolated Firestore emulator checks proved exact configured identity,
+  named database selection, ignored caller selectors, one exact self read
+  per initial SSR render, no-store on successful self responses, and a name
+  update reflected on a fresh request. Standalone with and without
+  membership passed. Missing, inactive, malformed, and scope-mismatched
+  records failed closed, and private fields stayed out of the API and SSR.
+  Scoped peer reads stayed bounded and peer reads without scope failed closed.
+- Signed-out Chrome checks at 390 px and 1440 px confirmed SSR and hydration
+  agreement, zero client acquisition requests, and one working development
+  Copy Debug JSON button in Misebox using the same self payload.
+- Isolated Auth emulator regression checks passed for protected User and
+  AppUser reads, stored-role membership count authorization, User
+  provisioning, first join, repeat join, and production write guards.
 
-Implementation choices made during the reset include a separate Blank lockfile,
-a singular configured-Ecosystem endpoint, an App-local Auth component, and a
-read-only aggregate used to verify administrative authority. The singular
-endpoint was subsequently accepted. The others remain bounded implementation
-choices, rather than rules for every App. The next sequence is a proposal.
+Live deployment, fresh frozen installation, Firefox form verification, and
+downstream migration remain outstanding. All fixture changes were confined
+to disposable emulator data. No live records were inspected or changed.

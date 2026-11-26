@@ -1,24 +1,32 @@
 # fireux-core
 
-Core is a native Nuxt layer. It provides public App Detail, Ecosystem-scoped
-App Collection, and Ecosystem Detail. `GET /api/ecosystem` reads the consuming
+Core is a native Nuxt layer. `GET /api/app` selects the running App from
+server runtime config and performs an exact `apps/{appId}` read. A caller
+cannot select another ID or Firebase target. The record must be active and
+valid. A configured private Ecosystem scope must match the stored
+`ecosystem_id`. With no scope, the exact record must be standalone with the
+membership field absent. Peer detail and collection still require private
+Ecosystem scope.
+
+The layer also provides Ecosystem Detail. `GET /api/ecosystem` reads the consuming
 App’s configured Ecosystem from the same Firebase connection as its App
 records. The server supplies the Ecosystem ID. A future
 `GET /api/ecosystems/:id` would be a caller-selected entity lookup, like
 `GET /api/apps/:id`, and would need its own lookup and scope requirements.
 
 - [Layer entry](src/nuxt.config.ts) declares runtime configuration defaults.
-- [App components](src/app/components/App/) acquire records through Nuxt
-  and present them with Nuxt UI. The Detail card also accepts acquired App fields.
+- [App Detail](src/app/components/App/Detail.vue) owns one keyed Nuxt SSR
+  fetch of the self endpoint. Its heading slot and Detail card use the same
+  projected App. The Detail card also accepts App fields directly.
 - [Shared entity contracts](src/shared/) define the canonical App and Ecosystem models and their stamps.
 - [Trusted server code](src/server/) uses native Firebase Admin and returns
-  explicitly selected public fields from active records in the configured Ecosystem.
+  explicitly selected public fields from eligible active records.
 - The [package manifest](package.json) lists the supported imports and dependencies.
 
 Consuming Apps use `extends: ['fireux-core/layer']`, install Nuxt UI, and own
 their app root and page composition. They explicitly configure the public App
-ID, the private Ecosystem ID, and the private Firebase target. The
-Firebase connection supports a loopback Firestore emulator with a matching
+ID and the private Firebase target. Apps with Ecosystem membership also
+configure the private Ecosystem ID. The Firebase connection supports a loopback Firestore emulator with a matching
 disposable project. For local development against a verified live database,
 start Nuxt on loopback with Application Default Credentials, an explicit
 project and database, and `NUXT_FIREBASE_LIVE_READS=true`. Keep

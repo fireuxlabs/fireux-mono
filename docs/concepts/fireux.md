@@ -26,7 +26,9 @@ migration scope.
 - **Ecosystem** is an organisational grouping of separate Apps that can share
   authentication, data and services.
 - **App** is an individual application. Each FireUX App declares an identity
-  and has a corresponding App document in Firestore.
+  and has a corresponding Firestore document at `apps/{appId}`. App IDs are
+  explicitly assigned, stable, unique within `apps`, and kebab-case. App
+  documents use these IDs instead of Firestore-generated IDs.
 
 One App model has three classifications: `global` is the principal App of an
 Ecosystem, `tenant` represents a business or organisation within an Ecosystem,
@@ -35,8 +37,8 @@ Ecosystem. A standalone App can belong to one or operate outside one. App role
 classifies the App. Assembly and authority come from explicit configuration
 and operation-specific checks, respectively.
 The App document owns the membership relationship. The concept is
-`ecosystemId` and its stored field is `ecosystem_id`. Ecosystem records own
-their own facts. App lists and counts derive from the App relationship.
+`ecosystemId` and its stored field is `ecosystem_id`. A standalone App
+without membership omits the field. Ecosystem records own their own facts. App lists and counts derive from the App relationship.
 
 Authentication establishes identity and is available to every App role.
 Public functionality can be available without sign-in. User describes the
@@ -61,11 +63,14 @@ App. Assign each fact a single authoritative owner.
   working instructions.
 
 Derive or validate any copies needed for build-time assets or trusted
-deployment restrictions. Preserve existing security boundaries. Use native
-Nuxt SSR to acquire the authoritative App record through its configured
-identity and Firebase target.
-Reuse SSR-compatible acquired state where multiple components need it.
-Add no replacement configuration or state framework.
+deployment restrictions. The server selects its own App by the configured
+App ID and Firebase target. A deployment with an Ecosystem scope requires a
+matching record. An Ecosystem-free deployment can read its own active,
+valid standalone App with absent membership. Peer acquisition requires its
+own configured Ecosystem scope. Both reads expose explicit public projections.
+
+Use native Nuxt SSR to acquire the running App once and reuse the result
+across its presentation. Add no replacement configuration or state framework.
 
 ## Active spine
 

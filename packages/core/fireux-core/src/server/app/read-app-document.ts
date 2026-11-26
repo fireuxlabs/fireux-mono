@@ -71,9 +71,11 @@ type PublicApp = Omit<App, 'context' | 'created' | 'updated'> & {
 /** Validate a stored App and select its public fields. Firestore supplies the ID. */
 export function readAppDocument(raw: unknown, id: string): PublicApp | null {
   if (!id || !isRecord(raw)) return null
+  const ecosystemId = raw.ecosystem_id
   if (
-    typeof raw.ecosystem_id !== 'string' ||
-    !raw.ecosystem_id.trim() ||
+    (ecosystemId === undefined
+      ? raw.role !== 'standalone'
+      : typeof ecosystemId !== 'string' || !ecosystemId.trim()) ||
     !APP_ROLES.some((role) => role === raw.role) ||
     !APP_STATUSES.some((status) => status === raw.status) ||
     typeof raw.name !== 'string' ||

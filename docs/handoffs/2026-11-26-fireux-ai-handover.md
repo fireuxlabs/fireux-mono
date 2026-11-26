@@ -25,14 +25,10 @@ Use the existing `codex/app-architecture-reset` worktree at
 `/private/tmp/fireux-app-architecture-reset` in `fireuxlabs/fireux-mono`.
 Verify branch, HEAD and status before editing. The checkpoint records the
 clean baseline and verified implementation commit. Preserve any local
-documentation edits and leave the original checkout untouched. The local
-Misebox proof verified App and Ecosystem reads, Firebase connectivity and
-Authentication. User and
-AppUser are independent, with verified self reads, development-only creation
-and explicit join, and a server-verified administrative read. The next
-checkpoint is configuration ownership and metadata deduplication. Its
-implementation is pending. Resolve standalone scope and trusted deployment
-binding before changing the App contract.
+documentation edits and leave the original checkout untouched. The checkpoint records the shared SSR
+self-acquisition and the independent Ecosystem scope for peer reads. Review
+its verification and outstanding deployment gaps before planning a next
+slice. Identity, membership and domain work require their own scope.
 
 Implement small verified slices only after confirming scope. Use native
 Nuxt and Firebase and explicit package dependencies. Consult historical
