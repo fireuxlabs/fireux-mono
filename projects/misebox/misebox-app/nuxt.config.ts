@@ -3,21 +3,14 @@ export default defineNuxtConfig({
   modules: ['@nuxt/ui'],
   css: ['~/assets/css/main.css'],
   runtimeConfig: {
-    firebase: {
-      emulatorProjectId: 'demo-misebox',
-    },
-    fireux: {
-      ecosystemId: 'misebox',
-    },
+    fireux: { ecosystemId: 'misebox' },
     public: {
+      fireux: { appId: 'misebox-app' },
       firebaseAuth: {
-        apiKey: 'AIzaSyBkWm7VONGZRx74pg2vFbnFyDKjruEwg6M',
-        authDomain: 'misebox-78f9c.firebaseapp.com',
-        projectId: 'misebox-78f9c',
+        apiKey: '',
+        authDomain: '',
+        projectId: '',
         emulatorUrl: '',
-      },
-      fireux: {
-        appId: 'misebox-app',
       },
     },
   },

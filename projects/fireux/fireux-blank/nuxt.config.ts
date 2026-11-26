@@ -3,16 +3,9 @@ export default defineNuxtConfig({
   modules: ['@nuxt/ui'],
   css: ['~/assets/css/main.css'],
   runtimeConfig: {
-    firebase: {
-      emulatorProjectId: 'demo-fireux-blank',
-    },
-    fireux: {
-      ecosystemId: 'fireux',
-    },
+    fireux: { ecosystemId: 'fireux' },
     public: {
-      fireux: {
-        appId: 'fireux-blank',
-      },
+      fireux: { appId: 'fireux-blank' },
     },
   },
 })

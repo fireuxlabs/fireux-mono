@@ -48,13 +48,16 @@ independently of the UI.
 
 ## Configuration and acquisition
 
-Configuration connects the App. Firestore describes the App. Nuxt renders the
-App. Assign each fact a single authoritative owner.
+Nuxt configuration assembles the App. Core connects it. Firestore describes
+it. Nuxt renders it. Assign each fact a single authoritative owner.
 
 - **Environment** supplies connection values, deployment-specific restrictions
   and credentials.
-- **Native Nuxt configuration** declares the running App ID, explicit modules
-  and layers, runtime configuration keys, and native settings.
+- **Native Nuxt configuration** uses `defineNuxtConfig` to declare the
+  running App ID, explicit modules and layers, and App settings. Every role
+  follows this pattern. Core supplies reusable runtime keys and trusted
+  Firebase connection behavior. App-specific connection values come from
+  the environment.
 - **The Firestore App document** owns authoritative App identity and
   metadata, including name, short name, description, contact information,
   branding and published asset references, role, status and Ecosystem membership. The stored asset field remains
@@ -63,7 +66,8 @@ App. Assign each fact a single authoritative owner.
   working instructions.
 
 Derive or validate any copies needed for build-time assets or trusted
-deployment restrictions. The server selects its own App by the configured
+deployment restrictions. A private deployment scope is a security setting
+separate from the App document's stored Ecosystem membership. The server selects its own App by the configured
 App ID and Firebase target. A deployment with an Ecosystem scope requires a
 matching record. An Ecosystem-free deployment can read its own active,
 valid standalone App with absent membership. Peer acquisition requires its

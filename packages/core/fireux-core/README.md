@@ -23,18 +23,37 @@ records. The server supplies the Ecosystem ID. A future
   explicitly selected public fields from eligible active records.
 - The [package manifest](package.json) lists the supported imports and dependencies.
 
-Consuming Apps use `extends: ['fireux-core/layer']`, install Nuxt UI, and own
-their app root and page composition. They explicitly configure the public App
-ID and the private Firebase target. Apps with Ecosystem membership also
-configure the private Ecosystem ID. The Firebase connection supports a loopback Firestore emulator with a matching
-disposable project. For local development against a verified live database,
-start Nuxt on loopback with Application Default Credentials, an explicit
-project and database, and `NUXT_FIREBASE_LIVE_READS=true`. Keep
-`FIRESTORE_EMULATOR_HOST` unset for live reads. The live connection is disabled
-in production builds. The App endpoints perform reads and return public fields.
-In development, set `NUXT_FIREBASE_DEVELOPMENT_DATABASE=true` only when the
-configured live target is a development database. Emulator targets are
-identified automatically.
+## Native App configuration
+
+An App uses native `defineNuxtConfig` for assembly regardless of role.
+It explicitly extends `fireux-core/layer`, registers `@nuxt/ui`, includes its
+CSS entry, and declares `runtimeConfig.public.fireux.appId`. A deployment
+with Ecosystem membership supplies its trusted private
+`runtimeConfig.fireux.ecosystemId`. The consuming App owns its root and page
+composition. See [Blank](../../../projects/fireux/fireux-blank/nuxt.config.ts)
+and [Misebox](../../../projects/misebox/misebox-app/nuxt.config.ts).
+
+The Core layer declares its runtime keys and fail-closed defaults. Supply
+connection values through Nuxt's environment overrides:
+
+| Environment input | Use |
+| --- | --- |
+| `NUXT_FIREBASE_PROJECT_ID`, `NUXT_FIREBASE_DATABASE_ID` | Private Admin target. Use `(default)` explicitly for the default database. |
+| `NUXT_FIREBASE_EMULATOR_PROJECT_ID`, `FIRESTORE_EMULATOR_HOST` | Expected disposable demo project and loopback Firestore emulator. The configured project must match the expected demo project. |
+| `FIREBASE_AUTH_EMULATOR_HOST` | Matching loopback Auth emulator for protected emulator operations. |
+| `NUXT_FIREBASE_LIVE_READS`, Application Default Credentials | Explicit opt-in for local Nuxt development against a verified live database. Leave `FIRESTORE_EMULATOR_HOST` unset. Production builds disable this live path. |
+| `NUXT_FIREBASE_DEVELOPMENT_DATABASE` | Development data indicator for a configured live development target. Emulator targets are marked automatically. |
+| `NUXT_PUBLIC_FIREBASE_AUTH_API_KEY`, `NUXT_PUBLIC_FIREBASE_AUTH_AUTH_DOMAIN`, `NUXT_PUBLIC_FIREBASE_AUTH_PROJECT_ID` | Misebox browser Firebase Web SDK settings. Admin credentials stay private. |
+| `NUXT_PUBLIC_FIREBASE_AUTH_EMULATOR_URL` | Misebox browser Auth emulator URL for a matching local demo setup. |
+
+Blank and Misebox package scripts load their App-owned `env.defaults`
+through native Nuxt dotenv flags. Those tracked files contain the expected
+demo project and, for Misebox, its public Firebase Web SDK registration.
+An optional untracked App `.env` overrides those defaults. The process
+environment takes precedence over both. FireUX Launcher invokes the same
+App `dev` commands. The defaults alone select neither an Admin database nor
+an emulator host. A deployed Nitro process receives its own environment
+from its host.
 
 ## Current User
 

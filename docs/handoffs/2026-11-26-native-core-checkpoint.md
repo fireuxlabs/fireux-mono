@@ -55,9 +55,14 @@ package and project lanes.
 
 - [Blank Nuxt config](../../projects/fireux/fireux-blank/nuxt.config.ts) and
   [Misebox Nuxt config](../../projects/misebox/misebox-app/nuxt.config.ts) own
-  App IDs, private Ecosystem scopes, demo project IDs and assembly. Misebox
-  also declares public browser Auth settings. [Core layer defaults](../../packages/core/fireux-core/src/nuxt.config.ts)
-  define runtime configuration keys.
+  App IDs, private Ecosystem scopes and native assembly. Misebox declares
+  the browser Auth runtime keys. [Blank defaults](../../projects/fireux/fireux-blank/env.defaults)
+  and [Misebox defaults](../../projects/misebox/misebox-app/env.defaults)
+  supply the expected demo projects and Misebox's public browser registration.
+  Package scripts use native Nuxt dotenv flags. Optional local `.env` values
+  override tracked defaults, and process environment takes precedence.
+  [Core layer defaults](../../packages/core/fireux-core/src/nuxt.config.ts)
+  retain the runtime keys and fail-closed values.
 - [Core Firebase Admin](../../packages/core/fireux-core/src/server/utils/firebase-admin.ts)
   validates private project and database settings, reuses a named Admin App
   and selects the configured database. It accepts a matching demo project with
@@ -142,3 +147,20 @@ work are outside this slice.
 Live deployment, fresh frozen installation, Firefox form verification, and
 downstream migration remain outstanding. All fixture changes were confined
 to disposable emulator data. No live records were inspected or changed.
+
+## Native App configuration verification
+
+Both Apps resolved their installed Nuxt configuration, passed type checking
+and built successfully. Native dotenv loading preserved the order of
+process environment, optional local `.env`, then tracked `env.defaults`.
+The launcher's actual App dev commands and both preview commands resolved
+their expected demo targets without an additional local file.
+
+Isolated Firestore and Auth emulator checks repeated signed-out SSR, the
+shared heading and Detail result, one exact self read, hydration without
+duplicate browser reads, standalone acquisition with and without membership,
+bounded peer access, and protected User and AppUser operations. Chrome
+exercised Misebox's Google-provider emulator popup, restored the same
+emulator UID after refresh, and cleared it on sign-out. Both production
+builds rejected the local live-read opt-in and development-only write routes.
+This pass used no real Google account or live Firestore data.

@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "nuxt dev --host 127.0.0.1 --port 3001",
-    "build": "nuxt build",
-    "preview": "nuxt preview"
+    "dev": "nuxt dev --dotenv env.defaults --dotenv .env --host 127.0.0.1 --port 3001",
+    "build": "nuxt build --dotenv env.defaults --dotenv .env",
+    "preview": "nuxt preview --dotenv env.defaults $(if [ -f .env ]; then printf '%s' '--dotenv=.env'; fi)"
   },
   "dependencies": {
     "@nuxt/ui": "4.12.0",
