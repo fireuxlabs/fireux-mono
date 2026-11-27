@@ -1,6 +1,6 @@
 # Holzworm visual asset record
 
-Ownership: Holzworm tenant presentation assets. Every catalogue image is an
+Ownership: Holzworm App presentation assets. Every catalogue image is an
 original concept image created for this project with OpenAI built-in image
 generation on 2026-07-30. No third-party image, logo, product design, readable
 text, or scannable QR code was used as a source or included in the final image.
@@ -94,5 +94,5 @@ primary request used with that shared prompt.
 | `karten-set-studio`         | `products/karten-set-studio.jpg`         | Single dark-walnut business card partly visible from a handmade natural-paper sleeve, original concentric woodcut design.         | Built-in ImageGen original PNG master; JPEG derivative, 1254 × 1254 px. | JPEG quality 82, lazy loaded in catalogue. |
 | `kontaktkarte-qr`           | `products/kontaktkarte-qr.jpg`           | Single thin walnut contact card with a precisely recessed but completely empty square reserved for a QR code.                     | Built-in ImageGen original PNG master; JPEG derivative, 1254 × 1254 px. | JPEG quality 82, lazy loaded in catalogue. |
 
-The PNG masters remain in the Codex-generated-images workspace. The tenant
+The PNG masters remain in the Codex-generated-images workspace. The App
 references only the optimised JPEG derivatives above.

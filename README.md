@@ -9,8 +9,8 @@ See the [architecture map](docs/concepts/fireux-mono.md),
 
 ## Core
 
-The native Core reset is active in Blank and Misebox. Core provides public
-App and Ecosystem reads through Firebase Admin and protected User and AppUser
+The native Core reset is active in Blank, Misebox and Holzworm. Core provides
+public App and Ecosystem reads through Firebase Admin and protected User and AppUser
 operations. Start with the [FireUX Canon](docs/concepts/fireux.md) and the
 [development checkpoint](docs/handoffs/2026-11-26-native-core-checkpoint.md)
 for reset work. The package and App listings below also include historical
@@ -87,7 +87,7 @@ Concrete Apps, the reusable starter, and local test harnesses.
 | `friiites`                | Friiites brand, locations, and Menu.                               | [Directory](projects/misebox/friiites/)                 |
 | `go-qr-app`               | Shareable QR pages for documents and URLs.                         | [Directory](projects/fireux/go-qr/)                     |
 | `granite-app`             | Property portfolio operations for landlords.                       | [Directory](projects/granite/granite-app/)              |
-| `holzworm-app`            | Bern laser engraving and wooden products.                          | [Directory](projects/fireux/holzworm/)                  |
+| `holzworm-app`            | Bern laser engraving and wooden products.                          | [README](projects/fireux/holzworm/README.md)                  |
 | `ignition-menu-demo`      | Menu browsing App for the assisted Ignition demo.                  | [Directory](projects/fireux/ignition-menu-demo/)        |
 | `interlaken-bike-tours`   | Private guided bike tours around Interlaken.                       | [README](projects/slap/interlaken-bike-tours/README.md) |
 | `interlaken-essen`        | Local food discovery and marketplace.                              | [Directory](projects/misebox/interlaken-essen/)         |

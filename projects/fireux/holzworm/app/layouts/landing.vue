@@ -1,15 +1,30 @@
 <template>
   <div class="holzworm-layout">
     <header class="holzworm-layout__header">
-      <NuxtLink to="/" aria-label="Holzworm Startseite"
-        >HOLZWORM <span>· Bern</span></NuxtLink
-      >
+      <NuxtLink to="/" :aria-label="app ? `${app.name} Startseite` : 'Startseite'">
+        {{ app?.name ?? 'Startseite' }} <span>· Bern</span>
+      </NuxtLink>
       <a href="#katalog">Katalog</a>
       <a href="#anfrage">Anfrage</a>
     </header>
     <UMain><slot /></UMain>
   </div>
 </template>
+
+<script setup lang="ts">
+const { data: app } = await useFetch('/api/app', {
+  key: 'app-self',
+  retry: 0,
+})
+
+const pageTitle = 'Lasergravur aus Holz in Bern'
+
+useSeoMeta({
+  title: () => app.value ? `${app.value.name} | ${pageTitle}` : pageTitle,
+  description: '20 Produktentwürfe für Lasergravur aus Holz in Bern.',
+  ogImage: '/img/app/holzworm/holzworm-atelier-hero.jpg',
+})
+</script>
 
 <style>
 .holzworm-layout {

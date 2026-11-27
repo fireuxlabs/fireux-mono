@@ -31,7 +31,8 @@ CSS entry, and declares `runtimeConfig.public.fireux.appId`. A deployment
 with Ecosystem membership supplies its trusted private
 `runtimeConfig.fireux.ecosystemId`. The consuming App owns its root and page
 composition. See [Blank](../../../projects/fireux/fireux-blank/nuxt.config.ts)
-and [Misebox](../../../projects/misebox/misebox-app/nuxt.config.ts).
+[Misebox](../../../projects/misebox/misebox-app/nuxt.config.ts) and
+[Holzworm](../../../projects/fireux/holzworm/nuxt.config.ts).
 
 The Core layer declares its runtime keys and fail-closed defaults. Supply
 connection values through Nuxt's environment overrides:
@@ -46,7 +47,7 @@ connection values through Nuxt's environment overrides:
 | `NUXT_PUBLIC_FIREBASE_AUTH_API_KEY`, `NUXT_PUBLIC_FIREBASE_AUTH_AUTH_DOMAIN`, `NUXT_PUBLIC_FIREBASE_AUTH_PROJECT_ID` | Misebox browser Firebase Web SDK settings. Admin credentials stay private. |
 | `NUXT_PUBLIC_FIREBASE_AUTH_EMULATOR_URL` | Misebox browser Auth emulator URL for a matching local demo setup. |
 
-Blank and Misebox package scripts load their App-owned `env.defaults`
+Blank, Misebox and Holzworm package scripts load their App-owned `env.defaults`
 through native Nuxt dotenv flags. Those tracked files contain the expected
 demo project and, for Misebox, its public Firebase Web SDK registration.
 An optional untracked App `.env` overrides those defaults. The process

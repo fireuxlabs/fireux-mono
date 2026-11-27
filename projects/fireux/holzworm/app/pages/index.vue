@@ -9,7 +9,7 @@
       />
       <UContainer class="holzworm-masthead__inner">
         <div class="holzworm-masthead__copy">
-          <p class="holzworm-eyebrow">Holzworm · Bern</p>
+          <p class="holzworm-eyebrow">Bern</p>
           <h1 id="holzworm-title">Lasergravur auf Holz.</h1>
           <p>20 Entwürfe, Einzelstücke und Kleinserien.</p>
           <UButton to="#katalog" size="lg" color="primary"
@@ -183,17 +183,7 @@ import {
   type HolzwormCategory,
 } from '../content/catalogue'
 
-definePageMeta({
-  layout: 'landing',
-  nav: {
-    key: 'home',
-    label: 'Start',
-    icon: 'i-lucide-home',
-    desktop: true,
-    mobile: true,
-    menus: ['landing'],
-  },
-})
+definePageMeta({ layout: 'landing' })
 
 const activeCategory = ref<HolzwormCategory | 'Alle'>('Alle')
 
@@ -213,12 +203,6 @@ const filteredProducts = computed(() =>
         (product) => product.category === activeCategory.value
       )
 )
-
-useSeoMeta({
-  title: 'Holzworm | Lasergravur aus Holz in Bern',
-  description: 'Holzworm: 20 Produktentwürfe für Lasergravur aus Holz in Bern.',
-  ogImage: '/img/app/holzworm/holzworm-atelier-hero.jpg',
-})
 </script>
 
 <style scoped>

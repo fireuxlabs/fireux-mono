@@ -174,3 +174,28 @@ is explicitly disallowed. The locked dependency graph stays the same.
 Blank passed frozen installation, its standard pnpm dev and preview commands,
 type checking and production build. The isolated dev and preview servers
 rendered the configured App name in the SSR heading and Detail.
+
+## Holzworm native migration pilot
+
+[Holzworm](../../projects/fireux/holzworm/README.md) is the first existing
+standalone App to adopt the native layer. It explicitly declares `holzworm`
+and the private `fireux` deployment scope. The deployment supplies the named
+`holzworm` database through the environment. The historical source records
+these identifiers and the standalone classification. Disposable fixtures
+proved the combination locally. Live App identity, membership and binding
+remain unverified, including the legacy Firebase release scripts.
+
+The App retains its catalogue, landing layout, product images, theme and
+informational enquiry section. The layout uses one native SSR `/api/app`
+result for the name in navigation and the document title. The product
+heading remains local. An unavailable App record leaves the catalogue
+accessible with a generic home label. Native Nuxt and Nuxt UI handle the
+root and error page. Historical product literature remains in the App
+README. No shared capability or data migration was required.
+
+Frozen install, native Nuxt preparation, type checking and production build
+passed. Preview verified exact named database selection, one self document
+read, public field filtering, bounded peer scope and safe fallback.
+Chrome at 390 px and 1440 px verified hydration without duplicate App reads,
+catalogue imagery and filters, product details, and hash navigation to
+enquiry guidance. The enquiry section has no form or submission action.
