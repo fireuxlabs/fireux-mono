@@ -164,3 +164,13 @@ exercised Misebox's Google-provider emulator popup, restored the same
 emulator UID after refresh, and cleared it on sign-out. Both production
 builds rejected the local live-read opt-in and development-only write routes.
 This pass used no real Google account or live Firestore data.
+
+## Blank frozen installation
+
+Blank is an independent pnpm workspace and has its own exact-version build
+script policy. esbuild prepares and validates its platform binary, and
+vue-demi selects its Vue 3 adapter. protobufjs's warning-only lifecycle script
+is explicitly disallowed. The locked dependency graph stays the same.
+Blank passed frozen installation, its standard pnpm dev and preview commands,
+type checking and production build. The isolated dev and preview servers
+rendered the configured App name in the SSR heading and Detail.

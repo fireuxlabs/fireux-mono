@@ -1,3 +1,9 @@
+# Blank is an independent workspace with its own lifecycle-script policy.
+allowBuilds:
+  esbuild@0.28.2: true
+  protobufjs@7.6.6: false
+  vue-demi@0.14.10: true
+
 minimumReleaseAgeExclude:
   - '@nuxt/kit@4.7.0'
   - '@nuxt/nitro-server@4.7.0'
