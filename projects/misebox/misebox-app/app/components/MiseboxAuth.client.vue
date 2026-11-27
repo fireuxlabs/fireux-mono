@@ -209,7 +209,7 @@ onUnmounted(() => {
 
 async function createProfile() {
   const current = user.value
-  if (!canProvision || !current || profile.value !== null || creating.value ||
+  if (!canProvision.value || !current || profile.value !== null || creating.value ||
     !acceptedTerms.value || !acknowledgedPrivacy.value) return
 
   const controller = new AbortController()
