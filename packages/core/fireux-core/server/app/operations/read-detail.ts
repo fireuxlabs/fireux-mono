@@ -1,7 +1,7 @@
 import type { Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 import { isFirestoreDocumentId } from '../../utils/firestore-document-id'
-import { readAppDocument } from '../read-app-document'
+import { readAppDocument } from './read-app-document'
 
 export async function readAppDetail(db: Firestore, ecosystemId: string | undefined, id: unknown) {
   const appId = typeof id === 'string' ? id.trim() : ''

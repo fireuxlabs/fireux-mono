@@ -12,7 +12,7 @@
 </template>
 
 <script setup lang="ts">
-import AppDetailCard from './Detail/Card.vue'
+import AppDetailCard from './DetailCard.vue'
 
 const source = import.meta.dev ? useState<string | null>('app-detail-source', () => null) : undefined
 const { data, status, error } = await useFetch(

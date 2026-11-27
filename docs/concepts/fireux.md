@@ -86,9 +86,24 @@ relative imports within a package. Reserve explicit package exports for
 deliberate cross-package contracts. A component can participate in a Nuxt layer
 without its own package export.
 
-In Core, `app/` owns Vue presentation and
-acquisition sections, `shared/` owns entity contracts, and `server/` owns
-trusted operations and running-App Firebase connection code. Consuming Apps
-own configuration and page composition. Domain access remains with the
-owning domain. Preserve explicit public projections and exact server-side
-authority checks.
+In Core, organize source by runtime, then entity, then responsibility.
+Nuxt and Nitro discovery directories take precedence over that order.
+
+- `app/components/<Entity>/` owns Vue presentation and acquisition.
+  Use `app/composables/` when a reusable composable needs native discovery.
+- `server/<entity>/operations/` owns entity operations. Use a file per
+  operation with a descriptive name. Keep HTTP handlers under `server/api/`
+  and shared server infrastructure under `server/utils/`. Keep stored
+  models used only by the server under `server/<entity>/models/`.
+- `shared/<entity>/models/` owns runtime-neutral models used by both the
+  Vue app and Nitro. Keep
+  cross-entity contracts under `shared/contracts/`. Use top-level
+  `shared/utils/` or `shared/types/` for contracts that need native
+  layer discovery. Use relative imports for implementation files.
+
+Create a directory when a real responsibility needs it. Core exposes
+`fireux-core/layer` as its sole package entry. The layer provides discovered
+components, shared imports, and typed HTTP routes. Consuming Apps own
+configuration and page composition. Domain access remains with the owning
+domain. Preserve explicit public projections and exact server-side authority
+checks.

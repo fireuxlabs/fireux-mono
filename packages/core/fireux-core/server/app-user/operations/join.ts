@@ -1,7 +1,7 @@
 import { FieldValue, type Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import type { AppUser } from '../../../shared/app-user/app-user.model'
-import { projectAppUser } from '../detail/read'
+import type { AppUser } from '../../../shared/app-user/models/app-user.model'
+import { projectAppUser } from './read-detail'
 
 export async function joinApp(db: Firestore, appId: string, ecosystemId: string, uid: string) {
   const app = db.collection('apps').doc(appId)

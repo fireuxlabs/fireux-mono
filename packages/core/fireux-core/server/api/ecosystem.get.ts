@@ -1,5 +1,5 @@
 import { defineEventHandler, setResponseHeader } from 'h3'
-import { readEcosystemDetail } from '../ecosystem/detail/read'
+import { readEcosystemDetail } from '../ecosystem/operations/read-detail'
 import { getRuntimeFirebase } from '../utils/firebase-admin'
 
 export default defineEventHandler(event => {

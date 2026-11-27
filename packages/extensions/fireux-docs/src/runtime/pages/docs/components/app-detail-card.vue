@@ -9,6 +9,7 @@
       <h2>Usage</h2>
       <pre><code>{{ example }}</code></pre>
       <p>
+        Use this component in an App that extends fireux-core/layer.
         Pass an App with its document ID and name.
         Tagline, description, role, status, media and social_links are optional.
         The caller acquires the record. The card selects the media and links it renders.
@@ -18,8 +19,6 @@
 </template>
 
 <script setup lang="ts">
-import AppDetailCard from 'fireux-core/app/detail-card'
-
 definePageMeta({ layout: 'docs', title: 'App detail card' })
 
 const app = {
@@ -32,9 +31,5 @@ const app = {
   social_links: { website: 'https://example.com/' },
 } as const
 
-const example = [
-  "import AppDetailCard from 'fireux-core/app/detail-card'",
-  '',
-  '<AppDetailCard :app="app" />',
-].join('\n')
+const example = '<AppDetailCard :app="app" />'
 </script>

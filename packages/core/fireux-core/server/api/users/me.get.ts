@@ -1,5 +1,5 @@
 import { defineEventHandler, setResponseHeader } from 'h3'
-import { readUserDetail } from '../../user/detail/read'
+import { readUserDetail } from '../../user/operations/read-detail'
 import { requireFirebaseUser } from '../../utils/require-firebase-user'
 
 export default defineEventHandler(async (event) => {

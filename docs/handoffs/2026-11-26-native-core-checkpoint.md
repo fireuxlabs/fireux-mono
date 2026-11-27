@@ -31,7 +31,7 @@ Versions and ranges below are direct manifest declarations.
 | --- | --- |
 | Misebox | `@nuxt/ui` 4.12.0, Nuxt 4.6.1, Vue 3.5.43, Vue Router 5.4.0, Tailwind 4.3.3, Firebase JS 11.10.0 for Auth, Firebase Admin ^12.7.0, h3 ^1.15.4, `fireux-core` workspace link. |
 | Blank | `@nuxt/ui` 4.13.1, Nuxt 4.7.0, Vue 3.5.46, Vue Router 5.5.1, Tailwind 4.3.5, Firebase Admin 12.7.0, h3 1.15.11, local Core link, separate lockfile and TypeScript tooling. |
-| Core | Direct dependencies: Firebase Admin ^12.7.0 and h3 ^1.15.4. Nuxt, Nuxt UI and Vue are peers. Exports: `./layer`, `./app`, `./app/detail-card`, `./server/app/read-app-document`, `./user-consent`. |
+| Core | Direct dependencies: Firebase Admin ^12.7.0 and h3 ^1.15.4. Nuxt, Nuxt UI and Vue are peers. Current package export: `./layer`. |
 
 Both Apps use native `extends: ['fireux-core/layer']` and register
 `@nuxt/ui`. The Core layer registers no Nuxt modules. Both Apps retain
@@ -233,10 +233,30 @@ Nuxt and Nitro discovery within the layer. The platform package library
 derives Core's row from its own dependency manifest. Its redundant Core
 manifest import and the Core metadata export were removed. A focused
 before-and-after check verified the rows and Core selection. The historical
-Docs example retains the Detail card subpath because its actual host fails
-to resolve `fireux-ecosystem/config` before component discovery.
+Docs example retained the Detail card subpath at that checkpoint because
+its host failed to resolve `fireux-ecosystem/config` before component discovery.
 
-The packed Core retains 36 files and five resolving exports. Blank,
+That packed Core contained 36 files and five resolving exports. Blank,
 Misebox and Holzworm passed frozen installs, Nuxt type generation, type
 checks, production builds, and disposable emulator preview checks for
 SSR, hydration, public projections and existing route guards.
+
+
+## Core directory ownership
+
+Core exposes only `fireux-core/layer`. It keeps native component and route
+discovery paths and puts entity operations and models under their owners.
+The stored Ecosystem model lives under `server/ecosystem/models/`. The
+Vue view infers its public data from the Ecosystem API response.
+Misebox uses a native shared import for the existing consent constant.
+The historical Docs example now uses `AppDetailCard` through native
+discovery. Its host still has the earlier configuration blocker. The
+historical Ecosystem, Workspace, and platform App type and server imports
+need separate migration.
+
+Packed Core contains 36 files. Blank, Misebox, and Holzworm passed frozen
+installation, type generation, type checking, and production builds.
+All three retained the same six Core components and nine Core API handlers.
+Disposable emulator dev and preview checks passed for SSR, hydration,
+public projection, bounded peers, and production write guards. Misebox
+passed the browser consent and join flows with the new shared import.

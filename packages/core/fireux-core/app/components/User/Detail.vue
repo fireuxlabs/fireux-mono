@@ -18,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-import type { User } from '../../../shared/user/user.model'
+import type { User } from '../../../shared/user/models/user.model'
 
 defineProps<{
   user: User | null | undefined

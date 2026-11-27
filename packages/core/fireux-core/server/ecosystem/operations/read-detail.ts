@@ -1,6 +1,6 @@
 import type { Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import type { Ecosystem } from '../../../shared/ecosystem/ecosystem.model'
+import type { Ecosystem } from '../models/ecosystem.model'
 import { isFirestoreDocumentId } from '../../utils/firestore-document-id'
 
 type PublicEcosystem = Pick<Ecosystem,

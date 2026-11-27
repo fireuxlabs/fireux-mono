@@ -1,6 +1,6 @@
 import type { Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import { APP_USER_ROLES, APP_USER_SUBSCRIPTIONS } from '../../../shared/app-user/app-user.model'
+import { APP_USER_ROLES, APP_USER_SUBSCRIPTIONS } from '../../../shared/app-user/models/app-user.model'
 
 export async function readAppUserDetail(db: Firestore, appId: string, uid: string) {
   const snapshot = await db.collection('apps').doc(appId).collection('users').doc(uid).get()

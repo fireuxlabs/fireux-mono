@@ -1,4 +1,4 @@
-import type { FireuxStamps } from '../fireux-stamps'
+import type { FireuxStamps } from '../../contracts/fireux-stamps'
 
 export const APP_ROLES = ['global', 'tenant', 'standalone'] as const
 export type AppRole = (typeof APP_ROLES)[number]

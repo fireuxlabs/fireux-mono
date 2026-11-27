@@ -1,5 +1,5 @@
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
-import { joinApp } from '../../../app-user/join/create'
+import { joinApp } from '../../../app-user/operations/join'
 import { isFirestoreDocumentId } from '../../../utils/firestore-document-id'
 import { requireFirebaseUser } from '../../../utils/require-firebase-user'
 

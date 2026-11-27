@@ -1,5 +1,5 @@
 import { createError, defineEventHandler, getQuery, setResponseHeader } from 'h3'
-import { readAppCollection } from '../../app/collection/read'
+import { readAppCollection } from '../../app/operations/read-collection'
 import { getRuntimeFirebase } from '../../utils/firebase-admin'
 
 export default defineEventHandler(event => {

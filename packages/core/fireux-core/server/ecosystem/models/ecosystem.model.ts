@@ -1,4 +1,4 @@
-import type { FireuxStamps } from '../fireux-stamps'
+import type { FireuxStamps } from '../../../shared/contracts/fireux-stamps'
 
 export const ECOSYSTEM_STATUSES = ['active', 'inactive'] as const
 export type EcosystemStatus = (typeof ECOSYSTEM_STATUSES)[number]

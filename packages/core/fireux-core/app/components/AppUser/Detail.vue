@@ -16,7 +16,7 @@
 </template>
 
 <script setup lang="ts">
-import type { AppUser } from '../../../shared/app-user/app-user.model'
+import type { AppUser } from '../../../shared/app-user/models/app-user.model'
 
 defineProps<{
   membership: Pick<AppUser, 'role' | 'subscription'> | null | undefined

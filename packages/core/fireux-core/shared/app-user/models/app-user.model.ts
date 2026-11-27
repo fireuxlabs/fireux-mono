@@ -1,4 +1,4 @@
-import type { FirebaseTimestamp } from '../fireux-stamps'
+import type { FirebaseTimestamp } from '../../contracts/fireux-stamps'
 
 export const APP_USER_ROLES = ['user', 'admin', 'dev'] as const
 

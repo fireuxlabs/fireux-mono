@@ -1,4 +1,4 @@
-import type { FireuxStamps } from '../fireux-stamps'
+import type { FireuxStamps } from '../../contracts/fireux-stamps'
 
 /** Public identity projection; its id comes from the document path. */
 export type User = {

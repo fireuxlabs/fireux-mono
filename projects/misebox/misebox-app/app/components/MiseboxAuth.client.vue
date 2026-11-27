@@ -61,7 +61,7 @@
 </template>
 
 <script setup lang="ts">
-import { USER_CREATION_CONSENT } from 'fireux-core/user-consent'
+import { USER_CREATION_CONSENT } from '#imports'
 import { getApps, initializeApp } from 'firebase/app'
 import {
   connectAuthEmulator,

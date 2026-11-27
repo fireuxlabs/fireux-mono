@@ -1,7 +1,7 @@
 import { FieldValue, type Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import { USER_CREATION_CONSENT } from '../../../shared/user/user-consent'
-import type { User } from '../../../shared/user/user.model'
+import { USER_CREATION_CONSENT } from '../../../shared/utils/user-creation-consent'
+import type { User } from '../../../shared/user/models/user.model'
 
 export async function provisionUser(db: Firestore, uid: string, input: unknown): Promise<User> {
   const { handle, display_name, terms_version, privacy_version } =

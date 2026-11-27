@@ -24,7 +24,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { App } from '../../../../shared/app/app.model'
+import type { App } from '../../../shared/app/models/app.model'
 
 const { app } = defineProps<{
   app: Pick<App, 'id' | 'name'> &

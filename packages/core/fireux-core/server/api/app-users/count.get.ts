@@ -1,5 +1,5 @@
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
-import { readAppMembershipCount } from '../../app-user/admin/count'
+import { readAppMembershipCount } from '../../app-user/operations/count-memberships'
 import { isFirestoreDocumentId } from '../../utils/firestore-document-id'
 import { requireFirebaseUser } from '../../utils/require-firebase-user'
 

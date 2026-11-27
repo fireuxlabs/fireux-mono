@@ -1,5 +1,5 @@
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
-import { readAppUserDetail } from '../../app-user/detail/read'
+import { readAppUserDetail } from '../../app-user/operations/read-detail'
 import { isFirestoreDocumentId } from '../../utils/firestore-document-id'
 import { requireFirebaseUser } from '../../utils/require-firebase-user'
 
