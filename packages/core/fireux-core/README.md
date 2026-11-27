@@ -1,6 +1,10 @@
 # fireux-core
 
-Core is a native Nuxt layer. `GET /api/app` selects the running App from
+Core is a native Nuxt layer rooted at this package. Its `nuxt.config.ts`,
+`app/`, `server/`, and `shared/` use Nuxt's default discovery. Apps extend
+the configuration through the `fireux-core/layer` package export.
+
+`GET /api/app` selects the running App from
 server runtime config and performs an exact `apps/{appId}` read. A caller
 cannot select another ID or Firebase target. The record must be active and
 valid. A configured private Ecosystem scope must match the stored
@@ -14,12 +18,12 @@ records. The server supplies the Ecosystem ID. A future
 `GET /api/ecosystems/:id` would be a caller-selected entity lookup, like
 `GET /api/apps/:id`, and would need its own lookup and scope requirements.
 
-- [Layer entry](src/nuxt.config.ts) declares runtime configuration defaults.
-- [App Detail](src/app/components/App/Detail.vue) owns one keyed Nuxt SSR
+- [Layer entry](nuxt.config.ts) declares runtime configuration defaults.
+- [App Detail](app/components/App/Detail.vue) owns one keyed Nuxt SSR
   fetch of the self endpoint. Its heading slot and Detail card use the same
   projected App. The Detail card also accepts App fields directly.
-- [Shared entity contracts](src/shared/) define the canonical App and Ecosystem models and their stamps.
-- [Trusted server code](src/server/) uses native Firebase Admin and returns
+- [Shared entity contracts](shared/) define the canonical App and Ecosystem models and their stamps.
+- [Trusted server code](server/) uses native Firebase Admin and returns
   explicitly selected public fields from eligible active records.
 - The [package manifest](package.json) lists the supported imports and dependencies.
 
@@ -103,10 +107,8 @@ authority.
 
 ## Verification
 
-Blank and Misebox passed Nuxt preparation, typechecking, production builds,
-and emulator-backed HTTP, SSR, hydration, and pagination checks with the
-installed dependencies.
-
-Fresh frozen installation remains outstanding. pnpm could not reach the npm
-registry during its supply-chain policy check. Deployment verification and
-migration of downstream consumers of the retired Core imports remain outstanding.
+Blank, Misebox and Holzworm passed frozen installation, Nuxt preparation,
+type checking and production builds after the layer relocation. The
+[development checkpoint](../../../docs/handoffs/2026-11-26-native-core-checkpoint.md#package-root-core-layer)
+records package, route and runtime verification. Live deployment verification
+and migration of downstream consumers of retired Core imports remain open.

@@ -78,7 +78,9 @@ across its presentation. Add no replacement configuration or state framework.
 
 ## Active spine
 
-Core is a native Nuxt layer. In Core, `app/` owns Vue presentation and
+FireUX layers use native Nuxt discovery. Core's package root is its layer
+root, with `nuxt.config.ts` beside `app/`, `server/`, and `shared/`. Apps
+explicitly extend `fireux-core/layer`. In Core, `app/` owns Vue presentation and
 acquisition sections, `shared/` owns entity contracts, and `server/` owns
 trusted operations and running-App Firebase connection code. Consuming Apps
 own configuration and page composition. Domain access remains with the

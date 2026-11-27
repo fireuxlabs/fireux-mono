@@ -61,18 +61,18 @@ package and project lanes.
   supply the expected demo projects and Misebox's public browser registration.
   Package scripts use native Nuxt dotenv flags. Optional local `.env` values
   override tracked defaults, and process environment takes precedence.
-  [Core layer defaults](../../packages/core/fireux-core/src/nuxt.config.ts)
+  [Core layer defaults](../../packages/core/fireux-core/nuxt.config.ts)
   retain the runtime keys and fail-closed values.
-- [Core Firebase Admin](../../packages/core/fireux-core/src/server/utils/firebase-admin.ts)
+- [Core Firebase Admin](../../packages/core/fireux-core/server/utils/firebase-admin.ts)
   validates private project and database settings, reuses a named Admin App
   and selects the configured database. It accepts a matching demo project with
   a loopback emulator, or a live project in Nuxt development with ADC and
-  explicit opt-in. The [server Auth guard](../../packages/core/fireux-core/src/server/utils/require-firebase-user.ts)
+  explicit opt-in. The [server Auth guard](../../packages/core/fireux-core/server/utils/require-firebase-user.ts)
   verifies bearer tokens against that Admin App with revocation checks.
   [Misebox browser Auth](../../projects/misebox/misebox-app/app/components/MiseboxAuth.client.vue)
   initializes Firebase JS on the client for Google sign-in.
-- [App Detail](../../packages/core/fireux-core/src/app/components/App/Detail.vue)
-  owns the keyed SSR fetch of [the running App](../../packages/core/fireux-core/src/server/api/app.get.ts).
+- [App Detail](../../packages/core/fireux-core/app/components/App/Detail.vue)
+  owns the keyed SSR fetch of [the running App](../../packages/core/fireux-core/server/api/app.get.ts).
   The deployment App ID and private Firebase target select an exact record.
   Blank and Misebox render the page heading and card from that one result.
   Misebox's [development inspector](../../projects/misebox/misebox-app/app/dev/AppJsonInspection.vue)
@@ -120,8 +120,8 @@ are invalid. Missing or invalid deployment identity fails closed. Invalid,
 inactive, missing and scope-mismatched records use the existing unavailable
 state. The successful API response retains `Cache-Control: no-store`.
 
-The [peer detail route](../../packages/core/fireux-core/src/server/api/apps/%5Bid%5D.get.ts),
-[collection](../../packages/core/fireux-core/src/server/api/apps/index.get.ts)
+The [peer detail route](../../packages/core/fireux-core/server/api/apps/%5Bid%5D.get.ts),
+[collection](../../packages/core/fireux-core/server/api/apps/index.get.ts)
 and protected identity and membership operations retain their existing
 checks. The collection may still return self before the grid filters it.
 That pagination policy, additional metadata consumers, and all deployment
@@ -147,6 +147,31 @@ work are outside this slice.
 Live deployment, fresh frozen installation, Firefox form verification, and
 downstream migration remain outstanding. All fixture changes were confined
 to disposable emulator data. No live records were inspected or changed.
+
+## Package-root Core layer
+
+The [Core package root](../../packages/core/fireux-core/README.md) is the
+native layer root. Its configuration and the three sibling trees moved
+together. The `fireux-core/layer` entry and other public import names still
+resolve through the [package manifest](../../packages/core/fireux-core/package.json).
+
+All 34 relocated files match their previous contents byte for byte. The
+packed Core contains 36 files and all six export targets. Nuxt Kit resolves
+the unpacked package through `fireux-core/layer`. Blank, Misebox and
+Holzworm passed frozen installation, Nuxt preparation, type checking and
+production builds. Each generated six Core components and the same nine
+typed Core API handlers. Their browser bundles contained no Firebase Admin
+or server connection code.
+
+Their standard dev and preview commands passed local emulator-backed SSR,
+self-acquisition, Ecosystem reads, bounded peer pagination and projection
+checks. Chrome hydrated each preview without a duplicate browser self read.
+Misebox development passed the Google-provider Auth emulator popup, UID
+restoration and sign-out, and the API checks passed protected User
+provisioning, AppUser join and the role-gated count. All three previews
+rejected the development-only writes. These checks used disposable
+emulators. Live deployment and historical release tooling remain unverified
+for this relocation.
 
 ## Native App configuration verification
 
