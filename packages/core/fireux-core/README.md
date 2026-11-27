@@ -26,6 +26,9 @@ records. The server supplies the Ecosystem ID. A future
 - [Trusted server code](server/) uses native Firebase Admin and returns
   explicitly selected public fields from eligible active records.
 - The [package manifest](package.json) lists the supported imports and dependencies.
+  Nuxt and Nitro discover the layer's conventional directories directly.
+  Explicit exports serve cross-package contracts. The Detail card subpath
+  still serves the historical Docs example pending verification in its host.
 
 ## Native App configuration
 

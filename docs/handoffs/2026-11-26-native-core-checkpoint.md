@@ -31,7 +31,7 @@ Versions and ranges below are direct manifest declarations.
 | --- | --- |
 | Misebox | `@nuxt/ui` 4.12.0, Nuxt 4.6.1, Vue 3.5.43, Vue Router 5.4.0, Tailwind 4.3.3, Firebase JS 11.10.0 for Auth, Firebase Admin ^12.7.0, h3 ^1.15.4, `fireux-core` workspace link. |
 | Blank | `@nuxt/ui` 4.13.1, Nuxt 4.7.0, Vue 3.5.46, Vue Router 5.5.1, Tailwind 4.3.5, Firebase Admin 12.7.0, h3 1.15.11, local Core link, separate lockfile and TypeScript tooling. |
-| Core | Direct dependencies: Firebase Admin ^12.7.0 and h3 ^1.15.4. Nuxt, Nuxt UI and Vue are peers. Exports: `./layer`, `./app`, `./app/detail-card`, `./server/app/read-app-document`, `./user-consent`, and `./package.json`. |
+| Core | Direct dependencies: Firebase Admin ^12.7.0 and h3 ^1.15.4. Nuxt, Nuxt UI and Vue are peers. Exports: `./layer`, `./app`, `./app/detail-card`, `./server/app/read-app-document`, `./user-consent`. |
 
 Both Apps use native `extends: ['fireux-core/layer']` and register
 `@nuxt/ui`. The Core layer registers no Nuxt modules. Both Apps retain
@@ -224,3 +224,19 @@ read, public field filtering, bounded peer scope and safe fallback.
 Chrome at 390 px and 1440 px verified hydration without duplicate App reads,
 catalogue imagery and filters, product details, and hash navigation to
 enquiry guidance. The enquiry section has no form or submission action.
+
+
+## Package export cleanup
+
+Core reserves package exports for cross-package contracts and uses native
+Nuxt and Nitro discovery within the layer. The platform package library
+derives Core's row from its own dependency manifest. Its redundant Core
+manifest import and the Core metadata export were removed. A focused
+before-and-after check verified the rows and Core selection. The historical
+Docs example retains the Detail card subpath because its actual host fails
+to resolve `fireux-ecosystem/config` before component discovery.
+
+The packed Core retains 36 files and five resolving exports. Blank,
+Misebox and Holzworm passed frozen installs, Nuxt type generation, type
+checks, production builds, and disposable emulator preview checks for
+SSR, hydration, public projections and existing route guards.

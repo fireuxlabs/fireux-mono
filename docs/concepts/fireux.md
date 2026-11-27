@@ -80,7 +80,13 @@ across its presentation. Add no replacement configuration or state framework.
 
 FireUX layers use native Nuxt discovery. Core's package root is its layer
 root, with `nuxt.config.ts` beside `app/`, `server/`, and `shared/`. Apps
-explicitly extend `fireux-core/layer`. In Core, `app/` owns Vue presentation and
+explicitly extend `fireux-core/layer`. Use native Nuxt and Nitro discovery for
+components, composables, routes, and supported server utilities. Use native or
+relative imports within a package. Reserve explicit package exports for
+deliberate cross-package contracts. A component can participate in a Nuxt layer
+without its own package export.
+
+In Core, `app/` owns Vue presentation and
 acquisition sections, `shared/` owns entity contracts, and `server/` owns
 trusted operations and running-App Firebase connection code. Consuming Apps
 own configuration and page composition. Domain access remains with the

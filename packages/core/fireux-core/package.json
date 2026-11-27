@@ -8,8 +8,7 @@
     "./app": "./shared/app/app.model.ts",
     "./user-consent": "./shared/user/user-consent.ts",
     "./app/detail-card": "./app/components/App/Detail/Card.vue",
-    "./server/app/read-app-document": "./server/app/read-app-document.ts",
-    "./package.json": "./package.json"
+    "./server/app/read-app-document": "./server/app/read-app-document.ts"
   },
   "files": [
     "nuxt.config.ts",
