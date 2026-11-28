@@ -53,39 +53,43 @@ take precedence over entity grouping.
 | Runtime | Ownership and discovery |
 | --- | --- |
 | `app/` | Vue presentation and acquisition. Nuxt discovers `components/<Entity>/` and top-level `composables/`. |
-| `server/` | Use `<entity>/operations/` for trusted entity work and `<entity>/models/` for server-only models. Nitro discovers HTTP handlers in `api/` and server utilities in `utils/`. |
+| `server/` | Group code by entity and use filenames to identify responsibility. `<entity>.model.ts` defines persisted data, `read.ts` acquires, validates and projects it, and `create.ts` owns entity creation where supported. Nitro discovers HTTP handlers in `api/`. Shared server infrastructure lives in `utils/`. |
 | `shared/` | Use `<entity>/models/` for models used by Vue and Nitro, and `contracts/` for cross-entity contracts. Use top-level `utils/` or `types/` for deliberately discovered shared imports. |
 
 Use relative imports for Core implementation files. In an extending App, use
 discovered components by name or import them from `#components`. Import
 discovered shared values through `#imports` and consume server behavior through
-typed HTTP routes. Create directories as responsibilities arise.
+typed HTTP routes. Add entity subdirectories only when they improve navigation.
 
 ## Current capabilities
 
 App and Ecosystem documents have server-owned persistence models. Their
 Firestore document IDs supply their public identities. Both public reads
-serve active records and use explicit projections without audit stamps.
-Consume their typed responses through Nitro. The App Detail card declares its
+serve active records and use explicit projections without audit stamps. App
+reads omit unusable optional text and select only permitted public links and
+media. Consume their typed responses through Nitro. The App Detail card declares its
 display props locally so it can also render independently supplied data.
 App and Ecosystem `Detail` components own their native `useFetch` calls and
 pass the data to their respective `DetailCard` components. The
 `useDataSourceDiagnostics` response hook captures the Firebase source for
 development inspection.
 
-An App can call `provideFirebaseAuthSession` in a client-only parent and
-render `UserDetail` and `AppUserDetail` within that session. Both read
-through protected Nitro endpoints after sign-in. Their cards own entity
-presentation and render when data is available.
+An App can call `provideFirebaseAuth` in a client-only parent and render
+`UserDetail` and `AppUserDetail` within that session. Core owns initialization,
+readiness, authenticated identity, ID tokens and separate sign-in and sign-out
+actions. The consuming App chooses its provider and presents the actions.
+Both Detail components read through protected Nitro endpoints after sign-in.
+AppUser self-read and join use the verified caller and the configured App.
+They require the same active App and deployment scope as public App
+acquisition. An unscoped standalone App can support membership without an
+Ecosystem. Their cards own entity presentation and render when data is available.
 
-User and AppUser have server-owned persistence models with the common
-creation and update stamps. Operations validate stored data and Nitro infers
-responses from their projections. User creation consent versions are shared
-between the browser and server validation.
-
-App and Ecosystem use the same stored creation and update stamp convention.
-App acquisition retains stamp validation. Ecosystem acquisition still
-accepts unstamped records while compatibility with existing data is unknown.
+User and AppUser have server-owned persistence models. Operations validate
+stored data and Nitro infers responses from their projections. Core reads
+ignore historical audit stamps. User provisioning and AppUser joining create
+profile and membership documents without audit stamps. User provisioning
+still records consent versions and server timestamps in a private document.
+The required versions are shared with the browser.
 
 The [server handlers](server/api/) define the route contracts and enforcement.
 User creation and AppUser self-join run only in Nuxt development with matching

@@ -1,9 +1,10 @@
-import { FieldValue, type Firestore, type WithFieldValue } from 'firebase-admin/firestore'
+import type { Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import type { AppUserDocument } from '../models/app-user.model'
-import { projectAppUser } from './read-detail'
+import { matchActiveAppBinding } from '../app/read'
+import type { AppUserDocument } from './app-user.model'
+import { toAppUserResponse } from './read'
 
-export async function joinApp(db: Firestore, appId: string, ecosystemId: string, uid: string) {
+export async function joinApp(db: Firestore, appId: string, ecosystemId: string | undefined, uid: string) {
   const app = db.collection('apps').doc(appId)
   const user = db.collection('users').doc(uid)
   const membership = app.collection('users').doc(uid)
@@ -13,25 +14,19 @@ export async function joinApp(db: Firestore, appId: string, ecosystemId: string,
     if (!appSnapshot || !userSnapshot || !memberSnapshot) {
       throw createError({ statusCode: 503, statusMessage: 'Could not verify App join eligibility' })
     }
-    const appData = appSnapshot.data()
-    if (appData?.status !== 'active' || appData.ecosystem_id !== ecosystemId) {
+    if (!matchActiveAppBinding(appSnapshot.data(), ecosystemId)) {
       throw createError({ statusCode: 404, statusMessage: 'App is unavailable for joining' })
     }
 
     const existing = memberSnapshot.data()
-    if (existing) return projectAppUser(appId, existing)
+    if (existing) return toAppUserResponse(appId, existing)
 
     if (!userSnapshot.exists) {
       throw createError({ statusCode: 403, statusMessage: 'A FireUX User profile is required to join' })
     }
 
-    const ordinaryMembership = { role: 'user', subscription: 'free' } satisfies Pick<AppUserDocument, 'role' | 'subscription'>
-    const stamp = { at: FieldValue.serverTimestamp(), by: uid }
-    transaction.create(membership, {
-      ...ordinaryMembership,
-      created: stamp,
-      updated: stamp,
-    } satisfies WithFieldValue<AppUserDocument>)
+    const ordinaryMembership = { role: 'user', subscription: 'free' } satisfies AppUserDocument
+    transaction.create(membership, ordinaryMembership)
     return { appId, ...ordinaryMembership }
   })
 }

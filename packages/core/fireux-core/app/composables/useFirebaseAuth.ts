@@ -1,5 +1,5 @@
 import type { FirebaseOptions } from 'firebase/app'
-import type { Auth, User } from 'firebase/auth'
+import type { Auth, AuthProvider, User } from 'firebase/auth'
 import type { InjectionKey, Ref, ShallowRef } from 'vue'
 
 type FirebaseAuthSession = {
@@ -8,18 +8,19 @@ type FirebaseAuthSession = {
   busy: Ref<boolean>
   error: Ref<string>
   getIdToken: () => Promise<string>
-  changeSignIn: () => Promise<void>
+  signIn: (provider: AuthProvider) => Promise<void>
+  signOut: () => Promise<void>
 }
 
 const sessionKey: InjectionKey<FirebaseAuthSession> = Symbol(
   'Firebase Auth session'
 )
 
-export function useFirebaseAuthSession() {
+export function useFirebaseAuth() {
   return inject(sessionKey, undefined)
 }
 
-export function provideFirebaseAuthSession(
+export function provideFirebaseAuth(
   {
     emulatorUrl,
     ...firebase
@@ -90,26 +91,35 @@ export function provideFirebaseAuthSession(
     return user.value.getIdToken()
   }
 
-  async function changeSignIn() {
-    if (!auth || !sdk || busy.value) return
+  async function signIn(provider: AuthProvider) {
+    if (!auth || !sdk || !ready.value || busy.value || user.value) return
 
-    const signingOut = user.value !== null
     busy.value = true
     error.value = ''
     try {
-      if (signingOut) await sdk.signOut(auth)
-      else await sdk.signInWithPopup(auth, new sdk.GoogleAuthProvider())
+      await sdk.signInWithPopup(auth, provider)
     } catch {
-      if (!stopped)
-        error.value = signingOut
-          ? 'Could not sign out.'
-          : 'Could not sign in with Google.'
+      if (!stopped) error.value = 'Could not sign in.'
     } finally {
       busy.value = false
     }
   }
 
-  const session = { user, ready, busy, error, getIdToken, changeSignIn }
+  async function signOut() {
+    if (!auth || !sdk || !ready.value || busy.value || !user.value) return
+
+    busy.value = true
+    error.value = ''
+    try {
+      await sdk.signOut(auth)
+    } catch {
+      if (!stopped) error.value = 'Could not sign out.'
+    } finally {
+      busy.value = false
+    }
+  }
+
+  const session = { user, ready, busy, error, getIdToken, signIn, signOut }
   provide(sessionKey, session)
   return session
 }

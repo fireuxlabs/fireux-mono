@@ -20,11 +20,8 @@
           <dd>{{ user.email || 'Unavailable' }}</dd>
         </dl>
       </template>
-      <UButton
-        :label="user ? 'Sign out' : 'Sign in with Google'"
-        :loading="busy"
-        @click="changeSignIn"
-      />
+      <UButton v-if="user" label="Sign out" :loading="busy" @click="signOut" />
+      <UButton v-else label="Sign in with Google" :loading="busy" @click="signInWithGoogle" />
     </template>
   </UCard>
   <UserDetail />
@@ -32,9 +29,15 @@
 </template>
 
 <script setup lang="ts">
+import { GoogleAuthProvider } from 'firebase/auth'
+
 const { firebaseAuth } = useRuntimeConfig().public
-const { user, ready, busy, error, changeSignIn } = provideFirebaseAuthSession(
+const { user, ready, busy, error, signIn, signOut } = provideFirebaseAuth(
   firebaseAuth,
   'misebox-auth'
 )
+
+function signInWithGoogle() {
+  return signIn(new GoogleAuthProvider())
+}
 </script>

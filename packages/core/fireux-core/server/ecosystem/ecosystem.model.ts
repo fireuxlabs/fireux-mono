@@ -1,10 +1,8 @@
-import type { FireuxStamps } from '../../models/fireux-stamps'
-
 export const ECOSYSTEM_STATUSES = ['active', 'inactive'] as const
 export type EcosystemStatus = (typeof ECOSYSTEM_STATUSES)[number]
 
 /** Stored fields at ecosystems/{ecosystemId}. The document path owns the ID. */
-export type EcosystemDocument = FireuxStamps & {
+export type EcosystemDocument = {
   /** Saved AI context; public projections omit this field. */
   context?: string
   /** Optional relationship used by FireUX Project management. */

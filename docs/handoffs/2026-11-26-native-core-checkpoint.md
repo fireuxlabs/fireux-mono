@@ -1,5 +1,99 @@
 # FireUX native Core development checkpoint
 
+## App projection and AppUser authorization
+
+App detail and collection project usable optional text, media and links
+without failing on malformed optional metadata. Unrecognized and private
+fields remain excluded. Document identity, active status, scope, role rules
+and pagination are preserved. AppUser self-read and join share the same
+deployment binding for scoped Apps and unscoped standalone Apps.
+
+Blank, Holzworm and Misebox passed Nuxt preparation, type checks, builds
+and local production-build SSR against emulators. The eight Nitro response
+types remained equivalent, and production builds refused join requests.
+Disposable Firestore and Auth tests passed for optional metadata filtering,
+pagination, scope, scoped and unscoped membership reads and joins, and
+missing, invalid and legacy memberships. The Misebox browser test verified
+session persistence and cancellation of both protected reads during
+sign-out, with no first-account data restored after switching accounts.
+
+Remaining production compatibility work:
+
+- Historical Misebox kitchen access rules depend on membership `created.at`.
+- AppUser still accepts historical `dev` values and grants them no new
+  privileges. Stored usage and any removal policy remain unverified.
+- External deployed usage of the removed AppUser count endpoint remains
+  unverified.
+
+## Creation and browser authentication refinement
+
+Core owns the optional Firebase Auth session and distinct sign-in and
+sign-out actions. Misebox selects Google in the client component and declares
+its Firebase SDK dependency directly. Public Apps keep their existing
+opt-in boundary.
+
+The unused AppUser count handler and operation were retired from the reset.
+Repository callers were absent. External deployed usage remains unverified,
+and no deployment was changed.
+
+A disposable Misebox browser run against Firebase emulators verified Google
+sign-in, session persistence, protected reads, sign-out clearing and
+cancellation, and isolation across accounts. A UserDetail trial using native
+`useFetch` also passed these checks and explicit refresh, but still needed
+identity-aware clearing and request guards. Both protected Detail components
+retain `useAuthenticatedRead`.
+
+Blank, Holzworm and Misebox passed Nuxt preparation, type checks and builds.
+All eight retained Nitro response shapes matched the pre-change baseline.
+A client bundle scan found Firebase Auth popup code only in Misebox.
+
+## Optional historical audit metadata
+
+The four reset Core models have no common audit stamp contract. App detail
+and collection ignore historical stamps and keep them out of responses.
+User provisioning and AppUser self-join omit stamps on new root profile and
+membership documents in the guarded development emulator database. User
+provisioning still records consent versions and server timestamps in the
+private consent document within the same transaction.
+
+The historical [Misebox production Rules](../../packages/ecosystem/fireux-misebox/src/config/firebase/firestore.production.rules)
+use membership `created.at` to tie kitchen access grants to the current
+membership. That release path and its persisted data are outside this change.
+Production adoption of the reset join would need to account for this dependency.
+
+Blank, Holzworm and Misebox passed Nuxt preparation, type checking and builds.
+A disposable Misebox run against loopback Firestore and Auth emulators passed
+SSR, App detail and collection with missing or malformed stamps, projection
+privacy, peer scope, provisioning, private consent timestamps, repeat join
+and the ordinary member count denial. This did not exercise production Rules.
+
+## Core model and operation alignment
+
+The local baseline `7658f52e4` established server-owned document models for
+App, Ecosystem, User and AppUser, with optional browser authentication and
+entity-specific Detail and DetailCard components. The current server layout
+groups files directly under each entity. The model describes persisted data,
+and `read.ts` owns acquisition, validation and projection. App detail and
+collection share those rules in the same file. User provisioning and AppUser
+joining live in their entity's `create.ts` and keep their existing function
+names and routes. Nitro handlers remain in `server/api/` and shared server
+infrastructure stays in `server/utils/`.
+
+Blank, Holzworm and Misebox passed Nuxt preparation, type checking and
+production builds after flattening. All nine Nitro handlers and their
+inferred response shapes match the pre-move baseline in each App. Source
+comparison confirmed that the flattening changed only paths and imports.
+The emulator checks above were run before flattening.
+
+AppUser self-read and join now share the public App binding checks. Both are
+self-only. A new membership requires a User profile, and join still runs
+only in the guarded development provisioning database.
+
+The parked Misebox profile creation and App join UI is recoverable from
+`587bad7c9:projects/misebox/misebox-app/app/components/MiseboxAuth.client.vue`
+with `git show`. That source predates the current Detail composition and
+is a reference for adapting the controls to the current session.
+
 ## Verified repository state
 
 - Repository `fireuxlabs/fireux-mono`, branch `codex/app-architecture-reset`,
@@ -90,7 +184,7 @@ package and project lanes.
 | User | Protected `GET /api/users/me` uses verified UID and allows existing unstamped Users. Live profile display and sign-out clearing were verified. Absence returns 404. |
 | Provisioning | `POST /api/users/me` is guarded to the dedicated emulator target and requires explicit current Terms and Privacy acknowledgement. Emulator HTTP checks verified private consent evidence and the atomic handle reservation. |
 | AppUser and Join | `GET /api/app-users/me` reads the configured App and verified User relationship. `POST /api/app-users/me/join` is emulator-only and explicit. First membership is `user/free`. Existing membership is preserved. |
-| Server authority | `GET /api/app-users/count` admits stored `admin` and `dev` roles. The emulator verified denial for a paid ordinary member and after role removal with the same token. The operation does not grant domain access. |
+| Historical server authority | The now-retired `GET /api/app-users/count` admitted stored `admin` and `dev` roles. The emulator verified denial for a paid ordinary member and after role removal with the same token. The operation does not grant domain access. |
 
 [Live Misebox](http://localhost:3001/) returned 200 for the homepage and public
 reads. Signed-out User, AppUser and count reads returned 401. The previous
@@ -246,7 +340,7 @@ SSR, hydration, public projections and existing route guards.
 
 Core exposes only `fireux-core/layer`. It keeps native component and route
 discovery paths and puts entity operations and models under their owners.
-The stored Ecosystem model lives under `server/ecosystem/models/`. The
+The stored Ecosystem model is `server/ecosystem/ecosystem.model.ts`. The
 Vue view infers its public data from the Ecosystem API response.
 Misebox uses a native shared import for the existing consent constant.
 The historical Docs example now uses `AppDetailCard` through native

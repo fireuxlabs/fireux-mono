@@ -1,10 +1,8 @@
-import type { FireuxStamps } from '../../models/fireux-stamps'
-
 export const APP_ROLES = ['global', 'tenant', 'standalone'] as const
 type AppRole = (typeof APP_ROLES)[number]
 
 /** Stored fields at apps/{appId}. The document path owns the ID. */
-export type AppDocument = FireuxStamps & {
+export type AppDocument = {
   context?: string
   name: string
   short_name?: string

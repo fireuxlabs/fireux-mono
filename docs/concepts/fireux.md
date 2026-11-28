@@ -41,7 +41,9 @@ The App document owns the membership relationship. The concept is
 without membership omits the field. Ecosystem records own their own facts. App lists and counts derive from the App relationship.
 
 Authentication establishes identity and is available to every App role.
-Public functionality can be available without sign-in. User describes the
+Public functionality can be available without sign-in. Core owns the optional
+browser Firebase Auth session and the sign-in and sign-out mechanisms.
+Consuming Apps choose the provider and present those actions. User describes the
 person. AppUser is that person's membership in one App. AppUser role,
 subscription and domain grants each have separate authority. Server operations enforce permissions
 independently of the UI.
@@ -72,11 +74,20 @@ App ID and Firebase target. A deployment with an Ecosystem scope requires a
 matching record. An Ecosystem-free deployment can read its own active,
 valid standalone App with absent membership. Peer acquisition requires its
 own configured Ecosystem scope. Both reads expose explicit public projections.
+App reads omit malformed optional metadata and select only permitted public
+links and media.
+
+AppUser self-read and join use the verified caller and the configured App.
+They apply the same active App, role and deployment scope rules as public
+self-acquisition, including an unscoped standalone App with absent
+membership. New membership creation also requires a User profile.
 
 App, Ecosystem, User and AppUser describe their stored documents in
-server-owned models using the common creation and update stamps. Document
-paths establish identity. Operations own runtime validation and project API
-responses. Nitro infers the response types and audit stamps stay server-side.
+server-owned models. Document paths establish identity. Core has no common
+audit stamp requirement. Historical stamps remain private. Operations own
+runtime validation and project API responses. The entity’s `read.ts` owns
+detail and collection acquisition. Other responsibilities use descriptive
+filenames. Nitro infers the response types.
 Views declare component props where presentation needs a direct input.
 
 Use native Nuxt SSR to acquire the running App once and reuse the result
@@ -109,10 +120,12 @@ Nuxt and Nitro discovery directories take precedence over that order.
 
 - `app/components/<Entity>/` owns Vue presentation and acquisition.
   Use `app/composables/` when a reusable composable needs native discovery.
-- `server/<entity>/operations/` owns entity operations. Use a file per
-  operation with a descriptive name. Keep HTTP handlers under `server/api/`
-  and shared server infrastructure under `server/utils/`. Keep stored
-  models used only by the server under `server/<entity>/models/`.
+- Group server code under `server/<entity>/` and use filenames to identify
+  responsibility. The entity model defines persisted data. `read.ts` owns
+  acquisition, validation and projection. `create.ts` owns creation where
+  supported. Function names describe the entity behavior. Add subdirectories
+  only when they improve navigation. Keep HTTP
+  handlers in `server/api/` and shared server infrastructure in `server/utils/`.
 - `shared/<entity>/models/` owns runtime-neutral models used by both the
   Vue app and Nitro. Keep
   cross-entity contracts under `shared/contracts/`. Use top-level

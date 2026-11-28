@@ -1,6 +1,6 @@
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
-import { joinApp } from '../../../app-user/operations/join'
-import { isFirestoreDocumentId } from '../../../utils/firestore-document-id'
+import { joinApp } from '../../../app-user/create'
+import { isConfiguredAppId } from '../../../app/read'
 import { requireFirebaseUser } from '../../../utils/require-firebase-user'
 
 export default defineEventHandler(async (event) => {
@@ -13,11 +13,10 @@ export default defineEventHandler(async (event) => {
   }
 
   const { uid, db } = await requireFirebaseUser(event)
-  const appId = config.public.fireux.appId.trim()
-  const ecosystemId = config.fireux.ecosystemId.trim()
-  if (!isFirestoreDocumentId(appId) || !ecosystemId) {
-    throw createError({ statusCode: 503, statusMessage: 'App or Ecosystem is not configured' })
+  const appId = config.public.fireux.appId
+  if (!isConfiguredAppId(appId)) {
+    throw createError({ statusCode: 503, statusMessage: 'App is not configured' })
   }
 
-  return joinApp(db, appId, ecosystemId, uid)
+  return joinApp(db, appId, config.fireux.ecosystemId.trim() || undefined, uid)
 })

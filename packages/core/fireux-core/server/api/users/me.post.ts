@@ -1,5 +1,5 @@
 import { createError, defineEventHandler, readBody, setResponseHeader, setResponseStatus } from 'h3'
-import { provisionUser } from '../../user/operations/provision'
+import { provisionUser } from '../../user/create'
 import { requireFirebaseUser } from '../../utils/require-firebase-user'
 
 export default defineEventHandler(async (event) => {

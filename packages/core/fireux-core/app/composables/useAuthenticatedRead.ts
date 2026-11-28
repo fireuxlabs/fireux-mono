@@ -10,14 +10,14 @@ export function useAuthenticatedRead<T>(
   sourceKey: string,
   read: (options: AuthenticatedReadOptions) => Promise<T>
 ) {
-  const session = useFirebaseAuthSession()
+  const session = useFirebaseAuth()
   const captureSource = useDataSourceDiagnostics(sourceKey)
   const source = captureSource ? useState<string | null>(sourceKey) : undefined
   const data = shallowRef<T | null>()
   const failed = ref(false)
 
   watch(
-    () => session?.user.value,
+    () => session?.ready.value ? session.user.value : null,
     async (user, _, onCleanup) => {
       data.value = undefined
       failed.value = false

@@ -1,7 +1,7 @@
 import type { Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import type { EcosystemDocument } from '../models/ecosystem.model'
-import { isFirestoreDocumentId } from '../../utils/firestore-document-id'
+import type { EcosystemDocument } from './ecosystem.model'
+import { isFirestoreDocumentId } from '../utils/firestore-document-id'
 
 function publicUrl(value: unknown): string | undefined {
   if (typeof value !== 'string') return
