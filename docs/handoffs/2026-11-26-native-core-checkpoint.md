@@ -3,7 +3,7 @@
 ## Verified repository state
 
 - Repository `fireuxlabs/fireux-mono`, branch `codex/app-architecture-reset`,
-  worktree `/private/tmp/fireux-app-architecture-reset`.
+  durable worktree `/Users/danielwatson/Developer/FireUX/FireUX-Mono/fireux-app-architecture-reset`.
 - The public self-acquisition slice started from clean documentation
   checkpoint `03e4152b9`. The preceding implementation commit `6f8358709`
   added stored AppUser role authorization for membership reporting.
@@ -260,3 +260,28 @@ All three retained the same six Core components and nine Core API handlers.
 Disposable emulator dev and preview checks passed for SSR, hydration,
 public projection, bounded peers, and production write guards. Misebox
 passed the browser consent and join flows with the new shared import.
+
+## App and Ecosystem alignment
+
+App and Ecosystem persistence models live under their server entity owners
+and share the existing stamp convention. The models describe document fields.
+Both public identities come from the Firestore snapshot ID. Public App self,
+peer detail, and collection responses omit audit stamps, including the former
+creation App ID. Nitro infers the projections and preserves the App role and
+membership relationship. The App card declares its display props locally.
+
+Blank and Misebox keep the Core App Detail composition. Holzworm keeps its
+layout-level call to the same self route and its catalogue fallback.
+Ecosystem presentation remains optional. Peer scope, collection pagination,
+and self filtering retain their behavior. The earlier emulator fixture
+uses unstamped Ecosystem records, so stamp enforcement remains unchanged.
+Live stamp coverage remains unverified.
+
+Nuxt preparation, type checking, production builds, and route inference probes
+passed in Blank, Holzworm, and Misebox. Disposable emulator dev and preview
+checks passed for configured self-acquisition, fresh metadata on request,
+public field filtering, optional Ecosystem reads, and bounded peer paging.
+Chrome previews hydrated without a duplicate browser self request. An unscoped
+Blank fixture proved that standalone self-acquisition works while peer and
+Ecosystem endpoints remain unavailable without scope. No live records were
+inspected or changed.

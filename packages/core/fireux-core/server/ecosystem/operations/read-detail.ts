@@ -1,11 +1,7 @@
 import type { Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import type { Ecosystem } from '../models/ecosystem.model'
+import type { EcosystemDocument } from '../models/ecosystem.model'
 import { isFirestoreDocumentId } from '../../utils/firestore-document-id'
-
-type PublicEcosystem = Pick<Ecosystem,
-  'id' | 'name' | 'status' | 'description' | 'image_url' | 'website_url'
->
 
 function publicUrl(value: unknown): string | undefined {
   if (typeof value !== 'string') return
@@ -18,7 +14,7 @@ function publicUrl(value: unknown): string | undefined {
 export async function readEcosystemDetail(
   db: Firestore,
   id: string,
-): Promise<PublicEcosystem> {
+) {
   if (!isFirestoreDocumentId(id)) {
     throw createError({ statusCode: 503, statusMessage: 'Ecosystem is not configured' })
   }
@@ -32,9 +28,9 @@ export async function readEcosystemDetail(
   return {
     id: snapshot.id,
     name: data.name,
-    status: data.status,
+    status: 'active',
     description: typeof data.description === 'string' ? data.description : undefined,
     image_url: publicUrl(data.image_url),
     website_url: publicUrl(data.website_url),
-  }
+  } satisfies Partial<EcosystemDocument> & { id: string }
 }

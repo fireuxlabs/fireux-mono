@@ -1,6 +1,6 @@
-import { FieldValue, type Firestore } from 'firebase-admin/firestore'
+import { FieldValue, type Firestore, type WithFieldValue } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import type { AppUser } from '../../../shared/app-user/models/app-user.model'
+import type { AppUserDocument } from '../models/app-user.model'
 import { projectAppUser } from './read-detail'
 
 export async function joinApp(db: Firestore, appId: string, ecosystemId: string, uid: string) {
@@ -25,9 +25,13 @@ export async function joinApp(db: Firestore, appId: string, ecosystemId: string,
       throw createError({ statusCode: 403, statusMessage: 'A FireUX User profile is required to join' })
     }
 
-    const ordinaryMembership = { role: 'user', subscription: 'free' } satisfies Pick<AppUser, 'role' | 'subscription'>
+    const ordinaryMembership = { role: 'user', subscription: 'free' } satisfies Pick<AppUserDocument, 'role' | 'subscription'>
     const stamp = { at: FieldValue.serverTimestamp(), by: uid }
-    transaction.create(membership, { ...ordinaryMembership, created: stamp, updated: stamp })
+    transaction.create(membership, {
+      ...ordinaryMembership,
+      created: stamp,
+      updated: stamp,
+    } satisfies WithFieldValue<AppUserDocument>)
     return { appId, ...ordinaryMembership }
   })
 }

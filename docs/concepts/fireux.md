@@ -73,8 +73,26 @@ matching record. An Ecosystem-free deployment can read its own active,
 valid standalone App with absent membership. Peer acquisition requires its
 own configured Ecosystem scope. Both reads expose explicit public projections.
 
+App, Ecosystem, User and AppUser describe their stored documents in
+server-owned models using the common creation and update stamps. Document
+paths establish identity. Operations own runtime validation and project API
+responses. Nitro infers the response types and audit stamps stay server-side.
+Views declare component props where presentation needs a direct input.
+
 Use native Nuxt SSR to acquire the running App once and reuse the result
 across its presentation. Add no replacement configuration or state framework.
+
+Default to server-side Firestore acquisition through Nitro and Firebase
+Admin. Introduce direct browser access to Firestore for a demonstrated need,
+such as a real-time order listener or offline functionality, with Security
+Rules for that access.
+
+- Nuxt SSR renders the initial HTML and Nuxt hydrates it for interactivity.
+- Browser Firebase Auth establishes identity and supplies an ID token.
+- Browser requests to Nitro can carry that token for server verification and
+  server-mediated Firestore operations.
+- Direct browser Firestore access uses the Firebase Client SDK and has its
+  own access and lifecycle requirements.
 
 ## Active spine
 

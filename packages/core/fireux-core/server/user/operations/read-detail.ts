@@ -1,8 +1,7 @@
 import type { Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import type { User } from '../../../shared/user/models/user.model'
 
-export async function readUserDetail(db: Firestore, uid: string): Promise<User> {
+export async function readUserDetail(db: Firestore, uid: string) {
   const snapshot = await db.collection('users').doc(uid).get()
   const data = snapshot.data()
   if (!data) {

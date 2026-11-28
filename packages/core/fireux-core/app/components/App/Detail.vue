@@ -1,26 +1,11 @@
 <template>
-  <slot name="heading" :app="data" />
-  <UCard>
-    <template #header><h2>My App</h2></template>
-
-    <UAlert v-if="status === 'pending'" title="Loading App" />
-    <UAlert v-else-if="error?.statusCode === 404" title="App not found" />
-    <UAlert v-else-if="error" color="error" title="Could not read App" />
-    <AppDetailCard v-else-if="data" :app="data" />
-  </UCard>
-  <slot :app="data" />
+  <AppDetailCard v-if="data" :app="data" />
 </template>
 
 <script setup lang="ts">
-import AppDetailCard from './DetailCard.vue'
-
-const source = import.meta.dev ? useState<string | null>('app-detail-source', () => null) : undefined
-const { data, status, error } = await useFetch(
-  '/api/app',
-  { key: 'app-self', retry: 0,
-    onResponse: source ? ({ response }) => {
-      source.value = response.headers.get('X-FireUX-Data-Source')
-    } : undefined,
-  },
-)
+const { data } = await useFetch('/api/app', {
+  key: 'app-detail',
+  retry: 0,
+  onResponse: useDataSourceDiagnostics('app-detail-source'),
+})
 </script>

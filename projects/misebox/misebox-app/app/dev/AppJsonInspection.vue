@@ -3,7 +3,7 @@
 </template>
 
 <script setup lang="ts">
-const { data: detail } = useNuxtData('app-self')
+const { data: detail } = useNuxtData('app-detail')
 const { data: collection } = useNuxtData('app-collection')
 const { data: ecosystem } = useNuxtData('ecosystem-detail')
 

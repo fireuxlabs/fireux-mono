@@ -1,4 +1,4 @@
-/** Firestore timestamp fields shared by SDK values and plain projections. */
+/** Resolved Firestore timestamp fields used by persisted audit stamps. */
 export type FirebaseTimestamp = {
   seconds: number
   nanoseconds: number

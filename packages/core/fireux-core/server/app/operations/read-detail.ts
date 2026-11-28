@@ -14,7 +14,7 @@ export async function readAppDetail(db: Firestore, ecosystemId: string | undefin
 
   const snapshot = await db.collection('apps').doc(appId).get()
   const data = snapshot.data()
-  const app = data?.ecosystem_id === ecosystemId && data?.status === 'active'
+  const app = data?.ecosystem_id === ecosystemId
     ? readAppDocument(data, snapshot.id)
     : null
 

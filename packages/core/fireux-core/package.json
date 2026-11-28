@@ -17,6 +17,7 @@
     "pnpm": "11.9.0"
   },
   "dependencies": {
+    "firebase": "11.10.0",
     "firebase-admin": "^12.7.0",
     "h3": "^1.15.4"
   },

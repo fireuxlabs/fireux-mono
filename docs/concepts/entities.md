@@ -177,8 +177,9 @@ Join action backed by the App-owned `ensure-self` command. That command also own
 the User-to-App locator. The same User can join another App with their existing
 identity and consent. Public and guest surfaces follow their own access policy.
 
-`User` is the public identity projection; `UserDocument` describes stored
-identity with audit stamps and no stored id. `UserAccount` describes private
+In native Core, Nitro infers the User projection from its server operations.
+The response gets its id from the Firestore path. Persisted User identity
+writes include audit stamps. In the historical implementation, `UserAccount` describes private
 email, terms evidence and audit stamps. It has no unused preferences or fake
 blank-record defaults. Appearance remains owned by native colour mode.
 Private AI background belongs to `UserContext` at

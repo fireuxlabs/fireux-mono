@@ -62,8 +62,9 @@ tabs unchanged. Assign a personal keyboard shortcut in VS Code; Daniel uses
 ## Everyday checks
 
 - `pnpm check:changed`: lint and check formatting of staged, unstaged and
-  untracked files; run owning packages' Node tests and typechecks. Stops at the
-  first failure. Root-owned edits run IDE tests, not every App's tests.
+  untracked files, then run owning packages' Node tests and type checks.
+  Core changes also type check Blank, Holzworm and Misebox. Root-owned edits
+  run the focused IDE tests. The command stops at the first failure.
 - `pnpm lint:changed` / `pnpm format:changed`: read-only checks of changed files.
 - `pnpm check:scope projects/werkbox/richies-reinigung`: check one owner.
 - `pnpm test:scope <paths...>`: run exact test files, tests beneath a directory,
@@ -73,8 +74,10 @@ tabs unchanged. Assign a personal keyboard shortcut in VS Code; Daniel uses
 - `pnpm typecheck:scope <file-or-owner-path>`: Nuxt typing for an App or `tsc`
   for a package with a `tsconfig.json`.
 - Add `--dry-run` to a focused command to inspect exactly what it will execute.
-- `pnpm test:unit`: bounded offline suite covering IDE tooling and selected Core
-  credential, editable-field and literature behavior. CI runs this suite.
+- `pnpm test:unit`: runs the focused IDE tests and native Nuxt type checks
+  for Blank, Holzworm and Misebox. CI runs the same command. Install Blank
+  separately with `pnpm --dir projects/fireux/fireux-blank install --frozen-lockfile`
+  after the root workspace install.
 - `pnpm check:assets [App-directory]`: read-only inspection of the eight required
   exports, image decoding, dimensions, wordmark canvases and favicon frames.
   Without a directory it audits every Nuxt App, including the starter. CI runs
@@ -93,11 +96,9 @@ and local Firebase emulators, including named databases and protected sessions.
 
 ## Choosing tests
 
-Keep tests beside their package owner, normally in `src/test`; App consumer
-tests remain with the App. Within that test root, mirror the source area and
-use the source component or responsibility as the filename. For example,
-Core's `runtime/components/Dashboard/Overview.vue` is covered under
-`src/test/components/Dashboard/Overview.test.mjs`. Tests spanning several
+Keep tests beside their package owner. App consumer tests remain with the App.
+Within a test directory, mirror the source area and use the source component
+or responsibility as the filename. Tests spanning several
 surfaces belong under `journeys` with a name describing the user flow; do not
 force them into a single component's folder. Group related behaviour without
 requiring one test file for every source file.
@@ -105,15 +106,16 @@ requiring one test file for every source file.
 Shared Node test resolution belongs here in
 `register-test-loader.mjs` and `test-loader.mjs`, outside application runtime.
 
-- Use `pnpm test:unit` for the bounded offline CI smoke suite. It is not complete
-  domain or browser coverage.
+- Use `pnpm test:unit` for IDE and maintained Core consumer checks. Select
+  other fixture files or test directories explicitly when exercising their
+  owners.
 - For a focused repair, select its regression file and relevant sibling tests,
-  for example `pnpm test:scope packages/core/fireux-core/src/test/components/Dashboard/Overview.test.mjs`.
+  for example `pnpm test:scope tools/ide/workspace.test.mjs`.
 - Select an owner directory when broader coverage is warranted. Owner suites can
   include Nuxt preparation/build fixtures and other slower integration checks;
   inspect their setup and use `--dry-run` before an unfamiliar broad run.
-- `check:changed` retains direct-owner coverage for changed source. Explicit
-  file selection does not infer a dependency graph or dependent App coverage.
+- `check:changed` uses direct ownership for changed source and includes the
+  three maintained consumers when the Core layer changes.
 - Typechecks and browser journeys provide separate evidence; Node passing does
   not establish either.
 

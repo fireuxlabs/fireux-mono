@@ -13,7 +13,7 @@
 
 <script setup lang="ts">
 const { data: app } = await useFetch('/api/app', {
-  key: 'app-self',
+  key: 'app-detail',
   retry: 0,
 })
 

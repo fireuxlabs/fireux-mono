@@ -1,23 +1,16 @@
-import type { FireuxStamps } from '../../contracts/fireux-stamps'
+import type { FireuxStamps } from '../../models/fireux-stamps'
 
 export const APP_ROLES = ['global', 'tenant', 'standalone'] as const
-export type AppRole = (typeof APP_ROLES)[number]
+type AppRole = (typeof APP_ROLES)[number]
 
-export const APP_STATUSES = ['active', 'inactive'] as const
-export type AppStatus = (typeof APP_STATUSES)[number]
-
-export type App = {
-  /** Supplied by the document path, not stored in the document. */
-  id: string
-  /** Saved AI context; public projections omit this field. */
+/** Stored fields at apps/{appId}. The document path owns the ID. */
+export type AppDocument = FireuxStamps & {
   context?: string
-  created: FireuxStamps['created']
-  updated: FireuxStamps['updated']
-  status: AppStatus
   name: string
   short_name?: string
   tagline?: string
   description?: string
+  status: 'active' | 'inactive'
   social_links?: {
     website?: string
     twitter?: string

@@ -1,16 +1,5 @@
-import { APP_ROLES, APP_STATUSES, type App } from '../../../shared/app/models/app.model.ts'
+import { APP_ROLES, type AppDocument } from '../models/app.model'
 
-const APP_FIELDS = new Set([
-  'ecosystem_id',
-  'role',
-  'status',
-  'name',
-  'short_name',
-  'tagline',
-  'description',
-  'social_links',
-  'media',
-])
 const SOCIAL_LINK_FIELDS = [
   'website',
   'twitter',
@@ -20,32 +9,32 @@ const SOCIAL_LINK_FIELDS = [
   'facebook',
   'youtube',
   'email',
-] as const
+] as const satisfies readonly (keyof NonNullable<AppDocument['social_links']>)[]
 const MEDIA_FIELDS = [
   'thumbnail_url',
   'logo_url',
   'wordmark_light_url',
   'wordmark_dark_url',
   'cover_url',
-] as const
+] as const satisfies readonly (keyof NonNullable<AppDocument['media']>)[]
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === 'object' && !Array.isArray(value)
 }
 
-function hasOptionalStringFields(
+function hasOptionalStringFields<Key extends string>(
   value: unknown,
-  fields: readonly string[]
-): value is Record<string, string | undefined> {
+  fields: readonly Key[]
+): value is Partial<Record<Key, string>> {
   if (!isRecord(value)) return false
   const keys = Object.keys(value)
   return (
-    keys.every((field) => fields.includes(field)) &&
+    keys.every((field) => fields.some(allowed => allowed === field)) &&
     keys.every((field) => typeof value[field] === 'string')
   )
 }
 
-function isStamp(value: unknown, allowAppId = false): value is App['created'] {
+function isStamp(value: unknown, allowAppId = false): value is AppDocument['created'] {
   if (!isRecord(value) || !isRecord(value.at)) return false
   if (
     typeof value.at.seconds !== 'number' ||
@@ -63,51 +52,37 @@ function isStamp(value: unknown, allowAppId = false): value is App['created'] {
   )
 }
 
-type PublicApp = Omit<App, 'context' | 'created' | 'updated'> & {
-  created: Omit<App['created'], 'by'>
-  updated: Omit<App['updated'], 'by'>
-}
-
-/** Validate a stored App and select its public fields. Firestore supplies the ID. */
-export function readAppDocument(raw: unknown, id: string): PublicApp | null {
+/** Validate an active App and select its public fields. Firestore supplies the ID. */
+export function readAppDocument(raw: unknown, id: string) {
   if (!id || !isRecord(raw)) return null
-  const ecosystemId = raw.ecosystem_id
+  const { status, name, short_name, tagline, description, social_links, media, ecosystem_id } = raw
+  const role = APP_ROLES.find(value => value === raw.role)
   if (
-    (ecosystemId === undefined
-      ? raw.role !== 'standalone'
-      : typeof ecosystemId !== 'string' || !ecosystemId.trim()) ||
-    !APP_ROLES.some((role) => role === raw.role) ||
-    !APP_STATUSES.some((status) => status === raw.status) ||
-    typeof raw.name !== 'string' ||
-    (raw.short_name !== undefined && typeof raw.short_name !== 'string') ||
-    (raw.tagline !== undefined && typeof raw.tagline !== 'string') ||
-    (raw.description !== undefined && typeof raw.description !== 'string') ||
-    (raw.social_links !== undefined &&
-      !hasOptionalStringFields(raw.social_links, SOCIAL_LINK_FIELDS)) ||
-    (raw.media !== undefined &&
-      !hasOptionalStringFields(raw.media, MEDIA_FIELDS)) ||
+    !role || status !== 'active' ||
+    (ecosystem_id !== undefined && (typeof ecosystem_id !== 'string' || !ecosystem_id.trim())) ||
+    typeof name !== 'string' ||
+    (short_name !== undefined && typeof short_name !== 'string') ||
+    (tagline !== undefined && typeof tagline !== 'string') ||
+    (description !== undefined && typeof description !== 'string') ||
+    (social_links !== undefined && !hasOptionalStringFields(social_links, SOCIAL_LINK_FIELDS)) ||
+    (media !== undefined && !hasOptionalStringFields(media, MEDIA_FIELDS)) ||
     !isStamp(raw.created, true) ||
     !isStamp(raw.updated)
   ) {
     return null
   }
-  // Project canonical fields only. Unrelated stored metadata must neither
-  // hide the App nor become an alternate relationship authority.
-  const fields = Object.fromEntries(
-    Object.entries(raw).filter(([key]) => APP_FIELDS.has(key))
-  )
-  const projectStamp = (stamp: App['created']) => ({
-    at: { seconds: stamp.at.seconds, nanoseconds: stamp.at.nanoseconds },
-  })
-  return {
-    ...fields,
+  const fields = {
     id,
-    created: {
-      ...projectStamp(raw.created),
-      ...(raw.created.app_id !== undefined
-        ? { app_id: raw.created.app_id }
-        : {}),
-    },
-    updated: projectStamp(raw.updated),
-  } as PublicApp
+    status,
+    name,
+    short_name,
+    tagline,
+    description,
+    social_links,
+    media,
+  } as const
+
+  if (role === 'standalone') return { ...fields, role, ecosystem_id } as const
+  if (ecosystem_id === undefined) return null
+  return { ...fields, role, ecosystem_id } as const
 }

@@ -7,8 +7,8 @@ reads, protected User and AppUser operations, and reusable Vue views.
 Consuming Apps own Nuxt assembly, page composition, and styling. Deployment
 configuration supplies Firebase targets and credentials. App, Ecosystem, and
 extension owners define their product behavior and domain authorization.
-Misebox currently implements browser authentication at the App level. Its
-long-term ownership is open.
+Core provides an opt-in Firebase browser session. Apps supply browser Auth
+configuration and choose where sign-in and account actions appear.
 
 See the [FireUX canon](../../../docs/concepts/fireux.md) for project-wide
 principles.
@@ -62,6 +62,30 @@ discovered shared values through `#imports` and consume server behavior through
 typed HTTP routes. Create directories as responsibilities arise.
 
 ## Current capabilities
+
+App and Ecosystem documents have server-owned persistence models. Their
+Firestore document IDs supply their public identities. Both public reads
+serve active records and use explicit projections without audit stamps.
+Consume their typed responses through Nitro. The App Detail card declares its
+display props locally so it can also render independently supplied data.
+App and Ecosystem `Detail` components own their native `useFetch` calls and
+pass the data to their respective `DetailCard` components. The
+`useDataSourceDiagnostics` response hook captures the Firebase source for
+development inspection.
+
+An App can call `provideFirebaseAuthSession` in a client-only parent and
+render `UserDetail` and `AppUserDetail` within that session. Both read
+through protected Nitro endpoints after sign-in. Their cards own entity
+presentation and render when data is available.
+
+User and AppUser have server-owned persistence models with the common
+creation and update stamps. Operations validate stored data and Nitro infers
+responses from their projections. User creation consent versions are shared
+between the browser and server validation.
+
+App and Ecosystem use the same stored creation and update stamp convention.
+App acquisition retains stamp validation. Ecosystem acquisition still
+accepts unstamped records while compatibility with existing data is unknown.
 
 The [server handlers](server/api/) define the route contracts and enforcement.
 User creation and AppUser self-join run only in Nuxt development with matching

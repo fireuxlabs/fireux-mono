@@ -1,15 +1,12 @@
-import type { FireuxStamps } from '../../../shared/contracts/fireux-stamps'
+import type { FireuxStamps } from '../../models/fireux-stamps'
 
 export const ECOSYSTEM_STATUSES = ['active', 'inactive'] as const
 export type EcosystemStatus = (typeof ECOSYSTEM_STATUSES)[number]
 
-export type Ecosystem = {
-  /** Supplied by the document path, not stored in the document. */
-  id: string
+/** Stored fields at ecosystems/{ecosystemId}. The document path owns the ID. */
+export type EcosystemDocument = FireuxStamps & {
   /** Saved AI context; public projections omit this field. */
   context?: string
-  created: FireuxStamps['created']
-  updated: FireuxStamps['updated']
   /** Optional relationship used by FireUX Project management. */
   project_id?: string
   status: EcosystemStatus

@@ -1,17 +1,17 @@
 # Holzworm
 
 Holzworm is a standalone catalogue for wooden laser-engraving concepts in
-Bern. The App owns the catalogue, landing presentation and enquiry guidance.
-Published App identity comes from one native SSR read of `/api/app`. If the
-record is unavailable, the site uses a generic home label and keeps the
-catalogue accessible.
+Bern. The landing page introduces the business and uses Core App Detail
+to read its published identity from `/api/app` during SSR.
+The [catalogue page source](app/catalogue/index.vue) is retained outside
+Nuxt's pages directory while the catalogue and enquiry guidance are inactive.
 
-The App ID is `holzworm`, the private deployment scope is `fireux`, and the
-historical named database is `holzworm`. These bindings are verified locally
-against disposable fixtures. Live App records and deployment bindings require
-separate verification. Set `NUXT_FIREBASE_DATABASE_ID=holzworm` and supply the
-private project and emulator connection through the environment. The tracked
-`env.defaults` only supplies the expected local demo project. See
+The App ID is `holzworm` and the private deployment scope is `fireux`.
+The authoritative App document is `apps/holzworm` in the `holzworm` database
+of Firebase project `fireux-2005`. For authorized live development reads, set
+`NUXT_FIREBASE_PROJECT_ID=fireux-2005` and `NUXT_FIREBASE_DATABASE_ID=holzworm`.
+The tracked `env.defaults` supplies the expected local demo project for
+emulator use. See
 [Core configuration](../../../packages/core/fireux-core/README.md#native-app-configuration).
 
 ## Product literature
@@ -26,6 +26,6 @@ private project and emulator connection through the environment. The tracked
 - Lasergravur aus Holz in Bern: Anhänger, Schilder, Geschenke, Restaurant-QR und
   Holz-Visitenkarten.
 
-The landing page explains what an enquiry needs and that ordering is
-unavailable. It has no submission flow. The [asset record](docs/brand-assets.md)
-documents the original catalogue and landing images.
+The retained catalogue explains what an enquiry needs and has no submission
+flow. The [asset record](docs/brand-assets.md) documents the original
+catalogue and landing images.

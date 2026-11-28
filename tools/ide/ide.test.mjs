@@ -148,9 +148,42 @@ test('test scopes select exact files and directories once, including TypeScript 
     path.join(root, second),
   ])
   assert.deepEqual(selected(`${owner}/src/test/search.types.test.ts`), [])
-  put('tools/ide/runner.test.mjs')
+  put('tools/ide/workspace.test.mjs')
+  put('tools/ide/assets.test.mjs')
+  put('tools/ide/fixtures/live-api/menu-records.test.mjs')
   assert.deepEqual(selected('.'), [
-    path.join(root, 'tools/ide/runner.test.mjs'),
+    path.join(root, 'tools/ide/workspace.test.mjs'),
+  ])
+  assert.deepEqual(selected('tools/ide'), selected('.'))
+  assert.deepEqual(selected('tools/ide/fixtures/live-api'), [
+    path.join(root, 'tools/ide/fixtures/live-api/menu-records.test.mjs'),
+  ])
+})
+
+test('Core checks include each maintained Nuxt consumer once', (t) => {
+  const { root, put } = fixture(t)
+  const source = 'packages/core/fireux-core/nuxt.config.ts'
+  const blank = 'projects/fireux/fireux-blank'
+  const holzworm = 'projects/fireux/holzworm'
+  const misebox = 'projects/misebox/misebox-app'
+  put(source)
+  put('packages/core/fireux-core/package.json', '{}')
+  for (const app of [blank, holzworm, misebox]) put(`${app}/package.json`, '{}')
+
+  const commands = planChecks(root, 'check', { files: [source] })
+  const typechecks = commands.filter((entry) =>
+    entry.args.includes('typecheck')
+  )
+  assert.deepEqual(
+    typechecks.map((entry) => path.relative(root, entry.cwd)),
+    [blank, holzworm, misebox]
+  )
+  assert.deepEqual(
+    planChecks(root, 'typecheck', { scope: [source, blank] }),
+    typechecks
+  )
+  assert.deepEqual(planChecks(root, 'typecheck', { scope: blank }), [
+    typechecks[0],
   ])
 })
 

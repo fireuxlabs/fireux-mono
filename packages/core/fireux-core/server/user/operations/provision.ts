@@ -1,9 +1,9 @@
-import { FieldValue, type Firestore } from 'firebase-admin/firestore'
+import { FieldValue, type Firestore, type WithFieldValue } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 import { USER_CREATION_CONSENT } from '../../../shared/utils/user-creation-consent'
-import type { User } from '../../../shared/user/models/user.model'
+import type { UserDocument } from '../models/user.model'
 
-export async function provisionUser(db: Firestore, uid: string, input: unknown): Promise<User> {
+export async function provisionUser(db: Firestore, uid: string, input: unknown) {
   const { handle, display_name, terms_version, privacy_version } =
     (input ?? {}) as Record<string, unknown>
   if (terms_version !== USER_CREATION_CONSENT.terms ||
@@ -39,7 +39,11 @@ export async function provisionUser(db: Firestore, uid: string, input: unknown):
     }
 
     const at = FieldValue.serverTimestamp()
-    transaction.create(user, { ...fields, created: { at, by: uid }, updated: { at, by: uid } })
+    transaction.create(user, {
+      ...fields,
+      created: { at, by: uid },
+      updated: { at, by: uid },
+    } satisfies WithFieldValue<UserDocument>)
     transaction.create(reservation, { uid })
     transaction.create(consent, {
       terms: { version: terms_version, accepted_at: at },

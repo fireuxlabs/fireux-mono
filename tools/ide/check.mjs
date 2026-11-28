@@ -6,6 +6,18 @@ import { fileURLToPath } from 'node:url'
 export const repoRoot = path.resolve(
   fileURLToPath(new URL('../..', import.meta.url))
 )
+const coreScope = 'packages/core/fireux-core'
+export const coreAppScopes = [
+  'projects/fireux/fireux-blank',
+  'projects/fireux/holzworm',
+  'projects/misebox/misebox-app',
+]
+const ideTests = [
+  'codex-map.test.mjs',
+  'codex-task.test.mjs',
+  'ide.test.mjs',
+  'workspace.test.mjs',
+]
 const ignored = new Set([
   'node_modules',
   '.git',
@@ -86,6 +98,12 @@ export function nodeTestArgs(files) {
   ]
 }
 
+export function ideTestFiles(root) {
+  return ideTests.flatMap((file) =>
+    testFiles(path.join(root, 'tools/ide', file))
+  )
+}
+
 export function planChecks(root, mode, { scope, files = [] } = {}) {
   if (!['check', 'lint', 'format', 'test', 'typecheck'].includes(mode)) {
     throw new Error(`Unknown check: ${mode}`)
@@ -118,28 +136,30 @@ export function planChecks(root, mode, { scope, files = [] } = {}) {
       ])
   }
   if (mode === 'check' || mode === 'test') {
-    const ownerTests = (owner) =>
-      owner === root ? path.join(root, 'tools/ide') : owner
+    const ide = path.join(root, 'tools/ide')
+    const testsForOwner = (owner) =>
+      owner === root || owner === ide ? ideTestFiles(root) : testFiles(owner)
     const targets = scopes.length
       ? scopes.map((scope) => {
           const target = path.resolve(root, scope)
-          if (target === root) return ownerTests(root)
           if (
             lstatSync(target).isDirectory() ||
             /\.test\.(mjs|ts)$/.test(target)
           )
             return target
-          return ownerTests(ownerFor(root, scope))
+          return ownerFor(root, scope)
         })
-      : owners.map(ownerTests)
+      : owners
     // Exact files/directories stay focused; changed source retains owner coverage.
-    const tests = [
-      ...new Set(targets.flatMap((target) => testFiles(target))),
-    ].sort()
+    const tests = [...new Set(targets.flatMap(testsForOwner))].sort()
     if (tests.length) add(process.execPath, nodeTestArgs(tests))
   }
   if (mode === 'check' || mode === 'typecheck') {
-    for (const directory of owners) {
+    const typecheckOwners = new Set(owners)
+    if (typecheckOwners.has(path.join(root, coreScope))) {
+      for (const app of coreAppScopes) typecheckOwners.add(path.join(root, app))
+    }
+    for (const directory of typecheckOwners) {
       if (directory === root) continue
       const relative = path.relative(root, directory).split(path.sep).join('/')
       if (relative.startsWith('projects/'))

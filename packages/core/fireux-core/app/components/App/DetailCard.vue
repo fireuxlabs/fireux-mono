@@ -1,6 +1,6 @@
 <template>
   <UPageCard>
-    <template #title><h3>{{ app.name }}</h3></template>
+    <template #title><h1>{{ app.name }}</h1></template>
     <template v-if="logoUrl" #leading>
       <UAvatar :src="logoUrl" :alt="app.name" />
     </template>
@@ -24,11 +24,18 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { App } from '../../../shared/app/models/app.model'
 
 const { app } = defineProps<{
-  app: Pick<App, 'id' | 'name'> &
-    Partial<Pick<App, 'tagline' | 'description' | 'role' | 'status' | 'media' | 'social_links'>>
+  app: {
+    id: string
+    name: string
+    tagline?: string
+    description?: string
+    role?: string
+    status?: string
+    media?: { logo_url?: string; cover_url?: string }
+    social_links?: Partial<Record<keyof typeof socialLabels, string>>
+  }
 }>()
 
 function webUrl(value: unknown): string | undefined {
@@ -51,7 +58,7 @@ const socialLabels = {
   facebook: 'Facebook',
   youtube: 'YouTube',
   email: 'Email',
-} satisfies Record<keyof NonNullable<App['social_links']>, string>
+}
 
 const logoUrl = computed(() => webUrl(app.media?.logo_url))
 const coverUrl = computed(() => webUrl(app.media?.cover_url))
