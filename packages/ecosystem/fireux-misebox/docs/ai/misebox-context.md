@@ -22,6 +22,17 @@ Before each Misebox task:
    Nuxt registration, relevant source-owned tests, and `git status`.
 4. Compare the nearest maintained Main/tenant App or Workspace sibling.
 
+## Native reset Workspace
+
+Start with the [native Misebox App README](../../../../../projects/misebox/misebox-app/README.md)
+for the maintained Core, Kitchen and Workspace composition. Misebox owns its
+nested review routes. The native Kitchen layer owns the authorized read-only
+record projections, supplied by disposable emulator data. The
+[Item and service audit](../../../../../docs/audits/2026-11-29-misebox-item-and-service-review.md)
+maps the historical Item and Menu contracts and the review boundary. The
+ecosystem module and legacy Kitchen console described below are historical
+references for this native reset App.
+
 ## Operational tooling ownership
 
 Verified database edition, mode and location belong in the Ecosystem's

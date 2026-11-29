@@ -1,18 +1,8 @@
+import type { ItemChoiceGroup } from '../utils/item-choices'
+export type { ItemChoiceGroup, ItemChoiceSelection } from '../utils/item-choices'
 import type { FireuxStamps } from 'fireux-core/runtime/models/utils/stamps.model'
 
 export type ItemKind = 'food' | 'drink'
-
-export type ItemChoiceGroup = {
-  id: string
-  name: string
-  min: number
-  max: number | null
-  pricing: 'full' | 'additional'
-  options: Array<{ id: string; label: string; price: number }>
-}
-
-/** Selections are request state. */
-export type ItemChoiceSelection = Record<string, string[]>
 
 /** Kitchen-owned Item record. The reader supplies id from its path. */
 export type Item = {

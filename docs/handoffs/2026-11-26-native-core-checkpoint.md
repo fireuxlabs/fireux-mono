@@ -1,5 +1,27 @@
 # FireUX native Core development checkpoint
 
+## Standalone catalogue and Tenant Workspace pilots
+
+[Michel](../../projects/fireux/tenant/README.md) uses native Core and Product
+layers while retaining its existing `fireux-tenant` App ID. Its intended role
+is Standalone. The shared catalogue scopes public records to that App, as it
+does for Holzworm. Michel's historical setup and join pages are outside native
+route discovery. Verify their deployed consumers, the live App role and
+database binding, catalogue data and release tooling before any cutover.
+
+The [Bären preview](../../projects/misebox/baeren-ringgenberg/native/README.md)
+uses Core, Kitchen and Workspace with trusted private Kitchen designation.
+Misebox continues to list the signed-in User's owned Kitchens. Bären reads
+only the designated Kitchen and only for its verified owner. An invalid
+designation fails closed. Bären Kitchen creation is disabled. The historical
+Bären site and App-bound management records retain their existing shape.
+Production staff access and public route migration still require review.
+
+Disposable emulator verification covered Michel and Holzworm catalogue
+isolation, App identity and SSR, and Bären versus Misebox Kitchen scope,
+non-owner rejection, disabled Tenant creation and invalid designation.
+These fixtures do not establish production bindings or production access.
+
 ## App projection and AppUser authorization
 
 App detail and collection project usable optional text, media and links

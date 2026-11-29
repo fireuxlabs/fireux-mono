@@ -31,15 +31,36 @@ migration scope.
   explicitly assigned, stable, unique within `apps`, and kebab-case. App
   documents use these IDs instead of Firestore-generated IDs.
 
-One App model has three classifications: `global` is the principal App of an
-Ecosystem, `tenant` represents a business or organisation within an Ecosystem,
-and `standalone` functions independently. Global and tenant Apps require an
-Ecosystem. A standalone App can belong to one or operate outside one. App role
-classifies the App. Assembly and authority come from explicit configuration
-and operation-specific checks, respectively.
-The App document owns the membership relationship. The concept is
-`ecosystemId` and its stored field is `ecosystem_id`. A standalone App
-without membership omits the field. Ecosystem records own their own facts. App lists and counts derive from the App relationship.
+An App role describes how the App's product purpose relates to an
+Ecosystem's established product pattern.
+
+- **Global defines the pattern.** The Global App serves the wider purpose of
+  its Ecosystem and establishes the product, shared capabilities and
+  management experiences that other Apps can adopt.
+- **Tenant follows the pattern.** A Tenant App adopts an established
+  Ecosystem product. Branding, theme, domain, App identity, designated entity
+  bindings, enabled capabilities and composition can vary while the App
+  reuses the established entity and Workspace mechanisms. Tenant creation
+  should primarily be configuration.
+- **Standalone defines its own pattern.** A Standalone App sets its own
+  product purpose and development direction. It can belong to an Ecosystem
+  or operate independently. Building with FireUX Core is common to all roles.
+  A FireUX Tenant adopts the FireUX application-development and management
+  product pattern.
+
+Global and Tenant Apps require Ecosystem membership. The App document owns
+this administrative relationship. It uses `ecosystemId` in application
+terminology and the single optional `ecosystem_id` field in storage.
+A Standalone App without membership omits the stored field. Ecosystem records
+own their own facts. App lists and counts derive from the App relationship.
+
+Tenant and Standalone Apps can consume the same entity layers and authorized
+Ecosystem data. An App can consume multiple entities and use Workspace
+independently of its role. Deployment configuration selects Firebase
+infrastructure and trusted scope. Entity bindings identify the records an App
+uses. Server operations apply their own policies for data access and
+management authority. App role itself grants no permissions. Any future
+participation across Ecosystems is separate from administrative membership.
 
 Authentication establishes identity and is available to every App role.
 Public functionality can be available without sign-in. Core owns the optional

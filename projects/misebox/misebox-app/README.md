@@ -10,8 +10,24 @@ App owns the route and the Kitchen Detail component owns acquisition.
 | Route | Composition |
 | --- | --- |
 | `/` | App and Ecosystem identity, account, User profile and App membership |
-| `/kitchens` | Owned Kitchens and explicit creation |
-| `/kitchens/[id]` | Workspace with owner-checked Kitchen detail |
+| `/workspace/` | My Kitchens. Real Misebox lists the signed-in account’s existing Kitchen IDs. The emulator lists owned fixtures and supports explicit creation. |
+| `/kitchens` | Redirects to the Workspace list |
+| `/kitchens/[id]` | Workspace with account-scoped Kitchen detail |
+| `/kitchens/[id]/items`, `/menus`, `/services` | Emulator-only reviews of stored selling terms, Menus and Kitchen offerings |
+
+The [Item and service review](../../../docs/audits/2026-11-29-misebox-item-and-service-review.md)
+records the historical models, dependency map and preview boundaries.
+
+## Local read-only Misebox
+
+Set `NUXT_FIREBASE_PROJECT_ID=misebox-78f9c`,
+`NUXT_FIREBASE_DATABASE_ID=misebox` and `NUXT_FIREBASE_LIVE_READS=true`
+in the App's local `.env`. Use the real browser Auth registration from
+`env.defaults`, leave the Auth emulator URL blank, and run without the
+Firebase emulator host variables. The server uses local Application Default
+Credentials for reads. Sign in at `/` and open `/workspace/`.
+The local server reads the existing Misebox Kitchen IDs and does not enable
+creation. Items, Menus and Services remain emulator review pages.
 
 ## Local Kitchen development
 

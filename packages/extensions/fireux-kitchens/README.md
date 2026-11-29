@@ -14,10 +14,17 @@ terminology and the current customer/staff boundary.
 ## Native Kitchen layer
 
 The [native Kitchen layer](layer/) is consumed as `fireux-kitchens/layer`
-by [Misebox](../../../projects/misebox/misebox-app/README.md). It provides
-authenticated collection, detail and creation for User-owned Kitchens. Use the
+by [Misebox](../../../projects/misebox/misebox-app/README.md) and the
+[Bären Tenant preview](../../../projects/misebox/baeren-ringgenberg/native/README.md).
+It provides authenticated collection and detail for User-owned Kitchens.
+Misebox uses the default `runtimeConfig.kitchen` scope of `owned`. A deployment
+with `scope: 'designated'` must set a valid Kitchen document `id` in its private
+runtime config. The association restricts collection and detail to that
+document, and the server still checks its owner. Invalid combinations fail
+closed. The native create endpoint remains exclusive to the Misebox
+development emulator with the owned scope. Use the
 [Workspace convention](../../../docs/concepts/workspace.md) alongside its
-Project counterpart. The native creation endpoint is emulator-only.
+Project counterpart.
 
 The following sections describe the historical Kitchen module and
 `fireux-kitchens/legacy-layer`, including their data contracts and consumers.

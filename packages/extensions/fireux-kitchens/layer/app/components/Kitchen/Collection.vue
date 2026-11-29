@@ -3,7 +3,7 @@
     <h2 id="my-kitchens">My kitchens</h2>
     <UAlert v-if="error" color="error" variant="subtle" title="Could not load your kitchens." />
     <p v-if="!error && !kitchens" role="status">Loading kitchens…</p>
-    <p v-if="kitchens && !kitchens.length">You haven’t created any kitchens yet.</p>
+    <p v-if="kitchens && !kitchens.length">No kitchens are available for this account.</p>
     <ul v-if="kitchens?.length" class="kitchen-list">
       <li v-for="kitchen in kitchens" :key="kitchen.id">
         <UButton

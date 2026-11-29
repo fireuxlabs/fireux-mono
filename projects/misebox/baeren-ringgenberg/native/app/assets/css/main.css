@@ -1,0 +1,10 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+:root {
+  --ui-primary: #a13b23;
+}
+
+.dark {
+  --ui-primary: #d8ada1;
+}

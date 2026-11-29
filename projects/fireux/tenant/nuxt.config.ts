@@ -1,14 +1,11 @@
-import { defineFireuxApp } from 'fireux-app/config'
-
-export default defineFireuxApp({
-  ecosystem: 'fireux',
-  projectId: 'fireux',
-  ecosystemId: 'fireux',
-  id: 'fireux-tenant',
-  context:
-    'This App represents Michel AG Metallbau in Goldswil, covering metal and steel construction, gates, consultation, planning and installation.',
-  name: 'Michel AG Metallbau',
-  shortName: 'Michel AG',
-  role: 'tenant',
-  contactEmail: 'info@michelmetallbau.ch',
+export default defineNuxtConfig({
+  extends: ['fireux-core/layer', 'fireux-products/layer'],
+  modules: ['@nuxt/ui'],
+  css: ['~/assets/css/main.css'],
+  runtimeConfig: {
+    fireux: { ecosystemId: 'fireux' },
+    public: {
+      fireux: { appId: 'fireux-tenant' },
+    },
+  },
 })

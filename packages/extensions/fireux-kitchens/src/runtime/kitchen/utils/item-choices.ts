@@ -1,4 +1,15 @@
-import type { ItemChoiceGroup, ItemChoiceSelection } from '../models/item.model'
+export type ItemChoiceGroup = {
+  id: string
+  name: string
+  min: number
+  max: number | null
+  pricing: 'full' | 'additional'
+  options: Array<{ id: string; label: string; price: number }>
+}
+
+/** Selections are request state. */
+export type ItemChoiceSelection = Record<string, string[]>
+
 const record = (value: unknown): value is Record<string, any> =>
   Boolean(value && typeof value === 'object' && !Array.isArray(value))
 const id = (value: unknown): value is string =>
