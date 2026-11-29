@@ -1,6 +1,7 @@
 <template>
   <section class="kitchen-review">
     <UPageHeader :as="{ title: 'h2' }" title="Items" description="Read-only preview of Kitchen Items and their stored selling terms." />
+    <p v-if="data?.source === 'dishes' && data.rows.length">Showing historical Kitchen dish records.</p>
     <template v-if="data?.rows.length">
       <UPageCard v-for="item in data.rows" :key="item.id" :title="item.name || 'Unnamed item'" :description="item.description">
         <img v-if="item.image" class="item-image" :src="item.image" alt="" loading="lazy" referrerpolicy="no-referrer">
@@ -43,7 +44,7 @@ const user = computed(() => ready.value ? session?.user.value : null)
 const { data, error } = useAuthRead(`/api/kitchen/${encodeURIComponent(id)}/items`)
 const message = computed(() => {
   if (error.value?.statusCode === 404) return 'Kitchen not found.'
-  if (error.value?.statusCode === 503) return 'This preview requires the local Firebase emulator.'
+  if (error.value?.statusCode === 503) return 'Kitchen inspection is unavailable for this Firebase target.'
   return 'Could not load this Kitchen’s items.'
 })
 

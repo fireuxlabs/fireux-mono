@@ -1,21 +1,22 @@
 <template>
-  <UContainer class="workspace-collection">
-    <UPageHeader title="Kitchens" />
-    <nav aria-label="Account">
-      <UButton to="/" label="Account" color="neutral" variant="outline" />
-    </nav>
-    <KitchenCollection :creation-enabled="creationEnabled" />
-  </UContainer>
+  <NuxtLayout
+    name="workspace"
+    title="Kitchen workspace"
+    collection-to="/"
+    collection-label="Account"
+    :links="links"
+  >
+    <KitchenDetail :id="kitchenId" />
+  </NuxtLayout>
 </template>
 
 <script setup lang="ts">
-const creationEnabled = import.meta.dev && Boolean(useRuntimeConfig().public.firebaseAuth.emulatorUrl)
+const kitchenId = 'ChIJ08WSgYSjj0cRD6oE3RwUFk0'
+const kitchen = `/kitchens/${kitchenId}`
+const links = [
+  { label: 'Overview', to: '/workspace', exact: true },
+  { label: 'Items', to: `${kitchen}/items`, exact: true },
+  { label: 'Menus', to: `${kitchen}/menus`, exact: true },
+  { label: 'Services', to: `${kitchen}/services`, exact: true },
+]
 </script>
-
-<style scoped>
-.workspace-collection {
-  display: grid;
-  gap: calc(var(--spacing) * 5);
-  padding-block-end: calc(var(--spacing) * 10);
-}
-</style>

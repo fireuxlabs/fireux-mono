@@ -1,6 +1,8 @@
 <template>
   <section class="kitchen-review">
     <UPageHeader :as="{ title: 'h2' }" title="Services" description="Read-only preview of Kitchen service configuration. Customer checkout and kiosk are unavailable here." />
+    <p v-if="data?.label">Saved section name: {{ data.label }}</p>
+    <p v-if="data?.source === 'legacy-services' && data.rows.length">Showing historical service configuration.</p>
     <template v-if="data?.rows.length">
       <UPageCard v-for="service in data.rows" :key="service.id" :title="service.name || 'Unnamed service'">
         <dl>
@@ -33,7 +35,7 @@ const user = computed(() => ready.value ? session?.user.value : null)
 const { data, error } = useAuthRead(`/api/kitchen/${encodeURIComponent(id)}/services`)
 const message = computed(() => {
   if (error.value?.statusCode === 404) return 'Kitchen not found.'
-  if (error.value?.statusCode === 503) return 'This preview requires the local Firebase emulator.'
+  if (error.value?.statusCode === 503) return 'Kitchen inspection is unavailable for this Firebase target.'
   return 'Could not load this Kitchen’s services.'
 })
 </script>

@@ -19,10 +19,15 @@ by [Misebox](../../../projects/misebox/misebox-app/README.md) and the
 It provides authenticated collection and detail for User-owned Kitchens.
 Misebox uses the default `runtimeConfig.kitchen` scope of `owned`. A deployment
 with `scope: 'designated'` must set a valid Kitchen document `id` in its private
-runtime config. The association restricts collection and detail to that
-document, and the server still checks its owner. Invalid combinations fail
-closed. The native create endpoint remains exclusive to the Misebox
-development emulator with the owned scope. Use the
+runtime config. The server read boundaries restrict collection and detail to
+that document. Native readers require ownership. The original Misebox target
+requires a verified Kitchen association for the current App membership.
+Invalid scope configurations fail closed. The native create endpoint remains exclusive to the Misebox
+development emulator with the owned scope. Local read-only Misebox inspection
+uses the existing account-scoped Kitchen IDs and the same authorization for
+Overview, Items, Menus and Services. The historical binding is isolated in
+[the Misebox inspection reader](layer/server/kitchen/misebox-inspection.ts).
+Use the
 [Workspace convention](../../../docs/concepts/workspace.md) alongside its
 Project counterpart.
 

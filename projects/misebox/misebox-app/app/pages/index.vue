@@ -6,7 +6,7 @@
     <UserDetail :terms-url="termsUrl" :privacy-url="privacyUrl" />
     <AppUserDetail />
     <nav aria-label="Workspace">
-      <UButton to="/workspace" label="My kitchens" color="neutral" variant="outline" />
+      <UButton to="/workspace" label="Workspace" color="neutral" variant="outline" />
     </nav>
   </UContainer>
 </template>

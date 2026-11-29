@@ -29,7 +29,7 @@ const user = computed(() => ready.value ? session?.user.value : null)
 const { data, error } = useAuthRead(`/api/kitchen/${encodeURIComponent(id)}/menus`)
 const message = computed(() => {
   if (error.value?.statusCode === 404) return 'Kitchen not found.'
-  if (error.value?.statusCode === 503) return 'This preview requires the local Firebase emulator.'
+  if (error.value?.statusCode === 503) return 'Kitchen inspection is unavailable for this Firebase target.'
   return 'Could not load this Kitchen’s menus.'
 })
 </script>

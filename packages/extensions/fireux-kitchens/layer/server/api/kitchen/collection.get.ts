@@ -1,5 +1,6 @@
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
-import { readKitchenCollection, readKitchenDetail, readMiseboxKitchenIds, readMiseboxKitchens } from '../../kitchen/read'
+import { readKitchenCollection, readKitchenDetail } from '../../kitchen/read'
+import { readMiseboxKitchenIds, readMiseboxKitchens } from '../../kitchen/misebox-inspection'
 import { getDesignatedKitchenId } from '../../kitchen/read-scope'
 
 export default defineEventHandler(async (event) => {
@@ -12,8 +13,10 @@ export default defineEventHandler(async (event) => {
   const designatedId = getDesignatedKitchenId(event)
   const kitchenIds = await readMiseboxKitchenIds(event, db, uid)
   if (kitchenIds !== null) {
-    return readMiseboxKitchens(db, designatedId === null ? kitchenIds : kitchenIds.filter(id => id === designatedId))
+    const ids = designatedId === null ? kitchenIds : kitchenIds.filter(id => id === designatedId)
+    return readMiseboxKitchens(db, ids)
   }
+
   if (designatedId === null) return readKitchenCollection(db, uid)
 
   const kitchen = await readKitchenDetail(db, uid, designatedId)

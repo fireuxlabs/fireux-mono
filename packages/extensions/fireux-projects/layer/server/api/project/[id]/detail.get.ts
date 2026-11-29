@@ -1,8 +1,8 @@
-import { defineEventHandler, setResponseHeader } from 'h3'
-import { requireProjectOwner } from '../../../project/require-owner'
+
+import { defineEventHandler } from 'h3'
+import { requireProjectRead } from '../../../project/require-read'
 
 export default defineEventHandler(async (event) => {
-  setResponseHeader(event, 'Cache-Control', 'private, no-store')
-  const { project } = await requireProjectOwner(event)
+  const { project } = await requireProjectRead(event)
   return project
 })

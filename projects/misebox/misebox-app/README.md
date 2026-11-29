@@ -10,10 +10,10 @@ App owns the route and the Kitchen Detail component owns acquisition.
 | Route | Composition |
 | --- | --- |
 | `/` | App and Ecosystem identity, account, User profile and App membership |
-| `/workspace/` | My Kitchens. Real Misebox lists the signed-in account’s existing Kitchen IDs. The emulator lists owned fixtures and supports explicit creation. |
-| `/kitchens` | Redirects to the Workspace list |
+| `/workspace/` | Temporary direct entry to the La Tap Berne Kitchen Workspace |
+| `/kitchens` | Redirects to the Workspace entry |
 | `/kitchens/[id]` | Workspace with account-scoped Kitchen detail |
-| `/kitchens/[id]/items`, `/menus`, `/services` | Emulator-only reviews of stored selling terms, Menus and Kitchen offerings |
+| `/kitchens/[id]/items`, `/menus`, `/services` | Authorized read-only views of selling terms, Menus and Kitchen offerings |
 
 The [Item and service review](../../../docs/audits/2026-11-29-misebox-item-and-service-review.md)
 records the historical models, dependency map and preview boundaries.
@@ -26,8 +26,10 @@ in the App's local `.env`. Use the real browser Auth registration from
 `env.defaults`, leave the Auth emulator URL blank, and run without the
 Firebase emulator host variables. The server uses local Application Default
 Credentials for reads. Sign in at `/` and open `/workspace/`.
-The local server reads the existing Misebox Kitchen IDs and does not enable
-creation. Items, Menus and Services remain emulator review pages.
+The local server checks the signed-in account’s Kitchen access and leaves
+creation disabled. Items, Menus and Services use the same selected-Kitchen access
+check as the overview. Items and Services prefer the current collections and
+inspect historical records when those collections are empty. The Workspace entry links to La Tap Berne’s three review tabs.
 
 ## Local Kitchen development
 

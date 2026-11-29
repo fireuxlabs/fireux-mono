@@ -3,7 +3,7 @@
     name="workspace"
     title="Kitchen workspace"
     collection-to="/workspace"
-    collection-label="My kitchens"
+    collection-label="Workspace"
     :links="links"
   >
     <NuxtPage />

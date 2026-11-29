@@ -5,13 +5,40 @@ Workspace is an optional management capability composed alongside an
 at `/projects/{id}`. Misebox uses the same layout around Kitchen at
 `/kitchens/{id}`. Holzworm and Blank use their existing compositions.
 
+## Native entity pattern
+
+[Project](../../packages/extensions/fireux-projects/README.md) is the reference
+for a native entity with creation and authorized reads. Its server directory
+starts with four files:
+
+- `<entity>.model.ts` describes the stored document. Its Firestore path
+  establishes identity.
+- `create.ts` validates input and creates the entity.
+- `read.ts` acquires records and selects response fields.
+- `require-read.ts` enforces the server read boundary.
+
+Add files for demonstrated entity or relationship requirements. These four
+responsibilities belong to the entity. Workspace composes entity capabilities
+through its shared layout and the App's routes.
+
+## Routing and access
+
 The App owns the route hierarchy. A selected entity's parent route selects
 the native Workspace layout and renders a nested `NuxtPage`. The route ID supplies the context.
 The layout provides a heading, a return link to the collection, and a main
 region. An App supplies section links when its nested routes exist.
 
 The entity Detail owns acquisition through its existing server endpoint.
-Project and Kitchen check the verified User's ownership on every exact read.
+Exact Workspace reads use the entity's `require-read.ts` guard, named
+`require<Entity>Read`. The guard sets `Cache-Control: private, no-store`,
+requires a signed-in account, and validates the route ID through Core's
+`requireDocumentId`. Server read boundaries enforce any designation supplied
+by trusted App runtime configuration. Designation limits the target. Management
+authority requires its own verification.
+The native Kitchen and Project readers acquire documents owned by the verified
+User. On the original Misebox target, the Kitchen read boundaries use the
+temporary [historical account association path](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer).
+Items, Menus and Services reuse the same Kitchen read boundary.
 Workspace holds no selected record, performs no reads, and grants no access.
 FireUX provides an Overview at `/projects/{id}` and an Ecosystems section at
 `/projects/{id}/ecosystems`. The section reads Ecosystems whose existing

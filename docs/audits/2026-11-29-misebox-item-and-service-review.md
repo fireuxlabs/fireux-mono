@@ -274,8 +274,9 @@ server/api/
   Item path, resolves identity and terms from the same document, and takes the
   ID from the path. Collection reads the same Kitchen child collection and also
   exposed transitional row/Dish shapes. `item-pricing.ts` defines the historical
-  flat `price_options` and `add_ons` handling. The preview intentionally shows
-  the explicit canonical groups and an invalid-group message.
+  flat `price_options` and `add_ons` handling. The preview shows canonical
+  groups and an invalid-group message. Historical dish reads also project
+  stored flat options into choice groups.
 - **Pricing and choice.** A full-price group requires exactly one choice and
   there can be at most one such group. Its option sets the initial price.
   Additional groups add amounts. Price, option and selection validation are
@@ -319,8 +320,8 @@ server/api/
   from the read-only room route. Internal destination routing is a broader
   idea. **Website menu** links to published Menu browsing and embedding.
 - The Services source reads persisted Kitchen `offerings`, which link Menu
-  IDs and interaction configuration. The older Kitchen root `services` field
-  is historical storage evidence and is outside the preview's acquisition.
+  IDs and interaction configuration. The older Kitchen root `services` field is historical storage evidence and
+  is a read-only fallback when the local Misebox offerings collection is empty.
   An enabled interaction says what is saved, separately from ordering or
   payment readiness. See [Menu and Orders](../concepts/menu-ordering.md) and
   [Misebox offer and service context](../../packages/ecosystem/fireux-misebox/docs/ai/misebox-context.md).
@@ -333,10 +334,15 @@ The parent composes the existing Workspace layout with Overview, Items, Menus
 and Services. The nested pages use Core's `useAuthRead` with route-keyed
 component instances. The Kitchen layer adds read-only GET handlers at
 `/api/kitchen/[id]/items`, `/api/kitchen/[id]/menus` and
-`/api/kitchen/[id]/services`, reusing the same owner and designated deployment
-check as Kitchen Detail. They require the configured demo Firestore emulator,
+`/api/kitchen/[id]/services`, reusing the Kitchen Detail access check and any
+designated deployment restriction. Native reads require ownership. On the
+original Misebox target the verified account association supplies read access.
+They support the configured emulator and local authorized Misebox reads,
 return explicit field selections with private no-store responses, and are
-bounded to 50 rows with an explicit truncation flag. No data migrations,
+bounded to 50 rows with an explicit truncation flag. For the local Misebox
+target, an empty `items` collection falls back to `dishes` and an empty
+`offerings` collection falls back to named root `services`. A saved section
+title is displayed as context. It does not create a service row. No data migrations,
 production writes or release steps are part of this pilot.
 
 ## Application comparison and open decisions

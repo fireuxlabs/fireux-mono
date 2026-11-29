@@ -27,7 +27,8 @@ Before each Misebox task:
 Start with the [native Misebox App README](../../../../../projects/misebox/misebox-app/README.md)
 for the maintained Core, Kitchen and Workspace composition. Misebox owns its
 nested review routes. The native Kitchen layer owns the authorized read-only
-record projections, supplied by disposable emulator data. The
+record projections. The current Misebox App README identifies the exact local
+live-read target and how the same verified account association gates each tab. The
 [Item and service audit](../../../../../docs/audits/2026-11-29-misebox-item-and-service-review.md)
 maps the historical Item and Menu contracts and the review boundary. The
 ecosystem module and legacy Kitchen console described below are historical
