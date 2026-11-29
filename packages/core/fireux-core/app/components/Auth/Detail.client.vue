@@ -1,0 +1,46 @@
+<template>
+  <UPageCard
+    v-if="auth"
+    as="section"
+    :description="ready && !user ? 'Sign in to access your profile and membership.' : undefined"
+  >
+    <template #title><h2>{{ user ? 'Your account' : 'Sign in' }}</h2></template>
+
+    <template v-if="user" #description>
+      <UUser
+        :name="user.displayName || user.email || 'Signed in'"
+        :description="user.displayName ? user.email ?? undefined : undefined"
+        :avatar="{ src: user.photoURL ?? undefined }"
+        size="lg" class="account-identity"
+      />
+    </template>
+
+    <template v-if="error || !ready" #body>
+      <UAlert v-if="error" role="alert" color="error" variant="subtle" :title="error" />
+      <p v-else role="status">Checking sign-in…</p>
+    </template>
+
+    <template v-if="ready" #footer>
+      <UButton v-if="user" label="Sign out" color="neutral" variant="outline" :loading="busy" @click="signOut" />
+      <UButton v-else :label="signInLabel" :loading="busy" @click="signIn?.(provider)" />
+    </template>
+  </UPageCard>
+</template>
+
+<script setup lang="ts">
+import type { AuthProvider } from 'firebase/auth'
+
+defineProps<{
+  signInLabel: string
+  provider: AuthProvider
+}>()
+
+const auth = useAuth()
+const { user, ready, busy, error, signIn, signOut } = auth ?? {}
+</script>
+
+<style scoped>
+.account-identity {
+  margin-block-start: calc(var(--spacing) * 3);
+}
+</style>

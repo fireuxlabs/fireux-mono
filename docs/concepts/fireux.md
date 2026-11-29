@@ -42,9 +42,9 @@ without membership omits the field. Ecosystem records own their own facts. App l
 
 Authentication establishes identity and is available to every App role.
 Public functionality can be available without sign-in. Core owns the optional
-browser Firebase Auth session and the sign-in and sign-out mechanisms.
-Consuming Apps choose the provider and present those actions. User describes the
-person. AppUser is that person's membership in one App. AppUser role,
+browser Firebase Auth session and the shared account experience. Consuming
+Apps supply configuration, choose the provider and compose the experience.
+Auth is a capability. User describes the person. AppUser is that person's membership in one App. AppUser role,
 subscription and domain grants each have separate authority. Server operations enforce permissions
 independently of the UI.
 
@@ -131,6 +131,23 @@ Nuxt and Nitro discovery directories take precedence over that order.
   cross-entity contracts under `shared/contracts/`. Use top-level
   `shared/utils/` or `shared/types/` for contracts that need native
   layer discovery. Use relative imports for implementation files.
+
+Native Nitro handlers use singular kebab-case entity namespaces.
+Use `/api/{entity}/{responsibility}` for the trusted context and
+`/api/{entity}/{id}/{responsibility}` when an operation supports a supplied ID.
+The server resolves identity from trusted deployment configuration or verified
+authentication when the URL omits the ID. Use GET for Detail and Collection
+and POST for Create. The route convention grants no authority.
+
+Where an entity supports creation, its `Create.vue` submits an explicit
+authenticated POST to Nitro. The HTTP handler verifies the caller and invokes
+the entity's `create.ts` operation. The operation owns input validation,
+authorization, relationships and Firestore persistence. Return the permitted
+entity fields so the owning Detail can display the result. A protected read
+can report creation availability when it confirms absence. Diagnostics describe
+the data source, while the POST verifies creation authority. Developer-facing
+and customer-facing forms can use the same underlying operation when their
+authorization allows it.
 
 Create a directory when a real responsibility needs it. Core exposes
 `fireux-core/layer` as its sole package entry. The layer provides discovered

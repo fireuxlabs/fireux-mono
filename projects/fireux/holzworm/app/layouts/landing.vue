@@ -12,7 +12,7 @@
 </template>
 
 <script setup lang="ts">
-const { data: app } = await useFetch('/api/app', {
+const { data: app } = await useFetch('/api/app/detail', {
   key: 'app-detail',
   retry: 0,
 })

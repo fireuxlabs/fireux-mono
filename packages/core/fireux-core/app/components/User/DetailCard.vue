@@ -1,19 +1,16 @@
 <template>
-  <UCard>
-    <template #header><h2>User Detail</h2></template>
-
-    <UPageCard :description="user.bio || undefined">
-      <template #title>
-        <h3>{{ user.display_name || 'User profile' }}</h3>
-      </template>
-      <template v-if="user.avatar" #leading>
-        <UAvatar :src="user.avatar" :alt="user.display_name || 'User avatar'" />
-      </template>
-      <template v-if="user.handle" #footer>
-        <p>@{{ user.handle }}</p>
-      </template>
-    </UPageCard>
-  </UCard>
+  <UPageCard as="section" :description="user.bio || undefined">
+    <template #title>
+      <UUser
+        :name="user.display_name || 'Your profile'"
+        :description="user.handle ? `@${user.handle}` : undefined"
+        :avatar="{ src: user.avatar || undefined }"
+        size="xl"
+      >
+        <template #name><h2>{{ user.display_name || 'Your profile' }}</h2></template>
+      </UUser>
+    </template>
+  </UPageCard>
 </template>
 
 <script setup lang="ts">

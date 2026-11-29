@@ -1,41 +1,41 @@
 <template>
-  <UCard>
-    <template #header><h2>Other Apps in this Ecosystem</h2></template>
-
-    <UAlert v-if="status === 'pending'" title="Loading Apps" />
-    <UAlert v-else-if="error" color="error" title="Could not read Apps" />
+  <section class="app-collection" aria-label="Other apps in this ecosystem">
+    <h2>Other apps in this ecosystem</h2>
+    <UEmpty v-if="status === 'pending'" role="status" loading title="Loading apps…" size="sm" variant="naked" />
+    <UEmpty v-else-if="error" title="Could not load other apps" size="sm" variant="naked">
+      <template #actions>
+        <UButton label="Try again" color="neutral" variant="outline" @click="refresh()" />
+      </template>
+    </UEmpty>
     <UPageGrid v-else-if="apps.length" as="ul">
-      <li v-for="app in apps" :key="app.id">
-        <UPageCard>
-          <template #title><h3>{{ app.name }}</h3></template>
-          <template #description>
-            <p v-if="app.tagline">{{ app.tagline }}</p>
-            <p>{{ app.id }}</p>
-          </template>
-          <template v-if="app.role" #footer>
-            <UBadge color="neutral">{{ app.role }}</UBadge>
-          </template>
-        </UPageCard>
-      </li>
+      <UPageCard v-for="app in apps" :key="app.id" as="li" :description="app.tagline || app.description">
+        <template v-if="app.media?.logo_url || app.media?.thumbnail_url" #leading>
+          <UAvatar :src="app.media.logo_url || app.media.thumbnail_url" alt="" />
+        </template>
+        <template #title><h3>{{ app.name }}</h3></template>
+      </UPageCard>
     </UPageGrid>
-    <UAlert v-else-if="page && !page.nextCursor" title="No other Apps in this Ecosystem" />
-    <UAlert v-if="pageError" color="error" title="Could not load more Apps" />
-    <UButton
-      v-if="!error && page?.nextCursor"
-      :loading="loadingMore"
-      @click="loadMore"
-    >
-      {{ pageError ? 'Retry' : 'Load more' }}
-    </UButton>
-  </UCard>
+    <UEmpty
+      v-else-if="page && !page.nextCursor"
+      title="No other apps in this ecosystem yet"
+      size="sm"
+      variant="naked"
+    />
+    <UAlert v-if="pageError" role="alert" color="error" variant="subtle" title="Could not load more apps" />
+    <div v-if="!error && page?.nextCursor">
+      <UButton color="neutral" variant="outline" :loading="loadingMore" @click="loadMore">
+        {{ pageError ? 'Try again' : 'Load more apps' }}
+      </UButton>
+    </div>
+  </section>
 </template>
 
 <script setup lang="ts">
 const { appId } = useRuntimeConfig().public.fireux
-const { data, status, error } = await useFetch('/api/apps', {
+const { data, status, error, refresh } = await useFetch('/api/app/collection', {
   key: 'app-collection',
   retry: 0,
-  onResponse: useDataSourceDiagnostics('app-collection-source'),
+  onResponse: useDataSource('app-collection-source'),
 })
 const appended = shallowRef<NonNullable<typeof data.value>>()
 const page = computed(() => appended.value ?? data.value)
@@ -51,7 +51,7 @@ async function loadMore() {
   loadingMore.value = true
   pageError.value = false
   try {
-    const next = await $fetch('/api/apps', {
+    const next = await $fetch('/api/app/collection', {
       query: { cursor: current.nextCursor },
       retry: 0,
     })
@@ -63,3 +63,17 @@ async function loadMore() {
   }
 }
 </script>
+
+<style scoped>
+.app-collection {
+  display: grid;
+  gap: calc(var(--spacing) * 4);
+  padding-block: calc(var(--spacing) * 5);
+}
+
+.app-collection h2 {
+  color: var(--ui-text-highlighted);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-semibold);
+}
+</style>

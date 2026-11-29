@@ -1,6 +1,7 @@
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
 import { readAppUserDetail } from '../../app-user/read'
 import { isConfiguredAppId } from '../../app/read'
+import { isProvisioningTarget } from '../../utils/firebase-admin'
 import { requireFirebaseUser } from '../../utils/require-firebase-user'
 
 export default defineEventHandler(async (event) => {
@@ -11,5 +12,13 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 503, statusMessage: 'App is not configured' })
   }
 
-  return readAppUserDetail(db, appId, fireux.ecosystemId.trim() || undefined, uid)
+  const membership = await readAppUserDetail(db, appId, fireux.ecosystemId.trim() || undefined, uid)
+  if (!membership) {
+    throw createError({
+      statusCode: 404,
+      statusMessage: 'App membership not found',
+      data: { code: 'APP_MEMBERSHIP_NOT_FOUND', creationAvailable: isProvisioningTarget(event) },
+    })
+  }
+  return membership
 })

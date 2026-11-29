@@ -7,8 +7,9 @@ reads, protected User and AppUser operations, and reusable Vue views.
 Consuming Apps own Nuxt assembly, page composition, and styling. Deployment
 configuration supplies Firebase targets and credentials. App, Ecosystem, and
 extension owners define their product behavior and domain authorization.
-Core provides an opt-in Firebase browser session. Apps supply browser Auth
-configuration and choose where sign-in and account actions appear.
+Core provides an opt-in Firebase browser session and account experience.
+Apps supply browser Auth configuration, choose the provider and compose the
+account experience where needed.
 
 See the [FireUX canon](../../../docs/concepts/fireux.md) for project-wide
 principles.
@@ -71,13 +72,15 @@ media. Consume their typed responses through Nitro. The App Detail card declares
 display props locally so it can also render independently supplied data.
 App and Ecosystem `Detail` components own their native `useFetch` calls and
 pass the data to their respective `DetailCard` components. The
-`useDataSourceDiagnostics` response hook captures the Firebase source for
+`useDataSource` response hook captures the Firebase source for
 development inspection.
 
-An App can call `provideFirebaseAuth` in a client-only parent and render
-`UserDetail` and `AppUserDetail` within that session. Core owns initialization,
-readiness, authenticated identity, ID tokens and separate sign-in and sign-out
-actions. The consuming App chooses its provider and presents the actions.
+An App can call `provideAuth` in a common parent and render
+`AuthDetail`, `UserDetail` and `AppUserDetail` as siblings. Core initializes
+Firebase in the browser and owns readiness, authenticated identity, sign-in
+and sign-out. Protected reads acquire ID tokens directly from the Firebase user. The client-only [Auth Detail](app/components/Auth/Detail.client.vue)
+presents the account and actions using the consuming App's sign-in label and
+native Firebase `AuthProvider`. Auth is a capability and has no persisted entity model.
 Both Detail components read through protected Nitro endpoints after sign-in.
 AppUser self-read and join use the verified caller and the configured App.
 They require the same active App and deployment scope as public App
@@ -91,7 +94,33 @@ profile and membership documents without audit stamps. User provisioning
 still records consent versions and server timestamps in a private document.
 The required versions are shared with the browser.
 
-The [server handlers](server/api/) define the route contracts and enforcement.
+[UserDetail](app/components/User/Detail.vue) uses the confirmed missing-profile
+result to show [UserCreate](app/components/User/Create.vue) in the development
+provisioning emulator when the App supplies Terms and Privacy URLs. The form
+posts explicitly to Nitro and emits the created profile. Detail displays that
+result using its existing card. [AppUserDetail](app/components/AppUser/Detail.vue)
+offers [AppUserCreate](app/components/AppUser/Create.vue) after a confirmed
+missing membership. The Join button posts without a body and Detail displays
+the returned membership. The existing join operation enforces the User profile
+prerequisite.
+
+Each protected read reports a stable reason and creation availability in its
+missing-entity response. The server reports availability for the development
+provisioning target. The POST still verifies its own authority.
+Pass a Nitro GET path to `useAuthRead('/api/user/detail')`. The path provides
+the inferred response type and development diagnostic key. Read state stays
+scoped to the authenticated account.
+`useDataSource` records diagnostics independently of creation availability.
+
+The [server handlers](server/api/) use singular kebab-case entity namespaces.
+Use `/api/{entity}/{responsibility}` for a trusted-context operation and
+`/api/{entity}/{id}/{responsibility}` where a caller can select an ID.
+For example, `/api/app/detail` resolves the configured App,
+`/api/app/collection` lists scoped Apps, and `/api/app/{id}/detail` selects a
+scoped App. `/api/ecosystem/detail` uses the configured Ecosystem.
+`/api/user/detail` and `/api/user/create` resolve the verified caller.
+`/api/app-user/detail` and `/api/app-user/create` use that caller and the
+trusted configured App. Use GET for reads and POST for creation.
 User creation and AppUser self-join run only in Nuxt development with matching
 loopback emulators and the `user-provisioning` database.
 

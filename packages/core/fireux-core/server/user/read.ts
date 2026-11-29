@@ -1,12 +1,9 @@
 import type { Firestore } from 'firebase-admin/firestore'
-import { createError } from 'h3'
 
 export async function readUserDetail(db: Firestore, uid: string) {
   const snapshot = await db.collection('users').doc(uid).get()
   const data = snapshot.data()
-  if (!data) {
-    throw createError({ statusCode: 404, statusMessage: 'User profile not found' })
-  }
+  if (!data) return null
 
   const avatar = typeof data.avatar === 'string' ? URL.parse(data.avatar) : null
   return {

@@ -1,6 +1,6 @@
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
-import { isConfiguredAppId, readAppDetail } from '../app/read'
-import { getRuntimeFirebase } from '../utils/firebase-admin'
+import { isConfiguredAppId, readAppDetail } from '../../app/read'
+import { getRuntimeFirebase } from '../../utils/firebase-admin'
 
 export default defineEventHandler(event => {
   setResponseHeader(event, 'Cache-Control', 'no-store')

@@ -7,7 +7,6 @@ type FirebaseAuthSession = {
   user: ShallowRef<User | null>
   busy: Ref<boolean>
   error: Ref<string>
-  getIdToken: () => Promise<string>
   signIn: (provider: AuthProvider) => Promise<void>
   signOut: () => Promise<void>
 }
@@ -16,11 +15,11 @@ const sessionKey: InjectionKey<FirebaseAuthSession> = Symbol(
   'Firebase Auth session'
 )
 
-export function useFirebaseAuth() {
+export function useAuth() {
   return inject(sessionKey, undefined)
 }
 
-export function provideFirebaseAuth(
+export function provideAuth(
   {
     emulatorUrl,
     ...firebase
@@ -60,21 +59,14 @@ export function provideFirebaseAuth(
       ])
       if (stopped) return
 
-      const existing = apps.getApps().find((app) => app.name === name)
       sdk = authSdk
-      auth = sdk.getAuth(existing ?? apps.initializeApp(firebase, name))
+      auth = sdk.getAuth(apps.initializeApp(firebase, name))
       if (emulator && !auth.emulatorConfig)
         sdk.connectAuthEmulator(auth, emulator.origin)
-      unsubscribe = sdk.onAuthStateChanged(
-        auth,
-        (currentUser) => {
-          user.value = currentUser
-          ready.value = true
-        },
-        () => {
-          error.value = 'Could not check sign-in.'
-        }
-      )
+      unsubscribe = sdk.onAuthStateChanged(auth, (currentUser) => {
+        user.value = currentUser
+        ready.value = true
+      })
     } catch {
       if (!stopped) error.value = 'Could not initialize authentication.'
     }
@@ -86,13 +78,8 @@ export function provideFirebaseAuth(
     user.value = null
   })
 
-  async function getIdToken() {
-    if (!user.value) throw new Error('Sign-in required')
-    return user.value.getIdToken()
-  }
-
   async function signIn(provider: AuthProvider) {
-    if (!auth || !sdk || !ready.value || busy.value || user.value) return
+    if (stopped || !auth || !sdk || !ready.value || busy.value || user.value) return
 
     busy.value = true
     error.value = ''
@@ -119,7 +106,7 @@ export function provideFirebaseAuth(
     }
   }
 
-  const session = { user, ready, busy, error, getIdToken, signIn, signOut }
+  const session = { user, ready, busy, error, signIn, signOut }
   provide(sessionKey, session)
   return session
 }

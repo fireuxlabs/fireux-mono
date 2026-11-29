@@ -27,10 +27,12 @@ Remaining production compatibility work:
 
 ## Creation and browser authentication refinement
 
-Core owns the optional Firebase Auth session and distinct sign-in and
-sign-out actions. Misebox selects Google in the client component and declares
-its Firebase SDK dependency directly. Public Apps keep their existing
-opt-in boundary.
+Core owns the optional Firebase Auth session and the shared, client-only
+account experience. The Misebox page provides the session to its sibling
+Auth, User and AppUser Detail components and passes a native Google provider.
+Public Apps keep their existing opt-in boundary. Auth has no stored entity
+model. The Misebox-specific Auth component was retired after emulator checks
+passed for sign-in, persistence, protected reads and account-change cleanup.
 
 The unused AppUser count handler and operation were retired from the reset.
 Repository callers were absent. External deployed usage remains unverified,
@@ -41,7 +43,7 @@ sign-in, session persistence, protected reads, sign-out clearing and
 cancellation, and isolation across accounts. A UserDetail trial using native
 `useFetch` also passed these checks and explicit refresh, but still needed
 identity-aware clearing and request guards. Both protected Detail components
-retain `useAuthenticatedRead`.
+retain `useAuthRead`.
 
 Blank, Holzworm and Misebox passed Nuxt preparation, type checks and builds.
 All eight retained Nitro response shapes matched the pre-change baseline.
@@ -89,10 +91,91 @@ AppUser self-read and join now share the public App binding checks. Both are
 self-only. A new membership requires a User profile, and join still runs
 only in the guarded development provisioning database.
 
-The parked Misebox profile creation and App join UI is recoverable from
+The historical Misebox profile and App join controls are recoverable from
 `587bad7c9:projects/misebox/misebox-app/app/components/MiseboxAuth.client.vue`
-with `git show`. That source predates the current Detail composition and
-is a reference for adapting the controls to the current session.
+with `git show`. The current reset provides
+[UserCreate](../../packages/core/fireux-core/app/components/User/Create.vue)
+and [AppUserCreate](../../packages/core/fireux-core/app/components/AppUser/Create.vue)
+through their owning Detail components. Misebox supplies its Terms and Privacy
+URLs. Both Detail components display the returned entity after an explicit
+POST. Join sends no body and reports the existing User-profile prerequisite
+without another User read.
+
+The protected reads preserve HTTP statuses. Confirmed absence carries
+`USER_PROFILE_NOT_FOUND` or `APP_MEMBERSHIP_NOT_FOUND` and a server-computed
+`creationAvailable` flag. An unavailable App has no missing-membership reason.
+The existing POST guard and operation still enforce creation authority.
+Core exposes `useAuth` and `provideAuth`, `useAuthRead` and `useDataSource`.
+The data source hook remains development diagnostics.
+
+Disposable Auth and Firestore emulators verified both flows in Misebox.
+Checks covered signed-out and existing profiles and memberships, distinct
+missing and unavailable states, the User-profile prerequisite, private consent
+evidence, duplicate submissions, immediate card updates without another GET,
+and cancellation across account changes. Blank, Holzworm and Misebox passed
+Nuxt preparation, type checking and production builds. Each production build
+rendered its configured App against the emulator, reported creation unavailable
+and rejected authenticated User and AppUser POSTs. Release verification still
+requires confirming the legal URLs and obtaining approval to enable production
+writes.
+
+## Predictable Core API routes
+
+The [Core API handlers](../../packages/core/fireux-core/server/api/) use
+singular kebab-case entity namespaces and a final responsibility segment:
+
+| Method | Route | Entity selection |
+| --- | --- | --- |
+| GET | `/api/app/detail` | Trusted configured App |
+| GET | `/api/app/collection` | Configured Ecosystem scope, with existing pagination |
+| GET | `/api/app/{id}/detail` | Supplied App ID within the configured Ecosystem scope |
+| GET | `/api/ecosystem/detail` | Trusted configured Ecosystem |
+| GET | `/api/user/detail` | Verified Firebase caller |
+| POST | `/api/user/create` | Verified Firebase caller |
+| GET | `/api/app-user/detail` | Verified Firebase caller and trusted configured App |
+| POST | `/api/app-user/create` | Verified Firebase caller and trusted configured App |
+
+The handlers retain their validation, status codes, read scope and write
+guards. The reset consumers use the new paths directly. The Holzworm layout and
+App Detail retain their shared fetch key. Public diagnostics and Misebox
+inspection use the existing keys.
+
+Blank, Holzworm and Misebox passed Nuxt preparation, type checking and
+production builds. The generated Nitro declarations contain all eight
+handler-inferred contracts. Disposable emulators verified all eight routes in
+each production preview, including SSR, hydration without duplicate reads,
+pagination, scope and authenticated POST rejection. Misebox development browser
+checks verified successful User creation and joining, cancellation, account
+isolation and direct rendering of returned entities.
+
+The old paths are retired in the reset checkout. The historical Ecosystem
+extension and Werkbox still refer to `/api/apps` and pre-reset Core imports.
+Those consumers remain outside the reset. External usage of the retired paths
+is unverified. Any release adopting the reset must check downstream
+compatibility before switching consumers.
+
+## Core UX polish
+
+App Detail leads with stored branding, text and imagery. App Collection
+uses public names and descriptions. Ecosystem Detail uses a single card and
+identifies the parent ecosystem. Auth presents the account and the
+consuming App's sign-in action. User creation groups consent and explains
+handle requirements. AppUser displays membership with readable role and
+plan labels. Detail components show loading, unavailable and error feedback
+when applicable, and show the returned record after creation.
+
+Blank, Holzworm and Misebox retain their own composition and themes. The
+collection is optional and was reviewed in a disposable Misebox fixture.
+The presentation pass preserves server operations, API contracts, Auth
+ownership and the documented production release gates.
+
+Blank, Holzworm and Misebox passed Nuxt preparation, type checking and builds.
+Disposable browser checks covered the three landings in desktop and mobile
+light and dark modes, plus the Misebox Collection, account, profile form and
+joined state. The browser regression exercised consent, duplicate submission,
+creation without another read, account-change cancellation, collection empty
+state and the public App retry. Each local production build rejected both
+creation routes.
 
 ## Verified repository state
 
@@ -163,10 +246,11 @@ package and project lanes.
   a loopback emulator, or a live project in Nuxt development with ADC and
   explicit opt-in. The [server Auth guard](../../packages/core/fireux-core/server/utils/require-firebase-user.ts)
   verifies bearer tokens against that Admin App with revocation checks.
-  [Misebox browser Auth](../../projects/misebox/misebox-app/app/components/MiseboxAuth.client.vue)
-  initializes Firebase JS on the client for Google sign-in.
+  The [Misebox page](../../projects/misebox/misebox-app/app/pages/index.vue)
+  supplies Google to Core's [Auth Detail](../../packages/core/fireux-core/app/components/Auth/Detail.client.vue)
+  and shares the browser Firebase session with User and AppUser Detail.
 - [App Detail](../../packages/core/fireux-core/app/components/App/Detail.vue)
-  owns the keyed SSR fetch of [the running App](../../packages/core/fireux-core/server/api/app.get.ts).
+  owns the keyed SSR fetch of [the running App](../../packages/core/fireux-core/server/api/app/detail.get.ts).
   The deployment App ID and private Firebase target select an exact record.
   Blank and Misebox render the page heading and card from that one result.
   Misebox's [development inspector](../../projects/misebox/misebox-app/app/dev/AppJsonInspection.vue)
@@ -175,6 +259,8 @@ package and project lanes.
   to acquire their own resources.
 
 ## Earlier runtime verification
+
+Route names in this section are the pre-migration names used by those checks.
 
 | Foundation | Current implementation and evidence |
 | --- | --- |
@@ -204,7 +290,7 @@ policy. The handover did not alter services, Rules, records or deployment.
 
 ## Public self-acquisition
 
-`GET /api/app` uses the configured kebab-case App ID and the existing
+`GET /api/app/detail` uses the configured kebab-case App ID and the existing
 Firebase connection to read exactly `apps/{appId}`. It ignores caller
 selectors. A configured private Ecosystem scope must match stored
 membership. If scope is empty, only the exact active standalone record
@@ -214,8 +300,8 @@ are invalid. Missing or invalid deployment identity fails closed. Invalid,
 inactive, missing and scope-mismatched records use the existing unavailable
 state. The successful API response retains `Cache-Control: no-store`.
 
-The [peer detail route](../../packages/core/fireux-core/server/api/apps/%5Bid%5D.get.ts),
-[collection](../../packages/core/fireux-core/server/api/apps/index.get.ts)
+The [peer detail route](../../packages/core/fireux-core/server/api/app/%5Bid%5D/detail.get.ts),
+[collection](../../packages/core/fireux-core/server/api/app/collection.get.ts)
 and protected identity and membership operations retain their existing
 checks. The collection may still return self before the grid filters it.
 That pagination policy, additional metadata consumers, and all deployment
@@ -305,7 +391,7 @@ proved the combination locally. Live App identity, membership and binding
 remain unverified, including the legacy Firebase release scripts.
 
 The App retains its catalogue, landing layout, product images, theme and
-informational enquiry section. The layout uses one native SSR `/api/app`
+informational enquiry section. The layout uses one native SSR `/api/app/detail`
 result for the name in navigation and the document title. The product
 heading remains local. An unavailable App record leaves the catalogue
 accessible with a generic home label. Native Nuxt and Nuxt UI handle the

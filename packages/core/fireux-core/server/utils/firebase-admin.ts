@@ -2,6 +2,12 @@ import { applicationDefault, getApps, initializeApp } from 'firebase-admin/app'
 import { getFirestore } from 'firebase-admin/firestore'
 import { createError, setResponseHeader, type H3Event } from 'h3'
 
+export function isProvisioningTarget(event: H3Event) {
+  const { projectId, databaseId, emulatorProjectId } = useRuntimeConfig(event).firebase
+  return import.meta.dev && projectId.startsWith('demo-') &&
+    projectId === emulatorProjectId && databaseId === 'user-provisioning'
+}
+
 export function getRuntimeFirebase(event: H3Event) {
   const { projectId, databaseId, emulatorProjectId, liveReads, developmentDatabase } = useRuntimeConfig(event).firebase
   const emulatorHost = process.env.FIRESTORE_EMULATOR_HOST

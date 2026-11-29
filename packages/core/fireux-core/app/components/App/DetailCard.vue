@@ -1,25 +1,17 @@
 <template>
-  <UPageCard>
-    <template #title><h1>{{ app.name }}</h1></template>
-    <template v-if="logoUrl" #leading>
-      <UAvatar :src="logoUrl" :alt="app.name" />
+  <UPageHeader
+    as="header"
+    :title="app.name"
+    :description="app.tagline || app.description"
+    :links="links"
+  >
+    <template v-if="logoUrl" #headline>
+      <UAvatar :src="logoUrl" alt="" size="2xl" />
     </template>
-    <template #description>
-      <p v-if="app.tagline">{{ app.tagline }}</p>
-      <p v-if="app.description">{{ app.description }}</p>
-      <p>{{ app.id }}</p>
-    </template>
-    <template #footer>
-      <UBadge v-if="app.role" color="neutral">{{ app.role }}</UBadge>
-      <UBadge v-if="app.status" :color="app.status === 'active' ? 'success' : 'neutral'">
-        {{ app.status }}
-      </UBadge>
-      <UButton v-for="link in links" :key="link.label" :to="link.to" variant="link">
-        {{ link.label }}
-      </UButton>
-    </template>
-    <img v-if="coverUrl" :src="coverUrl" alt="" loading="lazy">
-  </UPageCard>
+
+    <p v-if="app.tagline && app.description" class="app-description">{{ app.description }}</p>
+    <img v-if="coverUrl" class="app-cover" :src="coverUrl" alt="" fetchpriority="high">
+  </UPageHeader>
 </template>
 
 <script setup lang="ts">
@@ -27,12 +19,9 @@ import { computed } from 'vue'
 
 const { app } = defineProps<{
   app: {
-    id: string
     name: string
     tagline?: string
     description?: string
-    role?: string
-    status?: string
     media?: { logo_url?: string; cover_url?: string }
     social_links?: Partial<Record<keyof typeof socialLabels, string>>
   }
@@ -78,3 +67,21 @@ const links = computed(() =>
   })
 )
 </script>
+
+<style scoped>
+.app-description {
+  max-inline-size: 65ch;
+  margin-block-start: calc(var(--spacing) * 3);
+  color: var(--ui-text-toned);
+}
+
+.app-cover {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  max-block-size: 27rem;
+  object-fit: cover;
+  margin-block-start: calc(var(--spacing) * 5);
+  border-radius: var(--ui-radius);
+}
+</style>

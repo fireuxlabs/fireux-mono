@@ -12,9 +12,7 @@ export async function readAppUserDetail(db: Firestore, appId: string, ecosystemI
   }
 
   const data = memberSnapshot?.data()
-  if (!data) {
-    throw createError({ statusCode: 404, statusMessage: 'App membership not found' })
-  }
+  if (!data) return null
 
   return toAppUserResponse(appId, data)
 }

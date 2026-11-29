@@ -2,7 +2,7 @@
 
 Holzworm is a standalone catalogue for wooden laser-engraving concepts in
 Bern. The landing page introduces the business and uses Core App Detail
-to read its published identity from `/api/app` during SSR.
+to read its published identity from `/api/app/detail` during SSR.
 The [catalogue page source](app/catalogue/index.vue) is retained outside
 Nuxt's pages directory while the catalogue and enquiry guidance are inactive.
 

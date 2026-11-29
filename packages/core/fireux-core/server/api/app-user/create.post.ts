@@ -1,14 +1,13 @@
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
-import { joinApp } from '../../../app-user/create'
-import { isConfiguredAppId } from '../../../app/read'
-import { requireFirebaseUser } from '../../../utils/require-firebase-user'
+import { joinApp } from '../../app-user/create'
+import { isConfiguredAppId } from '../../app/read'
+import { isProvisioningTarget } from '../../utils/firebase-admin'
+import { requireFirebaseUser } from '../../utils/require-firebase-user'
 
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
   const config = useRuntimeConfig(event)
-  const { projectId, databaseId, emulatorProjectId } = config.firebase
-  if (!import.meta.dev || !projectId.startsWith('demo-') ||
-    projectId !== emulatorProjectId || databaseId !== 'user-provisioning') {
+  if (!isProvisioningTarget(event)) {
     throw createError({ statusCode: 503, statusMessage: 'Joining requires the provisioning emulator database' })
   }
 
