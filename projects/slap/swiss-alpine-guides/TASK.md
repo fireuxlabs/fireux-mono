@@ -21,4 +21,3 @@ Build a premium, mobile-first heli-skiing / heliboarding landing experience for 
 Great mobile-first landing; attractive scroll mountain animation; accurate tour overview; functioning enquiry; tested preview build and documented checks. Focus on shipping, not engineering a broad booking platform.
 
 Note: GitHub Issues are disabled in this repository (API 410), so this TASK.md is the implementation task entrypoint.
-

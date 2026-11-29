@@ -19,13 +19,22 @@ local instructions and consult only relevant task guidance and active
   utilities in templates, generated strings, `ui` overrides, styles and
   `@apply`. Existing utility use and Nuxt UI internals grant no exception.
 
+## Mandatory Git rules
+
+- Work on `main` in the one primary worktree.
+- Create a branch or worktree only with explicit user permission.
+- Follow this workflow and obtain approval before deviating from it.
+- Use `pnpm gitsave` for authorized checkpoints. Git saved means committed
+  locally and pushed to GitHub `main`.
+- Verify that local HEAD and GitHub `main` match after saving.
+- Report Git workflow problems immediately.
+- Deployment requires separate, explicit authorization.
+
 ## Protect the workspace
 
-- Check Git status before editing. Work on shared `main` and preserve concurrent
-  edits. Create a branch or worktree only when the user requests one.
-- Get explicit authorization before staging, committing, pushing, deploying,
-  changing live data or performing destructive operations. `pnpm gitsave`
-  stages the shared tree and pushes `origin/main`. Use it only on request.
+- Check Git status before editing and preserve concurrent edits.
+- Get explicit authorization before staging, committing, pushing, changing live
+  data or performing destructive operations.
 - Before changing Firestore writes, storage scope or Rules, read the applicable
   [mutation and release boundaries](docs/ai/firestore-mutations-context.md).
   Live operations require authority for the exact target. A migration requires

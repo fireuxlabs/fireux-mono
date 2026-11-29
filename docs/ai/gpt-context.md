@@ -29,8 +29,9 @@ evidence. Check deployed policy through authorized readback.
 
 - Use the [IDE workflow](../../tools/ide/README.md) for source-owned tests and
   generated tasks. Match verification to the change and its risk.
-- For an authorized routine save, check the branch and shared changes, run
-  `pnpm gitsave`, then verify the commit and synchronization. Use the
+- Use the primary worktree on `main` for routine work. For an authorized
+  checkpoint, follow the Mandatory Git rules in `AGENTS.md`, run `pnpm gitsave`
+  and verify local HEAD against GitHub `main`. Use the
   [Walking Bridge guide](../../tools/walking-bridge/README.md) for its separate
   controller and worker rules.
 
