@@ -1,33 +1,27 @@
 <template>
-  <UContainer class="misebox-home" :class="{ 'auth-emulator-page': hasAuthEmulator }">
+  <UContainer class="workspace-home">
     <AppDetail />
     <EcosystemDetail />
     <AuthDetail sign-in-label="Sign in with Google" :provider="googleProvider" />
-    <UserDetail
-      terms-url="https://misebox.app/legal/terms"
-      privacy-url="https://misebox.app/legal/privacy"
-    />
+    <UserDetail :terms-url="termsUrl" :privacy-url="privacyUrl" />
     <AppUserDetail />
+    <nav aria-label="Workspace">
+      <UButton to="/kitchens" label="My kitchens" color="neutral" variant="outline" />
+    </nav>
   </UContainer>
 </template>
 
 <script setup lang="ts">
 import { GoogleAuthProvider } from 'firebase/auth'
 
-const { firebaseAuth } = useRuntimeConfig().public
 const googleProvider = new GoogleAuthProvider()
-const hasAuthEmulator = import.meta.dev && Boolean(firebaseAuth.emulatorUrl)
-
-provideAuth(firebaseAuth, 'misebox-auth')
+const { termsUrl, privacyUrl } = useRuntimeConfig().public.profileConsent
 </script>
 
 <style scoped>
-.misebox-home {
+.workspace-home {
   display: grid;
-  gap: calc(var(--spacing) * 4);
-}
-
-.auth-emulator-page {
-  padding-block-end: 3lh;
+  gap: calc(var(--spacing) * 5);
+  padding-block-end: calc(var(--spacing) * 10);
 }
 </style>

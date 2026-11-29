@@ -1,20 +1,22 @@
-import type { InternalApi } from 'nitropack/types'
+import type { InternalApi, TypedInternalResponse } from 'nitropack/types'
 import type { FetchError } from 'ofetch'
 
 type ApiPath = Extract<keyof InternalApi, `/api/${string}`>
 type GetPath = {
   [Path in ApiPath]: InternalApi[Path] extends { get: unknown } ? Path : never
 }[ApiPath]
-type GetResponse<Path extends GetPath> =
-  InternalApi[Path] extends { get: infer Response } ? Response : never
+type GetEndpoint<Path = GetPath> =
+  Path extends `${infer Prefix}/:${string}/${infer Rest}`
+    ? `${Prefix}/${string}/${GetEndpoint<Rest>}`
+    : Path
 
 /** Keep a protected browser read scoped to the current Firebase identity. */
-export function useAuthRead<Path extends GetPath>(endpoint: Path) {
+export function useAuthRead<Path extends GetEndpoint>(endpoint: Path) {
   const session = useAuth()
   const sourceKey = `auth-read:${endpoint}`
   const captureSource = useDataSource(sourceKey)
   const source = captureSource ? useState<string | null>(sourceKey) : undefined
-  const data = shallowRef<GetResponse<Path>>()
+  const data = shallowRef<TypedInternalResponse<Path, unknown, 'get'>>()
   const error = shallowRef<FetchError<{ data?: Record<string, unknown> }>>()
 
   watch(
@@ -41,8 +43,7 @@ export function useAuthRead<Path extends GetPath>(endpoint: Path) {
               }
             : undefined,
         })
-        // The endpoint is a known GET path, but $fetch cannot narrow its generic response here.
-        if (!signal.aborted) data.value = result as GetResponse<Path>
+        if (!signal.aborted) data.value = result
       } catch (cause) {
         if (!signal.aborted) error.value = cause as FetchError<{ data?: Record<string, unknown> }>
       }

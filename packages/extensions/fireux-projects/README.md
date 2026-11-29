@@ -1,17 +1,21 @@
 # fireux-projects
 
-Project identity, access, readers, Team, Test, Calendar and Workspace presentation.
-Apps select `fireux-projects/layer`; the FireUX ecosystem installs the module
-when Project Workspace is selected. Core and the standard App bundle stay independent.
+The [native Project layer](layer/) is consumed as `fireux-projects/layer`
+by the [FireUX developer App](../../../projects/fireux/fireux-app/README.md).
+The authenticated Firebase UID is the Project owner. Collection and exact Detail
+check that owner on the server independently of AppUser membership. Creation
+requires an existing User profile and the approved local emulator. The generated
+Firestore document ID is used in the detail route. The layer owns three APIs
+and four Project components.
 
-This is the existing FireUX Project system. Its data remains in the named
-`fireux` database, with the same App membership and Project authority. The host
-provides the existing HTTP adapters. FireUX-specific App creation and cross-system
-Ecosystem coordination remain with the ecosystem and FireUX App.
+## Historical Project implementation
 
-See [the module](src/module.ts), [Project source](src/runtime/project) and
-[package composition](../../../docs/concepts/runtime-package.md).
+The historical module and `fireux-projects/legacy-layer` implemented Project identity, membership-bound
+access, Team, Test, Calendar and Workspace views. The FireUX ecosystem
+installed the module when Project Workspace was selected. The previous
+platform App supplied its own HTTP adapters and coordinated App and Ecosystem
+creation. Its runtime at checkpoint `001aac66d` is the reference for those
+control routes and their associated tests.
 
-Run `pnpm --dir packages/extensions/fireux-projects test` and the package
-TypeScript check after changes. Verify the consuming FireUX App when registration
-or HTTP contracts change.
+See [the module](src/module.ts), [historical Project source](src/runtime/project)
+and [package composition](../../../docs/concepts/runtime-package.md).

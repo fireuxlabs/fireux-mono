@@ -1,21 +1,27 @@
 <template>
-  <FrameworkHome />
+  <UContainer class="workspace-home">
+    <AppDetail />
+    <EcosystemDetail />
+    <AuthDetail sign-in-label="Sign in with Google" :provider="googleProvider" />
+    <UserDetail :terms-url="termsUrl" :privacy-url="privacyUrl" />
+    <AppUserDetail />
+    <nav aria-label="Workspace">
+      <UButton to="/projects" label="My projects" color="neutral" variant="outline" />
+    </nav>
+  </UContainer>
 </template>
 
 <script setup lang="ts">
-import { useAppLandingSeo } from 'fireux-core/runtime/composables/fireux/seo/useSeo'
-import { sourceMeta } from '../content/meta/source'
+import { GoogleAuthProvider } from 'firebase/auth'
 
-definePageMeta({
-  layout: 'framework',
-  requiresAuth: false,
-  nav: { hidden: true },
-})
-useAppLandingSeo({
-  title: sourceMeta.landing.seo.title,
-  description: sourceMeta.landing.seo.description,
-  path: '/',
-  image: '/img/app/cover.png',
-  logo: '/img/app/logo.png',
-})
+const googleProvider = new GoogleAuthProvider()
+const { termsUrl, privacyUrl } = useRuntimeConfig().public.profileConsent
 </script>
+
+<style scoped>
+.workspace-home {
+  display: grid;
+  gap: calc(var(--spacing) * 5);
+  padding-block-end: calc(var(--spacing) * 10);
+}
+</style>

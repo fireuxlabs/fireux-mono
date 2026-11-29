@@ -1,5 +1,5 @@
 export default defineNuxtConfig({
-  extends: ['fireux-core/layer'],
+  extends: ['fireux-core/layer', 'fireux-kitchens/layer', 'fireux-workspace/layer'],
   modules: ['@nuxt/ui'],
   css: ['~/assets/css/main.css'],
   runtimeConfig: {
@@ -11,6 +11,10 @@ export default defineNuxtConfig({
         authDomain: '',
         projectId: '',
         emulatorUrl: '',
+      },
+      profileConsent: {
+        termsUrl: '',
+        privacyUrl: '',
       },
     },
   },

@@ -30,5 +30,5 @@ export async function requireFirebaseUser(event: H3Event) {
     throw createError({ statusCode: 401, statusMessage: 'Invalid Firebase identity' })
   }
 
-  return { uid: identity.uid, db }
+  return { uid: identity.uid, db, signInProvider: identity.firebase.sign_in_provider }
 }

@@ -6,7 +6,7 @@ const defaults = [
   'fireux-app/layer',
   'fireux-core/layer',
   'fireux-blogs/layer',
-  'fireux-products/layer',
+  'fireux-products/legacy-layer',
   'fireux-ai/layer',
 ]
 
@@ -23,11 +23,11 @@ test('App layers include public presentation, Core, Blogs, Products and AI witho
     'two',
     'fireux-app/layer',
     'fireux-blogs/layer',
-    'fireux-products/layer',
+    'fireux-products/legacy-layer',
     'fireux-ai/layer',
   ])
-  assert.deepEqual(withDefaultAppLayers(['fireux-products/layer', 'one']), [
-    'fireux-products/layer',
+  assert.deepEqual(withDefaultAppLayers(['fireux-products/legacy-layer', 'one']), [
+    'fireux-products/legacy-layer',
     'one',
     'fireux-app/layer',
     'fireux-core/layer',

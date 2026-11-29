@@ -1,18 +1,22 @@
 # fireux-workspace
 
-Workspace is an optional FireUX package. Misebox composes its
-[Workspace page](../../../projects/misebox/misebox-app/app/pages/workspace/index.vue)
-with the [shared greeting](src/runtime/workspace/components/Greeting.vue).
-The App supplies the family label and owns the route hierarchy. Misebox's
-[Workspace parent route](../../../projects/misebox/misebox-app/app/pages/workspace.vue)
-imports the [shared shell](src/runtime/workspace/components/Layout.vue) and passes
-a nested `NuxtPage` through its default slot. The parent opts out of the App
-layout because the shell supplies its own header and main landmark.
+Workspace provides a shared Nuxt UI frame around a selected entity. The
+optional native layer is `fireux-workspace/layer`. Add it beside Core and the
+entity layer in the consuming App's Nuxt configuration.
 
-Domain commands also use the package's [team operations](src/runtime/workspace/server/team),
-[onboarding authority](src/runtime/workspace/server/entity/onboarding-authority.ts)
-and [entity creation identity](src/runtime/workspace/server/entity/creation-identity.ts).
-These utilities work independently of the greeting and leave authorization with
-the trusted domain commands.
+The native `workspace` layout takes a title and a return link to the
+entity's collection. The App owns the nested routes, whose URL supplies the
+selected ID. The layout renders the active child through its slot. The entity
+component acquires the record, and the entity's Nitro handler authorizes access.
 
-See the [Workspace contract](../../../docs/concepts/workspace.md).
+See the [Project implementation](../../../projects/fireux/fireux-app/README.md),
+the [Kitchen implementation](../../../projects/misebox/misebox-app/README.md)
+and the [Workspace convention](../../../docs/concepts/workspace.md).
+
+## Historical runtime
+
+The existing `./runtime/*` exports still point at the historical source.
+This includes the old [shell](src/runtime/workspace/components/Layout.vue),
+[team operations](src/runtime/workspace/server/team) and
+[onboarding authority](src/runtime/workspace/server/entity/onboarding-authority.ts).
+The native layer uses Nuxt discovery at the package root.

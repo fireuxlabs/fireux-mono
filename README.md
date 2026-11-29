@@ -9,7 +9,7 @@ See the [architecture map](docs/concepts/fireux-mono.md),
 
 ## Core
 
-The native Core reset is active in Blank, Misebox and Holzworm. Core provides
+The native Core reset is active in Blank, Holzworm, Misebox and FireUX. Core provides
 public App and Ecosystem reads through Firebase Admin and protected User and AppUser
 operations. Start with the [FireUX Canon](docs/concepts/fireux.md) and the
 [development checkpoint](docs/handoffs/2026-11-26-native-core-checkpoint.md)
@@ -43,7 +43,7 @@ Extensions add reusable domains, integrations, and App capabilities.
 | `fireux-marketplace`   | Multi-vendor catalogues and offline order requests.          | [README](packages/extensions/fireux-marketplace/README.md)   |
 | `fireux-notifications` | Reusable email delivery and SMTP integration.                | [README](packages/extensions/fireux-notifications/README.md) |
 | `fireux-places`        | Place records and venue discovery.                           | [README](packages/extensions/fireux-places/README.md)        |
-| `fireux-products`      | Product catalogues, pricing, and optional Stripe checkout.   | [README](packages/extensions/fireux-products/README.md)      |
+| `fireux-products`      | Native Product catalogue. Historical commerce remains separate.   | [README](packages/extensions/fireux-products/README.md)      |
 | `fireux-projects`      | Project identity, access, and Workspace capabilities.        | [README](packages/extensions/fireux-projects/README.md)      |
 | `fireux-properties`    | Property and portfolio management.                           | [README](packages/extensions/fireux-properties/README.md)    |
 | `fireux-reservations`  | Property availability and reservations.                      | [README](packages/extensions/fireux-reservations/README.md)  |
@@ -81,7 +81,7 @@ Concrete Apps, the reusable starter, and local test harnesses.
 | `buenohost-app`           | Digital guest guides for accommodation hosts.                      | [Directory](projects/buenohost/buenohost-app/)          |
 | `find-my-seo-app`         | Directory of SEO professionals and agencies.                       | [Directory](projects/fireux/find-my-seo-app/)           |
 | `fireux-blank`            | Native Nuxt, Nuxt UI and Firebase reference App.                             | [Directory](projects/fireux/fireux-blank/)              |
-| `fireux-platform-app`     | FireUX platform site, developer reference, and Project management. | [Directory](projects/fireux/fireux-app/)                |
+| `fireux-platform-app`     | FireUX platform site, developer reference, and Project management. | [README](projects/fireux/fireux-app/README.md)                |
 | `fireux-template`         | Reusable Nuxt App starter for FireUX.                              | [Directory](projects/templates/fireux-template/)        |
 | `fireux-tenant`           | Michel AG Metallbau company site.                                  | [Directory](projects/fireux/tenant/)                    |
 | `friiites`                | Friiites brand, locations, and Menu.                               | [Directory](projects/misebox/friiites/)                 |

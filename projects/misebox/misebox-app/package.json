@@ -12,6 +12,8 @@
     "firebase": "11.10.0",
     "firebase-admin": "^12.7.0",
     "fireux-core": "workspace:*",
+    "fireux-kitchens": "workspace:*",
+    "fireux-workspace": "workspace:*",
     "h3": "^1.15.4",
     "nuxt": "4.6.1",
     "tailwindcss": "4.3.3",

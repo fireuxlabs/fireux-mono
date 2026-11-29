@@ -10,7 +10,7 @@ export const DEFAULT_APP_LAYERS = [
   'fireux-app/layer',
   'fireux-core/layer',
   'fireux-blogs/layer',
-  'fireux-products/layer',
+  'fireux-products/legacy-layer',
   'fireux-ai/layer',
 ] as const
 

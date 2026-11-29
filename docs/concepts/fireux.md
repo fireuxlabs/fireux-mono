@@ -21,7 +21,8 @@ migration scope.
 
 ## Organisation and identity
 
-- **Project** is an organisational grouping of applications and source code.
+- **Project** is a developer-managed [Workspace](workspace.md). It belongs to a
+  FireUX User and can exist independently of Apps and Ecosystems.
 - **Firebase project** is technical infrastructure.
 - **Ecosystem** is an organisational grouping of separate Apps that can share
   authentication, data and services.
@@ -106,6 +107,15 @@ Rules for that access.
   own access and lifecycle requirements.
 
 ## Active spine
+
+Core plus an explicitly selected entity is the reference pattern. Blank uses
+Core alone. [Holzworm](../../projects/fireux/holzworm/README.md) adds Product
+for signed-out catalogue reads.
+
+[FireUX](../../projects/fireux/fireux-app/README.md) and
+[Misebox](../../projects/misebox/misebox-app/README.md) compose the same five
+Core experiences. They add Project and Kitchen respectively through their
+native layers. See [Workspace](workspace.md).
 
 FireUX layers use native Nuxt discovery. Core's package root is its layer
 root, with `nuxt.config.ts` beside `app/`, `server/`, and `shared/`. Apps

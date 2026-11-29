@@ -10,6 +10,7 @@ const coreScope = 'packages/core/fireux-core'
 export const coreAppScopes = [
   'projects/fireux/fireux-blank',
   'projects/fireux/holzworm',
+  'projects/fireux/fireux-app',
   'projects/misebox/misebox-app',
 ]
 const ideTests = [

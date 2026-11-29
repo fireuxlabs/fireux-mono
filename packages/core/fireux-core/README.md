@@ -109,7 +109,9 @@ missing-entity response. The server reports availability for the development
 provisioning target. The POST still verifies its own authority.
 Pass a Nitro GET path to `useAuthRead('/api/user/detail')`. The path provides
 the inferred response type and development diagnostic key. Read state stays
-scoped to the authenticated account.
+scoped to the authenticated account. For a dynamic endpoint, encode the ID
+and key the Detail component by that ID so changing routes disposes the old
+request. Nitro infers the response for the resolved endpoint.
 `useDataSource` records diagnostics independently of creation availability.
 
 The [server handlers](server/api/) use singular kebab-case entity namespaces.

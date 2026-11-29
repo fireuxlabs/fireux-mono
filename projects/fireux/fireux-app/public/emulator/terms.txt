@@ -1,0 +1,5 @@
+FireUX emulator terms fixture
+Terms version 2026-07-21
+
+Use this screen for local development with fictitious accounts and data.
+This fixture exercises the consent flow and is not a production agreement.

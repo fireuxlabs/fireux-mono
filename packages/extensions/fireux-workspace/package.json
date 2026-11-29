@@ -5,6 +5,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./layer": "./nuxt.config.ts",
     "./runtime/*.vue": "./src/runtime/*.vue",
     "./runtime/*": "./src/runtime/*.ts",
     "./package.json": "./package.json"
@@ -20,6 +21,8 @@
     }
   },
   "files": [
+    "nuxt.config.ts",
+    "app",
     "src/**/*"
   ],
   "dependencies": {

@@ -11,6 +11,17 @@ for the relevant Kitchen capability.
 See the [Menu and service glossary](docs/menu-service-glossary.md) for Kitchen
 terminology and the current customer/staff boundary.
 
+## Native Kitchen layer
+
+The [native Kitchen layer](layer/) is consumed as `fireux-kitchens/layer`
+by [Misebox](../../../projects/misebox/misebox-app/README.md). It provides
+authenticated collection, detail and creation for User-owned Kitchens. Use the
+[Workspace convention](../../../docs/concepts/workspace.md) alongside its
+Project counterpart. The native creation endpoint is emulator-only.
+
+The following sections describe the historical Kitchen module and
+`fireux-kitchens/legacy-layer`, including their data contracts and consumers.
+
 ## App ordering configuration
 
 Apps opt into supported ordering channels through the native module tuple:

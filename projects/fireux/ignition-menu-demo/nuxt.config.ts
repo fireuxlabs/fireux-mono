@@ -11,7 +11,7 @@ export default defineFireuxApp({
   context:
     'TEST PREVIEW. Let guests browse the existing fictional Kitchen Menu in a normal FireUX App. This bounded assisted App uses read-only Kitchen demo data; it does not accept orders or claim general industry generation.',
   modules: ['fireux-kitchens'],
-  extends: ['fireux-fireux/layer', 'fireux-kitchens/layer'],
+  extends: ['fireux-fireux/layer', 'fireux-kitchens/legacy-layer'],
   seo: {
     siteUrl: 'http://localhost:3048',
     noindexPaths: ['/', '/**'],

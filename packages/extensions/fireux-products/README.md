@@ -1,11 +1,21 @@
 # FireUX Products
 
-Products owns the catalogue, public Product projections, protected Product
-commands and optional Stripe Checkout integration. It is a default capability
-for every FireUX App. Each App declares `fireux-products` directly; Core's App
-config supplies its module and native layer. An App may set module options for
-its catalogue. Stripe Checkout remains optional and requires the consuming
-App's explicit SDK and secret configuration.
+The native Product layer supplies a read-only public catalogue. Holzworm
+extends `fireux-products/layer` alongside `fireux-core/layer`. Nitro discovers
+`GET /api/product/collection` and `GET /api/product/[id]/detail`. Both use the
+configured App's Firebase target and return only published Products with its
+exact `source_app_id`. Each Product's ID comes from `products/{productId}`.
+
+Concepts can appear in a published catalogue with a clear concept label.
+Price is optional and displayed only with a supported currency. The native
+layer has no authoring or checkout endpoints. Product components use native
+`useFetch` with response types inferred from Nitro.
+
+## Historical runtime
+
+The historical module and `fireux-products/legacy-layer` remain available to
+legacy App assembly. The following checkout and creation documentation applies
+to that runtime only.
 
 ## Checkout boundary
 

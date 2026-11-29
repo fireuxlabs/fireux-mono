@@ -1,0 +1,57 @@
+# FireUX App
+
+FireUX is the developer-facing reference App. It uses `fireux-core/layer`
+and Nuxt UI for App, Ecosystem, Auth, User and AppUser. It adds
+`fireux-projects/layer` for the [Project](../../../packages/extensions/fireux-projects/README.md)
+collection, creation and detail. Project ownership belongs to the User.
+The `fireux-workspace/layer` layout frames the selected Project. The
+App owns the route and the Project Detail component owns acquisition.
+
+| Route | Composition |
+| --- | --- |
+| `/` | App and Ecosystem identity, account, User profile and App membership |
+| `/projects` | Owned Projects and explicit creation |
+| `/projects/[id]` | Workspace with owner-checked Project detail |
+
+## Local development
+
+First start Auth and Firestore from the App directory. Use a Firebase CLI
+with the emulator runtime available.
+
+```sh
+cd projects/fireux/fireux-app
+firebase emulators:start --config firebase.emulator.json --project demo-fireux-projects --only auth,firestore
+```
+
+Seed the App and Ecosystem documents in the disposable database:
+
+```sh
+curl -fsS -X PATCH \
+  'http://127.0.0.1:21651/v1/projects/demo-fireux-projects/databases/user-provisioning/documents/apps/fireux-app' \
+  -H 'Authorization: Bearer owner' -H 'Content-Type: application/json' \
+  -d '{"fields":{"name":{"stringValue":"FireUX"},"role":{"stringValue":"global"},"status":{"stringValue":"active"},"ecosystem_id":{"stringValue":"fireux"},"tagline":{"stringValue":"Build and manage your FireUX projects."}}}'
+curl -fsS -X PATCH \
+  'http://127.0.0.1:21651/v1/projects/demo-fireux-projects/databases/user-provisioning/documents/ecosystems/fireux' \
+  -H 'Authorization: Bearer owner' -H 'Content-Type: application/json' \
+  -d '{"fields":{"name":{"stringValue":"FireUX Ecosystem"},"status":{"stringValue":"active"}}}'
+```
+
+From the repository root, run `pnpm dev:fireux` and visit
+[FireUX App on port 3000](http://127.0.0.1:3000). Sign in with a fictitious
+Google emulator account and create a User profile on the home page. Open
+My projects to create a Project.
+
+The development command reads [env.defaults](env.defaults) and optional
+`.env`. Firebase Admin targets the named `user-provisioning` database in
+`demo-fireux-projects` and uses loopback Firestore and Auth emulators.
+Browser Auth uses the public emulator connection. The following public
+runtime values supply consent links:
+`NUXT_PUBLIC_PROFILE_CONSENT_TERMS_URL` and
+`NUXT_PUBLIC_PROFILE_CONSENT_PRIVACY_URL`. Development defaults link to
+clearly marked emulator fixtures. Production consent URLs and the Project
+creation policy need release approval. The native build keeps the Core
+Firebase defaults and the existing development-only write guards.
+
+The historical platform runtime and release configuration are recoverable
+from checkpoint `001aac66d`. The active App uses the native Nuxt entry point
+at this directory.

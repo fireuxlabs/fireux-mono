@@ -1,0 +1,13 @@
+import { createError, defineEventHandler, setResponseHeader } from 'h3'
+import { readProductCollection } from '../../product/read'
+
+export default defineEventHandler((event) => {
+  setResponseHeader(event, 'Cache-Control', 'no-store')
+  const { appId } = useRuntimeConfig(event).public.fireux
+  if (!appId.trim()) {
+    throw createError({ statusCode: 503, statusMessage: 'App is not configured' })
+  }
+
+  const { db } = getRuntimeFirebase(event)
+  return readProductCollection(db, appId)
+})

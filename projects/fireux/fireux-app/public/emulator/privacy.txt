@@ -1,0 +1,6 @@
+FireUX emulator privacy fixture
+Privacy version 2026-07-29
+
+This local exercise stores a test profile and consent evidence in the
+disposable emulator. Use fictitious personal information. This fixture
+is not a production privacy policy.

@@ -166,9 +166,10 @@ test('Core checks include each maintained Nuxt consumer once', (t) => {
   const blank = 'projects/fireux/fireux-blank'
   const holzworm = 'projects/fireux/holzworm'
   const misebox = 'projects/misebox/misebox-app'
+  const fireux = 'projects/fireux/fireux-app'
   put(source)
   put('packages/core/fireux-core/package.json', '{}')
-  for (const app of [blank, holzworm, misebox]) put(`${app}/package.json`, '{}')
+  for (const app of [blank, holzworm, fireux, misebox]) put(`${app}/package.json`, '{}')
 
   const commands = planChecks(root, 'check', { files: [source] })
   const typechecks = commands.filter((entry) =>
@@ -176,7 +177,7 @@ test('Core checks include each maintained Nuxt consumer once', (t) => {
   )
   assert.deepEqual(
     typechecks.map((entry) => path.relative(root, entry.cwd)),
-    [blank, holzworm, misebox]
+    [blank, holzworm, fireux, misebox]
   )
   assert.deepEqual(
     planChecks(root, 'typecheck', { scope: [source, blank] }),
