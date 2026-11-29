@@ -1,16 +1,22 @@
 <template>
-  <NuxtPage />
+  <NuxtLayout
+    name="workspace"
+    title="Project workspace"
+    collection-to="/projects"
+    collection-label="My projects"
+    :links="links"
+  >
+    <NuxtPage />
+  </NuxtLayout>
 </template>
 
 <script setup lang="ts">
-definePageMeta({
-  layout: {
-    name: 'workspace',
-    props: {
-      title: 'Project workspace',
-      collectionTo: '/projects',
-      collectionLabel: 'My projects',
-    },
-  },
+const route = useRoute()
+const links = computed(() => {
+  const overview = `/projects/${encodeURIComponent(String(route.params.id))}`
+  return [
+    { label: 'Overview', to: overview, exact: true },
+    { label: 'Ecosystems', to: `${overview}/ecosystems`, exact: true },
+  ]
 })
 </script>

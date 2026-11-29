@@ -5,7 +5,7 @@
     </template>
 
     <template #title>
-      <h2>Part of {{ ecosystem.name }}</h2>
+      <h2>{{ title ?? `Part of ${ecosystem.name}` }}</h2>
     </template>
 
     <template v-if="ecosystem.website_url" #footer>
@@ -16,6 +16,7 @@
 
 <script setup lang="ts">
 defineProps<{
+  title?: string
   ecosystem: {
     name: string
     description?: string

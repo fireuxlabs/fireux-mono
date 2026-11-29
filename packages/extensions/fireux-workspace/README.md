@@ -4,8 +4,8 @@ Workspace provides a shared Nuxt UI frame around a selected entity. The
 optional native layer is `fireux-workspace/layer`. Add it beside Core and the
 entity layer in the consuming App's Nuxt configuration.
 
-The native `workspace` layout takes a title and a return link to the
-entity's collection. The App owns the nested routes, whose URL supplies the
+The native `workspace` layout takes a title, a return link to the
+entity's collection and optional native Nuxt UI navigation items. The App owns the nested routes, whose URL supplies the
 selected ID. The layout renders the active child through its slot. The entity
 component acquires the record, and the entity's Nitro handler authorizes access.
 

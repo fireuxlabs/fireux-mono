@@ -11,7 +11,8 @@ App owns the route and the Project Detail component owns acquisition.
 | --- | --- |
 | `/` | App and Ecosystem identity, account, User profile and App membership |
 | `/projects` | Owned Projects and explicit creation |
-| `/projects/[id]` | Workspace with owner-checked Project detail |
+| `/projects/[id]` | Workspace overview with owner-checked Project detail |
+| `/projects/[id]/ecosystems` | Read-only list of Ecosystems explicitly linked to the owned Project |
 
 ## Local development
 

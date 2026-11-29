@@ -9,6 +9,9 @@
             </nav>
           </template>
         </UDashboardNavbar>
+        <UDashboardToolbar v-if="links?.length">
+          <UNavigationMenu :items="links" aria-label="Workspace sections" />
+        </UDashboardToolbar>
       </template>
       <template #body>
         <main>
@@ -22,9 +25,12 @@
 </template>
 
 <script setup lang="ts">
+import type { NavigationMenuItem } from '@nuxt/ui'
+
 defineProps<{
   title: string
   collectionTo: string
   collectionLabel: string
+  links?: NavigationMenuItem[]
 }>()
 </script>

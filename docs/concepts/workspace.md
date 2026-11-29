@@ -6,17 +6,17 @@ at `/projects/{id}`. Misebox uses the same layout around Kitchen at
 `/kitchens/{id}`. Holzworm and Blank use their existing compositions.
 
 The App owns the route hierarchy. A selected entity's parent route selects
-the Workspace layout through native page metadata and renders a nested
-`NuxtPage`. The route ID supplies the context.
-For now the layout provides a heading, a return link to the collection, and a
-main region for the selected entity. Add navigation destinations when their
-routes and capabilities exist.
+the native Workspace layout and renders a nested `NuxtPage`. The route ID supplies the context.
+The layout provides a heading, a return link to the collection, and a main
+region. An App supplies section links when its nested routes exist.
 
 The entity Detail owns acquisition through its existing server endpoint.
 Project and Kitchen check the verified User's ownership on every exact read.
 Workspace holds no selected record, performs no reads, and grants no access.
-Opening related resources within a selected record's nested routes can retain
-the parent layout.
+FireUX provides an Overview at `/projects/{id}` and an Ecosystems section at
+`/projects/{id}/ecosystems`. The section reads Ecosystems whose existing
+`project_id` matches the owned Project in the configured runtime database.
+Ecosystem is an independent Core entity and its Project relationship is optional.
 
 ## Historical composition
 

@@ -5,8 +5,11 @@ by the [FireUX developer App](../../../projects/fireux/fireux-app/README.md).
 The authenticated Firebase UID is the Project owner. Collection and exact Detail
 check that owner on the server independently of AppUser membership. Creation
 requires an existing User profile and the approved local emulator. The generated
-Firestore document ID is used in the detail route. The layer owns three APIs
-and four Project components.
+Firestore document ID is used in the detail route. The layer provides protected Project acquisition and creation.
+`GET /api/project/{id}/ecosystems` checks Project ownership and reads related
+Ecosystems by their optional `project_id` from the same configured database.
+The list uses Core's permitted Ecosystem display fields for active and inactive
+records.
 
 ## Historical Project implementation
 
