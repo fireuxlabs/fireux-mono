@@ -2,6 +2,25 @@
 
 Walking mode handoff — 2026-11-29. Proposed methodology; review before implementation.
 
+For the durable method and chat responsibilities, start with the
+[Giraffe context](../ai/giraffe-context.md). The original handoff is retained
+below. The [Misebox Dealer findings](#misebox-dealer-findings) record the
+earlier product-aware exercise.
+
+## Independent food and beverage discovery
+
+The independent run used the domain brief and public evidence for Trace.
+Giraffe received the domain brief and Trace output. Product alignment starts
+from the preserved handoff.
+
+- [Domain brief](2026-11-29-food-beverage-discovery/domain.md)
+- [Public evidence packet](2026-11-29-food-beverage-discovery/public-evidence.md)
+- [Trace inventory](2026-11-29-food-beverage-discovery/trace.md)
+- [Giraffe handoff](2026-11-29-food-beverage-discovery/dealer-handoff.md)
+
+The [Misebox Workspace proposal and evaluation](2026-11-30-misebox-workspace-proposal.md)
+records the subsequent product alignment, presentation, and approval gate.
+
 ## Purpose
 FireUX Ignite should independently understand an industry and design a useful Workspace. Trace discovers industry needs; Giraffe groups them by user value; Workspace presents the capabilities and tools.
 
@@ -61,3 +80,46 @@ Existing checkpoint references:
 - docs/audits/2026-11-29-misebox-item-and-service-review.md
 
 The above records the walking-mode discussion and earlier reported checkpoint, not a fresh repository audit. Codex should verify against current main. First review Giraffe, then return to the Misebox-specific questions. No implementation or schema migration is authorized by this appendix.
+
+## Misebox Dealer findings
+
+Misebox is the first test of the method across businesses and professionals
+that produce, prepare, sell, serve, or supply food and beverages. The Trace
+exercise used three flat inventories: information to know or maintain,
+abilities the industry needs, and observable processes. This classification
+is the input to grouping. The executable Trace contract and industry coverage
+still need verification. The selected cards below illustrate the proposed
+hands; they are not a replacement for the original inventories.
+
+| Candidate hand | Result | Selected Trace cards |
+| --- | --- | --- |
+| Purchasing and Stock | Secure inputs and know what is available | Supplier terms, purchase orders, receiving, stock movements, stocktaking |
+| Production | Produce the required quantity to a standard | Recipes or specifications, quantity and yield, prep or batch work, deviations |
+| Catalogue and Publishing | Maintain and expose an accurate offer | Sellables, price, availability, menus or catalogues, publishing and withdrawal |
+| Bookings and Reservations | Allocate capacity and confirm commitments | Availability, holds, booking changes, deposits, arrival and release |
+| Sales and Orders | Record what buyer and seller agreed | Enquiries, quotes, accepted price and terms, order confirmation and changes |
+| Fulfilment | Deliver what was agreed and handle exceptions | Commitments, work queue, timing, delivery or collection, proof of handoff |
+| Workforce | Assign qualified people and maintain continuity | Working availability, skills, scheduling, assignments and handovers |
+| Quality and Compliance | Check standards and act on failures | Hazard and quality standards, checks, holds, corrective actions, traceability |
+
+Test splitting Procurement from Inventory and Catalogue Management from
+Publishing. Also compare a single order-to-handoff offering with independently
+adoptable Sales and Fulfilment. Menu Hosting illustrates the distinction
+between a hand and its placement: maintaining a public menu is a valuable
+result, Publishing is a broader capability, and upload, replace, and share
+are tools it can use.
+
+Marketing, customer and supplier relationships, equipment maintenance,
+operational finance, analytics, and business identity remain candidates for
+their own hands. Test for a recurring job, an identifiable user, a useful
+result, and an independent adoption path. Navigation and commercial packaging
+remain open. The exercise supports provisional groupings, rather than market
+demand or implementation readiness.
+
+Use the [Misebox App README](../../projects/misebox/misebox-app/README.md)
+for current native scope and the [Item and service review](2026-11-29-misebox-item-and-service-review.md)
+for historical capabilities and dependencies. The native Workspace exposes
+authorized read-only Kitchen, Item, Menu, and service views. The review
+separately documents Menu Hosting, historical ordering, and open questions.
+Record new operator evidence and test a contrasting domain before treating
+any grouping as a transferable pattern.

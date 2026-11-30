@@ -11,6 +11,17 @@ Route recurring Misebox work to the correct App, ecosystem, extension, source,
 and available tests without copying implementation inventories. This file
 inherits `AGENTS.md` and `docs/ai/gpt-context.md`.
 
+Misebox product design covers businesses and professionals who produce, prepare,
+supply, sell, deliver or serve food and beverages. Kitchen is the maintained
+native Workspace example. For product alignment, use the independent
+[discovery handoff](../../../../../docs/audits/2026-11-29-food-beverage-discovery/dealer-handoff.md)
+alongside the earlier [product-aware findings](../../../../../docs/audits/Giraffe.md#misebox-dealer-findings)
+and current App source. Capability, tool, commercial offering and Workspace
+placement are separate decisions. The
+[Workspace design review](../../../../../docs/audits/2026-11-30-misebox-workspace-proposal.md)
+is the review record for this cycle. Use the native App README for implemented
+behaviour and product decisions recorded by the user for approved direction.
+
 ## Refresh process
 
 Before each Misebox task:
@@ -109,7 +120,9 @@ sources and Rules-only verification boundary.
 
 ## Apps and Workspace
 
-Misebox is a connected Kitchen operating system. A Product packages a Tool or
+The existing Kitchen product and historical Main App are described below.
+Use [Native reset Workspace](#native-reset-workspace) for maintained App routes.
+A Product packages a Tool or
 group of Tools for individual use; Workspace is the connected environment for
 managing the Kitchen and those same Tools together. Product fulfilment does not
 grant Kitchen management or require customer Workspace adoption. Software
