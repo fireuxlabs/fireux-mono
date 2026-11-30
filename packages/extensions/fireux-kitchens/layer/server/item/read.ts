@@ -24,7 +24,7 @@ function inspectChoices(source: Record<string, unknown>) {
   }
 }
 
-function inspectTerms(source: Record<string, unknown>) {
+function inspectTerms(source: Record<string, unknown>, kitchenCurrency?: unknown) {
   const choices = inspectChoices(source)
   const legacy = [source.price_options, source.add_ons].some(value => Array.isArray(value) && value.length > 0)
   const invalid = choices.invalidChoices ||
@@ -35,8 +35,13 @@ function inspectTerms(source: Record<string, unknown>) {
   const incompatible = full ? source.price !== undefined : choices.choice_groups.length > 0 && source.price === undefined
   return {
     ...choices,
+    currency_code: isItemCurrency(source.currency_code) ? source.currency_code : isItemCurrency(kitchenCurrency) ? kitchenCurrency : undefined,
     sellingTermsIssue: invalid || (!legacy && incompatible) ? 'invalid' as const : legacy ? 'legacy' as const : undefined,
   }
+}
+
+export function isKitchenItemKind(kind: unknown): kind is NonNullable<KitchenItem['item_kind']> {
+  return kind === 'food' || kind === 'drink' || kind === 'merchandise'
 }
 
 export function projectItem(id: string, fields: Record<string, unknown>, kitchenCurrency?: unknown) {
@@ -47,11 +52,10 @@ export function projectItem(id: string, fields: Record<string, unknown>, kitchen
     id,
     name: typeof source.name === 'string' ? source.name.trim() : '',
     description: typeof source.description === 'string' ? source.description.trim() : undefined,
-    item_kind: source.item_kind === 'food' || source.item_kind === 'drink' ? source.item_kind : undefined,
+    item_kind: isKitchenItemKind(source.item_kind) ? source.item_kind : undefined,
     image: safeImage ? url.href : undefined,
     price: isItemPrice(source.price) ? source.price : undefined,
-    currency_code: isItemCurrency(source.currency_code) ? source.currency_code : isItemCurrency(kitchenCurrency) ? kitchenCurrency : undefined,
-    ...inspectTerms(source),
+    ...inspectTerms(source, kitchenCurrency),
   } satisfies KitchenItem
 }
 

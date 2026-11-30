@@ -53,3 +53,12 @@ test('legacy choice terms stay readable and malformed stored terms are flagged f
   assert.equal(projectItem('invalid-currency', { price: 10, currency_code: 'ZZZ' }).sellingTermsIssue, 'invalid')
   assert.equal(projectItem('invalid-choices', { price: 10, choice_groups: 'broken' }).sellingTermsIssue, 'invalid')
 })
+
+test('the Kitchen projection recognizes its Item kinds and retains recorded currency', () => {
+  for (const item_kind of ['food', 'drink', 'merchandise']) {
+    assert.equal(projectItem('item', { name: 'Item', item_kind }).item_kind, item_kind)
+  }
+  assert.equal(projectItem('item', { item_kind: 'other' }).item_kind, undefined)
+  assert.equal(projectItem('item', { price: 10, currency_code: 'EUR' }, 'CHF').currency_code, 'EUR')
+  assert.equal(projectItem('dish', { price: 10 }, 'CHF').currency_code, 'CHF')
+})

@@ -2,7 +2,7 @@ import { FieldValue, type DocumentReference, type Transaction } from 'firebase-a
 import { createError, type H3Event } from 'h3'
 import { isItemCurrency, normalizeItemSellingTerms } from '../../../src/runtime/kitchen/utils/item-selling-terms'
 import { requireKitchenRead } from '../kitchen/require-read'
-import { projectItem } from './read'
+import { isKitchenItemKind, projectItem } from './read'
 
 export function isItemEditingAvailable(event: H3Event) {
   const config = useRuntimeConfig(event)
@@ -31,8 +31,8 @@ function readInput(input: unknown) {
   if (description !== undefined && typeof description !== 'string') {
     throw createError({ statusCode: 400, statusMessage: 'Enter a description as text.' })
   }
-  if (item_kind != null && item_kind !== 'food' && item_kind !== 'drink') {
-    throw createError({ statusCode: 400, statusMessage: 'Choose food or drink.' })
+  if (item_kind != null && !isKitchenItemKind(item_kind)) {
+    throw createError({ statusCode: 400, statusMessage: 'Choose food, drink or merchandise.' })
   }
   return {
     identity: {

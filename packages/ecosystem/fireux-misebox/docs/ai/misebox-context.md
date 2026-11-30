@@ -51,10 +51,11 @@ references for this native reset App.
 
 Menus links to the native Item collection and detail. The
 [Kitchen layer](../../../../extensions/fireux-kitchens/README.md#native-kitchen-layer)
-owns the KitchenItem projection and emulator-only identity and selling-terms
-edits. Core owns the common Item contract and catalogue card, while the Kitchen
-layer owns specialized terms and authorization. A saved Item exists independently
-of production, Menu placement and Service configuration.
+owns the `KitchenItem` projection and the basic read-only Item views. Core owns
+the shared Item contract. The Kitchen layer owns permitted Item kinds,
+specialized terms and authorization. Create and update handlers are restricted
+to the Misebox development emulator. A saved Item exists independently of
+production, Menu placement and Service configuration.
 Historic prices, choices and relationships remain on their recorded paths.
 
 ## Operational tooling ownership

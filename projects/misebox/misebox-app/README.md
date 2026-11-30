@@ -14,8 +14,8 @@ App owns the route and the Kitchen Detail component owns acquisition.
 | `/kitchens` | Redirects to the Workspace entry |
 | `/kitchens/[id]` | Overview with account-scoped Kitchen detail |
 | `/kitchens/[id]/menus` | Menu format and recorded publication status, with access to Items |
-| `/kitchens/[id]/items` | Item collection, with creation available in the authorized Misebox emulator |
-| `/kitchens/[id]/items/[itemId]` | Item detail, with identity and selling-terms editing in the authorized Misebox emulator |
+| `/kitchens/[id]/items` | Read-only Item collection |
+| `/kitchens/[id]/items/[itemId]` | Read-only Item detail |
 | `/kitchens/[id]/services` | Saved service configuration and interactions |
 
 The [Item and service review](../../../docs/audits/2026-11-29-misebox-item-and-service-review.md)
@@ -37,11 +37,9 @@ check as the overview. Items and Services prefer the current collections and
 inspect historical records when those collections are empty. The Workspace shows
 Overview, Menus and Services. Items is available from Menus.
 
-Items uses the Kitchen-scoped Item reader. The live preview displays saved
-images, base prices and choices when present. A bare amount is shown with
-unspecified currency. Read access does not enable Item writes.
-On the Items collection, **Preview new item form** opens a blank local draft
-with creation disabled.
+Items uses the Kitchen-scoped Item reader. The live preview shows basic Item
+fields, including saved images on detail and a recorded price amount when
+present. Saved currency and choices remain available through the Item reader.
 
 ## Local Kitchen development
 
@@ -74,10 +72,6 @@ pnpm --dir projects/misebox/misebox-app dev
 Open [Misebox on port 3001](http://127.0.0.1:3001). Create a FireUX User profile
 with a test account before creating a Kitchen. The server requires the
 `demo-misebox/user-provisioning` development target for Kitchen creation.
-The same target lets the verified Kitchen owner create or edit an Item’s
-name, description, kind and selling terms. A priced Item uses an explicit
-currency and either a fixed price or a group of full-price options. Additional
-choices can add to either price. An Item can also remain unpriced.
-Saving identity alone preserves the selling terms. Legacy flat choices and
-malformed saved terms require a separate review before pricing can be edited.
-Item updates preserve document identity, media and relationships.
+The Item create and update handlers still require this target and verified
+Kitchen ownership. The Item authoring form is kept in the Kitchen layer for
+review. The Workspace currently mounts the read-only Item collection and detail.

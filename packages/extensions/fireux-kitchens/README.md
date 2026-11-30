@@ -33,24 +33,18 @@ Project counterpart.
 
 The native [Item model and readers](layer/server/item/) use the Kitchen
 document path to scope a sellable. Menus, Services, Recipes, Ingredients,
-and Preparations are optional relationships. `KitchenItem` extends the shared
-[Item contract](../../core/fireux-core/shared/types/item.ts) with food or drink
-kind and choice groups. The Item collection and detail compose Core's catalogue
-card with Kitchen-specific presentation. Firestore document IDs still supply
-identity. Collection and detail share the projection of names, descriptions,
-images and selling terms. Grouped choices take precedence, and legacy flat
-variants and extras remain readable
-from both `items` and the read-only `dishes` fallback. Bare amounts retain
-their unspecified currency unless the historical dish path supplies a saved
-Kitchen currency. The native authoring form accepts identity and grouped
-selling terms. The fixed or chosen full price and all extras share one
-explicit currency. Extras use an optional or required number of selections
-within their saved limits. A full-price group requires exactly one selection.
-The server reuses the existing [selling-terms validator](src/runtime/kitchen/utils/item-selling-terms.ts),
-restricts authoring to the verified owner in the Misebox development emulator,
-and checks ownership within each transaction. Identity-only edits leave
-pricing intact. Legacy flat choices and malformed stored terms require
-separate review before a pricing edit.
+and Preparations are optional relationships. `KitchenItem` narrows the shared
+[Item contract](../../core/fireux-core/shared/types/item.ts) to food, drink and
+merchandise. Firestore document IDs supply identity. The collection and detail
+render the basic Item fields through [the Item card](layer/app/components/Item/DetailCard.vue).
+A saved amount is labelled as a recorded price.
+
+The readers preserve saved currency and choices from `items` and the read-only
+`dishes` fallback. The [authoring form](layer/app/components/Item/Form.vue) and
+[selling-terms validator](src/runtime/kitchen/utils/item-selling-terms.ts) remain
+available in source. The active Workspace pages offer read-only Item inspection.
+The existing write handlers require verified ownership and the Misebox
+development emulator.
 
 The following sections describe the historical Kitchen module and
 `fireux-kitchens/legacy-layer`, including their data contracts and consumers.

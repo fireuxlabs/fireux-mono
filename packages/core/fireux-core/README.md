@@ -64,10 +64,9 @@ typed HTTP routes. Add entity subdirectories only when they improve navigation.
 
 ## Current capabilities
 
-The shared [Item contract](shared/types/item.ts) models a business offer for
-catalogue presentation. [`CatalogueItemCard`](app/components/Catalogue/ItemCard.vue)
-renders those common fields. Extensions own Item acquisition, storage,
-authorization and any specialized terms.
+The shared [Item contract](shared/types/item.ts) models a business offer.
+Extensions define their own Item kinds and own acquisition, storage,
+authorization and specialized terms. Currency belongs to the commercial context.
 
 App and Ecosystem documents have server-owned persistence models. Their
 Firestore document IDs supply their public identities. Both public reads
