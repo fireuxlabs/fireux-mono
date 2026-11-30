@@ -10,6 +10,8 @@ App owns the route and the Kitchen Detail component owns acquisition.
 | Route | Composition |
 | --- | --- |
 | `/` | App and Ecosystem identity, account, User profile and App membership |
+| `/docs/components` | Development-only component Library |
+| `/docs/components/item` | KitchenItem model and live Item card examples |
 | `/workspace/` | Opens the selected La Tap Berne Kitchen at its Overview route |
 | `/kitchens` | Redirects to the Workspace entry |
 | `/kitchens/[id]` | Overview with account-scoped Kitchen detail |

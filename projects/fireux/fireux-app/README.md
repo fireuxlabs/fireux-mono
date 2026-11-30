@@ -10,9 +10,16 @@ App owns the route and the Project Detail component owns acquisition.
 | Route | Composition |
 | --- | --- |
 | `/` | App and Ecosystem identity, account, User profile and App membership |
+| `/docs/components` | Components entrance |
+| `/docs/components/item` | Universal Item contract and example data |
 | `/projects` | Owned Projects and explicit creation |
 | `/projects/[id]` | Workspace overview with owner-checked Project detail |
 | `/projects/[id]/ecosystems` | Read-only list of Ecosystems explicitly linked to the owned Project |
+
+## Components
+
+The development-only Library uses the shared FireUX Docs layout. FireUX owns
+its [Item study](app/pages/docs/components/item.vue) and shows the Core contract.
 
 ## Local development
 

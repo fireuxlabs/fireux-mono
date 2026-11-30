@@ -9,7 +9,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Item } from '../../../../../../core/fireux-core/shared/types/item'
+import type { Item } from 'fireux-core/item'
 
 defineProps<{ item: Item; to?: string }>()
 </script>

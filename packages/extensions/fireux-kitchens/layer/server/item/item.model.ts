@@ -1,4 +1,4 @@
-import type { Item } from '../../../../../core/fireux-core/shared/types/item'
+import type { Item } from 'fireux-core/item'
 import type { ItemChoiceGroup } from '../../../src/runtime/kitchen/utils/item-choices'
 
 export type KitchenItem = Item & {

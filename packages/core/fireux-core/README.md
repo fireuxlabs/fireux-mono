@@ -16,7 +16,7 @@ principles.
 
 ## Native App configuration
 
-Extend `fireux-core/layer`, the sole [package export](package.json), and
+Extend the [package’s Nuxt layer](package.json) at `fireux-core/layer` and
 register `@nuxt/ui` in the consuming App. Declare the App ID in
 `runtimeConfig.public.fireux.appId`. Set `runtimeConfig.fireux.ecosystemId`
 when the deployment requires a private Ecosystem scope.
@@ -64,7 +64,8 @@ typed HTTP routes. Add entity subdirectories only when they improve navigation.
 
 ## Current capabilities
 
-The shared [Item contract](shared/types/item.ts) models a business offer.
+The shared [Item contract](shared/types/item.ts) models a business offer and is
+available as a type import from `fireux-core/item`.
 Extensions define their own Item kinds and own acquisition, storage,
 authorization and specialized terms. Currency belongs to the commercial context.
 

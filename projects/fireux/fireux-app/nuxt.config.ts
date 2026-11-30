@@ -1,5 +1,5 @@
 export default defineNuxtConfig({
-  extends: ['fireux-core/layer', 'fireux-projects/layer', 'fireux-workspace/layer'],
+  extends: ['../../../packages/extensions/fireux-docs/library', 'fireux-core/layer', 'fireux-projects/layer', 'fireux-workspace/layer'],
   modules: ['@nuxt/ui'],
   css: ['~/assets/css/main.css'],
   runtimeConfig: {

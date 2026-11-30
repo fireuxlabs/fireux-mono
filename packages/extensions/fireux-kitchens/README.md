@@ -39,6 +39,9 @@ merchandise. Firestore document IDs supply identity. The collection and detail
 render the basic Item fields through [the Item card](layer/app/components/Item/DetailCard.vue).
 A saved amount is labelled as a recorded price.
 
+The Misebox Library renders the same Item card with local examples and shows
+the persisted model source through `fireux-kitchens/models/item`.
+
 The readers preserve saved currency and choices from `items` and the read-only
 `dishes` fallback. The [authoring form](layer/app/components/Item/Form.vue) and
 [selling-terms validator](src/runtime/kitchen/utils/item-selling-terms.ts) remain

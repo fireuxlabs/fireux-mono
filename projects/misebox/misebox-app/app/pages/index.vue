@@ -7,6 +7,7 @@
     <AppUserDetail />
     <nav aria-label="Workspace">
       <UButton to="/workspace" label="Workspace" color="neutral" variant="outline" />
+      <UButton v-if="showLibrary" to="/docs/components" label="Components" color="neutral" variant="outline" />
     </nav>
   </UContainer>
 </template>
@@ -14,6 +15,7 @@
 <script setup lang="ts">
 import { GoogleAuthProvider } from 'firebase/auth'
 
+const showLibrary = import.meta.dev
 const googleProvider = new GoogleAuthProvider()
 const { termsUrl, privacyUrl } = useRuntimeConfig().public.profileConsent
 </script>

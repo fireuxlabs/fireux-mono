@@ -13,3 +13,9 @@ examples and guides remain.
 
 The full source inventory is `/dev/core-components` during local development.
 It and its component detail routes are excluded from production.
+
+## Native Library
+
+FireUX and Misebox opt into [the Library layer](library/nuxt.config.ts). It
+shares the layout and development-only route policy. Each App owns its pages
+and examples. The existing developer guides retain their own layer.

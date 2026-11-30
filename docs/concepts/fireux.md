@@ -185,9 +185,10 @@ the data source, while the POST verifies creation authority. Developer-facing
 and customer-facing forms can use the same underlying operation when their
 authorization allows it.
 
-Create a directory when a real responsibility needs it. Core exposes
-`fireux-core/layer` as its sole package entry. The layer provides discovered
-components, shared imports, and typed HTTP routes. Consuming Apps own
+Create a directory when a real responsibility needs it. Core provides
+`fireux-core/layer` for Nuxt assembly and `fireux-core/item` for the shared
+Item type. The layer provides discovered components, shared imports, and
+typed HTTP routes. Consuming Apps own
 configuration and page composition. Domain access remains with the owning
 domain. Preserve explicit public projections and exact server-side authority
 checks.
