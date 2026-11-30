@@ -20,7 +20,8 @@ const links = computed(() => {
       label: 'Menus',
       to: `${overview}/menus`,
       exact: true,
-      active: route.name === 'kitchens-id-items' || route.name === 'kitchens-id-menus',
+      active: route.name === 'kitchens-id-items' || route.name === 'kitchens-id-items-itemId' ||
+        route.name === 'kitchens-id-menus',
     },
     { label: 'Services', to: `${overview}/services`, exact: true },
   ]

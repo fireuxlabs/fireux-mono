@@ -31,6 +31,17 @@ Use the
 [Workspace convention](../../../docs/concepts/workspace.md) alongside its
 Project counterpart.
 
+The native [Item model and readers](layer/server/item/) use the Kitchen
+document path to scope a sellable. Menus, Services, Recipes, Ingredients,
+and Preparations are optional relationships. Collection and detail share the
+projection of stored names, descriptions, images and selling terms. Grouped
+choices take precedence, and legacy flat variants and extras remain readable
+from both `items` and the read-only `dishes` fallback. Bare amounts retain
+their unspecified currency unless the historical dish path supplies a saved
+Kitchen currency. The native authoring form accepts only a name and optional
+description. The server restricts authoring to the verified owner in the
+Misebox development emulator and checks ownership within each transaction.
+
 The following sections describe the historical Kitchen module and
 `fireux-kitchens/legacy-layer`, including their data contracts and consumers.
 

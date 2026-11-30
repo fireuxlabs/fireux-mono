@@ -1,11 +1,9 @@
-import type { CollectionReference, DocumentReference, DocumentSnapshot } from 'firebase-admin/firestore'
+import type { CollectionReference, DocumentReference } from 'firebase-admin/firestore'
 import { createError, setResponseHeader, type H3Event } from 'h3'
 import { requireKitchenRead } from './require-read'
 import { isMiseboxKitchenInspection } from './misebox-inspection'
-import { isItemPrice, normalizeItemChoiceGroups, readItemChoiceGroups } from '../../../src/runtime/kitchen/utils/item-choices'
 
 const reviewLimit = 50
-const currencies = new Set(Intl.supportedValuesOf('currency'))
 
 export async function requireKitchenReview(event: H3Event) {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
@@ -17,62 +15,8 @@ export async function requireKitchenReview(event: H3Event) {
   return { reference: db.collection('kitchens').doc(kitchen.id), misebox }
 }
 
-function inspectChoices(source: Record<string, unknown>, historical: boolean) {
-  const { choice_groups, price_options, add_ons } = source
-  try {
-    if (choice_groups !== undefined) {
-      return { choiceGroups: normalizeItemChoiceGroups(choice_groups), invalidChoices: false }
-    }
-    const choiceGroups = historical ? normalizeItemChoiceGroups(readItemChoiceGroups({
-      price_options: Array.isArray(price_options) ? price_options : undefined,
-      add_ons: Array.isArray(add_ons) ? add_ons : undefined,
-    })) : []
-    return { choiceGroups, invalidChoices: false }
-  } catch {
-    return { choiceGroups: [], invalidChoices: true }
-  }
-}
-
 function reviewRows<T, R>(records: T[], project: (record: T) => R) {
   return { rows: records.slice(0, reviewLimit).map(project), truncated: records.length > reviewLimit }
-}
-
-function currencyCode(value: unknown) {
-  return typeof value === 'string' && currencies.has(value) ? value : undefined
-}
-
-export async function readKitchenItems(reference: DocumentReference, misebox: boolean) {
-  const items = await reference.collection('items').limit(reviewLimit + 1).get()
-  if (!misebox || !items.empty) {
-    return { ...reviewRows(items.docs, snapshot => toItem(snapshot)), source: 'items' as const }
-  }
-
-  const [dishes, kitchen] = await Promise.all([
-    reference.collection('dishes').limit(reviewLimit + 1).get(),
-    reference.get(),
-  ])
-  const currency = currencyCode(kitchen.get('currency'))
-  return {
-    ...reviewRows(dishes.docs, snapshot => toItem(snapshot, true, currency)),
-    source: 'dishes' as const,
-  }
-}
-
-function toItem(snapshot: DocumentSnapshot, historical = false, kitchenCurrency?: string) {
-  const source = snapshot.data() ?? {}
-  const url = typeof source.image === 'string' ? URL.parse(source.image) : null
-  const kind: unknown = source.item_kind
-  const safeImage = url?.protocol === 'https:' && !url.username && !url.password
-  return {
-    id: snapshot.id,
-    name: typeof source.name === 'string' ? source.name.trim() : '',
-    description: typeof source.description === 'string' ? source.description.trim() : undefined,
-    kind: kind === 'food' || kind === 'drink' ? kind : undefined,
-    image: safeImage ? url.href : undefined,
-    price: isItemPrice(source.price) ? source.price : undefined,
-    currency: currencyCode(source.currency_code) ?? kitchenCurrency,
-    ...inspectChoices(source, historical),
-  }
 }
 
 export async function readKitchenMenus(collection: CollectionReference) {

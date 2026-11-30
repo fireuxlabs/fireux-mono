@@ -49,6 +49,12 @@ maps the historical Item and Menu contracts and the review boundary. The
 ecosystem module and legacy Kitchen console described below are historical
 references for this native reset App.
 
+Menus links to the native Item collection and detail. The
+[Kitchen layer](../../../../extensions/fireux-kitchens/README.md#native-kitchen-layer)
+owns the Item projection and emulator-only identity edits. A saved Item
+exists independently of production, Menu placement and Service configuration.
+Historic prices, choices and relationships remain on their recorded paths.
+
 ## Operational tooling ownership
 
 Verified database edition, mode and location belong in the Ecosystem's

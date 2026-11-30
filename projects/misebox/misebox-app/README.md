@@ -14,7 +14,8 @@ App owns the route and the Kitchen Detail component owns acquisition.
 | `/kitchens` | Redirects to the Workspace entry |
 | `/kitchens/[id]` | Overview with account-scoped Kitchen detail |
 | `/kitchens/[id]/menus` | Menu format and recorded publication status, with access to Items |
-| `/kitchens/[id]/items` | Item names, saved prices and choices |
+| `/kitchens/[id]/items` | Item collection, with creation available in the authorized Misebox emulator |
+| `/kitchens/[id]/items/[itemId]` | Item detail and saved selling terms, with name and description editing in the authorized Misebox emulator |
 | `/kitchens/[id]/services` | Saved service configuration and interactions |
 
 The [Item and service review](../../../docs/audits/2026-11-29-misebox-item-and-service-review.md)
@@ -35,6 +36,10 @@ creation disabled. Items, Menus and Services use the same selected-Kitchen acces
 check as the overview. Items and Services prefer the current collections and
 inspect historical records when those collections are empty. The Workspace shows
 Overview, Menus and Services. Items is available from Menus.
+
+Items uses the Kitchen-scoped Item reader. The live preview displays saved
+images, base prices and choices when present. A bare amount is shown with
+unspecified currency. Read access does not enable Item writes.
 
 ## Local Kitchen development
 
@@ -67,3 +72,7 @@ pnpm --dir projects/misebox/misebox-app dev
 Open [Misebox on port 3001](http://127.0.0.1:3001). Create a FireUX User profile
 with a test account before creating a Kitchen. The server requires the
 `demo-misebox/user-provisioning` development target for Kitchen creation.
+The same target lets the verified Kitchen owner create an Item with a name
+and optional description and edit those fields on an existing Item.
+Emulator Item updates preserve the document ID and leave its stored selling
+terms, media and relationships intact.

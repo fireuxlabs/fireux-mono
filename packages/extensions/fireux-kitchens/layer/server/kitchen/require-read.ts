@@ -26,5 +26,5 @@ export async function requireKitchenRead(event: H3Event) {
   if (!kitchen) {
     throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
   }
-  return { db, kitchen }
+  return { db, kitchen, uid }
 }

@@ -1,7 +1,10 @@
 import { defineEventHandler } from 'h3'
-import { readKitchenItems, requireKitchenReview } from '../../../kitchen/review'
+import { readItemCollection } from '../../../item/read'
+import { isItemEditingAvailable } from '../../../item/write'
+import { requireKitchenReview } from '../../../kitchen/review'
 
 export default defineEventHandler(async (event) => {
   const { reference, misebox } = await requireKitchenReview(event)
-  return readKitchenItems(reference, misebox)
+  const items = await readItemCollection(reference, misebox)
+  return { ...items, editingAvailable: isItemEditingAvailable(event) }
 })
