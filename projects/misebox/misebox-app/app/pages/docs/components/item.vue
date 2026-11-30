@@ -6,12 +6,7 @@
       description="KitchenItem narrows the Core Item classification to food, drink and merchandise."
     />
     <UPageBody>
-      <UPageGrid as="section" aria-label="Item previews">
-        <section v-for="example in examples" :key="example.item.id">
-          <h2>{{ example.label }}</h2>
-          <ItemDetailCard :item="example.item" />
-        </section>
-      </UPageGrid>
+      <ItemDetailCard :item="item" />
 
       <UCard>
         <template #header>
@@ -49,21 +44,22 @@
 
 <script setup lang="ts">
 import type { Item } from 'fireux-core/item'
+import octopusRollImage from '../../../../../la-tap-berne/public/img/menu/octopus-roll.png'
 import kitchenItemModel from 'fireux-kitchens/models/item?raw'
 
 definePageMeta({ layout: 'library' })
 useHead({ title: 'Item · Misebox Components' })
 
-const examples = [
-  { label: 'Name only', item: { id: 'coffee', name: 'Coffee' } },
-  { label: 'Description', item: { id: 'sourdough', name: 'Sourdough', description: 'A slow-fermented loaf with a crisp crust.' } },
-  { label: 'Price', item: { id: 'flatbread', name: 'Flatbread', price: 12.5 } },
-  { label: 'Classification', item: { id: 'tote-bag', name: 'House espresso', item_kind: 'drink' } },
-] satisfies { label: string; item: Item }[]
+const item = {
+  id: 'octopus-roll',
+  name: 'Octopus roll',
+  description: 'Octopus, aioli, pickled red onions and chimichurri in a soft roll, served with fries.',
+  image: octopusRollImage,
+  price: 24,
+  item_kind: 'food',
+} satisfies Item
 
-const usage = `<ItemDetailCard
-  :item="{ id: 'coffee', name: 'Coffee' }"
-/>`
+const usage = '<ItemDetailCard :item="item" />'
 
 const cardProps = [
   { prop: 'item', type: 'Item', required: 'Yes', description: 'The offer to display. Supply its ID and name.' },
