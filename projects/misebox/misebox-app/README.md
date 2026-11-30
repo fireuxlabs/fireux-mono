@@ -10,13 +10,17 @@ App owns the route and the Kitchen Detail component owns acquisition.
 | Route | Composition |
 | --- | --- |
 | `/` | App and Ecosystem identity, account, User profile and App membership |
-| `/workspace/` | Temporary direct entry to the La Tap Berne Kitchen Workspace |
+| `/workspace/` | Opens the selected La Tap Berne Kitchen at its Overview route |
 | `/kitchens` | Redirects to the Workspace entry |
-| `/kitchens/[id]` | Workspace with account-scoped Kitchen detail |
-| `/kitchens/[id]/items`, `/menus`, `/services` | Authorized read-only views of selling terms, Menus and Kitchen offerings |
+| `/kitchens/[id]` | Overview with account-scoped Kitchen detail |
+| `/kitchens/[id]/menus` | Menu format and recorded publication status, with access to Items |
+| `/kitchens/[id]/items` | Item names, saved prices and choices |
+| `/kitchens/[id]/services` | Saved service configuration and interactions |
 
 The [Item and service review](../../../docs/audits/2026-11-29-misebox-item-and-service-review.md)
 records the historical models, dependency map and preview boundaries.
+The [Workspace direction](../../../docs/audits/2026-11-30-misebox-workspace-direction.md)
+records the agreed product hierarchy and how it was reconciled with discovery.
 
 ## Local read-only Misebox
 
@@ -29,7 +33,8 @@ Credentials for reads. Sign in at `/` and open `/workspace/`.
 The local server checks the signed-in account’s Kitchen access and leaves
 creation disabled. Items, Menus and Services use the same selected-Kitchen access
 check as the overview. Items and Services prefer the current collections and
-inspect historical records when those collections are empty. The Workspace entry links to La Tap Berne’s three review tabs.
+inspect historical records when those collections are empty. The Workspace shows
+Overview, Menus and Services. Items is available from Menus.
 
 ## Local Kitchen development
 

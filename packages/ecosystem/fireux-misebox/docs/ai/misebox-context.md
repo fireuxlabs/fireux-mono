@@ -19,8 +19,12 @@ alongside the earlier [product-aware findings](../../../../../docs/audits/Giraff
 and current App source. Capability, tool, commercial offering and Workspace
 placement are separate decisions. The
 [Workspace design review](../../../../../docs/audits/2026-11-30-misebox-workspace-proposal.md)
-is the review record for this cycle. Use the native App README for implemented
-behaviour and product decisions recorded by the user for approved direction.
+preserves the Giraffe proposal. The
+[Workspace direction](../../../../../docs/audits/2026-11-30-misebox-workspace-direction.md)
+records the approved product hierarchy and the reconciliation with historical
+Workspace and Search Demand evidence. Menus owns the offer, Services
+describes the customer channel, and Orders handles accepted commitments and
+fulfilment. Use the native App README for implemented behaviour.
 
 ## Refresh process
 

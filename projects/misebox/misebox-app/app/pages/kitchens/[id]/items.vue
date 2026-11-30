@@ -1,6 +1,10 @@
 <template>
   <section class="kitchen-review">
-    <UPageHeader :as="{ title: 'h2' }" title="Items" description="Read-only preview of Kitchen Items and their stored selling terms." />
+    <UPageHeader :as="{ title: 'h2' }" title="Items" description="Review this Kitchen’s sellable items and their saved prices and choices.">
+      <template #links>
+        <UButton :to="`/kitchens/${encodeURIComponent(id)}/menus`" label="Back to menus" color="neutral" variant="outline" />
+      </template>
+    </UPageHeader>
     <p v-if="data?.source === 'dishes' && data.rows.length">Showing historical Kitchen dish records.</p>
     <template v-if="data?.rows.length">
       <UPageCard v-for="item in data.rows" :key="item.id" :title="item.name || 'Unnamed item'" :description="item.description">

@@ -2,8 +2,8 @@
   <NuxtLayout
     name="workspace"
     title="Kitchen workspace"
-    collection-to="/workspace"
-    collection-label="Workspace"
+    collection-to="/"
+    collection-label="Account"
     :links="links"
   >
     <NuxtPage />
@@ -16,8 +16,12 @@ const links = computed(() => {
   const overview = `/kitchens/${encodeURIComponent(String(route.params.id))}`
   return [
     { label: 'Overview', to: overview, exact: true },
-    { label: 'Items', to: `${overview}/items`, exact: true },
-    { label: 'Menus', to: `${overview}/menus`, exact: true },
+    {
+      label: 'Menus',
+      to: `${overview}/menus`,
+      exact: true,
+      active: route.name === 'kitchens-id-items' || route.name === 'kitchens-id-menus',
+    },
     { label: 'Services', to: `${overview}/services`, exact: true },
   ]
 })

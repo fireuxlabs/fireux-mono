@@ -1,5 +1,10 @@
 <template>
-  <KitchenDetail :id="id" :key="id" />
+  <UPage>
+    <UPageHeader :as="{ title: 'h2' }" title="Overview" description="Review this Kitchen’s menus and service setup." />
+    <UPageBody>
+      <KitchenDetail :id="id" :key="id" />
+    </UPageBody>
+  </UPage>
 </template>
 
 <script setup lang="ts">
