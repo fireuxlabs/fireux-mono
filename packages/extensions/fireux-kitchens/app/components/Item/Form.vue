@@ -105,8 +105,8 @@
 
 <script setup lang="ts">
 import type { InternalApi } from 'nitropack/types'
-import type { ItemChoiceGroup } from '../../../../src/runtime/kitchen/utils/item-choices'
-import { isItemCurrency, normalizeItemSellingTerms } from '../../../../src/runtime/kitchen/utils/item-selling-terms'
+import type { ItemChoiceGroup } from '../../../src/runtime/kitchen/utils/item-choices'
+import { isItemCurrency, normalizeItemSellingTerms } from '../../../src/runtime/kitchen/utils/item-selling-terms'
 
 type KitchenItem = InternalApi['/api/kitchen/:id/items/:itemId/detail']['get']['item']
 type OptionDraft = Omit<ItemChoiceGroup['options'][number], 'price'> & { price: number | null }

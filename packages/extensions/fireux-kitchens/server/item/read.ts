@@ -1,6 +1,6 @@
 import type { DocumentReference, DocumentSnapshot } from 'firebase-admin/firestore'
-import { isItemPrice, normalizeItemChoiceGroups, readItemChoiceGroups } from '../../../src/runtime/kitchen/utils/item-choices'
-import { isItemCurrency } from '../../../src/runtime/kitchen/utils/item-selling-terms'
+import { isItemPrice, normalizeItemChoiceGroups, readItemChoiceGroups } from '../../src/runtime/kitchen/utils/item-choices'
+import { isItemCurrency } from '../../src/runtime/kitchen/utils/item-selling-terms'
 import type { KitchenItem, KitchenItemDocument } from './item.model'
 
 const limit = 50

@@ -10,6 +10,7 @@
         v-for="item in data.rows"
         :key="item.id"
         :item="item"
+        :currency="item.currency_code"
         :to="`${path}/${encodeURIComponent(item.id)}`"
       />
     </UPageGrid>

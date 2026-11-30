@@ -1,5 +1,5 @@
 import type { Item } from 'fireux-core/item'
-import type { ItemChoiceGroup } from '../../../src/runtime/kitchen/utils/item-choices'
+import type { ItemChoiceGroup } from '../../src/runtime/kitchen/utils/item-choices'
 
 export type KitchenItem = Item & {
   item_kind?: 'food' | 'drink' | 'merchandise'

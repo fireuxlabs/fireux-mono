@@ -7,9 +7,9 @@
   "types": "./src/module.ts",
   "exports": {
     ".": "./src/module.ts",
-    "./layer": "./layer/nuxt.config.ts",
+    "./layer": "./nuxt.config.ts",
     "./legacy-layer": "./src/runtime/nuxt.config.ts",
-    "./models/item": "./layer/server/item/item.model.ts",
+    "./models/item": "./server/item/item.model.ts",
     "./runtime/*.vue": {
       "types": "./src/runtime/*.vue",
       "default": "./src/runtime/*.vue"
@@ -46,7 +46,9 @@
   },
   "files": [
     "src/**/*",
-    "layer"
+    "app",
+    "server",
+    "nuxt.config.ts"
   ],
   "scripts": {
     "build": "nuxt-module-build build",

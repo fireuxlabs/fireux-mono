@@ -13,7 +13,7 @@ terminology and the current customer/staff boundary.
 
 ## Native Kitchen layer
 
-The [native Kitchen layer](layer/) is consumed as `fireux-kitchens/layer`
+The [native Kitchen layer](nuxt.config.ts) is consumed as `fireux-kitchens/layer`
 by [Misebox](../../../projects/misebox/misebox-app/README.md) and the
 [Bären Tenant preview](../../../projects/misebox/baeren-ringgenberg/native/README.md).
 It provides authenticated collection and detail for User-owned Kitchens.
@@ -26,24 +26,24 @@ Invalid scope configurations fail closed. The native create endpoint remains exc
 development emulator with the owned scope. Local read-only Misebox inspection
 uses the existing account-scoped Kitchen IDs and the same authorization for
 Overview, Items, Menus and Services. The historical binding is isolated in
-[the Misebox inspection reader](layer/server/kitchen/misebox-inspection.ts).
+[the Misebox inspection reader](server/kitchen/misebox-inspection.ts).
 Use the
 [Workspace convention](../../../docs/concepts/workspace.md) alongside its
 Project counterpart.
 
-The native [Item model and readers](layer/server/item/) use the Kitchen
+The native [Item model and readers](server/item/) use the Kitchen
 document path to scope a sellable. Menus, Services, Recipes, Ingredients,
 and Preparations are optional relationships. `KitchenItem` narrows the shared
 [Item contract](../../core/fireux-core/shared/types/item.ts) to food, drink and
 merchandise. Firestore document IDs supply identity. The collection and detail
-render the basic Item fields through [the Item card](layer/app/components/Item/DetailCard.vue).
-A saved amount is labelled as a recorded price.
+render the basic Item fields through [the Item card](../../core/fireux-core/app/components/Item/DetailCard.vue).
+The card accepts a currency code from its caller and displays a bare amount when no code is available.
 
-The Misebox Library renders the same Item card with local examples and shows
+The Misebox Library renders the Core Item card with local examples and shows
 the persisted model source through `fireux-kitchens/models/item`.
 
 The readers preserve saved currency and choices from `items` and the read-only
-`dishes` fallback. The [authoring form](layer/app/components/Item/Form.vue) and
+`dishes` fallback. The [authoring form](app/components/Item/Form.vue) and
 [selling-terms validator](src/runtime/kitchen/utils/item-selling-terms.ts) remain
 available in source. The active Workspace pages offer read-only Item inspection.
 The existing write handlers require verified ownership and the Misebox

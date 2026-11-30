@@ -1,6 +1,6 @@
 import { FieldValue, type DocumentReference, type Transaction } from 'firebase-admin/firestore'
 import { createError, type H3Event } from 'h3'
-import { isItemCurrency, normalizeItemSellingTerms } from '../../../src/runtime/kitchen/utils/item-selling-terms'
+import { isItemCurrency, normalizeItemSellingTerms } from '../../src/runtime/kitchen/utils/item-selling-terms'
 import { requireKitchenRead } from '../kitchen/require-read'
 import { isKitchenItemKind, projectItem } from './read'
 

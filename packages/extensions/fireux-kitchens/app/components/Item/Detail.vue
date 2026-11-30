@@ -1,7 +1,7 @@
 <template>
   <template v-if="data">
     <p v-if="data.source === 'dishes'">Showing a saved dish from the historical catalogue.</p>
-    <ItemDetailCard :item="data.item" />
+    <ItemDetailCard :item="data.item" :currency="data.item.currency_code" />
   </template>
   <UEmpty v-else-if="error?.statusCode === 404" title="Item not found" />
   <UAlert v-else-if="error" color="error" variant="subtle" title="Could not load this item." />

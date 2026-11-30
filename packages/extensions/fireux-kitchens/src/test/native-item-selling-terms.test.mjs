@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { projectItem } from '../../layer/server/item/read.ts'
+import { projectItem } from '../../server/item/read.ts'
 import { isItemCurrency, normalizeItemSellingTerms } from '../runtime/kitchen/utils/item-selling-terms.ts'
 
 const sizes = {
