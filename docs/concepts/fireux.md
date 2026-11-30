@@ -138,6 +138,10 @@ for signed-out catalogue reads.
 Core experiences. They add Project and Kitchen respectively through their
 native layers. See [Workspace](workspace.md).
 
+Catalogues can present offers through Core's shared
+[Item contract](../../packages/core/fireux-core/shared/types/item.ts).
+Entity layers own how offers are identified, stored, authorized and resolved.
+
 FireUX layers use native Nuxt discovery. Core's package root is its layer
 root, with `nuxt.config.ts` beside `app/`, `server/`, and `shared/`. Apps
 explicitly extend `fireux-core/layer`. Use native Nuxt and Nitro discovery for

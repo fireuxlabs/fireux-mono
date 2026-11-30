@@ -6,7 +6,7 @@
       </template>
     </UPageHeader>
     <UPageBody>
-      <ItemCollection :kitchen-id="id" />
+      <ItemCollection :kitchen-id="id" :preview-form="previewForm" />
     </UPageBody>
   </UPage>
 </template>
@@ -15,4 +15,5 @@
 definePageMeta({ key: route => route.path })
 
 const id = String(useRoute().params.id)
+const previewForm = import.meta.dev
 </script>

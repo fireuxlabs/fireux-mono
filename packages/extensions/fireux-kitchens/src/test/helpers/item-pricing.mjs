@@ -1,8 +1,8 @@
 import {
-  isItemPrice,
   readItemChoiceGroups,
 } from '../../runtime/kitchen/utils/item-choices.ts'
 import { normalizeItemChoiceGroups } from '../../runtime/kitchen/utils/item-choices.ts'
+import { normalizeItemSellingTerms } from '../../runtime/kitchen/utils/item-selling-terms.ts'
 import { readFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import { compileFunction } from 'node:vm'
@@ -11,6 +11,7 @@ const source = readFileSync(
   'utf8'
 )
   .replace(/^import[\s\S]*?from ['"][^'"]+['"];?\n/gm, '')
+  .replace(/^export \{[^\n]+from [^\n]+\n/gm, '')
   .replace(/^export /gm, '')
 export const itemPricingHelpers = compileFunction(
   stripTypeScriptTypes(source) +
@@ -19,7 +20,7 @@ export const itemPricingHelpers = compileFunction(
     'normalizeSlug',
     'normalizeItemChoiceGroups',
     'readItemChoiceGroups',
-    'isItemPrice',
+    'normalizeItemSellingTerms',
   ]
 )(
   (value) =>
@@ -30,5 +31,5 @@ export const itemPricingHelpers = compileFunction(
       .replace(/^-|-$/g, ''),
   normalizeItemChoiceGroups,
   readItemChoiceGroups,
-  isItemPrice
+  normalizeItemSellingTerms
 )

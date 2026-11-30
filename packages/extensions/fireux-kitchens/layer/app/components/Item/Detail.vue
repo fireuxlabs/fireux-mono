@@ -21,6 +21,8 @@
 </template>
 
 <script setup lang="ts">
+import type { InternalApi } from 'nitropack/types'
+
 const props = defineProps<{ kitchenId: string; itemId: string }>()
 const session = useAuth()
 const authError = session?.error
@@ -33,9 +35,9 @@ const editing = ref(false)
 
 watch(user, () => { editing.value = false }, { flush: 'sync' })
 
-function applyUpdate({ id, name, description }: { id: string; name: string; description?: string }) {
-  if (data.value?.item.id !== id) return
-  data.value = { ...data.value, item: { ...data.value.item, name, description } }
+function applyUpdate(item: InternalApi['/api/kitchen/:id/items/:itemId/update']['patch']) {
+  if (data.value?.item.id !== item.id) return
+  data.value = { ...data.value, item }
   editing.value = false
 }
 </script>

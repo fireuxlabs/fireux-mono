@@ -4,9 +4,15 @@
   <UEmpty v-else-if="!ready || (!data && user)" loading :title="ready ? 'Loading items…' : 'Checking sign-in…'" />
   <UEmpty v-else-if="!user" title="Sign in to view this Kitchen’s items." />
   <template v-else-if="data">
-    <ItemForm v-if="data.editingAvailable && creating" :kitchen-id="kitchenId" @saved="openItem" @cancel="creating = false" />
-    <div v-else-if="data.editingAvailable">
-      <UButton label="New item" @click="creating = true" />
+    <ItemForm
+      v-if="creating && (data.editingAvailable || previewForm)"
+      :kitchen-id="kitchenId"
+      :preview="!data.editingAvailable"
+      @saved="openItem"
+      @cancel="creating = false"
+    />
+    <div v-else-if="data.editingAvailable || previewForm">
+      <UButton :label="data.editingAvailable ? 'New item' : 'Preview new item form'" @click="creating = true" />
     </div>
     <p v-if="data.source === 'dishes' && data.rows.length">Showing saved dishes from the historical catalogue.</p>
     <UPageGrid v-if="data.rows.length">
@@ -23,7 +29,7 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{ kitchenId: string }>()
+const props = defineProps<{ kitchenId: string; previewForm?: boolean }>()
 const path = `/kitchens/${encodeURIComponent(props.kitchenId)}/items`
 const session = useAuth()
 const authError = session?.error

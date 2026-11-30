@@ -1,22 +1,15 @@
 <template>
-  <UPageCard :title="item.name || 'Unnamed item'" :description="item.description">
-    <template v-if="to" #title>
-      <ULink :to="to">{{ item.name || 'Unnamed item' }}</ULink>
-    </template>
-    <template v-if="!to && item.image" #header>
-      <img :src="item.image" alt="" width="520" referrerpolicy="no-referrer">
-    </template>
-    <template v-if="item.kind || hasVariants || item.price !== undefined" #footer>
-      <p v-if="item.kind">{{ item.kind === 'food' ? 'Food' : 'Drink' }}</p>
+  <CatalogueItemCard :item="catalogueItem" :to="to" :show-image="!to">
+    <template v-if="item.item_kind || hasVariants" #default>
+      <p v-if="item.item_kind">{{ item.item_kind === 'food' ? 'Food' : 'Drink' }}</p>
       <p v-if="hasVariants">Price varies by choice</p>
-      <p v-else-if="item.price !== undefined">{{ priceLabel(item.price) }}</p>
     </template>
-  </UPageCard>
+  </CatalogueItemCard>
 
   <template v-if="!to">
-    <UAlert v-if="item.invalidChoices" color="warning" variant="subtle" title="Some saved choices could not be displayed." />
+    <UAlert v-if="item.sellingTermsIssue === 'invalid'" color="warning" variant="subtle" title="Some saved selling terms are invalid." />
     <UPageCard
-      v-for="group in item.choiceGroups"
+      v-for="group in item.choice_groups"
       :key="group.id"
       :title="group.name"
       :description="group.pricing === 'full' ? 'Choose one price' : 'Extras added to the price'"
@@ -26,7 +19,7 @@
       </p>
       <ul>
         <li v-for="option in group.options" :key="option.id">
-          {{ option.label }} · {{ priceLabel(option.price) }}
+          {{ option.label }} · {{ formatItemPrice(option.price, item.currency_code) }}
         </li>
       </ul>
     </UPageCard>
@@ -40,12 +33,6 @@ const props = defineProps<{
   item: InternalApi['/api/kitchen/:id/items/:itemId/detail']['get']['item']
   to?: string
 }>()
-const hasVariants = computed(() => props.item.choiceGroups.some(group => group.pricing === 'full'))
-
-function priceLabel(price: number) {
-  const currency = props.item.currency
-  return currency
-    ? new Intl.NumberFormat('en-CH', { style: 'currency', currency, currencyDisplay: 'code' }).format(price)
-    : `${price.toLocaleString('en-CH')} (currency unspecified)`
-}
+const hasVariants = computed(() => props.item.choice_groups.some(group => group.pricing === 'full'))
+const catalogueItem = computed(() => hasVariants.value ? { ...props.item, price: undefined } : props.item)
 </script>
