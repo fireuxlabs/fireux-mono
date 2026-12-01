@@ -1,6 +1,7 @@
 <template>
   <NuxtLayout
     name="workspace"
+    app-name="Misebox"
     title="Kitchen workspace"
     collection-to="/account"
     collection-label="Account"

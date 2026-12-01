@@ -29,8 +29,9 @@ The App owns routes and selected-entity context. FireUX uses the Project route
 ID and a nested `NuxtPage`. Misebox selects a Kitchen from the account's
 authorized collection and stores the selection for the signed-in browser tab.
 The shared layout supports selected and unselected pages.
-The layout provides a heading, a return link to the collection, and a main
-region. An App supplies section links when its nested routes exist.
+The layout provides a header, an App identity link, a responsive sidebar and
+a contained main region. Apps supply the section links and can provide account
+access and header actions.
 
 The entity Detail owns acquisition through its existing server endpoint.
 Exact Workspace reads use the entity's `require-read.ts` guard, named

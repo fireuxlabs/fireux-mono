@@ -1,5 +1,5 @@
 <template>
-  <NuxtLayout name="workspace" :title="kitchen?.name ?? 'Misebox'" collection-to="/" collection-label="Home" :links="links">
+  <NuxtLayout name="workspace" app-name="Misebox" account-to="/account" :title="kitchen?.name ?? 'Misebox'" collection-to="/" collection-label="Home" :links="links">
     <template #actions>
       <UDropdownMenu v-if="kitchen && switchItems.length" :items="switchItems">
         <UButton label="Switch Kitchen" color="neutral" variant="ghost" trailing-icon="i-lucide-chevron-down" />
