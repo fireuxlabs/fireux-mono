@@ -1,0 +1,28 @@
+.detail-photo {
+  width: 100%;
+  max-width: 36rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center;
+  border-radius: calc(var(--ui-radius) * 2);
+}
+
+.detail-title {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.detail-description {
+  color: var(--ui-text-muted);
+  max-inline-size: 42ch;
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  line-height: 1.6;
+}
+
+.detail-price {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+}

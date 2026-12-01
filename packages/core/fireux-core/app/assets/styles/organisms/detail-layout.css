@@ -1,0 +1,27 @@
+.detail-overview {
+  display: grid;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.detail-identity {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.detail-content {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: 2rem;
+}
+
+.detail-content:empty {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .detail-overview[data-has-image='true'] {
+    grid-template-columns: min(55%, 36rem) minmax(0, 1fr);
+  }
+}
