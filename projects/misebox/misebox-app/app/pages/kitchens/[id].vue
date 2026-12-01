@@ -2,7 +2,7 @@
   <NuxtLayout
     name="workspace"
     title="Kitchen workspace"
-    collection-to="/"
+    collection-to="/account"
     collection-label="Account"
     :links="links"
   >

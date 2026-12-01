@@ -9,17 +9,24 @@ App owns the route and the Kitchen Detail component owns acquisition.
 
 | Route | Composition |
 | --- | --- |
-| `/` | App and Ecosystem identity, account, User profile and App membership |
+| `/` | Workspace home and the signed-in account’s available Kitchen choices |
+| `/account` | App and Ecosystem identity, explicit sign-in, User profile and App membership |
 | `/docs/components` | Development-only component Library |
 | `/docs/components/item` | Pill, Card, Workspace Detail and Public Detail study |
 | `/docs/components/menu` | Local Menu, MenuItem packet and selected Item study |
-| `/workspace/` | Opens the selected La Tap Berne Kitchen at its Overview route |
+| `/workspace/` | Selected Kitchen overview and switcher |
 | `/kitchens` | Read-only directory of Kitchens available to the signed-in account |
 | `/kitchens/[id]` | Overview with account-scoped Kitchen detail |
 | `/kitchens/[id]/menus` | Menu format and recorded publication status, with access to Items |
 | `/kitchens/[id]/items` | Read-only Item collection |
 | `/kitchens/[id]/items/[itemId]` | Read-only Item detail |
 | `/kitchens/[id]/services` | Saved service configuration and interactions |
+
+Misebox keeps the selected Kitchen ID with the verified account UID in
+session storage for the current tab. The selection survives reloads, clears on
+sign-out or account changes, and is checked against the authorized Kitchen
+collection. Kitchen APIs independently authorize each protected request. The
+Overview links to the existing Kitchen-ID routes for Menus, Items and Services.
 
 In development, the Kitchen directory can compare the signed-in account’s
 Kitchen documents, the directory API response, and the native model. The raw read

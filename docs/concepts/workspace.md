@@ -2,8 +2,10 @@
 
 Workspace is an optional management capability composed alongside an
 [entity](fireux.md). FireUX adds the native Workspace layout around Project
-at `/projects/{id}`. Misebox uses the same layout around Kitchen at
-`/kitchens/{id}`. Holzworm and Blank use their existing compositions.
+at `/projects/{id}`. Misebox uses the same layout at `/` for Kitchen selection
+and at `/workspace` for the selected Kitchen. Its existing Kitchen-ID
+operator routes also use the layout. Holzworm and Blank use their existing
+compositions.
 
 ## Native entity pattern
 
@@ -23,8 +25,10 @@ through its shared layout and the App's routes.
 
 ## Routing and access
 
-The App owns the route hierarchy. A selected entity's parent route selects
-the native Workspace layout and renders a nested `NuxtPage`. The route ID supplies the context.
+The App owns routes and selected-entity context. FireUX uses the Project route
+ID and a nested `NuxtPage`. Misebox selects a Kitchen from the account's
+authorized collection and stores the selection for the signed-in browser tab.
+The shared layout supports selected and unselected pages.
 The layout provides a heading, a return link to the collection, and a main
 region. An App supplies section links when its nested routes exist.
 
@@ -39,7 +43,7 @@ The native Kitchen and Project readers acquire documents owned by the verified
 User. On the original Misebox target, the Kitchen read boundaries use the
 temporary [historical account association path](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer).
 Items, Menus and Services reuse the same Kitchen read boundary.
-Workspace holds no selected record, performs no reads, and grants no access.
+The shared Workspace layout holds no selected record, performs no reads, and grants no access.
 FireUX provides an Overview at `/projects/{id}` and an Ecosystems section at
 `/projects/{id}/ecosystems`. The section reads Ecosystems whose existing
 `project_id` matches the owned Project in the configured runtime database.

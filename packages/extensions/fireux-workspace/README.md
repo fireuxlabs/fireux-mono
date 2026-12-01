@@ -5,8 +5,9 @@ optional native layer is `fireux-workspace/layer`. Add it beside Core and the
 entity layer in the consuming App's Nuxt configuration.
 
 The native `workspace` layout takes a title, a return link to the
-entity's collection and optional native Nuxt UI navigation items. The App owns the nested routes, whose URL supplies the
-selected ID. The layout renders the active child through its slot. The entity
+entity's collection and optional native Nuxt UI navigation items. Apps may
+supply header actions through the `actions` slot. The App owns routes and any
+selected-entity context. The layout renders the active page through its slot. The entity
 component acquires the record, and the entity's Nitro handler authorizes access.
 
 See the [Project implementation](../../../projects/fireux/fireux-app/README.md),

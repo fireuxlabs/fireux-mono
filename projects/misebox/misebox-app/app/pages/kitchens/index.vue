@@ -2,7 +2,7 @@
   <UContainer>
     <UPageHeader title="Kitchen directory">
       <template #links>
-        <UButton to="/" label="Account" color="neutral" variant="outline" />
+        <UButton to="/account" label="Account" color="neutral" variant="outline" />
       </template>
     </UPageHeader>
     <UPageBody>
