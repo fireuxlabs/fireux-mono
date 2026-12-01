@@ -2,7 +2,7 @@
   <UPage>
     <UPageHeader headline="Core" title="Item" description="The shared contract for a business offer." />
     <UPageBody>
-      <ItemDetailCard :item="item" currency="CHF" />
+      <ItemDetail :item="item" currency="CHF" />
       <UCard>
         <template #header><h2>Model and properties</h2></template>
         <pre><code>{{ itemModel.trim() }}</code></pre>
@@ -31,5 +31,5 @@ const item = {
   item_kind: 'lighting',
 }
 
-const usage = '<ItemDetailCard :item="item" currency="CHF" />'
+const usage = '<ItemDetail :item="item" currency="CHF" />'
 </script>

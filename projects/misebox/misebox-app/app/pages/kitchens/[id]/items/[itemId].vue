@@ -1,12 +1,8 @@
 <template>
   <UPage>
-    <UPageHeader :as="{ title: 'h2' }" title="Item">
-      <template #links>
-        <UButton :to="`/kitchens/${encodeURIComponent(id)}/items`" label="Back to items" color="neutral" variant="outline" />
-      </template>
-    </UPageHeader>
     <UPageBody>
-      <ItemDetail :kitchen-id="id" :item-id="itemId" />
+      <UBreadcrumb :items="[{ label: 'Items', to: `/kitchens/${encodeURIComponent(id)}/items` }, { label: 'Detail' }]" />
+      <ItemWorkspaceDetail :kitchen-id="id" :item-id="itemId" />
     </UPageBody>
   </UPage>
 </template>

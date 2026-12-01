@@ -36,7 +36,7 @@ document path to scope a sellable. Menus, Services, Recipes, Ingredients,
 and Preparations are optional relationships. `KitchenItem` narrows the shared
 [Item contract](../../core/fireux-core/shared/types/item.ts) to food, drink and
 merchandise. Firestore document IDs supply identity. The collection and detail
-render the basic Item fields through [the Item card](../../core/fireux-core/app/components/Item/DetailCard.vue).
+render the basic Item fields through [the Item card](../../core/fireux-core/app/components/Item/Detail.vue).
 The card accepts a currency code from its caller and displays a bare amount when no code is available.
 
 The Misebox Library renders the Core Item card with local examples and shows

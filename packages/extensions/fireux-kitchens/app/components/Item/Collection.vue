@@ -5,15 +5,30 @@
   <UEmpty v-else-if="!user" title="Sign in to view this Kitchen’s items." />
   <template v-else-if="data">
     <p v-if="data.source === 'dishes' && data.rows.length">Showing saved dishes from the historical catalogue.</p>
-    <UPageGrid v-if="data.rows.length">
-      <ItemDetailCard
-        v-for="item in data.rows"
-        :key="item.id"
-        :item="item"
-        :currency="item.currency_code"
-        :to="`${path}/${encodeURIComponent(item.id)}`"
-      />
-    </UPageGrid>
+    <template v-if="data.rows.length">
+      <UFieldGroup role="group" aria-label="Item layout">
+        <UButton label="Pill" color="neutral" :variant="expanded ? 'outline' : 'solid'" :aria-pressed="!expanded" @click="expanded = false" />
+        <UButton label="Card" color="neutral" :variant="expanded ? 'solid' : 'outline'" :aria-pressed="expanded" @click="expanded = true" />
+      </UFieldGroup>
+      <UPageGrid v-if="expanded">
+        <ItemCard
+          v-for="item in data.rows"
+          :key="item.id"
+          :item="item"
+          :currency="item.currency_code"
+          :to="`${path}/${encodeURIComponent(item.id)}`"
+        />
+      </UPageGrid>
+      <div v-else class="item-pills">
+        <ItemPill
+          v-for="item in data.rows"
+          :key="item.id"
+          :item="item"
+          :currency="item.currency_code"
+          :to="`${path}/${encodeURIComponent(item.id)}`"
+        />
+      </div>
+    </template>
     <UEmpty v-else title="No items yet" />
     <p v-if="data.truncated">Showing the first 50 items.</p>
   </template>
@@ -22,6 +37,7 @@
 <script setup lang="ts">
 const props = defineProps<{ kitchenId: string }>()
 const path = `/kitchens/${encodeURIComponent(props.kitchenId)}/items`
+const expanded = ref(false)
 const session = useAuth()
 const authError = session?.error
 const ready = computed(() => session?.ready.value)
@@ -31,3 +47,12 @@ const message = computed(() => error.value?.statusCode === 404
   ? 'Kitchen not found.'
   : 'Could not load this Kitchen’s items.')
 </script>
+
+<style scoped>
+.item-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 1rem;
+}
+</style>

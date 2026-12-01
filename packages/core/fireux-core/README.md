@@ -65,7 +65,7 @@ typed HTTP routes. Add entity subdirectories only when they improve navigation.
 ## Current capabilities
 
 The shared [Item contract](shared/types/item.ts) models a business offer and is
-available as a type import from `fireux-core/item`. The [Item detail card](app/components/Item/DetailCard.vue) renders common fields and accepts a default slot for additional content.
+available as a type import from `fireux-core/item`. The [Item detail card](app/components/Item/Detail.vue) renders common fields and accepts a default slot for additional content.
 Extensions define their own Item kinds and own acquisition, storage,
 authorization and specialized terms. Currency belongs to the commercial context.
 

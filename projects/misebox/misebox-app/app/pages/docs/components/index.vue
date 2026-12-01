@@ -10,6 +10,11 @@
         description="See how Misebox specializes the shared Item and presents it in a Kitchen."
         to="/docs/components/item"
       />
+      <UPageCard
+        title="Menu"
+        description="Browse a Menu and open the underlying Item details."
+        to="/docs/components/menu"
+      />
     </UPageBody>
   </UPage>
 </template>

@@ -11,7 +11,8 @@ App owns the route and the Kitchen Detail component owns acquisition.
 | --- | --- |
 | `/` | App and Ecosystem identity, account, User profile and App membership |
 | `/docs/components` | Development-only component Library |
-| `/docs/components/item` | KitchenItem model and live Item card examples |
+| `/docs/components/item` | Pill, Card, Workspace Detail and Public Detail study |
+| `/docs/components/menu` | Local Menu, MenuItem packet and selected Item study |
 | `/workspace/` | Opens the selected La Tap Berne Kitchen at its Overview route |
 | `/kitchens` | Redirects to the Workspace entry |
 | `/kitchens/[id]` | Overview with account-scoped Kitchen detail |
@@ -24,6 +25,19 @@ The [Item and service review](../../../docs/audits/2026-11-29-misebox-item-and-s
 records the historical models, dependency map and preview boundaries.
 The [Workspace direction](../../../docs/audits/2026-11-30-misebox-workspace-direction.md)
 records the agreed product hierarchy and how it was reconciled with discovery.
+
+## Item presentation
+
+The Workspace collection switches between Pill and Card using the same rows.
+Kitchen's `ItemWorkspaceDetail` acquires the authorized Item. Core's
+`ItemDetail` presents it. The public detail in the component study uses local
+examples. Customer acquisition will need its own access boundary and must
+retain the selected MenuItem's selling price.
+
+Kitchen owns its operating currency. Existing stored currency fields remain
+readable during the transition. Menu visibility should be a boolean. Item
+identity can synchronize to MenuItems, which keep independent selling prices
+and share the Item image reference. The synchronization mechanism remains open.
 
 ## Local read-only Misebox
 
