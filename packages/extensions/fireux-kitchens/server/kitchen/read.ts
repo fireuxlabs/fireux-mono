@@ -7,13 +7,16 @@ function toKitchenResponse(snapshot: DocumentSnapshot, uid: string) {
     return null
   }
 
+  return { id: snapshot.id, name: kitchen.name, ...projectKitchenFields(kitchen) }
+}
+
+export function projectKitchenFields(kitchen: Partial<KitchenDocument>) {
   return {
-    id: snapshot.id,
-    name: kitchen.name,
     description: typeof kitchen.description === 'string' ? kitchen.description : '',
     ...(typeof kitchen.slug === 'string' && kitchen.slug.trim() && { slug: kitchen.slug }),
     ...(typeof kitchen.currency === 'string' && /^[A-Z]{3}$/.test(kitchen.currency) && { currency: kitchen.currency }),
     ...(typeof kitchen.visible === 'boolean' && { visible: kitchen.visible }),
+    ...(typeof kitchen.place_id === 'string' && isFirestoreDocumentId(kitchen.place_id) && { place_id: kitchen.place_id }),
   }
 }
 

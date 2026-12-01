@@ -20,7 +20,11 @@ stores an empty description when the operator leaves it blank. Slug, operating
 currency, visibility, operational context and Place reference are optional.
 Authenticated reads project permitted fields and keep operational context and
 ownership out of the directory payload. The historical reader retains its
-existing authorization and identity fallbacks.
+existing authorization and identity fallbacks. The Kitchen Detail editor
+submits only the changed name, description, slug, currency or visibility.
+Saving requires the Misebox provisioning emulator and verified document
+ownership inside the update transaction. Live development offers an edit
+preview with saving disabled.
 
 [Menu](server/menu/menu.model.ts) and [Item](server/item/item.model.ts) are
 independent branches under `kitchens/{kitchenId}/menus` and

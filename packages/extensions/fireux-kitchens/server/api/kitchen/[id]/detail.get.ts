@@ -1,7 +1,8 @@
 import { defineEventHandler } from 'h3'
+import { isKitchenDevelopmentWriteTarget } from '../../../kitchen/development-write'
 import { requireKitchenRead } from '../../../kitchen/require-read'
 
 export default defineEventHandler(async (event) => {
   const { kitchen } = await requireKitchenRead(event)
-  return kitchen
+  return { ...kitchen, editingAvailable: isKitchenDevelopmentWriteTarget(event) }
 })

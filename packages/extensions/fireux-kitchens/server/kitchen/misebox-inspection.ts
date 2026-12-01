@@ -1,5 +1,6 @@
 import type { Firestore } from 'firebase-admin/firestore'
 import type { H3Event } from 'h3'
+import { projectKitchenFields } from './read'
 
 /** Compatibility with the existing Misebox records in its original database. */
 export function isMiseboxKitchenInspection(event: H3Event) {
@@ -60,11 +61,10 @@ export async function readMiseboxKitchens(db: Firestore, kitchenIds: string[]) {
     if (!data || (data.id !== undefined && data.id !== snapshot.id)) return []
     const name = [data.name, data.identity?.name, placeNames.get(snapshot.id)]
       .find(value => typeof value === 'string' && value.trim())
-    const description = data.description
     return [{
       id: snapshot.id,
       name: typeof name === 'string' ? name.trim() : snapshot.id,
-      description: typeof description === 'string' ? description : '',
+      ...projectKitchenFields(data),
     }]
   })
 }
