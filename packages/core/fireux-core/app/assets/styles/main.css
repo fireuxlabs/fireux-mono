@@ -1,0 +1,5 @@
+@layer theme, base, components, utilities;
+
+@import './atoms/typography.css' layer(components);
+@import './atoms/photography.css' layer(components);
+@import './organisms/detail.css' layer(components);

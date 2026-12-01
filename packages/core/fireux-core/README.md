@@ -62,6 +62,18 @@ discovered components by name or import them from `#components`. Import
 discovered shared values through `#imports` and consume server behavior through
 typed HTTP routes. Add entity subdirectories only when they improve navigation.
 
+## Shared styling
+
+The [Core CSS entry point](app/assets/styles/main.css) is registered by the
+Nuxt layer. It loads opt-in visual classes such as `title`, `photo` and
+`detail-overview` in the `components` cascade layer. Use atoms for visual roles such as typography and photography,
+molecules for combinations of primitives, and organisms for larger layouts.
+Add styles as components demonstrate a need for them.
+
+Core owns shared visual classes. Extensions own domain styling, Apps own
+branding and page containment, and components keep unique styles local.
+Use Nuxt UI theme tokens and primitives for their existing responsibilities.
+
 ## Current capabilities
 
 The shared [Item contract](shared/types/item.ts) models a business offer and is
