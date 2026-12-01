@@ -9,6 +9,9 @@ export type MenuItem = {
 export type Menu = {
   id: string
   name: string
-  description?: string
+  description: string
+  visible: boolean
   items: MenuItem[]
 }
+
+export type MenuDocument = Omit<Menu, 'id'>

@@ -25,7 +25,7 @@
 </template>
 
 <script setup lang="ts">
-import type { MenuItem } from '~/types/menu'
+import type { MenuItem } from 'fireux-kitchens/models/menu'
 
 const props = defineProps<{ items: MenuItem[]; currency: string }>()
 const emit = defineEmits<{ select: [id: string] }>()

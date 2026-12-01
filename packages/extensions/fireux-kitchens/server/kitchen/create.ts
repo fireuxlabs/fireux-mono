@@ -16,7 +16,7 @@ export async function createKitchen(db: Firestore, uid: string, input: unknown) 
 
   const profile = db.collection('users').doc(uid)
   const kitchen = db.collection('kitchens').doc()
-  const identity = { name, ...(description && { description }) }
+  const identity = { name, description: description ?? '' }
   const document: KitchenDocument = { ...identity, owner_id: uid }
 
   await db.runTransaction(async (transaction) => {

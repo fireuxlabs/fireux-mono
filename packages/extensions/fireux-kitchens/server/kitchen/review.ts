@@ -29,7 +29,7 @@ export async function readKitchenMenus(collection: CollectionReference) {
       slug: typeof slug === 'string' ? slug : undefined,
       status: status === 'draft' || status === 'published' || status === 'archived' ? status : undefined,
       format: format === 'interactive' || format === 'document' ? format : undefined,
-    }
+    } as const
   })
 }
 

@@ -33,7 +33,7 @@
 
 <script setup lang="ts">
 import type { Item } from 'fireux-core/item'
-import type { Menu } from '~/types/menu'
+import type { Menu } from 'fireux-kitchens/models/menu'
 
 definePageMeta({ layout: 'library' })
 useHead({ title: 'Menu · Misebox Components' })
@@ -67,6 +67,7 @@ const menu: Menu = {
   id: 'small-plates',
   name: 'Small plates',
   description: 'Spanish-inspired bites to share around the table.',
+  visible: true,
   items: [
     { item_id: 'tortilla', name: 'Tortilla de Patata', description: 'Spanish potato and onion omelette.', price: 12, image: tortilla.image },
     { item_id: 'octopus-roll', name: 'Octopus roll', description: 'Octopus, pickled onion and chimichurri.', price: 24, image: octopus.image },

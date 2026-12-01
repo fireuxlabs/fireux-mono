@@ -11,6 +11,29 @@ for the relevant Kitchen capability.
 See the [Menu and service glossary](docs/menu-service-glossary.md) for Kitchen
 terminology and the current customer/staff boundary.
 
+## Native Kitchen and its records
+
+The [Kitchen contract](server/kitchen/kitchen.model.ts) uses a generated
+Firestore document ID for new Kitchens. The document path supplies the domain
+`id`. The root stores `name`, `description` and the verified `owner_id`. Creation
+stores an empty description when the operator leaves it blank. Slug, operating
+currency, visibility, operational context and Place reference are optional.
+Authenticated reads project permitted fields and keep operational context and
+ownership out of the directory payload. The historical reader retains its
+existing authorization and identity fallbacks.
+
+[Menu](server/menu/menu.model.ts) and [Item](server/item/item.model.ts) are
+independent branches under `kitchens/{kitchenId}/menus` and
+`kitchens/{kitchenId}/items`. A Menu carries an ordered array of display packets
+that reference Items. The packet price is the Menu's base selling price.
+The Kitchen supplies operating currency. The Menu study uses the native contract
+while existing Menu reads retain historical publication semantics.
+
+Future branches use `offerings`, `orders`, `ingredients`, `recipes`, `prep`,
+`stations`, `team` and `integrations` when their capabilities are implemented.
+The native preparation branch is `prep`. Preserve historical `prep-items` paths
+and consumers until that capability is reviewed.
+
 ## Native Kitchen layer
 
 The [native Kitchen layer](nuxt.config.ts) is consumed as `fireux-kitchens/layer`

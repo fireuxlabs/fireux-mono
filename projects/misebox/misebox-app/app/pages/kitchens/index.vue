@@ -1,7 +1,22 @@
 <template>
-  <div />
+  <UContainer>
+    <UPageHeader title="Kitchen directory">
+      <template #links>
+        <UButton to="/" label="Account" color="neutral" variant="outline" />
+      </template>
+    </UPageHeader>
+    <UPageBody>
+      <KitchenCollection :creation-enabled="false" :show-heading="false">
+        <template v-if="showInspection" #inspection="{ response }">
+          <KitchenJsonInspection :response="response" />
+        </template>
+      </KitchenCollection>
+    </UPageBody>
+  </UContainer>
 </template>
 
 <script setup lang="ts">
-await navigateTo('/workspace', { replace: true })
+import KitchenJsonInspection from '../../dev/KitchenJsonInspection.vue'
+
+const showInspection = import.meta.dev
 </script>

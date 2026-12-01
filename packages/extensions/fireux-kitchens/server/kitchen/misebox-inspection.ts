@@ -64,7 +64,7 @@ export async function readMiseboxKitchens(db: Firestore, kitchenIds: string[]) {
     return [{
       id: snapshot.id,
       name: typeof name === 'string' ? name.trim() : snapshot.id,
-      ...(typeof description === 'string' && { description }),
+      description: typeof description === 'string' ? description : '',
     }]
   })
 }

@@ -14,12 +14,19 @@ App owns the route and the Kitchen Detail component owns acquisition.
 | `/docs/components/item` | Pill, Card, Workspace Detail and Public Detail study |
 | `/docs/components/menu` | Local Menu, MenuItem packet and selected Item study |
 | `/workspace/` | Opens the selected La Tap Berne Kitchen at its Overview route |
-| `/kitchens` | Redirects to the Workspace entry |
+| `/kitchens` | Read-only directory of Kitchens available to the signed-in account |
 | `/kitchens/[id]` | Overview with account-scoped Kitchen detail |
 | `/kitchens/[id]/menus` | Menu format and recorded publication status, with access to Items |
 | `/kitchens/[id]/items` | Read-only Item collection |
 | `/kitchens/[id]/items/[itemId]` | Read-only Item detail |
 | `/kitchens/[id]/services` | Saved service configuration and interactions |
+
+In development, the Kitchen directory can compare the signed-in account’s
+Kitchen documents, the directory API response, and the native model. The raw read
+is limited to the existing Misebox database and the account’s verified Kitchen
+grants within the configured deployment scope. The alignment preview shows
+proposed additions, unresolved fields, and dispositions for saved properties.
+It preserves the original inspection output and performs no writes.
 
 The [Item and service review](../../../docs/audits/2026-11-29-misebox-item-and-service-review.md)
 records the historical models, dependency map and preview boundaries.

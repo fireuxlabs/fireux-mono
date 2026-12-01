@@ -1,6 +1,6 @@
 <template>
-  <section v-if="user" class="kitchen-collection" aria-labelledby="my-kitchens">
-    <h2 id="my-kitchens">My kitchens</h2>
+  <section v-if="user" class="kitchen-collection" :aria-label="showHeading ? 'My kitchens' : undefined">
+    <h2 v-if="showHeading">My kitchens</h2>
     <UAlert v-if="error" color="error" variant="subtle" title="Could not load your kitchens." />
     <p v-if="!error && !kitchens" role="status">Loading kitchens…</p>
     <p v-if="kitchens && !kitchens.length">No kitchens are available for this account.</p>
@@ -14,6 +14,7 @@
         />
       </li>
     </ul>
+    <slot name="inspection" :response="data" />
     <KitchenCreate v-if="creationEnabled" :key="user.uid" @created="addKitchen" />
   </section>
   <p v-else-if="ready">Sign in to view your kitchens.</p>
@@ -22,7 +23,9 @@
 <script setup lang="ts">
 import type { InternalApi } from 'nitropack/types'
 
-defineProps<{ creationEnabled: boolean }>()
+withDefaults(defineProps<{ creationEnabled: boolean; showHeading?: boolean }>(), {
+  showHeading: true,
+})
 type CreatedKitchen = InternalApi['/api/kitchen/create']['post']
 
 const session = useAuth()
