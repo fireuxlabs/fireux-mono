@@ -1,18 +1,11 @@
 <template>
-  <UPage>
-    <UPageHeader :as="{ title: 'h2' }" title="Items" description="The things this Kitchen sells.">
-      <template #links>
-        <UButton :to="`/kitchens/${encodeURIComponent(id)}/menus`" label="Back to menus" color="neutral" variant="outline" />
-      </template>
-    </UPageHeader>
-    <UPageBody>
-      <ItemCollection :kitchen-id="id" />
-    </UPageBody>
-  </UPage>
+  <WorkspaceItems :id="id" :base-path="basePath" />
 </template>
 
 <script setup lang="ts">
 definePageMeta({ key: route => route.path })
 
-const id = String(useRoute().params.id)
+const route = useRoute()
+const id = String(route.params.id)
+const basePath = `/kitchens/${encodeURIComponent(id)}`
 </script>

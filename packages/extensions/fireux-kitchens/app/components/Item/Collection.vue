@@ -35,8 +35,8 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{ kitchenId: string }>()
-const path = `/kitchens/${encodeURIComponent(props.kitchenId)}/items`
+const props = defineProps<{ kitchenId: string; itemsPath?: string }>()
+const path = computed(() => props.itemsPath ?? `/kitchens/${encodeURIComponent(props.kitchenId)}/items`)
 const expanded = ref(false)
 const session = useAuth()
 const authError = session?.error

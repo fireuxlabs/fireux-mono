@@ -2,10 +2,18 @@
 
 Workspace is an optional management capability composed alongside an
 [entity](fireux.md). FireUX Project and Misebox Kitchen operator route parents compose
-`WorkspaceFrame` and render their children through `NuxtPage`. Misebox
-uses the `workspace` layout at `/` and `/workspace`. That layout delegates
-to the same frame. Holzworm and Blank use their existing
+`LayoutsWorkspacePage` and render their children through `NuxtPage`. Misebox
+uses the `workspace` layout at `/`. Its `/workspace` parent composes the
+frame directly and passes the authorized selection to Overview, Menus, Items
+and Services child routes. Holzworm and Blank use their existing
 compositions.
+
+## Layout component placement
+
+Native Nuxt layout entry points live in `app/layouts/`. Components dedicated
+to building a layout live in `app/components/Layouts/<Layout>/`. Route parents
+and native layouts can compose the same layout component. Domain components
+stay in their domain family, including when a layout displays them.
 
 ## Native entity pattern
 

@@ -1,11 +1,11 @@
 <template>
-  <WorkspaceFrame app-name="Misebox" title="Kitchen workspace" :links="links">
+  <LayoutsWorkspacePage app-name="Misebox" title="Kitchen workspace" :links="links">
     <template #actions>
       <UButton to="/account" label="Account" color="neutral" variant="outline" />
     </template>
 
     <NuxtPage />
-  </WorkspaceFrame>
+  </LayoutsWorkspacePage>
 </template>
 
 <script setup lang="ts">

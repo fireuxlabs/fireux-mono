@@ -4,7 +4,7 @@ Misebox composes the native FireUX Core App, Ecosystem, Auth, User and AppUser
 experiences. It adds `fireux-kitchens/layer` for [Kitchen](../../../packages/extensions/fireux-kitchens/README.md).
 Users can create, list and open their own Kitchens. AppUser membership is
 independent of Kitchen ownership.
-The selected Kitchen route parent composes `WorkspaceFrame` from
+The selected Kitchen route parent composes `LayoutsWorkspacePage` from
 `fireux-workspace/layer` and renders its children with `NuxtPage`. The App
 owns the route and the Kitchen Detail component owns acquisition.
 
@@ -15,7 +15,11 @@ owns the route and the Kitchen Detail component owns acquisition.
 | `/docs/components` | Development-only component Library |
 | `/docs/components/item` | Pill, Card, Workspace Detail and Public Detail study |
 | `/docs/components/menu` | Local Menu, MenuItem packet and selected Item study |
-| `/workspace/` | Selected Kitchen overview and switcher |
+| `/workspace` | Selected Kitchen overview and switcher |
+| `/workspace/menus` | Selected Kitchen menus |
+| `/workspace/items` | Selected Kitchen items |
+| `/workspace/items/[id]` | Selected Kitchen item detail |
+| `/workspace/services` | Selected Kitchen services |
 | `/kitchens` | Read-only directory of Kitchens available to the signed-in account |
 | `/kitchens/[id]` | Overview with account-scoped Kitchen detail |
 | `/kitchens/[id]/menus` | Menu format and recorded publication status, with access to Items |
@@ -27,7 +31,8 @@ Misebox keeps the selected Kitchen ID with the verified account UID in
 session storage for the current tab. The selection survives reloads, clears on
 sign-out or account changes, and is checked against the authorized Kitchen
 collection. Kitchen APIs independently authorize each protected request. The
-Overview links to the existing Kitchen-ID routes for Menus, Items and Services.
+Workspace navigation stays within the selected Kitchen’s nested routes. Direct
+Kitchen-ID routes remain available and share the existing views.
 
 In development, the Kitchen directory can compare the signed-in account’s
 Kitchen documents, the directory API response, and the native model. The raw read
