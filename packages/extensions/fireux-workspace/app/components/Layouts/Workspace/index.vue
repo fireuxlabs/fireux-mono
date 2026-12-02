@@ -2,8 +2,8 @@
   <UDashboardGroup unit="rem" :persistent="false">
     <UDashboardSidebar :min-size="12" :default-size="14">
       <template #header>
-        <ULink to="/" :aria-label="`${appName ?? title} home`">
-          {{ appName ?? title }}
+        <ULink to="/" :aria-label="$slots.brand ? undefined : `${appName ?? title} home`">
+          <slot name="brand">{{ appName ?? title }}</slot>
         </ULink>
       </template>
 

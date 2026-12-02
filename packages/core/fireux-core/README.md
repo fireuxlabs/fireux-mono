@@ -20,6 +20,11 @@ principles.
 native Nuxt UI header, main content slot and footer. Apps can compose it
 explicitly. Core leaves Nuxt fallback layout selection to the App.
 
+[`AppWordmark`](app/components/App/Wordmark.vue) renders the running App's
+published wordmark in the active colour mode, with the App name as fallback.
+It shares Core's App Detail acquisition. Consuming layouts supply the link
+and placement.
+
 ## Native App configuration
 
 Extend the [package’s Nuxt layer](package.json) at `fireux-core/layer` and

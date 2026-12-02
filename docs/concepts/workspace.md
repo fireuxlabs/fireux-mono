@@ -75,7 +75,9 @@ authorized collection and stores the selection for the signed-in browser tab.
 The shared frame supports selected and unselected pages.
 The frame provides a header, an App identity link, a responsive sidebar and
 a contained main region. Apps supply section navigation and can provide account
-access and header actions.
+access and header actions. Apps can supply the home link's contents through
+the `brand` slot. Core's `AppWordmark` uses the running App projection and
+active colour mode. The selected entity supplies its own identity separately.
 
 The entity Detail owns acquisition through its existing server endpoint.
 Exact Workspace reads use the entity's `require-read.ts` guard, named

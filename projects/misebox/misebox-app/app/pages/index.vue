@@ -1,5 +1,9 @@
 <template>
   <NuxtLayout name="workspace" title="Misebox" collection-to="/account" collection-label="Account">
+    <template #brand>
+      <AppWordmark fallback-name="Misebox" />
+    </template>
+
     <UPage>
       <UPageHeader
         v-if="user"

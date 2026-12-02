@@ -1,5 +1,9 @@
 <template>
   <LayoutsWorkspace app-name="Misebox" title="Kitchen workspace" :navigation="navigation">
+    <template #brand>
+      <AppWordmark fallback-name="Misebox" />
+    </template>
+
     <template #actions>
       <UButton to="/account" label="Account" color="neutral" variant="outline" />
     </template>

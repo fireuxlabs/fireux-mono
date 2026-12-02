@@ -98,6 +98,23 @@ FireUX Main (3) will review the
 before Directory design begins. Find My SEO is parked as a possible future
 Directory, Portfolio and Workspace consumer.
 
+### Misebox wordmark follow-up
+
+Misebox supplies Core's App wordmark through the Workspace sidebar's
+`brand` slot. Desktop and mobile review covered both colour modes and
+the projected App name fallback. Authenticated emulator checks covered
+switching between two Kitchens on Menus, reloading with the selection
+retained, and switching back on Services. The wordmark stayed independent
+of the selected Kitchen. **Authenticated switching and reload against
+live Kitchen records remain outstanding.**
+
+**Separate Item detail issue.** In the authenticated emulator preview,
+clicking a row from `/workspace/items` opened `/workspace/items/item` and
+displayed “Item not found.” Reloading that same page displayed the Item.
+The protected detail endpoint for the exact Kitchen and Item returned 200.
+The cause is unverified. Reproduce client navigation separately when
+returning to Items. No Item code changed in the wordmark slice.
+
 Preserve `/workspace` and its nested routes, account-scoped Kitchen selection,
 and direct `/kitchens/[id]/…` access. Selection, read access and mutation
 authority are separate. No live writes or layout changes are part of transfer.

@@ -9,9 +9,5 @@
 </template>
 
 <script setup lang="ts">
-const { data, error, status, refresh } = await useFetch('/api/app/detail', {
-  key: 'app-detail',
-  retry: 0,
-  onResponse: useDataSource('app-detail-source'),
-})
+const { data, error, status, refresh } = await useAppDetail()
 </script>

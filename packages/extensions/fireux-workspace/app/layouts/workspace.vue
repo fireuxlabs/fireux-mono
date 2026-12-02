@@ -1,6 +1,9 @@
 <template>
   <LayoutsWorkspace :title="title" :app-name="appName" :account-to="accountTo" :navigation="navigation">
     <slot />
+    <template v-if="$slots.brand" #brand>
+      <slot name="brand" />
+    </template>
     <template #actions>
       <slot name="actions">
         <UButton :to="collectionTo" :label="collectionLabel" color="neutral" variant="outline" />

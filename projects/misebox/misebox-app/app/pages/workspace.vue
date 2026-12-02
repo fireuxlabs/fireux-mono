@@ -1,5 +1,9 @@
 <template>
   <LayoutsWorkspace app-name="Misebox" account-to="/account" :title="kitchen?.name ?? 'Misebox'" :navigation="navigation">
+    <template #brand>
+      <AppWordmark fallback-name="Misebox" />
+    </template>
+
     <template #actions>
       <UDropdownMenu v-if="kitchen && switchItems.length" :items="switchItems">
         <UButton label="Switch Kitchen" color="neutral" variant="ghost" trailing-icon="i-lucide-chevron-down" />
