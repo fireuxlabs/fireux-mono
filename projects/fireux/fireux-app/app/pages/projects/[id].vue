@@ -1,16 +1,16 @@
 <template>
-  <NuxtLayout
-    name="workspace"
-    title="Project workspace"
-    collection-to="/projects"
-    collection-label="My projects"
-    :links="links"
-  >
+  <WorkspaceFrame title="Project workspace" :links="links">
+    <template #actions>
+      <UButton to="/projects" label="My projects" color="neutral" variant="outline" />
+    </template>
+
     <NuxtPage />
-  </NuxtLayout>
+  </WorkspaceFrame>
 </template>
 
 <script setup lang="ts">
+definePageMeta({ layout: false })
+
 const route = useRoute()
 const links = computed(() => {
   const overview = `/projects/${encodeURIComponent(String(route.params.id))}`

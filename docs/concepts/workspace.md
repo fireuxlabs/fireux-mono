@@ -1,10 +1,10 @@
 # Workspace
 
 Workspace is an optional management capability composed alongside an
-[entity](fireux.md). FireUX adds the native Workspace layout around Project
-at `/projects/{id}`. Misebox uses the same layout at `/` for Kitchen selection
-and at `/workspace` for the selected Kitchen. Its existing Kitchen-ID
-operator routes also use the layout. Holzworm and Blank use their existing
+[entity](fireux.md). FireUX Project and Misebox Kitchen operator route parents compose
+`WorkspaceFrame` and render their children through `NuxtPage`. Misebox
+uses the `workspace` layout at `/` and `/workspace`. That layout delegates
+to the same frame. Holzworm and Blank use their existing
 compositions.
 
 ## Native entity pattern
@@ -21,15 +21,15 @@ starts with four files:
 
 Add files for demonstrated entity or relationship requirements. These four
 responsibilities belong to the entity. Workspace composes entity capabilities
-through its shared layout and the App's routes.
+through its shared frame and the App's routes.
 
 ## Routing and access
 
 The App owns routes and selected-entity context. FireUX uses the Project route
 ID and a nested `NuxtPage`. Misebox selects a Kitchen from the account's
 authorized collection and stores the selection for the signed-in browser tab.
-The shared layout supports selected and unselected pages.
-The layout provides a header, an App identity link, a responsive sidebar and
+The shared frame supports selected and unselected pages.
+The frame provides a header, an App identity link, a responsive sidebar and
 a contained main region. Apps supply the section links and can provide account
 access and header actions.
 

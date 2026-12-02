@@ -1,17 +1,16 @@
 <template>
-  <NuxtLayout
-    name="workspace"
-    app-name="Misebox"
-    title="Kitchen workspace"
-    collection-to="/account"
-    collection-label="Account"
-    :links="links"
-  >
+  <WorkspaceFrame app-name="Misebox" title="Kitchen workspace" :links="links">
+    <template #actions>
+      <UButton to="/account" label="Account" color="neutral" variant="outline" />
+    </template>
+
     <NuxtPage />
-  </NuxtLayout>
+  </WorkspaceFrame>
 </template>
 
 <script setup lang="ts">
+definePageMeta({ layout: false })
+
 const route = useRoute()
 const links = computed(() => {
   const overview = `/kitchens/${encodeURIComponent(String(route.params.id))}`
