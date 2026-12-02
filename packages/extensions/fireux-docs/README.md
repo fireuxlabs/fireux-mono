@@ -21,9 +21,14 @@ shares the layout and development-only route policy. Each App owns its pages
 and examples. The existing developer guides retain their own layer.
 
 The Library layer extends the package’s native layer, which owns
-[`LayoutsDocs`](app/components/Layouts/Docs/index.vue). The Library layout
-supplies navigation and delegates rendering to that component. The system
+[`LayoutsDocs`](app/components/Layouts/Docs/index.vue). The native
+[`docs` layout](library/app/layouts/docs.vue) supplies navigation and delegates
+rendering to that component. Library names the component studies. The system
 layout study at `/docs/components/layouts` renders actual Core, Workspace and
 Docs components in separate previews. Each can also open at full width. The
 study uses the existing Library route policy and is available in FireUX and
 Misebox, which both include Core and Workspace.
+
+The package's historical `./layer` export uses a separate
+[`docs` layout](src/runtime/layouts/docs.vue). Its guides describe the
+builder-era setup. The native Apps extend the Library layer directly.

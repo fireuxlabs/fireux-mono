@@ -8,8 +8,8 @@
       </template>
 
       <UNavigationMenu
-        v-if="links?.length"
-        :items="links"
+        v-if="navigation?.length"
+        :items="navigation"
         orientation="vertical"
         aria-label="Workspace sections"
       />
@@ -46,6 +46,6 @@ defineProps<{
   title: string
   appName?: string
   accountTo?: string
-  links?: NavigationMenuItem[]
+  navigation?: NavigationMenuItem[]
 }>()
 </script>

@@ -1,5 +1,5 @@
 <template>
-  <LayoutsWorkspace app-name="Misebox" title="Kitchen workspace" :links="links">
+  <LayoutsWorkspace app-name="Misebox" title="Kitchen workspace" :navigation="navigation">
     <template #actions>
       <UButton to="/account" label="Account" color="neutral" variant="outline" />
     </template>
@@ -12,7 +12,7 @@
 definePageMeta({ layout: false })
 
 const route = useRoute()
-const links = computed(() => {
+const navigation = computed(() => {
   const overview = `/kitchens/${encodeURIComponent(String(route.params.id))}`
   return [
     { label: 'Overview', to: overview, exact: true },

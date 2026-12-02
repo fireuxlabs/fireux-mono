@@ -1,6 +1,7 @@
 # fireux-workspace
 
-Workspace provides a shared Nuxt UI frame around a selected entity. The
+Workspace applies the [Nuxt UI Dashboard pattern](https://dashboard-template.nuxt.dev/)
+to the environment for managing an entity. The
 optional native layer is `fireux-workspace/layer`. Add it beside Core and the
 entity layer in the consuming App's Nuxt configuration.
 
@@ -10,8 +11,8 @@ structure, responsive sidebar and content slot. The route parent supplies
 navigation and header actions. Entity components acquire their records and
 the entity's Nitro handler authorizes access.
 
-The native `workspace` layout delegates to the same frame and retains its
-existing props and actions slot for callers that still select that layout.
+The native `workspace` layout delegates to the same frame. It accepts
+`navigation` and forwards the `actions` slot from its caller.
 
 See the [Project implementation](../../../projects/fireux/fireux-app/README.md),
 the [Kitchen implementation](../../../projects/misebox/misebox-app/README.md)

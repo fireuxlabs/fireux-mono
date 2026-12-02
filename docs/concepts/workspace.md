@@ -1,12 +1,31 @@
 # Workspace
 
-Workspace is an optional management capability composed alongside an
-[entity](fireux.md). FireUX Project and Misebox Kitchen operator route parents compose
+Workspace is the optional environment for managing an [entity](fireux.md).
+FireUX Project and Misebox Kitchen operator route parents compose
 `LayoutsWorkspace` and render their children through `NuxtPage`. Misebox
 uses the `workspace` layout at `/`. Its `/workspace` parent composes the
 frame directly and passes the authorized selection to Overview, Menus, Items
 and Services child routes. Holzworm and Blank use their existing
 compositions.
+
+## Dashboard pattern
+
+The [Nuxt UI Dashboard template](https://dashboard-template.nuxt.dev/) is the
+structural reference for Workspace. Its dashboard group frames the environment.
+The sidebar holds entity navigation, the team-switcher pattern informs entity
+switching, and the panel holds the operational page. The navbar shows context
+and actions. A toolbar can hold page-specific controls. Dashboard search is
+a reference for Workspace search when a product needs it.
+
+Workspace connects that structure to entity identity, selection, authorized
+reads, and operations. Account manages personal identity and Administration
+manages an App or Ecosystem. Operations and Analytics can also use dashboard
+structure. Each environment answers a different user need. Core + Entities
+remains the FireUX spine.
+
+Keep `LayoutsWorkspace` while it serves its existing consumers. Consider a shared
+Dashboard composition when a second environment demonstrates a common
+structural responsibility.
 
 ## Layout component placement
 
@@ -15,7 +34,10 @@ component for a layout lives at `app/components/Layouts/<Layout>/index.vue`.
 Nuxt discovers it as `Layouts<Layout>`. Supporting components belong in that
 same named layout directory when they have a distinct responsibility. Route
 parents and native layout entry points can compose the same component. Domain
-components stay in their own families.
+components stay in their own families. Prefer named selection through
+`definePageMeta` when the layout can obtain its inputs. Adopt a package layout
+directly when its behavior suffices. An App-owned adapter supplies distinct
+App context or behavior and reuses the shared frame.
 
 Core owns `LayoutsDefault`, Workspace owns `LayoutsWorkspace`, and Docs
 owns `LayoutsDocs`. Each accepts page content through its default slot.
@@ -23,10 +45,11 @@ Default leaves content width to the page. Workspace provides a dashboard
 panel and container. Docs provides a reading area and responsive navigation.
 Each composition supplies a single main landmark for its content.
 
-System layouts and Tenant layouts are conceptual families for future design
-review. System layouts can provide common application structure. Tenant
-layouts may serve a particular branded experience. Their ownership and
-directory placement remain open.
+Core's Default remains opt-in. The root supplies `NuxtPage` to the selected
+layout's default slot. Genuine route parents use another `NuxtPage` for their
+children. The component rendering a frame can supply supported named slots,
+such as Workspace's `actions`. Route metadata selects the layout and can pass
+props. Layouts own shell chrome, while pages own their controls by default.
 
 ## Native entity pattern
 
@@ -51,7 +74,7 @@ ID and a nested `NuxtPage`. Misebox selects a Kitchen from the account's
 authorized collection and stores the selection for the signed-in browser tab.
 The shared frame supports selected and unselected pages.
 The frame provides a header, an App identity link, a responsive sidebar and
-a contained main region. Apps supply the section links and can provide account
+a contained main region. Apps supply section navigation and can provide account
 access and header actions.
 
 The entity Detail owns acquisition through its existing server endpoint.

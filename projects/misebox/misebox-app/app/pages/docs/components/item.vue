@@ -11,7 +11,7 @@
 <script setup lang="ts">
 import model from 'fireux-kitchens/models/item?raw'
 
-definePageMeta({ layout: 'library' })
+definePageMeta({ layout: 'docs' })
 useHead({ title: 'Food Item · Misebox Components' })
 
 const usage = '<ItemDetail :item="item" currency="CHF" />'

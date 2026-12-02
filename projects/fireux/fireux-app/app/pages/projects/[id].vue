@@ -1,5 +1,5 @@
 <template>
-  <LayoutsWorkspace title="Project workspace" :links="links">
+  <LayoutsWorkspace title="Project workspace" :navigation="navigation">
     <template #actions>
       <UButton to="/projects" label="My projects" color="neutral" variant="outline" />
     </template>
@@ -12,7 +12,7 @@
 definePageMeta({ layout: false })
 
 const route = useRoute()
-const links = computed(() => {
+const navigation = computed(() => {
   const overview = `/projects/${encodeURIComponent(String(route.params.id))}`
   return [
     { label: 'Overview', to: overview, exact: true },

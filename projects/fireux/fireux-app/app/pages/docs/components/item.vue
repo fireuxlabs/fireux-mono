@@ -20,7 +20,7 @@
 <script setup lang="ts">
 import itemModel from 'fireux-core/item?raw'
 
-definePageMeta({ layout: 'library' })
+definePageMeta({ layout: 'docs' })
 useHead({ title: 'Item · FireUX Components' })
 
 const item = {

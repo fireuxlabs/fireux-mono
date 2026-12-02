@@ -35,7 +35,7 @@
 import type { Item } from 'fireux-core/item'
 import type { Menu } from 'fireux-kitchens/models/menu'
 
-definePageMeta({ layout: 'library' })
+definePageMeta({ layout: 'docs' })
 useHead({ title: 'Menu · Misebox Components' })
 
 const currency = 'CHF'

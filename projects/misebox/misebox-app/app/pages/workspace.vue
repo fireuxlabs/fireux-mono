@@ -1,5 +1,5 @@
 <template>
-  <LayoutsWorkspace app-name="Misebox" account-to="/account" :title="kitchen?.name ?? 'Misebox'" :links="links">
+  <LayoutsWorkspace app-name="Misebox" account-to="/account" :title="kitchen?.name ?? 'Misebox'" :navigation="navigation">
     <template #actions>
       <UDropdownMenu v-if="kitchen && switchItems.length" :items="switchItems">
         <UButton label="Switch Kitchen" color="neutral" variant="ghost" trailing-icon="i-lucide-chevron-down" />
@@ -40,7 +40,7 @@ watch([activeId, kitchens], ([id, available]) => {
   if (id && available && !available.some(item => item.id === id)) selection.value = null
 }, { flush: 'sync' })
 
-const links = computed(() => {
+const navigation = computed(() => {
   if (!kitchen.value) return []
   return [
     { label: 'Overview', to: '/workspace', exact: true },

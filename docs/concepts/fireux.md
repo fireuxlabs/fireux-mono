@@ -21,8 +21,8 @@ migration scope.
 
 ## Organisation and identity
 
-- **Project** is a developer-managed [Workspace](workspace.md). It belongs to a
-  FireUX User and can exist independently of Apps and Ecosystems.
+- **Project** is an entity managed through [Workspace](workspace.md). It belongs
+  to a FireUX User and can exist independently of Apps and Ecosystems.
 - **Firebase project** is technical infrastructure.
 - **Ecosystem** is an organisational grouping of separate Apps that can share
   authentication, data and services.
@@ -129,9 +129,10 @@ Rules for that access.
 
 ## Active spine
 
-Core plus an explicitly selected entity is the reference pattern. Blank uses
-Core alone. [Holzworm](../../projects/fireux/holzworm/README.md) adds Product
-for signed-out catalogue reads.
+Core + Entities is the FireUX spine. Layouts, templates, and environments such
+as Workspace describe the user experience. Blank uses Core alone.
+[Holzworm](../../projects/fireux/holzworm/README.md) adds Product for signed-out
+catalogue reads.
 
 [FireUX](../../projects/fireux/fireux-app/README.md) and
 [Misebox](../../projects/misebox/misebox-app/README.md) compose the same five

@@ -42,7 +42,7 @@ Recover useful historical functionality and reasoning through source evidence.
   its shell selection, agree how those inputs would reach a root-selected
   adapter without duplicate reads, selection state or frames.
 - Docs owns [LayoutsDocs](../../packages/extensions/fireux-docs/app/components/Layouts/Docs/index.vue).
-  The [native Library adapter](../../packages/extensions/fireux-docs/library/app/layouts/library.vue)
+  The [native Library adapter at the checkpoint](https://github.com/fireuxlabs/fireux-mono/blob/3e68fda4abac050bbddaf31c7ade02417880f290/packages/extensions/fireux-docs/library/app/layouts/library.vue)
   supplies navigation. The [Library layer](../../packages/extensions/fireux-docs/library/nuxt.config.ts)
   removes its docs routes from production. The [historical Docs runtime](../../packages/extensions/fireux-docs/src/runtime/layouts/docs.vue)
   already uses the name `docs`. Verify registration and consumers before
@@ -72,6 +72,31 @@ production. The authenticated Misebox review exercised La Tap Overview,
 Menus, Items, Tortilla detail, reload, Services and switching to Bären and back.
 Authenticated Project review remains outstanding. The handoff did not rerun
 browser or build verification.
+
+### Layout alignment follow-up
+
+The native Workspace frame and adapter now accept `navigation`. FireUX and
+Misebox select the native `docs` layout for Library pages. Library remains the
+name of the component studies, and the historical Docs runtime and the
+development-only route policy remain in place.
+
+FireUX, Misebox, and native Bären passed type checks. The FireUX and Misebox
+production builds passed, and the checked Library routes returned 404 in
+both production builds. Chrome checks covered FireUX desktop and Misebox
+mobile study navigation, plus the signed-out Misebox nested Workspace.
+Focused lint, local documentation links, and `git diff --check` passed.
+
+The **authenticated Misebox Kitchen switch journey remains outstanding for
+this checkpoint**. The earlier authenticated review is evidence for its own
+source checkpoint. Rerun selection, switching between authorized Kitchens,
+reload, and nested Overview, Menus, Items, Item detail and Services before
+claiming authenticated verification for this alignment. Authenticated Project
+review is also outstanding.
+
+FireUX Main (3) will review the
+[Nuxt UI template catalogue research](../audits/2026-12-02-nuxt-ui-template-catalogue.md)
+before Directory design begins. Find My SEO is parked as a possible future
+Directory, Portfolio and Workspace consumer.
 
 Preserve `/workspace` and its nested routes, account-scoped Kitchen selection,
 and direct `/kitchens/[id]/…` access. Selection, read access and mutation

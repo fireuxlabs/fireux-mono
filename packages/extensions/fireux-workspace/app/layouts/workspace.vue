@@ -1,5 +1,5 @@
 <template>
-  <LayoutsWorkspace :title="title" :app-name="appName" :account-to="accountTo" :links="links">
+  <LayoutsWorkspace :title="title" :app-name="appName" :account-to="accountTo" :navigation="navigation">
     <slot />
     <template #actions>
       <slot name="actions">
@@ -18,6 +18,6 @@ defineProps<{
   accountTo?: string
   collectionTo: string
   collectionLabel: string
-  links?: NavigationMenuItem[]
+  navigation?: NavigationMenuItem[]
 }>()
 </script>

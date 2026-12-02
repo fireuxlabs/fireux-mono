@@ -289,10 +289,13 @@ A product surface is a distinct place where a user or operator uses the App,
 such as a Workspace, mobile Menu, Kiosk, public profile, guest guide, or
 storefront. A Capability inside a Workspace is not another product surface.
 
-For authenticated navigation, `Dashboard` names the User and App overview and
-`Workspace` names the selected operational product area. Do not use `workspace`
-as a substitute for either surface. Keep that word only where it literally
-describes repository tooling or a physical workplace.
+`Dashboard` names the shared design pattern. `Account` is the environment for
+managing personal identity. `Workspace` is the environment for managing an
+entity. `Administration` manages an App or Ecosystem. Each environment can
+adopt the dashboard pattern where it fits. A Directory helps people discover
+entities, and a Portfolio presents an entity. One entity can participate in
+all three experiences of discovery, presentation, and management. See
+[Workspace](workspace.md#dashboard-pattern).
 
 Main App landings present Hero, pricing, product surfaces, then deeper
 App-owned features. Present a single surface directly without a selector or a
@@ -316,10 +319,10 @@ intake, commercial terms and delivery stay above that tool; existing access,
 capacity and resource-usage policies still apply. This grants neither unlimited
 provider usage nor editing authority.
 
-Misebox's [Menu Hosting product](../../projects/misebox/misebox-app/app/pages/products/menu-express/index.vue)
-consumes the Kitchen-owned document capability, while the
-[Workspace preparation route](../../packages/extensions/fireux-kitchens/src/runtime/pages/workspace/kitchen/menu/prepare.vue)
-retains its own authenticated domain journey. Use the
+The historical [Menu Hosting product](https://github.com/fireuxlabs/fireux-mono/blob/4cee17626a80eee62666b9192942d2d51f1c2b6e/projects/misebox/misebox-app/app/pages/products/menu-express/index.vue)
+consumed the Kitchen-owned document capability, while the historical
+[Workspace preparation route](https://github.com/fireuxlabs/fireux-mono/blob/a9e3358ed0af1bd7ed04b4735bc3b0c8e1f51187/packages/extensions/fireux-kitchens/src/runtime/pages/workspace/kitchen/menu/prepare.vue)
+had its own authenticated domain journey. Use the
 [Misebox context](../../packages/ecosystem/fireux-misebox/docs/ai/misebox-context.md)
 for the current offer and delivery boundaries; these are examples, not a claim
 that every Product has the same commercial terms.

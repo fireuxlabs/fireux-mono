@@ -21,7 +21,7 @@ if (name !== 'default' && name !== 'workspace' && name !== 'docs') {
 const layout = name
 const layoutProps = {
   default: {},
-  workspace: { title: 'Workspace', links: [{ label: 'Overview', active: true }] },
+  workspace: { title: 'Workspace', navigation: [{ label: 'Overview', active: true }] },
   docs: { navigation: [{ label: 'Introduction', active: true }] },
 }[layout]
 </script>

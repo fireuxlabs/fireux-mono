@@ -4,6 +4,37 @@ Updated: 2026-08-14
 Ref: d5efe9160
 Role: map, not canon
 
+## Public reference experiences
+
+The planned FireUX `/templates` catalogue presents complete reference
+experiences composed with native Nuxt UI layouts and components. The Library
+at `/docs/components` is for development-only component studies. A reference
+template can span several pages and layouts. Core + Entities remains the
+FireUX spine.
+
+| Reference pattern | FireUX experience |
+| --- | --- |
+| Dashboard | Workspace, Account, Administration, or other dashboard environments |
+| Docs | Developer documentation |
+| Landing | Public website |
+| Portfolio | Presentation of an entity |
+| Directory | Entity discovery |
+| POS | Operator transactions |
+| Kiosk | Self-service |
+| Booking | Reservations |
+
+Directory, POS, Kiosk and Booking are the first original candidates. Build
+each when application requirements justify it. Start with an
+industry-independent Nuxt UI experience using sample data, then integrate
+FireUX capabilities and specialise the consuming App. Keep the generic
+reference suitable for potential upstream contribution. Misebox's future
+public Kitchen directory is the first intended Directory consumer.
+See the [Nuxt UI catalogue review](../audits/2026-12-02-nuxt-ui-template-catalogue.md)
+for the source comparison and the proposed first Directory slice.
+
+The older Misebox landing templates below are reusable presentation structures
+consumed by Apps. They have their own scope and catalogue rules.
+
 ## English meaning
 
 Dictionary.com defines a template as a pattern, model, or guide and, in

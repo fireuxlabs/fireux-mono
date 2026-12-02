@@ -27,9 +27,10 @@ FireUX adds explicit assembly defaults and runtime projection.
 
 Apps choose their Home and optional Workspace entrance. The optional
 [Workspace package](../../packages/extensions/fireux-workspace/README.md)
-owns registration and resolves the configured destination. Enabled families
-are separate from membership, record grants and command authority. Core
-Dashboard remains available without Workspace.
+supplies the native frame. The App owns routes and selected-entity context.
+Entity operations apply membership, record grants and command authority.
+Historical registration and destination resolution belong to the builder-era
+consumers.
 
 ## Public metadata reference
 
@@ -40,6 +41,6 @@ indexing policy. Private context and protected records stay outside that respons
 ## Tenant and standalone Apps
 
 Roles and canonical Ecosystem relationships are described in the
-[App family map](family-tenant-global.md). A Core-only consumer can compose its
-needed module/layer and Extensions directly. The standard builders retain
-their declared binding and role contracts.
+[App family map](family-tenant-global.md). Native consumers explicitly compose
+Core and the layers they need. Builder bindings and role contracts document
+historical consumers.

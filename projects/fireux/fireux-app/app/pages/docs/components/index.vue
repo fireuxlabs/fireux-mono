@@ -16,6 +16,6 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'library' })
+definePageMeta({ layout: 'docs' })
 useHead({ title: 'Components · FireUX' })
 </script>
