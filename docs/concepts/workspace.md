@@ -17,6 +17,12 @@ same named layout directory when they have a distinct responsibility. Route
 parents and native layout entry points can compose the same component. Domain
 components stay in their own families.
 
+Core owns `LayoutsDefault`, Workspace owns `LayoutsWorkspace`, and Docs
+owns `LayoutsDocs`. Each accepts page content through its default slot.
+Default leaves content width to the page. Workspace provides a dashboard
+panel and container. Docs provides a reading area and responsive navigation.
+Each composition supplies a single main landmark for its content.
+
 System layouts and Tenant layouts are conceptual families for future design
 review. System layouts can provide common application structure. Tenant
 layouts may serve a particular branded experience. Their ownership and

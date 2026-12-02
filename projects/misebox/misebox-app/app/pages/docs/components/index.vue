@@ -15,6 +15,7 @@
         description="Browse a Menu and open the underlying Item details."
         to="/docs/components/menu"
       />
+      <UPageCard title="System layouts" to="/docs/components/layouts" />
     </UPageBody>
   </UPage>
 </template>

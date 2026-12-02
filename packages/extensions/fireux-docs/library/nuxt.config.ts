@@ -1,4 +1,5 @@
 export default defineNuxtConfig({
+  extends: ['..'],
   modules: [(_options, nuxt) => {
     nuxt.hook('pages:extend', (pages) => {
       if (nuxt.options.dev) return

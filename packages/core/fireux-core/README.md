@@ -14,6 +14,12 @@ account experience where needed.
 See the [FireUX canon](../../../docs/concepts/fireux.md) for project-wide
 principles.
 
+## Default layout component
+
+[`LayoutsDefault`](app/components/Layouts/Default/index.vue) provides the
+native Nuxt UI header, main content slot and footer. Apps can compose it
+explicitly. Core leaves Nuxt fallback layout selection to the App.
+
 ## Native App configuration
 
 Extend the [package’s Nuxt layer](package.json) at `fireux-core/layer` and

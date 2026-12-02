@@ -10,6 +10,7 @@
         description="Study the universal Item contract and its optional fields."
         to="/docs/components/item"
       />
+      <UPageCard title="System layouts" to="/docs/components/layouts" />
     </UPageBody>
   </UPage>
 </template>
