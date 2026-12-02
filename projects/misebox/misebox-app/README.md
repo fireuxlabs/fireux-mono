@@ -6,11 +6,12 @@ Users can create, list and open their own Kitchens. AppUser membership is
 independent of Kitchen ownership.
 The selected Kitchen route parent composes `LayoutsWorkspace` from
 `fireux-workspace/layer` and renders its children with `NuxtPage`. The App
-owns the route and the Kitchen Detail component owns acquisition.
+owns the route and the Kitchen Detail component owns acquisition. The
+selected Kitchen and its switcher sit above Account in the sidebar footer.
 
 | Route | Composition |
 | --- | --- |
-| `/` | Workspace home and the signed-in account’s available Kitchen choices |
+| `/` | Workspace landing with Kitchen cards and sidebar Kitchen selection above Account |
 | `/account` | App and Ecosystem identity, explicit sign-in, User profile and App membership |
 | `/docs/components` | Development-only component Library |
 | `/docs/components/item` | Pill, Card, Workspace Detail and Public Detail study |
@@ -26,6 +27,9 @@ owns the route and the Kitchen Detail component owns acquisition.
 | `/kitchens/[id]/items` | Read-only Item collection |
 | `/kitchens/[id]/items/[itemId]` | Read-only Item detail |
 | `/kitchens/[id]/services` | Saved service configuration and interactions |
+
+The landing and selected Workspace share the sidebar destinations for an
+authorized current Kitchen. Items appears under Menus and keeps its own URL.
 
 Misebox keeps the selected Kitchen ID with the verified account UID in
 session storage for the current tab. The selection survives reloads, clears on

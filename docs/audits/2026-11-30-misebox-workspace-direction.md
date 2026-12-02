@@ -10,8 +10,10 @@ Menus define what the Kitchen offers. Services describe how customers access
 those offers. Orders manage accepted commitments and their fulfilment.
 Services has its own working area. Saved operational service configuration
 and commercial Misebox offerings have distinct responsibilities. Menu Hosting
-is document publication with a link and QR. Menu Express adds assisted
-preparation and review as a separate offering.
+lets a Kitchen upload and publish an existing menu document and receive a link
+and QR code. A Kitchen can adopt it independently of structured Items, structured
+Menus, or the wider Workspace. Menu Express adds assisted preparation and
+review as a separate offering.
 
 Navigation connects work and reuses information across capabilities. It
 supplies no data ownership, authorization, package boundary, or build order.
@@ -33,6 +35,25 @@ Only expose destinations with working functionality.
 | Finance | Transactions, Invoices, Expenses, Reconciliation |
 | Reports | Sales, Service, Food Costs, Waste |
 | Settings | Payments, Integrations, Access |
+
+## Approved recovery sequence
+
+The Shape capability map governs navigation. Items belongs under Menus.
+Services and Orders are independent working areas. The sequence below governs
+implementation. Domain authority stays with the owners of the data and commands.
+
+1. **Workspace shell.** Wordmark, Kitchen switcher, User menu and navigation.
+2. **Kitchen Overview.** Kitchen identity and entrances to available working areas.
+3. **Items.** Reliable acquisition and detail, then creation and editing. Start
+   by reproducing the [client-navigation failure](../handoffs/2026-12-02-layout-architecture-continuity.md#misebox-wordmark-follow-up).
+4. **Menus.** Recover independent document hosting alongside structured menus,
+   editing and publication.
+5. **Services.** Customer access, channels and availability.
+6. **Orders.** Intake, Order Board, fulfilment and history.
+7. **Wider capabilities.** Recover the remaining Shape-approved working areas
+   as operator needs justify them.
+
+Review each increment before starting the next.
 
 ## Reconciliation
 

@@ -4,10 +4,20 @@
       <AppWordmark fallback-name="Misebox" />
     </template>
 
-    <template #actions>
+    <template #entity>
       <UDropdownMenu v-if="kitchen && switchItems.length" :items="switchItems">
-        <UButton label="Switch Kitchen" color="neutral" variant="ghost" trailing-icon="i-lucide-chevron-down" />
+        <UButton
+          :label="kitchen.name"
+          :aria-label="`Switch Kitchen, current Kitchen: ${kitchen.name}`"
+          color="neutral"
+          variant="ghost"
+          trailing-icon="i-lucide-chevron-down"
+        />
       </UDropdownMenu>
+      <span v-else-if="kitchen">{{ kitchen.name }}</span>
+    </template>
+
+    <template #actions>
       <UButton to="/" label="Home" color="neutral" variant="outline" />
     </template>
 
@@ -32,6 +42,7 @@ import type { DropdownMenuItem } from '@nuxt/ui'
 
 definePageMeta({ layout: false })
 
+const route = useRoute()
 const session = useAuth()
 const ready = computed(() => session?.ready.value)
 const user = computed(() => ready.value ? session?.user.value : null)
@@ -44,15 +55,7 @@ watch([activeId, kitchens], ([id, available]) => {
   if (id && available && !available.some(item => item.id === id)) selection.value = null
 }, { flush: 'sync' })
 
-const navigation = computed(() => {
-  if (!kitchen.value) return []
-  return [
-    { label: 'Overview', to: '/workspace', exact: true },
-    { label: 'Menus', to: '/workspace/menus' },
-    { label: 'Items', to: '/workspace/items' },
-    { label: 'Services', to: '/workspace/services' },
-  ]
-})
+const navigation = computed(() => kitchen.value ? getWorkspaceNavigation(route.path) : [])
 
 const switchItems = computed<DropdownMenuItem[]>(() => {
   const uid = user.value?.uid

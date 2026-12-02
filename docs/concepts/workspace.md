@@ -77,7 +77,8 @@ The frame provides a header, an App identity link, a responsive sidebar and
 a contained main region. Apps supply section navigation and can provide account
 access and header actions. Apps can supply the home link's contents through
 the `brand` slot. Core's `AppWordmark` uses the running App projection and
-active colour mode. The selected entity supplies its own identity separately.
+active colour mode. The `entity` slot places the selected entity above Account
+in the sidebar footer. Consumers own the entity identity and switch behavior.
 
 The entity Detail owns acquisition through its existing server endpoint.
 Exact Workspace reads use the entity's `require-read.ts` guard, named

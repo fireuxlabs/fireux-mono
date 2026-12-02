@@ -1,7 +1,19 @@
 <template>
-  <NuxtLayout name="workspace" title="Misebox" collection-to="/account" collection-label="Account">
+  <NuxtLayout name="workspace" title="Misebox" account-to="/account" :navigation="navigation">
     <template #brand>
       <AppWordmark fallback-name="Misebox" />
+    </template>
+
+    <template #entity>
+      <UDropdownMenu v-if="kitchenChoices.length" :items="kitchenChoices">
+        <UButton
+          :label="activeKitchen?.name ?? 'Choose a Kitchen'"
+          :aria-label="activeKitchen ? `Choose a Kitchen, current Kitchen: ${activeKitchen.name}` : undefined"
+          color="neutral"
+          variant="ghost"
+          trailing-icon="i-lucide-chevron-down"
+        />
+      </UDropdownMenu>
     </template>
 
     <UPage>
@@ -43,6 +55,8 @@
 </template>
 
 <script setup lang="ts">
+import type { DropdownMenuItem } from '@nuxt/ui'
+
 definePageMeta({ layout: false })
 
 const session = useAuth()
@@ -51,6 +65,24 @@ const user = computed(() => ready.value ? session?.user.value : null)
 const selection = useKitchenSelection()
 const { data: kitchens, error } = useAuthRead('/api/kitchen/collection')
 const creationEnabled = import.meta.dev && Boolean(useRuntimeConfig().public.firebaseAuth.emulatorUrl)
+
+const activeKitchen = computed(() => {
+  const selected = selection.value
+  if (!selected || selected.uid !== user.value?.uid) return
+  return kitchens.value?.find(kitchen => kitchen.id === selected.id)
+})
+const navigation = computed(() => activeKitchen.value ? getWorkspaceNavigation('/') : [])
+
+const kitchenChoices = computed<DropdownMenuItem[]>(() => {
+  const uid = user.value?.uid
+  if (!uid) return []
+  return (kitchens.value ?? []).map(kitchen => ({
+    label: kitchen.name,
+    onSelect: () => {
+      if (user.value?.uid === uid) return openKitchen(kitchen.id)
+    },
+  }))
+})
 
 async function openKitchen(id: string) {
   if (!user.value) return

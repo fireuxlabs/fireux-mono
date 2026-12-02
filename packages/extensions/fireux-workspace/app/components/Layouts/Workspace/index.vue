@@ -14,8 +14,11 @@
         aria-label="Workspace sections"
       />
 
-      <template v-if="accountTo" #footer>
-        <UButton :to="accountTo" label="Account" color="neutral" variant="ghost" icon="i-lucide-user-round" />
+      <template v-if="$slots.entity || accountTo" #footer>
+        <div class="workspace-sidebar-footer">
+          <slot name="entity" />
+          <UButton v-if="accountTo" :to="accountTo" label="Account" color="neutral" variant="ghost" icon="i-lucide-user-round" />
+        </div>
       </template>
     </UDashboardSidebar>
     <UDashboardPanel>
@@ -49,3 +52,12 @@ defineProps<{
   navigation?: NavigationMenuItem[]
 }>()
 </script>
+
+<style scoped>
+.workspace-sidebar-footer {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing);
+  inline-size: 100%;
+}
+</style>

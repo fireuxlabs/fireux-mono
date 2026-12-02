@@ -115,6 +115,16 @@ The protected detail endpoint for the exact Kitchen and Item returned 200.
 The cause is unverified. Reproduce client navigation separately when
 returning to Items. No Item code changed in the wordmark slice.
 
+### Misebox sidebar follow-up
+
+The landing and selected Kitchen Workspace share Overview, Menus with Items
+under it, and Services. These are the native destinations available in this
+checkpoint. The Kitchen chooser or switcher sits in the sidebar footer above
+Account. The signed-in Firefox review followed the landing links on desktop
+and opened Items from the mobile drawer. Live Kitchen switching and reload
+remain outstanding. The [approved recovery sequence](../audits/2026-11-30-misebox-workspace-direction.md#approved-recovery-sequence)
+records the implementation order and the independent Menu Hosting offering.
+
 Preserve `/workspace` and its nested routes, account-scoped Kitchen selection,
 and direct `/kitchens/[id]/…` access. Selection, read access and mutation
 authority are separate. No live writes or layout changes are part of transfer.

@@ -12,9 +12,13 @@ navigation and header actions. Entity components acquire their records and
 the entity's Nitro handler authorizes access.
 
 The native `workspace` layout delegates to the same frame. It accepts
-`navigation` and forwards the `brand` and `actions` slots from its caller.
+`navigation` and forwards the `brand`, `entity` and `actions` slots from its caller.
 The optional `brand` slot supplies the contents of the sidebar home link.
 Without a slot, the link shows the App name or frame title.
+The optional `entity` slot sits in the sidebar footer above Account. The
+consumer supplies the entity display and any switching behavior.
+The navbar's collection action appears when the caller supplies its link and
+label. The `actions` slot can supply a custom navbar action.
 
 See the [Project implementation](../../../projects/fireux/fireux-app/README.md),
 the [Kitchen implementation](../../../projects/misebox/misebox-app/README.md)
