@@ -1,12 +1,12 @@
 <template>
-  <LayoutsWorkspacePage :title="title" :app-name="appName" :account-to="accountTo" :links="links">
+  <LayoutsWorkspace :title="title" :app-name="appName" :account-to="accountTo" :links="links">
     <slot />
     <template #actions>
       <slot name="actions">
         <UButton :to="collectionTo" :label="collectionLabel" color="neutral" variant="outline" />
       </slot>
     </template>
-  </LayoutsWorkspacePage>
+  </LayoutsWorkspace>
 </template>
 
 <script setup lang="ts">

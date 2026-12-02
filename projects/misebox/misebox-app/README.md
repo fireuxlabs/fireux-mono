@@ -4,7 +4,7 @@ Misebox composes the native FireUX Core App, Ecosystem, Auth, User and AppUser
 experiences. It adds `fireux-kitchens/layer` for [Kitchen](../../../packages/extensions/fireux-kitchens/README.md).
 Users can create, list and open their own Kitchens. AppUser membership is
 independent of Kitchen ownership.
-The selected Kitchen route parent composes `LayoutsWorkspacePage` from
+The selected Kitchen route parent composes `LayoutsWorkspace` from
 `fireux-workspace/layer` and renders its children with `NuxtPage`. The App
 owns the route and the Kitchen Detail component owns acquisition.
 

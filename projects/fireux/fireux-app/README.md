@@ -4,7 +4,7 @@ FireUX is the developer-facing reference App. It uses `fireux-core/layer`
 and Nuxt UI for App, Ecosystem, Auth, User and AppUser. It adds
 `fireux-projects/layer` for the [Project](../../../packages/extensions/fireux-projects/README.md)
 collection, creation and detail. Project ownership belongs to the User.
-The selected Project route parent composes `LayoutsWorkspacePage` from
+The selected Project route parent composes `LayoutsWorkspace` from
 `fireux-workspace/layer` and renders its children with `NuxtPage`. The App
 owns the route and the Project Detail component owns acquisition.
 

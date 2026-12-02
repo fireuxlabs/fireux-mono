@@ -1,5 +1,5 @@
 <template>
-  <LayoutsWorkspacePage app-name="Misebox" account-to="/account" :title="kitchen?.name ?? 'Misebox'" :links="links">
+  <LayoutsWorkspace app-name="Misebox" account-to="/account" :title="kitchen?.name ?? 'Misebox'" :links="links">
     <template #actions>
       <UDropdownMenu v-if="kitchen && switchItems.length" :items="switchItems">
         <UButton label="Switch Kitchen" color="neutral" variant="ghost" trailing-icon="i-lucide-chevron-down" />
@@ -20,7 +20,7 @@
         />
       </UPageBody>
     </UPage>
-  </LayoutsWorkspacePage>
+  </LayoutsWorkspace>
 </template>
 
 <script setup lang="ts">

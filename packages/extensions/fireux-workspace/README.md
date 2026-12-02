@@ -4,7 +4,7 @@ Workspace provides a shared Nuxt UI frame around a selected entity. The
 optional native layer is `fireux-workspace/layer`. Add it beside Core and the
 entity layer in the consuming App's Nuxt configuration.
 
-Kitchen and Project operator route parents compose `LayoutsWorkspacePage` and
+Kitchen and Project operator route parents compose `LayoutsWorkspace` and
 render child routes with `NuxtPage`. The frame supplies the dashboard
 structure, responsive sidebar and content slot. The route parent supplies
 navigation and header actions. Entity components acquire their records and

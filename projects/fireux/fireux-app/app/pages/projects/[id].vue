@@ -1,11 +1,11 @@
 <template>
-  <LayoutsWorkspacePage title="Project workspace" :links="links">
+  <LayoutsWorkspace title="Project workspace" :links="links">
     <template #actions>
       <UButton to="/projects" label="My projects" color="neutral" variant="outline" />
     </template>
 
     <NuxtPage />
-  </LayoutsWorkspacePage>
+  </LayoutsWorkspace>
 </template>
 
 <script setup lang="ts">
