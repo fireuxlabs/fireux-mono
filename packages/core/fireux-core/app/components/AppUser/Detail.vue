@@ -14,9 +14,12 @@
 const session = useAuth()
 const user = computed(() => session?.ready.value ? session.user.value : null)
 const { data, error } = useAuthRead('/api/app-user/detail')
+const errorDetails = computed(() =>
+  (error.value?.data as { data?: { code?: string; creationAvailable?: boolean } } | undefined)?.data
+)
 
 const missing = computed(() =>
-  error.value?.statusCode === 404 && error.value.data?.data?.code === 'APP_MEMBERSHIP_NOT_FOUND'
+  error.value?.statusCode === 404 && errorDetails.value?.code === 'APP_MEMBERSHIP_NOT_FOUND'
 )
-const canCreate = computed(() => missing.value && error.value?.data?.data?.creationAvailable === true)
+const canCreate = computed(() => missing.value && errorDetails.value?.creationAvailable === true)
 </script>

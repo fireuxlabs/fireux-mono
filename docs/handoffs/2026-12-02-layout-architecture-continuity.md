@@ -33,14 +33,13 @@ Recover useful historical functionality and reasoning through source evidence.
 - Core owns [LayoutsDefault](../../packages/core/fireux-core/app/components/Layouts/Default/index.vue).
   It is opt-in and Core registers no default fallback adapter.
 - Workspace owns [LayoutsWorkspace](../../packages/extensions/fireux-workspace/app/components/Layouts/Workspace/index.vue).
-  Its [native adapter](../../packages/extensions/fireux-workspace/app/layouts/workspace.vue)
-  serves Misebox home and native Bären. The [Misebox Workspace parent](../../projects/misebox/misebox-app/app/pages/workspace.vue),
-  [direct Kitchen parent](../../projects/misebox/misebox-app/app/pages/kitchens/%5Bid%5D.vue)
-  and [Project parent](../../projects/fireux/fireux-app/app/pages/projects/%5Bid%5D.vue)
-  compose the component directly with `layout: false`. The selected Kitchen
-  parent owns live selection, title, navigation and actions. Before changing
-  its shell selection, agree how those inputs would reach a root-selected
-  adapter without duplicate reads, selection state or frames.
+  The [Misebox](../../projects/misebox/misebox-app/app/layouts/workspace.vue),
+  [FireUX](../../projects/fireux/fireux-app/app/layouts/workspace.vue) and
+  [native Bären](../../projects/misebox/baeren-ringgenberg/native/app/layouts/workspace.vue)
+  adapters supply their entity and use native sidebar slots. The shared panel
+  renders the exact entity name. Misebox's selected and direct Kitchen routes
+  now use the same App layout. The separate direct-route shell and unused
+  package fallback layout were removed.
 - Docs owns [LayoutsDocs](../../packages/extensions/fireux-docs/app/components/Layouts/Docs/index.vue).
   The [native Library adapter at the checkpoint](https://github.com/fireuxlabs/fireux-mono/blob/3e68fda4abac050bbddaf31c7ade02417880f290/packages/extensions/fireux-docs/library/app/layouts/library.vue)
   supplies navigation. The [Library layer](../../packages/extensions/fireux-docs/library/nuxt.config.ts)
@@ -134,6 +133,89 @@ MenuItem projection and its public detail boundary are in the
 [Item and Menu handoff](2026-12-01-item-menu-walking-mode.md).
 Trace and Giraffe findings stay available for product decisions in the
 [Workspace direction](../audits/2026-11-30-misebox-workspace-direction.md).
+
+## Local simplification sweep
+
+The dated checkpoints above describe earlier behavior.
+
+- Supplier Detail is a static placeholder and its record URLs are excluded
+  from the sitemap. Removed its detail composable, the unused Supplier exact
+  reader, and the unused historical Kitchen-to-Supplier readers. Bringli's
+  directory links will show the placeholder after a release.
+- Business Detail is a static placeholder. Removed its detail and SEO
+  composables. The Jobs create and edit preview now displays the selected
+  Business ID. Its separate Location display remains. Public self-claims
+  continue to require verified ownership proof.
+- Removed the unused Property manual reader. The Property root reader remains
+  in use by the Reservations flow.
+- Project and Kitchen Detail retain protected reads. Project Detail renders its
+  card, and Kitchen Detail applies successful saves to its acquired record.
+  Kitchen editing availability comes from the server response.
+- Kitchen and Project own matching account-scoped selection composables.
+  Core's protected reads use native async data shared per endpoint, with account
+  cleanup and request cancellation. The Kitchen collection and exact Detail
+  remain separate projections.
+- Misebox's landing uses native `workspace`. Selected and direct Kitchen
+  routes choose the same App-owned Workspace layout. FireUX's landing
+  explicitly selects `default`.
+
+Verification covered native App typechecks, focused Vue compilation and lint,
+and a Nuxt runtime harness for protected-read deduplication and cancellation.
+Legacy Business package and Werkbox checks encountered missing Core exports.
+Deployed Jobs and Bringli behavior and authenticated live Kitchen reload and
+switching remain unverified.
+
+The next sweep parked Professional detail, overview and editing, and removed
+the public detail read and historical client update orchestration. A release
+would remove profile detail, editing, and canonical-handle redirects from
+the affected legacy screens. It removed Supplier browsing and diagnostics.
+The Supplier landing still links to Workspace creation. The Business directory
+kept its paginated reader and now renders Business links without its former
+search or card views. The historical `/kitchens/create` contribution screen
+shows a placeholder in legacy Kitchen Apps, so Place-backed contribution is
+unavailable through that screen. Native Kitchen creation retains its existing
+development write boundary. Persisted records and server authorization were
+preserved. This sweep has not been deployed.
+
+The remaining Supplier suites cover retained model validation, public API
+eligibility, and the existing creation route. The cases specific to the retired
+collection reader were removed. Keep the remaining cases as evidence of those
+contracts. Their missing legacy Core imports remain unresolved.
+
+### Workspace establishment proof
+
+An isolated harness using the installed Nuxt runtime mounted separate layout
+and page consumers of the existing protected Kitchen and Project detail
+endpoints. They shared one request and one reactive record per endpoint.
+Updating the Kitchen record updated the layout title. Unmounting the page
+left the layout read in place. Changing the Kitchen cancelled the obsolete
+request, and sign-out cleared both records.
+
+The implementation removes the Misebox selected Kitchen and FireUX Project
+route parents. Kitchen collection selection and direct Project links establish
+candidate IDs in their entity-owned selection. Layouts and pages bind the
+same protected detail key. The App roots remount those scopes on identity
+changes. Existing entity guards still enforce access and Bären's designation.
+
+Chrome with disposable emulator records verified a single exact read shared by
+the heading and Detail in both Apps, signed-out SSR and API rejection, and
+sign-out clearing the protected display. Misebox switched Kitchens from the
+mobile sidebar on Menus and retained the selection after reload. FireUX
+verified direct links, Ecosystems, and cancellation of an obsolete Project
+read. Misebox, FireUX and native Bären passed their type checks. Authenticated
+switching against live Misebox Kitchens remains outstanding.
+
+### Item review checkpoint
+
+Layout work is parked unless it blocks Items. The native Item collection and
+detail remain read-only. The authoring form remains unmounted, and the create
+and update endpoints retain their emulator and ownership gates. The source
+review covers the actual routes, protected acquisition, models, validation
+and server operations. The presentation pass removed incidental loading and
+error panels from the Item read components. Misebox, FireUX and native Bären
+passed Vue type checks after the presentation pass. Browser verification of
+that pass and the authenticated Kitchen journey against live records remain
+outstanding.
 
 ## Reading order and conversation references
 

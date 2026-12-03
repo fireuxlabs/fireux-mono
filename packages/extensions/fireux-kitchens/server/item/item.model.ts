@@ -1,3 +1,4 @@
+// packages/extensions/fireux-kitchens/server/item/item.model.ts
 import type { Item } from 'fireux-core/item'
 import type { ItemChoiceGroup } from '../../src/runtime/kitchen/utils/item-choices'
 

@@ -1,3 +1,4 @@
+// packages/extensions/fireux-kitchens/server/kitchen/read-scope.ts
 import { createError, type H3Event } from 'h3'
 
 export function getDesignatedKitchenId(event: H3Event) {

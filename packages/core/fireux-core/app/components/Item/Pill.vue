@@ -1,3 +1,4 @@
+<!-- packages/core/fireux-core/app/components/Item/Pill.vue -->
 <template>
   <ULink :as="to ? undefined : 'span'" :to="to" class="item-pill">
     <img v-if="item.image" :src="item.image" alt="" width="32" height="32" loading="lazy" referrerpolicy="no-referrer">

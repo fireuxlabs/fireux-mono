@@ -1,11 +1,8 @@
+<!-- projects/misebox/misebox-app/app/pages/kitchens/[id]/items/index.vue -->
 <template>
-  <WorkspaceItems :id="id" :base-path="basePath" />
+  <ItemCollection />
 </template>
 
 <script setup lang="ts">
-definePageMeta({ key: route => route.path })
-
-const route = useRoute()
-const id = String(route.params.id)
-const basePath = `/kitchens/${encodeURIComponent(id)}`
+definePageMeta({ layout: 'workspace', kitchenFromRoute: true })
 </script>

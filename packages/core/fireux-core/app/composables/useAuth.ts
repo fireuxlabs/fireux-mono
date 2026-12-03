@@ -1,3 +1,4 @@
+// packages/core/fireux-core/app/composables/useAuth.ts
 import type { FirebaseOptions } from 'firebase/app'
 import type { Auth, AuthProvider, User } from 'firebase/auth'
 import type { InjectionKey, Ref, ShallowRef } from 'vue'

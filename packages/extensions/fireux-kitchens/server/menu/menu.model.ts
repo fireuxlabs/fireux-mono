@@ -1,3 +1,4 @@
+// packages/extensions/fireux-kitchens/server/menu/menu.model.ts
 export type MenuItem = {
   item_id: string
   name: string

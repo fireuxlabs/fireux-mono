@@ -1,3 +1,4 @@
+<!-- projects/misebox/misebox-app/app/pages/docs/components/menu.vue -->
 <template>
   <UPage>
     <UPageHeader :title="menu.name" :description="menu.description">
@@ -7,7 +8,7 @@
     </UPageHeader>
 
     <UPageBody>
-      <MenuCollection :items="menu.items" :currency="currency" @select="openItem" />
+      <MenuItemStudyCollection :items="menu.items" :currency="currency" @select="openItem" />
 
       <UModal v-model:open="open" title="Item details" description="Review ingredients and allergen information.">
         <template #body>
@@ -34,6 +35,7 @@
 <script setup lang="ts">
 import type { Item } from 'fireux-core/item'
 import type { Menu } from 'fireux-kitchens/models/menu'
+import MenuItemStudyCollection from '../../../dev/MenuItemStudyCollection.vue'
 
 definePageMeta({ layout: 'docs' })
 useHead({ title: 'Menu · Misebox Components' })

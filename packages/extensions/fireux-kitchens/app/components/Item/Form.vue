@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-kitchens/app/components/Item/Form.vue -->
 <template>
   <UPageCard
     :title="item ? 'Edit item' : 'New item'"

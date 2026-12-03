@@ -10,8 +10,8 @@ The preview listens on `127.0.0.1:3027`. Supply the Firebase Admin and browser
 Auth emulator environment described in the
 [Core README](../../../../packages/core/fireux-core/README.md).
 The landing page shows the Bären App, Misebox Ecosystem and shared account
-experience. The Kitchen collection opens the selected Kitchen in the same
-Workspace layout as Misebox.
+experience. The Kitchen collection opens the selected Kitchen in the shared
+named `workspace` layout, which follows the Nuxt UI Dashboard pattern.
 
 The trusted App ID is `baeren-ringgenberg`. The designated Kitchen is
 `ChIJE-GP3-Kjj0cRzAv0WviwcsY`, recorded in the

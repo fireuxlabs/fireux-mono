@@ -1,16 +1,12 @@
 <template>
-  <NuxtPage />
+  <div>
+    <nav aria-label="Workspace navigation">
+      <UButton to="/kitchens" label="My kitchens" color="neutral" variant="outline" />
+    </nav>
+    <NuxtPage />
+  </div>
 </template>
 
 <script setup lang="ts">
-definePageMeta({
-  layout: {
-    name: 'workspace',
-    props: {
-      title: 'Kitchen workspace',
-      collectionTo: '/kitchens',
-      collectionLabel: 'My kitchens',
-    },
-  },
-})
+definePageMeta({ layout: 'workspace' })
 </script>

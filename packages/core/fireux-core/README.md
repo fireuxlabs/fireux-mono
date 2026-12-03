@@ -23,7 +23,8 @@ explicitly. Core leaves Nuxt fallback layout selection to the App.
 [`AppWordmark`](app/components/App/Wordmark.vue) renders the running App's
 published wordmark in the active colour mode, with the App name as fallback.
 It shares Core's App Detail acquisition. Consuming layouts supply the link
-and placement.
+and placement. When the App name is unavailable, the component uses the
+optional `fallbackName` or displays Home.
 
 ## Native App configuration
 
@@ -135,12 +136,12 @@ prerequisite.
 Each protected read reports a stable reason and creation availability in its
 missing-entity response. The server reports availability for the development
 provisioning target. The POST still verifies its own authority.
-Pass a Nitro GET path to `useAuthRead('/api/user/detail')`. The path provides
-the inferred response type and development diagnostic key. Read state stays
-scoped to the authenticated account. For a dynamic endpoint, encode the ID
-and key the Detail component by that ID so changing routes disposes the old
-request. Nitro infers the response for the resolved endpoint.
-`useDataSource` records diagnostics independently of creation availability.
+Pass a Nitro GET path to `useAuthRead('/api/user/detail')`. Nitro infers the
+response type. Consumers under the App's root Auth session share one native
+Nuxt async-data entry per endpoint. The read runs in the browser after Auth is
+ready, clears and cancels on account changes, and keeps results out of the Nuxt
+payload. For a dynamic endpoint, encode the ID and key the Detail component by
+that ID so changing routes releases the old read.
 
 The [server handlers](server/api/) use singular kebab-case entity namespaces.
 Use `/api/{entity}/{responsibility}` for a trusted-context operation and

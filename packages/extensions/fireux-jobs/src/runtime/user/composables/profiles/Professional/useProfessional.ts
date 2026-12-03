@@ -9,8 +9,6 @@ import type { Professional } from '../../../utils/profiles/Professional/professi
 
 import { useProfessionalComputed } from './utils/view/useProfessionalComputed'
 import { useProfessionalCreate } from './mutations/useProfessionalCreate'
-import { useProfessionalUpdate } from './mutations/useProfessionalUpdate'
-import { useProfessionalSeo } from './utils/useProfessionalSeo'
 import {
   useProfessionalInterface,
   type ProfessionalCard,
@@ -25,7 +23,6 @@ export type { ProfessionalCard, Professional }
  *   - raw refs: profileRefs, profile, pending
  *   - computed helpers
  *   - UI helpers (pill, cell, profile)
- *   - update helpers
  */
 export function useProfessional() {
   const { profile: refs, pending } =
@@ -41,7 +38,6 @@ export function useProfessional() {
     refs,
     computed(() => profileUser.user.value ?? null)
   )
-  const update = useProfessionalUpdate(refs)
   const create = useProfessionalCreate()
 
   return {
@@ -51,8 +47,6 @@ export function useProfessional() {
 
     ...computedState,
     ...professional,
-    ...update,
     ...create,
-    useProfessionalSeo,
   }
 }

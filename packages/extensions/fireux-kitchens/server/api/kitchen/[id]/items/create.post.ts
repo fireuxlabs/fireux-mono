@@ -1,3 +1,4 @@
+// packages/extensions/fireux-kitchens/server/api/kitchen/[id]/items/create.post.ts
 import { defineEventHandler, readBody, setResponseHeader, setResponseStatus } from 'h3'
 import { createItem, requireItemWrite } from '../../../../item/write'
 

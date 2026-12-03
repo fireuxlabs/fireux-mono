@@ -9,6 +9,8 @@
 </template>
 
 <script setup lang="ts">
+definePageMeta({ layout: false })
+
 const creationEnabled = import.meta.dev && Boolean(useRuntimeConfig().public.firebaseAuth.emulatorUrl)
 </script>
 

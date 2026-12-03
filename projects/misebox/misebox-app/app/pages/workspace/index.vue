@@ -1,12 +1,8 @@
+<!-- projects/misebox/misebox-app/app/pages/workspace/index.vue -->
 <template>
-  <UPage>
-    <UPageHeader :as="{ title: 'h2' }" title="Overview" />
-    <UPageBody>
-      <KitchenDetail :id="kitchenId" />
-    </UPageBody>
-  </UPage>
+  <KitchenDetail />
 </template>
 
 <script setup lang="ts">
-defineProps<{ kitchenId: string }>()
+definePageMeta({ layout: 'workspace' })
 </script>

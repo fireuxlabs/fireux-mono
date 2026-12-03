@@ -1,8 +1,8 @@
+<!-- projects/fireux/fireux-app/app/pages/projects/[id]/index.vue -->
 <template>
-  <ProjectDetail :id="id" :key="id" />
+  <ProjectDetail />
 </template>
 
 <script setup lang="ts">
-const route = useRoute()
-const id = computed(() => String(route.params.id))
+definePageMeta({ layout: 'workspace' })
 </script>

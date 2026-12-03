@@ -15,6 +15,8 @@
 <script setup lang="ts">
 import { GoogleAuthProvider } from 'firebase/auth'
 
+definePageMeta({ layout: 'default' })
+
 const showLibrary = import.meta.dev
 const googleProvider = new GoogleAuthProvider()
 const { termsUrl, privacyUrl } = useRuntimeConfig().public.profileConsent

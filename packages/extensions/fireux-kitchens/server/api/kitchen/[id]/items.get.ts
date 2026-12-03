@@ -1,3 +1,4 @@
+// packages/extensions/fireux-kitchens/server/api/kitchen/[id]/items.get.ts
 import { defineEventHandler } from 'h3'
 import { readItemCollection } from '../../../item/read'
 import { isItemEditingAvailable } from '../../../item/write'

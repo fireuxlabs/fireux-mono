@@ -1,29 +1,33 @@
+<!-- packages/extensions/fireux-kitchens/app/components/Kitchen/Collection.vue -->
 <template>
-  <section v-if="user" class="kitchen-collection" :aria-label="showHeading ? 'My kitchens' : undefined">
+  <section v-if="user" :aria-label="showHeading ? 'My kitchens' : undefined">
     <h2 v-if="showHeading">My kitchens</h2>
-    <UAlert v-if="error" color="error" variant="subtle" title="Could not load your kitchens." />
-    <p v-if="!error && !kitchens" role="status">Loading kitchens…</p>
-    <p v-if="kitchens && !kitchens.length">No kitchens are available for this account.</p>
-    <ul v-if="kitchens?.length" class="kitchen-list">
+    <ul v-if="kitchens?.length">
       <li v-for="kitchen in kitchens" :key="kitchen.id">
         <UButton
-          :to="`/kitchens/${encodeURIComponent(kitchen.id)}`"
+          :to="openKitchen ? undefined : `/kitchens/${encodeURIComponent(kitchen.id)}`"
           :label="kitchen.name"
           color="neutral"
           variant="outline"
+          @click="openKitchen?.(kitchen.id)"
         />
       </li>
     </ul>
     <slot name="inspection" :response="data" />
-    <KitchenCreate v-if="creationEnabled" :key="user.uid" @created="addKitchen" />
+    <KitchenCreate v-if="creationEnabled && (!openKitchen || kitchens)" :key="user.uid" @created="addKitchen" />
   </section>
-  <p v-else-if="ready">Sign in to view your kitchens.</p>
+  <UButton v-else-if="ready && signInTo" :to="signInTo" label="Sign in" />
 </template>
 
 <script setup lang="ts">
 import type { InternalApi } from 'nitropack/types'
 
-withDefaults(defineProps<{ creationEnabled: boolean; showHeading?: boolean }>(), {
+const props = withDefaults(defineProps<{
+  creationEnabled: boolean
+  showHeading?: boolean
+  openKitchen?: (id: string) => void
+  signInTo?: string
+}>(), {
   showHeading: true,
 })
 type CreatedKitchen = InternalApi['/api/kitchen/create']['post']
@@ -31,7 +35,7 @@ type CreatedKitchen = InternalApi['/api/kitchen/create']['post']
 const session = useAuth()
 const ready = computed(() => session?.ready.value)
 const user = computed(() => ready.value ? session?.user.value : null)
-const { data, error } = useAuthRead('/api/kitchen/collection')
+const { data } = useAuthRead('/api/kitchen/collection')
 const created = shallowRef<CreatedKitchen[]>([])
 const kitchens = computed(() => {
   if (!data.value && !created.value.length) return
@@ -43,13 +47,10 @@ const kitchens = computed(() => {
 watch(user, () => { created.value = [] }, { flush: 'sync' })
 
 function addKitchen(kitchen: CreatedKitchen) {
+  if (props.openKitchen) {
+    props.openKitchen(kitchen.id)
+    return
+  }
   created.value = [...created.value, kitchen]
 }
 </script>
-
-<style scoped>
-.kitchen-collection, .kitchen-list {
-  display: grid;
-  gap: calc(var(--spacing) * 3);
-}
-</style>

@@ -4,7 +4,7 @@
       <h2>Edit Kitchen information</h2>
     </template>
 
-    <UForm class="kitchen-editor" :state="form" :disabled="saving" @submit="save">
+    <UForm :state="form" :disabled="saving" @submit="save">
       <UFormField label="Name" name="name" required>
         <UInput v-model="form.name" maxlength="80" />
       </UFormField>
@@ -21,12 +21,11 @@
         <USelect v-model="form.visibility" :items="visibilityOptions" />
       </UFormField>
 
-      <UAlert v-if="error" color="error" variant="subtle" :title="error" />
-      <p v-if="!editingAvailable">Preview only. Saving is available in the Misebox development emulator.</p>
-        <div class="kitchen-editor-actions">
+      <p v-if="error" role="alert">{{ error }}</p>
+      <UFieldGroup>
         <UButton type="button" label="Cancel" color="neutral" variant="ghost" @click="emit('cancel')" />
         <UButton type="submit" label="Save changes" :disabled="!editingAvailable || !dirty" :loading="saving" />
-      </div>
+      </UFieldGroup>
     </UForm>
   </UCard>
 </template>
@@ -101,16 +100,3 @@ async function save() {
   }
 }
 </script>
-
-<style scoped>
-.kitchen-editor {
-  display: grid;
-  gap: calc(var(--spacing) * 4);
-}
-
-.kitchen-editor-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: calc(var(--spacing) * 2);
-}
-</style>

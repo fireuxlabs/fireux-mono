@@ -1,3 +1,4 @@
+// packages/extensions/fireux-kitchens/src/runtime/kitchen/utils/item-selling-terms.ts
 import { isItemPrice, normalizeItemChoiceGroups, readItemChoiceGroups } from './item-choices'
 
 const currencies = new Set(Intl.supportedValuesOf('currency'))

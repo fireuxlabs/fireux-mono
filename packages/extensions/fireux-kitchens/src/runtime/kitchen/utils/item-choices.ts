@@ -1,3 +1,4 @@
+// packages/extensions/fireux-kitchens/src/runtime/kitchen/utils/item-choices.ts
 export type ItemChoiceGroup = {
   id: string
   name: string

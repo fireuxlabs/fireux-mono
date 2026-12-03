@@ -1,3 +1,4 @@
+// packages/extensions/fireux-kitchens/server/api/kitchen/[id]/items/[itemId]/update.patch.ts
 import { defineEventHandler, readBody, setResponseHeader } from 'h3'
 import { requireItemWrite, updateItem } from '../../../../../item/write'
 

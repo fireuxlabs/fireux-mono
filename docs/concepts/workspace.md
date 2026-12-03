@@ -1,12 +1,26 @@
+<!-- docs/concepts/workspace.md -->
 # Workspace
 
 Workspace is the optional environment for managing an [entity](fireux.md).
-FireUX Project and Misebox Kitchen operator route parents compose
-`LayoutsWorkspace` and render their children through `NuxtPage`. Misebox
-uses the `workspace` layout at `/`. Its `/workspace` parent composes the
-frame directly and passes the authorized selection to Overview, Menus, Items
-and Services child routes. Holzworm and Blank use their existing
-compositions.
+Misebox is the first implementation of the FireUX Workspace page convention.
+
+## App experiences and page structure
+
+An App composes multiple experiences through native Nuxt. Its primary purpose
+determines the experience at `/`. Misebox opens on Kitchen selection in
+`workspace` and also has Kitchen Directory and Docs experiences. FireUX.app
+is platform-first, with `default` as its landing layout and separate
+experiences for Projects, Docs, and Templates.
+
+The same conventions apply across App roles and entry experiences. Each page
+declares its named layout through `definePageMeta`. Route hierarchy defines URLs
+and nested content. The App root renders `NuxtLayout` around `NuxtPage`, and the
+selected layout owns the surrounding environment.
+
+Workspace pages render entity components that implement the experience. A route
+directory groups related URLs. The Misebox Kitchen and FireUX Project pages
+select the named layout directly. Their native `workspace` layout entries
+accept only page content. The shared panel displays the acquired entity's name.
 
 ## Dashboard pattern
 
@@ -32,24 +46,24 @@ structural responsibility.
 Native Nuxt layout entry points live in `app/layouts/`. The root composition
 component for a layout lives at `app/components/Layouts/<Layout>/index.vue`.
 Nuxt discovers it as `Layouts<Layout>`. Supporting components belong in that
-same named layout directory when they have a distinct responsibility. Route
-parents and native layout entry points can compose the same component. Domain
-components stay in their own families. Prefer named selection through
-`definePageMeta` when the layout can obtain its inputs. Adopt a package layout
-directly when its behavior suffices. An App-owned adapter supplies distinct
-App context or behavior and reuses the shared frame.
+same named layout directory when they have a distinct responsibility. Domain
+components stay in their own families. The Workspace package supplies the shared
+panel. Each consuming App's native layout supplies its entity context and
+sidebar composition.
 
 Core owns `LayoutsDefault`, Workspace owns `LayoutsWorkspace`, and Docs
 owns `LayoutsDocs`. Each accepts page content through its default slot.
-Default leaves content width to the page. Workspace provides a dashboard
-panel and container. Docs provides a reading area and responsive navigation.
+Default and Workspace leave content width to the page. Workspace provides
+a dashboard panel. Docs provides a reading area and responsive navigation.
 Each composition supplies a single main landmark for its content.
 
 Core's Default remains opt-in. The root supplies `NuxtPage` to the selected
 layout's default slot. Genuine route parents use another `NuxtPage` for their
-children. The component rendering a frame can supply supported named slots,
-such as Workspace's `actions`. Route metadata selects the layout and can pass
-props. Layouts own shell chrome, while pages own their controls by default.
+children. Route metadata selects `workspace` by name. Native App adapters
+and the shared Workspace panel expose only default page content. Apps compose
+Nuxt UI's slots directly for sidebar controls. The panel provides the shared
+header and body. A page can render its detail or collection directly and add a
+heading or controls when the page needs them.
 
 ## Native entity pattern
 
@@ -69,18 +83,30 @@ through its shared frame and the App's routes.
 
 ## Routing and access
 
-The App owns routes and selected-entity context. FireUX uses the Project route
-ID and a nested `NuxtPage`. Misebox selects a Kitchen from the account's
-authorized collection and stores the selection for the signed-in browser tab.
-The shared frame supports selected and unselected pages.
-The frame provides a header, an App identity link, a responsive sidebar and
-a contained main region. Apps supply section navigation and can provide account
-access and header actions. Apps can supply the home link's contents through
-the `brand` slot. Core's `AppWordmark` uses the running App projection and
-active colour mode. The `entity` slot places the selected entity above Account
-in the sidebar footer. Consumers own the entity identity and switch behavior.
+An entity that needs a remembered choice owns a `use<Entity>Selection`
+composable. Kitchen and Project use the same mechanics. They store only the
+candidate ID and account UID and restore the preference for that account in
+the current tab. Route IDs can identify the requested entity directly. App
+designation restricts which IDs are eligible in the entity's server reader.
 
-The entity Detail owns acquisition through its existing server endpoint.
+Misebox selects an ID from the account's authorized Kitchen collection.
+A FireUX Project URL supplies the candidate ID to Project selection.
+Misebox's direct Kitchen pages declare URL context in their metadata and select
+the same native layout used by `/workspace`.
+Native Bären uses its direct Kitchen URL and the server enforces designation.
+
+The entity's `useKitchen` or `useProject` reader resolves that identity
+through Core's shared protected acquisition. The layout and Detail use
+the same endpoint and share its record. App roots key their Workspace
+layout and page scopes at identity changes, so a new entity binds to a
+fresh endpoint and obsolete scopes can release their reads. The server
+still verifies every request independently.
+
+App-owned native layouts compose the Dashboard group, sidebar, navigation
+and controls using Nuxt UI. Misebox places the Kitchen switcher above the
+user menu. The shared `LayoutsWorkspace` panel consumes the exact entity
+and owns the heading and main landmark. Its only slot holds page content.
+
 Exact Workspace reads use the entity's `require-read.ts` guard, named
 `require<Entity>Read`. The guard sets `Cache-Control: private, no-store`,
 requires a signed-in account, and validates the route ID through Core's
@@ -91,7 +117,7 @@ The native Kitchen and Project readers acquire documents owned by the verified
 User. On the original Misebox target, the Kitchen read boundaries use the
 temporary [historical account association path](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer).
 Items, Menus and Services reuse the same Kitchen read boundary.
-The shared Workspace layout holds no selected record, performs no reads, and grants no access.
+Entity acquisition, selection and authorization stay with the App and entity owners.
 FireUX provides an Overview at `/projects/{id}` and an Ecosystems section at
 `/projects/{id}/ecosystems`. The section reads Ecosystems whose existing
 `project_id` matches the owned Project in the configured runtime database.

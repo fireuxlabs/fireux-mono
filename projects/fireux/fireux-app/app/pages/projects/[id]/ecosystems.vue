@@ -1,3 +1,4 @@
+<!-- projects/fireux/fireux-app/app/pages/projects/[id]/ecosystems.vue -->
 <template>
   <section class="project-ecosystems">
     <UPageHeader :as="{ title: 'h2' }" title="Ecosystems" />
@@ -15,13 +16,13 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ key: route => route.path })
+definePageMeta({ layout: 'workspace' })
 
-const id = String(useRoute().params.id)
+const id = useProjectId()
 const session = useAuth()
 const ready = computed(() => session?.ready.value)
 const user = computed(() => ready.value ? session?.user.value : null)
-const { data, error } = useAuthRead(`/api/project/${encodeURIComponent(id)}/ecosystems`)
+const { data, error } = useAuthRead(id ? `/api/project/${encodeURIComponent(id)}/ecosystems` : undefined)
 const message = computed(() => error.value?.statusCode === 404
   ? 'Project not found.'
   : 'Could not load this project’s ecosystems.')

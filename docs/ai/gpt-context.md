@@ -14,6 +14,13 @@ when their subject applies.
 Use the owning App or package’s component and layout guidance. Core’s
 [native layer and App component entry points](../../packages/core/fireux-core/README.md)
 are documented at the package root.
+For routes across App experiences, see the
+[native page and layout convention](../concepts/workspace.md#app-experiences-and-page-structure).
+
+During the native rebuild, establish the working Collection, Detail, Create
+and Edit paths first. Use Nuxt UI defaults. Add loading, empty and error
+presentation when the workflow needs it. Keep authorization, account isolation,
+validation and data integrity in place from the start.
 
 ## Data and mutations
 

@@ -61,7 +61,7 @@
           </div>
           <div class="fx-card-body-stack">
             <p>Business</p>
-            <BusinessPill v-if="businessId" :id="businessId" />
+            <p v-if="businessId">{{ businessId }}</p>
             <p v-else>Not set</p>
           </div>
         </div>
@@ -90,8 +90,6 @@
 </template>
 
 <script setup lang="ts">
-import { useBusinessDetail } from 'fireux-businesses/runtime/business/composables/business/useBusinessDetail'
-import { useBusinessInterface } from 'fireux-businesses/runtime/business/composables/business/useBusinessInterface'
 import { usePlaceFetch } from 'fireux-places/runtime/place/composables/firestore/fetch/usePlaceFetch'
 import { usePlaceInterface } from 'fireux-places/runtime/place/composables/usePlaceInterface'
 import { computed, defineComponent } from 'vue'
@@ -105,30 +103,6 @@ import {
 } from '../../composables/firestore/utils/view/useJobInterface'
 
 import type { JobCreateForm } from '../../composables/firestore/mutations/useJobCreate'
-
-const BusinessPill = defineComponent({
-  props: { id: String },
-  setup(props) {
-    const businessId = computed(() => String(props.id || '').trim())
-    const { place: businessData } = useBusinessDetail(businessId)
-    const businessInterface = useBusinessInterface()
-    const businessCard = computed(() =>
-      businessInterface.pill(businessData.value)
-    )
-    return { businessCard }
-  },
-  template: `
-    <div v-if="businessCard" class="pill">
-      <UUser
-        :name="businessCard.title"
-        :description="businessCard.subtitle"
-        :avatar="{ src: businessCard.imageUrl, alt: businessCard.title }"
-        size="sm"
-      />
-    </div>
-    <p v-else class="break-all text-xs text-muted">{{ id }}</p>
-  `,
-})
 
 const PlacePill = defineComponent({
   props: { id: String },

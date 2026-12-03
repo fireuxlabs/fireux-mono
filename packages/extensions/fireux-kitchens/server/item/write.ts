@@ -1,3 +1,4 @@
+// packages/extensions/fireux-kitchens/server/item/write.ts
 import { FieldValue, type DocumentReference, type Transaction } from 'firebase-admin/firestore'
 import { createError, type H3Event } from 'h3'
 import { isItemCurrency, normalizeItemSellingTerms } from '../../src/runtime/kitchen/utils/item-selling-terms'

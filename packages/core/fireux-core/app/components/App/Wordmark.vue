@@ -1,3 +1,4 @@
+<!-- packages/core/fireux-core/app/components/App/Wordmark.vue -->
 <template>
   <img
     v-if="wordmark && wordmark !== failedWordmark"
@@ -11,12 +12,12 @@
 </template>
 
 <script setup lang="ts">
-const { fallbackName } = defineProps<{ fallbackName: string }>()
+const { fallbackName } = defineProps<{ fallbackName?: string }>()
 const { data: app } = useAppDetail()
 const colorMode = useColorMode()
 const failedWordmark = ref<string>()
 
-const name = computed(() => app.value?.name ?? fallbackName)
+const name = computed(() => app.value?.name ?? fallbackName ?? 'Home')
 const wordmark = computed(() => {
   if (colorMode.unknown) return undefined
   const media = app.value?.media

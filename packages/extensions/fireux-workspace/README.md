@@ -5,24 +5,13 @@ to the environment for managing an entity. The
 optional native layer is `fireux-workspace/layer`. Add it beside Core and the
 entity layer in the consuming App's Nuxt configuration.
 
-Kitchen and Project operator route parents compose `LayoutsWorkspace` and
-render child routes with `NuxtPage`. The frame supplies the dashboard
-structure, responsive sidebar and content slot. The route parent supplies
-navigation and header actions. Entity components acquire their records and
-the entity's Nitro handler authorizes access.
+The shared `LayoutsWorkspace` renders a Dashboard panel with a main landmark
+and the acquired entity's name. It takes the entity and one default content
+slot. Pages own their content width and collection links.
 
-The native `workspace` layout delegates to the same frame. It accepts
-`navigation` and forwards the `brand`, `entity` and `actions` slots from its caller.
-The optional `brand` slot supplies the contents of the sidebar home link.
-Without a slot, the link shows the App name or frame title.
-The optional `entity` slot sits in the sidebar footer above Account. The
-consumer supplies the entity display and any switching behavior.
-The navbar's collection action appears when the caller supplies its link and
-label. The `actions` slot can supply a custom navbar action.
-
-See the [Project implementation](../../../projects/fireux/fireux-app/README.md),
-the [Kitchen implementation](../../../projects/misebox/misebox-app/README.md)
-and the [Workspace convention](../../../docs/concepts/workspace.md).
+Pages choose `workspace` through `definePageMeta`. Misebox, FireUX and native
+Bären own their native layout entries. Each composes its sidebar and the shared
+`LayoutsWorkspace` panel and uses its protected entity reader for the heading.
 
 ## Historical runtime
 

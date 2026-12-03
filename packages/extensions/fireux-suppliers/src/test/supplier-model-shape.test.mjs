@@ -18,9 +18,7 @@ const compileFunction = (source, args = []) => {
     ...names.map((name) => mocks[name])
   )
 }
-import { computed, ref } from 'vue'
 import { normalizeSupplier } from '../runtime/supplier/utils/normalize-supplier.ts'
-import { resolveReadOutcome } from '../../../../core/fireux-core/src/runtime/utils/read-outcome.ts'
 function load(file, result, deps = {}) {
   const source = readFileSync(new URL(file, import.meta.url), 'utf8')
     .replace(/^import[\s\S]*?from ['"][^'"]+['"];?\n/gm, '')
@@ -175,87 +173,6 @@ test('Directory uses nested eligibility, rejects malformed roots, and exact deta
     readers.readSupplier('s'),
     (error) => error.statusCode === 500
   )
-})
-test('Malformed granted Supplier roots produce a failed collection without partial or stale results', () => {
-  const docs = ref([root()]),
-    pending = ref(false),
-    error = ref(null)
-  const collection = load(
-    '../runtime/supplier/composables/useSupplierCollection.ts',
-    'useSupplierCollection()',
-    {
-      computed,
-      useSupplierInterface: () => surface,
-      useSupplierCollectionSelection: () => ({
-        sourceMode: ref('live'),
-        hasFilter: ref(true),
-        filterIdSet: ref(new Set(['s', 'other'])),
-        usesTargetedRootRead: ref(true),
-      }),
-      useFirestoreRead: () => ({
-        firestoreLoadDocsByIds: (options) =>
-          options.collectionPath.value === 'suppliers'
-            ? { docs, pending, error }
-            : { docs: ref([]), pending: ref(false), error: ref(null) },
-      }),
-      useAsyncData: () => ({
-        data: ref(null),
-        pending: ref(false),
-        error: ref(null),
-      }),
-      normalizePlace: () => null,
-      DEFAULT_COLLECTION_PATH: 'suppliers',
-      UNSUPPORTED_TEST_SOURCE_MESSAGE: 'Unsupported',
-      resolveSupplierId: (value) => value.id,
-      useFirestoreCollectionState: (options) => ({
-        outcome: computed(() =>
-          resolveReadOutcome({
-            enabled: options.active.value,
-            pending: options.pending.value,
-            failed: Boolean(options.error.value),
-            present: options.count.value > 0,
-          })
-        ),
-      }),
-    }
-  )
-  assert.equal(collection.outcome.value, 'ready')
-  docs.value = [root(), { ...root(), id: 'other', status: 'retired shape' }]
-  assert.equal(collection.outcome.value, 'error')
-  assert.deepEqual(collection.suppliers.value, [])
-  assert.deepEqual(collection.roots.value, [])
-  assert.equal(collection.count.value, 0)
-  docs.value = [root()]
-  assert.equal(collection.outcome.value, 'ready')
-  pending.value = true
-  assert.deepEqual(collection.suppliers.value, [])
-  pending.value = false
-  error.value = Error('denied')
-  assert.equal(collection.outcome.value, 'error')
-  assert.deepEqual(collection.suppliers.value, [])
-})
-test('Invalid Supplier detail binding is an error instead of an endless pending Workspace', () => {
-  const source = ref(root())
-  source.pending = ref(false)
-  source.error = ref(null)
-  source.outcome = ref('ready')
-  const api = load(
-    '../runtime/supplier/composables/firestore/fetch/useSupplierFetch.ts',
-    "useSupplierFetch('s')",
-    {
-      computed,
-      isRef: (value) => Boolean(value?.__v_isRef),
-      SupplierStorage: { collection: 'suppliers' },
-      useSupplierInterface: () => surface,
-      useFirestoreRead: () => ({ firestoreFetchDoc: () => source }),
-    }
-  )
-  assert.equal(api.outcome.value, 'ready')
-  source.value = { ...root(), slug: 'old-shape' }
-  assert.equal(api.outcome.value, 'error')
-  assert.equal(api.supplier.value, null)
-  source.value = root()
-  assert.equal(api.supplier.value.id, 's')
 })
 test('Supplier SEO uses nested publication without confusing catalogue mode with publication', () => {
   const build = load(

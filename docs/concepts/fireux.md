@@ -155,8 +155,8 @@ without its own package export.
 In Core, organize source by runtime, then entity, then responsibility.
 Nuxt and Nitro discovery directories take precedence over that order.
 
-- `app/components/<Entity>/` owns Vue presentation and acquisition.
-  Use `app/composables/` when a reusable composable needs native discovery.
+- `app/components/<Entity>/` owns Vue presentation and entity interactions.
+  Discover shared acquisition through the entity's `app/composables/`.
 - Group server code under `server/<entity>/` and use filenames to identify
   responsibility. The entity model defines persisted data. `read.ts` owns
   acquisition, validation and projection. `create.ts` owns creation where
@@ -193,3 +193,35 @@ typed HTTP routes. Consuming Apps own
 configuration and page composition. Domain access remains with the owning
 domain. Preserve explicit public projections and exact server-side authority
 checks.
+
+## Native source conventions
+
+A page renders its main experience component and selects the native layout
+with `definePageMeta`. This applies to Default, Workspace and Docs. Route
+metadata can declare an identity source when the URL establishes one. A
+route parent needs a separate routing responsibility. A layout frames the
+experience with one default page-content slot and composes Nuxt UI's slots
+where the interface needs them. See [Workspace](workspace.md) for the layout
+and Dashboard boundaries.
+
+Kitchen and Project are the reference entities. Their client responsibilities
+follow the same mechanics where the domain requirements match.
+
+| Source family | Responsibility |
+| --- | --- |
+| `useXSelection()` | Remember selected identity where the experience needs a choice |
+| `useXId()` | Resolve the current ID from the established selection or route context |
+| `useX()` | Acquire and share the exact authorized record |
+| Collection | Acquire and render the authorized records for its scope |
+| Detail | Acquire and render one record |
+| Card and Pill | Present supplied data |
+| Create and Edit | Run the entity command and reconcile affected acquired state on success |
+
+An entity owns its implementation. Selection carries identity and server
+operations verify authority independently. Use existing shared acquisition and
+keep collection projections distinct from exact records. Where a domain
+differs, preserve the reason in its source and consumers.
+
+Keep composition direct. Each additional prop, slot, watcher, computed value,
+wrapper, stylesheet or fallback needs a demonstrated responsibility. Prefer
+native presentation defaults and remove retired machinery from native source.

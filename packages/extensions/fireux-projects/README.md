@@ -11,6 +11,13 @@ Ecosystems by their optional `project_id` from the same configured database.
 The list uses Core's permitted Ecosystem display fields for active and inactive
 records.
 
+The Project layer owns [`useProjectSelection`](layer/app/composables/useProjectSelection.ts).
+FireUX remembers a Project chosen from the authorized collection for the
+current account and tab. The collection offers a resume link when that
+Project is still eligible. Direct Project URLs populate the same selection
+for the signed-in account. `useProject()` reads that identity and acquires
+the exact record through Core's protected reader.
+
 ## Historical Project implementation
 
 The historical module and `fireux-projects/legacy-layer` implemented Project identity, membership-bound

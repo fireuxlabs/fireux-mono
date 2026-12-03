@@ -1,17 +1,29 @@
+<!-- projects/misebox/misebox-app/README.md -->
 # Misebox App
 
 Misebox composes the native FireUX Core App, Ecosystem, Auth, User and AppUser
 experiences. It adds `fireux-kitchens/layer` for [Kitchen](../../../packages/extensions/fireux-kitchens/README.md).
 Users can create, list and open their own Kitchens. AppUser membership is
-independent of Kitchen ownership.
-The selected Kitchen route parent composes `LayoutsWorkspace` from
-`fireux-workspace/layer` and renders its children with `NuxtPage`. The App
-owns the route and the Kitchen Detail component owns acquisition. The
-selected Kitchen and its switcher sit above Account in the sidebar footer.
+independent of Kitchen ownership. Misebox is operational-first and is the
+first implementation of the [shared Workspace page convention](../../../docs/concepts/workspace.md#app-experiences-and-page-structure).
+The landing selects the native `workspace` layout and renders
+[`KitchenWorkspaceIndex`](app/components/Kitchen/Workspace/Index.vue). It uses
+`KitchenCollection` for the authorized list and creation, saves the
+selection, and navigates to `/workspace` when a Kitchen opens. Each selected
+Workspace page renders its detail or collection directly into the Dashboard
+panel. The selected and direct Kitchen routes use the same native layout and
+sidebar. Collections use the selected Kitchen in `/workspace` and the URL's
+Kitchen on direct Kitchen routes. Items are under Menus.
+The App layout shares the authorized `useKitchen()` record with Kitchen Detail.
+The layout and pages are keyed by account and Kitchen. The Kitchen switcher uses
+the authorized collection for its choices and sits above the User menu in the
+native sidebar footer. The menu uses the existing Auth session and offers
+Account and Sign out. Signed-out visitors see the Account link.
+
 
 | Route | Composition |
 | --- | --- |
-| `/` | Workspace landing with Kitchen cards and sidebar Kitchen selection above Account |
+| `/` | Workspace landing with the authorized Kitchen list, sign-in and development creation |
 | `/account` | App and Ecosystem identity, explicit sign-in, User profile and App membership |
 | `/docs/components` | Development-only component Library |
 | `/docs/components/item` | Pill, Card, Workspace Detail and Public Detail study |
@@ -28,8 +40,8 @@ selected Kitchen and its switcher sit above Account in the sidebar footer.
 | `/kitchens/[id]/items/[itemId]` | Read-only Item detail |
 | `/kitchens/[id]/services` | Saved service configuration and interactions |
 
-The landing and selected Workspace share the sidebar destinations for an
-authorized current Kitchen. Items appears under Menus and keeps its own URL.
+The selected Workspace sidebar shows destinations for the authorized current
+Kitchen. Items appears under Menus and keeps its own URL.
 
 Misebox keeps the selected Kitchen ID with the verified account UID in
 session storage for the current tab. The selection survives reloads, clears on

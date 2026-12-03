@@ -1,3 +1,4 @@
+<!-- packages/core/fireux-core/app/components/Item/Card.vue -->
 <template>
   <UPageCard :title="item.name || 'Unnamed item'" :description="item.description" :to="to">
     <template v-if="item.image" #header>

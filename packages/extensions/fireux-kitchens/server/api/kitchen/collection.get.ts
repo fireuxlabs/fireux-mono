@@ -1,3 +1,4 @@
+// packages/extensions/fireux-kitchens/server/api/kitchen/collection.get.ts
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
 import { readKitchenCollection, readKitchenDetail } from '../../kitchen/read'
 import { readMiseboxKitchenIds, readMiseboxKitchens } from '../../kitchen/misebox-inspection'

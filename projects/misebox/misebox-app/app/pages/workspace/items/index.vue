@@ -1,7 +1,8 @@
+<!-- projects/misebox/misebox-app/app/pages/workspace/items/index.vue -->
 <template>
-  <WorkspaceItems :id="kitchenId" base-path="/workspace" />
+  <ItemCollection />
 </template>
 
 <script setup lang="ts">
-defineProps<{ kitchenId: string }>()
+definePageMeta({ layout: 'workspace' })
 </script>

@@ -1,3 +1,4 @@
+// packages/extensions/fireux-kitchens/server/item/read.ts
 import type { DocumentReference, DocumentSnapshot } from 'firebase-admin/firestore'
 import { isItemPrice, normalizeItemChoiceGroups, readItemChoiceGroups } from '../../src/runtime/kitchen/utils/item-choices'
 import { isItemCurrency } from '../../src/runtime/kitchen/utils/item-selling-terms'

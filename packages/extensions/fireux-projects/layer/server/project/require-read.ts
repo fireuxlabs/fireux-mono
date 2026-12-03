@@ -1,3 +1,4 @@
+// packages/extensions/fireux-projects/layer/server/project/require-read.ts
 import { createError, setResponseHeader, type H3Event } from 'h3'
 import { readProjectDetail } from './read'
 

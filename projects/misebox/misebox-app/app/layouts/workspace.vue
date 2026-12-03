@@ -1,0 +1,50 @@
+<!-- projects/misebox/misebox-app/app/layouts/workspace.vue -->
+<template>
+  <UDashboardGroup :persistent="false">
+    <UDashboardSidebar>
+      <template #header>
+        <ULink to="/">
+          <AppWordmark />
+        </ULink>
+      </template>
+      <UNavigationMenu
+        v-if="inWorkspace && kitchen"
+        :items="navigation"
+        orientation="vertical"
+        aria-label="Workspace sections"
+      />
+      <template #footer>
+        <div class="workspace-sidebar-footer">
+          <KitchenSwitcher v-if="!directKitchen" />
+          <WorkspaceUserMenu />
+        </div>
+      </template>
+    </UDashboardSidebar>
+
+    <LayoutsWorkspace :entity="kitchen">
+      <UContainer>
+        <div v-show="!inWorkspace || kitchen">
+          <slot />
+        </div>
+        <UEmpty
+          v-if="inWorkspace && !kitchen && !pending"
+          :title="error ? 'Could not open your Workspace' : 'Choose a Kitchen'"
+          :actions="[{ label: 'Your Kitchens', to: directKitchen ? '/kitchens' : '/' }]"
+        />
+      </UContainer>
+    </LayoutsWorkspace>
+  </UDashboardGroup>
+</template>
+
+<script setup lang="ts">
+const route = useRoute()
+const inWorkspace = computed(() => route.path !== '/')
+const directKitchen = computed(() => route.meta.kitchenFromRoute === true)
+const { data: kitchen, error, pending } = useKitchen()
+const navigation = computed(() => {
+  const base = directKitchen.value && kitchen.value
+    ? `/kitchens/${encodeURIComponent(kitchen.value.id)}`
+    : '/workspace'
+  return getWorkspaceNavigation(route.path, base)
+})
+</script>

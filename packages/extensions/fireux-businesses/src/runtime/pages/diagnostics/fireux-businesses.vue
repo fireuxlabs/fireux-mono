@@ -6,10 +6,7 @@
     />
 
     <UPageBody class="pagebody">
-      <BusinessCollectionManager
-        title="Businesses"
-        description="Canonical Business records with their explicitly linked Places."
-      />
+      <BusinessCollectionManager />
     </UPageBody>
   </UPage>
 </template>

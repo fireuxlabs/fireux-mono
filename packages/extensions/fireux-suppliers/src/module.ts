@@ -1,10 +1,7 @@
 import { createResolver, defineNuxtModule } from '@nuxt/kit'
 import { registerComposablesDirs } from 'fireux-core/config/module/module-helpers'
 import { registerReservedRootRouteKeys } from 'fireux-core/config/module/reserved-route-keys'
-import type {
-  FireuxSeoExtendContext,
-  FireuxSeoSitemapsExtendContext,
-} from 'fireux-core/config/app/seo-config'
+import type { FireuxSeoExtendContext } from 'fireux-core/config/app/seo-config'
 import { configureComponents } from './config/module/components-config.ts'
 import { requireNativeRuntimeLayer } from 'fireux-core/config/module/runtime-layer'
 import { configureServer } from './config/module/server-config.ts'
@@ -38,22 +35,6 @@ export default defineNuxtModule<FireuxSuppliersModuleOptions>({
         ctx.addHub('/suppliers')
         ctx.addStaticPath('/suppliers/learn-more')
       })
-      nuxt.hook(
-        'fireux:seo:sitemaps:extend' as any,
-        (ctx: FireuxSeoSitemapsExtendContext) => {
-          ctx.addEntity({
-            entityKey: 'suppliers',
-            canonicalCollectionPath: 'suppliers',
-            routePrefix: '/suppliers',
-            routeIdentity: 'document-id',
-            publicField: 'identity.status',
-            publicValue: 'active',
-            additionalPublicFilters: [
-              { field: 'identity.visibility', value: true },
-            ],
-          })
-        }
-      )
     }
 
     registerComposablesDirs(resolver, ['./runtime/supplier/composables'])

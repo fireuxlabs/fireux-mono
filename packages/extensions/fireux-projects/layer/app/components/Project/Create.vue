@@ -3,16 +3,15 @@
     <template #header>
       <h2>Create a project</h2>
     </template>
-    <UForm class="project-form" :state="form" :validate="validate" :disabled="submitting" @submit="submit">
+    <UForm :state="form" :validate="validate" :disabled="submitting" @submit="submit">
       <UFormField label="Name" name="name" required>
-        <UInput v-model="form.name" class="project-input" maxlength="80" />
+        <UInput v-model="form.name" maxlength="80" />
       </UFormField>
       <UFormField label="Description (optional)" name="description">
-        <UTextarea v-model="form.description" class="project-input" maxlength="500" />
+        <UTextarea v-model="form.description" maxlength="500" />
       </UFormField>
-      <UAlert v-if="error" color="error" variant="subtle" :title="error" role="alert" />
-      <p v-if="success" role="status">{{ success }}</p>
-      <UButton class="project-submit" type="submit" label="Create project" :loading="submitting" />
+      <p v-if="failed" role="alert">Could not create the project.</p>
+      <UButton type="submit" label="Create project" :loading="submitting" />
     </UForm>
   </UCard>
 </template>
@@ -24,8 +23,7 @@ const emit = defineEmits<{ created: [project: InternalApi['/api/project/create']
 const session = useAuth()
 const form = reactive({ name: '', description: '' })
 const submitting = ref(false)
-const error = ref('')
-const success = ref('')
+const failed = ref(false)
 let request: AbortController | undefined
 
 function validate(state: typeof form) {
@@ -46,8 +44,7 @@ async function submit() {
   const { signal } = controller
   request = controller
   submitting.value = true
-  error.value = ''
-  success.value = ''
+  failed.value = false
 
   try {
     const token = await user.getIdToken()
@@ -62,35 +59,13 @@ async function submit() {
     if (!signal.aborted) {
       form.name = ''
       form.description = ''
-      success.value = 'Project created.'
       emit('created', project)
     }
-  } catch (cause) {
-    if (!signal.aborted) {
-      const response = cause as { statusCode?: number; statusMessage?: string } | null
-      error.value = response?.statusCode === 403 && response.statusMessage
-        ? response.statusMessage
-        : 'Could not create the project. Please try again.'
-    }
+  } catch {
+    if (!signal.aborted) failed.value = true
   } finally {
     request = undefined
     submitting.value = false
   }
 }
 </script>
-
-<style scoped>
-.project-form {
-  display: grid;
-  gap: calc(var(--spacing) * 4);
-  max-inline-size: 36rem;
-}
-
-.project-input {
-  inline-size: 100%;
-}
-
-.project-submit {
-  justify-self: start;
-}
-</style>

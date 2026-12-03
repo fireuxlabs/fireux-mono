@@ -5,16 +5,75 @@ README and inspect the source and real consumers for the task. Follow applicable
 local instructions and consult only relevant task guidance and active
 [handoffs](docs/handoffs/).
 
-## Architecture and UI
+## Architecture-first rebuild
 
-- FireUX extends Nuxt and Firebase. Start with native functionality and use
-  Nuxt UI presentation defaults. Use shared semantic styles and tokens.
-- Let requirements drive architecture. Every abstraction must own a real
-  responsibility or solve a demonstrated gap. Existing usage shows migration
-  scope and does not establish architectural necessity.
-- During approved internal architectural replacement, update consumers directly.
-  Avoid compatibility adapters unless needed to preserve an explicitly
-  supported external or persisted contract.
+FireUX is deliberately rebuilding on Core + Entities. The goal is to deliver
+current product workflows with the smallest implementation that fits the
+approved architecture. Historical code provides evidence about prior behavior
+and consumers. User-approved decisions govern the rebuild.
+
+Apply these priorities in order:
+
+1. User-approved architectural intent.
+2. Native Nuxt, Nuxt UI and Firebase mechanisms.
+3. Current product requirements.
+4. The smallest implementation that meets them.
+5. Historical implementation where it still serves a current need.
+
+When historical code conflicts with the approved architecture, first check
+whether the workflow is needed now, whether its entity is in active
+development, and whether the component has an independent responsibility.
+Trace its actual consumers and check what the native framework already provides.
+Retain or modernize historical code only for a current requirement or an
+explicitly retained contract. Prefer removing an unnecessary dependency over
+adding compatibility machinery for it.
+When the right choice is unclear, present the options to retain, simplify,
+stub or delete before introducing another abstraction.
+
+- Prefer direct composition and update retained consumers directly during
+  approved replacements. Require a demonstrated responsibility for each
+  abstraction. Consider a compatibility adapter only for an explicitly
+  retained external or persisted contract.
+- Remove unnecessary historical machinery. Keep undeveloped entities small.
+  Where a retained dependency requires a stub, make its availability explicit
+  and avoid implying that the stub verifies access or acquires data.
+- Use one authoritative reactive record per entity and authorization scope.
+  Consumers derive presentation from that record, and successful mutations
+  reconcile it. Selection identifies the entity.
+- Preserve domain knowledge in Git and existing documentation. Protect
+  persisted data, authorization, security and explicitly retained live
+  workflows. Report conflicts before making changes that would affect them.
+
+## Native source conventions
+
+- Keep pages declarative. Render the main experience component and select its
+  named Nuxt layout with `definePageMeta`. Keep route-specific metadata with the
+  route. Let the layout and entity components own structure and functionality.
+- Use one page-content slot in a native layout. Compose Nuxt UI's own slots
+  directly. A route parent needs a routing responsibility independent of the
+  layout. Check real consumers before retaining a second Dashboard shell.
+- Compare Kitchen and Project when changing entity mechanics. Use
+  `useXSelection()` for remembered identity, `useXId()` for current identity and
+  `useX()` for shared exact acquisition. Collection and Detail acquire and render
+  their records. Card and Pill present their inputs. Create and Edit own their
+  commands and reconcile the affected acquired state on success.
+- Require a demonstrated responsibility for each prop, slot, watcher, computed
+  value, wrapper, stylesheet and fallback. Prefer deletion over relocation and
+  Nuxt UI defaults over local styles. Keep retired runtime imports out of native
+  code. Use source review and existing checks for objective rules.
+
+See the [FireUX canon](docs/concepts/fireux.md#native-source-conventions) for
+the ownership behind these rules.
+
+## IDE source review
+
+When asked to open source files in the IDE, add their repository-relative path
+as a comment on line one. Use the file's comment syntax, keep one path comment
+per file, and preserve required headers and formats that cannot accept comments.
+
+## UI implementation
+
+- Use Nuxt UI presentation defaults and shared semantic styles and tokens.
 - Get explicit approval for each exact authored Tailwind adjustment, including
   utilities in templates, generated strings, `ui` overrides, styles and
   `@apply`. Existing utility use and Nuxt UI internals grant no exception.

@@ -1,3 +1,4 @@
+<!-- packages/core/fireux-core/app/components/Item/Detail.vue -->
 <template>
   <article>
     <div class="detail-overview" :data-has-image="Boolean(item.image)">
@@ -11,7 +12,7 @@
         referrerpolicy="no-referrer"
       >
       <div class="detail-identity">
-        <h2 class="title">{{ item.name || 'Unnamed item' }}</h2>
+        <h2 class="title">{{ item.name }}</h2>
         <p v-if="item.description" class="description">{{ item.description }}</p>
         <p v-if="priceLabel" class="price">{{ priceLabel }}</p>
         <UBadge v-if="item.item_kind" color="neutral" variant="soft" :label="item.item_kind" />

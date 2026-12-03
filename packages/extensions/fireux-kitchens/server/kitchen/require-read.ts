@@ -1,3 +1,4 @@
+// packages/extensions/fireux-kitchens/server/kitchen/require-read.ts
 import { createError, setResponseHeader, type H3Event } from 'h3'
 import { readKitchenDetail } from './read'
 import { readMiseboxKitchenIds, readMiseboxKitchens } from './misebox-inspection'

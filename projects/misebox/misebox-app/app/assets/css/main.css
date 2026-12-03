@@ -1,2 +1,9 @@
 @import 'tailwindcss';
 @import '@nuxt/ui';
+
+.workspace-sidebar-footer {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing);
+  inline-size: 100%;
+}

@@ -1,3 +1,4 @@
+// packages/extensions/fireux-kitchens/server/kitchen/review.ts
 import type { CollectionReference, DocumentReference } from 'firebase-admin/firestore'
 import { createError, setResponseHeader, type H3Event } from 'h3'
 import { requireKitchenRead } from './require-read'

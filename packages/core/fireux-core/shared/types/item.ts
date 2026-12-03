@@ -1,3 +1,4 @@
+// packages/core/fireux-core/shared/types/item.ts
 export type Item = {
   id: string
   name: string

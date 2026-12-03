@@ -1,6 +1,7 @@
+<!-- projects/misebox/misebox-app/app/app.vue -->
 <template>
   <UApp>
-    <NuxtLayout>
+    <NuxtLayout :key="workspaceKey">
       <NuxtPage />
     </NuxtLayout>
   </UApp>
@@ -10,12 +11,15 @@
 const { firebaseAuth } = useRuntimeConfig().public
 
 const session = provideAuth(firebaseAuth, 'misebox-auth')
-const selection = useKitchenSelection()
+syncKitchenSelection(session)
 
-if (import.meta.client) {
-  watch([session.ready, () => session.user.value?.uid], ([ready, uid]) => {
-    if (ready) selection.value = restoreKitchenSelection(uid)
-  }, { immediate: true, flush: 'sync' })
-  watch(selection, persistKitchenSelection, { flush: 'sync' })
-}
+const route = useRouter().currentRoute
+const selection = useKitchenSelection()
+const workspaceKey = computed(() => {
+  const { meta, params } = route.value
+  if (meta.layout !== 'workspace') return
+
+  const id = meta.kitchenFromRoute ? params.id : selection.value?.id
+  return JSON.stringify([session.user.value?.uid, id])
+})
 </script>

@@ -1,36 +1,12 @@
 <template>
   <UPage>
-    <SupplierHero />
+    <UPageHeader title="Supplier browsing is unavailable" />
     <UPageBody>
-      <SupplierCreate />
-      <FireState v-bind="page.state" />
-      <SupplierCollection
-        v-if="page.state.outcome === 'ready'"
-        :suppliers="page.suppliers"
-      />
-      <FireDiagnosticsDebugPanel v-bind="page.diagnostics" />
+      <UButton to="/suppliers/create" label="Create Supplier Workspace" />
     </UPageBody>
   </UPage>
 </template>
 
 <script setup lang="ts">
-import { useSupplierCollectionPage } from '../../supplier/composables/useSupplierCollectionPage'
-
-definePageMeta({
-  tag: 'suppliers',
-  nav: {
-    key: 'suppliers',
-    label: 'Suppliers',
-    icon: 'i-lucide-truck',
-    order: 50,
-    desktop: false,
-    mobile: false,
-  },
-  layout: 'default',
-  name: 'SuppliersIndexPage',
-  title: 'Suppliers',
-  description: 'Browse supplier identities, catalogues and delivery areas.',
-})
-
-const page = useSupplierCollectionPage()
+definePageMeta({ layout: 'default', name: 'SuppliersIndexPage' })
 </script>

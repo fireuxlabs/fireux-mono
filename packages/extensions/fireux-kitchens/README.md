@@ -22,9 +22,10 @@ Authenticated reads project permitted fields and keep operational context and
 ownership out of the directory payload. The historical reader retains its
 existing authorization and identity fallbacks. The Kitchen Detail editor
 submits only the changed name, description, slug, currency or visibility.
+Detail offers editing when its protected response reports availability.
 Saving requires the Misebox provisioning emulator and verified document
-ownership inside the update transaction. Live development offers an edit
-preview with saving disabled.
+ownership inside the update transaction. A successful save updates the
+acquired Detail record with the fields returned by the server.
 
 [Menu](server/menu/menu.model.ts) and [Item](server/item/item.model.ts) are
 independent branches under `kitchens/{kitchenId}/menus` and
@@ -44,6 +45,9 @@ The [native Kitchen layer](nuxt.config.ts) is consumed as `fireux-kitchens/layer
 by [Misebox](../../../projects/misebox/misebox-app/README.md) and the
 [Bären Tenant preview](../../../projects/misebox/baeren-ringgenberg/native/README.md).
 It provides authenticated collection and detail for User-owned Kitchens.
+The Kitchen layer owns [`useKitchenSelection`](app/composables/useKitchenSelection.ts).
+Misebox activates its account-scoped persistence at the App root for
+`/workspace` and checks the selected ID against the authorized collection.
 Misebox uses the default `runtimeConfig.kitchen` scope of `owned`. A deployment
 with `scope: 'designated'` must set a valid Kitchen document `id` in its private
 runtime config. The server read boundaries restrict collection and detail to
@@ -78,6 +82,9 @@ development emulator.
 
 The following sections describe the historical Kitchen module and
 `fireux-kitchens/legacy-layer`, including their data contracts and consumers.
+The historical `/kitchens/create` route now displays a placeholder for
+Place-backed directory contribution. Native Misebox Kitchen creation continues
+through its Workspace entrance and the existing development write boundary.
 
 ## App ordering configuration
 
