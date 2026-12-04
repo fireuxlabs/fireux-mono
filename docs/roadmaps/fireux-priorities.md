@@ -1,10 +1,29 @@
 # FireUX priorities
 
-Updated: 2026-11-22
-Ref: eb57620fa
+Updated: 2026-12-04
 Role: current work and decisions
 
-## Kitchen development
+## Working sequence
+
+1. **Context.** Align developer and agent instructions, repository guidance
+   and canon. The developer reports the human-side context updates complete.
+   The repository documentation is ready for approval.
+2. **Foundation.** Establish the independent Core Firestore client and server
+   database contracts, CRUD and native reactivity on disposable emulator data.
+   The proposed interface names and the existing KitchenItem proof are recorded
+   in the [Firestore handoff](../handoffs/2026-12-04-development-context-and-firestore-architecture.md).
+3. **Entity spine.** Audit active consumers, cull obsolete implementations in
+   scope, and develop App, Ecosystem, User and AppUser.
+4. **Workspace.** Develop Project and ProjectWorkspace as the simple reference,
+   then Kitchen, KitchenWorkspace and KitchenItem as the richer reference.
+5. **Misebox.** Resume capability-by-capability walking-mode development.
+   SEO stays deferred until marketing.
+
+Phase 2 is paused until the developer explicitly authorizes implementation.
+The [Workspace handoff](../handoffs/2026-12-04-walking-to-working-entity-workspace.md)
+preserves the discussion and audit evidence that led to this sequence.
+
+## Earlier Kitchen checkpoints
 
 The [Kitchen Core checkpoint](../reviews/2026-11-20-kitchen-core-independence.md),
 independent Items and the [private draft Menu](../handoffs/2026-11-20-kitchen-real-world-build-order.md#phase-b--decide-what-is-sold)
@@ -20,14 +39,14 @@ public browsing and staff Orders.
 - **Misebox production Rules.** Local Core and Workspace validation is
   recorded in the [Stage 6 review](../reviews/2026-11-20-fireux-core-reset-stage-0.md#stage-6-clean-cutover-evidence).
   Review compatibility for the Apps sharing the named database, confirm the
-  target and rollback preimage, and obtain separate release approval. Follow
-  the [App release checklist](../../projects/misebox/misebox-app/release/README.md#restricted-chef-profile-rollout-checkpoint).
+  target and rollback preimage, and obtain separate release approval. Use the
+  [Rules release boundary](../ai/firestore-mutations-context.md#explicit-open-development-rules).
 - **Deployed Core User privacy.** The [identity checkpoint](../reviews/2026-11-20-fireux-core-reset-stage-0.md#stages-23-identity-and-provisioning-checkpoints)
   records the last policy evidence for the named FireUX database. The current
   deployed boundary and named-database portal SSR still need verification.
-- **Known diagnostics.** The Core reset review records 37 reproduced
-  baseline failures. The Items handoff records five existing Misebox typecheck
-  errors. Address a reproduced failure when it blocks an accepted slice.
+- **Known diagnostics.** The Core reset review and earlier Items handoff
+  record diagnostics from their checkpoints. Reproduce a failure against the
+  current source before scheduling it.
 - **Walking Session.** The single-handoff smoke test has
   [completion evidence](../reviews/walking-bridge-smoke-test.md). The bounded
   session still needs its [separately approved live test](../handoffs/2026-11-21-walking-session-smoke-test.md).

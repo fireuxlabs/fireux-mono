@@ -14,6 +14,10 @@ terminology and the current customer/staff boundary.
 
 ## Native Kitchen and its records
 
+This section describes the implemented readers and commands. The
+[Kitchen instructions](AGENTS.md) define the approved entity and capability
+boundaries for the later Workspace phase.
+
 The [Kitchen contract](server/kitchen/kitchen.model.ts) uses a generated
 Firestore document ID for new Kitchens. The document path supplies the domain
 `id`. The root stores `name`, `description` and the verified `owner_id`. Creation

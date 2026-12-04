@@ -5,19 +5,19 @@ verification, see the [development checkpoint](../handoffs/2026-11-26-native-cor
 
 ## Purpose
 
-We are investing in FireUX so Apps are easier to build, maintain, and ship,
-including through AI-assisted development. Misebox is a proving ground. Nuxt
-owns application infrastructure, Nuxt UI provides foundational interface
-components, and Firebase provides backend services. FireUX extends those foundations with
-Firebase integration, consistent entity architecture, organisational
+FireUX is a pre-release, web-first framework for building and maintaining Apps.
+Misebox is a proving ground. Develop Core outward through extensions, ecosystems
+and Apps. Nuxt owns application infrastructure, Nuxt UI provides foundational
+interface components, and Firebase provides backend services. FireUX extends
+those foundations with Firebase integration, entity architecture, organisational
 relationships across Apps, and reusable user experiences.
 
 Use native mechanisms and explicit dependencies. A FireUX abstraction earns
 its place through a demonstrated responsibility. Eliminate unnecessary code
 before relocating it. Git is the reference for historical implementations.
-The new architecture guides migration of historical consumers. Older module,
-builder, VueFire and runtime conventions document those consumers and their
-migration scope.
+Approved internal replacements update affected consumers and retire superseded
+implementations within scope. Existing deployments are development previews.
+Preserve explicitly retained workflows, authorization and persisted data.
 
 ## Organisation and identity
 
@@ -115,10 +115,16 @@ Views declare component props where presentation needs a direct input.
 Use native Nuxt SSR to acquire the running App once and reuse the result
 across its presentation. Add no replacement configuration or state framework.
 
-Default to server-side Firestore acquisition through Nitro and Firebase
-Admin. Introduce direct browser access to Firestore for a demonstrated need,
-such as a real-time order listener or offline functionality, with Security
-Rules for that access.
+The current native Core generally acquires records through Nitro and Firebase
+Admin. Misebox's canonical KitchenItem opt-in proves reactive Firestore and
+VueFire reads paired with trusted Nitro writes in a local owner-only emulator.
+Choose browser or server access per operation. Direct browser reads require
+an authorized Rules boundary and approval for the full stored document. Keep
+trusted operations in Nitro.
+
+The [Firestore foundation handoff](../handoffs/2026-12-04-development-context-and-firestore-architecture.md)
+records the proposed independent Core client and server interfaces. Their
+signatures and implementation remain a later phase.
 
 - Nuxt SSR renders the initial HTML and Nuxt hydrates it for interactivity.
 - Browser Firebase Auth establishes identity and supplies an ID token.
@@ -197,31 +203,27 @@ experience with one default page-content slot and composes Nuxt UI's slots
 where the interface needs them. See [Workspace](workspace.md) for the layout
 and Dashboard boundaries.
 
-Kitchen and Project are the reference entities. Their client responsibilities
-follow the same mechanics where the domain requirements match.
+Project is the simple Workspace reference. Kitchen is the richer reference.
+They share mechanics where their domain responsibilities match.
 
 | Source family | Responsibility |
 | --- | --- |
-| `useXSelection()` | Remember selected identity where the experience needs a choice |
-| `useXId()` | Resolve the current ID from the established selection or route context |
-| `useX()` for a persisted entity | Acquire and share the exact authorized record |
-| Collection | Acquire and render the authorized records for its scope |
-| Detail | Acquire and render one record |
+| `useEntity()` | Own the persisted entity's authorized CRUD contract, including scoped collection reads where needed |
+| `useEntityWorkspace()` | Consume entity operations and compose the Workspace's capabilities |
+| Collection and Detail | Render records acquired through the entity contract |
 | Card and Pill | Present supplied data |
-| Create and Edit | Run the entity command and reconcile affected acquired state on success |
+| Create and Edit | Invoke the entity command and use its established reconciliation |
 
-An entity owns its implementation. Selection carries identity and server
-operations verify authority independently. Use existing shared acquisition and
-keep collection projections distinct from exact records. Where a domain
-differs, preserve the reason in its source and consumers.
+Selection carries identity. Remember it when the experience needs to, with
+account isolation. Existing helpers such as `useKitchenSelection()` and
+`useKitchenId()` describe today's implementation. The rebuild does not
+require a selection or identity composable for every entity.
 
-A specialized record reuses its underlying entity contract, its owning
-entity's context and shared FireUX authentication, acquisition and mutation
-mechanisms. It owns its scoped acquisition, mutations and domain rules.
-Use the narrowest owner context required. For example, KitchenItem uses
-`useKitchenId()` to resolve its scope and Core Item for its shared fields.
-Core Item has no independent persistence. Add a `useItem()` composable when
-reusable Item behavior warrants one.
+An owned record uses the narrowest applicable owner context. KitchenItem
+owns its scoped operations and reuses Core Item fields. Core Item is a
+shared contract with no independent persistence. Workspace capabilities
+delegate CRUD to the relevant entity and can also own tools, configuration
+or workflows. See the [scoped Workspace instructions](../../packages/extensions/fireux-workspace/AGENTS.md).
 
 Keep composition direct. Each additional prop, slot, watcher, computed value,
 wrapper, stylesheet or fallback needs a demonstrated responsibility. Prefer

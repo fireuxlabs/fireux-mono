@@ -13,7 +13,10 @@ Apps supply browser Auth configuration, choose the provider and compose the
 account experience where needed.
 
 See the [FireUX canon](../../../docs/concepts/fireux.md) for project-wide
-principles.
+principles. This README documents the implemented native layer. The
+[Firestore foundation proposal](../../../docs/handoffs/2026-12-04-development-context-and-firestore-architecture.md)
+describes an independent Core client and server database contract for a later
+phase. The proposed entity CRUD entry points are also migration targets.
 
 ## Default layout component
 
@@ -111,8 +114,8 @@ serve active records and use explicit projections without audit stamps. App
 reads omit unusable optional text and select only permitted public links and
 media. Consume their typed responses through Nitro. The App Detail card declares its
 display props locally so it can also render independently supplied data.
-App and Ecosystem `Detail` components own their native `useFetch` calls and
-pass the data to their respective `DetailCard` components. The
+App Detail and AppWordmark share `useAppDetail()`. Ecosystem Detail uses
+`useFetch` directly. Both Detail components pass data to presentation cards. The
 `useDataSource` response hook captures the Firebase source for
 development inspection.
 
@@ -157,7 +160,9 @@ that ID so changing routes releases the old read.
 
 [useAuthPatch](app/composables/useAuthPatch.ts) sends an authenticated Nitro
 PATCH and cancels pending work when the account or component scope changes.
-The caller supplies the endpoint and the successful-write refresh.
+The caller supplies the endpoint and can supply a successful-write refresh
+for a Nitro-acquired view. A subscribed Item view receives the write through
+Firestore.
 [clearAuthRead](app/composables/useAuthRead.ts) invalidates a protected read by
 endpoint for its next consumer.
 

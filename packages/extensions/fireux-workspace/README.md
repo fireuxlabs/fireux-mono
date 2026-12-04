@@ -13,6 +13,12 @@ Pages choose `workspace` through `definePageMeta`. Misebox, FireUX and native
 Bären own their native layout entries. Each composes its sidebar and the shared
 `LayoutsWorkspace` panel and uses its protected entity reader for the heading.
 
+## Approved Workspace direction
+
+[Workspace instructions](AGENTS.md) describe the planned
+`useEntityWorkspace()` boundary. The native Apps currently compose their
+layouts and read the exact entity through their existing protected readers.
+
 ## Historical runtime
 
 The existing `./runtime/*` exports still point at the historical source.

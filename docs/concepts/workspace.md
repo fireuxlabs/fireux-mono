@@ -65,7 +65,7 @@ Nuxt UI's slots directly for sidebar controls. The panel provides the shared
 header and body. A page can render its detail or collection directly and add a
 heading or controls when the page needs them.
 
-## Native entity pattern
+## Current native Project reference
 
 [Project](../../packages/extensions/fireux-projects/README.md) is the reference
 for a native entity with creation and authorized reads. Its server directory
@@ -83,11 +83,15 @@ through its shared frame and the App's routes.
 
 ## Routing and access
 
-An entity that needs a remembered choice owns a `use<Entity>Selection`
-composable. Kitchen and Project use the same mechanics. They store only the
-candidate ID and account UID and restore the preference for that account in
-the current tab. Route IDs can identify the requested entity directly. App
-designation restricts which IDs are eligible in the entity's server reader.
+A Workspace can consume the entity's CRUD through `useEntityWorkspace()`
+and compose tools and workflows by capability. CRUD stays with `useEntity()`.
+Selection carries identity. A route or a remembered account-scoped choice
+can supply it. App designation limits eligible IDs and is enforced at the
+data access boundary.
+
+In the current native reference Apps, Kitchen and Project have selection
+helpers that remember an ID by account in the current tab. These are current
+implementations of remembered selection.
 
 Misebox selects an ID from the account's authorized Kitchen collection.
 A FireUX Project URL supplies the candidate ID to Project selection.

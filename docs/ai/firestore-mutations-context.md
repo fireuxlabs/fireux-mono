@@ -224,7 +224,21 @@ in Daily specials. Publication validates meal-deal definitions and each choice
 within the same Kitchen. These commands do not change Dish, Promotion or Order
 records. Public meal-deal projection remains read-only.
 
-## Current source and migration boundary
+## Native reset and historical source
+
+The current native Core starts at its package-root `nuxt.config.ts`. For the
+native server trust boundary, see
+[`require-firebase-user.ts`](../../packages/core/fireux-core/server/utils/require-firebase-user.ts).
+Misebox's opt-in emulator path uses [canonical Item VueFire bindings](../../packages/extensions/fireux-kitchens/app/Kitchen/records/Item/composables/)
+and retains [trusted Item operations](../../packages/extensions/fireux-kitchens/server/kitchen/records/item/).
+It does not establish production Rules parity. The
+[Firestore foundation handoff](../handoffs/2026-12-04-development-context-and-firestore-architecture.md)
+records proposed interfaces, pending implementation approval.
+
+The following source map documents the historical runtime. Check active
+imports and registration before carrying its mechanisms into the native spine.
+
+### Historical runtime source and migration boundary
 
 - App initialization and membership request/response contracts live in Core
   `runtime/app/contracts/initialization.ts` and `runtime/app/contracts/membership.ts`. Browser helpers
@@ -444,16 +458,12 @@ policy. There is no localhost restriction, developer UID check, schema
 validation, or data privacy boundary in these Rules. Server command checks are
 unchanged, but direct Firestore clients can bypass those application checks.
 
-The ecosystem `firestore.template.rules` files own exact deployment targets;
-Core owns the shared policy. The repository Rules renderer and generic release commands
-are removed. Misebox Main App has App-owned release tooling with an explicit
-`--rules-policy development` selection; it reuses Core's `composeFirestoreRules`
-on the authored Misebox template, validates the exact project/named database and
-effective reviewed public read/write policy, and requires that exact source live
-before upload. Omitted selection or `--rules-policy production` retains the
-production source and allow/deny emulator gate. Neither mode deploys Rules or
-uses the other policy as a fallback. The App release README and native release
-tests own this selected-policy contract. No replacement Rules rollout command is provided.
+The ecosystem `firestore.template.rules` files declare their intended targets.
+The historical Misebox release tooling selected between the development-open
+template and the shipping candidate. The native checkout has separate
+[owner-only Item emulator Rules](../../projects/misebox/misebox-app/firestore.emulator.rules)
+for its provisioning database. Verify current tooling and the exact named
+database before any authorized rollout.
 
 Misebox remains in development. The user-selected policy for `misebox-78f9c` /
 `misebox` is the existing development-open template, including public read/write
@@ -464,13 +474,12 @@ Live release readback, not this policy decision, establishes what is deployed.
 
 Misebox's separate `packages/ecosystem/fireux-misebox/src/config/firebase/firestore.production.rules`
 is retained as a future shipping candidate using current App membership and
-membership-bound Kitchen access. Preserve its tests and the independent App
-release safeguards; a development policy decision does not authorize App upload. Rules-only rollout requires
-exact backup, prerequisite verification and source readback; application release
-remains separate. Its executable emulator suite is
-`projects/misebox/misebox-app/test/firestore.production.test.mjs`; missing localhost
-emulator configuration fails production preflight. Explicit development preflight
-validates the composed open policy without requiring this production suite.
+membership-bound Kitchen access. A development policy decision does not
+authorize App upload. Rules-only rollout requires exact backup, prerequisite
+verification and source readback. The historical production suite path
+`projects/misebox/misebox-app/test/firestore.production.test.mjs` is absent
+from the native checkout. Verify the release tooling and executable production
+Rules coverage before relying on either for a rollout.
 This source does not replace the
 accepted development template or migrate existing access records. Offering
 children permit operator reads only; Offering mutations and raw Sellable terms
@@ -478,7 +487,8 @@ remain server-owned. Six-App authorization must also pass the required
 overlapping-stale-grant access-budget regression and the deleted/malformed
 earlier-grant cases, not only single-App cases. ID lists must remain string-only;
 Rules joining a list alone is not a type check.
-The App-owned release README documents the local proof and separate rollout boundary.
+The [Misebox App README](../../projects/misebox/misebox-app/README.md#local-kitchen-development)
+documents the current local emulator setup.
 
 Chef identity is a User-owned profile at `users/{uid}/profiles/chef`. The
 candidate permits the signed-in owner to read it and update the editor's

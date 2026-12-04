@@ -21,6 +21,14 @@ Project is still eligible. Direct Project URLs populate the same selection
 for the signed-in account. `useProject()` reads that identity and acquires
 the exact record through Core's protected reader.
 
+## Approved Workspace direction
+
+Project is the first Workspace reference after the Firestore foundation and
+foundational entities. The existing extension owns the current implementation.
+Its future package ownership and the `useProjectWorkspace()` implementation
+remain part of that later work. See the
+[working sequence](../../../docs/roadmaps/fireux-priorities.md#working-sequence).
+
 ## Historical Project implementation
 
 The historical module and `fireux-projects/legacy-layer` implemented Project identity, membership-bound

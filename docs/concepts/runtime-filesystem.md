@@ -1,6 +1,6 @@
 # Runtime ownership
 
-Updated: 2026-12-03
+Updated: 2026-12-04
 Role: implementation map for the [FireUX spine](fireux.md#active-spine)
 
 Keep native Nuxt and Nitro entry points in their conventional locations.
@@ -8,8 +8,10 @@ Within each runtime, group FireUX behavior by domain owner. This revises the
 technical-role-first convention recorded in [Alpha 30](../handoffs/alpha-30.md).
 Core Item, Kitchen, KitchenItem and Menu were the first native references.
 The convention now applies to the active App, Ecosystem, User, Project and
-Product implementations. Historical `src/runtime` layers retain their
-placement where their consumers still rely on it.
+Product implementations. Historical `src/runtime` layers record behavior
+and consumer dependencies. When a replacement is approved, update affected
+consumers and retire the superseded implementation within scope. Keep phase
+boundaries explicit.
 
 ## Native entrypoints and domain owners
 
@@ -20,10 +22,11 @@ placement where their consumers still rely on it.
 | Shared contracts | `shared/<Entity>/` and `shared/<Entity>/records/<Record>/` | Use explicit imports. Export a package path when a consuming package or App needs the contract. |
 
 Keep pages, layouts, middleware, shared application components and
-infrastructure in their appropriate native roles. Persisted models, trusted
-commands and authorization stay server-side. Put runtime-neutral contracts
-used by the app and server in `shared/`. App-owned routing and composition
-stay with the App. Database nesting, navigation and source ownership can differ.
+infrastructure in their native roles. Trusted commands and authorization stay
+server-side. Put runtime-neutral contracts in `shared/`. Storage types used
+only by server operations can stay with those operations. App-owned routing
+and composition stay with the App. Database nesting, navigation and source
+ownership can differ.
 
 Use `read.ts`, `create.ts`, `update.ts` and `delete.ts` for the operations an
 entity actually exposes. Reuse owner-scoped guards and validation when multiple

@@ -1,7 +1,6 @@
 # FireUX task guidance
 
-Updated: 2026-11-22
-Ref: eb57620fa
+Updated: 2026-12-04
 Role: living context
 Scope: repository-wide
 
@@ -37,6 +36,9 @@ validation and data integrity in place from the start.
 Identity, membership, subscription and resource access are separate facts.
 Public projections omit protected data. Named server commands verify the
 actor and exact target independently of client Firestore Security Rules.
+Use native Firebase and VueFire for authorized reactive acquisition. The
+independent Core database foundation is a separate implementation phase.
+See the [Firestore handoff](../handoffs/2026-12-04-development-context-and-firestore-architecture.md).
 Use the [mutation context](firestore-mutations-context.md) and the owning App's
 release policy for Firestore work. Open development Rules apply only to their
 approved scope. Stored data, authored Rules and deployed Rules require separate
@@ -56,10 +58,12 @@ evidence. Check deployed policy through authorized readback.
 
 Reconcile active handoff decisions and checkpoints with current source.
 
-The main Codex chat leads implementation. It tracks decisions with the user,
-delegates bounded work when specialist input helps, and owns integration,
-verification and the final report. For cross-owner work, identify the responsible
-owner and affected consumers. Ask for authority, verification or documentation
+The developer approves decisions and scope. In walking mode, discuss
+architecture and product direction. In working mode, implement and verify
+the authorized work and carry forward outstanding actions. The main Codex
+chat tracks decisions and owns integration, verification and reporting. For
+cross-owner work, identify the responsible owner and affected consumers. Ask
+for authority, verification or documentation
 input when the scope calls for it. Use the [Codex Map](../../tools/ide/README.md#repository-and-codex-map)
 to find pinned specialist chats. Executable subagents are separate from those chats.
 

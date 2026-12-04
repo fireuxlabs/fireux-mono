@@ -1,8 +1,10 @@
 # FireUX Mono
 
-FireUX is a Nuxt-based SaaS framework that integrates Nuxt UI and Firebase.
-Its [spine](docs/concepts/fireux.md#active-spine) combines the native Nuxt
-runtime and discovery conventions with FireUX entities.
+FireUX is a pre-release, web-first framework built on Nuxt, Nuxt UI, Vue and
+Firebase. Its [spine](docs/concepts/fireux.md#active-spine) combines the native
+Nuxt runtime and discovery conventions with FireUX entities. Develop Core
+outward through extensions, ecosystems and Apps. Deployed Apps serve as
+development previews.
 
 For repository work, start with the [contributor instructions](AGENTS.md).
 See the [architecture map](docs/concepts/fireux-mono.md),
@@ -18,12 +20,13 @@ uses the native Kitchen and Workspace layers. Core provides
 public App and Ecosystem reads through Firebase Admin and protected User and AppUser
 operations. Start with the [FireUX Canon](docs/concepts/fireux.md) and the
 [development checkpoint](docs/handoffs/2026-11-26-native-core-checkpoint.md)
-for reset work. The package and App listings below also include historical
-consumers awaiting migration.
+for reset work. The package and App listings include historical consumers.
+Use the [working sequence](docs/roadmaps/fireux-priorities.md#working-sequence)
+for approved phase order and the owning README for implemented capabilities.
 
 | Name          | Purpose                                      | Documentation                                 |
 | ------------- | -------------------------------------------- | --------------------------------------------- |
-| `fireux-core` | Native Nuxt layer for public App Detail and Collection. | [README](packages/core/fireux-core/README.md) |
+| `fireux-core` | Native shared layer for App, Ecosystem, identity, and reusable presentation. | [README](packages/core/fireux-core/README.md) |
 
 ## Extensions
 

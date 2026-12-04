@@ -166,27 +166,18 @@ User is canonical identity. UserAccount is private support owned by the Core
 User domain, not a third Entity or capability. AppUser is separately App-owned
 membership, role and subscription.
 
-Sign-in identifies the User. Core `user/composables/account/useUserSetup.ts`
-derives account completion from canonical identity and private-account consent.
-`/auth` uses that decision to choose the return route. The explicit setup action
-can provision those User records. A ready but incomplete User still needs
-explicit setup. `isUserIdentityComplete` reuses canonical handle and display-name
-validation.
+Sign-in establishes Firebase identity. Native Core reads and provisions User
+through protected Nitro operations. The response ID comes from the Firestore
+path. User provisioning records the accepted Terms and Privacy versions in
+the private consent document. Native User and AppUser creation omit historical
+audit stamps. The AppUser join uses the configured App and requires an existing
+User profile. Both native creation paths are development-emulator operations.
+See the [current Core capabilities](../../packages/core/fireux-core/README.md#current-capabilities).
 
-Joining creates AppUser membership. Dashboard Overview exposes an explicit
-Join action backed by the App-owned `ensure-self` command. That command also owns
-the User-to-App locator. The same User can join another App with their existing
-identity and consent. Public and guest surfaces follow their own access policy.
-
-In native Core, Nitro infers the User projection from its server operations.
-The response gets its id from the Firestore path. Persisted User identity
-writes include audit stamps. In the historical implementation, `UserAccount` describes private
-email, terms evidence and audit stamps. It has no unused preferences or fake
-blank-record defaults. Appearance remains owned by native colour mode.
-Private AI background belongs to `UserContext` at
-`users/{uid}/private/context`, not the public User projection.
-See Core's `user-setup`, `user-setup-completion` and
-`user-membership-lifecycle` tests for the setup boundary.
+Historical User setup and `ensure-self` flows handled private account
+completion and User-to-App locators. Their consumers and data remain evidence
+for migration. Private AI background belongs to UserContext at
+`users/{uid}/private/context` and stays outside the public User projection.
 
 Role and subscription are independent AppUser facts. Presentation may show
 them, but it never stores a combined access tier on User or AppUser and never
@@ -201,11 +192,11 @@ capacity. Actual gates remain capability-owned.
 AppUser stores App governance (`role: user | admin | dev`), subscription
 (`free | pro | business`), with no onboarding flag. A stored Dev role has
 developer authority and explicitly intended Admin capabilities without
-implying Pro. Workspace target access lives in domain-owned records bound to
-App membership creation; AppUser carries no Entity indexes or selection.
+implying Pro. Historical Misebox Workspace grants use domain-owned records bound to App
+membership creation. AppUser carries no entity indexes or selection.
 
-User readers preserve the same split. Global runtimes may enumerate
-the canonical User catalogue. Tenant runtimes first enumerate exact valid
+Historical User directory readers preserve the same split. Global runtimes
+may enumerate the canonical User catalogue. Tenant runtimes first enumerate exact valid
 AppUser memberships for their configured App, then resolve only those canonical
 User identities. User-owned App locators support discovery; canonical AppUser membership
 remains tenant-directory selection authority. Tenant detail routes apply the
