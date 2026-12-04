@@ -51,6 +51,43 @@ stub or delete before introducing another abstraction.
   persisted data, authorization, security and explicitly retained live
   workflows. Report conflicts before making changes that would affect them.
 
+## Entity composables: approved rebuild direction (2026-12-04)
+
+- Every entity has an owner-scoped `useEntity()` composable for its CRUD
+  contract (create, read, update, delete, including collection reads where
+  needed). Expose only operations appropriate and authorized for the entity;
+  do not invent working operations or bypass trusted database boundaries.
+- A Workspace entity can additionally have `useEntityWorkspace()`, such as
+  `useProjectWorkspace()` or `useKitchenWorkspace()`. It consumes the entity
+  composable; CRUD does not depend on the Workspace. Selection is identity,
+  not a separate entity cache or a required third composable.
+- Organize Workspace functionality by capability. A capability may manage a
+  collection of records or provide a tool or workflow; not every capability
+  is a collection. Delegate entity operations to their respective CRUD owner.
+- The contract is logical, not a requirement to co-locate files. Entity
+  composables may be contributed by different packages under their
+  entity-first native spine according to ownership. Do not duplicate CRUD
+  or require all composables to be in one physical directory.
+- Default to these two entry points rather than separate per-operation,
+  interface, selection or speculative helper composables. Do not create
+  catch-all utility layers to relocate historical complexity. Discuss a
+  genuinely necessary exception before establishing a new convention.
+- This is a rebuild, not feature parity. Prefer the clean modular structure
+  over restoring inactive historical features. Reintroduce functionality only
+  for current requirements. Preserve data, security and explicitly retained
+  live workflows; this instruction does not authorize deletion or migration.
+- Keep new testing infrastructure at the monorepo root rather than inside
+  entity source trees. Defer SEO work until the product is ready for its
+  marketing phase; do not restore historical SEO machinery by default.
+
+For Workspace-first development, follow
+[Workspace instructions](packages/extensions/fireux-workspace/AGENTS.md).
+For the Kitchen application of that pattern, follow
+[Kitchen instructions](packages/extensions/fireux-kitchens/AGENTS.md).
+These approved directions supersede older composable-splitting prescriptions
+in historical guidance; broader documentation alignment and implementation
+remain separate work.
+
 ## Native source conventions
 
 - Keep pages declarative. Render the main experience component and select its
@@ -59,11 +96,11 @@ stub or delete before introducing another abstraction.
 - Use one page-content slot in a native layout. Compose Nuxt UI's own slots
   directly. A route parent needs a routing responsibility independent of the
   layout. Check real consumers before retaining a second Dashboard shell.
-- Compare Kitchen and Project when changing entity mechanics. Use
-  `useXSelection()` for remembered identity, `useXId()` for current identity and
-  `useX()` for shared exact acquisition. Collection and Detail acquire and render
-  their records. Card and Pill present their inputs. Create and Edit own their
-  commands and reconcile the affected acquired state on success.
+- Compare Project and Kitchen when changing entity mechanics. Project is the
+  simple reference Workspace entity; Kitchen is the richer stress test.
+  Collection and Detail acquire through the entity contract and render their
+  records. Card and Pill present their inputs. Create and Edit invoke the
+  entity's commands and reconcile acquired state on success.
 - Require a demonstrated responsibility for each prop, slot, watcher, computed
   value, wrapper, stylesheet and fallback. Prefer deletion over relocation and
   Nuxt UI defaults over local styles. Keep retired runtime imports out of native
