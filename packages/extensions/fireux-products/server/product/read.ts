@@ -1,7 +1,7 @@
+// packages/extensions/fireux-products/server/product/read.ts
 import type { DocumentSnapshot, Firestore } from 'firebase-admin/firestore'
+import { isCurrency } from 'fireux-core/currency'
 import type { ProductDocument } from './product.model'
-
-const currencies = new Set(Intl.supportedValuesOf('currency'))
 
 function productImage(value: unknown) {
   if (typeof value !== 'string') return
@@ -35,7 +35,7 @@ function toPublicProduct(snapshot: DocumentSnapshot, appId: string) {
       ...(typeof product.image_alt === 'string' && { image_alt: product.image_alt.trim() }),
     }),
     ...(typeof price === 'number' && Number.isFinite(price) && price >= 0 &&
-      typeof currency === 'string' && currencies.has(currency) && { price, currency }),
+      isCurrency(currency) && { price, currency }),
   }
 }
 

@@ -1,6 +1,6 @@
 <!-- projects/misebox/misebox-app/app/pages/kitchens/[id]/items/[itemId].vue -->
 <template>
-  <ItemWorkspaceDetail />
+  <KitchenItemDetail />
 </template>
 
 <script setup lang="ts">

@@ -1,4 +1,8 @@
 // packages/extensions/fireux-kitchens/src/runtime/kitchen/utils/item-choices.ts
+import { isItemPrice } from 'fireux-core/item'
+
+export { isItemPrice }
+
 export type ItemChoiceGroup = {
   id: string
   name: string
@@ -20,12 +24,6 @@ const id = (value: unknown): value is string =>
 const unique = (values: string[]) => new Set(values).size === values.length
 const text = (value: unknown, max: number) =>
   typeof value === 'string' && value.trim().length > 0 && value.length <= max
-export const isItemPrice = (value: unknown): value is number =>
-  typeof value === 'number' &&
-  Number.isFinite(value) &&
-  value >= 0 &&
-  Number.isSafeInteger(Math.round(value * 100)) &&
-  Math.abs(value * 100 - Math.round(value * 100)) < 0.000001
 export function normalizeItemChoiceGroups(value: unknown): ItemChoiceGroup[] {
   if (!Array.isArray(value) || value.length > 10)
     throw new Error('Add up to ten choice groups.')

@@ -1,3 +1,4 @@
+/* packages/core/fireux-core/app/assets/styles/organisms/detail.css */
 .detail-overview {
   display: grid;
   gap: clamp(1.25rem, 4vw, 3rem);
@@ -21,7 +22,7 @@
 }
 
 @media (min-width: 48rem) {
-  .detail-overview[data-has-image='true'] {
+  .detail-overview {
     grid-template-columns: min(55%, 36rem) minmax(0, 1fr);
   }
 }

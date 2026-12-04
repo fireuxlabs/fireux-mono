@@ -1,7 +1,7 @@
 <!-- packages/extensions/fireux-kitchens/app/components/Service/Collection.vue -->
 <template>
-  <template v-if="data">
-    <UPageCard v-for="service in data.rows" :key="service.id" :title="service.name">
+  <template v-if="services">
+    <UPageCard v-for="service in services.rows" :key="service.id" :title="service.name">
       <UBadge v-if="service.enabled !== undefined" color="neutral" variant="subtle">
         {{ service.enabled ? 'Enabled in configuration' : 'Disabled in configuration' }}
       </UBadge>
@@ -16,6 +16,5 @@
 </template>
 
 <script setup lang="ts">
-const kitchenId = useKitchenId()
-const { data } = useAuthRead(kitchenId ? `/api/kitchen/${encodeURIComponent(kitchenId)}/services` : undefined)
+const { data: services } = useKitchenServices()
 </script>

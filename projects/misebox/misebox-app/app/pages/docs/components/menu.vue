@@ -60,6 +60,7 @@ const octopus: Item = {
 const olives: Item = {
   id: 'olives',
   name: 'Marinated olives',
+  image: '',
   description: 'Green olives with citrus peel, rosemary and olive oil.',
   price: 7,
   item_kind: 'food',

@@ -26,6 +26,7 @@
 </template>
 
 <script setup lang="ts">
+import MarketplaceCanonicalSellerCard from '@/MarketplaceStore/components/CanonicalSellerCard.vue'
 import { useFetch } from 'nuxt/app'
 
 import { useInterlakenCopy } from '@/composables/useInterlakenCopy'

@@ -24,7 +24,7 @@ Map App artwork ownership, local delivery, stored media, and User avatars.
 - Local paths and fallback resolver:
   `packages/core/fireux-core/src/utils/brandAssets.ts`
 - The App Detail card renders the recorded logo and cover after checking their
-  URLs. Its source is `packages/core/fireux-core/app/components/App/DetailCard.vue`.
+  URLs. See [App DetailCard](../../packages/core/fireux-core/app/App/components/DetailCard.vue).
 - App role paths, dimensions and stored field names:
   `packages/core/fireux-core/src/runtime/app/media/requirements.ts`
 - App media editor and trusted sync command:

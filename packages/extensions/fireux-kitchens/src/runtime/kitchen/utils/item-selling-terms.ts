@@ -1,11 +1,7 @@
 // packages/extensions/fireux-kitchens/src/runtime/kitchen/utils/item-selling-terms.ts
 import { isItemPrice, normalizeItemChoiceGroups, readItemChoiceGroups } from './item-choices'
 
-const currencies = new Set(Intl.supportedValuesOf('currency'))
-
-export function isItemCurrency(value: unknown): value is string {
-  return typeof value === 'string' && currencies.has(value)
-}
+export { isCurrency as isItemCurrency } from 'fireux-core/currency'
 
 function requireItemCurrency(value: unknown) {
   if (typeof value !== 'string' || !/^[A-Z]{3}$/.test(value)) {

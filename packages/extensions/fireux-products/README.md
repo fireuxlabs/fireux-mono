@@ -8,8 +8,9 @@ exact `source_app_id`. Each Product's ID comes from `products/{productId}`.
 
 Concepts can appear in a published catalogue with a clear concept label.
 Price is optional and displayed only with a supported currency. The native
-layer has no authoring or checkout endpoints. Product components use native
-`useFetch` with response types inferred from Nitro.
+layer has no authoring or checkout endpoints. The layer discovers its
+[Product components](app/Product/components/) under the entity. They use
+native `useFetch` with response types inferred from Nitro.
 
 ## Historical runtime
 

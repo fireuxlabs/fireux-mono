@@ -22,6 +22,7 @@
 </template>
 
 <script setup lang="ts">
+import MarketplaceCanonicalStorefront from '@/MarketplaceStore/components/CanonicalStorefront.vue'
 import { useFetch } from 'nuxt/app'
 
 import { computed } from 'vue'

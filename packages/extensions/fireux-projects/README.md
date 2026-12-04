@@ -11,7 +11,10 @@ Ecosystems by their optional `project_id` from the same configured database.
 The list uses Core's permitted Ecosystem display fields for active and inactive
 records.
 
-The Project layer owns [`useProjectSelection`](layer/app/composables/useProjectSelection.ts).
+The Project layer owns [`useProjectSelection`](layer/app/Project/composables/useProjectSelection.ts).
+The native layer discovers Vue components and composables under
+[`app/Project/`](layer/app/Project/). The linked Ecosystem list reads Ecosystem
+records by `project_id` and uses Core's Ecosystem projection.
 FireUX remembers a Project chosen from the authorized collection for the
 current account and tab. The collection offers a resume link when that
 Project is still eligible. Direct Project URLs populate the same selection

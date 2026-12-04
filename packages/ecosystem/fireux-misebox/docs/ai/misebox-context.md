@@ -51,12 +51,24 @@ references for this native reset App.
 
 Menus links to the native Item collection and detail. The
 [Kitchen layer](../../../../extensions/fireux-kitchens/README.md#native-kitchen-layer)
-owns the `KitchenItem` projection and the basic read-only Item views. Core owns
+owns the `KitchenItem` projection and the Item views, including an emulator-only
+editor for name, description, classification and basic price on Item detail. Core owns
 the shared Item contract. The Kitchen layer owns permitted Item kinds,
-specialized terms and authorization. Create and update handlers are restricted
-to the Misebox development emulator. A saved Item exists independently of
+basic pricing and authorization. Create and update handlers are restricted
+to the Misebox development emulator. They preserve saved choices and decline
+price changes on records with saved choices. The historical Menu and ordering
+runtime owns choice behavior. A saved Item exists independently of
 production, Menu placement and Service configuration.
 Historic prices, choices and relationships remain on their recorded paths.
+The native App's documented local opt-in binds canonical Item Detail and
+Collection through VueFire in the named provisioning emulator. The
+[emulator Rules](../../../../../projects/misebox/misebox-app/firestore.emulator.rules)
+allow owner reads only. The trusted Item update remains in Nitro. The App
+README owns the startup configuration and the historical read boundary.
+
+For native Kitchen, KitchenItem and Menu source placement, use the
+[entity-first runtime map](../../../../../docs/concepts/runtime-filesystem.md#native-references).
+The historical paths below describe the legacy layer.
 
 ## Operational tooling ownership
 

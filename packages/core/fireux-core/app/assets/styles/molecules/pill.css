@@ -1,0 +1,35 @@
+/* packages/core/fireux-core/app/assets/styles/molecules/pill.css */
+.record-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 100%;
+  padding: 0.3rem 0.75rem 0.3rem 0.4rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 999px;
+  color: var(--ui-text-highlighted);
+  background: var(--ui-bg);
+}
+
+.record-pill img {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.record-pill-value {
+  color: var(--ui-text-muted);
+  white-space: nowrap;
+}
+
+a.record-pill:hover {
+  background: var(--ui-bg-elevated);
+}
+
+a.record-pill:focus-visible {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: 2px;
+}

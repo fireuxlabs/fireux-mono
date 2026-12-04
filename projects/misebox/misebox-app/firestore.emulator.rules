@@ -1,0 +1,17 @@
+// projects/misebox/misebox-app/firestore.emulator.rules
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ownsKitchen(kitchenId) {
+      return database == 'user-provisioning'
+        && request.auth != null
+        && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && get(/databases/$(database)/documents/kitchens/$(kitchenId)).data.owner_id == request.auth.uid;
+    }
+
+    match /kitchens/{kitchenId}/items/{itemId} {
+      allow get: if ownsKitchen(kitchenId);
+      allow list: if ownsKitchen(kitchenId) && request.query.limit <= 51;
+    }
+  }
+}

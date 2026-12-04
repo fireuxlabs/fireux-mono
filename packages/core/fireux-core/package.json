@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./item": "./shared/types/item.ts",
+    "./currency": "./shared/utils/is-currency.ts",
+    "./item": "./shared/Item/item.ts",
+    "./server/ecosystem-response": "./server/ecosystem/to-response.ts",
     "./layer": "./nuxt.config.ts"
   },
   "files": [

@@ -1,7 +1,9 @@
+// packages/extensions/fireux-kitchens/server/kitchen/update.ts
 import type { Firestore } from 'firebase-admin/firestore'
+import { isCurrency } from 'fireux-core/currency'
 import { createError } from 'h3'
-import { isItemCurrency } from '../../src/runtime/kitchen/utils/item-selling-terms'
 import type { KitchenDocument } from './kitchen.model'
+import { requireKitchenOwner } from './require-owner'
 
 type KitchenChanges = Partial<Pick<KitchenDocument, 'name' | 'description' | 'slug' | 'currency' | 'visible'>>
 
@@ -25,7 +27,7 @@ function readChanges(input: unknown): KitchenChanges {
   if (slug !== undefined && (typeof slug !== 'string' || slug.length > 80 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))) {
     throw createError({ statusCode: 400, statusMessage: 'Use lowercase letters, numbers and hyphens in the slug.' })
   }
-  if (currency !== undefined && !isItemCurrency(currency)) {
+  if (currency !== undefined && !isCurrency(currency)) {
     throw createError({ statusCode: 400, statusMessage: 'Enter a supported currency code such as CHF.' })
   }
   if (visible !== undefined && typeof visible !== 'boolean') {
@@ -46,10 +48,7 @@ export async function updateKitchen(db: Firestore, uid: string, id: string, inpu
   const kitchens = db.collection('kitchens')
   const reference = kitchens.doc(id)
   return db.runTransaction(async (transaction) => {
-    const existing = await transaction.get(reference)
-    if (existing.get('owner_id') !== uid) {
-      throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
-    }
+    const existing = await requireKitchenOwner(reference, uid, transaction)
 
     if (changes.slug && changes.slug !== existing.get('slug')) {
       const matches = await transaction.get(kitchens.where('slug', '==', changes.slug).limit(1))

@@ -11,7 +11,7 @@
         <img :src="entry.image" alt="" width="520">
       </template>
       <template #footer>
-        <p v-if="entry.price !== undefined">{{ formatPrice(entry.price) }}</p>
+        <p v-if="entry.price !== undefined">{{ formatPrice(entry.price, currency) }}</p>
         <UButton
           label="View details"
           :aria-label="'View details for ' + entry.name"
@@ -28,16 +28,6 @@
 <script setup lang="ts">
 import type { MenuItem } from 'fireux-kitchens/models/menu'
 
-const props = defineProps<{ items: MenuItem[]; currency: string }>()
+defineProps<{ items: MenuItem[]; currency: string }>()
 const emit = defineEmits<{ select: [id: string] }>()
-
-const formatter = computed(() => new Intl.NumberFormat('en-CH', {
-  style: 'currency',
-  currency: props.currency,
-  currencyDisplay: 'code',
-}))
-
-function formatPrice(price: number) {
-  return formatter.value.format(price)
-}
 </script>

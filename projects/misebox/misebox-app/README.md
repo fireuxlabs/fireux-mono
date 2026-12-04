@@ -7,7 +7,7 @@ Users can create, list and open their own Kitchens. AppUser membership is
 independent of Kitchen ownership. Misebox is operational-first and is the
 first implementation of the [shared Workspace page convention](../../../docs/concepts/workspace.md#app-experiences-and-page-structure).
 The landing selects the native `workspace` layout and renders
-[`KitchenWorkspaceIndex`](app/components/Kitchen/Workspace/Index.vue). It uses
+[`KitchenWorkspaceIndex`](app/Kitchen/components/Workspace/Index.vue). It uses
 `KitchenCollection` for the authorized list and creation, saves the
 selection, and navigates to `/workspace` when a Kitchen opens. Each selected
 Workspace page renders its detail or collection directly into the Dashboard
@@ -26,18 +26,18 @@ Account and Sign out. Signed-out visitors see the Account link.
 | `/` | Workspace landing with the authorized Kitchen list, sign-in and development creation |
 | `/account` | App and Ecosystem identity, explicit sign-in, User profile and App membership |
 | `/docs/components` | Development-only component Library |
-| `/docs/components/item` | Pill, Card, Workspace Detail and Public Detail study |
+| `/docs/components/item` | Local KitchenItem model, Pill, Card and Detail study |
 | `/docs/components/menu` | Local Menu, MenuItem packet and selected Item study |
 | `/workspace` | Selected Kitchen overview and switcher |
 | `/workspace/menus` | Selected Kitchen menus |
 | `/workspace/items` | Selected Kitchen items |
-| `/workspace/items/[id]` | Selected Kitchen item detail |
+| `/workspace/items/[itemId]` | Selected Kitchen item detail |
 | `/workspace/services` | Selected Kitchen services |
 | `/kitchens` | Read-only directory of Kitchens available to the signed-in account |
 | `/kitchens/[id]` | Overview with account-scoped Kitchen detail |
 | `/kitchens/[id]/menus` | Menu format and recorded publication status, with access to Items |
 | `/kitchens/[id]/items` | Read-only Item collection |
-| `/kitchens/[id]/items/[itemId]` | Read-only Item detail |
+| `/kitchens/[id]/items/[itemId]` | Item detail with basic editing on the development emulator |
 | `/kitchens/[id]/services` | Saved service configuration and interactions |
 
 The selected Workspace sidebar shows destinations for the authorized current
@@ -64,10 +64,13 @@ records the agreed product hierarchy and how it was reconciled with discovery.
 
 ## Item presentation
 
-The Workspace collection switches between Pill and Card using the same rows.
-Kitchen's `ItemWorkspaceDetail` acquires the authorized Item. Core's
-`ItemDetail` presents it. The public detail in the component study uses local
-examples. Customer acquisition will need its own access boundary and must
+`KitchenItemCollection` switches between Pill and Card using the same rows.
+`KitchenItemDetail` uses `useKitchenItem()` for authorized acquisition.
+Core’s `ItemDetail` presents it. The development-only component study uses a
+local Margherita fixture with a CHF price. The Workspace detail uses
+`KitchenItemEdit` for name, description, classification and basic price edits
+on the development emulator. A price change uses the Item's saved currency.
+Customer acquisition will need its own access boundary and must
 retain the selected MenuItem's selling price.
 
 Kitchen owns its operating currency. Existing stored currency fields remain
@@ -91,7 +94,7 @@ Overview, Menus and Services. Items is available from Menus.
 
 Items uses the Kitchen-scoped Item reader. The live preview shows basic Item
 fields, including saved images on detail and a recorded price amount when
-present. Saved currency and choices remain available through the Item reader.
+present. Saved currency remains available through the Item reader.
 
 ## Local Kitchen development
 
@@ -114,6 +117,7 @@ FIRESTORE_EMULATOR_HOST=127.0.0.1:21751 \
 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:21755 \
 NUXT_FIREBASE_PROJECT_ID=demo-misebox \
 NUXT_FIREBASE_DATABASE_ID=user-provisioning \
+NUXT_PUBLIC_KITCHEN_ITEM_EMULATOR_DATABASE=user-provisioning \
 NUXT_PUBLIC_FIREBASE_AUTH_API_KEY=demo-key \
 NUXT_PUBLIC_FIREBASE_AUTH_AUTH_DOMAIN=localhost \
 NUXT_PUBLIC_FIREBASE_AUTH_PROJECT_ID=demo-misebox \
@@ -125,5 +129,11 @@ Open [Misebox on port 3001](http://127.0.0.1:3001). Create a FireUX User profile
 with a test account before creating a Kitchen. The server requires the
 `demo-misebox/user-provisioning` development target for Kitchen creation.
 The Item create and update handlers still require this target and verified
-Kitchen ownership. The Item authoring form is kept in the Kitchen layer for
-review. The Workspace currently mounts the read-only Item collection and detail.
+Kitchen ownership. Basic edits are available from Item detail on that target.
+
+The Item listener opt-in uses the named provisioning database and the dedicated
+[owner-only emulator Rules](firestore.emulator.rules). Seed clean canonical
+`kitchens/{kitchenId}/items/{itemId}` documents. Detail and Collection receive
+changes through VueFire after the existing Nitro save. Omit the opt-in for the
+Nitro reader, including inspection of legacy Dishes. The opt-in applies only to
+the local demo project with the Auth and Firestore emulators above.

@@ -9,6 +9,16 @@ Scope: repository-wide
 [README spine](../../README.md) to the owner and consult the sections below
 when their subject applies.
 
+## Native source placement
+
+Use the [FireUX spine](../concepts/fireux.md#active-spine) and
+[runtime ownership map](../concepts/runtime-filesystem.md). The native spine
+supplies the runtime boundaries and discovery entry points. Entity and record
+owners determine placement within those boundaries. Check the owning layer
+and the consuming App's generated Nuxt declarations after changing discovery.
+The runtime map links the current reference families and calls out ownership
+decisions that are still open.
+
 ## UI implementation references
 
 Use the owning App or package’s component and layout guidance. Core’s

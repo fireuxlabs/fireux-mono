@@ -21,6 +21,11 @@ Kitchen-scoped structured content, directory route responses, or ordering.
 
 ## Family in one view
 
+The [native Menu read surface](../../packages/extensions/fireux-kitchens/server/menu/read.ts)
+projects saved Menu metadata. The [native Menu study contract](../../packages/extensions/fireux-kitchens/shared/Menu/menu.model.ts)
+has Menu-owned Item placements. The persisted Menu and section workflow
+described below uses the historical Kitchens layer.
+
 | Concept          | Identity       | Job                                                                            |
 | ---------------- | -------------- | ------------------------------------------------------------------------------ |
 | Menu             | Kitchen-scoped | One interactive or document Menu: name, slug, publication, audience and format |
@@ -423,7 +428,8 @@ New priced terms require an explicit denomination. A full-price group stores
 prices on its options and derives the starting price for display. A fixed-price
 Item stores a base price. Menu placement remains an Item reference.
 
-The Item write and read boundary now supports this contract. Existing Menu
+The historical Item writer and reader support this contract. Native Item CRUD
+handles basic price and currency, preserving saved choices. Existing Menu
 publication and ordering still use their historical currency resolution.
 Their eventual cutover must retain single-currency Menu validation and reject
 mixed or unresolved offers. Promotions, Orders, Sales and Payments retain their
@@ -947,8 +953,9 @@ selection and basket owners retain those responsibilities.
 
 Item-owned `choice_groups` extends flat variants/extras with stable identifiers,
 selection minimum/maximum and full-price versus additional-charge pricing.
-`kitchen/utils/item-choices.ts` owns strict definitions and selection pricing;
-old flat records project to groups on read without being rewritten. An explicit
+[Historical Kitchens choice rules](../../packages/extensions/fireux-kitchens/src/runtime/kitchen/utils/item-choices.ts)
+own group definitions and selection pricing, and project old flat records to
+groups without rewriting them.
 Price & choices saves explicit groups and retains historical flat terms; explicit groups govern selection. Public previews and
 ordering use the same rules; the submission transaction resolves canonical Item
 terms and validates group selections. Choice groups remain distinct from

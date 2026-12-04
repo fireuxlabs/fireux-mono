@@ -15,6 +15,7 @@
 </template>
 
 <script setup lang="ts">
+import MarketplaceCanonicalStorefront from '@/MarketplaceStore/components/CanonicalStorefront.vue'
 import { useAsyncData } from 'nuxt/app'
 
 import { computed } from 'vue'

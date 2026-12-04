@@ -258,7 +258,7 @@
 </template>
 
 <script setup lang="ts">
-import { useMarketplaceStoreWorkbench } from '@/composables/useMarketplaceStoreWorkbench'
+import { useMarketplaceStoreWorkbench } from '@/MarketplaceStore/composables/useMarketplaceStoreWorkbench'
 
 definePageMeta({ layout: 'marketplace' })
 

@@ -3,7 +3,7 @@
 export function useAuthRead<Path extends `/api/${string}`>(endpoint?: Path) {
   const session = useAuth()
   const user = computed(() => session?.ready.value ? session.user.value : null)
-  const read = useAsyncData(`auth-read:${endpoint}`, async (_, { signal }) => {
+  const read = useAsyncData(authReadKey(endpoint), async (_, { signal }) => {
     const account = user.value
     if (!account || !endpoint) throw createError({ statusCode: 401, statusMessage: 'Sign-in required' })
 
@@ -25,4 +25,12 @@ export function useAuthRead<Path extends `/api/${string}`>(endpoint?: Path) {
   // Clear the previous account before Nuxt schedules the next read.
   watch(user, () => read.clear(), { flush: 'sync' })
   return read
+}
+
+export function clearAuthRead(endpoint: `/api/${string}`) {
+  clearNuxtData(authReadKey(endpoint))
+}
+
+function authReadKey(endpoint?: `/api/${string}`) {
+  return `auth-read:${endpoint}`
 }

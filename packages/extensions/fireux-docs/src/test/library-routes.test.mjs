@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../../../../../', import.meta.url))
 
-test('native Docs routes and generated data keep the internal inventory development-only', () => {
+test('the native Library routes are available only in development', () => {
   const output = mkdtempSync(join(tmpdir(), 'fireux-library-'))
   try {
     const result = execFileSync(process.execPath, ['--input-type=module'], {
@@ -18,7 +18,6 @@ test('native Docs routes and generated data keep the internal inventory developm
       timeout: 120000,
       input: `
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { loadNuxt, build } from ${JSON.stringify(import.meta.resolve('nuxt'))}
 for (const dev of [false, true]) {
@@ -28,20 +27,11 @@ for (const dev of [false, true]) {
     await build(nuxt)
     const flatten = (pages) => pages.flatMap(page => [page, ...flatten(page.children || [])])
     const pages = flatten(nuxt.apps.default.pages)
-    assert.ok(pages.some(page => page.path === '/docs/components'))
-    assert.ok(pages.some(page => page.path === '/packages'))
-    assert.ok(pages.some(page => page.name === 'packages-package'))
-    assert.equal(pages.some(page => page.file?.includes('/pages/packages/fireux-core/')), false)
-    const internal = pages.filter(page => page.file?.includes('/pages/dev/core-components/'))
-    assert.equal(internal.length, dev ? 2 : 0)
-    const inventory = readFileSync(join(output, 'fireux-core-inventory.ts'), 'utf8')
-    assert.equal(inventory.includes('components/Library/'), false)
-    if (dev) assert.ok(inventory.includes('FireLayoutsDashboardProfileButton'))
-    else assert.equal(inventory.trim(), 'export default []')
-    assert.equal(
-      pages.some(page => page.file?.includes('/pages/docs/components/core/')),
-      false
-    )
+    const paths = pages.map(page => page.path)
+    assert.ok(paths.includes('/'))
+    for (const path of ['/docs', '/docs/components', '/docs/components/item', '/docs/components/layouts']) {
+      assert.equal(paths.includes(path), dev, path)
+    }
   } finally { await nuxt.close() }
 }
 console.log('Library boundaries passed')

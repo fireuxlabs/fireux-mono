@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-kitchens/README.md -->
 # FireUX Kitchens
 
 Updated: 2026-11-07
@@ -27,12 +28,17 @@ Saving requires the Misebox provisioning emulator and verified document
 ownership inside the update transaction. A successful save updates the
 acquired Detail record with the fields returned by the server.
 
-[Menu](server/menu/menu.model.ts) and [Item](server/item/item.model.ts) are
-independent branches under `kitchens/{kitchenId}/menus` and
-`kitchens/{kitchenId}/items`. A Menu carries an ordered array of display packets
-that reference Items. The packet price is the Menu's base selling price.
-The Kitchen supplies operating currency. The Menu study uses the native contract
-while existing Menu reads retain historical publication semantics.
+[Menu](shared/Menu/menu.model.ts) is an entity with Kitchen-scoped storage.
+[KitchenItem](shared/Kitchen/records/Item/item.model.ts) is a Kitchen-owned
+record. Their current branches are `kitchens/{kitchenId}/menus` and
+`kitchens/{kitchenId}/items`. The Menu study has ordered
+[MenuItem placements](shared/Menu/records/Item/item.model.ts) referencing
+KitchenItems. The packet price is the Menu's base selling price. The Kitchen
+supplies operating currency. [Native Menu reads](server/menu/read.ts) retain
+their existing format and publication status projection.
+
+The native layer follows the [entity-first placement convention](../../../docs/concepts/runtime-filesystem.md).
+Kitchen and Menu have separate source roots within each runtime that owns code.
 
 Future branches use `offerings`, `orders`, `ingredients`, `recipes`, `prep`,
 `stations`, `team` and `integrations` when their capabilities are implemented.
@@ -45,7 +51,7 @@ The [native Kitchen layer](nuxt.config.ts) is consumed as `fireux-kitchens/layer
 by [Misebox](../../../projects/misebox/misebox-app/README.md) and the
 [Bären Tenant preview](../../../projects/misebox/baeren-ringgenberg/native/README.md).
 It provides authenticated collection and detail for User-owned Kitchens.
-The Kitchen layer owns [`useKitchenSelection`](app/composables/useKitchenSelection.ts).
+The Kitchen layer owns [`useKitchenSelection`](app/Kitchen/composables/useKitchenSelection.ts).
 Misebox activates its account-scoped persistence at the App root for
 `/workspace` and checks the selected ID against the authorized collection.
 Misebox uses the default `runtimeConfig.kitchen` scope of `owned`. A deployment
@@ -58,27 +64,48 @@ development emulator with the owned scope. Local read-only Misebox inspection
 uses the existing account-scoped Kitchen IDs and the same authorization for
 Overview, Items, Menus and Services. The historical binding is isolated in
 [the Misebox inspection reader](server/kitchen/misebox-inspection.ts).
+The [Kitchen composables](app/Kitchen/composables/useKitchen.ts) establish
+Kitchen identity. The protected Kitchen Item
+[collection](app/Kitchen/records/Item/composables/useKitchenItems.ts) and
+[detail](app/Kitchen/records/Item/composables/useKitchenItem.ts) readers use that identity.
+The native Menu routes render
+[KitchenMenuCollection](app/Menu/components/Collection.vue).
 Use the
 [Workspace convention](../../../docs/concepts/workspace.md) alongside its
 Project counterpart.
 
-The native [Item model and readers](server/item/) use the Kitchen
+The native [Item readers](server/kitchen/records/item/read.ts) use the Kitchen
 document path to scope a sellable. Menus, Services, Recipes, Ingredients,
 and Preparations are optional relationships. `KitchenItem` narrows the shared
-[Item contract](../../core/fireux-core/shared/types/item.ts) to food, drink and
+[Item contract](../../core/fireux-core/shared/Item/item.ts) to food, drink and
 merchandise. Firestore document IDs supply identity. The collection and detail
-render the basic Item fields through [the Item card](../../core/fireux-core/app/components/Item/Detail.vue).
-The card accepts a currency code from its caller and displays a bare amount when no code is available.
+use [KitchenItemCollection](app/Kitchen/records/Item/components/Collection.vue) and
+[KitchenItemDetail](app/Kitchen/records/Item/components/Detail.vue). Core supplies the
+[generic Item detail](../../core/fireux-core/app/Item/components/Detail.vue).
+The component accepts a currency code from its caller and displays a bare amount when no code is available.
 
-The Misebox Library renders the Core Item card with local examples and shows
-the persisted model source through `fireux-kitchens/models/item`.
+The Misebox Library uses a local fixture and shows the normalized model through
+`fireux-kitchens/models/item`. The native readers project basic price and currency
+from `items` and the read-only `dishes` fallback. Missing or unusable images
+become empty strings.
 
-The readers preserve saved currency and choices from `items` and the read-only
-`dishes` fallback. The [authoring form](app/components/Item/Form.vue) and
-[selling-terms validator](src/runtime/kitchen/utils/item-selling-terms.ts) remain
-available in source. The active Workspace pages offer read-only Item inspection.
-The existing write handlers require verified ownership and the Misebox
-development emulator.
+[Create](server/kitchen/records/item/create.ts) and
+[Update](server/kitchen/records/item/update.ts) use the shared Kitchen
+[development write gate](server/kitchen/development-write.ts) and check
+[Kitchen ownership](server/kitchen/require-owner.ts) inside their transactions.
+Basic writes leave stored choices untouched. To edit pricing, supply both
+`price` and `currency_code` directly or set both to `null` to clear pricing.
+Pricing edits require a record without saved choices or invalid pricing.
+[KitchenItemEdit](app/Kitchen/records/Item/components/Edit.vue) saves name,
+description, classification and basic price through
+[useKitchenItem](app/Kitchen/records/Item/composables/useKitchenItem.ts) on the
+development emulator. A price change uses the Item's saved currency. Clearing
+the price clears both fields. In the explicitly enabled Misebox provisioning
+emulator, VueFire listens to the canonical Item document and collection. The
+existing Nitro transaction writes the change and the listeners receive it. The
+Nitro read path still refreshes Detail and invalidates Collection after saving.
+The historical Menu and ordering runtime retains its
+[choice rules](src/runtime/kitchen/utils/item-choices.ts) and its own authoring.
 
 The following sections describe the historical Kitchen module and
 `fireux-kitchens/legacy-layer`, including their data contracts and consumers.
@@ -98,7 +125,7 @@ Apps opt into supported ordering channels through the native module tuple:
 `public.ordering` contract. Omission enables no channels. Kitchen command authority,
 service readiness and publication policy remain separate checks.
 
-## Entity spine
+## Historical Kitchen runtime
 
 Kitchen implementation lives in `src/runtime/kitchen/` beneath technical roles:
 `components`, `composables`, `models`, `server`, `utils`, and the consumed `demo`

@@ -1,6 +1,8 @@
 # FireUX Mono
 
 FireUX is a Nuxt-based SaaS framework that integrates Nuxt UI and Firebase.
+Its [spine](docs/concepts/fireux.md#active-spine) combines the native Nuxt
+runtime and discovery conventions with FireUX entities.
 
 For repository work, start with the [contributor instructions](AGENTS.md).
 See the [architecture map](docs/concepts/fireux-mono.md),

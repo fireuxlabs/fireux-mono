@@ -1,0 +1,19 @@
+import type { CollectionReference } from 'firebase-admin/firestore'
+
+const limit = 50
+
+export async function readKitchenMenus(collection: CollectionReference) {
+  const { docs } = await collection.limit(limit + 1).get()
+  const rows = docs.slice(0, limit).map((snapshot) => {
+    const { name, slug, status, format }: Record<string, unknown> = snapshot.data()
+    return {
+      id: snapshot.id,
+      name: typeof name === 'string' ? name : '',
+      slug: typeof slug === 'string' ? slug : undefined,
+      status: status === 'draft' || status === 'published' || status === 'archived' ? status : undefined,
+      format: format === 'interactive' || format === 'document' ? format : undefined,
+    } as const
+  })
+
+  return { rows, truncated: docs.length > limit }
+}

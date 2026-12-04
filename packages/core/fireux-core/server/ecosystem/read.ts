@@ -1,7 +1,7 @@
 import type { Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 import { isFirestoreDocumentId } from '../utils/firestore-document-id'
-import { toEcosystemResponse } from '../utils/to-ecosystem-response'
+import { toEcosystemResponse } from './to-response'
 
 export async function readEcosystemDetail(
   db: Firestore,

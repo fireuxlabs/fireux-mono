@@ -35,8 +35,9 @@ registry.
 A collection, route, model, id, or component does not prove Entity status.
 Firestore stores FireUX concepts; it does not decide what an Entity is.
 There is no architectural Sub-Entity class: first-class Entities have sibling
-source roots in the owning package runtime; parent-owned support truth remains
-Records and uses its owner's technical roles. A scoped storage relationship
+source roots in the owning package runtime. Parent-owned support truth remains
+under the owner in `records/` where the [native placement convention](runtime-filesystem.md)
+has been adopted. A scoped storage relationship
 neither requires source nesting nor grants independent authority.
 
 ## Entity checkpoint
@@ -243,12 +244,15 @@ and `menu/models/menu-storage.model.ts` in `fireux-kitchens`.
 
 ### Parent-owned records
 
-Kitchen Item is an owned Record, not a standalone Entity. Its canonical record definition and
-storage metadata are in `kitchen/models/item.model.ts`; readers, context and mutation
-adapters use `kitchen/composables/items`, and normalization uses Kitchen utils.
-The reset uses `kitchens/{kitchenId}/items/{dishId}`. Earlier Items under
-`dishes` remain in place. Removing a Menu placement does not delete or
-replace the canonical Kitchen Item. Preparation is also a Kitchen-owned
+KitchenItem is a Kitchen-owned Record that specializes the Core Item contract.
+The [native model and operations](../../packages/extensions/fireux-kitchens/server/kitchen/records/item/)
+and [Vue components](../../packages/extensions/fireux-kitchens/app/Kitchen/records/Item/components/)
+live under Kitchen in their respective runtimes. The reset uses
+`kitchens/{kitchenId}/items/{itemId}`. Earlier Items under `dishes` remain in
+place. The native Menu study defines the
+[MenuItem placement shape](../../packages/extensions/fireux-kitchens/shared/Menu/records/Item/item.model.ts)
+under Menu. Removing a placement leaves the canonical Kitchen Item intact.
+Preparation is also a Kitchen-owned
 Record: it identifies the Kitchen's reusable output and can be referenced by
 several Recipes without acquiring independent authority. Recipe remains an Entity.
 
@@ -489,7 +493,7 @@ Directory and Entity Detail family maps.
 | Independent Business with optional Place links                 | `accepted`  | Business owns organisation identity and Workspace; Place owns each linked location                                                                                                                       |
 | Place read transport                                           | `accepted`  | The server exact read returns `{ place: Place }`, then the browser exact-subscribes to that record; index reads page `Place[]`; one `normalizePlace` utility completes sparse stored truth               |
 | Kitchen root + Place + Team composition                        | `accepted`  | Kitchen has ID, name and loaded Items. Place may supply a display name for older records. Team and membership-bound access retain separate authority.      |
-| Kitchen Item ownership                                         | `accepted`  | Item is a Kitchen-owned Record; MenuEntry owns placement, not copied canonical Item truth. Item source uses Kitchen record and technical roles.                                                           |
+| Kitchen Item ownership                                         | `accepted`  | KitchenItem is a Kitchen-owned Record. Menu owns placements. Native record sources live under their owners. |
 | Recipe independent-domain target                               | `migration` | Recipe is an Entity; current Kitchen-scoped source, readers and commands remain until a bounded transition proves the target.                                                                            |
 | Recipe ownership and approved Kitchen use                      | `accepted`  | Every Recipe has one User owner; Kitchen explicitly adopts a version and retains that internal use after owner departure or unpublishing. Implementation and legacy owner mapping remain migration work. |
 | Preparation ownership                                          | `accepted`  | Preparation is a Kitchen-owned Record. Recipe output descriptions are embedded Recipe shapes; Kitchen-specific associations stay with Kitchen.                                                           |

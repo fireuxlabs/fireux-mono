@@ -7,7 +7,7 @@
     <UPageBody>
       <UPageCard
         title="Item"
-        description="Study the universal Item contract and its optional fields."
+        description="Explore Item Pill, Card and Detail presentations."
         to="/docs/components/item"
       />
       <UPageCard title="System layouts" to="/docs/components/layouts" />

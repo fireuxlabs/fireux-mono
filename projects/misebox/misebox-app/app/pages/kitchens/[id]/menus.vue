@@ -1,6 +1,6 @@
 <!-- projects/misebox/misebox-app/app/pages/kitchens/[id]/menus.vue -->
 <template>
-  <MenuCollection />
+  <KitchenMenuCollection />
 </template>
 
 <script setup lang="ts">

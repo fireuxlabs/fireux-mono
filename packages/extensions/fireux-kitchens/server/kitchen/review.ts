@@ -1,5 +1,5 @@
 // packages/extensions/fireux-kitchens/server/kitchen/review.ts
-import type { CollectionReference, DocumentReference } from 'firebase-admin/firestore'
+import type { DocumentReference } from 'firebase-admin/firestore'
 import { createError, setResponseHeader, type H3Event } from 'h3'
 import { requireKitchenRead } from './require-read'
 import { isMiseboxKitchenInspection } from './misebox-inspection'
@@ -18,20 +18,6 @@ export async function requireKitchenReview(event: H3Event) {
 
 function reviewRows<T, R>(records: T[], project: (record: T) => R) {
   return { rows: records.slice(0, reviewLimit).map(project), truncated: records.length > reviewLimit }
-}
-
-export async function readKitchenMenus(collection: CollectionReference) {
-  const { docs } = await collection.limit(reviewLimit + 1).get()
-  return reviewRows(docs, (snapshot) => {
-    const { name, slug, status, format }: Record<string, unknown> = snapshot.data()
-    return {
-      id: snapshot.id,
-      name: typeof name === 'string' ? name : '',
-      slug: typeof slug === 'string' ? slug : undefined,
-      status: status === 'draft' || status === 'published' || status === 'archived' ? status : undefined,
-      format: format === 'interactive' || format === 'document' ? format : undefined,
-    } as const
-  })
 }
 
 export async function readKitchenServices(reference: DocumentReference, misebox: boolean) {

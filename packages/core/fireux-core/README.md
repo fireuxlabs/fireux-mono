@@ -1,3 +1,4 @@
+<!-- packages/core/fireux-core/README.md -->
 # fireux-core
 
 Core is the native Nuxt layer for FireUX’s App, Ecosystem, User, and AppUser
@@ -20,7 +21,7 @@ principles.
 native Nuxt UI header, main content slot and footer. Apps can compose it
 explicitly. Core leaves Nuxt fallback layout selection to the App.
 
-[`AppWordmark`](app/components/App/Wordmark.vue) renders the running App's
+[`AppWordmark`](app/App/components/Wordmark.vue) renders the running App's
 published wordmark in the active colour mode, with the App name as fallback.
 It shares Core's App Detail acquisition. Consuming layouts supply the link
 and placement. When the App name is unavailable, the component uses the
@@ -60,19 +61,20 @@ validation.
 
 ## Directory ownership
 
-Organize by **runtime → entity → responsibility**. Native discovery directories
-take precedence over entity grouping.
+Organize by **runtime → entity → responsibility** and keep framework entry
+points in their native locations. See the [runtime ownership map](../../../docs/concepts/runtime-filesystem.md).
 
 | Runtime | Ownership and discovery |
 | --- | --- |
-| `app/` | Vue presentation and acquisition. Nuxt discovers `components/<Entity>/` and top-level `composables/`. |
+| `app/` | Vue presentation and acquisition. The layer registers `App/`, `Ecosystem/`, `Item/` and `User/` directories where they need discovery. Shared components and composables retain native locations. |
 | `server/` | Group code by entity and use filenames to identify responsibility. `<entity>.model.ts` defines persisted data, `read.ts` acquires, validates and projects it, and `create.ts` owns entity creation where supported. Nitro discovers HTTP handlers in `api/`. Shared server infrastructure lives in `utils/`. |
-| `shared/` | Use `<entity>/models/` for models used by Vue and Nitro, and `contracts/` for cross-entity contracts. Use top-level `utils/` or `types/` for deliberately discovered shared imports. |
+| `shared/` | Group runtime-neutral contracts under their entity and import them explicitly. Examples are the Item model and User creation consent. |
 
 Use relative imports for Core implementation files. In an extending App, use
 discovered components by name or import them from `#components`. Import
-discovered shared values through `#imports` and consume server behavior through
-typed HTTP routes. Add entity subdirectories only when they improve navigation.
+shared values explicitly and consume server behavior through typed HTTP routes.
+The Project layer imports the reusable Ecosystem response projection through
+`fireux-core/server/ecosystem-response`.
 
 ## Shared styling
 
@@ -88,8 +90,18 @@ Use Nuxt UI theme tokens and primitives for their existing responsibilities.
 
 ## Current capabilities
 
-The shared [Item contract](shared/types/item.ts) models a business offer and is
-available as a type import from `fireux-core/item`. The [Item detail card](app/components/Item/Detail.vue) renders common fields and accepts a default slot for additional content.
+The shared [Item contract](shared/Item/item.ts) defines the data used by Core's
+Item presentations and is available from `fireux-core/item`.
+The required `image` string
+is empty when an Item has no image. Core provides Pill, Card and
+[Detail](app/Item/components/Detail.vue) presentations. Detail accepts a
+default slot for additional content and preserves the image area with a neutral
+icon when the image is empty. [Price formatting](app/utils/format-price.ts)
+is shared across record types.
+Item price validation accepts nonnegative amounts with up to two decimals.
+[Currency membership](shared/utils/is-currency.ts) is available through
+`fireux-core/currency`. Kitchen, KitchenItem and Product use it to check
+supported currency codes.
 Extensions define their own Item kinds and own acquisition, storage,
 authorization and specialized terms. Currency belongs to the commercial context.
 
@@ -123,8 +135,8 @@ profile and membership documents without audit stamps. User provisioning
 still records consent versions and server timestamps in a private document.
 The required versions are shared with the browser.
 
-[UserDetail](app/components/User/Detail.vue) uses the confirmed missing-profile
-result to show [UserCreate](app/components/User/Create.vue) in the development
+[UserDetail](app/User/components/Detail.vue) uses the confirmed missing-profile
+result to show [UserCreate](app/User/components/Create.vue) in the development
 provisioning emulator when the App supplies Terms and Privacy URLs. The form
 posts explicitly to Nitro and emits the created profile. Detail displays that
 result using its existing card. [AppUserDetail](app/components/AppUser/Detail.vue)
@@ -142,6 +154,12 @@ Nuxt async-data entry per endpoint. The read runs in the browser after Auth is
 ready, clears and cancels on account changes, and keeps results out of the Nuxt
 payload. For a dynamic endpoint, encode the ID and key the Detail component by
 that ID so changing routes releases the old read.
+
+[useAuthPatch](app/composables/useAuthPatch.ts) sends an authenticated Nitro
+PATCH and cancels pending work when the account or component scope changes.
+The caller supplies the endpoint and the successful-write refresh.
+[clearAuthRead](app/composables/useAuthRead.ts) invalidates a protected read by
+endpoint for its next consumer.
 
 The [server handlers](server/api/) use singular kebab-case entity namespaces.
 Use `/api/{entity}/{responsibility}` for a trusted-context operation and

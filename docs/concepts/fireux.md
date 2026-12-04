@@ -129,8 +129,11 @@ Rules for that access.
 
 ## Active spine
 
-Core + Entities is the FireUX spine. Layouts, templates, and environments such
-as Workspace describe the user experience. Blank uses Core alone.
+The FireUX spine is the **native Nuxt spine + FireUX entities**. Nuxt UI
+provides the presentation foundation. FireUX adds domain concepts and reusable
+experiences. Core is the foundational FireUX layer and defines App, Ecosystem,
+User and the shared Item contract. Layouts, templates and environments such as
+Workspace describe the user experience. Blank uses Core alone.
 [Holzworm](../../projects/fireux/holzworm/README.md) adds Product for signed-out
 catalogue reads.
 
@@ -139,9 +142,9 @@ catalogue reads.
 Core experiences. They add Project and Kitchen respectively through their
 native layers. See [Workspace](workspace.md).
 
-Core's shared [Item contract](../../packages/core/fireux-core/shared/types/item.ts)
-describes a business offer. Entity layers define permitted Item kinds and own
-identity, storage and authorization. A price's currency comes from commercial
+Core provides an industry-independent [Item contract](../../packages/core/fireux-core/shared/Item/item.ts)
+and reusable Item presentation. Entity layers define permitted Item kinds and
+own identity, storage and authorization. A price's currency comes from commercial
 context. The owning context is still open.
 
 FireUX layers use native Nuxt discovery. Core's package root is its layer
@@ -152,22 +155,12 @@ relative imports within a package. Reserve explicit package exports for
 deliberate cross-package contracts. A component can participate in a Nuxt layer
 without its own package export.
 
-In Core, organize source by runtime, then entity, then responsibility.
-Nuxt and Nitro discovery directories take precedence over that order.
-
-- `app/components/<Entity>/` owns Vue presentation and entity interactions.
-  Discover shared acquisition through the entity's `app/composables/`.
-- Group server code under `server/<entity>/` and use filenames to identify
-  responsibility. The entity model defines persisted data. `read.ts` owns
-  acquisition, validation and projection. `create.ts` owns creation where
-  supported. Function names describe the entity behavior. Add subdirectories
-  only when they improve navigation. Keep HTTP
-  handlers in `server/api/` and shared server infrastructure in `server/utils/`.
-- `shared/<entity>/models/` owns runtime-neutral models used by both the
-  Vue app and Nitro. Keep
-  cross-entity contracts under `shared/contracts/`. Use top-level
-  `shared/utils/` or `shared/types/` for contracts that need native
-  layer discovery. Use relative imports for implementation files.
+Within each runtime, organize native domain code by entity, then by
+responsibility. Place owner-scoped record code below its owner in `records/`.
+This deliberately supersedes the technical-role-first convention recorded in
+[Alpha 30](../handoffs/alpha-30.md). Preserve native Nuxt and Nitro entry
+points. Use the [runtime ownership map](runtime-filesystem.md) for the
+reference implementation, discovery and the placement of shared contracts.
 
 Native Nitro handlers use singular kebab-case entity namespaces.
 Use `/api/{entity}/{responsibility}` for the trusted context and
@@ -211,7 +204,7 @@ follow the same mechanics where the domain requirements match.
 | --- | --- |
 | `useXSelection()` | Remember selected identity where the experience needs a choice |
 | `useXId()` | Resolve the current ID from the established selection or route context |
-| `useX()` | Acquire and share the exact authorized record |
+| `useX()` for a persisted entity | Acquire and share the exact authorized record |
 | Collection | Acquire and render the authorized records for its scope |
 | Detail | Acquire and render one record |
 | Card and Pill | Present supplied data |
@@ -221,6 +214,14 @@ An entity owns its implementation. Selection carries identity and server
 operations verify authority independently. Use existing shared acquisition and
 keep collection projections distinct from exact records. Where a domain
 differs, preserve the reason in its source and consumers.
+
+A specialized record reuses its underlying entity contract, its owning
+entity's context and shared FireUX authentication, acquisition and mutation
+mechanisms. It owns its scoped acquisition, mutations and domain rules.
+Use the narrowest owner context required. For example, KitchenItem uses
+`useKitchenId()` to resolve its scope and Core Item for its shared fields.
+Core Item has no independent persistence. Add a `useItem()` composable when
+reusable Item behavior warrants one.
 
 Keep composition direct. Each additional prop, slot, watcher, computed value,
 wrapper, stylesheet or fallback needs a demonstrated responsibility. Prefer

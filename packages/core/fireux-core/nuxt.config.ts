@@ -1,6 +1,16 @@
 import { fileURLToPath } from 'node:url'
 
 export default defineNuxtConfig({
+  components: [
+    'components',
+    { path: 'App/components', prefix: 'App' },
+    { path: 'Ecosystem/components', prefix: 'Ecosystem' },
+    { path: 'Item/components', prefix: 'Item' },
+    { path: 'User/components', prefix: 'User' },
+  ],
+  imports: {
+    dirs: ['App/composables'],
+  },
   css: [fileURLToPath(new URL('./app/assets/styles/main.css', import.meta.url))],
   runtimeConfig: {
     firebase: {

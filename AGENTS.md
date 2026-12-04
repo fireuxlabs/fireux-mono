@@ -7,10 +7,17 @@ local instructions and consult only relevant task guidance and active
 
 ## Architecture-first rebuild
 
-FireUX is deliberately rebuilding on Core + Entities. The goal is to deliver
+FireUX is deliberately rebuilding on the native Nuxt spine + FireUX entities.
+Core owns the shared foundation and its own entities. The goal is to deliver
 current product workflows with the smallest implementation that fits the
 approved architecture. Historical code provides evidence about prior behavior
 and consumers. User-approved decisions govern the rebuild.
+
+Use the [entity-first runtime convention](docs/concepts/runtime-filesystem.md)
+for active entity code with settled ownership. Keep Nuxt and Nitro entry points
+in their native locations. Organize domain code by owner within each runtime
+and put owned records under that entity's `records/`. Check retained consumers
+before moving historical implementations.
 
 Apply these priorities in order:
 

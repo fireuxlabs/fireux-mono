@@ -1,6 +1,6 @@
 <!-- projects/misebox/misebox-app/app/pages/kitchens/[id]/items/index.vue -->
 <template>
-  <ItemCollection />
+  <KitchenItemCollection />
 </template>
 
 <script setup lang="ts">

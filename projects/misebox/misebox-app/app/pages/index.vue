@@ -4,7 +4,7 @@
 </template>
 
 <script setup lang="ts">
-import KitchenWorkspaceIndex from '~/components/Kitchen/Workspace/Index.vue'
+import KitchenWorkspaceIndex from '~/Kitchen/components/Workspace/Index.vue'
 
 definePageMeta({ layout: 'workspace' })
 </script>

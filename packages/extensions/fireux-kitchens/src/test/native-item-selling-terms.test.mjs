@@ -1,64 +1,96 @@
+// packages/extensions/fireux-kitchens/src/test/native-item-selling-terms.test.mjs
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { projectItem } from '../../server/item/read.ts'
-import { isItemCurrency, normalizeItemSellingTerms } from '../runtime/kitchen/utils/item-selling-terms.ts'
+import { FieldValue } from 'firebase-admin/firestore'
+import { createItem } from '../../server/kitchen/records/item/create.ts'
+import { readItemInput } from '../../server/kitchen/records/item/input.ts'
+import { projectItem } from '../../shared/Kitchen/records/Item/item.model.ts'
+import { updateItem } from '../../server/kitchen/records/item/update.ts'
 
-const sizes = {
-  id: 'sizes',
-  name: 'Size',
-  min: 1,
-  max: 1,
-  pricing: 'full',
-  options: [{ id: 'small', label: '1 dl', price: 6 }, { id: 'large', label: '5 dl', price: 28 }],
-}
-const extras = {
-  id: 'extras',
-  name: 'Extras',
-  min: 0,
-  max: 2,
-  pricing: 'additional',
-  options: [{ id: 'cheese', label: 'Extra cheese', price: 2 }, { id: 'mushrooms', label: 'Extra mushrooms', price: 1.5 }],
+function fixture(stored) {
+  const writes = []
+  const item = { id: 'item' }
+  const reference = {
+    id: 'kitchen',
+    collection: () => ({ doc: () => item }),
+    firestore: {
+      runTransaction: async (run) => run({
+        get: async (target) => target === item
+          ? { exists: true, get: (key) => stored[key], data: () => stored }
+          : { get: () => 'owner' },
+        create: (target, fields) => writes.push({ target, fields }),
+        update: (target, fields) => writes.push({ target, fields }),
+      }),
+    },
+  }
+  return { reference, item, writes }
 }
 
-test('fixed prices, full-price variants, and additional prices share the authored terms contract', () => {
-  assert.deepEqual(normalizeItemSellingTerms({ price: 4, currency_code: 'CHF', choice_groups: [] }), {
-    price: 4, currency_code: 'CHF', choice_groups: [],
-  })
-  assert.deepEqual(normalizeItemSellingTerms({ price: null, currency_code: 'CHF', choice_groups: [sizes] }), {
-    currency_code: 'CHF', choice_groups: [sizes],
-  })
-  assert.deepEqual(normalizeItemSellingTerms({ price: 18, currency_code: 'CHF', choice_groups: [extras] }), {
-    price: 18, currency_code: 'CHF', choice_groups: [extras],
-  })
-  assert.equal(isItemCurrency('CHF'), true)
-  assert.equal(isItemCurrency('XXX-INVALID'), false)
-  assert.throws(() => normalizeItemSellingTerms({ price: 4.001, currency_code: 'CHF' }), /two decimals/)
-  assert.throws(() => normalizeItemSellingTerms({ choice_groups: [extras], currency_code: 'CHF' }), /base price/)
-  assert.throws(() => normalizeItemSellingTerms({ price: 4, choice_groups: [sizes], currency_code: 'CHF' }), /choices only/)
-  assert.throws(() => normalizeItemSellingTerms({ choice_groups: [{ ...sizes, min: 0 }], currency_code: 'CHF' }), /exactly one/)
-  assert.throws(() => normalizeItemSellingTerms({ price: 18, choice_groups: [{ ...extras, max: 3 }], currency_code: 'CHF' }), /selection limits/)
+test('native Item commands accept basic pricing and reject choice authoring', async () => {
+  const { reference, item, writes } = fixture({})
+  const fields = { price: 4, currency_code: 'CHF' }
+  await createItem(reference, 'owner', { name: 'Lamp', ...fields })
+  assert.deepEqual(writes, [{ target: item, fields: { name: 'Lamp', ...fields } }])
+  assert.throws(() => readItemInput({ ...fields, choice_groups: [] }), { statusCode: 400 })
+  assert.throws(() => readItemInput({ ...fields, price: 4.001 }), { statusCode: 400 })
+  assert.throws(() => readItemInput({ ...fields, currency_code: 'ZZZ' }), { statusCode: 400 })
+  assert.throws(() => readItemInput({ ...fields, currency_code: null }), { statusCode: 400 })
+  assert.throws(() => readItemInput({ price: 4 }), { statusCode: 400 })
+  assert.throws(() => readItemInput({ currency_code: 'CHF' }), { statusCode: 400 })
+  assert.throws(() => readItemInput({ price: null, currency_code: 'CHF' }), { statusCode: 400 })
+  assert.throws(() => readItemInput({ sellingTerms: fields }), { statusCode: 400 })
 })
 
-test('legacy choice terms stay readable and malformed stored terms are flagged for review', () => {
-  const historical = projectItem('tortilla', {
-    name: 'Tortilla',
-    price: 15,
-    price_options: [{ label: 'Large', price: 23 }],
-  })
-  assert.equal(historical.sellingTermsIssue, 'legacy')
-  assert.equal(historical.currency_code, undefined)
-  assert.equal(historical.choice_groups[0].options[0].price, 23)
-  assert.equal(projectItem('bare-price', { price: 10 }).sellingTermsIssue, undefined)
-  assert.equal(projectItem('invalid-price', { price: '10' }).sellingTermsIssue, 'invalid')
-  assert.equal(projectItem('invalid-currency', { price: 10, currency_code: 'ZZZ' }).sellingTermsIssue, 'invalid')
-  assert.equal(projectItem('invalid-choices', { price: 10, choice_groups: 'broken' }).sellingTermsIssue, 'invalid')
+test('identity edits preserve stored terms and basic pricing cannot change them', async () => {
+  for (const [key, value] of [
+    ['choice_groups', [{ id: 'size' }]],
+    ['price_options', [{ price: 13 }]],
+    ['add_ons', 'needs review'],
+    ['choiceGroups', [{ id: 'size' }]],
+    ['priceOptions', [{ price: 13 }]],
+    ['addOns', [{ price: 2 }]],
+  ]) {
+    const { reference, item, writes } = fixture({ [key]: value, price: 10, currency_code: 'CHF' })
+    await assert.rejects(updateItem(reference, 'other', 'item', { name: 'Renamed' }), { statusCode: 404 })
+    const record = await updateItem(reference, 'owner', 'item', { name: 'Renamed' })
+    assert.deepEqual(writes, [{ target: item, fields: { name: 'Renamed' } }])
+    assert.equal(Object.hasOwn(record, key), false)
+    assert.equal(record.price, 10)
+    for (const pricing of [{ price: 18, currency_code: 'CHF' }, { price: null, currency_code: null }]) {
+      await assert.rejects(
+        updateItem(reference, 'owner', 'item', pricing),
+        { statusCode: 409 },
+      )
+    }
+    assert.equal(writes.length, 1)
+  }
 })
 
-test('the Kitchen projection recognizes its Item kinds and retains recorded currency', () => {
+test('basic price can be replaced and cleared on an Item with no choices', async () => {
+  const { reference, item, writes } = fixture({ price: 10, currency_code: 'CHF', choice_groups: [] })
+  const changed = await updateItem(reference, 'owner', 'item', { price: 0, currency_code: 'EUR' })
+  assert.deepEqual(writes[0], { target: item, fields: { price: 0, currency_code: 'EUR' } })
+  assert.equal(changed.price, 0)
+  const cleared = await updateItem(reference, 'owner', 'item', { price: null, currency_code: null })
+  assert.deepEqual(writes[1], {
+    target: item,
+    fields: { price: FieldValue.delete(), currency_code: FieldValue.delete() },
+  })
+  assert.equal(cleared.price, undefined)
+  assert.equal(cleared.currency_code, undefined)
+})
+
+test('native projection keeps recorded and fallback currency and normalizes images', () => {
   for (const item_kind of ['food', 'drink', 'merchandise']) {
     assert.equal(projectItem('item', { name: 'Item', item_kind }).item_kind, item_kind)
   }
   assert.equal(projectItem('item', { item_kind: 'other' }).item_kind, undefined)
   assert.equal(projectItem('item', { price: 10, currency_code: 'EUR' }, 'CHF').currency_code, 'EUR')
   assert.equal(projectItem('dish', { price: 10 }, 'CHF').currency_code, 'CHF')
+  assert.equal(projectItem('item', { price: '10', currency_code: 'ZZZ' }).price, undefined)
+  assert.equal(projectItem('item', { price: '10', currency_code: 'ZZZ' }).currency_code, undefined)
+  const image = 'https://example.com/item.jpg'
+  assert.equal(projectItem('item', { image }).image, image)
+  assert.equal(projectItem('item', {}).image, '')
+  assert.equal(projectItem('item', { image: 'http://example.com/item.jpg' }).image, '')
 })

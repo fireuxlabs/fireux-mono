@@ -37,6 +37,8 @@
 </template>
 
 <script setup lang="ts">
+import KitchenSwitcher from '~/Kitchen/components/Switcher.vue'
+
 const route = useRoute()
 const inWorkspace = computed(() => route.path !== '/')
 const directKitchen = computed(() => route.meta.kitchenFromRoute === true)

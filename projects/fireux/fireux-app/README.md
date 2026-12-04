@@ -26,7 +26,9 @@ See the [shared page convention](../../../docs/concepts/workspace.md#app-experie
 ## Components
 
 The development-only Library uses the shared FireUX Docs layout. FireUX owns
-its [Item study](app/pages/docs/components/item.vue) and shows the Core contract.
+its [Item study](app/pages/docs/components/item.vue), which demonstrates
+Pill, Card and Detail with generic Item data and shows how to extend Detail
+through its default slot.
 
 ## Local development
 

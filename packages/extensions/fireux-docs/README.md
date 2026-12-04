@@ -29,6 +29,12 @@ Docs components in separate previews. Each can also open at full width. The
 study uses the existing Library route policy and is available in FireUX and
 Misebox, which both include Core and Workspace.
 
+The native layer provides [DocsSection](app/components/Docs/Section.vue) for
+headings and content, [DocsExample](app/components/Docs/Example.vue) for live
+examples with optional source, and [DocsCode](app/components/Docs/Code.vue) for
+source snippets. The [FireUX Item study](../../../projects/fireux/fireux-app/app/pages/docs/components/item.vue)
+uses them with native Nuxt UI page structure and API tables.
+
 The package's historical `./layer` export uses a separate
 [`docs` layout](src/runtime/layouts/docs.vue). Its guides describe the
 builder-era setup. The native Apps extend the Library layer directly.
