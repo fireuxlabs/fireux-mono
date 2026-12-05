@@ -2,14 +2,10 @@
 <template>
   <UPage>
     <UPageHeader
-      headline="Misebox"
-      title="KitchenItem"
-      description="A Kitchen-owned Record, shown with an illustrative Tortilla de Patata."
-    >
-      <template #links>
-        <UButton to="/docs/components/menu" label="Menu price study" color="neutral" variant="outline" />
-      </template>
-    </UPageHeader>
+      headline="Core"
+      title="Item"
+      description="The shared FireUX Item contract and its Pill, Card and Detail components."
+    />
 
     <UPageBody>
       <DocsSection title="Usage">
@@ -19,7 +15,7 @@
       </DocsSection>
 
       <DocsSection title="Model">
-        <p>KitchenItem extends Core Item with Kitchen classifications and an optional currency code.</p>
+        <p>The shared Item contract supports an optional price. The consuming context supplies the currency.</p>
         <DocsCode :code="model" />
       </DocsSection>
 
@@ -37,11 +33,6 @@
         </DocsExample>
       </DocsSection>
 
-      <DocsSection title="Previously recorded price">
-        <p>{{ formatPrice(previouslyRecordedPrice.amount, previouslyRecordedPrice.currency) }}</p>
-        <p>Illustrative historical amount for review.</p>
-      </DocsSection>
-
       <DocsSection title="ItemDetail API">
         <UTable :data="detailProps" aria-label="ItemDetail props" />
       </DocsSection>
@@ -50,17 +41,22 @@
 </template>
 
 <script setup lang="ts">
-import model from 'fireux-kitchens/models/item?raw'
-import { previouslyRecordedPrice, tortillaStudy } from '../../../dev/itemStudy'
+import type { Item } from 'fireux-core/item'
+import model from 'fireux-core/item?raw'
 
 definePageMeta({ layout: 'docs' })
-useHead({ title: 'KitchenItem · Misebox Components' })
+useHead({ title: 'Item · Misebox Components' })
 
-const { item } = tortillaStudy
+const item: Item = {
+  id: 'desk-lamp',
+  name: 'Desk lamp',
+  description: 'Adjustable reading light.',
+  image: '',
+}
 
 const detailUsage = '<ItemDetail :item="item" />'
 const detailProps = [
-  { prop: 'item', type: 'Item', required: 'Yes', description: 'A KitchenItem can be supplied directly.' },
+  { prop: 'item', type: 'Item', required: 'Yes', description: 'The Item to present.' },
   { prop: 'currency', type: 'string', required: 'No', description: 'Supply a currency when the presentation context includes a price.' },
 ]
 </script>

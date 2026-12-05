@@ -1,3 +1,4 @@
+<!-- projects/misebox/misebox-app/app/pages/docs/components/index.vue -->
 <template>
   <UPage>
     <UPageHeader
@@ -7,12 +8,17 @@
     <UPageBody>
       <UPageCard
         title="Item"
-        description="See how Misebox specializes the shared Item and presents it in a Kitchen."
+        description="Shared FireUX Item contract, Pill, Card and Detail."
         to="/docs/components/item"
       />
       <UPageCard
+        title="Kitchen"
+        description="Kitchen identity and its owned KitchenItem records."
+        to="/docs/components/kitchen"
+      />
+      <UPageCard
         title="Menu"
-        description="Browse a Menu and open the underlying Item details."
+        description="Menu organization and MenuItem selling prices."
         to="/docs/components/menu"
       />
       <UPageCard title="System layouts" to="/docs/components/layouts" />

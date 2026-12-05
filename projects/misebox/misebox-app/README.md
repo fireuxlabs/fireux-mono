@@ -27,8 +27,11 @@ Account and Sign out. Signed-out visitors see the Account link.
 | `/` | Workspace landing with the authorized Kitchen list, sign-in and development creation |
 | `/account` | App and Ecosystem identity, explicit sign-in, User profile and App membership |
 | `/docs/components` | Development-only component Library |
-| `/docs/components/item` | Local KitchenItem model, Pill, Card and Detail study |
-| `/docs/components/menu` | Local Menu, MenuItem packet and selected Item study |
+| `/docs/components/item` | Shared FireUX Item model, Pill, Card and Detail |
+| `/docs/components/kitchen` | Kitchen example and link to its owned KitchenItem |
+| `/docs/components/kitchen/item` | Canonical KitchenItem and illustrative historical amount |
+| `/docs/components/menu` | Menu organization and link to MenuItem placements |
+| `/docs/components/menu/item` | MenuItem packets, placement prices and selected Detail |
 | `/workspace` | Selected Kitchen overview and switcher |
 | `/workspace/menus` | Selected Kitchen menus |
 | `/workspace/items` | Selected Kitchen items |
@@ -72,8 +75,10 @@ Core’s `ItemDetail` presents it. The Workspace detail uses `KitchenItemEdit`
 for name, description, classification and basic price edits on the development
 emulator. A price change uses the Item's saved currency.
 
-The development-only [Item study](app/pages/docs/components/item.vue) and
-[Menu price study](app/pages/docs/components/menu.vue) share a fixture for one
+The development-only [Item reference](app/pages/docs/components/item.vue)
+documents the generic Core model and presentation. The
+[KitchenItem study](app/pages/docs/components/kitchen/item.vue) and the
+[MenuItem study](app/pages/docs/components/menu/item.vue) share a fixture for one
 unpriced Tortilla de Patata KitchenItem. The Lunch Menu placement supplies
 CHF 12 and the Evening Menu placement supplies CHF 16. Each placement's
 selling price is used in the listing and in Detail after selection. The
@@ -82,7 +87,7 @@ belong to the Kitchen context, while Core Item retains generic optional price
 support. Customer detail acquisition will need its own access boundary and
 must retain the selected MenuItem's selling price.
 
-The Item study shows **Previously recorded price** with a separate illustrative
+The KitchenItem study shows **Previously recorded price** with a separate illustrative
 amount for product review. The treatment of stored historical amounts in the
 Workspace remains a product decision.
 

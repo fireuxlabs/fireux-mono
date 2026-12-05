@@ -1,22 +1,18 @@
-<!-- projects/misebox/misebox-app/app/pages/docs/components/menu.vue -->
+<!-- projects/misebox/misebox-app/app/pages/docs/components/menu/item.vue -->
 <template>
   <UPage>
     <UPageHeader
-      title="KitchenItem and Menu prices"
-      description="One KitchenItem, two Menu placements. Illustrative data."
+      title="MenuItem"
+      description="Each MenuItem references a KitchenItem and carries the selling price for its Menu."
     >
       <template #links>
-        <UButton to="/docs/components/item" label="Item study" color="neutral" variant="outline" />
+        <UButton to="/docs/components/menu" label="Menu" color="neutral" variant="outline" />
+        <UButton to="/docs/components/kitchen/item" label="Referenced KitchenItem" color="neutral" variant="outline" />
       </template>
     </UPageHeader>
 
     <UPageBody>
       <UPageGrid>
-        <UPageCard as="section" aria-label="Canonical KitchenItem" title="KitchenItem" description="Canonical Record">
-          <ItemPill :item="tortillaStudy.item" />
-          <p>Food · No selling price</p>
-        </UPageCard>
-
         <MenuItemStudyCollection
           v-for="menu in menuPriceStudy"
           :key="menu.id"
@@ -47,11 +43,11 @@
 
 <script setup lang="ts">
 import type { MenuItem } from 'fireux-kitchens/models/menu'
-import { menuPriceStudy, menuStudyCurrency, tortillaStudy } from '../../../dev/itemStudy'
-import MenuItemStudyCollection from '../../../dev/MenuItemStudyCollection.vue'
+import { menuPriceStudy, menuStudyCurrency, tortillaStudy } from '../../../../dev/itemStudy'
+import MenuItemStudyCollection from '../../../../dev/MenuItemStudyCollection.vue'
 
 definePageMeta({ layout: 'docs' })
-useHead({ title: 'KitchenItem and Menu prices · Misebox Components' })
+useHead({ title: 'MenuItem · Misebox Components' })
 
 const open = ref(false)
 const selected = shallowRef<{ menuName: string; placement: MenuItem }>()
