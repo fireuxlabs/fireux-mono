@@ -12,19 +12,13 @@
     </UPageHeader>
 
     <UPageBody>
-      <DocsSection title="Usage">
+      <DocsSection title="Detail">
         <DocsExample :code="detailUsage">
           <ItemDetail :item="item" />
         </DocsExample>
       </DocsSection>
 
-      <DocsSection title="Model">
-        <p>Misebox supplies Food as the category in this presentation example. The KitchenItem page documents the record owned by a Kitchen.</p>
-        <p>The shared Item contract supports an optional price. The consuming context supplies the currency.</p>
-        <DocsCode :code="model" />
-      </DocsSection>
-
-      <DocsSection title="Variations">
+      <DocsSection title="Pill and Card">
         <UPageGrid>
           <DocsExample title="Pill">
             <ItemPill :item="item" />
@@ -33,9 +27,12 @@
             <ItemCard :item="item" />
           </DocsExample>
         </UPageGrid>
-        <DocsExample title="Detail without an image">
-          <ItemDetail :item="{ ...item, image: '' }" />
-        </DocsExample>
+      </DocsSection>
+
+      <DocsSection title="Model">
+        <p>Misebox supplies Food as the category in this presentation example. The KitchenItem page documents the record owned by a Kitchen.</p>
+        <p>The shared Item contract supports an optional price. The consuming context supplies the currency.</p>
+        <DocsCode :code="model" />
       </DocsSection>
 
       <DocsSection title="ItemDetail API">
