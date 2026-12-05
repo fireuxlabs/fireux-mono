@@ -110,7 +110,7 @@ points in their native locations. See the [runtime ownership map](../../../docs/
 
 | Runtime | Ownership and discovery |
 | --- | --- |
-| `app/` | Vue presentation and acquisition. The layer registers `App/`, `Ecosystem/`, `Item/` and `User/` directories where they need discovery. Shared components and composables retain native locations. |
+| `app/` | Vue presentation and acquisition. The layer registers `App/`, `AppUser/`, `Ecosystem/`, `Item/` and `User/` directories where they need discovery. Shared components and composables retain native locations. |
 | `server/` | Group code by entity and use filenames to identify responsibility. `<entity>.model.ts` defines persisted data, `read.ts` acquires, validates and projects it, and `create.ts` owns entity creation where supported. Nitro discovers HTTP handlers in `api/`. Shared server infrastructure lives in `utils/`. |
 | `shared/` | Group runtime-neutral contracts under their entity and import them explicitly. Examples are the Item model and User creation consent. |
 
@@ -219,11 +219,18 @@ private consent together.
 [UserCreate](app/User/components/Create.vue) after confirmed absence, when
 the development provisioning target permits creation and the App supplies
 the Terms and Privacy URLs. The form owns its inputs, displays consent, and
-reports validation and request feedback. [AppUserDetail](app/components/AppUser/Detail.vue)
-offers [AppUserCreate](app/components/AppUser/Create.vue) after a confirmed
-missing membership. The Join button posts without a body and Detail displays
-the returned membership. The existing join operation enforces the User profile
-prerequisite.
+reports validation and request feedback.
+
+[`useAppUser()`](app/AppUser/composables/useAppUser.ts) owns self-read and
+explicit joining for the signed-in account and configured App. It cancels
+pending joins on account or view changes and reconciles the matching result
+into the shared client-only read. [AppUserDetail](app/AppUser/components/Detail.vue)
+offers [AppUserCreate](app/AppUser/components/Create.vue) after confirmed
+absence when the development target permits joining. The command supplies
+no role or subscription. The [join transaction](server/app-user/create.ts)
+requires a User profile before creating a new membership with role `user`
+and subscription `free`. Rejoining returns the existing membership.
+Role and subscription remain separate server-controlled fields.
 
 Each protected read reports a stable reason and creation availability in its
 missing-entity response. The server reports availability for the development

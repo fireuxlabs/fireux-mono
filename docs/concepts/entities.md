@@ -204,10 +204,11 @@ same membership decision as their list.
 
 ### Subscription naming migration
 
-`readAppUserSubscription` in Core's AppUser `utils/validation.ts` reads legacy `premium` as `pro`.
-New subscription commands and App capacity configuration use `pro`. Unknown
-subscription values grant no membership authority. The authored membership
-Rules accept both names for the migration period.
+The [native Core AppUser reader](../../packages/core/fireux-core/server/app-user/read.ts)
+accepts `free`, `pro`, and `business`. An unknown value fails validation.
+The historical dual-name reader and Rules accepted `premium` during a
+planned migration. Investigate stored legacy values separately before any
+authorized migration.
 
 Roll out the dual-name Rules and readers before releasing canonical `pro`
 writers. For each authorized App database, capture exact preimages and document

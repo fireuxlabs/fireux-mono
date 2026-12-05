@@ -21,8 +21,8 @@ consumed primitive AppUser Create/Update/Delete API.
 Authentication bootstrap and other cross-record workflows keep explicit names
 and must not be presented as User CRUD.
 
-AppUser is authoritative in the owning App database. Its trusted mutation
-finishes that transaction first, then idempotently reconciles the minimal
+AppUser is authoritative in the owning App database. The historical
+cross-database command finished that transaction first, then reconciled the minimal
 `users/{userId}/apps/{appId}` locator in the identity database. Firestore cannot
 make the two databases atomic; a retry repairs the locator, which never grants
 membership or replaces an AppUser authorization check. The historical locator
@@ -240,6 +240,10 @@ calls the named provisioning route after explicit consent. The
 [User transaction](../../packages/core/fireux-core/server/user/create.ts)
 owns validation, handle uniqueness, and atomic storage of the profile,
 reservation, and private consent.
+The native [AppUser entry point](../../packages/core/fireux-core/app/AppUser/composables/useAppUser.ts)
+calls the named join route. The [AppUser transaction](../../packages/core/fireux-core/server/app-user/create.ts)
+uses the configured App and verified caller and controls the initial
+membership fields.
 Misebox's opt-in emulator path uses [canonical Item VueFire bindings](../../packages/extensions/fireux-kitchens/app/Kitchen/records/Item/composables/)
 and retains [trusted Item operations](../../packages/extensions/fireux-kitchens/server/kitchen/records/item/).
 It does not establish production Rules parity. The

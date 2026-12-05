@@ -45,7 +45,14 @@ duplicate-handle feedback, sign-out, and switching accounts. Record checks
 confirmed the handle reservation and private consent, and that the rejected
 duplicate created neither a profile nor consent. A delayed-response check
 confirmed that sign-out canceled the browser request after Nitro committed
-and left the signed-out view clear. AppUser is next.
+and left the signed-out view clear.
+
+**Phase 3D completes the foundational Entity spine with [AppUser self-read and join](../../packages/core/fireux-core/README.md#auth-user-and-appuser).**
+FireUX emulator checks covered the User prerequisite, join, existing
+membership acquisition, account switching, and cancellation of a delayed
+join response on sign-out. Nitro ignored caller-supplied App, UID, role, and
+subscription fields. The native reader rejected a legacy subscription value.
+Project and ProjectWorkspace are next.
 
 ### Historical context
 

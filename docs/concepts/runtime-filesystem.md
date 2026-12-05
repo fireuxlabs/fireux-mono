@@ -39,8 +39,9 @@ route handlers.
   is the first native Entity reference. It keeps the persisted model and
   trusted operations in `server/app/`, HTTP entry points in `server/api/app/`,
   and the composable and presentations in `app/App/`.
-  [Ecosystem](../../packages/core/fireux-core/app/Ecosystem/) and
-  [User](../../packages/core/fireux-core/app/User/) also group Vue code by owner.
+  [Ecosystem](../../packages/core/fireux-core/app/Ecosystem/),
+  [User](../../packages/core/fireux-core/app/User/), and
+  [AppUser](../../packages/core/fireux-core/app/AppUser/) also group Vue code by owner.
 - [Project](../../packages/extensions/fireux-projects/layer/app/Project/) and
   [Product](../../packages/extensions/fireux-products/app/Product/) use the
   same owner-first placement in their native layers.
@@ -72,8 +73,7 @@ an embedded shape. See [Entity classification](entities.md).
 domain ownership. Its structural layout lives in the Workspace layer.
 Entity selection, record readers and commands stay with their domain owners.
 
-AppUser's classification and the Service/Offering boundary remain open.
-Keep their current placement until ownership is settled. An App may organize
+The Service/Offering boundary remains open. An App may organize
 its own feature components under an entity while keeping reusable domain
 contracts and authority in the owning package.
 
