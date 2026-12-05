@@ -15,7 +15,7 @@
       />
       <template #footer>
         <div class="workspace-sidebar-footer">
-          <KitchenSwitcher v-if="!directKitchen" />
+          <KitchenSwitcher v-if="!directKitchen" :kitchen="kitchen" />
           <WorkspaceUserMenu />
         </div>
       </template>
@@ -42,7 +42,8 @@ import KitchenSwitcher from '~/Kitchen/components/Switcher.vue'
 const route = useRoute()
 const inWorkspace = computed(() => route.path !== '/')
 const directKitchen = computed(() => route.meta.kitchenFromRoute === true)
-const { data: kitchen, error, pending } = useKitchen()
+const id = useWorkspaceKitchenId(useRouter().currentRoute.value)
+const { kitchen: { data: kitchen, error, pending } } = useKitchenWorkspace(id)
 const navigation = computed(() => {
   const base = directKitchen.value && kitchen.value
     ? `/kitchens/${encodeURIComponent(kitchen.value.id)}`

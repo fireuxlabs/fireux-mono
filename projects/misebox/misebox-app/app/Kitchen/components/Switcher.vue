@@ -16,8 +16,8 @@
 import type { DropdownMenuItem } from '@nuxt/ui'
 
 const selection = useKitchenSelection()
-const { data: kitchen } = useKitchen()
-const { data: kitchens } = useAuthRead('/api/kitchen/collection')
+defineProps<{ kitchen?: { name: string } | null }>()
+const { data: kitchens } = useKitchen()
 
 const items = computed<DropdownMenuItem[]>(() => {
   const selected = selection.value

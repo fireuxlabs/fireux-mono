@@ -14,7 +14,8 @@ Workspace page renders its detail or collection directly into the Dashboard
 panel. The selected and direct Kitchen routes use the same native layout and
 sidebar. Collections use the selected Kitchen in `/workspace` and the URL's
 Kitchen on direct Kitchen routes. Items are under Menus.
-The App layout shares the authorized `useKitchen()` record with Kitchen Detail.
+The App layout uses `useKitchenWorkspace(id)` and shares the authorized
+`useKitchen({ id })` record with Kitchen Detail.
 The layout and pages are keyed by account and Kitchen. The Kitchen switcher uses
 the authorized collection for its choices and sits above the User menu in the
 native sidebar footer. The menu uses the existing Auth session and offers
@@ -65,7 +66,8 @@ records the agreed product hierarchy and how it was reconciled with discovery.
 ## Item presentation
 
 `KitchenItemCollection` switches between Pill and Card using the same rows.
-`KitchenItemDetail` uses `useKitchenItem()` for authorized acquisition.
+The Item pages acquire records through `useKitchenWorkspace(id).capabilities.items`.
+They pass acquired data and the authorized update command to the Item components.
 Core’s `ItemDetail` presents it. The development-only component study uses a
 local Margherita fixture with a CHF price. The Workspace detail uses
 `KitchenItemEdit` for name, description, classification and basic price edits
@@ -116,6 +118,7 @@ dev command. Runtime values can also come from the App's local `.env`.
 FIRESTORE_EMULATOR_HOST=127.0.0.1:21751 \
 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:21755 \
 NUXT_FIREBASE_PROJECT_ID=demo-misebox \
+NUXT_FIREBASE_EMULATOR_PROJECT_ID=demo-misebox \
 NUXT_FIREBASE_DATABASE_ID=user-provisioning \
 NUXT_PUBLIC_KITCHEN_ITEM_EMULATOR_DATABASE=user-provisioning \
 NUXT_PUBLIC_FIREBASE_AUTH_API_KEY=demo-key \

@@ -64,7 +64,25 @@ emulators covered creation and collection reconciliation, Workspace
 navigation, active and inactive linked Ecosystems, deep reload, remembered
 selection, sign-out and account switching. Nitro checks covered verified
 ownership, the User prerequisite, protected projections, and non-owner
-denial even with an App admin role. The Kitchen Workspace reference is next.
+denial even with an App admin role. Desktop interaction remains unverified.
+
+**Phase 4B establishes the [Kitchen Workspace reference](../concepts/workspace.md#native-kitchen-reference).**
+`useKitchen()` owns Kitchen collection and creation. `useKitchen({ id })`
+owns exact Detail, update and lazy Items operations. `useKitchenWorkspace(id)`
+reuses the same Items capability. Misebox supplies the route IDs and preserves
+account-scoped remembered selection. Item code remains under Kitchen's
+Record spine.
+
+Misebox and native Bären passed Nuxt typechecking. Disposable emulator
+checks covered Kitchen and Item authority, the User prerequisite, Bären
+designation, and retained Menu and Service reads. Misebox browser checks
+covered create-and-open, Kitchen update, remembered selection, Item editing
+and direct reload. A delayed save confirmed VueFire updates the open Item
+collection and sign-out clears protected views while the response is pending.
+A second account could not reopen the first account's Kitchen. With VueFire
+off, the protected Nitro browser flow refreshed Item Detail and collection
+after editing. Browser verification covered narrow Workspace navigation.
+The next roadmap phase is Misebox product development.
 
 ### Historical context
 

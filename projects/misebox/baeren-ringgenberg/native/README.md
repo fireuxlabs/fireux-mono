@@ -11,7 +11,8 @@ Auth emulator environment described in the
 [Core README](../../../../packages/core/fireux-core/README.md).
 The landing page shows the Bären App, Misebox Ecosystem and shared account
 experience. The Kitchen collection opens the selected Kitchen in the shared
-named `workspace` layout, which follows the Nuxt UI Dashboard pattern.
+named `workspace` layout. The layout uses `useKitchenWorkspace(id)` for
+the exact Kitchen heading under the existing designated read scope.
 
 The trusted App ID is `baeren-ringgenberg`. The designated Kitchen is
 `ChIJE-GP3-Kjj0cRzAv0WviwcsY`, recorded in the

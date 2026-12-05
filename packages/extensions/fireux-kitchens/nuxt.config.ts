@@ -6,7 +6,7 @@ export default defineNuxtConfig({
     { path: 'Menu/components', prefix: 'KitchenMenu' },
   ],
   imports: {
-    dirs: ['Kitchen/composables', 'Kitchen/records/Item/composables'],
+    dirs: ['Kitchen/composables'],
   },
   runtimeConfig: {
     public: { kitchenItemEmulatorDatabase: '' },

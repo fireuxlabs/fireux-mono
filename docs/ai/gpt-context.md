@@ -15,6 +15,8 @@ Use the [FireUX spine](../concepts/fireux.md#active-spine) and
 supplies the runtime boundaries and discovery entry points. Entity and record
 owners determine placement within those boundaries. Check the owning layer
 and the consuming App's generated Nuxt declarations after changing discovery.
+Use the owning Entity's lazy capability when it exposes Record operations,
+as in the [Kitchen reference](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer).
 The runtime map links the current reference families and calls out ownership
 decisions that are still open.
 

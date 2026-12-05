@@ -217,15 +217,17 @@ They share mechanics where their domain responsibilities match.
 | Create and Edit | Invoke the entity command and use its established reconciliation |
 
 Selection carries identity. Remember it when the experience needs to, with
-account isolation. Existing helpers such as `useKitchenSelection()` and
-`useKitchenId()` describe today's implementation. The rebuild does not
-require a selection or identity composable for every entity.
+account isolation. Misebox remembers Kitchen selection with
+`useKitchenSelection()` and supplies explicit IDs to the Entity. Add a
+selection helper when the consuming experience needs remembered identity.
 
-An owned record uses the narrowest applicable owner context. KitchenItem
-owns its scoped operations and reuses Core Item fields. Core Item is a
-shared contract with no independent persistence. Workspace capabilities
-delegate CRUD to the relevant entity and can also own tools, configuration
-or workflows. See the [scoped Workspace instructions](../../packages/extensions/fireux-workspace/AGENTS.md).
+An Entity can expose owned Record operations as lazy capabilities without a
+standalone public Record composable. Kitchen exposes Items through
+`useKitchen({ id }).capabilities.items`. Its Workspace reuses that capability.
+Implementation stays under the owning Entity's Record spine. KitchenItem
+reuses Core Item fields. Core Item is a shared contract with no independent
+persistence. Workspace capabilities can also compose tools, configuration
+and workflows. See the [scoped Workspace instructions](../../packages/extensions/fireux-workspace/AGENTS.md).
 
 Keep composition direct. Each additional prop, slot, watcher, computed value,
 wrapper, stylesheet or fallback needs a demonstrated responsibility. Prefer

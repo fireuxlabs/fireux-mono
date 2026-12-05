@@ -83,6 +83,16 @@ exact Project, and `useProject()` owns Collection and creation.
 `useProjectWorkspace(id)` consumes that read and provides the linked
 Ecosystems capability. FireUX composes the shared frame and its own routes.
 
+## Native Kitchen reference
+
+[Kitchen](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer)
+owns collection, detail, creation and update. Its exact read exposes
+`capabilities.items` for Kitchen-owned Records. `useKitchenWorkspace(id)`
+reuses those Item operations. Collection and Detail invoke their respective
+acquisition methods in the consuming page's setup. The layout acquires Kitchen
+Detail without opening Item listeners. Misebox owns route IDs, remembered
+selection and navigation.
+
 ## Routing and access
 
 A Workspace can consume the entity's CRUD through `useEntityWorkspace()`

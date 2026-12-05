@@ -14,15 +14,20 @@
       </li>
     </ul>
     <slot name="inspection" :response="data" />
-    <KitchenCreate v-if="creationEnabled && (!openKitchen || kitchens)" :key="user.uid" @created="addKitchen" />
+    <KitchenCreate
+      v-if="creationEnabled && (!openKitchen || kitchens)"
+      :key="user.uid"
+      :create="create"
+      :submitting="creating"
+      @created="openKitchen?.($event)"
+      @vue:before-unmount="cancelCreation"
+    />
   </section>
   <UButton v-else-if="ready && signInTo" :to="signInTo" label="Sign in" />
 </template>
 
 <script setup lang="ts">
-import type { InternalApi } from 'nitropack/types'
-
-const props = withDefaults(defineProps<{
+withDefaults(defineProps<{
   creationEnabled: boolean
   showHeading?: boolean
   openKitchen?: (id: string) => void
@@ -30,27 +35,11 @@ const props = withDefaults(defineProps<{
 }>(), {
   showHeading: true,
 })
-type CreatedKitchen = InternalApi['/api/kitchen/create']['post']
-
 const session = useAuth()
 const ready = computed(() => session?.ready.value)
 const user = computed(() => ready.value ? session?.user.value : null)
-const { data } = useAuthRead('/api/kitchen/collection')
-const created = shallowRef<CreatedKitchen[]>([])
-const kitchens = computed(() => {
-  if (!data.value && !created.value.length) return
-  const byId = new Map(data.value?.map(kitchen => [kitchen.id, kitchen]))
-  for (const kitchen of created.value) byId.set(kitchen.id, kitchen)
-  return Array.from(byId.values()).sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id))
-})
-
-watch(user, () => { created.value = [] }, { flush: 'sync' })
-
-function addKitchen(kitchen: CreatedKitchen) {
-  if (props.openKitchen) {
-    props.openKitchen(kitchen.id)
-    return
-  }
-  created.value = [...created.value, kitchen]
-}
+const { data, create, creating, cancelCreation } = useKitchen()
+const kitchens = computed(() => data.value?.toSorted((a, b) =>
+  a.name.localeCompare(b.name) || a.id.localeCompare(b.id),
+))
 </script>

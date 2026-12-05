@@ -14,9 +14,8 @@ terminology and the current customer/staff boundary.
 
 ## Native Kitchen and its records
 
-This section describes the implemented readers and commands. The
-[Kitchen instructions](AGENTS.md) define the approved entity and capability
-boundaries for the later Workspace phase.
+The [Kitchen instructions](AGENTS.md) define the Entity and capability
+boundaries for the native Workspace.
 
 The [Kitchen contract](server/kitchen/kitchen.model.ts) uses a generated
 Firestore document ID for new Kitchens. The document path supplies the domain
@@ -68,10 +67,13 @@ development emulator with the owned scope. Local read-only Misebox inspection
 uses the existing account-scoped Kitchen IDs and the same authorization for
 Overview, Items, Menus and Services. The historical binding is isolated in
 [the Misebox inspection reader](server/kitchen/misebox-inspection.ts).
-The [Kitchen composables](app/Kitchen/composables/useKitchen.ts) establish
-Kitchen identity. The protected Kitchen Item
-[collection](app/Kitchen/records/Item/composables/useKitchenItems.ts) and
-[detail](app/Kitchen/records/Item/composables/useKitchenItem.ts) readers use that identity.
+[`useKitchen()`](app/Kitchen/composables/useKitchen.ts) acquires the
+authorized collection and owns its create command. `useKitchen({ id })`
+acquires the exact Kitchen, owns its update command and exposes
+`capabilities.items`. [`useKitchenWorkspace(id)`](app/Kitchen/composables/useKitchenWorkspace.ts)
+reuses that contract. Its [Items capability](app/Kitchen/records/Item/kitchenItemCapability.ts)
+starts acquisition only when a consuming screen calls `collection()` or
+`detail(itemId)`. The exact Item operation returns the existing update command.
 The native Menu routes render
 [KitchenMenuCollection](app/Menu/components/Collection.vue).
 Use the
@@ -101,10 +103,10 @@ Basic writes leave stored choices untouched. To edit pricing, supply both
 `price` and `currency_code` directly or set both to `null` to clear pricing.
 Pricing edits require a record without saved choices or invalid pricing.
 [KitchenItemEdit](app/Kitchen/records/Item/components/Edit.vue) saves name,
-description, classification and basic price through
-[useKitchenItem](app/Kitchen/records/Item/composables/useKitchenItem.ts) on the
-development emulator. A price change uses the Item's saved currency. Clearing
-the price clears both fields. In the explicitly enabled Misebox provisioning
+description, classification and basic price through the update command
+returned by the Kitchen-owned Items capability on the development emulator.
+A price change uses the Item's saved currency. Clearing the price clears both
+fields. In the explicitly enabled Misebox provisioning
 emulator, VueFire listens to the canonical Item document and collection. The
 existing Nitro transaction writes the change and the listeners receive it. The
 Nitro read path still refreshes Detail and invalidates Collection after saving.

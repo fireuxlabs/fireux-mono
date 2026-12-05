@@ -3,9 +3,11 @@
   <KitchenEdit
     v-if="data?.editingAvailable && editing"
     :kitchen="data"
-    :editing-available="data.editingAvailable"
-    @saved="applyChanges"
+    :update="update"
+    :saving="updating"
+    @saved="editing = false"
     @cancel="editing = false"
+    @vue:before-unmount="cancelUpdate"
   />
   <KitchenDetailCard v-else-if="data" :kitchen="data">
     <template v-if="data.editingAvailable" #actions>
@@ -15,20 +17,11 @@
 </template>
 
 <script setup lang="ts">
-import type { InternalApi } from 'nitropack/types'
-
-type KitchenChanges = InternalApi['/api/kitchen/:id/update']['patch']
-
 const props = defineProps<{ id?: string }>()
-const { data } = useKitchen(props.id)
+const { data, update, updating, cancelUpdate } = useKitchen({ id: props.id })
 const editing = ref(false)
 
 watch(() => data.value?.id, () => {
   editing.value = false
 }, { flush: 'sync' })
-
-function applyChanges(changes: KitchenChanges) {
-  if (data.value) data.value = { ...data.value, ...changes }
-  editing.value = false
-}
 </script>

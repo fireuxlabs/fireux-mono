@@ -16,5 +16,6 @@
 </template>
 
 <script setup lang="ts">
-const { data: services } = useKitchenServices()
+const props = defineProps<{ id?: string }>()
+const { data: services } = useKitchenServices(props.id)
 </script>

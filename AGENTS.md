@@ -34,8 +34,9 @@ security and explicitly retained workflows.
   compose capabilities. Selection carries identity. Reuse native reactivity
   and keep one authoritative acquired record per authorization scope.
 - Scope Workspace functionality by capability. A capability may manage
-  records, configuration, tools or workflows. Delegate child record
-  operations to their entity owner. Project is the simple reference and
+  records, configuration, tools or workflows. An Entity can expose its owned
+  Records through lazy capabilities. Workspace reuses those operations, and
+  Record code stays under the owning Entity. Project is the simple reference and
   Kitchen is the richer one. Follow the scoped
   [Workspace](packages/extensions/fireux-workspace/AGENTS.md) and
   [Kitchen](packages/extensions/fireux-kitchens/AGENTS.md) instructions.

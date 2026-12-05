@@ -17,9 +17,10 @@ Bären own their native layout entries. Each composes its sidebar and the shared
 
 [Workspace instructions](AGENTS.md) describe the `useEntityWorkspace()`
 boundary. [Project](../fireux-projects/README.md#project-workspace-reference)
-is the first implementation. Its Workspace composable uses the Project Entity
-read and exposes the linked Ecosystems capability. This package owns the
-shared frame.
+is the linked-Entity reference. Its Workspace composable uses the Project read
+and exposes linked Ecosystems. [Kitchen](../fireux-kitchens/README.md#native-kitchen-layer)
+is the owned-Record reference. Its Workspace reuses the Items capability
+provided by the Kitchen Entity. This package owns the shared frame.
 
 ## Historical runtime
 

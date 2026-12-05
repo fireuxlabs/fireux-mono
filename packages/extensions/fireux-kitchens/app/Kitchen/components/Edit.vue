@@ -24,22 +24,20 @@
       <p v-if="error" role="alert">{{ error }}</p>
       <UFieldGroup>
         <UButton type="button" label="Cancel" color="neutral" variant="ghost" @click="emit('cancel')" />
-        <UButton type="submit" label="Save changes" :disabled="!editingAvailable || !dirty" :loading="saving" />
+        <UButton type="submit" label="Save changes" :disabled="!dirty" :loading="saving" />
       </UFieldGroup>
     </UForm>
   </UCard>
 </template>
 
 <script setup lang="ts">
-import type { InternalApi } from 'nitropack/types'
-
-type KitchenChanges = InternalApi['/api/kitchen/:id/update']['patch']
+import type { KitchenChanges } from '../composables/useKitchen'
 const props = defineProps<{
   kitchen: { id: string; name: string; description: string; slug?: string; currency?: string; visible?: boolean }
-  editingAvailable: boolean
+  update: (changes: KitchenChanges) => Promise<boolean>
+  saving: boolean
 }>()
-const emit = defineEmits<{ saved: [changes: KitchenChanges]; cancel: [] }>()
-const session = useAuth()
+const emit = defineEmits<{ saved: []; cancel: [] }>()
 const initial = {
   name: props.kitchen.name,
   description: props.kitchen.description,
@@ -61,42 +59,18 @@ const changes = computed(() => ({
   ...(form.visibility !== initial.visibility && form.visibility !== 'unset' && { visible: form.visibility === 'visible' }),
 }))
 const dirty = computed(() => Object.keys(changes.value).length > 0)
-const saving = ref(false)
 const error = ref('')
-let request: AbortController | undefined
-
-watch(() => session?.user.value, () => request?.abort(), { flush: 'sync' })
-onScopeDispose(() => request?.abort())
 
 async function save() {
-  const user = session?.user.value
-  if (!props.editingAvailable || !session?.ready.value || !user || saving.value || !dirty.value) return
+  if (!dirty.value || props.saving) return
 
-  const controller = new AbortController()
-  const { signal } = controller
-  request = controller
-  const body = changes.value
-  saving.value = true
   error.value = ''
   try {
-    const token = await user.getIdToken()
-    if (signal.aborted) return
-    const result = await $fetch(`/api/kitchen/${encodeURIComponent(props.kitchen.id)}/update`, {
-      method: 'PATCH',
-      headers: { Authorization: `Bearer ${token}` },
-      body,
-      retry: 0,
-      signal,
-    })
-    if (!signal.aborted) emit('saved', result)
+    if (await props.update(changes.value)) emit('saved')
   } catch (cause) {
-    if (!signal.aborted) {
-      const response = cause as { statusCode?: number; statusMessage?: string }
-      error.value = ([400, 409].includes(response.statusCode ?? 0) && response.statusMessage)
-        || 'Could not save Kitchen changes.'
-    }
-  } finally {
-    if (!signal.aborted) saving.value = false
+    const response = cause as { statusCode?: number; statusMessage?: string }
+    error.value = ([400, 409].includes(response.statusCode ?? 0) && response.statusMessage)
+      || 'Could not save Kitchen changes.'
   }
 }
 </script>

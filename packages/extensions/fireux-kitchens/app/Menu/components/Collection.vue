@@ -15,7 +15,8 @@
 </template>
 
 <script setup lang="ts">
-const { data: menus } = useKitchenMenus()
+const props = defineProps<{ id?: string }>()
+const { data: menus } = useKitchenMenus(props.id)
 
 const formats = { document: 'Document menu', interactive: 'Interactive menu' }
 const statuses = { draft: 'Draft', published: 'Published', archived: 'Archived' }
