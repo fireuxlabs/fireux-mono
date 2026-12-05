@@ -64,7 +64,9 @@ emulators covered creation and collection reconciliation, Workspace
 navigation, active and inactive linked Ecosystems, deep reload, remembered
 selection, sign-out and account switching. Nitro checks covered verified
 ownership, the User prerequisite, protected projections, and non-owner
-denial even with an App admin role. Desktop interaction remains unverified.
+denial even with an App admin role. At a measured 1440 × 900 app viewport,
+the desktop sidebar opened Overview and Ecosystems. Project creation and
+Resume passed, and the linked collection showed active and inactive records.
 
 **Phase 4B establishes the [Kitchen Workspace reference](../concepts/workspace.md#native-kitchen-reference).**
 `useKitchen()` owns Kitchen collection and creation. `useKitchen({ id })`
@@ -81,8 +83,11 @@ and direct reload. A delayed save confirmed VueFire updates the open Item
 collection and sign-out clears protected views while the response is pending.
 A second account could not reopen the first account's Kitchen. With VueFire
 off, the protected Nitro browser flow refreshed Item Detail and collection
-after editing. Browser verification covered narrow Workspace navigation.
-The next roadmap phase is Misebox product development.
+after editing. Browser verification covered narrow Workspace navigation and
+a measured 1440 × 900 app viewport. The desktop sidebar opened Overview,
+Menus, Items and Services. Card keyboard navigation, Item editing, unpriced
+Detail, and switching to another Kitchen passed with disposable data.
+The next roadmap phase starts with the Misebox Items product review.
 
 ### Historical context
 
