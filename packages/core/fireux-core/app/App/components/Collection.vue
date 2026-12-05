@@ -32,36 +32,9 @@
 
 <script setup lang="ts">
 const { appId } = useRuntimeConfig().public.fireux
-const { data, status, error, refresh } = await useFetch('/api/app/collection', {
-  key: 'app-collection',
-  retry: 0,
-  onResponse: useDataSource('app-collection-source'),
-})
-const appended = shallowRef<NonNullable<typeof data.value>>()
-const page = computed(() => appended.value ?? data.value)
+const { read, loadMore, loadingMore, pageError } = useApp({ collection: true })
+const { data: page, status, error, refresh } = await read
 const apps = computed(() => page.value?.items.filter(app => app.id !== appId) ?? [])
-
-const loadingMore = ref(false)
-const pageError = ref(false)
-
-async function loadMore() {
-  const current = page.value
-  if (!current?.nextCursor || loadingMore.value) return
-
-  loadingMore.value = true
-  pageError.value = false
-  try {
-    const next = await $fetch('/api/app/collection', {
-      query: { cursor: current.nextCursor },
-      retry: 0,
-    })
-    appended.value = { ...next, items: [...current.items, ...next.items] }
-  } catch {
-    pageError.value = true
-  } finally {
-    loadingMore.value = false
-  }
-}
 </script>
 
 <style scoped>

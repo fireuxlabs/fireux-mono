@@ -35,9 +35,12 @@ route handlers.
 
 ## Native references
 
-- [Core App](../../packages/core/fireux-core/app/App/),
+- [Core App](../../packages/core/fireux-core/README.md#app-entity-reference)
+  is the first native Entity reference. It keeps the persisted model and
+  trusted operations in `server/app/`, HTTP entry points in `server/api/app/`,
+  and the composable and presentations in `app/App/`.
   [Ecosystem](../../packages/core/fireux-core/app/Ecosystem/) and
-  [User](../../packages/core/fireux-core/app/User/) group Vue code by owner.
+  [User](../../packages/core/fireux-core/app/User/) also group Vue code by owner.
 - [Project](../../packages/extensions/fireux-projects/layer/app/Project/) and
   [Product](../../packages/extensions/fireux-products/app/Product/) use the
   same owner-first placement in their native layers.

@@ -9,5 +9,5 @@
 </template>
 
 <script setup lang="ts">
-const { data, error, status, refresh } = await useAppDetail()
+const { data, error, status, refresh } = await useApp()
 </script>

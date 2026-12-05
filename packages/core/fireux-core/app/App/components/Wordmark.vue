@@ -13,7 +13,7 @@
 
 <script setup lang="ts">
 const { fallbackName } = defineProps<{ fallbackName?: string }>()
-const { data: app } = useAppDetail()
+const { data: app } = useApp()
 const colorMode = useColorMode()
 const failedWordmark = ref<string>()
 

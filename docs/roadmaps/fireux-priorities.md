@@ -19,10 +19,19 @@ passed a local production build with the documented emulator boundary.
 The fixture and Blank, FireUX, Misebox, and Bären Native passed Nuxt
 typechecks. Live browser access remains unverified.
 
-**Alpha 4's next decision is Phase 3 authorization.** [AGENTS.md](../../AGENTS.md)
-defines authority, the [FireUX Canon](../concepts/fireux.md) defines approved
-architecture, and the [December 5 walking-mode handoff](../handoffs/2026-12-05-alpha-4-walking-mode.md)
-records decisions and proposals to reconcile when their phases are authorized.
+**Phase 3A establishes App as the first native Entity reference.** Its
+[read contract](../../packages/core/fireux-core/README.md#app-entity-reference)
+covers the configured App, scoped selected Detail, and Collection. App
+writes await an agreed operator experience and authority. Ecosystem, User,
+and AppUser follow in that order. [AGENTS.md](../../AGENTS.md) defines
+authority and the [FireUX Canon](../concepts/fireux.md) defines architecture.
+The [December 5 walking-mode handoff](../handoffs/2026-12-05-alpha-4-walking-mode.md)
+records decisions and proposals for later scopes.
+
+Phase 3A verification covered SSR in Blank and Holzworm, the FireUX
+Workspace wordmark, and hydrated selection and pagination in a disposable
+consumer. Emulator route checks covered input validation, Ecosystem scope,
+and public projections. All six native Core consumers passed typechecking.
 
 ### Historical context
 
@@ -55,7 +64,6 @@ records decisions and proposals to reconcile when their phases are authorized.
    and [Menu and Orders boundary](../concepts/menu-ordering.md) preserve
    product scope. SEO stays deferred until marketing.
 
-Entity spine implementation requires separate developer authorization.
 The [Workspace handoff](../handoffs/2026-12-04-walking-to-working-entity-workspace.md)
 preserves the discussion and audit evidence that led to this sequence.
 

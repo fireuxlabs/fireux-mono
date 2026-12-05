@@ -12,10 +12,7 @@
 </template>
 
 <script setup lang="ts">
-const { data: app } = await useFetch('/api/app/detail', {
-  key: 'app-detail',
-  retry: 0,
-})
+const { data: app } = await useApp()
 
 const pageTitle = 'Lasergravur aus Holz in Bern'
 

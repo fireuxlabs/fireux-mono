@@ -149,16 +149,36 @@ supported currency codes.
 Extensions define their own Item kinds and own acquisition, storage,
 authorization and specialized terms. Currency belongs to the commercial context.
 
-App and Ecosystem documents have server-owned persistence models. Their
-Firestore document IDs supply their public identities. Both public reads
-serve active records and use explicit projections without audit stamps. App
-reads omit unusable optional text and select only permitted public links and
-media. Consume their typed responses through Nitro. The App Detail card declares its
-display props locally so it can also render independently supplied data.
-App Detail and AppWordmark share `useAppDetail()`. Ecosystem Detail uses
-`useFetch` directly. Both Detail components pass data to presentation cards. The
-`useDataSource` response hook captures the Firebase source for
-development inspection.
+### App Entity reference
+
+App is the first native Entity reference. Its first slice covers reads.
+Core owns the [stored model](server/app/app.model.ts), [trusted operations](server/app/read.ts),
+and App presentation. The consuming application owns routes, layouts, and
+composition. The Firestore document ID gives the App its identity. Nitro
+validates the deployment scope and projects active App records, including
+permitted public links and media.
+
+[`useApp()`](app/App/composables/useApp.ts) is the Vue entry point.
+
+| Call | Responsibility |
+| --- | --- |
+| `useApp()` | Acquire the configured App once per Nuxt SSR context. Detail, Wordmark, and the Holzworm landing layout reuse the hydrated result. |
+| `useApp({ id })` | Acquire one App within the configured Ecosystem. The ID can be reactive. Each selected ID has its own Nuxt data key. |
+| `useApp({ collection: true })` | Return the native Nuxt read and the next-page action for all active Apps within scope, including the running App when in scope. |
+
+`AppDetail` handles acquisition states and renders the prop-driven
+`AppDetailCard`. `AppWordmark` renders branding. The existing `AppCollection`
+component presents **Other apps in this ecosystem** and excludes the running
+App in that view. Core retains the [Nitro routes](server/api/app/), the
+development data-source diagnostics, and the current Firebase target gate.
+App writes require an agreed operator experience and authority.
+
+### Ecosystem and account
+
+Ecosystem retains its server-owned persistence model. Its public read
+projects the configured active record and derives its identity from the
+Firestore document ID. Ecosystem Detail uses `useFetch` and passes its data
+to the Detail card.
 
 An App can call `provideAuth` in a common parent and render
 `AuthDetail`, `UserDetail` and `AppUserDetail` as siblings. Core owns browser
