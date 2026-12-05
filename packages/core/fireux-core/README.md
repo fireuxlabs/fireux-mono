@@ -186,7 +186,7 @@ The [protected Project collection](../../extensions/fireux-projects/README.md)
 checks Project ownership and includes active and inactive linked Ecosystems.
 It shares Core's [Ecosystem projection](server/ecosystem/to-response.ts).
 
-### Account
+### Auth, User and AppUser
 
 An App can call `provideAuth` in a common parent and render
 `AuthDetail`, `UserDetail` and `AppUserDetail` as siblings. Core owns browser
@@ -207,11 +207,19 @@ profile and membership documents without audit stamps. User provisioning
 still records consent versions and server timestamps in a private document.
 The required versions are shared with the browser.
 
-[UserDetail](app/User/components/Detail.vue) uses the confirmed missing-profile
-result to show [UserCreate](app/User/components/Create.vue) in the development
-provisioning emulator when the App supplies Terms and Privacy URLs. The form
-posts explicitly to Nitro and emits the created profile. Detail displays that
-result using its existing card. [AppUserDetail](app/components/AppUser/Detail.vue)
+[`useUser()`](app/User/composables/useUser.ts) owns authenticated self-read
+and explicit profile creation. It uses the root Auth session and shares the
+client-only profile read through Nuxt. It cancels pending creation on an
+account or view change and reconciles the confirmed same-account result into
+the shared read. The [provisioning transaction](server/user/create.ts)
+validates the input and writes the profile, unique handle reservation, and
+private consent together.
+
+[UserDetail](app/User/components/Detail.vue) shows
+[UserCreate](app/User/components/Create.vue) after confirmed absence, when
+the development provisioning target permits creation and the App supplies
+the Terms and Privacy URLs. The form owns its inputs, displays consent, and
+reports validation and request feedback. [AppUserDetail](app/components/AppUser/Detail.vue)
 offers [AppUserCreate](app/components/AppUser/Create.vue) after a confirmed
 missing membership. The Join button posts without a body and Detail displays
 the returned membership. The existing join operation enforces the User profile

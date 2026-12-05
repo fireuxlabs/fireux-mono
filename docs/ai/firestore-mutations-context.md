@@ -235,6 +235,11 @@ records. Public meal-deal projection remains read-only.
 The current native Core starts at its package-root `nuxt.config.ts`. For the
 native server trust boundary, see
 [`require-firebase-user.ts`](../../packages/core/fireux-core/server/utils/require-firebase-user.ts).
+The native [User entry point](../../packages/core/fireux-core/app/User/composables/useUser.ts)
+calls the named provisioning route after explicit consent. The
+[User transaction](../../packages/core/fireux-core/server/user/create.ts)
+owns validation, handle uniqueness, and atomic storage of the profile,
+reservation, and private consent.
 Misebox's opt-in emulator path uses [canonical Item VueFire bindings](../../packages/extensions/fireux-kitchens/app/Kitchen/records/Item/composables/)
 and retains [trusted Item operations](../../packages/extensions/fireux-kitchens/server/kitchen/records/item/).
 It does not establish production Rules parity. The

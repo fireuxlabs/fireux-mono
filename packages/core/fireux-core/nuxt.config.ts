@@ -9,7 +9,7 @@ export default defineNuxtConfig({
     { path: 'User/components', prefix: 'User' },
   ],
   imports: {
-    dirs: ['App/composables', 'Ecosystem/composables'],
+    dirs: ['App/composables', 'Ecosystem/composables', 'User/composables'],
   },
   css: [fileURLToPath(new URL('./app/assets/styles/main.css', import.meta.url))],
   runtimeConfig: {

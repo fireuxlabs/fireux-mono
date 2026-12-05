@@ -43,22 +43,23 @@
 </template>
 
 <script setup lang="ts">
-import type { InternalApi } from 'nitropack/types'
 import { USER_CREATION_CONSENT } from '../../../shared/User/creation-consent'
+import type { UserCreationInput } from '../composables/useUser'
 
-defineProps<{ termsUrl: string; privacyUrl: string }>()
-const emit = defineEmits<{ created: [user: InternalApi['/api/user/create']['post']] }>()
+const props = defineProps<{
+  termsUrl: string
+  privacyUrl: string
+  submitting: boolean
+  createProfile: (input: UserCreationInput) => Promise<void>
+}>()
 
-const session = useAuth()
 const form = reactive({
   displayName: '',
   handle: '',
   acceptedTerms: false,
   acknowledgedPrivacy: false,
 })
-const submitting = ref(false)
 const error = ref('')
-let request: AbortController | undefined
 
 function validate(state: typeof form) {
   const errors: { name: 'displayName' | 'handle'; message: string }[] = []
@@ -75,48 +76,17 @@ function validate(state: typeof form) {
   return errors
 }
 
-watch(() => session?.user.value, () => request?.abort(), { flush: 'sync' })
-onScopeDispose(() => request?.abort())
-
 async function submit() {
-  const user = session?.user.value
-  if (!session?.ready.value || !user || submitting.value ||
-    !form.acceptedTerms || !form.acknowledgedPrivacy) return
-
-  const body = {
-    display_name: form.displayName.trim(),
-    handle: form.handle,
-    terms_version: USER_CREATION_CONSENT.terms,
-    privacy_version: USER_CREATION_CONSENT.privacy,
-  }
-  const controller = new AbortController()
-  const { signal } = controller
-  request = controller
-  submitting.value = true
+  if (props.submitting || !form.acceptedTerms || !form.acknowledgedPrivacy) return
   error.value = ''
 
   try {
-    const token = await user.getIdToken()
-    if (signal.aborted) return
-
-    const profile = await $fetch('/api/user/create', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${token}` },
-      body,
-      retry: 0,
-      signal,
-    })
-    if (!signal.aborted) emit('created', profile)
+    await props.createProfile(form)
   } catch (cause) {
-    if (signal.aborted) return
-
     const response = cause as { statusCode?: number; statusMessage?: string } | null
     error.value = response?.statusCode === 409 && response.statusMessage
       ? response.statusMessage
       : 'Could not create your profile. Please try again.'
-  } finally {
-    request = undefined
-    submitting.value = false
   }
 }
 </script>

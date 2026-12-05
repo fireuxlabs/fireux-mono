@@ -37,7 +37,15 @@ and public projections. All six native Core consumers passed typechecking.
 Verification covered FireUX public SSR, shared hydration without a repeat
 request, and the Project owner's collection of active and inactive linked
 Ecosystems. Anonymous and non-owner requests to the Project collection
-were denied. User is the next Entity, followed by AppUser.
+were denied.
+
+**Phase 3C establishes [User self-read and profile provisioning](../../packages/core/fireux-core/README.md#auth-user-and-appuser).**
+FireUX emulator checks covered creation, reload of an existing profile,
+duplicate-handle feedback, sign-out, and switching accounts. Record checks
+confirmed the handle reservation and private consent, and that the rejected
+duplicate created neither a profile nor consent. A delayed-response check
+confirmed that sign-out canceled the browser request after Nitro committed
+and left the signed-out view clear. AppUser is next.
 
 ### Historical context
 
