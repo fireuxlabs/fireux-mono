@@ -131,8 +131,9 @@ without repeated consumers that need the same behaviour.
 
 The toolbar's **Git Save** action and the generated **Git Save** task both use
 `pnpm gitsave`. It requires `main`, stages the shared working tree, commits and
-pushes `origin/main`. Use it only after an explicit save request; a shared
-checkpoint includes other ongoing work.
+pushes `origin/main`. Check all pending changes against the intended checkpoint
+before running it. [AGENTS.md](../../AGENTS.md#authority-and-git) defines Codex's
+authority for routine saves.
 
 For an ordinary agent-assisted save, reuse unchanged context already loaded,
 make one compact preflight of checkout/branch and shared changes, run the

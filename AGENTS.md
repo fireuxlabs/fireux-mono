@@ -4,10 +4,12 @@ Start with the [root README](README.md), then read the owning App or package
 README, applicable local instructions and source. Consult the relevant
 [task guidance](docs/ai/gpt-context.md), [working sequence](docs/roadmaps/fireux-priorities.md#working-sequence)
 and [handoffs](docs/handoffs/).
-The developer approves architecture, scope and permanent operating policies.
-Codex implements and verifies the agreed work and raises conflicts with
-concrete evidence. A parked handoff records direction. Implementation starts
-with developer authorization.
+The developer approves architecture, product direction, scope and permanent
+operating policies. Within agreed scope, GPT (G) or Codex (C) may approve
+completed implementation based on satisfactory verification. Escalate
+meaningful architectural disagreements and scope changes to the developer
+with concrete evidence. A parked handoff records direction. New implementation
+scope starts with developer authorization.
 
 ## Rebuild Core outward
 
@@ -53,10 +55,14 @@ security and explicitly retained workflows.
 ## Authority and Git
 
 - Check Git status before editing. Work on `main` in the primary worktree and
-  preserve concurrent edits. Branches, worktrees, staging, commits, pushes
-  and destructive actions require explicit authorization.
-- For an authorized checkpoint, use `pnpm gitsave`. Verify that local HEAD
-  matches GitHub `main` and report Git problems promptly.
+  preserve concurrent edits. Codex may synchronize local and GitHub `main`
+  within agreed scope. Inspect incoming changes, check for conflicts and
+  fast-forward when safe.
+- Codex may save verified, in-scope work with `pnpm gitsave`. The command
+  stages the entire worktree, so check that all pending changes belong in the
+  checkpoint. Verify local HEAD against GitHub `main` and report failures
+  promptly. Branches, worktrees and destructive actions require explicit
+  developer authorization.
 - Protect credentials, persisted data and access boundaries. Before changing
   Firestore writes, storage scope or Rules, read the
   [mutation and release boundaries](docs/ai/firestore-mutations-context.md).

@@ -1,6 +1,6 @@
 # FireUX task guidance
 
-Updated: 2026-12-04
+Updated: 2026-12-05
 Role: living context
 Scope: repository-wide
 
@@ -47,9 +47,8 @@ evidence. Check deployed policy through authorized readback.
 
 - Use the [IDE workflow](../../tools/ide/README.md) for source-owned tests and
   generated tasks. Match verification to the change and its risk.
-- Use the primary worktree on `main` for routine work. For an authorized
-  checkpoint, follow the Mandatory Git rules in `AGENTS.md`, run `pnpm gitsave`
-  and verify local HEAD against GitHub `main`. Use the
+- Follow the [authority and Git rules](../../AGENTS.md#authority-and-git)
+  for routine synchronization and checkpoints. Use the
   [Walking Bridge guide](../../tools/walking-bridge/README.md) for its separate
   controller and worker rules.
 
@@ -57,10 +56,9 @@ evidence. Check deployed policy through authorized readback.
 
 Reconcile active handoff decisions and checkpoints with current source.
 
-The developer approves decisions and scope. In walking mode, discuss
-architecture and product direction. In working mode, implement and verify
-the authorized work and carry forward outstanding actions. The main Codex
-chat tracks decisions and owns integration, verification and reporting. For
+In walking mode, discuss architecture and product direction with the developer.
+In working mode, implement and verify agreed work and carry forward outstanding
+actions. The main Codex chat owns integration, verification and reporting. For
 cross-owner work, identify the responsible owner and affected consumers. Ask
 for authority, verification or documentation
 input when the scope calls for it. Use the [Codex Map](../../tools/ide/README.md#repository-and-codex-map)
@@ -69,8 +67,8 @@ to find pinned specialist chats. Executable subagents are separate from those ch
 After a meaningful checkpoint, update the relevant handoff or add a short one
 if the work needs a shared record. Include what changed, what was verified,
 what remains open and the next bounded action. Link the checkpoint when its
-commit is available. Include the handoff in the authorized GitHub save when
-the work is ready for review. For cross-machine ownership transfers, use the
+commit is available. Include relevant handoff updates in the routine checkpoint.
+For cross-machine ownership transfers, use the
 [FireUX handoff skill](../../.agents/skills/fireux-handoff/SKILL.md).
 
 ## Evidence claims
