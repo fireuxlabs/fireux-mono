@@ -13,6 +13,7 @@ const navigation: NavigationMenuItem[] = [
   { label: 'Documentation', to: '/docs', exact: true },
   { label: 'Components', to: '/docs/components', exact: true },
   { label: 'Item', to: '/docs/components/item' },
+  { label: 'Misebox Item', to: '/docs/components/misebox-item' },
   {
     label: 'Kitchen',
     to: '/docs/components/kitchen',

@@ -7,6 +7,7 @@
       description="See how Misebox uses the shared FireUX Item contract to present a dish."
     >
       <template #links>
+        <UButton to="/docs/components/misebox-item" label="Misebox Item study" color="neutral" variant="outline" />
         <UButton to="/docs/components/kitchen/item" label="KitchenItem record" color="neutral" variant="outline" />
       </template>
     </UPageHeader>

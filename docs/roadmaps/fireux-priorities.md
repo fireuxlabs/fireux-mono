@@ -96,6 +96,14 @@ Lunch, CHF 16 for Evening, and CHF 12 on reopening Lunch. The separate
 **Previously recorded price** illustration is for review. The treatment of
 stored historical amounts and the native Item creation experience remain open.
 
+The [Misebox Item component study](../../projects/misebox/misebox-app/README.md#item-presentation)
+compares Kitchen-made and Supplier-packaged Margheritas before native Item
+creation. Both use the same hospitality presentation. Production and
+procurement context stay in their respective examples. Browser checks at
+390 and 1440 px distinguished unknown allergen information from confirmed
+absence and verified each example's nutrition basis. The library fixture
+defines a candidate presentation contract for review.
+
 ### Historical context
 
 - [Alpha 30](../handoffs/alpha-30.md) and the

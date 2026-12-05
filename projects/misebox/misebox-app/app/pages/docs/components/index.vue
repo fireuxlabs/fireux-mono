@@ -12,6 +12,11 @@
         to="/docs/components/item"
       />
       <UPageCard
+        title="Misebox Item"
+        description="Compare Kitchen and Supplier uses of the same hospitality presentation."
+        to="/docs/components/misebox-item"
+      />
+      <UPageCard
         title="Kitchen"
         description="Kitchen identity and its owned KitchenItem records."
         to="/docs/components/kitchen"
