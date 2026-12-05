@@ -9,9 +9,5 @@
 </template>
 
 <script setup lang="ts">
-const { data, error, status, refresh } = await useFetch('/api/ecosystem/detail', {
-  key: 'ecosystem-detail',
-  retry: 0,
-  onResponse: useDataSource('ecosystem-detail-source'),
-})
+const { data, error, status, refresh } = await useEcosystem()
 </script>

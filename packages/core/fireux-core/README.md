@@ -173,12 +173,20 @@ App in that view. Core retains the [Nitro routes](server/api/app/), the
 development data-source diagnostics, and the current Firebase target gate.
 App writes require an agreed operator experience and authority.
 
-### Ecosystem and account
+### Ecosystem Entity
 
-Ecosystem retains its server-owned persistence model. Its public read
-projects the configured active record and derives its identity from the
-Firestore document ID. Ecosystem Detail uses `useFetch` and passes its data
-to the Detail card.
+[`useEcosystem()`](app/Ecosystem/composables/useEcosystem.ts) shares the
+configured public Ecosystem read through native Nuxt SSR and hydration.
+The [Nitro reader](server/ecosystem/read.ts) uses the server-owned model,
+derives identity from the Firestore document ID, and serves only the
+configured active record. Ecosystem Detail passes the result to its
+prop-driven Detail card.
+
+The [protected Project collection](../../extensions/fireux-projects/README.md)
+checks Project ownership and includes active and inactive linked Ecosystems.
+It shares Core's [Ecosystem projection](server/ecosystem/to-response.ts).
+
+### Account
 
 An App can call `provideAuth` in a common parent and render
 `AuthDetail`, `UserDetail` and `AppUserDetail` as siblings. Core owns browser

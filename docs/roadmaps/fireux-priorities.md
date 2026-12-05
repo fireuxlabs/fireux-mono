@@ -23,7 +23,7 @@ typechecks. Live browser access remains unverified.
 [read contract](../../packages/core/fireux-core/README.md#app-entity-reference)
 covers the configured App, scoped selected Detail, and Collection. App
 writes await an agreed operator experience and authority. Ecosystem, User,
-and AppUser follow in that order. [AGENTS.md](../../AGENTS.md) defines
+and AppUser follow that reference. [AGENTS.md](../../AGENTS.md) defines
 authority and the [FireUX Canon](../concepts/fireux.md) defines architecture.
 The [December 5 walking-mode handoff](../handoffs/2026-12-05-alpha-4-walking-mode.md)
 records decisions and proposals for later scopes.
@@ -32,6 +32,12 @@ Phase 3A verification covered SSR in Blank and Holzworm, the FireUX
 Workspace wordmark, and hydrated selection and pagination in a disposable
 consumer. Emulator route checks covered input validation, Ecosystem scope,
 and public projections. All six native Core consumers passed typechecking.
+
+**Phase 3B establishes the [Ecosystem read contract](../../packages/core/fireux-core/README.md#ecosystem-entity).**
+Verification covered FireUX public SSR, shared hydration without a repeat
+request, and the Project owner's collection of active and inactive linked
+Ecosystems. Anonymous and non-owner requests to the Project collection
+were denied. User is the next Entity, followed by AppUser.
 
 ### Historical context
 
