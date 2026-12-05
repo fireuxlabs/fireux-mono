@@ -2,10 +2,14 @@
 <template>
   <UPage>
     <UPageHeader
-      headline="Core"
+      headline="Core · Kitchen example"
       title="Item"
-      description="The shared FireUX Item contract and its Pill, Card and Detail components."
-    />
+      description="See how Misebox uses the shared FireUX Item contract to present a dish."
+    >
+      <template #links>
+        <UButton to="/docs/components/kitchen/item" label="KitchenItem record" color="neutral" variant="outline" />
+      </template>
+    </UPageHeader>
 
     <UPageBody>
       <DocsSection title="Usage">
@@ -15,6 +19,7 @@
       </DocsSection>
 
       <DocsSection title="Model">
+        <p>Misebox supplies Food as the category in this presentation example. The KitchenItem page documents the record owned by a Kitchen.</p>
         <p>The shared Item contract supports an optional price. The consuming context supplies the currency.</p>
         <DocsCode :code="model" />
       </DocsSection>
@@ -48,10 +53,11 @@ definePageMeta({ layout: 'docs' })
 useHead({ title: 'Item · Misebox Components' })
 
 const item: Item = {
-  id: 'desk-lamp',
-  name: 'Desk lamp',
-  description: 'Adjustable reading light.',
-  image: '',
+  id: 'margherita-study',
+  name: 'Margherita',
+  description: 'Wood-fired pizza with tomato, mozzarella and fresh basil.',
+  image: '/img/item/margherita-study.jpg',
+  item_kind: 'food',
 }
 
 const detailUsage = '<ItemDetail :item="item" />'

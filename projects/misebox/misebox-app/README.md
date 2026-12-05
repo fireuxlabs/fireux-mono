@@ -76,8 +76,8 @@ for name, description, classification and basic price edits on the development
 emulator. A price change uses the Item's saved currency.
 
 The development-only [Item reference](app/pages/docs/components/item.vue)
-documents the generic Core model and presentation. The
-[KitchenItem study](app/pages/docs/components/kitchen/item.vue) and the
+demonstrates the Core Item model and presentation with a Margherita fixture.
+The [KitchenItem study](app/pages/docs/components/kitchen/item.vue) and the
 [MenuItem study](app/pages/docs/components/menu/item.vue) share a fixture for one
 unpriced Tortilla de Patata KitchenItem. The Lunch Menu placement supplies
 CHF 12 and the Evening Menu placement supplies CHF 16. Each placement's
