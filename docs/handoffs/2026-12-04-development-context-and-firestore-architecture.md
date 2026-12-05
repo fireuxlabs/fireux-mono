@@ -36,6 +36,8 @@ First establish configuration, initialization, Firestore implementation and data
 
 KitchenItem trial already demonstrated reactive detail/collection reads with VueFire and trusted Nitro writes, including cross-tab updates and account switching, in a local owner-only emulator. Production authorization parity, raw-document visibility and data migration remain unresolved; the experiment is not shipping proof.
 
+The developer subsequently authorized Phase 2. The [Core foundation](../../packages/core/fireux-core/README.md#firestore-foundation) now exposes native SDK instances, with an emulator-scoped Admin entry point. The independent [browser and Nitro fixture](../../tools/ide/fixtures/core-firestore/README.md) exercised CRUD, VueFire updates, and account isolation on the named `foundation` emulator database. Entity migration and deployment require separate authorization.
+
 ## 4. Entity Spine Audit — subsequent job
 
 One native Nuxt spine per package/layer, not a miniature Nuxt application inside every entity. Entity-specific components/composables/utilities belong under app/Entity; trusted server functionality under package-level server/; shared models under shared/. Keep native Nuxt/Nitro entry points in their conventional locations. Owned records belong to their entity family.

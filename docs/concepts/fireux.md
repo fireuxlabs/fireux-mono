@@ -1,7 +1,7 @@
 # FireUX Canon
 
-Status: established direction for the native reset. For implementation and
-verification, see the [development checkpoint](../handoffs/2026-11-26-native-core-checkpoint.md).
+Status: established direction for the native rebuild. For current progress and
+verification, see the [development checkpoint](../roadmaps/fireux-priorities.md#current-checkpoint).
 
 ## Purpose
 
@@ -122,9 +122,11 @@ Choose browser or server access per operation. Direct browser reads require
 an authorized Rules boundary and approval for the full stored document. Keep
 trusted operations in Nitro.
 
-The [Firestore foundation handoff](../handoffs/2026-12-04-development-context-and-firestore-architecture.md)
-records the proposed independent Core client and server interfaces. Their
-signatures and implementation remain a later phase.
+The [Core Firestore foundation](../../packages/core/fireux-core/README.md#firestore-foundation)
+binds native browser and Admin SDKs to explicit runtime targets. The browser
+binding initializes independently of Auth. The new Admin entry point is
+emulator-scoped. Entity owners choose the transport and authorization for each
+operation.
 
 - Nuxt SSR renders the initial HTML and Nuxt hydrates it for interactivity.
 - Browser Firebase Auth establishes identity and supplies an ID token.

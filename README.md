@@ -19,10 +19,9 @@ The native Core reset is active in Blank, Holzworm, Misebox, FireUX and the
 uses the native Kitchen and Workspace layers. Core provides
 public App and Ecosystem reads through Firebase Admin and protected User and AppUser
 operations. Start with the [FireUX Canon](docs/concepts/fireux.md) and the
-[development checkpoint](docs/handoffs/2026-11-26-native-core-checkpoint.md)
-for reset work. The package and App listings include historical consumers.
-Use the [working sequence](docs/roadmaps/fireux-priorities.md#working-sequence)
-for approved phase order and the owning README for implemented capabilities.
+[current checkpoint](docs/roadmaps/fireux-priorities.md#current-checkpoint)
+for rebuild work. The package and App listings include historical consumers.
+Use the owning README and source for implemented capabilities.
 
 | Name          | Purpose                                      | Documentation                                 |
 | ------------- | -------------------------------------------- | --------------------------------------------- |

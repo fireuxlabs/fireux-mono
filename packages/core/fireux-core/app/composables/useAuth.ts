@@ -20,13 +20,13 @@ export function useAuth() {
   return inject(sessionKey, undefined)
 }
 
-export function provideAuth(
-  {
-    emulatorUrl,
-    ...firebase
-  }: FirebaseOptions & { projectId: string; emulatorUrl: string },
-  name: string
-) {
+type FirebaseAuthOptions = FirebaseOptions & { projectId: string; emulatorUrl: string }
+
+export function provideAuth(): FirebaseAuthSession
+export function provideAuth(config: FirebaseAuthOptions, name: string): FirebaseAuthSession
+export function provideAuth(config?: FirebaseAuthOptions, name?: string) {
+  const options = config ?? useRuntimeConfig().public.firebaseClient
+  const { emulatorUrl, ...firebase } = options
   const user = shallowRef<User | null>(null)
   const ready = ref(false)
   const busy = ref(false)
@@ -54,14 +54,18 @@ export function provideAuth(
         throw new Error('Auth emulator is required for the demo project')
       }
 
-      const [apps, authSdk] = await Promise.all([
+      const [{ initializeApp }, { getFirebaseClientApp }, authSdk] = await Promise.all([
         import('firebase/app'),
+        import('../utils/firebase-client'),
         import('firebase/auth'),
       ])
       if (stopped) return
 
+      const app = 'environment' in options
+        ? getFirebaseClientApp(options)
+        : initializeApp(firebase, name)
       sdk = authSdk
-      auth = sdk.getAuth(apps.initializeApp(firebase, name))
+      auth = sdk.getAuth(app)
       if (emulator && !auth.emulatorConfig)
         sdk.connectAuthEmulator(auth, emulator.origin)
       unsubscribe = sdk.onAuthStateChanged(auth, (currentUser) => {

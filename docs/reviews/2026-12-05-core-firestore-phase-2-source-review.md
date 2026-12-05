@@ -1,10 +1,59 @@
 # Core Firestore Phase 2 source review
 
-Published 2026-12-05 for G and the developer. Source and test evidence were captured on December 4. Phase 2 is implemented and emulator-tested. It awaits source review, developer approval, and an authorized Git save. Phase 3 requires separate authorization.
+Published 2026-12-05 for G and the developer. The original source and test evidence were captured on December 4. G completed source review and accepted the follow-up results. The developer approved Phase 2 and authorized the Git save. Phase 3 requires separate authorization.
 
 At publication, local and GitHub main were both at `cbcc0ca62`. That commit adds only the [December 5 walking-mode handoff](../handoffs/2026-12-05-alpha-4-walking-mode.md). The 23-file Phase 2 and continuity diff below still matches the original review capture against `f0c559865`. This document is the sole addition in the review commit.
 
-The [Core README](../../packages/core/fireux-core/README.md) and [roadmap](../roadmaps/fireux-priorities.md) on GitHub reflect the saved source checkpoint. The patch below includes their proposed local changes.
+The [Core README](../../packages/core/fireux-core/README.md) describes the implemented contract. The [roadmap](../roadmaps/fireux-priorities.md#current-checkpoint) tracks current status. The patch below preserves the original local changes presented to G.
+
+## December 5 follow-up to G's source review
+
+G accepted the native SDK design and requested three focused checks.
+The following results supplement the original source capture below.
+
+| Check | Observed result |
+| --- | --- |
+| Explicit `(default)` | Browser and Nitro returned the `(default)` marker from the same document path. |
+| Alternate named database | Browser and Nitro returned the distinct `foundation-alt` marker. Both positive runs were repeated with the supported single Rules entry. |
+| Malformed database ID | With `invalid/database` on both bindings, the browser initialization reported `Invalid Firestore browser database target` and the Nitro route returned HTTP 503 from Core target validation. |
+| Other invalid Admin targets | Local built Nitro returned HTTP 503 for an empty database ID, mismatched demo project and non-loopback host. |
+| Retained FireUX Auth | Chrome opened the existing Google popup through `provideAuth(options, name)`, completed sign-in with a fictitious emulator identity and displayed the signed-in name and protected profile and membership states. Sign-out restored the sign-in button and cleared that state. |
+| Browser and Admin environment boundary | The local production build refused browser emulator initialization. The same built Nitro server returned HTTP 200 and the `foundation-alt` marker with the private demo and loopback target explicitly set. |
+
+Keep this environment distinction. The private Admin binding supports local
+verification of built Nitro with a matching demo project, a valid explicit
+database ID and a loopback Firestore emulator host. The new binding has no
+live path. The browser emulator remains a development-only opt-in.
+The existing User and AppUser provisioning guards separately require Nuxt
+development and the provisioning database. The Core runtime source and SDK
+interfaces reviewed by G required no changes.
+
+The [fixture README](../../tools/ide/fixtures/core-firestore/README.md#routing-checks)
+records the marker seed and runtime overrides. The browser fixture and
+[Nitro marker route](../../tools/ide/fixtures/core-firestore/server/api/routing-probe.get.ts)
+read the same fixed path. Browser results came from Chrome and Nitro results
+from requests to the loopback fixture. FireUX ran with
+`pnpm --dir projects/fireux/fireux-app exec nuxt dev --dotenv env.defaults --host 127.0.0.1 --port 18757 --strictPort`
+and the App's documented `demo-fireux-projects` emulator. The fixture passed
+`pnpm exec nuxt typecheck tools/ide/fixtures/core-firestore` and
+`pnpm exec nuxt build tools/ide/fixtures/core-firestore`. The built server ran
+locally from the fixture's `.output/server/index.mjs` with
+`NODE_ENV=production` and loopback Nitro and emulator bindings.
+
+The first attempt to declare three database entries in the Firebase CLI
+config disabled Rules loading in the installed CLI. The invalid-update check
+caught it. The fixture keeps one Rules entry and seeds the additional named
+database directly. An early CRUD rerun also reported a failed create read.
+Its cause was not independently isolated. The final fixture waits for the
+first VueFire record before issuing the independent server-backed read.
+The final run passed client and Admin CRUD, native synchronization, invalid
+payload denial, signed-out denial and cross-account denial. The build
+reported ineffective dynamic imports where the fixture also uses static
+Firebase or VueFire imports. It completed successfully.
+
+These runs used disposable emulators. G accepted the results and reported
+no blocking findings. The developer approved the checkpoint after this
+verification.
 
 ## Checkpoint at capture
 

@@ -1,25 +1,61 @@
 # FireUX priorities
 
-Updated: 2026-12-04
+Updated: 2026-12-05
 Role: current work and decisions
+
+## Current checkpoint
+
+Phase 1 was approved and saved at `f0c559865`. **Phase 2 is complete and
+developer-approved.** G completed the source review and accepted the
+follow-up verification and the browser/Nitro emulator boundary. See the
+[Core Firestore contract](../../packages/core/fireux-core/README.md#firestore-foundation)
+and [Phase 2 source review](../reviews/2026-12-05-core-firestore-phase-2-source-review.md)
+for implementation and evidence.
+
+Disposable emulator checks covered client and Admin CRUD, VueFire updates,
+account isolation, explicit default and named database routing, invalid
+targets, and FireUX's retained Google sign-in and sign-out. The fixture
+passed a local production build with the documented emulator boundary.
+The fixture and Blank, FireUX, Misebox, and Bären Native passed Nuxt
+typechecks. Live browser access remains unverified.
+
+**Alpha 4's next decision is Phase 3 authorization.** [AGENTS.md](../../AGENTS.md)
+defines authority, the [FireUX Canon](../concepts/fireux.md) defines approved
+architecture, and the [December 5 walking-mode handoff](../handoffs/2026-12-05-alpha-4-walking-mode.md)
+records decisions and proposals to reconcile when their phases are authorized.
+
+### Historical context
+
+- [Alpha 30](../handoffs/alpha-30.md) and the
+  [Layout Architecture handoff](../handoffs/2026-12-02-layout-architecture-continuity.md)
+  record an earlier technical-role-first source convention. The
+  [current runtime map](../concepts/runtime-filesystem.md) places domain code
+  by entity inside native runtime boundaries. Workspace is the management
+  environment for an entity. Native named layouts own the surrounding frame.
+- The December 4 [Firestore](../handoffs/2026-12-04-development-context-and-firestore-architecture.md)
+  and [Entity and Workspace](../handoffs/2026-12-04-walking-to-working-entity-workspace.md)
+  handoffs record the original pause and proposals. The developer subsequently
+  authorized Phase 2. The Core README and source establish the implemented
+  SDK contract. The previous KitchenItem experiment is evidence for that
+  earlier implementation.
 
 ## Working sequence
 
 1. **Context.** Align developer and agent instructions, repository guidance
-   and canon. The developer reports the human-side context updates complete.
-   The repository documentation is ready for approval.
-2. **Foundation.** Establish the independent Core Firestore client and server
-   database contracts, CRUD and native reactivity on disposable emulator data.
-   The proposed interface names and the existing KitchenItem proof are recorded
-   in the [Firestore handoff](../handoffs/2026-12-04-development-context-and-firestore-architecture.md).
+   and canon. Complete at the checkpoint above.
+2. **Foundation.** Native Firestore bindings established, verified, and
+   approved at the checkpoint above.
 3. **Entity spine.** Audit active consumers, cull obsolete implementations in
    scope, and develop App, Ecosystem, User and AppUser.
 4. **Workspace.** Develop Project and ProjectWorkspace as the simple reference,
    then Kitchen, KitchenWorkspace and KitchenItem as the richer reference.
-5. **Misebox.** Resume capability-by-capability walking-mode development.
-   SEO stays deferred until marketing.
+5. **Misebox.** Resume the approved bottom-up sequence of Items, Menus,
+   Services and Orders. Keep Menu Hosting and assisted Menu Express distinct.
+   The [Misebox Workspace decisions](../audits/2026-11-30-misebox-workspace-direction.md#product-decisions)
+   and [Menu and Orders boundary](../concepts/menu-ordering.md) preserve
+   product scope. SEO stays deferred until marketing.
 
-Phase 2 is paused until the developer explicitly authorizes implementation.
+Entity spine implementation requires separate developer authorization.
 The [Workspace handoff](../handoffs/2026-12-04-walking-to-working-entity-workspace.md)
 preserves the discussion and audit evidence that led to this sequence.
 

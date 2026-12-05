@@ -1,0 +1,5 @@
+{
+  "name": "core-firestore-fixture",
+  "private": true,
+  "type": "module"
+}

@@ -2,6 +2,7 @@ import { getAuth } from 'firebase-admin/auth'
 import { createError, getHeader, type H3Event } from 'h3'
 import { getRuntimeFirebase } from './firebase-admin'
 import { isFirestoreDocumentId } from './firestore-document-id'
+import { loopbackPort } from '../../shared/firebase-target'
 
 export async function requireFirebaseUser(event: H3Event) {
   const token = /^Bearer ([^\s]+)$/i.exec(getHeader(event, 'authorization') ?? '')?.[1]
@@ -11,8 +12,7 @@ export async function requireFirebaseUser(event: H3Event) {
 
   const { app, db, emulator } = getRuntimeFirebase(event)
   const authEmulatorHost = process.env.FIREBASE_AUTH_EMULATOR_HOST
-  const authEmulatorPort = Number(/^127\.0\.0\.1:(\d{1,5})$/.exec(authEmulatorHost ?? '')?.[1])
-  if (emulator ? !(authEmulatorPort >= 1 && authEmulatorPort <= 65535) : authEmulatorHost !== undefined) {
+  if (emulator ? !loopbackPort(authEmulatorHost) : authEmulatorHost !== undefined) {
     throw createError({ statusCode: 503, statusMessage: 'Firebase Auth target does not match Firestore' })
   }
 

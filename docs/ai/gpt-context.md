@@ -36,9 +36,8 @@ validation and data integrity in place from the start.
 Identity, membership, subscription and resource access are separate facts.
 Public projections omit protected data. Named server commands verify the
 actor and exact target independently of client Firestore Security Rules.
-Use native Firebase and VueFire for authorized reactive acquisition. The
-independent Core database foundation is a separate implementation phase.
-See the [Firestore handoff](../handoffs/2026-12-04-development-context-and-firestore-architecture.md).
+Use the [Core Firestore foundation](../../packages/core/fireux-core/README.md#firestore-foundation)
+for native SDK bindings and VueFire for authorized reactive acquisition.
 Use the [mutation context](firestore-mutations-context.md) and the owning App's
 release policy for Firestore work. Open development Rules apply only to their
 approved scope. Stored data, authored Rules and deployed Rules require separate

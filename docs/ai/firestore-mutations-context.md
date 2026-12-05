@@ -48,6 +48,12 @@ it must not replace Delete or be hidden inside a primitive.
 
 ## Authority
 
+The native [Core Firestore foundation](../../packages/core/fireux-core/README.md#firestore-foundation)
+resolves runtime targets and returns SDK instances. Its Admin entry point is
+emulator-scoped. A connection gives the entity owner access to native
+operations. The entity owner still verifies the exact authority for each
+trusted command and scopes browser operations to the applicable Rules.
+
 The retained mutation types define three lanes: Client, Server, and MCP/Skill,
 with Create, Update, and Delete verbs. Client primitives remain implemented.
 Server commands use `runGuardedServerTransaction`; the consumed single-record
@@ -232,8 +238,8 @@ native server trust boundary, see
 Misebox's opt-in emulator path uses [canonical Item VueFire bindings](../../packages/extensions/fireux-kitchens/app/Kitchen/records/Item/composables/)
 and retains [trusted Item operations](../../packages/extensions/fireux-kitchens/server/kitchen/records/item/).
 It does not establish production Rules parity. The
-[Firestore foundation handoff](../handoffs/2026-12-04-development-context-and-firestore-architecture.md)
-records proposed interfaces, pending implementation approval.
+[Core foundation](../../packages/core/fireux-core/README.md#firestore-foundation)
+documents the native SDK interfaces and their target restrictions.
 
 The following source map documents the historical runtime. Check active
 imports and registration before carrying its mechanisms into the native spine.

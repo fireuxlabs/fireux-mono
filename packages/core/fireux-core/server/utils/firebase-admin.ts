@@ -1,6 +1,7 @@
 import { applicationDefault, getApps, initializeApp } from 'firebase-admin/app'
 import { getFirestore } from 'firebase-admin/firestore'
 import { createError, setResponseHeader, type H3Event } from 'h3'
+import { isFirebaseProjectId, isFirestoreDatabaseId, loopbackPort } from '../../shared/firebase-target'
 
 export function isProvisioningTarget(event: H3Event) {
   const { projectId, databaseId, emulatorProjectId } = useRuntimeConfig(event).firebase
@@ -8,16 +9,15 @@ export function isProvisioningTarget(event: H3Event) {
     projectId === emulatorProjectId && databaseId === 'user-provisioning'
 }
 
-export function getRuntimeFirebase(event: H3Event) {
+function resolveRuntimeFirebase(event: H3Event, emulatorOnly: boolean) {
   const { projectId, databaseId, emulatorProjectId, liveReads, developmentDatabase } = useRuntimeConfig(event).firebase
   const emulatorHost = process.env.FIRESTORE_EMULATOR_HOST
-  const port = Number(/^127\.0\.0\.1:(\d{1,5})$/.exec(emulatorHost ?? '')?.[1])
   const emulator = projectId.startsWith('demo-') && projectId === emulatorProjectId &&
-    Number.isInteger(port) && port >= 1 && port <= 65535
-  const live = import.meta.dev && liveReads === true && emulatorHost === undefined &&
-    /^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(projectId) && !projectId.startsWith('demo-')
+    Boolean(loopbackPort(emulatorHost))
+  const live = !emulatorOnly && import.meta.dev && liveReads === true && emulatorHost === undefined &&
+    !projectId.startsWith('demo-')
 
-  if (!(emulator || live) || !/^(\(default\)|[a-z][a-z0-9-]{2,62})$/.test(databaseId)) {
+  if (!(emulator || live) || !isFirebaseProjectId(projectId) || !isFirestoreDatabaseId(databaseId)) {
     throw createError({ statusCode: 503, statusMessage: 'Firebase emulator is not configured' })
   }
 
@@ -36,4 +36,12 @@ export function getRuntimeFirebase(event: H3Event) {
     }))
   }
   return { app, db, emulator }
+}
+
+export function getRuntimeFirebase(event: H3Event) {
+  return resolveRuntimeFirebase(event, false)
+}
+
+export function useDatabaseServer(event: H3Event) {
+  return resolveRuntimeFirebase(event, true).db
 }

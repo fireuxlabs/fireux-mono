@@ -9,14 +9,11 @@ Consuming Apps own Nuxt assembly, page composition, and styling. Deployment
 configuration supplies Firebase targets and credentials. App, Ecosystem, and
 extension owners define their product behavior and domain authorization.
 Core provides an opt-in Firebase browser session and account experience.
-Apps supply browser Auth configuration, choose the provider and compose the
-account experience where needed.
+Apps supply browser Firebase configuration, choose the Auth provider and
+compose the account experience where needed.
 
 See the [FireUX canon](../../../docs/concepts/fireux.md) for project-wide
-principles. This README documents the implemented native layer. The
-[Firestore foundation proposal](../../../docs/handoffs/2026-12-04-development-context-and-firestore-architecture.md)
-describes an independent Core client and server database contract for a later
-phase. The proposed entity CRUD entry points are also migration targets.
+principles. This README documents the implemented native layer.
 
 ## Default layout component
 
@@ -61,6 +58,50 @@ private Firebase target with `NUXT_FIREBASE_PROJECT_ID` and
 
 See the [Firebase Admin connection](server/utils/firebase-admin.ts) for target
 validation.
+
+## Firestore foundation
+
+Entity owners acquire a native Firestore instance from
+[`useDatabaseClient()`](app/composables/useDatabaseClient.ts) in browser
+setup or [`useDatabaseServer(event)`](server/utils/firebase-admin.ts) in
+Nitro. The SDK supplies references, snapshots, transactions and CRUD.
+Use `addDoc` / `collection.add` for generated IDs, `getDoc` / `ref.get` to
+read, `updateDoc` / `ref.update` to update, and `deleteDoc` / `ref.delete`
+to delete. For a chosen ID, Admin supports `ref.create`. A browser
+chosen-ID create must establish its create-only behavior through the
+entity's Rules and write pattern. Entity owners also define paths, data
+validation, and any collection query.
+
+The browser binding is opt-in. Configure `runtimeConfig.public.firebaseClient`
+or its `NUXT_PUBLIC_FIREBASE_CLIENT_*` overrides:
+
+| Key | Value |
+| --- | --- |
+| `environment` | `emulator` in Nuxt development, or `live` for a real project. |
+| `projectId`, `apiKey` | Explicit Firebase browser project and API key. Use a `demo-*` project for the emulator. |
+| `databaseId` | An explicit named database ID or `(default)`. |
+| `appId`, `authDomain` | Firebase browser App options for the selected deployment and Auth provider. |
+| `firestoreEmulatorHost` | Loopback `127.0.0.1:<port>` in emulator mode. Leave empty in live mode. |
+| `emulatorUrl` | Optional loopback `http://127.0.0.1:<port>` Auth emulator URL. Required when using Auth in emulator mode. Leave empty in live mode. |
+
+Firestore can initialize before Auth. Call `provideAuth()` without arguments
+to opt the account session into the same Firebase App. The two-argument
+`provideAuth(options, name)` form continues to supply existing Apps' Auth
+configuration. Pass client document and query references directly to VueFire.
+Scope each protected binding and its rendered record to the current account
+and entity identity. Direct browser access requires Rules that permit the
+operation and the full document visibility it entails.
+
+The new Admin contract currently requires the explicitly configured demo
+emulator with the private target above. Nitro can use that same loopback target
+in a local production build for server verification. The browser emulator
+binding and the existing provisioning writes require Nuxt development.
+Protected callers use named Nitro
+handlers that verify the caller and enforce domain policy before using
+Admin. Existing Nitro reads continue through `getRuntimeFirebase(event)`
+with their current live-read gate. See the
+[disposable Core proof](../../../tools/ide/fixtures/core-firestore/README.md)
+for exercised behavior.
 
 ## Directory ownership
 
@@ -120,8 +161,8 @@ App Detail and AppWordmark share `useAppDetail()`. Ecosystem Detail uses
 development inspection.
 
 An App can call `provideAuth` in a common parent and render
-`AuthDetail`, `UserDetail` and `AppUserDetail` as siblings. Core initializes
-Firebase in the browser and owns readiness, authenticated identity, sign-in
+`AuthDetail`, `UserDetail` and `AppUserDetail` as siblings. Core owns browser
+Auth readiness, authenticated identity, sign-in
 and sign-out. Protected reads acquire ID tokens directly from the Firebase user. The client-only [Auth Detail](app/components/Auth/Detail.client.vue)
 presents the account and actions using the consuming App's sign-in label and
 native Firebase `AuthProvider`. Auth is a capability and has no persisted entity model.
