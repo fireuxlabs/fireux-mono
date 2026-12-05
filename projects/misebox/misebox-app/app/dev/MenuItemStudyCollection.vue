@@ -1,33 +1,26 @@
 <!-- projects/misebox/misebox-app/app/dev/MenuItemStudyCollection.vue -->
 <template>
-  <UPageGrid aria-label="Menu items">
-    <UPageCard
-      v-for="entry in items"
-      :key="entry.item_id"
-      :title="entry.name"
-      :description="entry.description"
-    >
-      <template v-if="entry.image" #header>
-        <img :src="entry.image" alt="" width="520">
-      </template>
-      <template #footer>
+  <UPageCard as="section" :aria-label="menu.name" :title="menu.name">
+    <ul>
+      <li v-for="entry in menu.items" :key="entry.item_id">
+        <h3>{{ entry.name }}</h3>
         <p v-if="entry.price !== undefined">{{ formatPrice(entry.price, currency) }}</p>
         <UButton
           label="View details"
-          :aria-label="'View details for ' + entry.name"
+          :aria-label="'View details for ' + entry.name + ' on the ' + menu.name"
           color="neutral"
           variant="outline"
           trailing-icon="i-lucide-arrow-up-right"
-          @click="emit('select', entry.item_id)"
+          @click="emit('select', entry)"
         />
-      </template>
-    </UPageCard>
-  </UPageGrid>
+      </li>
+    </ul>
+  </UPageCard>
 </template>
 
 <script setup lang="ts">
-import type { MenuItem } from 'fireux-kitchens/models/menu'
+import type { Menu, MenuItem } from 'fireux-kitchens/models/menu'
 
-defineProps<{ items: MenuItem[]; currency: string }>()
-const emit = defineEmits<{ select: [id: string] }>()
+defineProps<{ menu: Menu; currency: string }>()
+const emit = defineEmits<{ select: [entry: MenuItem] }>()
 </script>

@@ -87,7 +87,14 @@ after editing. Browser verification covered narrow Workspace navigation and
 a measured 1440 × 900 app viewport. The desktop sidebar opened Overview,
 Menus, Items and Services. Card keyboard navigation, Item editing, unpriced
 Detail, and switching to another Kitchen passed with disposable data.
-The next roadmap phase starts with the Misebox Items product review.
+
+**Phase 5A establishes the [Misebox Item and Menu price study](../../projects/misebox/misebox-app/README.md#item-presentation).**
+One unpriced KitchenItem supplies identity and culinary information. Each
+MenuItem supplies its own selling price to the listing and opened Detail.
+Browser checks at measured widths of 390 and 1440 px confirmed CHF 12 for
+Lunch, CHF 16 for Evening, and CHF 12 on reopening Lunch. The separate
+**Previously recorded price** illustration is for review. The treatment of
+stored historical amounts and the native Item creation experience remain open.
 
 ### Historical context
 

@@ -68,12 +68,23 @@ records the agreed product hierarchy and how it was reconciled with discovery.
 `KitchenItemCollection` switches between Pill and Card using the same rows.
 The Item pages acquire records through `useKitchenWorkspace(id).capabilities.items`.
 They pass acquired data and the authorized update command to the Item components.
-Core’s `ItemDetail` presents it. The development-only component study uses a
-local Margherita fixture with a CHF price. The Workspace detail uses
-`KitchenItemEdit` for name, description, classification and basic price edits
-on the development emulator. A price change uses the Item's saved currency.
-Customer acquisition will need its own access boundary and must
-retain the selected MenuItem's selling price.
+Core’s `ItemDetail` presents it. The Workspace detail uses `KitchenItemEdit`
+for name, description, classification and basic price edits on the development
+emulator. A price change uses the Item's saved currency.
+
+The development-only [Item study](app/pages/docs/components/item.vue) and
+[Menu price study](app/pages/docs/components/menu.vue) share a fixture for one
+unpriced Tortilla de Patata KitchenItem. The Lunch Menu placement supplies
+CHF 12 and the Evening Menu placement supplies CHF 16. Each placement's
+selling price is used in the listing and in Detail after selection. The
+KitchenItem supplies identity and culinary information. Production economics
+belong to the Kitchen context, while Core Item retains generic optional price
+support. Customer detail acquisition will need its own access boundary and
+must retain the selected MenuItem's selling price.
+
+The Item study shows **Previously recorded price** with a separate illustrative
+amount for product review. The treatment of stored historical amounts in the
+Workspace remains a product decision.
 
 Kitchen owns its operating currency. Existing stored currency fields remain
 readable during the transition. Menu visibility should be a boolean. Item
