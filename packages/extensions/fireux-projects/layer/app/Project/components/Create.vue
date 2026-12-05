@@ -17,14 +17,14 @@
 </template>
 
 <script setup lang="ts">
-import type { InternalApi } from 'nitropack/types'
+import type { ProjectCreationInput } from '../composables/useProject'
 
-const emit = defineEmits<{ created: [project: InternalApi['/api/project/create']['post']] }>()
-const session = useAuth()
+const props = defineProps<{
+  createProject: (input: ProjectCreationInput) => Promise<boolean>
+  submitting: boolean
+}>()
 const form = reactive({ name: '', description: '' })
-const submitting = ref(false)
 const failed = ref(false)
-let request: AbortController | undefined
 
 function validate(state: typeof form) {
   return !state.name.trim() || state.name.trim().length > 80
@@ -32,40 +32,17 @@ function validate(state: typeof form) {
     : []
 }
 
-watch(() => session?.user.value, () => request?.abort(), { flush: 'sync' })
-onScopeDispose(() => request?.abort())
-
 async function submit() {
-  const user = session?.user.value
-  if (!session?.ready.value || !user || submitting.value) return
-
-  const body = { name: form.name.trim(), description: form.description.trim() }
-  const controller = new AbortController()
-  const { signal } = controller
-  request = controller
-  submitting.value = true
+  if (props.submitting) return
   failed.value = false
 
   try {
-    const token = await user.getIdToken()
-    if (signal.aborted) return
-    const project = await $fetch('/api/project/create', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${token}` },
-      body,
-      retry: 0,
-      signal,
-    })
-    if (!signal.aborted) {
+    if (await props.createProject(form)) {
       form.name = ''
       form.description = ''
-      emit('created', project)
     }
   } catch {
-    if (!signal.aborted) failed.value = true
-  } finally {
-    request = undefined
-    submitting.value = false
+    failed.value = true
   }
 }
 </script>

@@ -4,7 +4,7 @@
     <nav aria-label="Account">
       <UButton to="/" label="Account" color="neutral" variant="outline" />
     </nav>
-    <ProjectCollection :creation-enabled="creationEnabled" />
+    <ProjectCollection :creation-enabled="creationEnabled" :project-to="projectTo" />
   </UContainer>
 </template>
 
@@ -12,6 +12,10 @@
 definePageMeta({ layout: false })
 
 const creationEnabled = import.meta.dev && Boolean(useRuntimeConfig().public.firebaseAuth.emulatorUrl)
+
+function projectTo(id: string) {
+  return `/projects/${encodeURIComponent(id)}`
+}
 </script>
 
 <style scoped>

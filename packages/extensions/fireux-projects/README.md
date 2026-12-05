@@ -11,23 +11,26 @@ Ecosystems by their optional `project_id` from the same configured database.
 The list uses Core's permitted Ecosystem display fields for active and inactive
 records.
 
-The Project layer owns [`useProjectSelection`](layer/app/Project/composables/useProjectSelection.ts).
-The native layer discovers Vue components and composables under
-[`app/Project/`](layer/app/Project/). The linked Ecosystem list reads Ecosystem
-records by `project_id` and uses Core's Ecosystem projection.
-FireUX remembers a Project chosen from the authorized collection for the
-current account and tab. The collection offers a resume link when that
-Project is still eligible. Direct Project URLs populate the same selection
-for the signed-in account. `useProject()` reads that identity and acquires
-the exact record through Core's protected reader.
+## Project Workspace reference
 
-## Approved Workspace direction
+The Project extension owns the native Entity and its Workspace capabilities.
+The layer discovers Vue components and composables under
+[`app/Project/`](layer/app/Project/).
 
-Project is the first Workspace reference after the Firestore foundation and
-foundational entities. The existing extension owns the current implementation.
-Its future package ownership and the `useProjectWorkspace()` implementation
-remain part of that later work. See the
-[working sequence](../../../docs/roadmaps/fireux-priorities.md#working-sequence).
+- [`useProject({ id })`](layer/app/Project/composables/useProject.ts) acquires
+  one exact Project through Core's protected reader. `useProject()` acquires
+  the current account's collection and exposes the existing create command.
+  It cancels creation on account or view changes and reconciles the confirmed
+  result into the shared collection.
+- [`useProjectWorkspace(id)`](layer/app/Project/composables/useProjectWorkspace.ts)
+  consumes the exact Project read. Its `capabilities.ecosystems()` is called
+  by the linked Ecosystems section to acquire active and inactive records
+  through the existing protected relationship route.
+- [FireUX](../../../projects/fireux/fireux-app/README.md) supplies the route ID,
+  navigation, links, and account/Project layout key. It uses the Project
+  layer's [remembered selection](layer/app/Project/composables/useProjectSelection.ts)
+  to offer Resume when the stored ID is in the authorized collection for that
+  account. The shared Workspace layer supplies the frame.
 
 ## Historical Project implementation
 

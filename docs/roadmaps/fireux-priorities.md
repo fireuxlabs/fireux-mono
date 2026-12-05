@@ -52,7 +52,19 @@ FireUX emulator checks covered the User prerequisite, join, existing
 membership acquisition, account switching, and cancellation of a delayed
 join response on sign-out. Nitro ignored caller-supplied App, UID, role, and
 subscription fields. The native reader rejected a legacy subscription value.
-Project and ProjectWorkspace are next.
+
+**Phase 4A establishes the [Project Workspace reference](../../packages/extensions/fireux-projects/README.md#project-workspace-reference).**
+`useProject()` owns protected collection and detail reads and creation.
+`useProjectWorkspace()` consumes the selected Project and provides its linked
+Ecosystems capability. Project stays in `fireux-projects`. FireUX owns routing
+and layout composition.
+
+FireUX passed Nuxt typechecking. The narrow browser flow against disposable
+emulators covered creation and collection reconciliation, Workspace
+navigation, active and inactive linked Ecosystems, deep reload, remembered
+selection, sign-out and account switching. Nitro checks covered verified
+ownership, the User prerequisite, protected projections, and non-owner
+denial even with an App admin role. The Kitchen Workspace reference is next.
 
 ### Historical context
 

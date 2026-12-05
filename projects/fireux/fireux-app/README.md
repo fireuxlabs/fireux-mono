@@ -5,9 +5,11 @@ and Nuxt UI for App, Ecosystem, Auth, User and AppUser. It adds
 `fireux-projects/layer` for the [Project](../../../packages/extensions/fireux-projects/README.md)
 collection, creation and detail. Project ownership belongs to the User.
 The Project pages select the named Workspace layout directly. The URL
-establishes a candidate in Project selection for the signed-in account.
-The App layout and Project Detail share the protected `useProject()` record
-and the shared Workspace panel displays its name.
+supplies the exact Project ID and records a candidate for Resume in the
+signed-in account's tab. The App layout uses `useProjectWorkspace(id)`
+and shares the protected `useProject({ id })` record with Project Detail.
+The linked Ecosystems page opens that Workspace capability. The App owns
+navigation and the shared Workspace panel displays the Project name.
 
 FireUX is platform-first. Its root page selects the named `default` layout
 through page metadata. FireUX registers the

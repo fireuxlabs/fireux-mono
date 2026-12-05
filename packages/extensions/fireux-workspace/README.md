@@ -15,9 +15,11 @@ Bären own their native layout entries. Each composes its sidebar and the shared
 
 ## Approved Workspace direction
 
-[Workspace instructions](AGENTS.md) describe the planned
-`useEntityWorkspace()` boundary. The native Apps currently compose their
-layouts and read the exact entity through their existing protected readers.
+[Workspace instructions](AGENTS.md) describe the `useEntityWorkspace()`
+boundary. [Project](../fireux-projects/README.md#project-workspace-reference)
+is the first implementation. Its Workspace composable uses the Project Entity
+read and exposes the linked Ecosystems capability. This package owns the
+shared frame.
 
 ## Historical runtime
 

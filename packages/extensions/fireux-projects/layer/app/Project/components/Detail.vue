@@ -4,5 +4,6 @@
 </template>
 
 <script setup lang="ts">
-const { data } = useProject()
+const { id } = defineProps<{ id?: string }>()
+const { data } = useProject({ id })
 </script>

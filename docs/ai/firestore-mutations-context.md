@@ -169,7 +169,12 @@ The proof is private recovery material, never part of the public Menu URL or QR.
 Source-owned checks are `menu-document-self-service.test.mjs` and its scope suite.
 This is local command behavior, not a Rules or App deployment.
 
-Project Landing supports anonymous create/resume through
+Native Project creation uses the [FireUX development route](../../packages/extensions/fireux-projects/layer/server/api/project/create.post.ts)
+and [Project transaction](../../packages/extensions/fireux-projects/layer/server/project/create.ts).
+The route rejects anonymous callers and the transaction requires a User
+profile. It generates a Project ID and stores the verified caller as owner.
+
+Historical Project Landing supported anonymous create/resume through
 `fireux-projects/runtime/project/server/index/create.ts`, exposed by its App's
 thin route. Both anonymous and signed-in creation enforce the App's Project
 `canCreate` policy before entering their respective authority flows. The verified UID fixes the canonical Project id;
@@ -178,7 +183,7 @@ root whose `guest_owner_uid`, creator and owning App match. It never overwrites 
 creates User, AppUser, Team or membership access. Project's `components/Workspace/Home/Guest.vue`
 reads that exact root live without extending account-owned access. Recovery requires
 the same Firebase anonymous identity; account adoption and recovery secrets are not
-implemented for Project. Signed-in creation retains its ordinary transaction below.
+implemented for that historical flow.
 The focused `project-guest.test.mjs` and `project-access.test.mjs` cover this boundary.
 
 Ordinary account-owned creation transactions read the current App, AppUser and domain access,

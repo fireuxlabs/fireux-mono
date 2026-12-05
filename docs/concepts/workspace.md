@@ -78,8 +78,10 @@ starts with four files:
 - `require-read.ts` enforces the server read boundary.
 
 Add files for demonstrated entity or relationship requirements. These four
-responsibilities belong to the entity. Workspace composes entity capabilities
-through its shared frame and the App's routes.
+responsibilities belong to the entity. `useProject({ id })` acquires the
+exact Project, and `useProject()` owns Collection and creation.
+`useProjectWorkspace(id)` consumes that read and provides the linked
+Ecosystems capability. FireUX composes the shared frame and its own routes.
 
 ## Routing and access
 
@@ -99,8 +101,9 @@ Misebox's direct Kitchen pages declare URL context in their metadata and select
 the same native layout used by `/workspace`.
 Native Bären uses its direct Kitchen URL and the server enforces designation.
 
-The entity's `useKitchen` or `useProject` reader resolves that identity
-through Core's shared protected acquisition. The layout and Detail use
+The entity's `useKitchen` or `useProject` reader acquires the record
+through Core's shared protected acquisition. FireUX supplies the route ID
+explicitly to the Project readers. The layout and Detail use
 the same endpoint and share its record. App roots key their Workspace
 layout and page scopes at identity changes, so a new entity binds to a
 fresh endpoint and obsolete scopes can release their reads. The server
