@@ -1,7 +1,5 @@
-# TODO
+# FireUX Properties
 
-Updated: 2026-06-17
-Ref: 37fb262f0
-Role: guard-required placeholder, not canon
+Properties owns property identity and the registered management capability.
 
-TODO: Rebuild this README only after the concept maps and package contracts are settled.
+Start at the [server registration](src/config/module/server-config.ts) and check the consuming App for enabled behavior.

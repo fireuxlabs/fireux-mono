@@ -23,7 +23,7 @@ coordinated reference migration, publication verification and release approval.
   cutover remains pending. Current public Hosting rewrites and live route
   behavior were outside this verification.
 - Ownership follows the [Entity contract](../concepts/entities.md), the
-  [Workspace Identity handoff](../handoffs/2026-11-23-walk-mode-workspace-identity-boundaries.md)
+  [Workspace Identity handoff](https://github.com/fireuxlabs/fireux-mono/blob/2d514ec231f3897f3d79c996d48b47ff6b54cd12/docs/handoffs/2026-11-23-walk-mode-workspace-identity-boundaries.md)
   and the [Item cutover handoff](../handoffs/2026-11-23-walk-mode-kitchen-item-shape-relationships-variants.md).
 
 ## Shape comparison
@@ -50,7 +50,7 @@ Europe/Zurich. Its saved interactions enable browse and disable pre-order, with
 the public reader before treating the published root as a current special.
 
 Source checks include the [canonical Kitchen reader](../../packages/extensions/fireux-kitchens/src/runtime/kitchen/utils/read-kitchen-document.ts),
-[Appearance toggle](../../packages/extensions/fireux-kitchens/src/runtime/kitchen/components/Workspace/Identity/Appearance/Index.vue),
+[Appearance toggle](https://github.com/fireuxlabs/fireux-mono/blob/78e8d264dcb17dab8f96bea378d0d3b204bffe29/packages/extensions/fireux-kitchens/src/runtime/kitchen/components/Workspace/Identity/Appearance/Index.vue),
 [Item pricing reader](../../packages/extensions/fireux-kitchens/src/runtime/kitchen/utils/item-pricing.ts),
 [Menu theme resolver](../../packages/extensions/fireux-kitchens/src/runtime/menu/server/payload/theme.ts),
 [publication validation](../../packages/extensions/fireux-kitchens/src/runtime/menu/server/publication/validation.ts)

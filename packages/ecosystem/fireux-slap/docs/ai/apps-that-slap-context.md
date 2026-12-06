@@ -85,37 +85,6 @@ server-validated enquiry prepares a visitor-sent email draft, without reservatio
 Calendar allocation, automatic delivery or customer persistence. See the
 [App context](../../../../../projects/slap/swiss-alpine-guides/docs/ai/swiss-alpine-guides-context.md).
 
-## Operator catalogue preview
-
-`SlapOperatorActivities`, registered in `src/module.ts`, owns the shared public
-catalogue review UI at `src/runtime/components/Operator/Activities.vue`.
-Swiss Alpine Guides and Interlaken Bike Tours each compose it through their
-App-owned `Operator/Index.vue` and `/operator` route, mapping their existing
-catalogues to `src/runtime/types/operator-activity.ts`. The surface owns only
-search, filters and selection. Apps own activity facts, sources, prices and
-customer navigation. It has no account, customer reader, persistence command,
-availability or booking authority. Business management remains with the existing
-Business and Bookings owners; this preview does not replace their Workspace.
-Verify both App typechecks and responsive catalogue/detail interactions when
-changing this shared contract.
-
-## Minimal responsibility boundary
-
-Slap owns its Firebase ecosystem binding, native package registration and proved
-shared presentation. It injects no unused commerce vocabulary or mandatory
-activity, booking or operator model. Apps select optional domain capabilities
-explicitly and may contain no Entity models at all.
-
-Apps keep identity/configuration in `nuxt.config.ts`, native framework entrypoints,
-authored content, branded presentation and genuine App policy/adapters. Build
-briefs, delivery checklists and historical evidence are documentation, not runtime
-application categories. A new folder name alone neither proves nor disproves
-ownership; trace its source, consumers and independent responsibility.
-
-The shared operator catalogue is an opt-in public read-only review surface used
-by two Apps, not a management Workspace or canonical tourism domain. Its
-projection and filters do not own records, availability or transactions.
-
 ## Presentation boundary
 
 App source owns its scene structure and presentation types. Extract a reusable

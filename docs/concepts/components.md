@@ -1,8 +1,11 @@
-# Component guidance
+# Domain component surfaces
 
-### Domain component surfaces
+Updated: 2026-12-06
+Ref: 2d514ec23
+Role: map, not canon
 
-See the [runtime ownership map](runtime-filesystem.md#domain-component-surfaces)
-for public and Workspace placement, [Lasagne](lasagne.md) for composition,
-and the [Core component README](../../packages/core/fireux-core/src/runtime/components/README.md)
-for shared component conventions.
+Keep native components with their entity or record owner. Describe
+component responsibility through its name and props. Routes compose views
+and named layouts set the surrounding experience. See
+[Runtime source placement](runtime-filesystem.md#domain-component-surfaces),
+[Entity Detail](family-entity-detail.md), and [Workspace](workspace.md).

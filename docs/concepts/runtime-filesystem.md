@@ -4,8 +4,7 @@ Updated: 2026-12-04
 Role: implementation map for the [FireUX spine](fireux.md#active-spine)
 
 Keep native Nuxt and Nitro entry points in their conventional locations.
-Within each runtime, group FireUX behavior by domain owner. This revises the
-technical-role-first convention recorded in [Alpha 30](../handoffs/alpha-30.md).
+Within each runtime, group FireUX behavior by domain owner.
 Core Item, Kitchen, KitchenItem and Menu were the first native references.
 The convention now applies to the active App, Ecosystem, User, Project and
 Product implementations. Historical `src/runtime` layers record behavior

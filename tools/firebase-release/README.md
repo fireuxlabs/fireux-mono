@@ -1,5 +1,13 @@
 # Firebase release tooling
 
+The CLI currently fails to start because its Core Rules composer import is
+missing. The [roadmap](../../docs/roadmaps/fireux-priorities.md#release-and-verification-gates)
+tracks the repair. The requirements below describe its intended release boundary.
+
+The CLI currently fails to start because its Core Rules composer import is
+missing. The [roadmap](../../docs/roadmaps/fireux-priorities.md#release-and-verification-gates)
+tracks the repair. The requirements below describe its intended release boundary.
+
 This repository tool owns portable Nuxt/Firebase SSR artifacts. Apps own their
 Firebase project, Hosting site, function codebase, public build origin and release
 policy. It is not a backend provisioner, Rules deployer or data migration tool.

@@ -6,7 +6,12 @@ Role: map, not canon
 
 ## Current boundary
 
-Published Menus expose read-only catalogue items, prices, publication and
+Native Misebox publishes a read-only Menu projection with live saved prices.
+The native App's Services surface is inspection-only. See the
+[Misebox publication guide](../../projects/misebox/misebox-app/README.md#menu-management-and-publication).
+
+The remaining route and staff-order examples describe retained Kitchen
+consumers. Those surfaces expose catalogue items, prices, publication and
 serving times. Menu and Kitchen ownership is mapped in the
 [Menu family](family-menu.md#catalogue-and-order-dependency-direction).
 The Menu route renderer uses `MenuDetail` for the public detail and

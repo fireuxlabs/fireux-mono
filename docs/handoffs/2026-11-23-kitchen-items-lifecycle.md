@@ -11,14 +11,14 @@ project. The pending public Menu edits were outside this check.
   App member received `403` on update. The [Item model](../../packages/extensions/fireux-kitchens/src/runtime/kitchen/models/item.model.ts)
   and stored paths remain unchanged.
 - The [Items-only registration](../../packages/extensions/fireux-kitchens/src/module.ts)
-  now includes the existing [Delete handler](../../packages/extensions/fireux-kitchens/src/runtime/server/api/workspace/kitchen/dishes/index.delete.ts)
+  now includes the existing [Delete handler](https://github.com/fireuxlabs/fireux-mono/blob/0f29bb43b9fcd059c5f8cd4ab2088c0f849183c9/packages/extensions/fireux-kitchens/src/runtime/server/api/workspace/kitchen/dishes/index.delete.ts)
   alongside POST and PATCH. In the standard Items-only fixture, an unrelated
   App member received `403`, the owner deleted the Item, and a fresh
   authenticated detail read returned `404`. The Kitchen remained intact.
   Generated routes contained none of the Menu, Order, Service or Table
   endpoints. The existing Delete guard still checks Menu and Promotion
   references. Empty collections allow deletion.
-- The [direct editor](../../packages/extensions/fireux-kitchens/src/runtime/kitchen/components/Workspace/Items/Index.vue)
+- The [direct editor](https://github.com/fireuxlabs/fireux-mono/blob/9dbad2503acc047130b31d54a9d0723f4fd8edc6/packages/extensions/fireux-kitchens/src/runtime/kitchen/components/Workspace/Items/Index.vue)
   exposes name editing. Description was exercised through HTTP and reopen
   through a fresh Firestore read. A browser replay was outside this check.
   The Items-only composition omits the image route. Image scope and attachment

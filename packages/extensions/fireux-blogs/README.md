@@ -1,7 +1,5 @@
-# TODO
+# FireUX Blogs
 
-Updated: 2026-06-17
-Ref: 37fb262f0
-Role: guard-required placeholder, not canon
+Blogs owns reusable editorial records and publishing integration.
 
-TODO: Rebuild this README only after the concept maps and package contracts are settled.
+Start at the [server registration](src/config/module/server-config.ts) and check the consuming App for enabled behavior.

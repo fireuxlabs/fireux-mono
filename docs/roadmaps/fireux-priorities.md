@@ -47,6 +47,10 @@ The release CLI and legacy install faults are outside local Services work.
 
 ## Decisions to confirm before scheduling
 
+- **Kitchen data retention.** Review access, minimum evidence, and retention
+  for the tracked live-data dump and its derived material before changing it.
+  This requires a separate privacy decision.
+
 - **Item image management.** Preserve the existing read path. Review native
   image editing when scheduled.
 - **Item availability.** A KitchenItem `available` flag applies across its

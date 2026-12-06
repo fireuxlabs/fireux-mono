@@ -127,49 +127,10 @@ The Page stays boring, Backdrop owns imagery/wash, Hero owns title and intro,
 and route files read as a short composition recipe. Tenant-specific naming is
 accepted while only one mature tenant proves the shape.
 
-## Migration and drift register
-
-| Difference                                                            | State        | Required direction                                                                                    |
-| --------------------------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------- |
-| Stored support-scope values                                           | `migration`  | Replace them with root management and Team through reviewed family migrations                         |
-| Transfer executor is absent                                           | `to-confirm` | Define authentication, recursive inventory, backup, verification ledger, and recovery before live use |
-| La Tap Berne is the only mature tenant page-composition reference     | `to-confirm` | Compare a second tenant before extracting generic Tenant Page components                              |
-| Hard-coded tenant ids, hosts, or domain branches in reusable packages | `drift`      | Replace with App config, target authority, or entity support data; do not add another branch          |
-| Domain logic implemented separately in a tenant project               | `drift`      | Move reusable behavior to the owning package and leave app-local composition in the tenant            |
-
-## Alignment roadmap
-
-### Now
-
-- Keep role detection in FireUX config and Workspace mode in `useWorkspace`.
-- Keep global and tenant consumers on the same family core and mutations.
-- Fail closed on missing or conflicting target configuration.
-
-### Next
-
-- Remove legacy support-scope data through explicit migrations.
-- Design and verify the authenticated transfer executor.
-- Use a second tenant to confirm which Page/Backdrop/Hero layers are reusable.
-
-### Later
-
-- Extract generic tenant presentation primitives only after repeated source
-  proves the same contract.
-- Extend multi-target tenant behavior only when a real product requires it;
-  configured count alone must not silently change route grammar.
-
 ## App directory source boundaries
 
-The FireUX platform directory consumes
-[PLATFORM_APP_TARGETS](../../projects/fireux/fireux-app/server/config/platform-directory-targets.ts),
-including Ecosystem databases and declared standalone App databases. Its App
-list, detail and Project-scoped readers use those App sources. Ecosystem identity
-readers continue to use PLATFORM_DIRECTORY_TARGETS; adding an App source does
-not create another Ecosystem identity.
-
-The shared `fireux-ecosystem` `/api/apps` directory reads the configured runtime database's
-root `apps` collection and filters the canonical `ecosystem_id`. App ownership
-remains in its existing database; the platform does not maintain duplicate root
-App records. The named Ecosystem reverse locator identifies the App's database
-without granting membership. Both directory implementations currently select
-active records. Route presentation does not change these acquisition boundaries.
+Native [App acquisition](../../packages/core/fireux-core/README.md#app-entity-reference)
+uses the configured identity and authorized projection. The consuming App
+chooses its public entries and Tenant scope. Locate retained directory
+routes in the registered App or Ecosystem layer before assuming they run.
+An App locator supports discovery. It grants no membership or resource access.

@@ -1,7 +1,5 @@
-# TODO
+# FireUX Go QR
 
-Updated: 2026-06-17
-Ref: 37fb262f0
-Role: guard-required placeholder, not canon
+Go QR owns QR provider integration and its module registration. Verify provider and target authority before use.
 
-TODO: Rebuild this README only after the concept maps and package contracts are settled.
+Start at the [module entry](src/module.ts) and check the consuming App for enabled behavior.

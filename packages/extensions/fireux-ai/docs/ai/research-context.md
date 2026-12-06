@@ -68,19 +68,12 @@ Published context and proposed capabilities grant no execution permission.
 
 ## Current source and proving examples
 
-- [Research data contract](../../../../../packages/extensions/fireux-ai/src/runtime/app/models/search-demand.ts)
-- [Reference validation](../../../../../packages/extensions/fireux-ai/src/runtime/app/utils/search-demand.ts)
-- [Server-only App-file loader](../../../../../packages/extensions/fireux-ai/src/runtime/app/server/research/load-search-demand.ts)
-- [Shared research pages](../../../../../packages/extensions/fireux-ai/src/runtime/pages/search-demand)
-- [Project research](../../../../../projects/fireux/fireux-app/app/search-demand.ts)
-- [Kitchen research](../../../../../projects/misebox/misebox-app/app/search-demand.ts)
-- [Supplier research](../../../../../projects/misebox/misebox-app/app/search-demand/supplier.ts)
-- [Portfolio research](../../../../../projects/granite/granite-app/app/search-demand.ts)
-- [Property research](../../../../../projects/buenohost/buenohost-app/app/search-demand.ts)
-- [Public context API](../../../../../projects/fireux/fireux-app/server/api/fireux/context/research.get.ts)
-- [Public context page](../../../../../projects/fireux/fireux-app/app/pages/context/research.vue)
-
-These are independent examples, not required feature lists for new industries.
+Start from the [research data contract](../../src/runtime/app/models/search-demand.ts),
+[reference validation](../../src/runtime/app/utils/search-demand.ts), and
+[server-only App-file loader](../../src/runtime/app/server/research/load-search-demand.ts).
+Use a currently registered App source when claiming a consumer. The
+[static review](../../src/test/research/review.test.mjs) exercises the
+presentation with AI execution disabled.
 
 ## Refresh and verification
 

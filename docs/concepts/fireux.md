@@ -165,8 +165,7 @@ without its own package export.
 
 Within each runtime, organize native domain code by entity, then by
 responsibility. Place owner-scoped record code below its owner in `records/`.
-This deliberately supersedes the technical-role-first convention recorded in
-[Alpha 30](../handoffs/alpha-30.md). Preserve native Nuxt and Nitro entry
+Preserve native Nuxt and Nitro entry
 points. Use the [runtime ownership map](runtime-filesystem.md) for the
 reference implementation, discovery and the placement of shared contracts.
 

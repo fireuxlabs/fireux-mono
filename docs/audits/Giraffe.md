@@ -18,7 +18,7 @@ from the preserved handoff.
 - [Trace inventory](2026-11-29-food-beverage-discovery/trace.md)
 - [Giraffe handoff](2026-11-29-food-beverage-discovery/dealer-handoff.md)
 
-The [Misebox Workspace proposal and evaluation](2026-11-30-misebox-workspace-proposal.md)
+The [Misebox Workspace proposal and evaluation](https://github.com/fireuxlabs/fireux-mono/blob/2d514ec231f3897f3d79c996d48b47ff6b54cd12/docs/audits/2026-11-30-misebox-workspace-proposal.md)
 records the subsequent product alignment, presentation, and approval gate.
 
 ## Purpose
@@ -41,13 +41,6 @@ Example: ingredients, suppliers, stock levels, purchasing, stocktaking and wasta
 
 ## Workspace
 A shared working environment with predictable navigation: Workspace → capability → optional sub-capability → tools. A capability may be a direct destination or grouping. Do not force extra levels. Apply the methodology across Kitchen, Project, Business, Property, Portfolio and Supplier, and future industries. Keep layout consistent, content industry-specific. Workspace composes existing entity mechanics; Project remains the reference for the four-file native pattern (model, create, read, require-read). Keep authorization and App designation separate from navigation.
-
-## Codex: pick up this handoff
-Review current main, the canon, Trace, Ignite and Workspace implementation. Identify the actual Trace input/output contract and where Giraffe belongs. Propose the smallest viable implementation, including Giraffe's inputs, outputs, grouping criteria, traceability and how Ignite can execute the method independently. Distinguish methodology from runtime infrastructure. Demonstrate it against Kitchen and a contrasting industry (e.g. Property), then outline how to validate across the remaining Workspace entity families. Map proposed tools to existing FireUX capabilities/extensions and identify genuine gaps. Explain any existing terminology conflicts or assumptions.
-
-Return an architectural assessment and implementation sequence to the user before implementing. Do not add a new framework, speculative generic abstractions, duplicate entity mechanics, or change live data. Work with the existing main checkout; no new branches or worktrees, no deployment. The only change authorized by this handoff itself is this Markdown document.
-
-Simple. Predictable. Honest.
 
 ## Appendix — Misebox context and outstanding decisions
 

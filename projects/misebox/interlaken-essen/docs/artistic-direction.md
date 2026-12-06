@@ -207,20 +207,6 @@ Reject artwork or UI that contains:
 8. Check the final copy with a local-language lens.
 9. Export the required ratios from the same art master.
 
-## Review checklist
-
-Before approving a visual, ask:
-
-- Would an Interlaken local recognise the place?
-- Is the main idea readable in two seconds?
-- Does it feel drawn rather than rendered?
-- Is the linework elegant and organic?
-- Is the detail restrained?
-- Does every accent shape have a reason?
-- Does the typography belong to the picture?
-- Does it still work at phone and social-feed size?
-- Could this only be Interlaken Essen?
-
 ## Current authority and maintenance
 
 Current visual implementation:

@@ -63,21 +63,6 @@ An upper layer composes, configures, frames or adapts lower-owned behavior; it
 does not copy it for a route. An Ecosystem does not need a placeholder
 Workspace when no owned product surface proves one.
 
-## Cold-reading path
-
-1. Follow [AGENTS.md](../../AGENTS.md) through the [README spine](../../README.md)
-   to the owning App or package. Consult concept maps relevant to the task.
-2. Read the owning package manifest and Nuxt layer or module entrypoint to establish
-   dependencies and registration.
-3. Start at the App route, layout, middleware or server adapter.
-4. Follow the adapter into its package runtime and domain owner.
-5. Follow imports downward. Compare the nearest real sibling and its available
-   source-owned checks.
-
-Use [runtime-filesystem](runtime-filesystem.md) to distinguish Nuxt discovery
-entrypoints from domain owners. Do not infer authority from the route, visible
-brand or folder name alone.
-
 ## Current repository sources
 
 - package.json owns package identity, dependencies, exports and commands.

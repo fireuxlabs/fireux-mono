@@ -19,7 +19,7 @@ atomically creates the Kitchen and its grant. The full path still creates a
 same-ID non-physical Place for a name-only start. The opt-in `workspaceOnly`
 [registration](../../packages/extensions/fireux-kitchens/src/module.ts) instead
 creates a hidden Kitchen with its own name and no Place read or write.
-The [Workspace route](../../packages/extensions/fireux-kitchens/src/runtime/kitchen/pages/workspace.vue)
+The [Workspace route](https://github.com/fireuxlabs/fireux-mono/blob/5a06d53b1cfc78bd9bef03b6302d2c401edfdc40/packages/extensions/fireux-kitchens/src/runtime/kitchen/pages/workspace.vue)
 reuses Core sign-in and Workspace selection, reads the Kitchen without Place
 hydration, and uses the [canonical update command](../../packages/extensions/fireux-kitchens/src/runtime/kitchen/server/identity/update.ts)
 for rename. The full [Misebox composition](../../projects/misebox/misebox-app/nuxt.config.ts)
@@ -31,13 +31,13 @@ starter Menus through its own [guest workflow](../../packages/extensions/fireux-
 - **Storage already fits.** Items and Menus are sibling Kitchen collections. A
   Section placement does not own the Item. Removing a placement leaves the Item
   intact. The same Item can appear in multiple Menus.
-- **Navigation is a grouping.** The [Items route](../../packages/extensions/fireux-kitchens/src/runtime/pages/workspace/kitchen/menu/items/index.vue)
+- **Navigation is a grouping.** The [Items route](https://github.com/fireuxlabs/fireux-mono/blob/5a06d53b1cfc78bd9bef03b6302d2c401edfdc40/packages/extensions/fireux-kitchens/src/runtime/pages/workspace/kitchen/menu/items/index.vue)
   appears under Menus. Its components are under `Workspace/Menu/Items`, and its
   record definitions are under `kitchen/records/menus/items`. These paths imply
   Menu ownership even though the reader uses the selected Kitchen's `dishes`.
   An Items-only App can be given its own entrance without moving any data.
-- **Item Detail reaches into Menu.** It reads the [Item once](../../packages/extensions/fireux-kitchens/src/runtime/pages/workspace/kitchen/menu/items/%5BdishId%5D.vue),
-  then [mounts Menu presentation](../../packages/extensions/fireux-kitchens/src/runtime/kitchen/components/Workspace/Menu/Items/Detail/Index.vue),
+- **Item Detail reaches into Menu.** It reads the [Item once](https://github.com/fireuxlabs/fireux-mono/blob/2d514ec231f3897f3d79c996d48b47ff6b54cd12/packages/extensions/fireux-kitchens/src/runtime/pages/workspace/kitchen/menu/items/%5BdishId%5D.vue),
+  then [mounts Menu presentation](https://github.com/fireuxlabs/fireux-mono/blob/342b57d56cee6bf39a02551507f9c0d55107f026/packages/extensions/fireux-kitchens/src/runtime/kitchen/components/Workspace/Menu/Items/Detail/Index.vue),
   which can look up a public placement. In the Lasagne direction, an App with
   Menu enabled can compose that preview around the Item-owned detail.
 - **Deletion has a deliberate reverse check.** [Item delete](../../packages/extensions/fireux-kitchens/src/runtime/kitchen/server/items/delete.ts)
@@ -121,7 +121,7 @@ how the narrow installation is documented.
 
 | Step             | Canon applied to the source                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| FireUX → Entity  | [FireUX package ownership](../concepts/fireux.md#package-and-data-ownership) and [Lasagne](../concepts/lasagne.md) put neutral mechanics in Core, domain truth in Extensions, and product composition above them. [Workspace](../concepts/workspace.md) supplies selection and framing. The Kitchen reader and commands still check current App membership and the Kitchen grant. Entity ignorance does not remove those authorization inputs.                                                                                                                                                                                                                                                                                                                          |
+| FireUX → Entity  | [FireUX package ownership](https://github.com/fireuxlabs/fireux-mono/blob/a05436250043eee1815ad8bbff083c9c93dbead4/docs/concepts/fireux.md#package-and-data-ownership) and [Lasagne](../concepts/lasagne.md) put neutral mechanics in Core, domain truth in Extensions, and product composition above them. [Workspace](../concepts/workspace.md) supplies selection and framing. The Kitchen reader and commands still check current App membership and the Kitchen grant. Entity ignorance does not remove those authorization inputs.                                                                                                                                                                                                                                                                                                                          |
 | Entity → Kitchen | [Entity classification](../concepts/entities.md#kitchen-owned-menu-identity) allows Menu to be a distinct Entity with a Kitchen-scoped document and a sibling source root. The narrow Kitchen mode uses the same canonical Kitchen root, with name-only creation and rename functioning locally without Place or operational child records.                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | Kitchen → Items  | Item is a Kitchen-owned Record with its own child document and stable ID. It can be acquired once and reused by both Workspace detail and Menu consumers. [Firestore ownership](../concepts/firestore-entity.md#choose-the-document-shape-by-ownership) supports sibling `dishes` and `menus` collections and nested Menu placements. The [runtime convention](../concepts/runtime-filesystem.md#domain-component-surfaces) explicitly lets Workspace component folders follow navigation, so `Workspace/Menu/Items` can be correct for the full App. `records/menus/items` is less clear for a Kitchen-owned definition, but [the Entity map](../concepts/entities.md#parent-owned-records) already identifies it correctly. Neither folder requires a Firestore move. |
 
@@ -139,15 +139,15 @@ how the narrow installation is documented.
   include Service and Tables settings. Narrow its write surface if this mode
   is intended to exclude those capabilities completely.
 - **Item identity is independent, but the screen imports Menu.** The
-  [Item detail](../../packages/extensions/fireux-kitchens/src/runtime/kitchen/components/Workspace/Menu/Items/Detail/Index.vue)
+  [Item detail](https://github.com/fireuxlabs/fireux-mono/blob/342b57d56cee6bf39a02551507f9c0d55107f026/packages/extensions/fireux-kitchens/src/runtime/kitchen/components/Workspace/Menu/Items/Detail/Index.vue)
   uses one owning Item read, in line with Lasagne. It also mounts a Menu-owned
   preview directly. Prove the baseline with that preview absent and compose
   it above the Item surface in the full App. The deletion reference check
   protects existing downstream data and should remain intact while this is done.
 - **The narrow Workspace previously left saved selection unreconciled.**
-  [The page](../../packages/extensions/fireux-kitchens/src/runtime/kitchen/pages/workspace.vue)
+  [The page](https://github.com/fireuxlabs/fireux-mono/blob/5a06d53b1cfc78bd9bef03b6302d2c401edfdc40/packages/extensions/fireux-kitchens/src/runtime/kitchen/pages/workspace.vue)
   now reuses settled-grant reconciliation, matching the
-  [full Kitchen controller](../../packages/extensions/fireux-kitchens/src/runtime/kitchen/composables/workspace/useKitchenWorkspace.ts).
+  [full Kitchen controller](https://github.com/fireuxlabs/fireux-mono/blob/5a06d53b1cfc78bd9bef03b6302d2c401edfdc40/packages/extensions/fireux-kitchens/src/runtime/kitchen/composables/workspace/useKitchenWorkspace.ts).
   See the [local checkpoint](#kitchen-only-local-checkpoint).
 - **Currency ownership is already established.** The earlier audit treated
   ownership as open. [Finance](../../packages/extensions/fireux-finance/README.md#operational-default-currency)
@@ -160,7 +160,7 @@ how the narrow installation is documented.
 
 ### What the docs leave unresolved
 
-- The [Kitchens README](../../packages/extensions/fireux-kitchens/README.md#kitchen-only-workspace)
+- The [Kitchens README](https://github.com/fireuxlabs/fireux-mono/blob/5937d6aeaad4a423fb1cfec7d549b4727068aaf2/packages/extensions/fireux-kitchens/README.md#kitchen-only-workspace)
   now explains the opt-in mode and points to `models/model.ts`. The
   [Misebox onboarding guide](https://github.com/fireuxlabs/fireux-mono/blob/f1f56953562ad318096273546099dbee991a6bb2/packages/ecosystem/fireux-misebox/docs/ai/misebox-context.md#kitchen-onboarding)
   describes the Place-writing path used by full Misebox.
@@ -217,10 +217,10 @@ and the recorded local checkpoints.
 
 ### Where the boundaries hold
 
-- **FireUX → Entity.** The [platform ownership map](../concepts/fireux.md#package-and-data-ownership)
-  and [Workspace contract](../concepts/workspace.md#ownership) put selection
+- **FireUX → Entity.** The [platform ownership map](https://github.com/fireuxlabs/fireux-mono/blob/a05436250043eee1815ad8bbff083c9c93dbead4/docs/concepts/fireux.md#package-and-data-ownership)
+  and [Workspace contract](https://github.com/fireuxlabs/fireux-mono/blob/23616afc323db27f52762d9025841c6721735d69/docs/concepts/workspace.md#ownership) put selection
   and framing in Workspace, and record authority in the domain. The
-  [Kitchen-only controller](../../packages/extensions/fireux-kitchens/src/runtime/kitchen/composables/workspace/useKitchenOnlyWorkspace.ts)
+  [Kitchen-only controller](https://github.com/fireuxlabs/fireux-mono/blob/5a06d53b1cfc78bd9bef03b6302d2c401edfdc40/packages/extensions/fireux-kitchens/src/runtime/kitchen/composables/workspace/useKitchenOnlyWorkspace.ts)
   uses shared selection and waits for settled Kitchen grants. App membership
   and the Kitchen grant are valid inputs to authority. They remain separate
   from identity and from the saved selection.
@@ -233,7 +233,7 @@ and the recorded local checkpoints.
 - **Kitchen → Items.** The [Entity map](../concepts/entities.md#parent-owned-records)
   calls Item a Kitchen-owned Record. Its stable child document and exact
   detail URL are consistent with that classification. The
-  [direct Items page](../../packages/extensions/fireux-kitchens/src/runtime/kitchen/pages/items.vue)
+  [direct Items page](https://github.com/fireuxlabs/fireux-mono/blob/5a06d53b1cfc78bd9bef03b6302d2c401edfdc40/packages/extensions/fireux-kitchens/src/runtime/kitchen/pages/items.vue)
   gates the editor on the selected Kitchen. The tested name-only create,
   list, detail and rename work without Menu registration. A Menu placement
   [references the existing Item](../../packages/extensions/fireux-kitchens/src/runtime/menu/server/items/write.ts).
@@ -252,7 +252,7 @@ and the recorded local checkpoints.
   and write boundaries are the concern. The storage rule already permits
   root maps, so changing those boundaries need not start with a data move.
 - **Item code still knows its Menu consumer.** The full App
-  [Item detail](../../packages/extensions/fireux-kitchens/src/runtime/kitchen/components/Workspace/Menu/Items/Detail/Index.vue)
+  [Item detail](https://github.com/fireuxlabs/fireux-mono/blob/342b57d56cee6bf39a02551507f9c0d55107f026/packages/extensions/fireux-kitchens/src/runtime/kitchen/components/Workspace/Menu/Items/Detail/Index.vue)
   includes a Menu preview, and the shared
   [Item actions](../../packages/extensions/fireux-kitchens/src/runtime/kitchen/composables/items/useItemActions.ts)
   explicitly refresh Menu payload keys after writes, even when called by the
@@ -264,7 +264,7 @@ and the recorded local checkpoints.
 - **The Item editor opens a broader session than it uses.** Its
   [scope guard](../../packages/extensions/fireux-kitchens/src/runtime/kitchen/composables/items/useItemEditorScope.ts)
   reads only the membership portion of the
-  [User session](../../packages/core/fireux-core/src/runtime/user/composables/session/useUserSession.ts),
+  [User session](https://github.com/fireuxlabs/fireux-mono/blob/19921ed32f834f3f676a3634bf95ad69370251e0/packages/core/fireux-core/src/runtime/user/composables/session/useUserSession.ts),
   which also starts the canonical User reader. The editor also consumes
   [Kitchen access](../../packages/extensions/fireux-kitchens/src/runtime/kitchen/composables/useKitchenAccess.ts),
   which already resolves App membership. A future cleanup can remove the

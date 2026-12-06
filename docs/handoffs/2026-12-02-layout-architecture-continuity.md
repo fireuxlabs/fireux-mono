@@ -130,7 +130,7 @@ authority are separate. No live writes or layout changes are part of transfer.
 Misebox remains bottom-up through Items, Menus, Services and Orders. Kitchen
 operator authority and migration remain separate decisions. The ordered
 MenuItem projection and its public detail boundary are in the
-[Item and Menu handoff](2026-12-01-item-menu-walking-mode.md).
+[Item and Menu handoff](https://github.com/fireuxlabs/fireux-mono/blob/2d514ec231f3897f3d79c996d48b47ff6b54cd12/docs/handoffs/2026-12-01-item-menu-walking-mode.md).
 Trace and Giraffe findings stay available for product decisions in the
 [Workspace direction](../audits/2026-11-30-misebox-workspace-direction.md).
 
@@ -224,8 +224,8 @@ outstanding.
    branch, worktree, HEAD and status before acting.
 2. Read the [FireUX canon](../concepts/fireux.md), [Workspace convention](../concepts/workspace.md)
    and the owning package and App READMEs. Inspect the linked source above.
-3. Read [Alpha 27](2026-11-30-alpha-27-final-continuity-audit.md),
-   [28](alpha-28.md), [29](alpha-29.md) and [30](alpha-30.md) for historical
+3. Read [Alpha 27](https://github.com/fireuxlabs/fireux-mono/blob/2d514ec231f3897f3d79c996d48b47ff6b54cd12/docs/handoffs/2026-11-30-alpha-27-final-continuity-audit.md),
+   [28](https://github.com/fireuxlabs/fireux-mono/blob/2d514ec231f3897f3d79c996d48b47ff6b54cd12/docs/handoffs/alpha-28.md), [29](https://github.com/fireuxlabs/fireux-mono/blob/2d514ec231f3897f3d79c996d48b47ff6b54cd12/docs/handoffs/alpha-29.md) and [30](https://github.com/fireuxlabs/fireux-mono/blob/2d514ec231f3897f3d79c996d48b47ff6b54cd12/docs/handoffs/alpha-30.md) for historical
    reasoning. The [repository layout audit](../audits/2026-12-01-fireux-repository-layout-audit.md)
    is a dated inventory. Check live source for current registration.
 4. Source Codex conversation: [FireUX — Architecture Reset](codex://threads/01a2153d-2bb5-79e2-b1dc-a479e5dc13c6).

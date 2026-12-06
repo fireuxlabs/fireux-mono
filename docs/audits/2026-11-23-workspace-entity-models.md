@@ -29,7 +29,7 @@ a time with no duplicate type or forwarding file. Existing `server/records/`
 and `utils/records/` describe jobs within a technical directory. They do not
 need to move for this convention. `models/` may keep genuinely consumed
 defaults next to a contract while the owning boundaries are being aligned.
-See the [Workspace contract](../concepts/workspace.md#entity-integration) and
+See the [Workspace contract](https://github.com/fireuxlabs/fireux-mono/blob/23616afc323db27f52762d9025841c6721735d69/docs/concepts/workspace.md#entity-integration) and
 [Entity map](../concepts/entities.md).
 
 ## Workspace Entity comparison

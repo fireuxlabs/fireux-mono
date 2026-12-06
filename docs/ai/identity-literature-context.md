@@ -36,14 +36,13 @@ routes, readers, commands and access policy that implement them.
   supplies commercial amounts and formulas. Each Main App owns its tier
   selection, capability limits and eligible offers. Tenant pricing follows the
   tenant's own customer offer.
-- [FireUX platform literature](../concepts/fireux.md#fireux-app-public-literature)
+- [FireUX platform literature](../../projects/fireux/fireux-app/README.md)
   owns the framework, source guide and ecosystem-creation path. A Main App
   may advertise a branded App within its existing ecosystem when a supported
-  workflow exists. [Core App initialization](../../packages/core/fireux-core/src/runtime/server/api/internal/app/initialize.post.ts)
-  is internal setup.
-- The [entrance map](../concepts/workspace.md#public-and-workspace-entry-points)
+  workflow exists. Public literature supplies no initialization authority.
+- The [entrance map](../concepts/workspace.md#app-experiences-and-page-structure)
   owns public Home and Workspace arrival differences. The
-  [artwork map](../concepts/brand-assets.md#photographic-media) owns shared image
+  [artwork map](../concepts/brand-assets.md#artwork-authority) owns shared image
   guidance.
 
 ## Authority and source references
@@ -52,7 +51,7 @@ Start with the owning routes, authored copy, catalogues, readers and commands.
 Compare the nearest maintained Main App or shared component before changing
 a claim. A landing summarises its child offers and capabilities.
 
-Core owns the [public metadata projection](../../packages/core/fireux-core/src/runtime/app/server/index/meta.ts).
+Core owns the [public App projection](../../packages/core/fireux-core/server/app/read.ts).
 The App bundle owns the shared viewer. Each App selects its own
 [metadata route and indexing policy](../concepts/app-config.md#public-metadata-reference).
 Consult page-level head source for overrides.

@@ -26,8 +26,7 @@ Nuxt. FireUX's domain owner chooses the exact input, scope, authority and result
 
 ## API reads and refresh
 
-Use the owning live reader for mutable projections. Core supplies the
-[server transport](../../packages/core/fireux-core/src/runtime/server/README.md#api-reads-and-refresh)
-and [Nuxt client reader](../../packages/core/fireux-core/src/runtime/composables/README.md#native-api-read-ownership).
-Domains own their joins, dependency scopes, publication and DTOs. Keep
-loading, absence, errors and scope changes distinguishable.
+Use the owning reader for mutable projections. Core supplies protected
+[authenticated reads](../../packages/core/fireux-core/app/composables/useAuthRead.ts).
+The domain owns joins, publication, and response fields. Keep loading,
+absence, errors and scope changes distinguishable.

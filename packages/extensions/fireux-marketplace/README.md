@@ -1,9 +1,5 @@
-# TODO
+# FireUX Marketplace
 
-Updated: 2026-07-27
-Ref: 796952bf0
-Role: guard-required placeholder, not canon
+Marketplace owns Store, offer, and operational commerce contracts. See the [Marketplace map](../../../docs/concepts/marketplace.md).
 
-TODO: Rebuild this README only after the concept maps and package contracts are settled.
-
-See the [Marketplace concept map](../../../docs/concepts/marketplace.md) for the shared boundary.
+Start at the [module entry](src/module.ts) and check the consuming App for enabled behavior.

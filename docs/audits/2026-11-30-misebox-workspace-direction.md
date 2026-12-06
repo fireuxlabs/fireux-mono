@@ -2,7 +2,7 @@
 
 - Agreed direction, 2026-11-30
 - Native review baseline `d352d9b6f`
-- Independent design input [Misebox Workspace proposal](2026-11-30-misebox-workspace-proposal.md)
+- Independent design input [Misebox Workspace proposal](https://github.com/fireuxlabs/fireux-mono/blob/2d514ec231f3897f3d79c996d48b47ff6b54cd12/docs/audits/2026-11-30-misebox-workspace-proposal.md)
 
 ## Product decisions
 

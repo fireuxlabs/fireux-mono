@@ -86,16 +86,6 @@ their real collection, focus and Tool composition is deliberately proved.
   asymmetric records/tools grid when the operation benefits from an at-a-glance
   workspace.
 
-## Stop signals
-
-- A create form, QR generator, or multi-step review workflow expands directly
-  in the browse entry.
-- Inspect, update, or delete controls appear on the collection entry instead
-  of the selected record's child route.
-- Tool controls are mixed into the record list without a record-level reason.
-- A shared component starts fetching domain records or deciding permissions.
-- A new operation is classified before its real records and tools exist.
-
 ## Refresh and verification
 
 When the family changes:

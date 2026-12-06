@@ -24,85 +24,19 @@ App identity, policy and optional capabilities remain App-owned.
 
 ## Ownership boundaries
 
-- The ecosystem package owns Firebase identity/config and shared brand assets.
-- `fireux-properties` owns reusable Property models, Workspace surfaces, and
-  property behavior. Root relationships, management and stamps remain outside
-  nested Identity; Identity owns profile, slug, status and publication facts.
-  Optional valuation is separate and never required to publish an Identity
-  summary. Canonical readers accept only that current shape. Malformed granted
-  roots surface a collection failure and preserve selection. Source-owned
-  `property-model-shape.test.mjs` and `property-public-directory.test.mjs` prove
-  this boundary; stored-data conversion remains a separately authorized cutover.
-- `fireux-reservations` owns Property-scoped reservation truth, channel
-  provenance, availability presentation, and the Property Workspace booking
-  operations. Reservations are canonical children of Property so the global
-  app and branded tenant apps do not create competing stay records.
-- Reservation-owned Overview composes the Reservations and Calendar summaries
-  from one authorized live collection. Counts and recorded nights are shown only
-  after a settled read; pending, failure, missing scope and truncated results stay
-  explicit. Calendar summaries describe recorded stays, not available dates.
-- Reservation detail consumes the existing exact authorized live GET through
-  `usePropertyReservation`; the collection reader remains for lists and summaries.
-  Detail availability does not depend on the list's 500-record bound. Account,
-  Property and record identity are part of the live request scope; obsolete or
-  failed detail data is hidden. Verify with the Reservation-owned
-  `src/test/reservation-detail.test.mjs`.
-- Reservation handlers validate
-  the current App membership, root management, and Property association;
-  Team role labels do not grant or restrict development access. Active stays claim one
-  deterministic Property-scoped night document per occupied date in the same
-  transaction as Reservation creation or lifecycle changes. Date ranges are
-  validated before writes for every status, including cancelled creation and
-  merged updates; cancellation suppresses night allocation, not date validity.
-  Verify with `fireux-reservations/src/test/reservation-command.test.mjs`.
-- The BuenoHost global app owns ecosystem-level product-collection and management
-  composition.
-- The BuenoHost global App opens its public Property Directory at `/`, using the
-  Property-owned published summary projection. Its App-owned management composition
-  lives at `/workspace/property`; product literature remains at `/about`.
-  The Workspace reads current AppUser Property associations through the
-  Property-owned index and keeps one selected Property. Public discovery is not
-  a Reservation or booking promise, and never consumes private operational roots.
-  The public reader excludes inactive/unpublished records before validating the
-  public summary fields; unrelated management/valuation/stamp metadata does not
-  gate discovery. Malformed published summaries remain explicit source errors.
-- The shared `/workspace/property` entry is available to guests, matching the
-  global App entry. Personal Property associations require a signed-in account;
-  individual capabilities retain their own authentication requirements.
-  Property retains its trusted onboarding endpoint and canonical root planner,
-  but has no rendered creation journey or `/workspace/property/create` route.
-  Public discovery does not advertise an unavailable creation action; the
-  creation UI remains a capability and Tool gap.
-- Tenant apps own their property-specific presentation, copy, and
-  contact/booking-channel configuration. Authored stay descriptions and contact
-  copy live in App `app/content/site.ts`, imported by their existing pages; they
-  are presentation data, not canonical Property or Reservation records. Each root Property owns
-  `team/{memberId}`, Team requests, Reservations, Calendar records, and protected
-  support; root management plus AppUser membership and explicit Property association bound tenant targets.
-  Property and Portfolio Team use the shared `name`, `user_id`, `role_ids`
-  record and shared Team commands, with named domain entrypoints. Onboarding
-  records the AppUser relationship atomically; index discovery does not use
-  Team records or retired App-support arrays. Nuxt
-  config does not pin target IDs.
-- Apps that expose the Property Reservation Workspace use the shared SSR
-  Functions deployment shape; static-only hosting cannot provide its trusted
-  authenticated server boundary.
-- A BuenoHost App declares the Property Workspace and its App policy;
-  `fireux-buenohost` installs the Property and Reservation extensions required
-  by that Workspace. Apps do not repeat those module selections, while direct
-  App imports still require direct package dependencies. Each maintained App
-  selects the Ecosystem bundle for its Main App or the App bundle for tenants,
-  then its conditional Properties/Reservations and BuenoHost native layers.
-  The App bundle supplies Core, Blogs, Products and AI. The same Property workspace
-  flag controls native layers and ecosystem module installation. Conventional
-  discovery belongs to the owning package layer; explicit domain registration
-  and trusted handler policy remain module-owned.
-- Project apps do not own a competing `.firebaserc` or duplicate the ecosystem
-  Firebase config.
-- BuenoHost Workspace surfaces consume the shared Workspace–Entity family
-  proved by the Project and Kitchen siblings. Property and Portfolio packages
-  retain their Entity data and actions; BuenoHost Apps compose them and must
-  not introduce a parallel Workspace selection, Team, landing, or Test system.
+- BuenoHost owns ecosystem Firebase configuration and shared brand assets.
+  The App owns identity, routes, deployment, and property-specific copy.
+- Properties owns canonical Property identity, Workspace and venue links.
+  Place supplies independently owned venue facts. Preserve protected
+  management, Team, and valuation fields when exposing a public summary.
+- Reservations owns Property-scoped reservation and calendar facts. Authored
+  stay or contact copy does not create a reservation or grant access.
+- Workspace uses the active App's scoped Property association. AppUser
+  membership and Team roster do not substitute for the domain's authority.
+  Protected reservation management requires its authenticated server runtime.
+- Inspect the App config and package registration before changing either
+  the native composition or a retained consumer. Live data changes and
+  launch remain separately authorized.
 
 ## Authority and current sources
 

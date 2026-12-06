@@ -62,8 +62,8 @@ undeployed.
 ## First checkpoint
 
 Established the Data, Shared, and Domain convention in the
-[Workspace map](../concepts/workspace.md#entity-integration) and its integration
-guidance in the [Workspace README](../../packages/extensions/fireux-workspace/README.md#entity-integration).
+[Workspace map](https://github.com/fireuxlabs/fireux-mono/blob/23616afc323db27f52762d9025841c6721735d69/docs/concepts/workspace.md#entity-integration) and its integration
+guidance in the [Workspace README](https://github.com/fireuxlabs/fireux-mono/blob/23616afc323db27f52762d9025841c6721735d69/packages/extensions/fireux-workspace/README.md#entity-integration).
 This checkpoint changes those two documents and this handoff. Runtime, model
 files, public Menu work and Firestore paths remain as they were.
 

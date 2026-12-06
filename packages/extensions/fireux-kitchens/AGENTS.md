@@ -13,6 +13,5 @@ composable.
 
 Preserve Kitchen authorization and trusted operations. Decide which
 capability results may be public before exposing any internal workflow or
-data. The nutrition example in the
-[Workspace handoff](../../../docs/handoffs/2026-12-04-walking-to-working-entity-workspace.md)
-remains parked.
+data. See the [Misebox Item contract](../../ecosystem/fireux-misebox/README.md#misebox-item)
+for optional hospitality presentation.

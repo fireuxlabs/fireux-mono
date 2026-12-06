@@ -80,14 +80,14 @@ remains unverified.
 
 ### Historical context
 
-- [Alpha 30](../handoffs/alpha-30.md) and the
+- [Alpha 30](https://github.com/fireuxlabs/fireux-mono/blob/2d514ec231f3897f3d79c996d48b47ff6b54cd12/docs/handoffs/alpha-30.md) and the
   [Layout Architecture handoff](../handoffs/2026-12-02-layout-architecture-continuity.md)
   record an earlier technical-role-first source convention. The
   [current runtime map](../concepts/runtime-filesystem.md) places domain code
   by entity inside native runtime boundaries. Workspace is the management
   environment for an entity. Native named layouts own the surrounding frame.
-- The December 4 [Firestore](../handoffs/2026-12-04-development-context-and-firestore-architecture.md)
-  and [Entity and Workspace](../handoffs/2026-12-04-walking-to-working-entity-workspace.md)
+- The December 4 [Firestore](https://github.com/fireuxlabs/fireux-mono/blob/2d514ec231f3897f3d79c996d48b47ff6b54cd12/docs/handoffs/2026-12-04-development-context-and-firestore-architecture.md)
+  and [Entity and Workspace](https://github.com/fireuxlabs/fireux-mono/blob/2d514ec231f3897f3d79c996d48b47ff6b54cd12/docs/handoffs/2026-12-04-walking-to-working-entity-workspace.md)
   handoffs record the original pause and proposals. The developer subsequently
   authorized Phase 2. The Core README and worktree establish the implemented
   SDK contract. The previous KitchenItem experiment is evidence for that
@@ -298,7 +298,7 @@ index b840568255721f7d64210508d4261f9cf1dccb86..043e44126e67e597791fa65dcdd5d750
  actor and exact target independently of client Firestore Security Rules.
 -Use native Firebase and VueFire for authorized reactive acquisition. The
 -independent Core database foundation is a separate implementation phase.
--See the [Firestore handoff](../handoffs/2026-12-04-development-context-and-firestore-architecture.md).
+-See the [Firestore handoff](https://github.com/fireuxlabs/fireux-mono/blob/2d514ec231f3897f3d79c996d48b47ff6b54cd12/docs/handoffs/2026-12-04-development-context-and-firestore-architecture.md).
 +Use the [Core Firestore foundation](../../packages/core/fireux-core/README.md#firestore-foundation)
 +for native SDK bindings and VueFire for authorized reactive acquisition.
  Use the [mutation context](firestore-mutations-context.md) and the owning App's
@@ -322,7 +322,7 @@ index ede9075b455ef1290ff793d9838e87379c8587b5..3d38ac81eb24eeb1bdd6ef61447fb25e
  an authorized Rules boundary and approval for the full stored document. Keep
  trusted operations in Nitro.
  
--The [Firestore foundation handoff](../handoffs/2026-12-04-development-context-and-firestore-architecture.md)
+-The [Firestore foundation handoff](https://github.com/fireuxlabs/fireux-mono/blob/2d514ec231f3897f3d79c996d48b47ff6b54cd12/docs/handoffs/2026-12-04-development-context-and-firestore-architecture.md)
 -records the proposed independent Core client and server interfaces. Their
 -signatures and implementation remain a later phase.
 +The [Core Firestore foundation](../../packages/core/fireux-core/README.md#firestore-foundation)
@@ -376,14 +376,14 @@ index 9a01116e0a854af16ea313c902249cbfa224975d..d34ffbe71aea51b50effbae27cfd0bb7
 +
 +### Historical context
 +
-+- [Alpha 30](../handoffs/alpha-30.md) and the
++- [Alpha 30](https://github.com/fireuxlabs/fireux-mono/blob/2d514ec231f3897f3d79c996d48b47ff6b54cd12/docs/handoffs/alpha-30.md) and the
 +  [Layout Architecture handoff](../handoffs/2026-12-02-layout-architecture-continuity.md)
 +  record an earlier technical-role-first source convention. The
 +  [current runtime map](../concepts/runtime-filesystem.md) places domain code
 +  by entity inside native runtime boundaries. Workspace is the management
 +  environment for an entity. Native named layouts own the surrounding frame.
-+- The December 4 [Firestore](../handoffs/2026-12-04-development-context-and-firestore-architecture.md)
-+  and [Entity and Workspace](../handoffs/2026-12-04-walking-to-working-entity-workspace.md)
++- The December 4 [Firestore](https://github.com/fireuxlabs/fireux-mono/blob/2d514ec231f3897f3d79c996d48b47ff6b54cd12/docs/handoffs/2026-12-04-development-context-and-firestore-architecture.md)
++  and [Entity and Workspace](https://github.com/fireuxlabs/fireux-mono/blob/2d514ec231f3897f3d79c996d48b47ff6b54cd12/docs/handoffs/2026-12-04-walking-to-working-entity-workspace.md)
 +  handoffs record the original pause and proposals. The developer subsequently
 +  authorized Phase 2. The Core README and worktree establish the implemented
 +  SDK contract. The previous KitchenItem experiment is evidence for that
@@ -397,7 +397,7 @@ index 9a01116e0a854af16ea313c902249cbfa224975d..d34ffbe71aea51b50effbae27cfd0bb7
 -2. **Foundation.** Establish the independent Core Firestore client and server
 -   database contracts, CRUD and native reactivity on disposable emulator data.
 -   The proposed interface names and the existing KitchenItem proof are recorded
--   in the [Firestore handoff](../handoffs/2026-12-04-development-context-and-firestore-architecture.md).
+-   in the [Firestore handoff](https://github.com/fireuxlabs/fireux-mono/blob/2d514ec231f3897f3d79c996d48b47ff6b54cd12/docs/handoffs/2026-12-04-development-context-and-firestore-architecture.md).
 +   and canon. Complete at the checkpoint above.
 +2. **Foundation.** Establish and verify native Firestore bindings before
 +   moving entity consumers. Source review is the current step.
@@ -415,7 +415,7 @@ index 9a01116e0a854af16ea313c902249cbfa224975d..d34ffbe71aea51b50effbae27cfd0bb7
  
 -Phase 2 is paused until the developer explicitly authorizes implementation.
 +Entity spine implementation requires separate developer authorization.
- The [Workspace handoff](../handoffs/2026-12-04-walking-to-working-entity-workspace.md)
+ The [Workspace handoff](https://github.com/fireuxlabs/fireux-mono/blob/2d514ec231f3897f3d79c996d48b47ff6b54cd12/docs/handoffs/2026-12-04-walking-to-working-entity-workspace.md)
  preserves the discussion and audit evidence that led to this sequence.
  
 diff --git a/packages/core/fireux-core/README.md b/packages/core/fireux-core/README.md

@@ -18,7 +18,7 @@ for available customer and staff surfaces.
 | Place     | Physical venue: name, address, branding and facilities.                               |
 | Kitchen   | Food operation at a Place; owns dishes, menus, promotions and service settings.       |
 | Item      | The Kitchen-owned record for a dish or drink. The operator catalogue is called Items. |
-| Menu      | Organises dishes and meal deals into sections, or presents an uploaded document.      |
+| Menu      | Organises the Kitchen’s customer offer. Native Menu uses an ordered list of MenuItems.      |
 | Promotion | A discount or meal deal supplying promotional prices.                                 |
 | Browse    | Explore menus without selecting how to receive food.                                  |
 | Surface   | A screen that presents existing food and service choices.                             |
@@ -26,8 +26,7 @@ for available customer and staff surfaces.
 Use **dish** or **drink** in customer copy when it describes the food. In source
 and architecture docs, use **Item** for the Kitchen-owned record. The collection
 is `items` and the route parameter is `itemId`. A **Menu placement** has its
-own ID and stores `item_id` to reference an Item in its Kitchen. **Item selling
-terms** describe the Item's price, currency and choice groups.
+own ID and stores `item_id` to reference an Item in its Kitchen. In native Misebox, the MenuItem owns its selling price and Kitchen supplies currency. See the [Menu contract](../../../../docs/concepts/family-menu.md#native-menu-contract).
 
 ## Kitchen Services
 

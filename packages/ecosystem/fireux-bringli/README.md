@@ -1,7 +1,5 @@
-# TODO
+# Bringli
 
-Updated: 2026-06-17
-Ref: 37fb262f0
-Role: guard-required placeholder, not canon
+Bringli owns its ecosystem Firebase binding and supplier-oriented composition.
 
-TODO: Rebuild this README only after the concept maps and package contracts are settled.
+Start at the [Supplier App configuration](src/config/app/supplier-layer.ts) and check the consuming App for enabled behavior.

@@ -116,8 +116,8 @@ only in the guarded development provisioning database.
 The historical Misebox profile and App join controls are recoverable from
 `587bad7c9:projects/misebox/misebox-app/app/components/MiseboxAuth.client.vue`
 with `git show`. The current reset provides
-[UserCreate](../../packages/core/fireux-core/app/components/User/Create.vue)
-and [AppUserCreate](../../packages/core/fireux-core/app/components/AppUser/Create.vue)
+[UserCreate](https://github.com/fireuxlabs/fireux-mono/blob/001aac66d7102909fbe553aa683de63ba486cf31/packages/core/fireux-core/app/components/User/Create.vue)
+and [AppUserCreate](https://github.com/fireuxlabs/fireux-mono/blob/001aac66d7102909fbe553aa683de63ba486cf31/packages/core/fireux-core/app/components/AppUser/Create.vue)
 through their owning Detail components. Misebox supplies its Terms and Privacy
 URLs. Both Detail components display the returned entity after an explicit
 POST. Join sends no body and reports the existing User-profile prerequisite
@@ -271,7 +271,7 @@ package and project lanes.
   The [Misebox page](../../projects/misebox/misebox-app/app/pages/index.vue)
   supplies Google to Core's [Auth Detail](../../packages/core/fireux-core/app/components/Auth/Detail.client.vue)
   and shares the browser Firebase session with User and AppUser Detail.
-- [App Detail](../../packages/core/fireux-core/app/components/App/Detail.vue)
+- [App Detail](https://github.com/fireuxlabs/fireux-mono/blob/915e4be1bd7577d556f2e024d8e7d4294af1b1f5/packages/core/fireux-core/app/components/App/Detail.vue)
   owns the keyed SSR fetch of [the running App](../../packages/core/fireux-core/server/api/app/detail.get.ts).
   The deployment App ID and private Firebase target select an exact record.
   Blank and Misebox render the page heading and card from that one result.

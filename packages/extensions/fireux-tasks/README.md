@@ -1,7 +1,5 @@
-# TODO
+# FireUX Tasks
 
-Updated: 2026-06-17
-Ref: 37fb262f0
-Role: guard-required placeholder, not canon
+Tasks provides the registered task capability. Consuming Apps decide where to compose it.
 
-TODO: Rebuild this README only after the concept maps and package contracts are settled.
+Start at the [module entry](src/module.ts) and check the consuming App for enabled behavior.

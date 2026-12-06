@@ -16,5 +16,5 @@ The provider-backed mode handles billable execution. The simulator is for
 development. The local Codex transport is limited to the serialized task
 input and an isolated development session. Keep credentials out of browser
 payloads, bound file and provider work, and preserve explicit processing and
-usage approval. [Kitchen Menu preparation](../fireux-kitchens/README.md#menu-document-review)
+usage approval. [Kitchen Menu preparation](../fireux-kitchens/README.md#historical-kitchen-runtime)
 is the reference consumer. A business inbox remains a product proposal.

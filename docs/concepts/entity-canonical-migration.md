@@ -19,7 +19,7 @@ evidence required before an Entity may be described as aligned.
 
 - Parent: [Spine](spine.md)
 - Horizontal: [Entities](entities.md), [Entity Detail](family-entity-detail.md),
-  [Entity Collection Page](family-entity-collection-page.md), [Debug](../../packages/core/fireux-core/src/runtime/components/Diagnostics/README.md), and
+  [Entity Collection Page](family-entity-collection-page.md), [Debug](https://github.com/fireuxlabs/fireux-mono/blob/979e61f093a6a4ddbccebc12fcd7a15823c45514/packages/core/fireux-core/src/runtime/components/Diagnostics/README.md), and
   [Runtime filesystem](runtime-filesystem.md)
 - Firestore mutation authority:
   [`docs/ai/firestore-mutations-context.md`](../ai/firestore-mutations-context.md)

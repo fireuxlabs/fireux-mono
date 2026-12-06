@@ -108,7 +108,7 @@ Keep progress incremental: **inspect → choose one slice → build → verify �
 
 ## Reference anchors
 
-- [Item Detail and Capability Relationships](2026-11-20-item-detail-capability-relationships.md) — small Item Detail and smart capability principles.
+- [Item Detail and Capability Relationships](https://github.com/fireuxlabs/fireux-mono/blob/2d514ec231f3897f3d79c996d48b47ff6b54cd12/docs/handoffs/2026-11-20-item-detail-capability-relationships.md) — small Item Detail and smart capability principles.
 - [Workspace Entity family](../concepts/workspace.md) — current cross-domain composition and accepted differences.
 - [Entities](../../docs/concepts/entities.md) — Entity versus parent-owned Record.
 - [Workspace](../../docs/concepts/workspace.md) — shared management surface, not stored Workspace Entity.

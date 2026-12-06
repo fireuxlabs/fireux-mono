@@ -157,10 +157,8 @@ changes. Keep temporary asset requests, campaign drafts, and task status out.
 
 ## Catalogue and detail
 
-The [Misebox catalogue](../../../../../projects/misebox/misebox-app/app/pages/templates/index.vue)
-selects a Kitchen and describes compatible presentations. The
-[detail route](../../../../../projects/misebox/misebox-app/app/pages/templates/%5Bslug%5D.vue)
-resolves the requested Kitchen and presentation. Template One requires
-fulfilled inputs from the Kitchen and uses the same package-owned page and
-bounded projection in catalogue detail and tenant use. The route owns
-admission. The template owns the scenes and consumes supplied content and assets.
+The consuming App controls whether a template has a catalogue or detail
+entrance. Follow its actual route registration. The
+[Template One page](../../src/runtime/components/TemplateOne/Page.vue)
+is the ecosystem-owned presentation. It consumes supplied content and
+assets. The route owner retains selection, acquisition, and publication.

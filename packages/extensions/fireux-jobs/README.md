@@ -1,11 +1,5 @@
-# TODO
+# FireUX Jobs
 
-Updated: 2026-06-17
-Ref: 37fb262f0
-Role: guard-required placeholder, not canon
+Jobs owns shared job configuration and publishing surfaces.
 
-TODO: Rebuild this README only after the concept maps and package contracts are settled.
-
-Public Professional detail, the profile overview, and profile editing use
-placeholders. The existing server-side profile contracts and checks remain in
-the Jobs runtime.
+Start at the [job configuration](src/config/jobs.config.ts) and check the consuming App for enabled behavior.

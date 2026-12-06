@@ -35,7 +35,7 @@ a Workspace or subscription is optional. Free self-service tools remain.
 Source was checked at `cf2413355d1ae138d7c061a1621cc29f3ef7b59d` on 2026-10-26.
 
 This continues the existing demand-to-tools-to-capabilities process:
-[the Misebox demand brief](../../projects/misebox/misebox-app/app/search-demand.ts)
+[the Misebox demand brief](https://github.com/fireuxlabs/fireux-mono/blob/bfe8a25cefe2d80da3c50e85aeee52a06ead2bd2/projects/misebox/misebox-app/app/search-demand.ts)
 already prioritises Menu digitisation. The particular service package, price
 and paid conversion still need validation. This handoff preserves the proposed
 next revenue slice; finish/review the current cleanup and Git changes before
