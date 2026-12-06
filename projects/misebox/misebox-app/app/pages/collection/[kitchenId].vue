@@ -19,9 +19,11 @@ const { data: collection, error } = await useFetch(`/api/public-collection/${kit
   retry: 0,
 })
 
-useResponseHeader('Cache-Control').value = 'no-store'
-const event = useRequestEvent()
-if (event && error.value) setResponseStatus(event, error.value.statusCode ?? 503)
+if (import.meta.server) {
+  useResponseHeader('Cache-Control').value = 'no-store'
+  const event = useRequestEvent()
+  if (event && error.value) setResponseStatus(event, error.value.statusCode ?? 503)
+}
 useHead({ title: computed(() => collection.value?.kitchenName ? `Collection · ${collection.value.kitchenName}` : 'Collection unavailable') })
 
 function menuPath(id: string) {
