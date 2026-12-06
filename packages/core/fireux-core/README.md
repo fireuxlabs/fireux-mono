@@ -21,7 +21,7 @@ principles. This README documents the implemented native layer.
 native Nuxt UI header, main content slot and footer. Apps can compose it
 explicitly. Core leaves Nuxt fallback layout selection to the App.
 
-[`AppWordmark`](app/App/components/Wordmark.vue) renders the running App's
+[`AppWordmark`](entities/App/components/Wordmark.vue) renders the running App's
 published wordmark in the active colour mode, with the App name as fallback.
 It shares Core's App Detail acquisition. Consuming layouts supply the link
 and placement. When the App name is unavailable, the component uses the
@@ -134,11 +134,11 @@ Use Nuxt UI theme tokens and primitives for their existing responsibilities.
 
 ## Current capabilities
 
-The shared [Item contract](shared/Item/item.ts) defines the data used by Core's
+The shared [Item contract](entities/Item/shared/item.ts) defines the data used by Core's
 Item presentations and is available from `fireux-core/item`.
 The required `image` string
 is empty when an Item has no image. Core provides Pill, Card and
-[Detail](app/Item/components/Detail.vue) presentations. Detail accepts a
+[Detail](entities/Item/components/Detail.vue) presentations. Detail accepts a
 default slot for additional content and preserves the image area with a neutral
 icon when the image is empty. [Price formatting](app/utils/format-price.ts)
 is shared across record types.
@@ -152,13 +152,13 @@ authorization and specialized terms. Currency belongs to the commercial context.
 ### App Entity reference
 
 App is the first native Entity reference. Its first slice covers reads.
-Core owns the [stored model](server/app/app.model.ts), [trusted operations](server/app/read.ts),
+Core owns the [stored model](entities/App/server/app.model.ts), [trusted operations](entities/App/server/read.ts),
 and App presentation. The consuming application owns routes, layouts, and
 composition. The Firestore document ID gives the App its identity. Nitro
 validates the deployment scope and projects active App records, including
 permitted public links and media.
 
-[`useApp()`](app/App/composables/useApp.ts) is the Vue entry point.
+[`useApp()`](entities/App/composables/useApp.ts) is the Vue entry point.
 
 | Call | Responsibility |
 | --- | --- |
@@ -175,16 +175,16 @@ App writes require an agreed operator experience and authority.
 
 ### Ecosystem Entity
 
-[`useEcosystem()`](app/Ecosystem/composables/useEcosystem.ts) shares the
+[`useEcosystem()`](entities/Ecosystem/composables/useEcosystem.ts) shares the
 configured public Ecosystem read through native Nuxt SSR and hydration.
-The [Nitro reader](server/ecosystem/read.ts) uses the server-owned model,
+The [Nitro reader](entities/Ecosystem/server/read.ts) uses the server-owned model,
 derives identity from the Firestore document ID, and serves only the
 configured active record. Ecosystem Detail passes the result to its
 prop-driven Detail card.
 
 The [protected Project collection](../../extensions/fireux-projects/README.md)
 checks Project ownership and includes active and inactive linked Ecosystems.
-It shares Core's [Ecosystem projection](server/ecosystem/to-response.ts).
+It shares Core's [Ecosystem projection](entities/Ecosystem/server/to-response.ts).
 
 ### Auth, User and AppUser
 
@@ -207,27 +207,27 @@ profile and membership documents without audit stamps. User provisioning
 still records consent versions and server timestamps in a private document.
 The required versions are shared with the browser.
 
-[`useUser()`](app/User/composables/useUser.ts) owns authenticated self-read
+[`useUser()`](entities/User/composables/useUser.ts) owns authenticated self-read
 and explicit profile creation. It uses the root Auth session and shares the
 client-only profile read through Nuxt. It cancels pending creation on an
 account or view change and reconciles the confirmed same-account result into
-the shared read. The [provisioning transaction](server/user/create.ts)
+the shared read. The [provisioning transaction](entities/User/server/create.ts)
 validates the input and writes the profile, unique handle reservation, and
 private consent together.
 
-[UserDetail](app/User/components/Detail.vue) shows
-[UserCreate](app/User/components/Create.vue) after confirmed absence, when
+[UserDetail](entities/User/components/Detail.vue) shows
+[UserCreate](entities/User/components/Create.vue) after confirmed absence, when
 the development provisioning target permits creation and the App supplies
 the Terms and Privacy URLs. The form owns its inputs, displays consent, and
 reports validation and request feedback.
 
-[`useAppUser()`](app/AppUser/composables/useAppUser.ts) owns self-read and
+[`useAppUser()`](entities/AppUser/composables/useAppUser.ts) owns self-read and
 explicit joining for the signed-in account and configured App. It cancels
 pending joins on account or view changes and reconciles the matching result
-into the shared client-only read. [AppUserDetail](app/AppUser/components/Detail.vue)
-offers [AppUserCreate](app/AppUser/components/Create.vue) after confirmed
+into the shared client-only read. [AppUserDetail](entities/AppUser/components/Detail.vue)
+offers [AppUserCreate](entities/AppUser/components/Create.vue) after confirmed
 absence when the development target permits joining. The command supplies
-no role or subscription. The [join transaction](server/app-user/create.ts)
+no role or subscription. The [join transaction](entities/AppUser/server/create.ts)
 requires a User profile before creating a new membership with role `user`
 and subscription `free`. Rejoining returns the existing membership.
 Role and subscription remain separate server-controlled fields.

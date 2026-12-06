@@ -1,5 +1,5 @@
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
-import { readUserDetail } from '../../user/read'
+import { readUserDetail } from '../../../entities/User/server/read'
 import { isProvisioningTarget } from '../../utils/firebase-admin'
 import { requireFirebaseUser } from '../../utils/require-firebase-user'
 

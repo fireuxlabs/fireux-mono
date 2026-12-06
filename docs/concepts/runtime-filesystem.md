@@ -3,29 +3,26 @@
 Updated: 2026-12-04
 Role: implementation map for the [FireUX spine](fireux.md#active-spine)
 
-Keep native Nuxt and Nitro entry points in their conventional locations.
-Within each runtime, group FireUX behavior by domain owner.
-Core Item, Kitchen, KitchenItem and Menu were the first native references.
-The convention now applies to the active App, Ecosystem, User, Project and
-Product implementations. Historical `src/runtime` layers record behavior
-and consumer dependencies. When a replacement is approved, update affected
-consumers and retire the superseded implementation within scope. Keep phase
-boundaries explicit.
+FireUX colocates domain implementation in `entities/<Entity>/`. Nuxt owns
+application infrastructure under `app/`, generic shared infrastructure under
+`shared/`, and Nitro entry points and infrastructure under `server/`. Auth
+belongs to the native spine. Core implements this layout. Extensions, ecosystems
+and consuming Apps retain their current layout until their own alignment.
 
 ## Native entrypoints and domain owners
 
-| Runtime | Entity-first placement | Discovery |
+| Responsibility | Entity placement | Registration |
 | --- | --- | --- |
-| Vue app | `app/<Entity>/components/`, `app/<Entity>/composables/` and `app/<Entity>/records/<Record>/` | Configure the owning Nuxt layer's `components` and `imports.dirs` for folders that need auto-import. Use direct imports for private implementation. |
-| Nitro server | `server/<entity>/` and `server/<entity>/records/<record>/` | Keep HTTP handlers in `server/api/` or `server/routes/`. Import domain operations from the owning directory. |
-| Shared contracts | `shared/<Entity>/` and `shared/<Entity>/records/<Record>/` | Use explicit imports. Export a package path when a consuming package or App needs the contract. |
+| Vue presentation and acquisition | `components/` and `composables/` | Register component names and composable discovery explicitly in the owning Nuxt config when needed. |
+| Runtime-neutral domain contracts | `shared/` | Import explicitly and export a package path for external consumers. |
+| Trusted operations and storage models | `server/` | Native handlers in `server/api/` or `server/routes/` import the operations. |
+| Owned records | `records/<Record>/` | Apply the same placement within the Record where needed. |
 
-Keep pages, layouts, middleware, shared application components and
-infrastructure in their native roles. Trusted commands and authorization stay
-server-side. Put runtime-neutral contracts in `shared/`. Storage types used
-only by server operations can stay with those operations. App-owned routing
-and composition stay with the App. Database nesting, navigation and source
-ownership can differ.
+Create directories only for responsibilities the Entity has. Include colocated
+files in the applicable Nuxt TypeScript projects. Keep pages, layouts,
+middleware and routing with their native runtime and consuming App. Preserve
+Vue, shared and Nitro import boundaries independently of filesystem placement.
+Database nesting, navigation and source ownership can differ.
 
 Use `read.ts`, `create.ts`, `update.ts` and `delete.ts` for the operations an
 entity actually exposes. Reuse owner-scoped guards and validation when multiple
@@ -36,17 +33,17 @@ route handlers.
 
 - [Core App](../../packages/core/fireux-core/README.md#app-entity-reference)
   is the first native Entity reference. It keeps the persisted model and
-  trusted operations in `server/app/`, HTTP entry points in `server/api/app/`,
-  and the composable and presentations in `app/App/`.
-  [Ecosystem](../../packages/core/fireux-core/app/Ecosystem/),
-  [User](../../packages/core/fireux-core/app/User/), and
-  [AppUser](../../packages/core/fireux-core/app/AppUser/) also group Vue code by owner.
+  trusted operations in `entities/App/server/`, HTTP entry points in `server/api/app/`,
+  and the composable and presentations in `entities/App/`.
+  [Ecosystem](../../packages/core/fireux-core/entities/Ecosystem/),
+  [User](../../packages/core/fireux-core/entities/User/), and
+  [AppUser](../../packages/core/fireux-core/entities/AppUser/) colocate their domain code the same way.
 - [Project](../../packages/extensions/fireux-projects/layer/app/Project/) and
   [Product](../../packages/extensions/fireux-products/app/Product/) use the
   same owner-first placement in their native layers.
 
-- [Core Item](../../packages/core/fireux-core/app/Item/components/) keeps
-  Pill, Card and Detail together. The [shared Item contract](../../packages/core/fireux-core/shared/Item/item.ts)
+- [Core Item](../../packages/core/fireux-core/entities/Item/components/) keeps
+  Pill, Card and Detail together. The [shared Item contract](../../packages/core/fireux-core/entities/Item/shared/item.ts)
   is available as `fireux-core/item`.
 - [Kitchen](../../packages/extensions/fireux-kitchens/app/Kitchen/) owns its
   presentation, selection and acquisition. [KitchenItem](../../packages/extensions/fireux-kitchens/app/Kitchen/records/Item/)

@@ -51,7 +51,7 @@ Start with the owning routes, authored copy, catalogues, readers and commands.
 Compare the nearest maintained Main App or shared component before changing
 a claim. A landing summarises its child offers and capabilities.
 
-Core owns the [public App projection](../../packages/core/fireux-core/server/app/read.ts).
+Core owns the [public App projection](../../packages/core/fireux-core/entities/App/server/read.ts).
 The App bundle owns the shared viewer. Each App selects its own
 [metadata route and indexing policy](../concepts/app-config.md#public-metadata-reference).
 Consult page-level head source for overrides.

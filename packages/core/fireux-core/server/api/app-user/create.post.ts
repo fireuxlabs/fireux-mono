@@ -1,6 +1,6 @@
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
-import { joinApp } from '../../app-user/create'
-import { isConfiguredAppId } from '../../app/read'
+import { joinApp } from '../../../entities/AppUser/server/create'
+import { isConfiguredAppId } from '../../../entities/App/server/read'
 import { isProvisioningTarget } from '../../utils/firebase-admin'
 import { requireFirebaseUser } from '../../utils/require-firebase-user'
 

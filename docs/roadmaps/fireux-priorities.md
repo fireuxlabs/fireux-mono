@@ -10,7 +10,8 @@ established. Native Misebox has KitchenItem management, private Menu editing,
 and live Menu publication on the development emulator. The
 [Collection entrance](../../projects/misebox/misebox-app/README.md#collection-service)
 accepts guest Orders for pickup, with a receipt reference and owner-only
-incoming Orders. Order processing is the next product slice.
+incoming Orders. Core now uses the [Entity spine](../concepts/runtime-filesystem.md).
+Product implementation is paused during the bottom-up composition review.
 
 - [FireUX canon](../concepts/fireux.md), [Core Firestore contract](../../packages/core/fireux-core/README.md#firestore-foundation),
   and [foundation verification](../reviews/2026-12-05-core-firestore-phase-2-source-review.md)
@@ -20,8 +21,9 @@ incoming Orders. Order processing is the next product slice.
 
 ## Working sequence
 
-**Order processing.** Connect the received Order to the Kitchen operator
-workflow. See the [Order boundary](../concepts/menu-ordering.md).
+**Composition review.** Start with Core Item, then inspect Misebox Item,
+KitchenItem, MenuItem, Menu, Service and Order. Resume Order processing after
+the review. See the [Order boundary](../concepts/menu-ordering.md).
 
 Keep Menu Hosting and assisted Menu Express distinct. Scheduling beyond the
 current slice remains explicit. SEO stays deferred until marketing.
@@ -45,6 +47,10 @@ current slice remains explicit. SEO stays deferred until marketing.
 The release CLI and legacy install faults are outside local product work.
 
 ## Decisions to confirm before scheduling
+
+- **Server-only imports.** The layout trial showed that Nuxt rejects a Vue
+  import of a Nitro route but accepts a direct import of a domain helper in
+  either layout. Review enforcement separately.
 
 - **Kitchen data retention.** Review access, minimum evidence, and retention
   for the tracked live-data dump and its derived material before changing it.

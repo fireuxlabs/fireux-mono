@@ -91,7 +91,7 @@ Project counterpart.
 The native [Item readers](server/kitchen/records/item/read.ts) use the Kitchen
 document path to scope a sellable. Menus, Services, Recipes, Ingredients,
 and Preparations are optional relationships. `KitchenItem` narrows the shared
-[Item contract](../../core/fireux-core/shared/Item/item.ts) to food, drink and
+[Item contract](../../core/fireux-core/entities/Item/shared/item.ts) to food, drink and
 merchandise. Firestore document IDs supply identity. The extension supplies
 [KitchenItemCollection](app/Kitchen/records/Item/components/Collection.vue) and
 [KitchenItemForm](app/Kitchen/records/Item/components/Form.vue). The consuming

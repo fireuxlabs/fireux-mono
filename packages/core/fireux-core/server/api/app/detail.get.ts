@@ -1,5 +1,6 @@
+// packages/core/fireux-core/server/api/app/detail.get.ts
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
-import { isConfiguredAppId, readAppDetail } from '../../app/read'
+import { isConfiguredAppId, readAppDetail } from '../../../entities/App/server/read'
 import { getRuntimeFirebase } from '../../utils/firebase-admin'
 
 export default defineEventHandler(event => {

@@ -13,7 +13,7 @@ Role: map, not canon
 | App layout and branded composition | The consuming App |
 | Venue or domain identity | The owning Entity and its authorized projection |
 
-Core exposes the native [App Wordmark](../../packages/core/fireux-core/app/App/components/Wordmark.vue)
+Core exposes the native [App Wordmark](../../packages/core/fireux-core/entities/App/components/Wordmark.vue)
 through the App contract. Apps compose it with Section and layout surfaces
 where needed. Keep selection, access, and storage with their own owners.
 

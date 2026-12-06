@@ -8,7 +8,7 @@ Role: map, not canon
 
 The App or Ecosystem owns its approved brand assets. An Entity owns its
 media fields and domain authorization. The App can compose those facts
-with the shared [Wordmark](../../packages/core/fireux-core/app/App/components/Wordmark.vue)
+with the shared [Wordmark](../../packages/core/fireux-core/entities/App/components/Wordmark.vue)
 surface. A visual fallback does not grant write authority or replace the
 canonical artwork.
 

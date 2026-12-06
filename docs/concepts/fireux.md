@@ -150,24 +150,15 @@ catalogue reads.
 Core experiences. They add Project and Kitchen respectively through their
 native layers. See [Workspace](workspace.md).
 
-Core provides an industry-independent [Item contract](../../packages/core/fireux-core/shared/Item/item.ts)
+Core provides an industry-independent [Item contract](../../packages/core/fireux-core/entities/Item/shared/item.ts)
 and reusable Item presentation. Entity layers define permitted Item kinds and
 own identity, storage and authorization. A price's currency comes from commercial
 context. The owning context is still open.
 
-FireUX layers use native Nuxt discovery. Core's package root is its layer
-root, with `nuxt.config.ts` beside `app/`, `server/`, and `shared/`. Apps
-explicitly extend `fireux-core/layer`. Use native Nuxt and Nitro discovery for
-components, composables, routes, and supported server utilities. Use native or
-relative imports within a package. Reserve explicit package exports for
-deliberate cross-package contracts. A component can participate in a Nuxt layer
-without its own package export.
-
-Within each runtime, organize native domain code by entity, then by
-responsibility. Place owner-scoped record code below its owner in `records/`.
-Preserve native Nuxt and Nitro entry
-points. Use the [runtime ownership map](runtime-filesystem.md) for the
-reference implementation, discovery and the placement of shared contracts.
+Apps explicitly extend `fireux-core/layer`. Core's `entities/` spine
+groups domain implementation by owner alongside the native Nuxt and Nitro
+entry points. The [runtime ownership map](runtime-filesystem.md) defines
+record placement, discovery and cross-package contracts.
 
 Native Nitro handlers use singular kebab-case entity namespaces.
 Use `/api/{entity}/{responsibility}` for the trusted context and

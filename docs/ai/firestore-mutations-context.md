@@ -61,9 +61,9 @@ Separate bindings retain their own lifecycle and Rules authority.
 
 Core User is canonical personal identity. AppUser is authority for membership
 in the configured App. The native
-[User transaction](../../packages/core/fireux-core/server/user/create.ts)
+[User transaction](../../packages/core/fireux-core/entities/User/server/create.ts)
 creates profile, handle reservation, and private consent atomically. The
-[AppUser transaction](../../packages/core/fireux-core/server/app-user/create.ts)
+[AppUser transaction](../../packages/core/fireux-core/entities/AppUser/server/create.ts)
 requires a User profile and keeps membership role and subscription under
 server control. A locator can support discovery but cannot grant membership
 or resource access. Cross-database relationships require explicit

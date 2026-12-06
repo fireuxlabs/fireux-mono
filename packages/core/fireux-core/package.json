@@ -5,12 +5,13 @@
   "type": "module",
   "exports": {
     "./currency": "./shared/utils/is-currency.ts",
-    "./item": "./shared/Item/item.ts",
-    "./server/ecosystem-response": "./server/ecosystem/to-response.ts",
+    "./item": "./entities/Item/shared/item.ts",
+    "./server/ecosystem-response": "./entities/Ecosystem/server/to-response.ts",
     "./layer": "./nuxt.config.ts"
   },
   "files": [
     "nuxt.config.ts",
+    "entities",
     "app",
     "server",
     "shared"

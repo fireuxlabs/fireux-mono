@@ -12,7 +12,7 @@ Main discovery and child-App composition belong to `fireux-ecosystem`.
 ## Public metadata reference
 
 The shared layer owns the retained metadata viewer. Native Core supplies
-[App public projections](../../core/fireux-core/server/app/read.ts). An App
+[App public projections](../../core/fireux-core/entities/App/server/read.ts). An App
 owns route registration, public copy, and indexing. Confirm the consuming
 App exposes a metadata route before documenting it as available.
 

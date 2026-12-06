@@ -53,9 +53,9 @@ usable Misebox workflows for its first customers.
   Kitchen is the richer one. Follow the scoped
   [Workspace](packages/extensions/fireux-workspace/AGENTS.md) and
   [Kitchen](packages/extensions/fireux-kitchens/AGENTS.md) instructions.
-- Organize domain code by entity within the native app, shared and server
-  boundaries. Keep Nuxt and Nitro entry points in their conventional
-  locations. Package responsibility determines placement. See the
+- Organize domain implementation under `entities/<Entity>/` alongside the
+  native Nuxt and Nitro entry points. Keep each runtime's import boundaries.
+  Core is the reference for this placement. See the
   [runtime ownership map](docs/concepts/runtime-filesystem.md).
 - Keep pages declarative and let named layouts frame the experience with one
   content slot. Use Nuxt UI defaults and shared semantic styles. Get explicit
