@@ -1,6 +1,7 @@
 // packages/extensions/fireux-kitchens/app/Kitchen/composables/useKitchen.ts
 import type { InternalApi } from 'nitropack/types'
 import { useKitchenCommand } from '../kitchenCommand'
+import { useCollectionService } from '../records/Service/collectionServiceCapability'
 import { kitchenItemCapability } from '../records/Item/kitchenItemCapability'
 
 export type KitchenCreationInput = { name: string; description?: string }
@@ -35,7 +36,10 @@ function useKitchenDetail(id?: string) {
 
   return {
     ...read, update, updating, cancelUpdate,
-    capabilities: { items: kitchenItemCapability(id, read.data) },
+    capabilities: {
+      items: kitchenItemCapability(id, read.data),
+      collectionService: () => useCollectionService(id),
+    },
   }
 }
 

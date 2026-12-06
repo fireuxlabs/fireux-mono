@@ -100,10 +100,12 @@ scheduled.
 
 Kitchen owns service configuration. The
 [service glossary](../../packages/extensions/fireux-kitchens/docs/menu-service-glossary.md)
-defines Service, Offering, interaction, and serving times. The
-[native service reader](../../packages/extensions/fireux-kitchens/server/kitchen/review.ts)
-supports inspection. An operator flow for configuring native Services is
-separate from publishing a Menu.
+defines Service, Offering, interaction, and serving times.
+Native [Collection setup](../../projects/misebox/misebox-app/README.md#collection-service)
+stores same-Kitchen Menu links and enabled state in the Kitchen-owned
+Offering. It exposes a web entrance for pickup. Timing and individual Order
+details have separate responsibilities. Browsing a published Menu is
+independent of Collection.
 
 ## Verification
 

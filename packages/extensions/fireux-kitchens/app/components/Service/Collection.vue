@@ -1,7 +1,8 @@
 <!-- packages/extensions/fireux-kitchens/app/components/Service/Collection.vue -->
 <template>
+  <KitchenServiceCollectionSetup v-if="id && kitchen?.editingAvailable" :id="id" :menus-path="menusPath" />
   <template v-if="services">
-    <UPageCard v-for="service in services.rows" :key="service.id" :title="service.name">
+    <UPageCard v-for="service in reviewRows" :key="service.id" :title="service.name">
       <UBadge v-if="service.enabled !== undefined" color="neutral" variant="subtle">
         {{ service.enabled ? 'Enabled in configuration' : 'Disabled in configuration' }}
       </UBadge>
@@ -16,6 +17,12 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{ id?: string }>()
+import { collectionServiceId } from '../../../shared/Kitchen/records/Service/collection'
+
+const props = defineProps<{ id?: string; menusPath: string }>()
+const { kitchen: { data: kitchen } } = useKitchenWorkspace(props.id)
 const { data: services } = useKitchenServices(props.id)
+const reviewRows = computed(() => services.value?.rows.filter(service =>
+  !kitchen.value?.editingAvailable || services.value?.source !== 'offerings' || service.id !== collectionServiceId,
+))
 </script>

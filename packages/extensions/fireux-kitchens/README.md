@@ -124,6 +124,15 @@ The historical `/kitchens/create` route now displays a placeholder for
 Place-backed directory contribution. Native Misebox Kitchen creation continues
 through its Workspace entrance and the existing development write boundary.
 
+## Collection service
+
+Kitchen owns the [Collection setup](server/kitchen/records/service/collection.ts)
+in its `offerings` collection. The owner-scoped native emulator command
+validates linked Menus within the same Kitchen. The guest projection only
+exposes names and live Menu links for an enabled Collection. Existing
+Offering inspection remains available. See the
+[Misebox customer entrance](../../../projects/misebox/misebox-app/README.md#collection-service).
+
 ## App ordering configuration
 
 Apps opt into supported ordering channels through the native module tuple:

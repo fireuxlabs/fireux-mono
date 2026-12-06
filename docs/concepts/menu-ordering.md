@@ -7,8 +7,9 @@ Role: map, not canon
 ## Current boundary
 
 Native Misebox publishes a read-only Menu projection with live saved prices.
-The native App's Services surface is inspection-only. See the
-[Misebox publication guide](../../projects/misebox/misebox-app/README.md#menu-management-and-publication).
+The native [Collection entrance](../../projects/misebox/misebox-app/README.md#collection-service)
+links guests to currently published Menus. Native submission remains the
+next slice.
 
 The remaining route and staff-order examples describe retained Kitchen
 consumers. Those surfaces expose catalogue items, prices, publication and

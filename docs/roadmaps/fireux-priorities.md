@@ -7,8 +7,9 @@ Role: current work and decisions
 
 The FireUX foundation and the Project and Kitchen Workspace references are
 established. Native Misebox has KitchenItem management, private Menu editing,
-and live Menu publication on the development emulator. Services is the next
-product slice.
+and live Menu publication on the development emulator. The
+[Collection entrance](../../projects/misebox/misebox-app/README.md#collection-service)
+connects guests to published Menus. Orders is the next product slice.
 
 - [FireUX canon](../concepts/fireux.md), [Core Firestore contract](../../packages/core/fireux-core/README.md#firestore-foundation),
   and [foundation verification](../reviews/2026-12-05-core-firestore-phase-2-source-review.md)
@@ -18,11 +19,9 @@ product slice.
 
 ## Working sequence
 
-1. **Services.** Establish the smallest operator flow that connects a
-   published Menu to a customer service. Use the
-   [Menu and Service boundary](../concepts/family-menu.md#services-workspace-boundary).
-2. **Orders.** Build on a configured Service. Recheck the current offer and
-   availability at submission. See the [Order boundary](../concepts/menu-ordering.md).
+**Orders.** Build the initial Collection submission flow. Recheck the
+enabled Service, current published Menu, prices, and availability at
+submission. See the [Order boundary](../concepts/menu-ordering.md).
 
 Keep Menu Hosting and assisted Menu Express distinct. Scheduling beyond the
 current slice remains explicit. SEO stays deferred until marketing.
@@ -43,7 +42,7 @@ current slice remains explicit. SEO stays deferred until marketing.
   `fireux-core/config/app/firebase` export. Verify normal installation after
   a separately scoped repair.
 
-The release CLI and legacy install faults are outside local Services work.
+The release CLI and legacy install faults are outside local product work.
 
 ## Decisions to confirm before scheduling
 

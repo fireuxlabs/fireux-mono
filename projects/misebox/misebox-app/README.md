@@ -37,14 +37,15 @@ Account and Sign out. Signed-out visitors see the Account link.
 | `/workspace/menus` | Selected Kitchen menus |
 | `/workspace/items` | Selected Kitchen Items and development emulator creation |
 | `/workspace/items/[itemId]` | Selected Kitchen item detail |
-| `/workspace/services` | Selected Kitchen services |
+| `/workspace/services` | Selected Kitchen Services and development emulator Collection setup |
 | `/kitchens` | Read-only directory of Kitchens available to the signed-in account |
 | `/kitchens/[id]` | Overview with account-scoped Kitchen detail |
 | `/workspace/menus`, `/kitchens/[id]/menus` | Historical Menu list and private draft creation on the development emulator |
 | `/workspace/menus/[menuId]`, `/kitchens/[id]/menus/[menuId]` | Private draft editor on the development emulator |
 | `/kitchens/[id]/items` | Direct Kitchen Items and development emulator creation |
 | `/kitchens/[id]/items/[itemId]` | Item detail with basic editing on the development emulator |
-| `/kitchens/[id]/services` | Saved service configuration and interactions |
+| `/kitchens/[id]/services` | Direct Kitchen Services and development emulator Collection setup |
+| `/collection/[kitchenId]` | Guest entrance for an enabled Collection setup |
 
 The selected Workspace sidebar shows destinations for the authorized current
 Kitchen. Items appears under Menus and keeps its own URL.
@@ -83,6 +84,19 @@ every five seconds while visible. Saving an edit updates the same Menu.
 **Unpublish** makes the same link unavailable again. This phase uses the
 existing Misebox development emulator boundary.
 
+
+## Collection service
+
+From **Services**, choose one or more published Menus from the current
+Kitchen and enable **Collection**. Save, then open the customer entrance.
+Disabling Collection withdraws its guest link. The entrance only lists
+linked Menus that are still published. Direct published Menu links keep
+working independently.
+
+Collection means pickup from the Kitchen. This slice establishes the web
+entrance and Menu selection. Timing, individual Order details and order
+submission are later work. The owner-scoped development emulator gates
+configuration and guest access.
 
 ## Item presentation
 
