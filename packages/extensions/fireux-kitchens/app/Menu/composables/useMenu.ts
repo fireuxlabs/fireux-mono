@@ -48,7 +48,7 @@ function useManagedMenu(collectionPath?: MenuPath, menuId?: string) {
   function change(changes: MenuChange) {
     if (!path || !read.data.value) return
     return run(async (token, signal) => {
-      const draft = await $fetch(path, {
+      const menu = await $fetch(path, {
         method: 'PATCH', headers: { Authorization: `Bearer ${token}` }, body: changes, retry: 0, signal,
       })
       if (signal.aborted) return
