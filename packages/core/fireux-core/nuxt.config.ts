@@ -3,48 +3,25 @@ import { fileURLToPath } from 'node:url'
 
 const entityPath = (path: string) => fileURLToPath(new URL(`./entities/${path}`, import.meta.url))
 
+const componentOwners = ['App', 'AppUser', 'Ecosystem', 'Item', 'User']
+
 export default defineNuxtConfig({
   components: [
     'components',
-    { path: entityPath('App/components'), prefix: 'App' },
-    { path: entityPath('AppUser/components'), prefix: 'AppUser' },
-    { path: entityPath('Ecosystem/components'), prefix: 'Ecosystem' },
-    { path: entityPath('Item/components'), prefix: 'Item' },
-    { path: entityPath('User/components'), prefix: 'User' },
+    ...componentOwners.map(owner => ({
+      path: entityPath(`${owner}/components`),
+      prefix: owner,
+    })),
   ],
   imports: {
-    dirs: [
-      entityPath('App/composables'),
-      entityPath('Ecosystem/composables'),
-      entityPath('User/composables'),
-      entityPath('AppUser/composables'),
-    ],
+    dirs: [entityPath('*/composables')],
   },
   typescript: {
     appTsConfig: {
-      include: [
-        entityPath('App/components/**/*'),
-        entityPath('App/composables/**/*'),
-        entityPath('AppUser/components/**/*'),
-        entityPath('AppUser/composables/**/*'),
-        entityPath('Ecosystem/components/**/*'),
-        entityPath('Ecosystem/composables/**/*'),
-        entityPath('Item/components/**/*'),
-        entityPath('User/components/**/*'),
-        entityPath('User/composables/**/*'),
-      ],
+      include: [entityPath('*/components/**/*'), entityPath('*/composables/**/*')],
     },
-    sharedTsConfig: {
-      include: [entityPath('Item/shared/**/*'), entityPath('User/shared/**/*')],
-    },
-    serverTsConfig: {
-      include: [
-        entityPath('App/server/**/*'),
-        entityPath('AppUser/server/**/*'),
-        entityPath('Ecosystem/server/**/*'),
-        entityPath('User/server/**/*'),
-      ],
-    },
+    sharedTsConfig: { include: [entityPath('*/shared/**/*')] },
+    serverTsConfig: { include: [entityPath('*/server/**/*')] },
   },
   css: [fileURLToPath(new URL('./app/assets/styles/main.css', import.meta.url))],
   runtimeConfig: {
