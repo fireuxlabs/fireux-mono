@@ -56,7 +56,7 @@ intermediate record owns the child lifecycle. Document paths alternate
 collection and document segments. Existing paths follow their declared contract
 until an approved migration changes them.
 
-See the [Kitchen storage map](../../packages/ecosystem/fireux-misebox/docs/ai/misebox-context.md#kitchen-workspace-storage-shape)
+See the [Kitchen package](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer)
 for current examples and exceptions.
 
 ## Reads, writes and security

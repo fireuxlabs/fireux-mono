@@ -27,7 +27,7 @@ One Margherita Pizza Item with Size choices (12-inch CHF 18, 16-inch CHF 25), no
 
 Design the smallest intuitive authoring interface for a restaurant: create Item, add Size choices, optional Extras, set prices. Do not generate combinatorial SKU/product records or matrix editors. Preserve standalone base-price Items and zero-priced choices where valid. Define a consistent rule for an optional base price when full-price size choices exist; do not infer or silently reinterpret it.
 
-**Currency**: existing `ItemOffer` has no denomination; `docs/concepts/family-menu.md#item-offer-denomination` already calls for explicit `currency_code` on priced Item terms, covering base and choices. Do not assume linked Place currency is authoritative, or re-label historical bare amounts from a newly selected default. Audit the approved denomination direction and plan separately.
+**Currency**: existing `ItemOffer` has no denomination; [Menu family evidence](https://github.com/fireuxlabs/fireux-mono/blob/f1f56953562ad318096273546099dbee991a6bb2/docs/concepts/family-menu.md#item-offer-denomination) already calls for explicit `currency_code` on priced Item terms, covering base and choices. Do not assume linked Place currency is authoritative, or re-label historical bare amounts from a newly selected default. Audit the approved denomination direction and plan separately.
 
 ### Food/drink kind and allergens — direction, not completed design
 

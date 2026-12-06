@@ -152,7 +152,7 @@ how the narrow installation is documented.
 - **Currency ownership is already established.** The earlier audit treated
   ownership as open. [Finance](../../packages/extensions/fireux-finance/README.md#operational-default-currency)
   assigns the optional default to the operating Entity and lets Place suggest
-  a value. The [Menu family](../concepts/family-menu.md#item-offer-denomination)
+  a value. The [Menu family](https://github.com/fireuxlabs/fireux-mono/blob/f1f56953562ad318096273546099dbee991a6bb2/docs/concepts/family-menu.md#item-offer-denomination)
   already calls for denomination on priced Item terms. The Menu command still
   reads Place currency and ItemOffer lacks the denomination field. What needs
   approval is the transition, including the denomination of existing bare
@@ -162,7 +162,7 @@ how the narrow installation is documented.
 
 - The [Kitchens README](../../packages/extensions/fireux-kitchens/README.md#kitchen-only-workspace)
   now explains the opt-in mode and points to `models/model.ts`. The
-  [Misebox onboarding guide](../../packages/ecosystem/fireux-misebox/docs/ai/misebox-context.md#kitchen-onboarding)
+  [Misebox onboarding guide](https://github.com/fireuxlabs/fireux-mono/blob/f1f56953562ad318096273546099dbee991a6bb2/packages/ecosystem/fireux-misebox/docs/ai/misebox-context.md#kitchen-onboarding)
   describes the Place-writing path used by full Misebox.
 - The [package contract](../concepts/runtime-package.md#registration-steps)
   distinguishes native discovery from explicit module registration. It does
@@ -292,7 +292,7 @@ and the recorded local checkpoints.
    with reference checks intact. None of these decisions requires a path
    migration.
 3. **Separate Place attachment and currency from base creation.** The
-   [Misebox onboarding context](../../packages/ecosystem/fireux-misebox/docs/ai/misebox-context.md#kitchen-onboarding)
+   [Misebox onboarding context](https://github.com/fireuxlabs/fireux-mono/blob/f1f56953562ad318096273546099dbee991a6bb2/packages/ecosystem/fireux-misebox/docs/ai/misebox-context.md#kitchen-onboarding)
    describes the full Place-writing flow. The [operational currency rule](../../packages/extensions/fireux-finance/README.md#operational-default-currency)
    already assigns the optional default to the operating Entity, while
    [draft creation](../../packages/extensions/fireux-kitchens/src/runtime/menu/server/records/create.ts)

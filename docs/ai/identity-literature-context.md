@@ -30,8 +30,7 @@ routes, readers, commands and access policy that implement them.
   [Product landing](../../packages/extensions/fireux-app/src/runtime/components/landing/ProductIndex.vue).
   Use its existing region order and surface rules. Route-specific landing
   choices belong with the App. See the documented
-  [Misebox Hero](../../packages/ecosystem/fireux-misebox/docs/ai/misebox-context.md#apps-and-workspace)
-  and [Slap motion](../../packages/ecosystem/fireux-slap/docs/ai/apps-that-slap-context.md#scope-and-ownership-boundaries)
+  [Slap motion](../../packages/ecosystem/fireux-slap/docs/ai/apps-that-slap-context.md#scope-and-ownership-boundaries)
   choices.
 - [Shared pricing](../../packages/extensions/fireux-app/src/runtime/app/composables/pricing/usePricing.ts)
   supplies commercial amounts and formulas. Each Main App owns its tier

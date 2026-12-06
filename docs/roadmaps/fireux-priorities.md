@@ -181,6 +181,8 @@ public browsing and staff Orders.
   Review compatibility for the Apps sharing the named database, confirm the
   target and rollback preimage, and obtain separate release approval. Use the
   [Rules release boundary](../ai/firestore-mutations-context.md#explicit-open-development-rules).
+  The [release CLI](../../tools/firebase-release/cli.mjs) currently fails to
+  start because its Core Rules composer import is missing.
 - **Deployed Core User privacy.** The [identity checkpoint](../reviews/2026-11-20-fireux-core-reset-stage-0.md#stages-23-identity-and-provisioning-checkpoints)
   records the last policy evidence for the named FireUX database. The current
   deployed boundary and named-database portal SSR still need verification.
@@ -200,10 +202,9 @@ public browsing and staff Orders.
 
 ## Decisions to confirm before scheduling
 
-- **Recipe ownership.** The [User ownership and Kitchen adoption contract](../concepts/entities.md#recipe-ownership-and-kitchen-use)
-  is agreed. Current readers and commands remain Kitchen-scoped. Confirm
-  scheduling before starting owner mapping, version/adoption contracts or
-  stored-data work.
+- **Recipe ownership.** The [December 5 review](../concepts/entities.md#recipe-ownership-and-kitchen-use)
+  reopened the User-only decision. Readers and commands remain Kitchen-scoped.
+  Confirm ownership and authority before scheduling migration work.
 - **Ignition.** The [assisted App path](../../projects/fireux/fireux-app/ignition/README.md)
   exists. Independent business infrastructure and a dependency-ordered build
   planner remain separate scope. The

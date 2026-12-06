@@ -17,8 +17,9 @@ and database and read back deployed Rules before making a live-state claim.
 
 ## Source ownership
 
-- Core owns reusable fragments and the
-  [Rules composer](../../packages/core/fireux-core/src/config/firebase/rules/compose.mjs).
+- Core owns shared Rules composition. The
+  [release tooling checkpoint](../roadmaps/fireux-priorities.md#release-and-verification-gates)
+  records the missing composer dependency.
 - Each opted-in Ecosystem owns its firestore.template.rules file and named
   policy fragments beside its Firebase configuration.
 - A template declares how Core fragments and the Ecosystem policy compose. The
