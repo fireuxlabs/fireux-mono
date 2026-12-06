@@ -6,9 +6,11 @@ historical public site, menu and venue routes. This preview has its own Nuxt
 root and does not participate in the parent site's release commands.
 
 Run `pnpm --filter baeren-ringgenberg-native dev` at the repository root.
-The preview listens on `127.0.0.1:3027`. Supply the Firebase Admin and browser
-Auth emulator environment described in the
-[Core README](../../../../packages/core/fireux-core/README.md).
+The preview listens on `127.0.0.1:3027`. Its
+[`firebase.config.ts`](firebase.config.ts) declares the hosted Misebox
+registration and private database. Use the
+[Core hosted read policy](../../../../packages/core/fireux-core/README.md#native-app-configuration)
+for authorized inspection.
 The landing page shows the Bären App, Misebox Ecosystem and shared account
 experience. The Kitchen collection opens the selected Kitchen in the shared
 named `workspace` layout. The layout uses `useKitchenWorkspace(id)` for
@@ -19,11 +21,7 @@ The trusted App ID is `baeren-ringgenberg`. The designated Kitchen is
 [historical Kitchen audit](../../../../docs/audits/2026-11-23-kitchen-data-dump.md).
 The native reader also requires that the verified User owns the Kitchen.
 The designation grants no access by itself, and Kitchen creation is unavailable.
-Verify with a disposable App record with the `tenant` role and
-`ecosystem_id: 'misebox'`, the Misebox Ecosystem, and a test Kitchen with a
-synthetic `owner_id` from Auth Emulator.
-
 A live cutover requires independently verified Firebase bindings, an approved
 way to represent existing staff access in the native experience, and a decision
 on migration of the public routes. The historical record uses App-bound
-management. Local owner-based verification cannot establish live compatibility.
+management. Confirm the existing access grant before using the preview with hosted data.

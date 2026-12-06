@@ -27,8 +27,8 @@ ownership out of the directory payload. The historical reader retains its
 existing authorization and identity fallbacks. The Kitchen Detail editor
 submits only the changed name, description, slug, currency or visibility.
 Detail offers editing when its protected response reports availability.
-Saving requires the Misebox provisioning emulator and verified document
-ownership inside the update transaction. A successful save updates the
+Saving requires an authorized write target and verified document ownership
+inside the update transaction. A successful save updates the
 acquired Detail record with the fields returned by the server.
 
 [Menu](shared/Menu/menu.model.ts) is an entity with Kitchen-scoped storage.
@@ -42,8 +42,7 @@ requires a valid Kitchen currency to set a price. In this slice a Kitchen can
 set its currency once. [Native Menu reads](server/menu/read.ts) retain the
 historical format and publication status projection.
 The Workspace Menus capability uses [`useMenu()`](app/Menu/composables/useMenu.ts).
-[Menu management writes](server/menu/manage.ts) use the Kitchen owner-only development
-emulator gate and act on a flat ordered list. Removing a placement leaves the
+[Menu management writes](server/menu/manage.ts) require an authorized write target and Kitchen ownership and act on a flat ordered list. Removing a placement leaves the
 KitchenItem intact. Publication toggles visibility on the same Menu document.
 The [public reader](server/menu/public.ts) projects only published native Menus
 and their MenuItem selling amounts in Kitchen currency.
@@ -70,8 +69,8 @@ with `scope: 'designated'` must set a valid Kitchen document `id` in its private
 runtime config. The server read boundaries restrict collection and detail to
 that document. Native readers require ownership. The original Misebox target
 requires a verified Kitchen association for the current App membership.
-Invalid scope configurations fail closed. The native create endpoint remains exclusive to the Misebox
-development emulator with the owned scope. Local read-only Misebox inspection
+Invalid scope configurations fail closed. The native create endpoint is
+unavailable pending an authorized write target. Local read-only Misebox inspection
 uses the existing account-scoped Kitchen IDs and the same authorization for
 Overview, Items, Menus and Services. The historical binding is isolated in
 [the Misebox inspection reader](server/kitchen/misebox-inspection.ts).
@@ -110,8 +109,7 @@ authorized Firebase Storage uploads in the legacy runtime.
 [Kitchen ownership](server/kitchen/require-owner.ts) inside their transactions.
 The Items capability exposes creation from `collection()` and updates from
 `detail(itemId)`. Creation requires a name. Workspace identity edits preserve
-recorded prices, currency and choices. The retained emulator handlers still
-validate paired price and currency when supplied directly. The Item capability
+recorded prices, currency and choices. The retained handlers validate paired price and currency when supplied directly. The Item capability
 reads through the authorized Nitro routes. On an authorized write, it refreshes
 the active reader and invalidates cached Collection data.
 The historical Menu and ordering runtime retains its
@@ -126,8 +124,7 @@ keeps creation unavailable pending an authorized development target.
 ## Collection service
 
 Kitchen owns the [Collection setup](server/kitchen/records/service/collection.ts)
-in its `offerings` collection. The owner-scoped native emulator command
-validates linked Menus within the same Kitchen. The guest projection only
+in its `offerings` collection. The owner-scoped command validates linked Menus within the same Kitchen. The guest projection only
 exposes names and live Menu links for an enabled Collection. Existing
 Offering inspection remains available. See the
 [Misebox customer entrance](../../../projects/misebox/misebox-app/README.md#collection-service).

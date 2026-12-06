@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { createUserWithEmailAndPassword, getAuth, signOut } from 'firebase/auth'
+import { useCurrentUser, useIsCurrentUserLoaded } from 'vuefire'
 import { collection, deleteDoc, doc, getDocFromServer, getDocsFromServer, getFirestore, setDoc, updateDoc } from 'firebase/firestore'
 
-const { projectId, apiKey, emulatorUrl, databaseId } = useRuntimeConfig().public.fixtureFirebase
+const { databaseId } = useRuntimeConfig().public.fixtureFirebase
 const { $fixtureFirestore } = useNuxtApp()
-const { ready, user } = provideAuth({ projectId, apiKey, emulatorUrl }, 'fixture-auth')
+const ready = import.meta.client ? useIsCurrentUserLoaded() : ref(false)
+const user = import.meta.client ? useCurrentUser() : ref(null)
 const result = ref('waiting')
 const checks: string[] = []
 const routing = useRoute().query.routing === '1'

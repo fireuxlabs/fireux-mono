@@ -8,7 +8,6 @@ export default defineNuxtConfig({
     fireux: { ecosystemId: 'fireux' },
     firebase: {
       projectId: 'demo-fireux-foundation',
-      emulatorProjectId: 'demo-fireux-foundation',
       databaseId: 'foundation',
     },
     public: {

@@ -1,4 +1,5 @@
-import { createError, defineEventHandler } from 'h3'
+import { getAuth } from 'firebase-admin/auth'
+import { createError, defineEventHandler, getHeader } from 'h3'
 
 export default defineEventHandler(async (event) => {
   const { projectId, databaseId } = useRuntimeConfig(event).firebase
@@ -8,8 +9,10 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 503, statusMessage: 'Fixture emulators required' })
   }
 
-  const db = useFirestoreServer(event)
-  const { uid } = await requireFirebaseUser(event)
+  const { app, db } = getFixtureFirestore(event)
+  const token = /^Bearer ([^\s]+)$/i.exec(getHeader(event, 'authorization') ?? '')?.[1]
+  if (!token) throw createError({ statusCode: 401, statusMessage: 'Sign-in required' })
+  const { uid } = await getAuth(app).verifyIdToken(token, true)
   const privateProbe = db.collection('server-probes').doc()
   try {
     await privateProbe.create({ value: 'created' })

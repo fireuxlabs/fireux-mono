@@ -255,7 +255,7 @@ package and project lanes.
 - [Blank Nuxt config](../../projects/fireux/fireux-blank/nuxt.config.ts) and
   [Misebox Nuxt config](../../projects/misebox/misebox-app/nuxt.config.ts) own
   App IDs, private Ecosystem scopes and native assembly. Misebox declares
-  the browser Auth runtime keys. [Blank defaults](../../projects/fireux/fireux-blank/env.defaults)
+  the browser Auth runtime keys. [Blank defaults](https://github.com/fireuxlabs/fireux-mono/blob/39f40c6af/projects/fireux/fireux-blank/env.defaults)
   and [Misebox defaults](https://github.com/fireuxlabs/fireux-mono/blob/50c3a7216/projects/misebox/misebox-app/env.defaults)
   supply the expected demo projects and Misebox's public browser registration.
   Package scripts use native Nuxt dotenv flags. Optional local `.env` values

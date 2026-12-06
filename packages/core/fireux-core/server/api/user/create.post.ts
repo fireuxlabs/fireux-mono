@@ -1,13 +1,13 @@
 import { createError, defineEventHandler, readBody, setResponseHeader, setResponseStatus } from 'h3'
 import { provisionUser } from '../../../entities/User/server/create'
-import { isProvisioningTarget } from '../../utils/firebase-access'
+import { firebaseWritesAllowed } from '../../utils/firebase-access'
 import { requireFirebaseUser } from '../../utils/require-firebase-user'
 import { useFirestoreServer } from '../../utils/useFirestoreServer'
 
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
-  if (!isProvisioningTarget(event)) {
-    throw createError({ statusCode: 503, statusMessage: 'User creation requires the provisioning emulator database' })
+  if (!firebaseWritesAllowed) {
+    throw createError({ statusCode: 503, statusMessage: 'User profile provisioning is unavailable' })
   }
 
   const { uid } = await requireFirebaseUser(event)

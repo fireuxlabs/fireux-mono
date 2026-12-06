@@ -105,7 +105,7 @@ for product language.
 
 Use Firefox Developer Edition through the existing FireUX Launcher for local
 browser verification. Keep Chrome available for the developer. Use
-disposable emulator data for writes and proportionate source-owned checks.
+disposable data for authorized write verification and proportionate source-owned checks.
 Verify the real interaction, exact target and account isolation when those
 boundaries change. Local evidence applies to the exercised target and scope.
 

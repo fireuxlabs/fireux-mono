@@ -4,7 +4,7 @@ The [native Project layer](layer/) is consumed as `fireux-projects/layer`
 by the [FireUX developer App](../../../projects/fireux/fireux-app/README.md).
 The authenticated Firebase UID is the Project owner. Collection and exact Detail
 check that owner on the server independently of AppUser membership. Creation
-requires an existing User profile and the approved local emulator. The generated
+requires an existing User profile and an authorized write target. The generated
 Firestore document ID is used in the detail route. The layer provides protected Project acquisition and creation.
 `GET /api/project/{id}/ecosystems` checks Project ownership and reads related
 Ecosystems by their optional `project_id` from the same configured database.

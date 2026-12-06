@@ -1,7 +1,7 @@
 // packages/core/fireux-core/entities/AppUser/composables/useAppUser.ts
 export function useAppUser() {
   const appId = useRuntimeConfig().public.fireux?.appId
-  const $firebaseFetch = useNuxtApp().$firebaseFetch as typeof $fetch | undefined
+  const { $firebaseFetch } = useNuxtApp()
   const session = useAuth()
   const account = computed(() => session?.ready.value ? session.user.value : null)
   const accountId = computed(() => account.value?.uid)
@@ -33,12 +33,8 @@ export function useAppUser() {
     joining.value = true
 
     try {
-      const headers = $firebaseFetch ? undefined : { Authorization: `Bearer ${await user.getIdToken()}` }
-      if (signal.aborted) return
-
-      const membership = await ($firebaseFetch ?? $fetch)('/api/app-user/create', {
+      const membership = await $firebaseFetch('/api/app-user/create', {
         method: 'POST',
-        headers,
         retry: 0,
         signal,
       })

@@ -12,16 +12,10 @@ The App ID is `holzworm` and the private deployment scope is `fireux`.
 The authoritative App document is `apps/holzworm` in the `holzworm` database
 of Firebase project `fireux-2005`. For authorized live development reads, set
 `NUXT_FIREBASE_PROJECT_ID=fireux-2005` and `NUXT_FIREBASE_DATABASE_ID=holzworm`.
-The tracked `env.defaults` supplies the expected local demo project for
-emulator use. See
-[Core configuration](../../../packages/core/fireux-core/README.md#native-app-configuration).
-
-For a disposable emulator catalogue, put selected concepts at
-`products/{stable-slug}` in the configured emulator database. Use
-`source_app_id: holzworm`, `status: published` and `kind: concept` for fixtures
-intended for display. Omit price and currency when they are unconfirmed.
+Enable `NUXT_FIREBASE_LIVE_READS=true` only for authorized hosted inspection.
+See [Core configuration](../../../packages/core/fireux-core/README.md#native-app-configuration).
 The tracked catalogue data is the source for names, descriptions, categories
-and image paths. Moving those records into a live catalogue requires approval.
+and image paths. Moving records into a live catalogue requires approval.
 
 ## Product literature
 

@@ -12,6 +12,7 @@ function useProjectDetail(id?: string) {
 }
 
 function useProjectCollection() {
+  const { $firebaseFetch } = useNuxtApp()
   const session = useAuth()
   const account = computed(() => session?.ready.value ? session.user.value : null)
   const accountId = computed(() => account.value?.uid)
@@ -36,12 +37,8 @@ function useProjectCollection() {
     creating.value = true
 
     try {
-      const token = await user.getIdToken()
-      if (signal.aborted) return false
-
-      const project = await $fetch('/api/project/create', {
+      const project = await $firebaseFetch('/api/project/create', {
         method: 'POST',
-        headers: { Authorization: `Bearer ${token}` },
         body,
         retry: 0,
         signal,

@@ -1,7 +1,7 @@
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
 import { readAppUserDetail } from '../../../entities/AppUser/server/read'
 import { isConfiguredAppId } from '../../../entities/App/server/read'
-import { isProvisioningTarget } from '../../utils/firebase-access'
+import { firebaseWritesAllowed } from '../../utils/firebase-access'
 import { requireFirebaseUser } from '../../utils/require-firebase-user'
 import { useFirestoreServer } from '../../utils/useFirestoreServer'
 
@@ -20,7 +20,7 @@ export default defineEventHandler(async (event) => {
     throw createError({
       statusCode: 404,
       statusMessage: 'App membership not found',
-      data: { code: 'APP_MEMBERSHIP_NOT_FOUND', creationAvailable: isProvisioningTarget(event) },
+      data: { code: 'APP_MEMBERSHIP_NOT_FOUND', creationAvailable: firebaseWritesAllowed },
     })
   }
   return membership

@@ -7,9 +7,9 @@ Role: current work and decisions
 ## Current checkpoint
 
 **Phase 2, Technology integration, is the only active phase.** Core owns the
-Firebase bindings and the VueFire client plugin. Misebox supplies its own
-deployment settings and uses authenticated Nitro reads for protected Kitchen
-data. Hosted connectivity and authorization remain unverified.
+Firebase bindings and one VueFire Auth path. Misebox, FireUX Platform and
+Bären supply their deployment settings. Hosted connectivity, signed-in
+account isolation and authorization remain unverified.
 
 KitchenItem management, private Menu editing, live Menu publication and
 Collection ordering already exist in source. Hosted writes and guest
@@ -50,8 +50,9 @@ and [Misebox implementation](../../projects/misebox/misebox-app/README.md).
 | Browser and Admin Firestore bindings | Implemented as `useFirestoreClient()` and `useFirestoreServer()`. |
 | Server Auth | Implemented. Token verification resolves caller identity. Callers acquire Firestore separately. |
 | Protected HTTP | Native authenticated `$fetch` installed. `useAuthRead()` retains synchronous account clearing. `useAuthPatch()` and data-source diagnostics retired. |
-| Misebox cutover | Duplicate emulator plugin and dedicated App emulator config removed. Explicit legacy Apps and fixtures retain their independent access gates. |
-| Local verification | Misebox build and typecheck, FireUX Platform and Core fixture typechecks, mocked transport checks, and built Nitro denial smoke checks passed. |
+| Native consumer cutover | Misebox, FireUX Platform and Bären use the same Core Auth plugin and transport. Core emulator access retired. The SDK proof fixture is isolated. |
+| System presentation | Flattened the default layout file with its public name intact. Item typography scoping and locale are queued for the existing Item review. |
+| Local verification | Misebox and FireUX Platform builds passed. Both Apps, Bären and the SDK fixture type-checked. The target policy and 26 loopback HTTP checks passed. |
 | Hosted verification | Pending an authorized target. Confirm Auth, account isolation, named reads and the existing Rules and IAM boundary. |
 
 Core owns connectivity. The App supplies deployment settings. Preserve

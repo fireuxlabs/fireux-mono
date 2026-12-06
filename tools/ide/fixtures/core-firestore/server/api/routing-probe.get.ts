@@ -7,7 +7,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 503, statusMessage: 'Fixture emulator required' })
   }
 
-  const db = useFirestoreServer(event)
+  const { db } = getFixtureFirestore(event)
   const record = await db.doc('routing/probe').get()
   return { value: record.get('value') }
 })

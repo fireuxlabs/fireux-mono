@@ -1,12 +1,9 @@
 // packages/core/fireux-core/app/composables/useAuth.ts
 import { signInWithPopup, signOut as firebaseSignOut, type AuthProvider } from 'firebase/auth'
 import { useCurrentUser, useFirebaseAuth, useIsCurrentUserLoaded } from 'vuefire'
-import { useLegacyAuth } from '../legacy-auth'
-
-export { provideAuth } from '../legacy-auth'
 
 export function useAuth() {
-  if (!useRuntimeConfig().public.firebaseClient) return useLegacyAuth()
+  if (!useRuntimeConfig().public.firebaseClient) return
 
   const auth = import.meta.client ? useFirebaseAuth() : null
   const current = auth ? useCurrentUser() : undefined

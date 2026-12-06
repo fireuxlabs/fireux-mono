@@ -21,11 +21,7 @@ export function useKitchenCommand() {
     const { signal } = request
     pending.value = true
     try {
-      const fetch = $firebaseFetch ?? $fetch.create({
-        headers: { Authorization: `Bearer ${await user.getIdToken()}` },
-        retry: 0,
-      })
-      if (!signal.aborted) return await execute(fetch, signal)
+      return await execute($firebaseFetch, signal)
     } catch (error) {
       if (!signal.aborted) throw error
     } finally {

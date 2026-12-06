@@ -1,6 +1,6 @@
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
 import { readUserDetail } from '../../../entities/User/server/read'
-import { isProvisioningTarget } from '../../utils/firebase-access'
+import { firebaseWritesAllowed } from '../../utils/firebase-access'
 import { requireFirebaseUser } from '../../utils/require-firebase-user'
 import { useFirestoreServer } from '../../utils/useFirestoreServer'
 
@@ -13,7 +13,7 @@ export default defineEventHandler(async (event) => {
     throw createError({
       statusCode: 404,
       statusMessage: 'User profile not found',
-      data: { code: 'USER_PROFILE_NOT_FOUND', creationAvailable: isProvisioningTarget(event) },
+      data: { code: 'USER_PROFILE_NOT_FOUND', creationAvailable: firebaseWritesAllowed },
     })
   }
   return user

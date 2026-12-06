@@ -16,7 +16,7 @@ principles. This README documents the implemented native layer.
 
 ## Default layout component
 
-[`LayoutsDefault`](app/components/Layouts/Default/index.vue) provides the
+[`LayoutsDefault`](app/components/Layouts/Default.vue) provides the
 native Nuxt UI header, main content slot and footer. Apps can compose it
 explicitly. Core leaves Nuxt fallback layout selection to the App.
 
@@ -48,8 +48,8 @@ export default defineNuxtConfig({
 reference for private Admin and public browser runtime settings. Use native
 Nuxt environment overrides for values the App declares. Admin credentials
 come from Application Default Credentials and stay server-side. Hosted
-Admin reads require an explicit development setting. Older Apps still using
-`provideAuth(options, name)` declare their own legacy settings.
+Admin reads require an explicit development setting. Native App account views
+use the same Core Auth and VueFire integration when the App configures Firebase.
 
 ## Firestore foundation
 
@@ -66,8 +66,8 @@ Admin SDK instance for the private configured target. Protected routes verify
 the caller with [`requireFirebaseUser(event)`](server/utils/require-firebase-user.ts)
 and enforce domain permissions separately. The SDKs own CRUD and
 transactions. The owning Entity defines paths, validation and access policy.
-The hosted reference does not have a write target. Explicit legacy
-development fixtures retain their earlier restrictions.
+No write target is authorized. The isolated SDK proof fixture owns its local
+configuration and does not participate in Core access.
 
 ## Directory ownership
 
@@ -220,7 +220,7 @@ scoped App. `/api/ecosystem/detail` uses the configured Ecosystem.
 `/api/user/detail` and `/api/user/create` resolve the verified caller.
 `/api/app-user/detail` and `/api/app-user/create` use that caller and the
 trusted configured App. Use GET for reads and POST for creation.
-User creation and AppUser self-join remain restricted to the retained
-provisioning fixture. The reference App uses hosted read-only access.
+User creation and AppUser self-join remain unavailable until a write target
+and policy are approved.
 
 [Development checkpoint](../../../docs/handoffs/2026-11-26-native-core-checkpoint.md)

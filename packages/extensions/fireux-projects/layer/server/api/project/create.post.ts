@@ -5,8 +5,8 @@ export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
   const config = useRuntimeConfig(event)
   if (config.public.fireux.appId !== 'fireux-app' ||
-    config.firebase.projectId !== 'demo-fireux-projects' || !isProvisioningTarget(event)) {
-    throw createError({ statusCode: 503, statusMessage: 'Project creation requires the FireUX Project development emulator' })
+    !firebaseWritesAllowed) {
+    throw createError({ statusCode: 503, statusMessage: 'Project creation is unavailable' })
   }
 
   const { uid, signInProvider } = await requireFirebaseUser(event)

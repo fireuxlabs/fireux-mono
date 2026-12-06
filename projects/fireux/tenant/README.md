@@ -12,10 +12,9 @@ and composes Core App Detail and the public Product Collection.
 records with `source_app_id: 'fireux-tenant'` in the App's configured database.
 
 Run `pnpm --filter fireux-tenant dev` for local development on port 3005.
-Set the private Firebase runtime values and loopback Firestore emulator host
-as described in [Core](../../../packages/core/fireux-core/README.md).
-Use disposable fixtures for App and Product records. The verified emulator App
-document uses the `standalone` role and `ecosystem_id: 'fireux'`.
+Supply the private Firebase target for authorized hosted reads as described in
+[Core](../../../packages/core/fireux-core/README.md#native-app-configuration).
+The App document uses the `standalone` role and `ecosystem_id: 'fireux'`.
 
 The legacy tenant setup and join pages are preserved under [legacy](legacy/)
 outside Nuxt discovery. Review any deployed usage of `/join` and

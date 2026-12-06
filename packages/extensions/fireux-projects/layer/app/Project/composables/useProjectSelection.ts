@@ -6,7 +6,7 @@ export function useProjectSelection() {
   return useState<Selection | null>(storageKey, () => null)
 }
 
-export function syncProjectSelection(session: ReturnType<typeof provideAuth>) {
+export function syncProjectSelection(session: Pick<NonNullable<ReturnType<typeof useAuth>>, 'ready' | 'user'>) {
   if (import.meta.server) return
 
   const selection = useProjectSelection()

@@ -1,23 +1,16 @@
+// projects/fireux/fireux-app/nuxt.config.ts
+import { firebase, firebaseClient } from './firebase.config'
+
 export default defineNuxtConfig({
   extends: ['../../../packages/extensions/fireux-docs/library', 'fireux-core/layer', 'fireux-projects/layer', 'fireux-workspace/layer'],
   modules: ['@nuxt/ui'],
   css: ['~/assets/css/main.css'],
   runtimeConfig: {
-    firebase: {
-      projectId: '',
-      databaseId: '',
-      emulatorProjectId: '',
-      liveReads: false,
-    },
+    firebase,
     fireux: { ecosystemId: 'fireux' },
     public: {
       fireux: { appId: 'fireux-app' },
-      firebaseAuth: {
-        apiKey: '',
-        authDomain: '',
-        projectId: '',
-        emulatorUrl: '',
-      },
+      firebaseClient,
       profileConsent: {
         termsUrl: '',
         privacyUrl: '',

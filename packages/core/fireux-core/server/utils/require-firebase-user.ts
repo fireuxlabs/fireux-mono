@@ -11,7 +11,7 @@ export async function requireFirebaseUser(event: H3Event) {
     throw createError({ statusCode: 401, statusMessage: 'Sign-in required' })
   }
 
-  const { projectId } = requireFirebaseTarget(event, true)
+  const { projectId } = requireFirebaseTarget(event)
   const app = getFirebaseAdminApp(projectId)
 
   const identity = await getAuth(app).verifyIdToken(token, true).catch((error: unknown) => {

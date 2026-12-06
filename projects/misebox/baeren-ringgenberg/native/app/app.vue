@@ -8,9 +8,6 @@
 </template>
 
 <script setup lang="ts">
-const { firebaseAuth } = useRuntimeConfig().public
-
-provideAuth(firebaseAuth, 'baeren-auth')
 
 const route = useRouter().currentRoute
 const workspaceKey = computed(() => {

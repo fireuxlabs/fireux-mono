@@ -30,7 +30,7 @@ Recover useful historical functionality and reasoning through source evidence.
   structure and a default slot. Parent pages use nested `NuxtPage` for child
   routes. A standalone App only needs the shells it uses; a mixed App may use
   different shells for public, Workspace and Docs routes.
-- Core owns [LayoutsDefault](../../packages/core/fireux-core/app/components/Layouts/Default/index.vue).
+- Core owns [LayoutsDefault](../../packages/core/fireux-core/app/components/Layouts/Default.vue).
   It is opt-in and Core registers no default fallback adapter.
 - Workspace owns [LayoutsWorkspace](../../packages/extensions/fireux-workspace/app/components/Layouts/Workspace/index.vue).
   The [Misebox](../../projects/misebox/misebox-app/app/layouts/workspace.vue),
