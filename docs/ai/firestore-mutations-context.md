@@ -45,8 +45,9 @@ Keep actor, resource, operation, and runtime target explicit.
 [Core Firestore foundation](../../packages/core/fireux-core/README.md#firestore-foundation)
 owns native client and Admin bindings. The
 [server Firebase utility](../../packages/core/fireux-core/server/utils/firebase-admin.ts)
-shows the distinction between emulator Admin access and explicitly configured
-live inspection. Use the native server trust boundary and its
+owns native Admin initialization. The [target policy](../../packages/core/fireux-core/server/utils/firebase-access.ts)
+preserves the distinction between legacy loopback access and explicitly
+configured hosted inspection. Use the native server trust boundary and its
 [verified account resolver](../../packages/core/fireux-core/server/utils/require-firebase-user.ts)
 when adding a native protected command.
 
@@ -96,7 +97,7 @@ has a separate, read-only account grant boundary.
 - Verify scoped success and relevant denials, malformed input, and revocation
   when applicable. Protect account switching and stale completion. Inspect
   the target and real consumers before changing shared behavior.
-- Use disposable emulator data for local writes. Source tests, authored
+- Verify writes with disposable data on the authorized development target. Source tests, authored
   Rules, deployed Rules, stored data, and production access are separate
   evidence. Report what was actually exercised.
 
@@ -114,11 +115,9 @@ checks cannot protect records accessible under those deployed Rules. Keep
 this policy separate from local emulator behavior and future shipping policy.
 Live readback establishes what is deployed.
 
-The native app uses a distinct [owner-only Item Rules file](../../projects/misebox/misebox-app/firestore.emulator.rules)
-for its named provisioning emulator. Native Menu commands run in Nitro, and
-the public Menu projection serves only published data on that supported
-target. The [Misebox App README](../../projects/misebox/misebox-app/README.md#local-kitchen-development)
-owns the local startup steps.
+The [Misebox reference](../../projects/misebox/misebox-app/README.md#local-read-only-misebox)
+uses hosted Auth and authorized Nitro reads. Hosted mutations and guest
+publication remain gated until the development target and access policy are approved.
 
 The Misebox [Firestore](../../packages/ecosystem/fireux-misebox/src/config/firebase/firestore.production.rules)
 and [Storage](../../packages/ecosystem/fireux-misebox/src/config/firebase/storage.production.rules)

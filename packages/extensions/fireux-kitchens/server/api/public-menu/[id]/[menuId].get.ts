@@ -10,5 +10,5 @@ export default defineEventHandler(async (event) => {
   }
   const kitchen = requireDocumentId(event, 'Invalid Kitchen ID')
   const menu = requireDocumentId(event, 'Invalid Menu ID', 'menuId')
-  return readPublicMenu(useDatabaseServer(event), kitchen, menu)
+  return readPublicMenu(useFirestoreServer(event), kitchen, menu)
 })

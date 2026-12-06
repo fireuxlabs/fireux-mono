@@ -9,6 +9,7 @@ export type UserCreationInput = {
 }
 
 export function useUser() {
+  const $firebaseFetch = useNuxtApp().$firebaseFetch as typeof $fetch | undefined
   const session = useAuth()
   const account = computed(() => session?.ready.value ? session.user.value : null)
   const accountId = computed(() => account.value?.uid)
@@ -46,12 +47,12 @@ export function useUser() {
     creating.value = true
 
     try {
-      const token = await user.getIdToken()
+      const headers = $firebaseFetch ? undefined : { Authorization: `Bearer ${await user.getIdToken()}` }
       if (signal.aborted) return
 
-      const profile = await $fetch('/api/user/create', {
+      const profile = await ($firebaseFetch ?? $fetch)('/api/user/create', {
         method: 'POST',
-        headers: { Authorization: `Bearer ${token}` },
+        headers,
         body,
         retry: 0,
         signal,

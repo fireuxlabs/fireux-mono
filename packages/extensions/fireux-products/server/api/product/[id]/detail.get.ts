@@ -18,7 +18,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'Invalid product ID' })
   }
 
-  const { db } = getRuntimeFirebase(event)
+  const db = useFirestoreServer(event)
   const product = await readProductDetail(db, appId, id)
   if (!product) {
     throw createError({ statusCode: 404, statusMessage: 'Product not found' })

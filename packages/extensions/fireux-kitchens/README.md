@@ -111,18 +111,17 @@ authorized Firebase Storage uploads in the legacy runtime.
 The Items capability exposes creation from `collection()` and updates from
 `detail(itemId)`. Creation requires a name. Workspace identity edits preserve
 recorded prices, currency and choices. The retained emulator handlers still
-validate paired price and currency when supplied directly. In the explicitly
-enabled Misebox provisioning emulator, VueFire listens to the canonical Item
-document and collection. The Nitro read path refreshes the active reader and
-invalidates cached Collection data after a write.
+validate paired price and currency when supplied directly. The Item capability
+reads through the authorized Nitro routes. On an authorized write, it refreshes
+the active reader and invalidates cached Collection data.
 The historical Menu and ordering runtime retains its
 [choice rules](src/runtime/kitchen/utils/item-choices.ts) and its own authoring.
 
 The following sections describe the historical Kitchen module and
 `fireux-kitchens/legacy-layer`, including their data contracts and consumers.
 The historical `/kitchens/create` route now displays a placeholder for
-Place-backed directory contribution. Native Misebox Kitchen creation continues
-through its Workspace entrance and the existing development write boundary.
+Place-backed directory contribution. The native Workspace owns Kitchen creation. Its hosted Misebox reference
+keeps creation unavailable pending an authorized development target.
 
 ## Collection service
 

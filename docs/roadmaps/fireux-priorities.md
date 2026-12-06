@@ -6,16 +6,15 @@ Role: current work and decisions
 
 ## Current checkpoint
 
-**Phase 2, Technology integration, is the only active phase.** Core's domain
-spine and Nuxt registration are in place. The Firebase connectivity designs
-reviewed so far are proposals awaiting the cutover. Hosted connectivity and
-authorization remain unverified.
+**Phase 2, Technology integration, is the only active phase.** Core owns the
+Firebase bindings and the VueFire client plugin. Misebox supplies its own
+deployment settings and uses authenticated Nitro reads for protected Kitchen
+data. Hosted connectivity and authorization remain unverified.
 
-Misebox already has KitchenItem management, private Menu editing, live Menu
-publication and guest Collection ordering with a receipt and owner-only
-incoming Orders in the development emulator. Product implementation stays
-paused through the composition review. Preserve these workflows during the
-cutover. See the [Core implementation](../../packages/core/fireux-core/README.md)
+KitchenItem management, private Menu editing, live Menu publication and
+Collection ordering already exist in source. Hosted writes and guest
+publication remain gated pending an authorized target and policy. Product work
+stays paused. See the [Core implementation](../../packages/core/fireux-core/README.md)
 and [Misebox implementation](../../projects/misebox/misebox-app/README.md).
 
 ## Working sequence
@@ -23,8 +22,8 @@ and [Misebox implementation](../../projects/misebox/misebox-app/README.md).
 1. **Architecture and organisation — complete in Core.** FireUX identity, the
    [domain and native Nuxt spines](../concepts/runtime-filesystem.md), simplified
    Entity registration and [documentation maintenance](../concepts/documentation.md).
-2. **Technology integration — active.** Finish the review, then implement and
-   verify the agreed design with Misebox as the reference App.
+2. **Technology integration — active.** Verify the reference implementation
+   in Misebox before advancing.
 3. **Core Entity architecture.** Review App and Ecosystem acquisition, User
    and AppUser reads and mutations, and the distinction between single-record
    and Collection acquisition. Audit Pill, Cell, Detail and DetailCard
@@ -47,19 +46,17 @@ and [Misebox implementation](../../projects/misebox/misebox-app/README.md).
 
 | Work | Status |
 | --- | --- |
-| Core Nuxt configuration, shared browser Firebase initializer, VueFire installation and `useAuth.ts` | Design agreed |
-| Browser and Admin Firestore bindings | Design accepted. Use `useFirestoreClient()` and `useFirestoreServer()` at cutover. SDK checks were offline. |
-| `require-firebase-user.ts` | Verification design accepted. Return verified identity and acquire Firestore separately at cutover. |
-| Protected HTTP and data-source diagnostics | Native authenticated `$fetch` design accepted. Retain `useAuthRead()` until native acquisition proves account isolation. `useAuthPatch()` and `useDataSource()` are retirement candidates. |
-| `firebase-target.ts` | Target validation under review |
-| Misebox deployment settings and emulator removal | Pending cutover design |
-| Implement and verify Core integration in Misebox | Pending |
+| Native Nuxt configuration and browser Auth | Implemented. The App declares deployment settings. Core installs VueFire on one browser App. |
+| Browser and Admin Firestore bindings | Implemented as `useFirestoreClient()` and `useFirestoreServer()`. |
+| Server Auth | Implemented. Token verification resolves caller identity. Callers acquire Firestore separately. |
+| Protected HTTP | Native authenticated `$fetch` installed. `useAuthRead()` retains synchronous account clearing. `useAuthPatch()` and data-source diagnostics retired. |
+| Misebox cutover | Duplicate emulator plugin and dedicated App emulator config removed. Explicit legacy Apps and fixtures retain their independent access gates. |
+| Local verification | Misebox build and typecheck, FireUX Platform and Core fixture typechecks, mocked transport checks, and built Nitro denial smoke checks passed. |
+| Hosted verification | Pending an authorized target. Confirm Auth, account isolation, named reads and the existing Rules and IAM boundary. |
 
 Core owns connectivity. The App supplies deployment settings. Preserve
 current access restrictions and keep deployment policy separate from domain
-authorization. Hosted writes require an authorized exact target. Replace
-superseded guidance in the canon, Core README and AGENTS.md as verified
-implementation supersedes it.
+authorization. Hosted writes require an authorized exact target.
 
 ## Definition of done
 

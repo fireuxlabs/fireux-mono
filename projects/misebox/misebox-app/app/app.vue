@@ -8,10 +8,9 @@
 </template>
 
 <script setup lang="ts">
-const { firebaseAuth } = useRuntimeConfig().public
+const session = useAuth()
+if (session) syncKitchenSelection(session)
 
-const session = provideAuth(firebaseAuth, 'misebox-auth')
-syncKitchenSelection(session)
 
 const route = useRouter().currentRoute
 const selection = useKitchenSelection()
@@ -20,6 +19,6 @@ const workspaceKey = computed(() => {
   if (meta.layout !== 'workspace') return
 
   const id = meta.kitchenFromRoute ? params.id : selection.value?.id
-  return JSON.stringify([session.user.value?.uid, id])
+  return JSON.stringify([session?.user.value?.uid, id])
 })
 </script>

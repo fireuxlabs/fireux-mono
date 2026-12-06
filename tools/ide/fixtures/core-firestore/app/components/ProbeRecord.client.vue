@@ -3,7 +3,7 @@ import { doc } from 'firebase/firestore'
 import { useDocument } from 'vuefire'
 
 const { uid } = defineProps<{ uid: string }>()
-const db = useDatabaseClient()
+const db = useNuxtApp().$fixtureFirestore!
 const record = useDocument(doc(db, 'accounts', uid, 'records', 'probe'))
 </script>
 

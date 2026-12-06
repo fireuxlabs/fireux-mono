@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { createUserWithEmailAndPassword, getAuth, signOut } from 'firebase/auth'
-import { collection, deleteDoc, doc, getDocFromServer, getDocsFromServer, setDoc, updateDoc } from 'firebase/firestore'
+import { collection, deleteDoc, doc, getDocFromServer, getDocsFromServer, getFirestore, setDoc, updateDoc } from 'firebase/firestore'
 
-const { ready, user } = provideAuth()
+const { projectId, apiKey, emulatorUrl, databaseId } = useRuntimeConfig().public.fixtureFirebase
+const { $fixtureFirestore } = useNuxtApp()
+const { ready, user } = provideAuth({ projectId, apiKey, emulatorUrl }, 'fixture-auth')
 const result = ref('waiting')
 const checks: string[] = []
 const routing = useRoute().query.routing === '1'
@@ -10,12 +12,11 @@ const routing = useRoute().query.routing === '1'
 onMounted(async () => {
   if (!routing) return
   try {
-    const db = useDatabaseClient()
+    const db = $fixtureFirestore!
     const snapshot = await getDocFromServer(doc(db, 'routing', 'probe'))
-    const server = await $fetch('/api/routing-probe')
-    const expected = useRuntimeConfig().public.firebaseClient.databaseId
-    check(snapshot.get('value') === expected, 'Browser read from ' + expected)
-    check(server.value === expected, 'Admin read from ' + expected)
+    const server = await $fetch<{ value: string }>('/api/routing-probe')
+    check(snapshot.get('value') === databaseId, 'Browser read from ' + databaseId)
+    check(server.value === databaseId, 'Admin read from ' + databaseId)
     result.value = `PASS\n${checks.join('\n')}`
   } catch (error) {
     result.value = `FAIL ${String(error)}\n${checks.join('\n')}`
@@ -42,11 +43,11 @@ async function observed(value: string) {
 
 async function run() {
   try {
-    const db = useDatabaseClient()
+    const db = $fixtureFirestore!
     const auth = getAuth(db.app)
     check(auth.emulatorConfig?.port === 19098, 'Auth and Firestore share a Firebase app')
     await signOut(auth)
-    check(db === useDatabaseClient(), 'SDK reuses the database connection')
+    check(db === getFirestore(db.app, databaseId), 'SDK reuses the database connection')
     const runId = crypto.randomUUID()
     const alice = await createUserWithEmailAndPassword(auth, `alice-${runId}@example.test`, 'test-password')
     const records = collection(db, 'accounts', alice.user.uid, 'records')

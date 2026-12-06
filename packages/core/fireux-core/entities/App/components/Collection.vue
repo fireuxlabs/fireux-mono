@@ -32,7 +32,7 @@
 </template>
 
 <script setup lang="ts">
-const { appId } = useRuntimeConfig().public.fireux
+const appId = useRuntimeConfig().public.fireux?.appId
 const { read, loadMore, loadingMore, pageError } = useApp({ collection: true })
 const { data: page, status, error, refresh } = await read
 const apps = computed(() => page.value?.items.filter(app => app.id !== appId) ?? [])

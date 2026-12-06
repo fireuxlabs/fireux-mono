@@ -1,11 +1,13 @@
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
 import { readUserDetail } from '../../../entities/User/server/read'
-import { isProvisioningTarget } from '../../utils/firebase-admin'
+import { isProvisioningTarget } from '../../utils/firebase-access'
 import { requireFirebaseUser } from '../../utils/require-firebase-user'
+import { useFirestoreServer } from '../../utils/useFirestoreServer'
 
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
-  const { uid, db } = await requireFirebaseUser(event)
+  const { uid } = await requireFirebaseUser(event)
+  const db = useFirestoreServer(event)
   const user = await readUserDetail(db, uid)
   if (!user) {
     throw createError({

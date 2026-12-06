@@ -17,7 +17,6 @@ function useConfiguredApp() {
   return useFetch('/api/app/detail', {
     key: 'app-detail',
     retry: 0,
-    onResponse: useDataSource('app-detail-source'),
   })
 }
 
@@ -36,7 +35,6 @@ function useAppCollection() {
   const read = useFetch('/api/app/collection', {
     key: 'app-collection',
     retry: 0,
-    onResponse: useDataSource('app-collection-source'),
   })
   const loadingMore = ref(false)
   const pageError = ref(false)

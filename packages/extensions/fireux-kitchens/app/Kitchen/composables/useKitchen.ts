@@ -21,9 +21,9 @@ function useKitchenDetail(id?: string) {
   async function update(changes: KitchenChanges) {
     if (!path || !read.data.value?.editingAvailable) return false
 
-    return await run(async (token, signal) => {
-      const saved = await $fetch(`${path}/update`, {
-        method: 'PATCH', headers: { Authorization: `Bearer ${token}` }, body: changes, retry: 0, signal,
+    return await run(async (fetch, signal) => {
+      const saved = await fetch(`${path}/update`, {
+        method: 'PATCH', body: changes, retry: 0, signal,
       })
       if (signal.aborted || !read.data.value) return false
       const kitchen = { ...read.data.value, ...saved }
@@ -49,9 +49,9 @@ function useKitchenCollection() {
 
   function create(input: KitchenCreationInput) {
     const body = { name: input.name.trim(), description: input.description?.trim() }
-    return run(async (token, signal) => {
-      const kitchen = await $fetch('/api/kitchen/create', {
-        method: 'POST', headers: { Authorization: `Bearer ${token}` }, body, retry: 0, signal,
+    return run(async (fetch, signal) => {
+      const kitchen = await fetch('/api/kitchen/create', {
+        method: 'POST', body, retry: 0, signal,
       })
       if (signal.aborted) return
 

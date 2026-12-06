@@ -12,9 +12,9 @@ export function useCollectionService(kitchenId?: string) {
   function save(settings: CollectionSettings) {
     if (!path || !read.data.value) return
 
-    return run(async (token, signal) => {
-      const saved = await $fetch(path, {
-        method: 'PUT', headers: { Authorization: `Bearer ${token}` }, body: settings, retry: 0, signal,
+    return run(async (fetch, signal) => {
+      const saved = await fetch(path, {
+        method: 'PUT', body: settings, retry: 0, signal,
       })
       if (signal.aborted || !read.data.value) return
       const data = { ...read.data.value, settings: saved }

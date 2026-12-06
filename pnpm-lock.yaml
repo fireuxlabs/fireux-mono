@@ -126,6 +126,9 @@ importers:
       h3:
         specifier: 1.15.11
         version: 1.15.11
+      vuefire:
+        specifier: 3.2.2
+        version: 3.2.2(consola@3.4.2)(firebase@11.10.0)(vue@3.5.43(typescript@5.9.2))
 
   packages/ecosystem/fireux-bringli:
     dependencies:
@@ -1851,9 +1854,6 @@ importers:
       vue-router:
         specifier: 5.4.0
         version: 5.4.0(@vue/compiler-sfc@3.5.43)(esbuild@0.28.0)(rolldown@1.2.14)(rollup@4.60.4)(vite@8.3.4(@types/node@22.18.1)(esbuild@0.28.0)(jiti@2.7.0)(sass@1.96.0)(terser@5.44.0))(vue@3.5.43(typescript@5.9.2))
-      vuefire:
-        specifier: 3.2.2
-        version: 3.2.2(consola@3.4.2)(firebase@11.10.0)(vue@3.5.43(typescript@5.9.2))
 
   projects/sharer/kjordi:
     dependencies:

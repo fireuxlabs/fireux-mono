@@ -3,6 +3,12 @@ export default defineNuxtConfig({
   modules: ['@nuxt/ui'],
   css: ['~/assets/css/main.css'],
   runtimeConfig: {
+    firebase: {
+      projectId: '',
+      databaseId: '',
+      emulatorProjectId: '',
+      liveReads: false,
+    },
     fireux: { ecosystemId: 'misebox' },
     kitchen: { scope: 'designated', id: 'ChIJE-GP3-Kjj0cRzAv0WviwcsY' },
     public: {

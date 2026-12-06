@@ -8,6 +8,6 @@ export default defineEventHandler((event) => {
     throw createError({ statusCode: 503, statusMessage: 'App is not configured' })
   }
 
-  const { db } = getRuntimeFirebase(event)
+  const db = useFirestoreServer(event)
   return readProductCollection(db, appId)
 })

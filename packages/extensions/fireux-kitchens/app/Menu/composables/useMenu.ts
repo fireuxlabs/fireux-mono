@@ -26,9 +26,9 @@ function useMenuCollection(path?: MenuPath) {
 
   function create(name: string) {
     if (!path) return
-    return run(async (token, signal) => {
-      const draft = await $fetch(path, {
-        method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: { name }, retry: 0, signal,
+    return run(async (fetch, signal) => {
+      const draft = await fetch(path, {
+        method: 'POST', body: { name }, retry: 0, signal,
       })
       if (signal.aborted) return
       await app.runWithContext(() => read.refresh({ dedupe: 'cancel', signal }))
@@ -47,9 +47,9 @@ function useManagedMenu(collectionPath?: MenuPath, menuId?: string) {
 
   function change(changes: MenuChange) {
     if (!path || !read.data.value) return
-    return run(async (token, signal) => {
-      const menu = await $fetch(path, {
-        method: 'PATCH', headers: { Authorization: `Bearer ${token}` }, body: changes, retry: 0, signal,
+    return run(async (fetch, signal) => {
+      const menu = await fetch(path, {
+        method: 'PATCH', body: changes, retry: 0, signal,
       })
       if (signal.aborted) return
       if (collectionPath && (changes.action === 'publish' || changes.action === 'unpublish')) {

@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 503, statusMessage: 'Fixture emulators required' })
   }
 
-  const db = useDatabaseServer(event)
+  const db = useFirestoreServer(event)
   const { uid } = await requireFirebaseUser(event)
   const privateProbe = db.collection('server-probes').doc()
   try {

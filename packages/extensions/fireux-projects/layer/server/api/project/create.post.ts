@@ -9,7 +9,8 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 503, statusMessage: 'Project creation requires the FireUX Project development emulator' })
   }
 
-  const { uid, db, signInProvider } = await requireFirebaseUser(event)
+  const { uid, signInProvider } = await requireFirebaseUser(event)
+  const db = useFirestoreServer(event)
   if (signInProvider === 'anonymous') {
     throw createError({ statusCode: 403, statusMessage: 'Sign in with a FireUX account' })
   }

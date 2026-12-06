@@ -8,9 +8,8 @@ reads, protected User and AppUser operations, and reusable Vue views.
 Consuming Apps own Nuxt assembly, page composition, and styling. Deployment
 configuration supplies Firebase targets and credentials. App, Ecosystem, and
 extension owners define their product behavior and domain authorization.
-Core provides an opt-in Firebase browser session and account experience.
-Apps supply browser Firebase configuration, choose the Auth provider and
-compose the account experience where needed.
+Core owns the shared Firebase integration and account experience. Consuming
+Apps declare their deployment settings and compose the sign-in experience.
 
 See the [FireUX canon](../../../docs/concepts/fireux.md) for project-wide
 principles. This README documents the implemented native layer.
@@ -45,65 +44,30 @@ export default defineNuxtConfig({
 })
 ```
 
-The [Core layer config](nuxt.config.ts) declares fail-closed defaults. Set the
-private Firebase target with `NUXT_FIREBASE_PROJECT_ID` and
-`NUXT_FIREBASE_DATABASE_ID`. Use `(default)` explicitly for the default database.
-
-- Emulator access requires a matching demo project in
-  `NUXT_FIREBASE_EMULATOR_PROJECT_ID` and a loopback `FIRESTORE_EMULATOR_HOST`.
-  Protected requests also require a loopback `FIREBASE_AUTH_EMULATOR_HOST`.
-- Live reads require Nuxt development, `NUXT_FIREBASE_LIVE_READS=true`,
-  Application Default Credentials, and an unset `FIRESTORE_EMULATOR_HOST`.
-  `NUXT_FIREBASE_DEVELOPMENT_DATABASE` marks a live development data source.
-
-See the [Firebase Admin connection](server/utils/firebase-admin.ts) for target
-validation.
+[Misebox](../../../projects/misebox/misebox-app/firebase.config.ts) is the
+reference for private Admin and public browser runtime settings. Use native
+Nuxt environment overrides for values the App declares. Admin credentials
+come from Application Default Credentials and stay server-side. Hosted
+Admin reads require an explicit development setting. Older Apps still using
+`provideAuth(options, name)` declare their own legacy settings.
 
 ## Firestore foundation
 
-Entity owners acquire a native Firestore instance from
-[`useDatabaseClient()`](app/composables/useDatabaseClient.ts) in browser
-setup or [`useDatabaseServer(event)`](server/utils/firebase-admin.ts) in
-Nitro. The SDK supplies references, snapshots, transactions and CRUD.
-Use `addDoc` / `collection.add` for generated IDs, `getDoc` / `ref.get` to
-read, `updateDoc` / `ref.update` to update, and `deleteDoc` / `ref.delete`
-to delete. For a chosen ID, Admin supports `ref.create`. A browser
-chosen-ID create must establish its create-only behavior through the
-entity's Rules and write pattern. Entity owners also define paths, data
-validation, and any collection query.
+[`useFirestoreClient()`](app/composables/useFirestoreClient.ts) returns the
+browser SDK instance for the explicitly configured database. Use `(default)`
+explicitly when selecting it. The [Core client plugin](app/plugins/firebase.client.ts)
+installs VueFire and Auth on one Firebase App. Pass document and query
+references directly to VueFire where Security Rules authorize the operation
+and the full document. Protected Nitro requests use the plugin's authenticated
+fetch.
 
-Apps opt into the browser binding by declaring `runtimeConfig.public.firebaseClient`
-in their Nuxt config. Use `NUXT_PUBLIC_FIREBASE_CLIENT_*` to override keys the
-App declares. The [Core Firestore fixture config](../../../tools/ide/fixtures/core-firestore/nuxt.config.ts)
-shows an emulator setup.
-
-| Key | Value |
-| --- | --- |
-| `environment` | `emulator` in Nuxt development, or `live` for a real project. |
-| `projectId`, `apiKey` | Explicit Firebase browser project and API key. Use a `demo-*` project for the emulator. |
-| `databaseId` | An explicit named database ID or `(default)`. |
-| `appId`, `authDomain` | Firebase browser App options for the selected deployment and Auth provider. |
-| `firestoreEmulatorHost` | Loopback `127.0.0.1:<port>` in emulator mode. Leave empty in live mode. |
-| `emulatorUrl` | Optional loopback `http://127.0.0.1:<port>` Auth emulator URL. Required when using Auth in emulator mode. Leave empty in live mode. |
-
-Firestore can initialize before Auth. Call `provideAuth()` without arguments
-to opt the account session into the same Firebase App. The two-argument
-`provideAuth(options, name)` form continues to supply existing Apps' Auth
-configuration. Pass client document and query references directly to VueFire.
-Scope each protected binding and its rendered record to the current account
-and entity identity. Direct browser access requires Rules that permit the
-operation and the full document visibility it entails.
-
-The new Admin contract currently requires the explicitly configured demo
-emulator with the private target above. Nitro can use that same loopback target
-in a local production build for server verification. The browser emulator
-binding and the existing provisioning writes require Nuxt development.
-Protected callers use named Nitro
-handlers that verify the caller and enforce domain policy before using
-Admin. Existing Nitro reads continue through `getRuntimeFirebase(event)`
-with their current live-read gate. See the
-[disposable Core proof](../../../tools/ide/fixtures/core-firestore/README.md)
-for exercised behavior.
+[`useFirestoreServer(event)`](server/utils/useFirestoreServer.ts) returns the
+Admin SDK instance for the private configured target. Protected routes verify
+the caller with [`requireFirebaseUser(event)`](server/utils/require-firebase-user.ts)
+and enforce domain permissions separately. The SDKs own CRUD and
+transactions. The owning Entity defines paths, validation and access policy.
+The hosted reference does not have a write target. Explicit legacy
+development fixtures retain their earlier restrictions.
 
 ## Directory ownership
 
@@ -242,11 +206,8 @@ ready, clears and cancels on account changes, and keeps results out of the Nuxt
 payload. For a dynamic endpoint, encode the ID and key the Detail component by
 that ID so changing routes releases the old read.
 
-[useAuthPatch](app/composables/useAuthPatch.ts) sends an authenticated Nitro
-PATCH and cancels pending work when the account or component scope changes.
-The caller supplies the endpoint and can supply a successful-write refresh
-for a Nitro-acquired view. A subscribed Item view receives the write through
-Firestore.
+Mutations use the authenticated fetch and start from their owning Entity.
+Domain callers cancel outdated actions and reconcile their own results.
 [clearAuthRead](app/composables/useAuthRead.ts) invalidates a protected read by
 endpoint for its next consumer.
 
@@ -259,7 +220,7 @@ scoped App. `/api/ecosystem/detail` uses the configured Ecosystem.
 `/api/user/detail` and `/api/user/create` resolve the verified caller.
 `/api/app-user/detail` and `/api/app-user/create` use that caller and the
 trusted configured App. Use GET for reads and POST for creation.
-User creation and AppUser self-join run only in Nuxt development with matching
-loopback emulators and the `user-provisioning` database.
+User creation and AppUser self-join remain restricted to the retained
+provisioning fixture. The reference App uses hosted read-only access.
 
 [Development checkpoint](../../../docs/handoffs/2026-11-26-native-core-checkpoint.md)

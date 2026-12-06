@@ -3,6 +3,12 @@ export default defineNuxtConfig({
   modules: ['@nuxt/ui'],
   css: ['~/assets/css/main.css'],
   runtimeConfig: {
+    firebase: {
+      projectId: '',
+      databaseId: '',
+      emulatorProjectId: '',
+      liveReads: false,
+    },
     fireux: { ecosystemId: 'fireux' },
     public: {
       fireux: { appId: 'fireux-tenant' },

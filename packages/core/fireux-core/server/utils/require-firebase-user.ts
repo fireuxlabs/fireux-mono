@@ -1,8 +1,9 @@
+// packages/core/fireux-core/server/utils/require-firebase-user.ts
 import { getAuth } from 'firebase-admin/auth'
 import { createError, getHeader, type H3Event } from 'h3'
-import { getRuntimeFirebase } from './firebase-admin'
+import { getFirebaseAdminApp } from './firebase-admin'
+import { requireFirebaseTarget } from './firebase-access'
 import { isFirestoreDocumentId } from './firestore-document-id'
-import { loopbackPort } from '../../shared/firebase-target'
 
 export async function requireFirebaseUser(event: H3Event) {
   const token = /^Bearer ([^\s]+)$/i.exec(getHeader(event, 'authorization') ?? '')?.[1]
@@ -10,11 +11,8 @@ export async function requireFirebaseUser(event: H3Event) {
     throw createError({ statusCode: 401, statusMessage: 'Sign-in required' })
   }
 
-  const { app, db, emulator } = getRuntimeFirebase(event)
-  const authEmulatorHost = process.env.FIREBASE_AUTH_EMULATOR_HOST
-  if (emulator ? !loopbackPort(authEmulatorHost) : authEmulatorHost !== undefined) {
-    throw createError({ statusCode: 503, statusMessage: 'Firebase Auth target does not match Firestore' })
-  }
+  const { projectId } = requireFirebaseTarget(event, true)
+  const app = getFirebaseAdminApp(projectId)
 
   const identity = await getAuth(app).verifyIdToken(token, true).catch((error: unknown) => {
     const code = (error as { code?: string } | null)?.code
@@ -30,5 +28,5 @@ export async function requireFirebaseUser(event: H3Event) {
     throw createError({ statusCode: 401, statusMessage: 'Invalid Firebase identity' })
   }
 
-  return { uid: identity.uid, db, signInProvider: identity.firebase.sign_in_provider }
+  return { uid: identity.uid, signInProvider: identity.firebase.sign_in_provider }
 }

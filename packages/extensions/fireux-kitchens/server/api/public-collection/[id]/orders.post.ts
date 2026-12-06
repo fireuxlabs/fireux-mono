@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, statusMessage: 'Collection unavailable' })
   }
   const kitchenId = requireDocumentId(event, 'Invalid Kitchen ID')
-  const receipt = await submitCollectionOrder(useDatabaseServer(event), kitchenId, await readBody(event))
+  const receipt = await submitCollectionOrder(useFirestoreServer(event), kitchenId, await readBody(event))
   setResponseStatus(event, 201)
   return receipt
 })

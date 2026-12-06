@@ -8,5 +8,5 @@ export default defineEventHandler((event) => {
   if (!isKitchenDevelopmentWriteTarget(event)) {
     throw createError({ statusCode: 404, statusMessage: 'Collection unavailable' })
   }
-  return readPublicCollection(useDatabaseServer(event), requireDocumentId(event, 'Invalid Kitchen ID'))
+  return readPublicCollection(useFirestoreServer(event), requireDocumentId(event, 'Invalid Kitchen ID'))
 })

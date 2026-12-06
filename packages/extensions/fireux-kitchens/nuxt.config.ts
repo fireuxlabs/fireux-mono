@@ -10,7 +10,6 @@ export default defineNuxtConfig({
     dirs: ['Kitchen/composables', 'Menu/composables', 'Order/composables'],
   },
   runtimeConfig: {
-    public: { kitchenItemEmulatorDatabase: '' },
     kitchen: {
       scope: 'owned',
       id: '',

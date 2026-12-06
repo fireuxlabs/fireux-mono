@@ -75,8 +75,8 @@ before changing a shared layer or assuming a retained runtime is loaded.
 The [native App entry](../../../../../projects/misebox/misebox-app/README.md)
 opens the authorized Kitchen list. Core provides explicit sign-in. AppUser
 membership stays independent of Kitchen ownership. Native Kitchen creation
-uses a name and the owner-scoped Misebox development emulator. An empty
-Kitchen can open its Workspace without Items, Menus, Services, or Orders.
+requires a name and authorized access to a write target. An empty Kitchen can
+open its Workspace without Items, Menus, Services, or Orders.
 
 ## Authority and data
 
@@ -91,8 +91,8 @@ out of guest projections.
 Use the [Firestore authority context](../../../../../docs/ai/firestore-mutations-context.md)
 for changes involving writes or Rules. The ecosystem's
 [infrastructure notes](../infrastructure.md) own verified binding metadata.
-The [App emulator instructions](../../../../../projects/misebox/misebox-app/README.md#local-kitchen-development)
-own startup and test configuration. Live access and releases require separate
+The [App read-only instructions](../../../../../projects/misebox/misebox-app/README.md#local-read-only-misebox)
+own startup and verification configuration. Live access and releases require separate
 authority.
 
 ## Refresh and verification

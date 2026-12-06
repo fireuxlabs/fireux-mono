@@ -63,9 +63,9 @@ management authority. App role itself grants no permissions. Any future
 participation across Ecosystems is separate from administrative membership.
 
 Authentication establishes identity and is available to every App role.
-Public functionality can be available without sign-in. Core owns the optional
-browser Firebase Auth session and the shared account experience. Consuming
-Apps supply configuration, choose the provider and compose the experience.
+Public functionality can be available without sign-in. Core supplies Firebase
+Auth and VueFire plus the shared account experience. Consuming Apps provide
+deployment settings, choose the sign-in provider and compose the experience.
 Auth is a capability. User describes the person. AppUser is that person's membership in one App. AppUser role,
 subscription and domain grants each have separate authority. Server operations enforce permissions
 independently of the UI.
@@ -75,13 +75,10 @@ independently of the UI.
 Nuxt configuration assembles the App. Core connects it. Firestore describes
 it. Nuxt renders it. Assign each fact a single authoritative owner.
 
-- **Environment** supplies connection values, deployment-specific restrictions
-  and credentials.
-- **Native Nuxt configuration** uses `defineNuxtConfig` to declare the
-  running App ID, explicit modules and layers, and App settings. Every role
-  follows this pattern. Core supplies reusable runtime keys and trusted
-  Firebase connection behavior. App-specific connection values come from
-  the environment.
+- **Consuming Apps** declare deployment settings, the running App ID, modules
+  and layers in native Nuxt configuration. Environment overrides apply to
+  declared settings. Credentials remain private.
+- **FireUX Core** owns Firebase integration and target validation.
 - **The Firestore App document** owns authoritative App identity and
   metadata, including name, short name, description, contact information,
   branding and published asset references, role, status and Ecosystem membership. The stored asset field remains
@@ -115,18 +112,11 @@ Views declare component props where presentation needs a direct input.
 Use native Nuxt SSR to acquire the running App once and reuse the result
 across its presentation. Add no replacement configuration or state framework.
 
-The current native Core generally acquires records through Nitro and Firebase
-Admin. Misebox's canonical KitchenItem opt-in proves reactive Firestore and
-VueFire reads paired with trusted Nitro writes in a local owner-only emulator.
-Choose browser or server access per operation. Direct browser reads require
-an authorized Rules boundary and approval for the full stored document. Keep
-trusted operations in Nitro.
-
-The [Core Firestore foundation](../../packages/core/fireux-core/README.md#firestore-foundation)
-binds native browser and Admin SDKs to explicit runtime targets. The browser
-binding initializes independently of Auth. The new Admin entry point is
-emulator-scoped. Entity owners choose the transport and authorization for each
-operation.
+Choose browser or Nitro access per operation. Direct browser reads require
+an authorized Rules boundary and approval for the full stored document.
+Trusted operations belong in Nitro. The
+[Core Firestore foundation](../../packages/core/fireux-core/README.md#firestore-foundation)
+owns the two explicit SDK bindings.
 
 - Nuxt SSR renders the initial HTML and Nuxt hydrates it for interactivity.
 - Browser Firebase Auth establishes identity and supplies an ID token.

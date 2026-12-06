@@ -6,7 +6,7 @@ export function useKitchenSelection() {
   return useState<Selection | null>(storageKey, () => null)
 }
 
-export function syncKitchenSelection(session: ReturnType<typeof provideAuth>) {
+export function syncKitchenSelection(session: Pick<NonNullable<ReturnType<typeof useAuth>>, 'ready' | 'user'>) {
   if (import.meta.server) return
 
   const selection = useKitchenSelection()

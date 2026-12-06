@@ -1,7 +1,7 @@
 <!-- projects/misebox/misebox-app/app/Kitchen/components/Workspace/Index.vue -->
 <template>
   <KitchenCollection
-    :creation-enabled="creationEnabled"
+    :creation-enabled="false"
     :open-kitchen="openKitchen"
     sign-in-to="/account"
   />
@@ -10,7 +10,6 @@
 <script setup lang="ts">
 const session = useAuth()
 const selection = useKitchenSelection()
-const creationEnabled = import.meta.dev && Boolean(useRuntimeConfig().public.firebaseAuth.emulatorUrl)
 
 function openKitchen(id: string) {
   const user = session?.user.value

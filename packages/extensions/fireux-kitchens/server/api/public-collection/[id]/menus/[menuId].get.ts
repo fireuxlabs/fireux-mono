@@ -10,5 +10,5 @@ export default defineEventHandler((event) => {
   }
   const kitchenId = requireDocumentId(event, 'Invalid Kitchen ID')
   const menuId = requireDocumentId(event, 'Invalid Menu ID', 'menuId')
-  return readCollectionMenu(useDatabaseServer(event), kitchenId, menuId)
+  return readCollectionMenu(useFirestoreServer(event), kitchenId, menuId)
 })
