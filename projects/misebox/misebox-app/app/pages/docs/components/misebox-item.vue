@@ -1,12 +1,12 @@
 <!-- projects/misebox/misebox-app/app/pages/docs/components/misebox-item.vue -->
 <template>
   <UPage>
-    <UPageHeader title="Misebox Item" description="Compare how a Kitchen and a Supplier present two illustrative Margheritas." />
+    <UPageHeader title="Misebox Item" description="Compare Kitchen-made, Supplier-packaged and name-only Margherita examples." />
 
     <UPageBody>
       <UTabs :items="examples">
         <template #kitchen>
-          <MiseboxItemStudyDetail :item="kitchenMargherita">
+          <MiseboxItemDetail :item="kitchenMargherita">
             <DocsSection title="Production">
               <dl>
                 <dt>Recipe</dt>
@@ -19,11 +19,11 @@
                 <dd>CHF 3.40 per pizza</dd>
               </dl>
             </DocsSection>
-          </MiseboxItemStudyDetail>
+          </MiseboxItemDetail>
         </template>
 
         <template #supplier>
-          <MiseboxItemStudyDetail :item="supplierMargherita">
+          <MiseboxItemDetail :item="supplierMargherita">
             <DocsSection title="Procurement">
               <dl>
                 <dt>Supplier SKU</dt>
@@ -36,7 +36,11 @@
                 <dd>CHF 24 per case, minimum order one case</dd>
               </dl>
             </DocsSection>
-          </MiseboxItemStudyDetail>
+          </MiseboxItemDetail>
+        </template>
+
+        <template #name-only>
+          <MiseboxItemDetail :item="nameOnlyMargherita" />
         </template>
       </UTabs>
     </UPageBody>
@@ -44,8 +48,8 @@
 </template>
 
 <script setup lang="ts">
-import { kitchenMargherita, supplierMargherita } from '../../../dev/miseboxItemStudy'
-import MiseboxItemStudyDetail from '../../../dev/MiseboxItemStudyDetail.vue'
+import MiseboxItemDetail from 'fireux-misebox/item/Detail.vue'
+import { kitchenMargherita, nameOnlyMargherita, supplierMargherita } from '../../../dev/miseboxItemStudy'
 
 definePageMeta({ layout: 'docs' })
 useHead({ title: 'Misebox Item · Misebox Components' })
@@ -53,5 +57,6 @@ useHead({ title: 'Misebox Item · Misebox Components' })
 const examples = [
   { label: 'Kitchen-made', slot: 'kitchen' },
   { label: 'Supplier-packaged', slot: 'supplier' },
+  { label: 'Name only', slot: 'name-only' },
 ]
 </script>

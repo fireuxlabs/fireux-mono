@@ -70,6 +70,11 @@ For native Kitchen, KitchenItem and Menu source placement, use the
 [entity-first runtime map](../../../../../docs/concepts/runtime-filesystem.md#native-references).
 The historical paths below describe the legacy layer.
 
+For shared hospitality presentation, import the
+[Misebox Item contract and Detail](../../README.md#misebox-item) from the native
+ecosystem exports. Consuming Apps compose these with Kitchen or Supplier
+records. Record owners keep their own identity and commands.
+
 ## Operational tooling ownership
 
 Verified database edition, mode and location belong in the Ecosystem's

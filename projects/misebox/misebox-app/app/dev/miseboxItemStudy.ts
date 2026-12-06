@@ -1,19 +1,5 @@
 // projects/misebox/misebox-app/app/dev/miseboxItemStudy.ts
-import type { Item } from 'fireux-core/item'
-
-type AllergenStatus = 'contains' | 'confirmed-absent' | 'unknown'
-
-export type MiseboxItemStudy = Omit<Item, 'price' | 'item_kind'> & {
-  item_kind: 'food' | 'drink' | 'merchandise'
-  culinarySource: string
-  ingredients: readonly string[]
-  allergens: readonly { name: string; status: AllergenStatus }[]
-  nutrition: {
-    basis: string
-    energyKcal: number
-    proteinGrams: number
-  }
-}
+import type { MiseboxItem } from 'fireux-misebox/item'
 
 const servingImage = '/img/item/margherita-study.jpg'
 
@@ -31,7 +17,7 @@ export const kitchenMargherita = {
     { name: 'Egg', status: 'confirmed-absent' },
   ],
   nutrition: { basis: 'Per 1 pizza (320 g)', energyKcal: 780, proteinGrams: 32 },
-} satisfies MiseboxItemStudy
+} satisfies MiseboxItem
 
 export const supplierMargherita = {
   id: 'supplier-margherita-study',
@@ -47,4 +33,6 @@ export const supplierMargherita = {
     { name: 'Egg', status: 'unknown' },
   ],
   nutrition: { basis: 'Per 100 g as sold', energyKcal: 232, proteinGrams: 9.2 },
-} satisfies MiseboxItemStudy
+} satisfies MiseboxItem
+
+export const nameOnlyMargherita = { name: 'Margherita' } satisfies MiseboxItem

@@ -13,6 +13,7 @@
     "firebase-admin": "^12.7.0",
     "fireux-core": "workspace:*",
     "fireux-kitchens": "workspace:*",
+    "fireux-misebox": "workspace:*",
     "fireux-workspace": "workspace:*",
     "h3": "^1.15.4",
     "nuxt": "4.6.1",

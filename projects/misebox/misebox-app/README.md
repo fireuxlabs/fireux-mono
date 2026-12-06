@@ -28,7 +28,7 @@ Account and Sign out. Signed-out visitors see the Account link.
 | `/account` | App and Ecosystem identity, explicit sign-in, User profile and App membership |
 | `/docs/components` | Development-only component Library |
 | `/docs/components/item` | Shared FireUX Item model, Pill, Card and Detail |
-| `/docs/components/misebox-item` | Shared hospitality presentation for illustrative Kitchen and Supplier items |
+| `/docs/components/misebox-item` | Shared hospitality presentation with Kitchen, Supplier and name-only examples |
 | `/docs/components/kitchen` | Kitchen example and link to its owned KitchenItem |
 | `/docs/components/kitchen/item` | Canonical KitchenItem and illustrative historical amount |
 | `/docs/components/menu` | Menu organization and link to MenuItem placements |
@@ -78,13 +78,13 @@ emulator. A price change uses the Item's saved currency.
 
 The development-only [Item reference](app/pages/docs/components/item.vue)
 demonstrates the Core Item model and presentation with a Margherita fixture.
-The [Misebox Item study](app/pages/docs/components/misebox-item.vue) compares a
-Kitchen-made and a Supplier-packaged Margherita using the same Detail
-component. Its study contract adds hospitality classification, a culinary
-source, ingredients, named allergen statuses, and nutrition with an explicit
-serving or quantity basis. Unknown allergen information is shown separately
-from confirmed absence. Production and procurement use separate page content.
-The study contract is fixture-only and has no persisted identity.
+The [Misebox Item study](app/pages/docs/components/misebox-item.vue) uses the
+[native ecosystem Detail and presentation contract](../../../packages/ecosystem/fireux-misebox/README.md#misebox-item).
+It compares two Margheritas from Kitchen and Supplier and a name-only
+example. The optional culinary information includes classification, culinary
+source, ingredients, explicit allergen statuses, and nutrition with a serving
+or quantity basis. Production and procurement stay in their respective
+example content. The App supplies all fixtures.
 
 The [KitchenItem study](app/pages/docs/components/kitchen/item.vue) and the
 [MenuItem study](app/pages/docs/components/menu/item.vue) share a fixture for one

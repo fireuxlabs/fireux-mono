@@ -101,8 +101,11 @@ compares Kitchen-made and Supplier-packaged Margheritas before native Item
 creation. Both use the same hospitality presentation. Production and
 procurement context stay in their respective examples. Browser checks at
 390 and 1440 px distinguished unknown allergen information from confirmed
-absence and verified each example's nutrition basis. The library fixture
-defines a candidate presentation contract for review.
+absence and verified each example's nutrition basis. The presentation contract
+and Detail now live in the native Misebox ecosystem package. Explicit imports
+keep the App's fixtures independent of the historical ecosystem layer. The
+name-only example renders missing culinary information as unavailable at both
+verified widths. The permanent culinary storage contract remains open.
 
 ### Historical context
 

@@ -8,6 +8,11 @@
   "types": "./src/module.ts",
   "exports": {
     ".": "./src/module.ts",
+    "./item": "./shared/Item/item.ts",
+    "./item/Detail.vue": {
+      "types": "./app/Item/components/Detail.vue",
+      "default": "./app/Item/components/Detail.vue"
+    },
     "./layer": "./src/runtime/nuxt.config.ts",
     "./config/*": "./src/config/*",
     "./runtime/*.vue": {
@@ -46,7 +51,9 @@
     }
   },
   "files": [
-    "src/**/*"
+    "src/**/*",
+    "app/Item",
+    "shared/Item"
   ],
   "scripts": {
     "build": "nuxt-module-build build",
