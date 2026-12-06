@@ -51,8 +51,9 @@ and [Misebox implementation](../../projects/misebox/misebox-app/README.md).
 | Server Auth | Implemented. Token verification resolves caller identity. Callers acquire Firestore separately. |
 | Protected HTTP | Native authenticated `$fetch` installed. `useAuthRead()` retains synchronous account clearing. `useAuthPatch()` and data-source diagnostics retired. |
 | Native consumer cutover | Misebox, FireUX Platform and Bären use the same Core Auth plugin and transport. Core emulator access retired. The SDK proof fixture is isolated. |
+| Final offline system audit | Core runtime, package and presentation files reviewed outside `entities/`. Nuxt scans discovered Entity component directories with existing names. Firebase browser initialization lives in its single calling plugin. All four package exports have consumers. |
 | System presentation | Flattened the default layout file with its public name intact. Item typography scoping and locale are queued for the existing Item review. |
-| Local verification | Misebox and FireUX Platform builds passed. Both Apps, Bären and the SDK fixture type-checked. The target policy and 26 loopback HTTP checks passed. |
+| Local verification | Misebox and FireUX Platform builds passed. Both Apps and Bären type-checked with identical Core component names and paths. All package exports resolved. Prior target-policy and loopback evidence remains recorded. |
 | Hosted verification | Pending an authorized target. Confirm Auth, account isolation, named reads and the existing Rules and IAM boundary. |
 
 Core owns connectivity. The App supplies deployment settings. Preserve

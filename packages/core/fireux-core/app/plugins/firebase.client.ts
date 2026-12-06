@@ -1,14 +1,21 @@
 // packages/core/fireux-core/app/plugins/firebase.client.ts
+import { initializeApp, type FirebaseOptions } from 'firebase/app'
 import { getAuth } from 'firebase/auth'
 import { useCurrentUser, VueFire, VueFireAuth } from 'vuefire'
-import { getFirebaseClientApp, type FirebaseClientConfig } from '../utils/firebase-client'
+import { isFirebaseProjectId } from '../../shared/firebase-target'
 
 export default defineNuxtPlugin(({ vueApp }) => {
-  const { firebaseClient: config } = useRuntimeConfig().public as { firebaseClient?: FirebaseClientConfig }
+  const { firebaseClient: config } = useRuntimeConfig().public as {
+    firebaseClient?: FirebaseOptions & { databaseId: string }
+  }
   if (!config) return
 
   const { databaseId, ...options } = config
-  const app = getFirebaseClientApp(options)
+  if (!options.projectId || !isFirebaseProjectId(options.projectId) || !options.apiKey) {
+    throw new Error('Invalid Firebase browser application target')
+  }
+
+  const app = initializeApp(options, 'fireux-client')
   vueApp.use(VueFire, { firebaseApp: app, modules: [VueFireAuth()] })
   const auth = getAuth(app)
   const user = useCurrentUser(app.name)

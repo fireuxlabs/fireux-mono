@@ -1,18 +1,18 @@
 // packages/core/fireux-core/nuxt.config.ts
+import { globSync } from 'node:fs'
+import { basename, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const entityPath = (path: string) => fileURLToPath(new URL(`./entities/${path}`, import.meta.url))
-
-const componentOwners = ['App', 'AppUser', 'Ecosystem', 'Item', 'User']
+const entities = entityPath('')
+// Register each component directory so its owner, rather than "components", prefixes the name.
+const entityComponents = globSync('*/components/', { cwd: entities }).sort().map(directory => ({
+  path: resolve(entities, directory),
+  prefix: basename(dirname(directory)),
+}))
 
 export default defineNuxtConfig({
-  components: [
-    'components',
-    ...componentOwners.map(owner => ({
-      path: entityPath(`${owner}/components`),
-      prefix: owner,
-    })),
-  ],
+  components: ['components', ...entityComponents],
   imports: {
     dirs: [entityPath('*/composables')],
   },

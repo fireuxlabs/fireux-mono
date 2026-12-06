@@ -78,11 +78,21 @@ keeps app infrastructure in `app/`, generic shared utilities in `shared/`, and
 Nitro routes and infrastructure in `server/`. See the
 [runtime ownership map](../../../docs/concepts/runtime-filesystem.md).
 
+Nuxt scans each `entities/<Owner>/components/` directory discovered by the
+[layer configuration](nuxt.config.ts) and prefixes its components with the
+owner name. Generic App components use native `app/components/` discovery.
+
+## Package interface
+
+The [package manifest](package.json) exposes `fireux-core/layer` to consuming
+Apps, `fireux-core/currency` and `fireux-core/item` to domain packages, and
+`fireux-core/server/ecosystem-response` to the Project server. Core owns its
+Firebase browser and Admin SDKs, VueFire, and H3. Consuming Apps provide Nuxt,
+Nuxt UI, and Vue as peers.
+
 Use relative imports for Core implementation files. In an extending App, use
 discovered components by name or import them from `#components`. Import
 shared values explicitly and consume server behavior through typed HTTP routes.
-The Project layer imports the reusable Ecosystem response projection through
-`fireux-core/server/ecosystem-response`.
 
 ## Shared styling
 
@@ -133,8 +143,8 @@ permitted public links and media.
 `AppDetail` handles acquisition states and renders the prop-driven
 `AppDetailCard`. `AppWordmark` renders branding. The existing `AppCollection`
 component presents **Other apps in this ecosystem** and excludes the running
-App in that view. Core retains the [Nitro routes](server/api/app/), the
-development data-source diagnostics, and the current Firebase target gate.
+App in that view. The [Nitro routes](server/api/app/) enforce the current
+Firebase target gate.
 App writes require an agreed operator experience and authority.
 
 ### Ecosystem Entity
@@ -152,10 +162,10 @@ It shares Core's [Ecosystem projection](entities/Ecosystem/server/to-response.ts
 
 ### Auth, User and AppUser
 
-An App can call `provideAuth` in a common parent and render
-`AuthDetail`, `UserDetail` and `AppUserDetail` as siblings. Core owns browser
-Auth readiness, authenticated identity, sign-in
-and sign-out. Protected reads acquire ID tokens directly from the Firebase user. The client-only [Auth Detail](app/components/Auth/Detail.client.vue)
+The App configures Firebase and can render `AuthDetail`, `UserDetail` and
+`AppUserDetail` as siblings. VueFire supplies Auth readiness and identity.
+Core composes sign-in and sign-out and attaches ID tokens to protected requests.
+The client-only [Auth Detail](app/components/Auth/Detail.client.vue)
 presents the account and actions using the consuming App's sign-in label and
 native Firebase `AuthProvider`. Auth is a capability and has no persisted entity model.
 Both Detail components read through protected Nitro endpoints after sign-in.
@@ -197,8 +207,8 @@ and subscription `free`. Rejoining returns the existing membership.
 Role and subscription remain separate server-controlled fields.
 
 Each protected read reports a stable reason and creation availability in its
-missing-entity response. The server reports availability for the development
-provisioning target. The POST still verifies its own authority.
+missing-entity response. Creation is currently unavailable. The POST checks
+its own authority independently.
 Pass a Nitro GET path to `useAuthRead('/api/user/detail')`. Nitro infers the
 response type. Consumers under the App's root Auth session share one native
 Nuxt async-data entry per endpoint. The read runs in the browser after Auth is
