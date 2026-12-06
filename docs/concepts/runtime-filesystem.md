@@ -81,7 +81,7 @@ contracts and authority in the owning package.
 
 Name reusable components by entity and responsibility, such as `ItemDetail`.
 Include the record owner when the component performs owner-specific work, such
-as `KitchenItemDetail` or `KitchenMenuCollection`. Use Workspace in a name
+as `KitchenItemForm` or `KitchenMenuCollection`. Use Workspace in a name
 when it identifies a distinct experience. App routes and navigation can
 compose these surfaces independently of the source hierarchy.
 

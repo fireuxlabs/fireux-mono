@@ -1,16 +1,13 @@
 <!-- projects/misebox/misebox-app/app/pages/kitchens/[id]/items/[itemId].vue -->
 <template>
-  <KitchenItemDetail
-    :item="data?.item"
-    :editable="data?.source === 'items' && kitchen?.editingAvailable === true"
-    :update="update"
-  />
+  <WorkspaceItemDetail :kitchen-id="kitchenId" :item-id="itemId" />
 </template>
 
 <script setup lang="ts">
+import WorkspaceItemDetail from '~/Kitchen/components/Workspace/ItemDetail.vue'
+
 definePageMeta({ layout: 'workspace', kitchenFromRoute: true, key: route => route.path })
 const route = useRoute()
-const { kitchen: { data: kitchen }, capabilities } = useKitchenWorkspace(useWorkspaceKitchenId(route))
-const { itemId } = route.params
-const { data, update } = capabilities.items.detail(typeof itemId === 'string' ? itemId : undefined)
+const kitchenId = useWorkspaceKitchenId(route)
+const itemId = typeof route.params.itemId === 'string' ? route.params.itemId : undefined
 </script>

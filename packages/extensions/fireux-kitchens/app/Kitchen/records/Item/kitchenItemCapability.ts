@@ -2,11 +2,41 @@
 import { collection, doc, getFirestore, limit, query } from 'firebase/firestore'
 import type { Ref } from 'vue'
 import { useCollection, useDocument, useFirebaseApp } from 'vuefire'
+import { useKitchenCommand } from '../../kitchenCommand'
 import { projectItem, type KitchenItemChanges } from '../../../../shared/Kitchen/records/Item/item.model'
 
-export function kitchenItemCapability(kitchenId: string | undefined, kitchen: Readonly<Ref<{ id: string } | null | undefined>>) {
+export type KitchenItemIdentityChanges = Pick<KitchenItemChanges, 'name' | 'description' | 'item_kind'>
+
+export function kitchenItemCapability(
+  kitchenId: string | undefined,
+  kitchen: Readonly<Ref<{ id: string; editingAvailable: boolean } | null | undefined>>,
+) {
   const scopedId = isItemRouteId(kitchenId) ? kitchenId : undefined
   const path = scopedId ? `/api/kitchen/${encodeURIComponent(scopedId)}/items` as const : undefined
+
+  function useItemCollection() {
+    const { run, pending: creating } = useKitchenCommand()
+    const read = readCollection()
+    const nuxtApp = useNuxtApp()
+
+    function create(input: KitchenItemIdentityChanges) {
+      if (!input.name || !path || !kitchen.value?.editingAvailable || kitchen.value.id !== scopedId) return
+
+      return run(async (token, signal) => {
+        const item = await $fetch(`${path}/create`, {
+          method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: input, retry: 0, signal,
+        })
+        if (signal.aborted) return
+        await nuxtApp.runWithContext(async () => {
+          clearAuthRead(path)
+          await read.refresh?.({ dedupe: 'cancel', signal })
+        })
+        return signal.aborted ? undefined : item
+      })
+    }
+
+    return { data: read.data, create, creating }
+  }
 
   function readCollection() {
     const database = useRuntimeConfig().public.kitchenItemEmulatorDatabase
@@ -26,7 +56,7 @@ export function kitchenItemCapability(kitchenId: string | undefined, kitchen: Re
         }
       })
 
-      return { data }
+      return { data, refresh: undefined }
     }
 
     return useAuthRead(path)
@@ -49,7 +79,7 @@ export function kitchenItemCapability(kitchenId: string | undefined, kitchen: Re
           ? { item: projectItem(scopedItemId, record.value), source: 'items' as const }
           : undefined)
 
-      function update(changes: KitchenItemChanges) {
+      function update(changes: KitchenItemIdentityChanges) {
         if (itemPath && data.value) return patch(`${itemPath}/update`, changes)
       }
 
@@ -58,7 +88,7 @@ export function kitchenItemCapability(kitchenId: string | undefined, kitchen: Re
 
     const read = useAuthRead(itemPath ? `${itemPath}/detail` : undefined)
 
-    function update(changes: KitchenItemChanges) {
+    function update(changes: KitchenItemIdentityChanges) {
       if (!path || !itemPath || read.data.value?.source !== 'items') return
 
       return patch(`${itemPath}/update`, changes, async (signal) => {
@@ -70,7 +100,7 @@ export function kitchenItemCapability(kitchenId: string | undefined, kitchen: Re
     return { data: read.data, update }
   }
 
-  return { collection: readCollection, detail: readDetail }
+  return { collection: useItemCollection, detail: readDetail }
 }
 
 function isItemRouteId(value: unknown): value is string {

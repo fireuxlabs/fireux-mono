@@ -84,32 +84,29 @@ The native [Item readers](server/kitchen/records/item/read.ts) use the Kitchen
 document path to scope a sellable. Menus, Services, Recipes, Ingredients,
 and Preparations are optional relationships. `KitchenItem` narrows the shared
 [Item contract](../../core/fireux-core/shared/Item/item.ts) to food, drink and
-merchandise. Firestore document IDs supply identity. The collection and detail
-use [KitchenItemCollection](app/Kitchen/records/Item/components/Collection.vue) and
-[KitchenItemDetail](app/Kitchen/records/Item/components/Detail.vue). Core supplies the
-[generic Item detail](../../core/fireux-core/app/Item/components/Detail.vue).
-The component accepts a currency code from its caller and displays a bare amount when no code is available.
+merchandise. Firestore document IDs supply identity. The extension supplies
+[KitchenItemCollection](app/Kitchen/records/Item/components/Collection.vue) and
+[KitchenItemForm](app/Kitchen/records/Item/components/Form.vue). The consuming
+App supplies Detail composition.
 
-The Misebox Library uses a local fixture and shows the normalized model through
-`fireux-kitchens/models/item`. The native readers project basic price and currency
-from `items` and the read-only `dishes` fallback. Missing or unusable images
-become empty strings.
+The native readers project basic price and currency from `items` and the
+read-only `dishes` fallback. They accept an existing HTTPS image URL without
+embedded credentials and return an empty string for unusable images. Native
+Item creation and editing accept identity fields from the form. The separate
+[historical image command](src/runtime/kitchen/server/items/image.ts) owns
+authorized Firebase Storage uploads in the legacy runtime.
 
 [Create](server/kitchen/records/item/create.ts) and
 [Update](server/kitchen/records/item/update.ts) use the shared Kitchen
 [development write gate](server/kitchen/development-write.ts) and check
 [Kitchen ownership](server/kitchen/require-owner.ts) inside their transactions.
-Basic writes leave stored choices untouched. To edit pricing, supply both
-`price` and `currency_code` directly or set both to `null` to clear pricing.
-Pricing edits require a record without saved choices or invalid pricing.
-[KitchenItemEdit](app/Kitchen/records/Item/components/Edit.vue) saves name,
-description, classification and basic price through the update command
-returned by the Kitchen-owned Items capability on the development emulator.
-A price change uses the Item's saved currency. Clearing the price clears both
-fields. In the explicitly enabled Misebox provisioning
-emulator, VueFire listens to the canonical Item document and collection. The
-existing Nitro transaction writes the change and the listeners receive it. The
-Nitro read path still refreshes Detail and invalidates Collection after saving.
+The Items capability exposes creation from `collection()` and updates from
+`detail(itemId)`. Creation requires a name. Workspace identity edits preserve
+recorded prices, currency and choices. The retained emulator handlers still
+validate paired price and currency when supplied directly. In the explicitly
+enabled Misebox provisioning emulator, VueFire listens to the canonical Item
+document and collection. The Nitro read path refreshes the active reader and
+invalidates cached Collection data after a write.
 The historical Menu and ordering runtime retains its
 [choice rules](src/runtime/kitchen/utils/item-choices.ts) and its own authoring.
 

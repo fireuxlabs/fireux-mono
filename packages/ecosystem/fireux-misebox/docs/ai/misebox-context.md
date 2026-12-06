@@ -51,19 +51,18 @@ references for this native reset App.
 
 Menus links to the native Item collection and detail. The
 [Kitchen layer](../../../../extensions/fireux-kitchens/README.md#native-kitchen-layer)
-owns the `KitchenItem` projection and the Item views, including an emulator-only
-editor for name, description, classification and basic price on Item detail. Core owns
-the shared Item contract. The Kitchen layer owns permitted Item kinds,
-basic pricing and authorization. Create and update handlers are restricted
-to the Misebox development emulator. They preserve saved choices and decline
-price changes on records with saved choices. The historical Menu and ordering
-runtime owns choice behavior. A saved Item exists independently of
-production, Menu placement and Service configuration.
-Historic prices, choices and relationships remain on their recorded paths.
+owns the `KitchenItem` projection, form and capability operations. The native
+Misebox App composes the shared Misebox Item Detail and the Kitchen form.
+Development emulator owners create with a name and can edit identity fields
+on canonical Items. Description and classification are optional. The App shows
+existing amounts as **Previously recorded price**. MenuItem owns selling price
+for its placement. Historical prices, choices and relationships remain on
+their recorded paths. A saved Item exists independently of production, Menu
+placement and Service configuration.
 The native App's documented local opt-in binds canonical Item Detail and
 Collection through VueFire in the named provisioning emulator. The
 [emulator Rules](../../../../../projects/misebox/misebox-app/firestore.emulator.rules)
-allow owner reads only. The trusted Item update remains in Nitro. The App
+allow owner reads only. Trusted Item creation and updates run in Nitro. The App
 README owns the startup configuration and the historical read boundary.
 
 For native Kitchen, KitchenItem and Menu source placement, use the

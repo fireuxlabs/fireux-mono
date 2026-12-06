@@ -93,8 +93,8 @@ One unpriced KitchenItem supplies identity and culinary information. Each
 MenuItem supplies its own selling price to the listing and opened Detail.
 Browser checks at measured widths of 390 and 1440 px confirmed CHF 12 for
 Lunch, CHF 16 for Evening, and CHF 12 on reopening Lunch. The separate
-**Previously recorded price** illustration is for review. The treatment of
-stored historical amounts and the native Item creation experience remain open.
+**Previously recorded price** study illustrates the label now used in
+KitchenItem Detail.
 
 The [Misebox Item component study](../../projects/misebox/misebox-app/README.md#item-presentation)
 compares Kitchen-made and Supplier-packaged Margheritas before native Item
@@ -106,6 +106,17 @@ and Detail now live in the native Misebox ecosystem package. Explicit imports
 keep the App's fixtures independent of the historical ecosystem layer. The
 name-only example renders missing culinary information as unavailable at both
 verified widths. The permanent culinary storage contract remains open.
+
+**Phase 5B establishes [native KitchenItem management](../../projects/misebox/misebox-app/README.md#item-presentation).**
+Both Kitchen entry points support emulator-only creation with a name and
+optional description and classification. The App composes Misebox Item Detail
+with the Kitchen-owned identity form. Previously recorded prices remain
+read-only in the Workspace. Existing images remain readable. Browser checks
+at 390 and 1440 px covered creation, validation, editing and recorded amounts.
+The Nitro reader and VueFire paths were exercised with disposable data. The
+emulator confirmed owner-only reads and writes and preserved stored price and
+choice fields during identity edits.
+
 
 ### Historical context
 
@@ -165,6 +176,13 @@ public browsing and staff Orders.
 - **Known diagnostics.** The Core reset review and earlier Items handoff
   record diagnostics from their checkpoints. Reproduce a failure against the
   current source before scheduling it.
+- **Legacy installation lifecycle.** Standalone `nuxt prepare` exits 1 for
+  Swiss Alpine Guides, Yellow Velo, Kjordi and Richies Reinigung. All four
+  resolve the historical [FireUX App config](../../packages/extensions/fireux-app/src/config.ts),
+  which imports `fireux-core/config/app/firebase`. The [Core package exports](../../packages/core/fireux-core/package.json)
+  omit that subpath. Legacy preparation and the normal workspace install
+  lifecycle still need verification after a separately scoped repair.
+
 - **Walking Session.** The single-handoff smoke test has
   [completion evidence](../reviews/walking-bridge-smoke-test.md). The bounded
   session still needs its [separately approved live test](../handoffs/2026-11-21-walking-session-smoke-test.md).

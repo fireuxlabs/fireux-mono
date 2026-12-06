@@ -35,13 +35,13 @@ Account and Sign out. Signed-out visitors see the Account link.
 | `/docs/components/menu/item` | MenuItem packets, placement prices and selected Detail |
 | `/workspace` | Selected Kitchen overview and switcher |
 | `/workspace/menus` | Selected Kitchen menus |
-| `/workspace/items` | Selected Kitchen items |
+| `/workspace/items` | Selected Kitchen Items and development emulator creation |
 | `/workspace/items/[itemId]` | Selected Kitchen item detail |
 | `/workspace/services` | Selected Kitchen services |
 | `/kitchens` | Read-only directory of Kitchens available to the signed-in account |
 | `/kitchens/[id]` | Overview with account-scoped Kitchen detail |
 | `/kitchens/[id]/menus` | Menu format and recorded publication status, with access to Items |
-| `/kitchens/[id]/items` | Read-only Item collection |
+| `/kitchens/[id]/items` | Direct Kitchen Items and development emulator creation |
 | `/kitchens/[id]/items/[itemId]` | Item detail with basic editing on the development emulator |
 | `/kitchens/[id]/services` | Saved service configuration and interactions |
 
@@ -69,12 +69,18 @@ records the agreed product hierarchy and how it was reconciled with discovery.
 
 ## Item presentation
 
-`KitchenItemCollection` switches between Pill and Card using the same rows.
-The Item pages acquire records through `useKitchenWorkspace(id).capabilities.items`.
-They pass acquired data and the authorized update command to the Item components.
-Core’s `ItemDetail` presents it. The Workspace detail uses `KitchenItemEdit`
-for name, description, classification and basic price edits on the development
-emulator. A price change uses the Item's saved currency.
+Both Item entry points use `useKitchenWorkspace(id).capabilities.items`.
+On the development emulator, an owner can choose **Add Item** from the
+collection. Name is required. Description and classification are optional.
+Creation opens the saved Item. The same Kitchen-owned form edits those fields
+on canonical Items. The collection offers Pill and Card views.
+
+The App composes the shared Misebox Item Detail and presents existing amounts
+as **Previously recorded price** when present, including zero. The form sends
+identity fields only. Culinary fields display as unavailable until supplied
+by an owning model. Detail and Card display an existing safe HTTPS image,
+with a placeholder when unavailable. Native Item management has no image write
+control.
 
 The development-only [Item reference](app/pages/docs/components/item.vue)
 demonstrates the Core Item model and presentation with a Margherita fixture.
@@ -96,9 +102,8 @@ belong to the Kitchen context, while Core Item retains generic optional price
 support. Customer detail acquisition will need its own access boundary and
 must retain the selected MenuItem's selling price.
 
-The KitchenItem study shows **Previously recorded price** with a separate illustrative
-amount for product review. The treatment of stored historical amounts in the
-Workspace remains a product decision.
+The KitchenItem study illustrates the **Previously recorded price** label used
+in the Workspace.
 
 Kitchen owns its operating currency. Existing stored currency fields remain
 readable during the transition. Menu visibility should be a boolean. Item
@@ -157,7 +162,8 @@ Open [Misebox on port 3001](http://127.0.0.1:3001). Create a FireUX User profile
 with a test account before creating a Kitchen. The server requires the
 `demo-misebox/user-provisioning` development target for Kitchen creation.
 The Item create and update handlers still require this target and verified
-Kitchen ownership. Basic edits are available from Item detail on that target.
+Kitchen ownership. On that target, create from the collection and edit from
+canonical Item detail.
 
 The Item listener opt-in uses the named provisioning database and the dedicated
 [owner-only emulator Rules](firestore.emulator.rules). Seed clean canonical

@@ -7,19 +7,17 @@
     </UFieldGroup>
     <UPageGrid v-if="expanded">
       <ItemCard
-        v-for="item in items"
+        v-for="item in displayItems"
         :key="item.id"
         :item="item"
-        :currency="item.currency_code"
         :to="itemTo(item.id)"
       />
     </UPageGrid>
     <div v-else>
       <ItemPill
-        v-for="item in items"
+        v-for="item in displayItems"
         :key="item.id"
         :item="item"
-        :currency="item.currency_code"
         :to="itemTo(item.id)"
       />
     </div>
@@ -31,6 +29,7 @@ import type { KitchenItem } from '../../../../../shared/Kitchen/records/Item/ite
 
 const props = defineProps<{ items?: KitchenItem[]; basePath: string }>()
 const expanded = ref(false)
+const displayItems = computed(() => props.items?.map(item => ({ ...item, price: undefined })))
 
 function itemTo(id: string) {
   return `${props.basePath.replace(/\/$/, '')}/${encodeURIComponent(id)}`
