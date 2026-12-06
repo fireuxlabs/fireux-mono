@@ -1,73 +1,101 @@
 # FireUX priorities
 
 Updated: 2026-12-06
+
 Role: current work and decisions
 
 ## Current checkpoint
 
-The FireUX foundation and the Project and Kitchen Workspace references are
-established. Native Misebox has KitchenItem management, private Menu editing,
-and live Menu publication on the development emulator. The
-[Collection entrance](../../projects/misebox/misebox-app/README.md#collection-service)
-accepts guest Orders for pickup, with a receipt reference and owner-only
-incoming Orders. Core now uses the [Entity spine](../concepts/runtime-filesystem.md).
-Product implementation is paused during the bottom-up composition review.
+**Phase 2, Technology integration, is the only active phase.** Core's domain
+spine and Nuxt registration are in place. The Firebase connectivity designs
+reviewed so far are proposals awaiting the cutover. Hosted connectivity and
+authorization remain unverified.
 
-- [FireUX canon](../concepts/fireux.md), [Core Firestore contract](../../packages/core/fireux-core/README.md#firestore-foundation),
-  and [foundation verification](../reviews/2026-12-05-core-firestore-phase-2-source-review.md)
-- [Workspace references](../concepts/workspace.md#native-kitchen-reference)
-  and [current Misebox behavior](../../projects/misebox/misebox-app/README.md)
-- [Documentation maintenance](../concepts/documentation.md)
+Misebox already has KitchenItem management, private Menu editing, live Menu
+publication and guest Collection ordering with a receipt and owner-only
+incoming Orders in the development emulator. Product implementation stays
+paused through the composition review. Preserve these workflows during the
+cutover. See the [Core implementation](../../packages/core/fireux-core/README.md)
+and [Misebox implementation](../../projects/misebox/misebox-app/README.md).
 
 ## Working sequence
 
-**Composition review.** Start with Core Item, then inspect Misebox Item,
-KitchenItem, MenuItem, Menu, Service and Order. Resume Order processing after
-the review. See the [Order boundary](../concepts/menu-ordering.md).
+1. **Architecture and organisation — complete in Core.** FireUX identity, the
+   [domain and native Nuxt spines](../concepts/runtime-filesystem.md), simplified
+   Entity registration and [documentation maintenance](../concepts/documentation.md).
+2. **Technology integration — active.** Finish the review, then implement and
+   verify the agreed design with Misebox as the reference App.
+3. **Core Entity architecture.** Review App and Ecosystem acquisition, User
+   and AppUser reads and mutations, and the distinction between single-record
+   and Collection acquisition. Audit Pill, Cell, Detail and DetailCard
+   naming and composition, and decide the proposed `cards/` convention.
+   Review Core Item and shared price validation, Nuxt UI composition and
+   styles, and server-only import protection for domain helpers.
+4. **Workspace architecture.** Review shared Workspace composition, the
+   Entity and Workspace composable relationship, capabilities and
+   parent-owned Records. Use Project as the simple reference. Carry forward
+   Project and Kitchen desktop interaction verification.
+5. **Misebox composition.** Review MiseboxItem → Kitchen → KitchenItem →
+   MenuItem → Menu and Browse → Service and Collection → Basket and checkout
+   → Order and receipt. Align ownership, naming, acquisition and composition
+   while preserving working functionality. See the [Order boundary](../concepts/menu-ordering.md).
+6. **Product and release.** Verify the operator Order experience, implement
+   Order processing and fulfilment, add Item image management, prepare the
+   release and onboard first customers.
 
-Keep Menu Hosting and assisted Menu Express distinct. Scheduling beyond the
-current slice remains explicit. SEO stays deferred until marketing.
+### Phase 2 review and cutover
+
+| Work | Status |
+| --- | --- |
+| Core Nuxt configuration, shared browser Firebase initializer, VueFire installation and `useAuth.ts` | Design agreed |
+| `useDatabaseClient.ts` and `firebase-admin.ts` | Design accepted. SDK checks were offline. |
+| `require-firebase-user.ts` | Under review |
+| `useAuthRead.ts` and `useAuthPatch.ts`, then `useDataSource.ts`, then `firebase-target.ts` | Pending review |
+| Misebox deployment settings and emulator removal | Pending cutover design |
+| Implement and verify Core integration in Misebox | Pending |
+
+Core owns connectivity. The App supplies deployment settings. Preserve
+current access restrictions and keep deployment policy separate from domain
+authorization. Hosted writes require an authorized exact target. Replace
+superseded guidance in the canon, Core README and AGENTS.md as verified
+implementation supersedes it.
+
+## Definition of done
+
+A phase is complete when the agreed design is implemented, the source is
+inspected, relevant behavior is verified, superseded implementations and
+guidance are retired, and the changes are saved. Start the next phase after
+completion and acceptance.
 
 ## Release and verification gates
 
-- **Release CLI.** The [CLI](../../tools/firebase-release/cli.mjs) fails on
-  startup because its Core Rules composer import is missing. Repair and
-  verify the release tooling before relying on it.
-- **Misebox production Rules.** Confirm compatibility for Apps sharing the
-  named database, the exact target and rollback source, and the required
-  approvals. Use the [Rules release boundary](../ai/firestore-mutations-context.md#explicit-open-development-rules).
-- **Live Core access.** Reverify deployed User privacy, browser access, and
-  named-database portal SSR. The [identity checkpoint](../reviews/2026-11-20-fireux-core-reset-stage-0.md#stages-23-identity-and-provisioning-checkpoints)
-  holds the prior evidence.
-- **Legacy install lifecycle.** Swiss Alpine Guides, Yellow Velo, Kjordi and
-  Richies Reinigung fail `nuxt prepare` on the missing
-  `fireux-core/config/app/firebase` export. Verify normal installation after
-  a separately scoped repair.
-
-The release CLI and legacy install faults are outside local product work.
+- **Hosted Firebase verification.** Establish an authorized development
+  target before hosted write verification. Reverify User privacy, browser
+  access and named-database portal SSR. Review the Admin named-database SDK
+  release status before using it in production.
+- **Production Rules and IAM.** Verify the exact target, shared named-database
+  compatibility, permissions and rollback source before release. See the
+  [Rules release boundary](../ai/firestore-mutations-context.md#explicit-open-development-rules).
+- **Release CLI.** Repair the missing Core Rules composer import in the
+  [release CLI](../../tools/firebase-release/cli.mjs) and verify startup.
+- **Legacy App installation.** Repair the missing `fireux-core/config/app/firebase`
+  export when aligning Swiss Alpine Guides, Yellow Velo, Kjordi and
+  Richies Reinigung. Verify normal `nuxt prepare` afterward.
 
 ## Decisions to confirm before scheduling
 
-- **Server-only imports.** The layout trial showed that Nuxt rejects a Vue
-  import of a Nitro route but accepts a direct import of a domain helper in
-  either layout. Review enforcement separately.
-
-- **Kitchen data retention.** Review access, minimum evidence, and retention
-  for the tracked live-data dump and its derived material before changing it.
-  This requires a separate privacy decision.
-
-- **Item image management.** Preserve the existing read path. Review native
-  image editing when scheduled.
-- **Item availability.** A KitchenItem `available` flag applies across its
-  Menu placements while retaining them. Implementation remains deferred.
-- **Recipe ownership.** The [December 5 review](../concepts/entities.md#recipe-ownership-and-kitchen-use)
-  reopened User-only ownership. Current readers and commands remain
-  Kitchen-scoped. Resolve ownership and authority before migration work.
+- **Kitchen data retention.** Review the tracked live-data dump and derived
+  material separately before changing access or retention.
+- **Item availability.** Defer the KitchenItem flag that affects all Menu
+  placements while retaining them.
+- **Recipe ownership.** Resolve [ownership and authority](../concepts/entities.md#recipe-ownership-and-kitchen-use)
+  before Recipe development or migration.
 - **Platform and tools.** Standalone Ecosystem provisioning needs an operator
   entrance. [Ignition dependency ordering](../handoffs/2026-11-20-entity-core-dependency-ordered-ignite.md)
   and the [Walking Session live check](../handoffs/2026-11-21-walking-session-smoke-test.md)
-  remain separately scoped.
-- **Commercial work.** Confirm Menu Express pricing, turnaround, and support
-  before a paid pilot. Billing and subscription lifecycle remain parked.
-  Legacy billing retirement requires separately authorized discovery,
-  rollback, and verification. See the [Menu Express rehearsal](../reviews/menu-express-manual-delivery-2026-10-29.md).
+  retain separate scopes.
+- **Commercial work.** Keep Menu Hosting and assisted Menu Express distinct.
+  Confirm Menu Express pricing, turnaround and support before a paid pilot.
+  Billing and subscription lifecycle remain parked. See the
+  [Menu Express rehearsal](../reviews/menu-express-manual-delivery-2026-10-29.md).
+  Defer SEO until marketing.
