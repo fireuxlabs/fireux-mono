@@ -1,18 +1,23 @@
 // packages/extensions/fireux-kitchens/app/Menu/composables/useMenu.ts
 import { useKitchenCommand } from '../../Kitchen/kitchenCommand'
-import type { MenuDraftChange } from '../../../shared/Menu/menu.model'
+import type { MenuChange } from '../../../shared/Menu/menu.model'
 
-export function useMenu(selection: { kitchenId?: string; menuId: string | undefined }): ReturnType<typeof useMenuDraft>
+export function useMenu(selection: { public: true; kitchenId: string; menuId: string }): ReturnType<typeof usePublicMenu>
+export function useMenu(selection: { kitchenId?: string; menuId: string | undefined }): ReturnType<typeof useManagedMenu>
 export function useMenu(selection: { kitchenId?: string }): ReturnType<typeof useMenuCollection>
-export function useMenu(selection: { kitchenId?: string; menuId?: string }) {
+export function useMenu(selection: { public?: true; kitchenId?: string; menuId?: string }) {
+  if (selection.public && selection.kitchenId && selection.menuId) {
+    return usePublicMenu(selection.kitchenId, selection.menuId)
+  }
+
   const path = selection.kitchenId ? `/api/kitchen/${encodeURIComponent(selection.kitchenId)}/menus` as const : undefined
   return 'menuId' in selection
-    ? useMenuDraft(path && selection.menuId ? `${path}/${encodeURIComponent(selection.menuId)}` : undefined)
+    ? useManagedMenu(path, selection.menuId)
     : useMenuCollection(path)
 }
 
 type MenuPath = `/api/kitchen/${string}/menus`
-type DraftPath = `${MenuPath}/${string}`
+type ManagedMenuPath = `${MenuPath}/${string}`
 
 function useMenuCollection(path?: MenuPath) {
   const read = useAuthRead(path)
@@ -34,23 +39,35 @@ function useMenuCollection(path?: MenuPath) {
   return { ...read, create, creating }
 }
 
-function useMenuDraft(path?: DraftPath) {
+function useManagedMenu(collectionPath?: MenuPath, menuId?: string) {
+  const path: ManagedMenuPath | undefined = collectionPath && menuId ? `${collectionPath}/${encodeURIComponent(menuId)}` : undefined
   const read = useAuthRead(path)
+  const app = useNuxtApp()
   const { run, pending: saving } = useKitchenCommand()
 
-  function change(changes: MenuDraftChange) {
+  function change(changes: MenuChange) {
     if (!path || !read.data.value) return
     return run(async (token, signal) => {
       const draft = await $fetch(path, {
         method: 'PATCH', headers: { Authorization: `Bearer ${token}` }, body: changes, retry: 0, signal,
       })
       if (signal.aborted) return
+      if (collectionPath && (changes.action === 'publish' || changes.action === 'unpublish')) {
+        app.runWithContext(() => clearAuthRead(collectionPath))
+      }
       read.clear()
-      read.data.value = draft
+      read.data.value = menu
       read.status.value = 'success'
       return true
     })
   }
 
   return { ...read, change, saving }
+}
+
+function usePublicMenu(kitchenId: string, menuId: string) {
+  return useFetch(`/api/public-menu/${encodeURIComponent(kitchenId)}/${encodeURIComponent(menuId)}`, {
+    cache: 'no-store',
+    retry: 0,
+  })
 }

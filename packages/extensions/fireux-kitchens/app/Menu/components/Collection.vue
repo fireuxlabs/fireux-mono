@@ -15,10 +15,10 @@
       :key="menu.id"
       :title="menu.name"
       :description="menu.format && formats[menu.format]"
-      :to="menu.nativeDraft && kitchen?.editingAvailable ? menuTo(menu.id) : undefined"
+      :to="menu.nativeMenu && kitchen?.editingAvailable ? menuTo(menu.id) : undefined"
     >
       <UBadge v-if="menu.status" :color="menu.status === 'published' ? 'success' : 'neutral'" variant="subtle">
-        {{ menu.nativeDraft ? 'Private draft' : statuses[menu.status] }}
+        {{ menu.nativeMenu && menu.status === 'draft' ? 'Private draft' : statuses[menu.status] }}
       </UBadge>
     </UPageCard>
     <p v-if="menus.truncated">Showing the first 50 Menus.</p>

@@ -1,6 +1,6 @@
 <!-- projects/misebox/misebox-app/app/pages/kitchens/[id]/menus/[menuId].vue -->
 <template>
-  <KitchenMenuDraft :id="id" :menu-id="menuId" :base-path="basePath" />
+  <KitchenMenuEditor :id="id" :menu-id="menuId" :base-path="basePath" />
 </template>
 
 <script setup lang="ts">

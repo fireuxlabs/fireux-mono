@@ -68,13 +68,21 @@ records the historical models, dependency map and preview boundaries.
 The [Workspace direction](../../../docs/audits/2026-11-30-misebox-workspace-direction.md)
 records the agreed product hierarchy and how it was reconciled with discovery.
 
-## Private Menu drafts
+## Menu management and publication
 
 From **Menus** in the Kitchen Workspace, create a named private draft and
 choose existing KitchenItems. Move or remove placements, and set or clear
 each selling price. Configure the operating currency in Kitchen Overview
 before setting prices. The editor is available on the owner-scoped development
 emulator. Historical Menu lists remain available for inspection.
+
+Choose **Publish** in the editor, then **Copy link** or **Open public Menu**.
+Guests can open `/menu/<kitchenId>/<menuId>` without signing in. The public
+page shows the saved MenuItem prices with Kitchen currency and refreshes
+every five seconds while visible. Saving an edit updates the same Menu.
+**Unpublish** makes the same link unavailable again. This phase uses the
+existing Misebox development emulator boundary.
+
 
 ## Item presentation
 

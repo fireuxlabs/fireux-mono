@@ -1,4 +1,4 @@
-// packages/extensions/fireux-kitchens/server/menu/draft.ts
+// packages/extensions/fireux-kitchens/server/menu/manage.ts
 import type { DocumentReference } from 'firebase-admin/firestore'
 import { isCurrency } from 'fireux-core/currency'
 import { isItemPrice } from 'fireux-core/item'
@@ -7,18 +7,19 @@ import type { MenuDocument } from '../../shared/Menu/menu.model'
 import { projectItem } from '../../shared/Kitchen/records/Item/item.model'
 import { requireKitchenOwner } from '../kitchen/require-owner'
 
-type MenuDraft = MenuDocument & { status: 'draft'; visible: false }
+type NativeMenu = MenuDocument & { status: 'draft' | 'published' }
 
-export function isNativeMenuDraft(data: unknown): data is MenuDraft {
+export function isNativeMenu(data: unknown): data is NativeMenu {
   if (!data || typeof data !== 'object') return false
   const menu = data as Record<string, unknown>
-  return menu.status === 'draft' && menu.visible === false && menu.format === undefined &&
+  return ((menu.status === 'draft' && menu.visible === false) ||
+    (menu.status === 'published' && menu.visible === true)) && menu.format === undefined &&
     typeof menu.name === 'string' && typeof menu.description === 'string' && Array.isArray(menu.items)
 }
 
-export async function readMenuDraft(kitchen: DocumentReference, id: string) {
+export async function readManagedMenu(kitchen: DocumentReference, id: string) {
   const data = (await kitchen.collection('menus').doc(id).get()).data()
-  if (!isNativeMenuDraft(data)) throw createError({ statusCode: 404, statusMessage: 'Menu draft not found.' })
+  if (!isNativeMenu(data)) throw createError({ statusCode: 404, statusMessage: 'Menu not found.' })
   return { id, name: data.name, description: data.description, visible: data.visible, items: data.items }
 }
 
@@ -28,7 +29,7 @@ export async function createMenuDraft(kitchen: DocumentReference, uid: string, i
     throw createError({ statusCode: 400, statusMessage: 'Enter a Menu name of up to 80 characters.' })
   }
 
-  const draft: MenuDraft = { name: name.trim(), description: '', status: 'draft', visible: false, items: [] }
+  const draft: NativeMenu = { name: name.trim(), description: '', status: 'draft', visible: false, items: [] }
   const reference = kitchen.collection('menus').doc()
   await kitchen.firestore.runTransaction(async (transaction) => {
     await requireKitchenOwner(kitchen, uid, transaction)
@@ -37,16 +38,24 @@ export async function createMenuDraft(kitchen: DocumentReference, uid: string, i
   return { id: reference.id }
 }
 
-export async function changeMenuDraft(kitchen: DocumentReference, uid: string, id: string, input: unknown) {
+export async function changeManagedMenu(kitchen: DocumentReference, uid: string, id: string, input: unknown) {
   const { action, itemId, direction, price } = (input ?? {}) as Record<string, unknown>
-  if (typeof itemId !== 'string' || !isFirestoreDocumentId(itemId)) throw createError({ statusCode: 400, statusMessage: 'Choose a Kitchen Item.' })
   const reference = kitchen.collection('menus').doc(id)
 
   return await kitchen.firestore.runTransaction(async (transaction) => {
     const owner = await requireKitchenOwner(kitchen, uid, transaction)
     const data = (await transaction.get(reference)).data()
-    if (!isNativeMenuDraft(data)) throw createError({ statusCode: 404, statusMessage: 'Menu draft not found.' })
+    if (!isNativeMenu(data)) throw createError({ statusCode: 404, statusMessage: 'Menu not found.' })
 
+    if (action === 'publish' || action === 'unpublish') {
+      const visible = action === 'publish'
+      transaction.update(reference, { visible, status: visible ? 'published' : 'draft' })
+      return { id, name: data.name, description: data.description, visible, items: data.items }
+    }
+
+    if (typeof itemId !== 'string' || !isFirestoreDocumentId(itemId)) {
+      throw createError({ statusCode: 400, statusMessage: 'Choose a Kitchen Item.' })
+    }
     const items = [...data.items]
     const index = items.findIndex(item => item.item_id === itemId)
     if (action === 'add') {

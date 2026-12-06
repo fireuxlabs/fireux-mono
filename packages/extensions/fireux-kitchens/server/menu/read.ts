@@ -1,5 +1,5 @@
 import type { CollectionReference } from 'firebase-admin/firestore'
-import { isNativeMenuDraft } from './draft'
+import { isNativeMenu } from './manage'
 
 const limit = 50
 
@@ -9,7 +9,7 @@ export async function readKitchenMenus(collection: CollectionReference) {
     const { name, slug, status, format }: Record<string, unknown> = snapshot.data()
     return {
       id: snapshot.id,
-      nativeDraft: isNativeMenuDraft(snapshot.data()),
+      nativeMenu: isNativeMenu(snapshot.data()),
       name: typeof name === 'string' ? name : '',
       slug: typeof slug === 'string' ? slug : undefined,
       status: status === 'draft' || status === 'published' || status === 'archived' ? status : undefined,

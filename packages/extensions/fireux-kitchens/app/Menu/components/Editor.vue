@@ -1,9 +1,19 @@
-<!-- packages/extensions/fireux-kitchens/app/Menu/components/Draft.vue -->
+<!-- packages/extensions/fireux-kitchens/app/Menu/components/Editor.vue -->
 <template>
   <UButton :to="basePath" label="Back to Menus" color="neutral" variant="ghost" />
-  <UEmpty v-if="readError" title="Menu draft unavailable" />
+  <UEmpty v-if="readError" title="Menu unavailable" />
   <template v-if="menu">
-    <UPageHeader :title="menu.name" description="Private draft" />
+    <UPageHeader :title="menu.name" :description="menu.visible ? 'Published' : 'Private draft'" />
+
+    <UFieldGroup>
+      <UButton
+        :label="menu.visible ? 'Unpublish' : 'Publish'"
+        :disabled="saving"
+        @click="setPublication(!menu.visible)"
+      />
+      <UButton v-if="publicPath" :to="publicPath" target="_blank" external label="Open public Menu" color="neutral" variant="outline" />
+      <UButton v-if="publicPath" :label="copied ? 'Link copied' : 'Copy link'" color="neutral" variant="outline" @click="copyLink" />
+    </UFieldGroup>
 
     <UForm :state="form" :disabled="saving" @submit="addItem">
       <UFormField label="Kitchen Item" name="itemId">
@@ -42,7 +52,7 @@
 
 <script setup lang="ts">
 import { isCurrency } from 'fireux-core/currency'
-import type { MenuDraftChange } from '../../../shared/Menu/menu.model'
+import type { MenuChange } from '../../../shared/Menu/menu.model'
 
 const props = defineProps<{ id?: string; menuId?: string; basePath: string }>()
 const { kitchen: { data: kitchen }, capabilities } = useKitchenWorkspace(props.id)
@@ -50,6 +60,11 @@ const { data: menu, error: readError, change, saving } = capabilities.menus.deta
 const { data: catalogue } = capabilities.items.collection()
 const form = reactive({ itemId: '' })
 const error = ref('')
+const copied = ref(false)
+const publicPath = computed(() => menu.value?.visible && props.id
+  ? `/menu/${encodeURIComponent(props.id)}/${encodeURIComponent(menu.value.id)}`
+  : undefined)
+
 const currency = computed(() => {
   const value = kitchen.value?.currency
   return isCurrency(value) ? value : undefined
@@ -61,14 +76,31 @@ const choices = computed(() => {
     : []
 })
 
-async function apply(changes: MenuDraftChange) {
+async function apply(changes: MenuChange) {
   if (saving.value) return
   error.value = ''
   try {
     return await change(changes)
   } catch (cause) {
     const response = cause as { statusCode?: number; statusMessage?: string }
-    error.value = ([400, 409].includes(response.statusCode ?? 0) && response.statusMessage) || 'Could not save the draft.'
+    error.value = ([400, 409].includes(response.statusCode ?? 0) && response.statusMessage) || 'Could not save the Menu.'
+  }
+}
+
+async function setPublication(visible: boolean) {
+  copied.value = false
+  await apply({ action: visible ? 'publish' : 'unpublish' })
+}
+
+async function copyLink() {
+  const path = publicPath.value
+  if (!path) return
+  error.value = ''
+  try {
+    await navigator.clipboard.writeText(new URL(path, window.location.origin).href)
+    copied.value = true
+  } catch {
+    error.value = 'Open the public Menu to copy its address.'
   }
 }
 

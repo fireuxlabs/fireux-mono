@@ -42,9 +42,11 @@ requires a valid Kitchen currency to set a price. In this slice a Kitchen can
 set its currency once. [Native Menu reads](server/menu/read.ts) retain the
 historical format and publication status projection.
 The Workspace Menus capability uses [`useMenu()`](app/Menu/composables/useMenu.ts).
-[Draft writes](server/menu/draft.ts) use the Kitchen owner-only development
+[Menu management writes](server/menu/manage.ts) use the Kitchen owner-only development
 emulator gate and act on a flat ordered list. Removing a placement leaves the
-KitchenItem intact.
+KitchenItem intact. Publication toggles visibility on the same Menu document.
+The [public reader](server/menu/public.ts) projects only published native Menus
+and their MenuItem selling amounts in Kitchen currency.
 
 The native layer follows the [entity-first placement convention](../../../docs/concepts/runtime-filesystem.md).
 Kitchen and Menu have separate source roots within each runtime that owns code.

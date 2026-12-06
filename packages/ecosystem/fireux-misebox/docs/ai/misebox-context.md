@@ -56,8 +56,11 @@ Misebox App composes the shared Misebox Item Detail and the Kitchen form.
 Development emulator owners create with a name and can edit identity fields
 on canonical Items. Description and classification are optional. The App shows
 existing amounts as **Previously recorded price**. MenuItem owns selling price
-for its placement. The [private Menu editor](../../../../../projects/misebox/misebox-app/README.md#private-menu-drafts)
-uses a flat ordered list and displays Kitchen's operating currency. Historical
+for its placement. The [Menu editor](../../../../../projects/misebox/misebox-app/README.md#menu-management-and-publication)
+uses a flat ordered list and displays Kitchen's operating currency.
+A published Menu reflects saved changes live at its guest link. Use Firefox
+Developer Edition through the FireUX Launcher for local browser development
+and verification. Historical
 prices, choices and relationships remain on
 their recorded paths. A saved Item exists independently of production, Menu
 placement and Service configuration.
