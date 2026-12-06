@@ -118,6 +118,11 @@ emulator confirmed owner-only reads and writes and preserved stored price and
 choice fields during identity edits.
 
 
+**Phase 5C adds [private Menu drafts](../../projects/misebox/misebox-app/README.md#private-menu-drafts).**
+Kitchen owners can assemble and reorder existing Items and enter or clear each
+MenuItem's price in the Kitchen operating currency. Publication, Services and
+Orders remain later work.
+
 ### Historical context
 
 - [Alpha 30](../handoffs/alpha-30.md) and the

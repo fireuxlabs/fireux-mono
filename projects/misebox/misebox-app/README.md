@@ -40,7 +40,8 @@ Account and Sign out. Signed-out visitors see the Account link.
 | `/workspace/services` | Selected Kitchen services |
 | `/kitchens` | Read-only directory of Kitchens available to the signed-in account |
 | `/kitchens/[id]` | Overview with account-scoped Kitchen detail |
-| `/kitchens/[id]/menus` | Menu format and recorded publication status, with access to Items |
+| `/workspace/menus`, `/kitchens/[id]/menus` | Historical Menu list and private draft creation on the development emulator |
+| `/workspace/menus/[menuId]`, `/kitchens/[id]/menus/[menuId]` | Private draft editor on the development emulator |
 | `/kitchens/[id]/items` | Direct Kitchen Items and development emulator creation |
 | `/kitchens/[id]/items/[itemId]` | Item detail with basic editing on the development emulator |
 | `/kitchens/[id]/services` | Saved service configuration and interactions |
@@ -66,6 +67,14 @@ The [Item and service review](../../../docs/audits/2026-11-29-misebox-item-and-s
 records the historical models, dependency map and preview boundaries.
 The [Workspace direction](../../../docs/audits/2026-11-30-misebox-workspace-direction.md)
 records the agreed product hierarchy and how it was reconciled with discovery.
+
+## Private Menu drafts
+
+From **Menus** in the Kitchen Workspace, create a named private draft and
+choose existing KitchenItems. Move or remove placements, and set or clear
+each selling price. Configure the operating currency in Kitchen Overview
+before setting prices. The editor is available on the owner-scoped development
+emulator. Historical Menu lists remain available for inspection.
 
 ## Item presentation
 

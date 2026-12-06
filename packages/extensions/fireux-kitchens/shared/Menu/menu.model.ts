@@ -12,3 +12,8 @@ export type Menu = {
 }
 
 export type MenuDocument = Omit<Menu, 'id'>
+
+export type MenuDraftChange =
+  | { action: 'add' | 'remove'; itemId: string }
+  | { action: 'move'; itemId: string; direction: 'up' | 'down' }
+  | { action: 'price'; itemId: string; price: number | null }

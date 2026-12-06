@@ -50,6 +50,11 @@ export async function updateKitchen(db: Firestore, uid: string, id: string, inpu
   return db.runTransaction(async (transaction) => {
     const existing = await requireKitchenOwner(reference, uid, transaction)
 
+    const currency = existing.get('currency')
+    if (changes.currency && isCurrency(currency) && changes.currency !== currency) {
+      throw createError({ statusCode: 409, statusMessage: 'Changing a configured Kitchen currency is unavailable.' })
+    }
+
     if (changes.slug && changes.slug !== existing.get('slug')) {
       const matches = await transaction.get(kitchens.where('slug', '==', changes.slug).limit(1))
       if (!matches.empty) throw createError({ statusCode: 409, statusMessage: 'This Kitchen slug is already in use.' })

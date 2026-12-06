@@ -26,6 +26,19 @@ consumers and retiring superseded code within scope. Respect agreed phases so
 downstream migration does not block foundation work. Preserve persisted data,
 security and explicitly retained workflows.
 
+## Pre-release product development
+
+The architectural foundation is established. The current priority is shipping
+usable Misebox workflows for its first customers.
+
+- Build the smallest functional experience for demonstrated needs. Evolve
+  internal models when real use justifies it. Defer speculative scaling,
+  compatibility, financial modelling and future business requirements.
+- Resolve routine, reversible choices within agreed scope. Escalate material
+  changes to architecture, product direction, security or persisted data.
+- Match verification to the risk and complexity of the change. Preserve
+  existing security, data integrity and explicitly retained workflows.
+
 ## Entity and Workspace direction
 
 - Give each persisted entity one owner-scoped `useEntity()` entry point for

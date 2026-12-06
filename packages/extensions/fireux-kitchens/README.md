@@ -34,11 +34,17 @@ acquired Detail record with the fields returned by the server.
 [Menu](shared/Menu/menu.model.ts) is an entity with Kitchen-scoped storage.
 [KitchenItem](shared/Kitchen/records/Item/item.model.ts) is a Kitchen-owned
 record. Their current branches are `kitchens/{kitchenId}/menus` and
-`kitchens/{kitchenId}/items`. The Menu study has ordered
+`kitchens/{kitchenId}/items`. A private draft has ordered
 [MenuItem placements](shared/Menu/records/Item/item.model.ts) referencing
 KitchenItems. The packet price is the Menu's base selling price. The Kitchen
-supplies operating currency. [Native Menu reads](server/menu/read.ts) retain
-their existing format and publication status projection.
+supplies the operating currency. A draft may have unpriced placements and
+requires a valid Kitchen currency to set a price. In this slice a Kitchen can
+set its currency once. [Native Menu reads](server/menu/read.ts) retain the
+historical format and publication status projection.
+The Workspace Menus capability uses [`useMenu()`](app/Menu/composables/useMenu.ts).
+[Draft writes](server/menu/draft.ts) use the Kitchen owner-only development
+emulator gate and act on a flat ordered list. Removing a placement leaves the
+KitchenItem intact.
 
 The native layer follows the [entity-first placement convention](../../../docs/concepts/runtime-filesystem.md).
 Kitchen and Menu have separate source roots within each runtime that owns code.

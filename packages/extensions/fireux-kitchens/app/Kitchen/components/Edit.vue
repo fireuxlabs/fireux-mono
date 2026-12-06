@@ -15,7 +15,7 @@
         <UInput v-model="form.slug" maxlength="80" placeholder="la-tapberne" />
       </UFormField>
       <UFormField label="Currency" name="currency">
-        <UInput v-model="form.currency" maxlength="3" placeholder="CHF" />
+        <UInput v-model="form.currency" maxlength="3" placeholder="CHF" :readonly="isCurrency(initial.currency)" />
       </UFormField>
       <UFormField label="Visibility" name="visible">
         <USelect v-model="form.visibility" :items="visibilityOptions" />
@@ -31,6 +31,7 @@
 </template>
 
 <script setup lang="ts">
+import { isCurrency } from 'fireux-core/currency'
 import type { KitchenChanges } from '../composables/useKitchen'
 const props = defineProps<{
   kitchen: { id: string; name: string; description: string; slug?: string; currency?: string; visible?: boolean }

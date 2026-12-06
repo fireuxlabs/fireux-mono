@@ -66,10 +66,6 @@ function useKitchenCollection() {
   return { ...read, create, creating, cancelCreation }
 }
 
-export function useKitchenMenus(id?: string) {
-  return useAuthRead(id ? `/api/kitchen/${encodeURIComponent(id)}/menus` : undefined)
-}
-
 export function useKitchenServices(id?: string) {
   return useAuthRead(id ? `/api/kitchen/${encodeURIComponent(id)}/services` : undefined)
 }

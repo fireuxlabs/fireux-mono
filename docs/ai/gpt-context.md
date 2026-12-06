@@ -48,7 +48,8 @@ evidence. Check deployed policy through authorized readback.
 ## Working and verification rules
 
 - Use the [IDE workflow](../../tools/ide/README.md) for source-owned tests and
-  generated tasks. Match verification to the change and its risk.
+  generated tasks. Follow the
+  [pre-release development guidance](../../AGENTS.md#pre-release-product-development).
 - Follow the [authority and Git rules](../../AGENTS.md#authority-and-git)
   for routine synchronization and checkpoints. Use the
   [Walking Bridge guide](../../tools/walking-bridge/README.md) for its separate
