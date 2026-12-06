@@ -10,12 +10,24 @@ Map the small Ordering foundation and its separation from industry fulfilment.
 Inherit AGENTS.md, docs/ai/gpt-context.md and the Misebox scoped context. Current
 source and executable checks establish implementation.
 
+## Native Collection Orders
+
+[Misebox](../../projects/misebox/misebox-app/README.md#collection-service)
+accepts guest Collection Orders on the development emulator. The
+[submission transaction](../../packages/extensions/fireux-kitchens/server/kitchen/records/order/submit-collection.ts)
+reuses the submitted Order and pricing shape. It checks the enabled Service,
+published Menu, eligible KitchenItems, and the prices the guest reviewed.
+The guest supplies a name and phone number and gets an Order reference.
+The Order stores website channel, Collection fulfilment, ASAP timing,
+payment on collection, and the quantities and amounts accepted at submission.
+Kitchen owners can read incoming Orders. Native status changes are deferred.
+
 ## Current owners
 
 Kitchen's Orders capability owns staff drafts, submitted Orders, its operator
 board and the trusted commands. Published Menus expose read-only catalogues.
 Kitchen Services owns the configuration linking Menus and serving times.
-Customer checkout and receipt reads have been removed from these surfaces.
+The retained staff and staging flows below have their own runtime and authority.
 
 - Kitchen owns the first local Ordering implementation; cross-industry reuse is
   an intended concept, not a proved shared package contract.

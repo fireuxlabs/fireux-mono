@@ -48,6 +48,6 @@ const navigation = computed(() => {
   const base = directKitchen.value && kitchen.value
     ? `/kitchens/${encodeURIComponent(kitchen.value.id)}`
     : '/workspace'
-  return getWorkspaceNavigation(route.path, base)
+  return getWorkspaceNavigation(route.path, base, kitchen.value?.editingAvailable)
 })
 </script>

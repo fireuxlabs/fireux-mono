@@ -7,7 +7,7 @@ import { requireKitchenOwner } from '../../require-owner'
 
 const menuLimit = 50
 
-function collectionReference(kitchen: DocumentReference) {
+export function collectionReference(kitchen: DocumentReference) {
   return kitchen.collection('offerings').doc(collectionServiceId)
 }
 
@@ -17,7 +17,7 @@ function menuIdsValid(ids: unknown): ids is string[] {
     new Set(ids).size === ids.length
 }
 
-function readSettings(data?: Record<string, unknown>): CollectionSettings | undefined {
+export function readCollectionSettings(data?: Record<string, unknown>): CollectionSettings | undefined {
   if (data?.kind === 'collection' && typeof data.enabled === 'boolean' && menuIdsValid(data.menu_ids)) {
     return { enabled: data.enabled, menuIds: data.menu_ids }
   }
@@ -29,7 +29,7 @@ function publishedMenu(id: string, data: unknown) {
 
 function requireSettings(data?: Record<string, unknown>) {
   if (!data) return { enabled: false, menuIds: [] }
-  const settings = readSettings(data)
+  const settings = readCollectionSettings(data)
   if (!settings) throw createError({ statusCode: 409, statusMessage: 'The saved Collection setup needs review.' })
   return settings
 }
@@ -95,7 +95,7 @@ export async function saveCollectionSetup(kitchen: DocumentReference, uid: strin
 export async function readPublicCollection(db: Firestore, kitchenId: string) {
   const kitchen = db.collection('kitchens').doc(kitchenId)
   const [identity, offering] = await db.getAll(kitchen, collectionReference(kitchen))
-  const settings = readSettings(offering?.data())
+  const settings = readCollectionSettings(offering?.data())
   const name: unknown = identity?.get('name')
   if (!settings?.enabled || !settings.menuIds.length || typeof name !== 'string') {
     throw createError({ statusCode: 404, statusMessage: 'Collection unavailable' })

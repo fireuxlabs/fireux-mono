@@ -38,6 +38,7 @@ Account and Sign out. Signed-out visitors see the Account link.
 | `/workspace/items` | Selected Kitchen Items and development emulator creation |
 | `/workspace/items/[itemId]` | Selected Kitchen item detail |
 | `/workspace/services` | Selected Kitchen Services and development emulator Collection setup |
+| `/workspace/orders`, `/kitchens/[id]/orders` | Incoming Collection Orders for the Kitchen owner |
 | `/kitchens` | Read-only directory of Kitchens available to the signed-in account |
 | `/kitchens/[id]` | Overview with account-scoped Kitchen detail |
 | `/workspace/menus`, `/kitchens/[id]/menus` | Historical Menu list and private draft creation on the development emulator |
@@ -46,6 +47,7 @@ Account and Sign out. Signed-out visitors see the Account link.
 | `/kitchens/[id]/items/[itemId]` | Item detail with basic editing on the development emulator |
 | `/kitchens/[id]/services` | Direct Kitchen Services and development emulator Collection setup |
 | `/collection/[kitchenId]` | Guest entrance for an enabled Collection setup |
+| `/collection/[kitchenId]/menus/[menuId]` | Guest basket and Order submission for one linked Menu |
 
 The selected Workspace sidebar shows destinations for the authorized current
 Kitchen. Items appears under Menus and keeps its own URL.
@@ -93,10 +95,12 @@ Disabling Collection withdraws its guest link. The entrance only lists
 linked Menus that are still published. Direct published Menu links keep
 working independently.
 
-Collection means pickup from the Kitchen. This slice establishes the web
-entrance and Menu selection. Timing, individual Order details and order
-submission are later work. The owner-scoped development emulator gates
-configuration and guest access.
+Collection means pickup from the Kitchen. Guests choose a linked Menu, add
+priced Items to a basket, and provide a name and phone number. Orders are
+ASAP and payment is due on collection. The receipt shows the Order reference.
+The Kitchen owner sees incoming Orders under **Orders**. This slice uses the
+existing development emulator. Order status changes and online payment remain
+future work.
 
 ## Item presentation
 

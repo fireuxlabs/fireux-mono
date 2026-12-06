@@ -1,4 +1,4 @@
-<!-- projects/misebox/misebox-app/app/pages/collection/[kitchenId].vue -->
+<!-- projects/misebox/misebox-app/app/pages/collection/[kitchenId]/index.vue -->
 <template>
   <UContainer as="main">
     <template v-if="collection && !error">
@@ -27,6 +27,6 @@ if (import.meta.server) {
 useHead({ title: computed(() => collection.value?.kitchenName ? `Collection · ${collection.value.kitchenName}` : 'Collection unavailable') })
 
 function menuPath(id: string) {
-  return `/menu/${kitchen}/${encodeURIComponent(id)}`
+  return `/collection/${kitchen}/menus/${encodeURIComponent(id)}`
 }
 </script>

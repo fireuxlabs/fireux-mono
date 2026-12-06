@@ -8,8 +8,9 @@ Role: map, not canon
 
 Native Misebox publishes a read-only Menu projection with live saved prices.
 The native [Collection entrance](../../projects/misebox/misebox-app/README.md#collection-service)
-links guests to currently published Menus. Native submission remains the
-next slice.
+accepts guest Orders from a linked published Menu. The server validates
+the Service, Menu, Items, and current placement prices. Owner-only
+Workspace Orders shows submitted Collection Orders.
 
 The remaining route and staff-order examples describe retained Kitchen
 consumers. Those surfaces expose catalogue items, prices, publication and

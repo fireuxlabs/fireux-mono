@@ -9,7 +9,8 @@ The FireUX foundation and the Project and Kitchen Workspace references are
 established. Native Misebox has KitchenItem management, private Menu editing,
 and live Menu publication on the development emulator. The
 [Collection entrance](../../projects/misebox/misebox-app/README.md#collection-service)
-connects guests to published Menus. Orders is the next product slice.
+accepts guest Orders for pickup, with a receipt reference and owner-only
+incoming Orders. Order processing is the next product slice.
 
 - [FireUX canon](../concepts/fireux.md), [Core Firestore contract](../../packages/core/fireux-core/README.md#firestore-foundation),
   and [foundation verification](../reviews/2026-12-05-core-firestore-phase-2-source-review.md)
@@ -19,9 +20,8 @@ connects guests to published Menus. Orders is the next product slice.
 
 ## Working sequence
 
-**Orders.** Build the initial Collection submission flow. Recheck the
-enabled Service, current published Menu, prices, and availability at
-submission. See the [Order boundary](../concepts/menu-ordering.md).
+**Order processing.** Connect the received Order to the Kitchen operator
+workflow. See the [Order boundary](../concepts/menu-ordering.md).
 
 Keep Menu Hosting and assisted Menu Express distinct. Scheduling beyond the
 current slice remains explicit. SEO stays deferred until marketing.
