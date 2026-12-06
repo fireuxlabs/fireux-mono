@@ -48,9 +48,10 @@ and [Misebox implementation](../../projects/misebox/misebox-app/README.md).
 | Work | Status |
 | --- | --- |
 | Core Nuxt configuration, shared browser Firebase initializer, VueFire installation and `useAuth.ts` | Design agreed |
-| `useDatabaseClient.ts` and `firebase-admin.ts` | Design accepted. SDK checks were offline. |
-| `require-firebase-user.ts` | Under review |
-| `useAuthRead.ts` and `useAuthPatch.ts`, then `useDataSource.ts`, then `firebase-target.ts` | Pending review |
+| Browser and Admin Firestore bindings | Design accepted. Use `useFirestoreClient()` and `useFirestoreServer()` at cutover. SDK checks were offline. |
+| `require-firebase-user.ts` | Verification design accepted. Return verified identity and acquire Firestore separately at cutover. |
+| Protected HTTP and data-source diagnostics | Native authenticated `$fetch` design accepted. Retain `useAuthRead()` until native acquisition proves account isolation. `useAuthPatch()` and `useDataSource()` are retirement candidates. |
+| `firebase-target.ts` | Target validation under review |
 | Misebox deployment settings and emulator removal | Pending cutover design |
 | Implement and verify Core integration in Misebox | Pending |
 

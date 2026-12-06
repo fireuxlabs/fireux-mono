@@ -13,23 +13,25 @@ scope starts with developer authorization.
 
 ## Rebuild Core outward
 
-FireUX is a pre-release, web-first rebuild on native Nuxt, Nuxt UI, Vue and
-Firebase. Core establishes shared contracts, extensions own domain behavior,
-ecosystems organize capabilities, and Apps compose experiences. Existing
-deployments are development previews. Historical code is evidence. Preserve
-domain knowledge in Git and prioritize approved architecture, current product
-needs and the smallest native implementation.
+FireUX is a pre-release, web-first composition of Nuxt, Nuxt UI, Vue,
+Firebase and VueFire. Core establishes shared contracts, extensions own domain
+behavior, ecosystems organize capabilities, and Apps compose experiences.
+Existing deployments are development previews. Historical code is evidence.
+Preserve domain knowledge in Git and prioritize approved architecture and
+current product needs.
 
-Prefer direct composition. Add an abstraction only for a demonstrated
-responsibility. Approved internal replacements include updating affected
-consumers and retiring superseded code within scope. Respect agreed phases so
-downstream migration does not block foundation work. Preserve persisted data,
-security and explicitly retained workflows.
+**Native first. Compose second. Extend only where necessary.** Before adding
+functionality, inspect what Nuxt, Nuxt UI, Firebase, VueFire and existing
+FireUX code already provide. Every new file, abstraction or wrapper must own
+a demonstrated responsibility that direct composition cannot fulfill. Update
+affected consumers and retire superseded code within scope. Preserve persisted
+data, security and explicitly retained workflows.
 
 ## Pre-release product development
 
-The architectural foundation is established. The current priority is shipping
-usable Misebox workflows for its first customers.
+The product goal is to ship usable Misebox workflows for its first customers.
+The [current checkpoint](docs/roadmaps/fireux-priorities.md#current-checkpoint)
+records the active phase and its verification status.
 
 - Build the smallest functional experience for demonstrated needs. Evolve
   internal models when real use justifies it. Defer speculative scaling,
@@ -87,8 +89,9 @@ usable Misebox workflows for its first customers.
 ## Verify and report
 
 Before implementation, inspect the owner, real consumers and nearest working
-reference. State the intended scope and deliberate differences. Verify
-affected behavior with focused tests and type or build checks as appropriate.
+reference. State the intended scope and deliberate differences. Inspect the
+resulting source for ownership and composition. Verify affected behavior with
+focused tests and type or build checks as appropriate.
 For UI changes, exercise the real interaction at affected viewport sizes.
 Preserve authorization, account isolation, cleanup and stale-result safeguards.
 Verify documentation claims and links, and run `git diff --check`. Report
