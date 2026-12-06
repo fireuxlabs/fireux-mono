@@ -72,8 +72,10 @@ chosen-ID create must establish its create-only behavior through the
 entity's Rules and write pattern. Entity owners also define paths, data
 validation, and any collection query.
 
-The browser binding is opt-in. Configure `runtimeConfig.public.firebaseClient`
-or its `NUXT_PUBLIC_FIREBASE_CLIENT_*` overrides:
+Apps opt into the browser binding by declaring `runtimeConfig.public.firebaseClient`
+in their Nuxt config. Use `NUXT_PUBLIC_FIREBASE_CLIENT_*` to override keys the
+App declares. The [Core Firestore fixture config](../../../tools/ide/fixtures/core-firestore/nuxt.config.ts)
+shows an emulator setup.
 
 | Key | Value |
 | --- | --- |
@@ -105,14 +107,12 @@ for exercised behavior.
 
 ## Directory ownership
 
-Organize by **runtime → entity → responsibility** and keep framework entry
-points in their native locations. See the [runtime ownership map](../../../docs/concepts/runtime-filesystem.md).
-
-| Runtime | Ownership and discovery |
-| --- | --- |
-| `app/` | Vue presentation and acquisition. The layer registers `App/`, `AppUser/`, `Ecosystem/`, `Item/` and `User/` directories where they need discovery. Shared components and composables retain native locations. |
-| `server/` | Group code by entity and use filenames to identify responsibility. `<entity>.model.ts` defines persisted data, `read.ts` acquires, validates and projects it, and `create.ts` owns entity creation where supported. Nitro discovers HTTP handlers in `api/`. Shared server infrastructure lives in `utils/`. |
-| `shared/` | Group runtime-neutral contracts under their entity and import them explicitly. Examples are the Item model and User creation consent. |
+Core's FireUX domain spine lives in [`entities/`](entities/). App, AppUser,
+Ecosystem, Item and User keep their own components, composables, shared
+contracts and server operations there where needed. The native runtime spine
+keeps app infrastructure in `app/`, generic shared utilities in `shared/`, and
+Nitro routes and infrastructure in `server/`. See the
+[runtime ownership map](../../../docs/concepts/runtime-filesystem.md).
 
 Use relative imports for Core implementation files. In an extending App, use
 discovered components by name or import them from `#components`. Import

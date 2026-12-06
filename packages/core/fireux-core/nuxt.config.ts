@@ -36,16 +36,6 @@ export default defineNuxtConfig({
       ecosystemId: '',
     },
     public: {
-      firebaseClient: {
-        projectId: '',
-        databaseId: '',
-        apiKey: '',
-        appId: '',
-        authDomain: '',
-        firestoreEmulatorHost: '',
-        emulatorUrl: '',
-        environment: '',
-      },
       fireux: {
         appId: '',
       },

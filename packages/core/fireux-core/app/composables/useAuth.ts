@@ -2,6 +2,7 @@
 import type { FirebaseOptions } from 'firebase/app'
 import type { Auth, AuthProvider, User } from 'firebase/auth'
 import type { InjectionKey, Ref, ShallowRef } from 'vue'
+import type { FirebaseClientConfig } from '../utils/firebase-client'
 
 type FirebaseAuthSession = {
   ready: Ref<boolean>
@@ -25,8 +26,10 @@ type FirebaseAuthOptions = FirebaseOptions & { projectId: string; emulatorUrl: s
 export function provideAuth(): FirebaseAuthSession
 export function provideAuth(config: FirebaseAuthOptions, name: string): FirebaseAuthSession
 export function provideAuth(config?: FirebaseAuthOptions, name?: string) {
-  const options = config ?? useRuntimeConfig().public.firebaseClient
-  const { emulatorUrl, ...firebase } = options
+  const clientConfig = config
+    ? undefined
+    : (useRuntimeConfig().public as { firebaseClient?: FirebaseClientConfig }).firebaseClient
+  const options = config ?? clientConfig
   const user = shallowRef<User | null>(null)
   const ready = ref(false)
   const busy = ref(false)
@@ -37,7 +40,12 @@ export function provideAuth(config?: FirebaseAuthOptions, name?: string) {
   let stopped = false
 
   onMounted(async () => {
+    if (!options) {
+      error.value = 'Firebase browser configuration is required.'
+      return
+    }
     try {
+      const { emulatorUrl, ...firebase } = options
       const emulator = emulatorUrl ? URL.parse(emulatorUrl) : null
       if (
         emulatorUrl &&
@@ -61,8 +69,8 @@ export function provideAuth(config?: FirebaseAuthOptions, name?: string) {
       ])
       if (stopped) return
 
-      const app = 'environment' in options
-        ? getFirebaseClientApp(options)
+      const app = clientConfig
+        ? getFirebaseClientApp(clientConfig)
         : initializeApp(firebase, name)
       sdk = authSdk
       auth = sdk.getAuth(app)
