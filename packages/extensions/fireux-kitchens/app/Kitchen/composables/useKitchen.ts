@@ -37,18 +37,21 @@ function useKitchenDetail(id?: string) {
 
 function useKitchenCollection() {
   const { $firebaseFetch } = useNuxtApp()
-  const session = useAuth()
-  const uid = session?.accountId.value
+  const auth = useAuth()
+  const accountId = computed(() => auth?.accountId.value)
   const path = '/api/kitchen/collection'
-  return useFetch(path, {
+  const read = useFetch(path, {
     $fetch: $firebaseFetch,
-    key: `${uid ?? ''}:${path}`,
+    key: computed(() => `${accountId.value ?? ''}:${path}`),
     server: false,
     serialize: false,
-    enabled: () => Boolean(uid && uid === session?.accountId.value),
-    watch: false,
+    enabled: () => Boolean(accountId.value),
     dedupe: 'defer',
   })
+  // Nuxt can carry the previous key's data while the next account read starts.
+  const data = computed(() => accountId.value && read.status.value === 'success' ? read.data.value : undefined)
+
+  return { ...read, data }
 }
 
 export function useKitchenServices(id?: string) {
