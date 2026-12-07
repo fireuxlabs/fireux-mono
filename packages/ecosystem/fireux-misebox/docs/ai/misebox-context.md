@@ -72,11 +72,9 @@ before changing a shared layer or assuming a retained runtime is loaded.
 
 ### Kitchen onboarding
 
-The [native App entry](../../../../../projects/misebox/misebox-app/README.md)
-opens the authorized Kitchen list. Core provides explicit sign-in. AppUser
-membership stays independent of Kitchen ownership. Native Kitchen creation
-requires a name and authorized access to a write target. An empty Kitchen can
-open its Workspace without Items, Menus, Services, or Orders.
+Follow the [Misebox Workspace entrance](../../../../../projects/misebox/misebox-app/README.md)
+and [shared Workspace convention](../../../../../docs/concepts/workspace.md#app-experiences-and-page-structure).
+AppUser membership stays independent of Kitchen ownership.
 
 ## Authority and data
 

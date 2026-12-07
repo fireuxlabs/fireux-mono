@@ -7,10 +7,12 @@ Misebox is the first implementation of the FireUX Workspace page convention.
 ## App experiences and page structure
 
 An App composes multiple experiences through native Nuxt. Its primary purpose
-determines the experience at `/`. Misebox opens on Kitchen selection in
-`workspace` and also has Kitchen Directory and Docs experiences. FireUX.app
-is platform-first, with `default` as its landing layout and separate
-experiences for Projects, Docs, and Templates.
+determines the experience at `/`. A management App can open its Workspace
+before an entity exists. Give visitors a useful first action, request sign-in
+and account setup where the workflow needs them, and resume a remembered
+Workspace after checking the current account's access. FireUX.app opens its
+platform Landing, and customer-facing Apps choose an entrance that serves
+their customer. Each App composes its own entry experience.
 
 The same conventions apply across App roles and entry experiences. Each page
 declares its named layout through `definePageMeta`. Route hierarchy defines URLs

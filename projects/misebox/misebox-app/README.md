@@ -3,13 +3,18 @@
 
 Misebox composes the native FireUX Core App, Ecosystem, Auth, User and AppUser
 experiences. It adds `fireux-kitchens/layer` for [Kitchen](../../../packages/extensions/fireux-kitchens/README.md).
-Users can create, list and open their own Kitchens. AppUser membership is
-independent of Kitchen ownership. Misebox is operational-first and is the
+Users can list and open their authorized Kitchens and create one on a writable
+target. AppUser membership is independent of Kitchen ownership. Misebox is operational-first and is the
 first implementation of the [shared Workspace page convention](../../../docs/concepts/workspace.md#app-experiences-and-page-structure).
-The landing selects the native `workspace` layout and renders
-[`KitchenWorkspaceIndex`](app/Kitchen/components/Workspace/Index.vue). It uses
-`KitchenCollection` for the authorized list and creation, saves the
-selection, and navigates to `/workspace` when a Kitchen opens. Each selected
+The home page opens the native `workspace` layout and
+[`KitchenWorkspaceIndex`](app/Kitchen/components/Workspace/Index.vue).
+Visitors can explore the Workspace sections and start with a Kitchen name.
+Google sign-in happens inline and preserves the unsaved name. Returning users
+can sign in directly from the same screen. Profile and
+membership setup use Core's existing forms when available. This preview
+continues to gate Kitchen creation server-side. Existing accounts can choose
+from their authorized Kitchens and resume a remembered one in the same tab.
+Each selected
 Workspace page renders its detail or collection directly into the Dashboard
 panel. The selected and direct Kitchen routes use the same native layout and
 sidebar. Collections use the selected Kitchen in `/workspace` and the URL's
@@ -24,7 +29,7 @@ Account and Sign out. Signed-out visitors see the Account link.
 
 | Route | Composition |
 | --- | --- |
-| `/` | Workspace landing with the authorized Kitchen list and sign-in |
+| `/` | Workspace entrance, inline Kitchen setup and authorized Kitchen selection |
 | `/account` | App and Ecosystem identity, explicit sign-in, User profile and App membership |
 | `/docs/components` | Development-only component Library |
 | `/docs/components/item` | Shared FireUX Item model, Pill, Card and Detail |

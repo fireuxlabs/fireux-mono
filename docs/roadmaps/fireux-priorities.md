@@ -15,8 +15,9 @@ between two existing accounts remains unverified.
 
 KitchenItem management, private Menu editing, live Menu publication and
 Collection ordering already exist in source. Hosted writes and guest
-publication remain gated pending an authorized target and policy. Product work
-stays paused. See the [Core implementation](../../packages/core/fireux-core/README.md)
+publication remain gated pending an authorized target and policy. Misebox's
+Workspace entrance now handles guest setup and remembered Kitchen selection.
+Other product work stays paused. See the [Core implementation](../../packages/core/fireux-core/README.md)
 and [Misebox implementation](../../projects/misebox/misebox-app/README.md).
 
 ## Working sequence
