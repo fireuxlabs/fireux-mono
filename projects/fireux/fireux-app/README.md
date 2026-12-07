@@ -6,14 +6,14 @@ and Nuxt UI for App, Ecosystem, Auth, User and AppUser. It adds
 collection, creation and detail. Project ownership belongs to the User.
 The Project pages select the named Workspace layout directly. The URL
 supplies the exact Project ID and records a candidate for Resume in the
-signed-in account's tab. The App layout uses `useProjectWorkspace(id)`
+signed-in account's tab. The [App composition](app/Project/components/Workspace.vue)
+uses `useProjectWorkspace(id)`
 and shares the protected `useProject({ id })` record with Project Detail.
 The linked Ecosystems page opens that Workspace capability. The App owns
 navigation and the shared Workspace panel displays the Project name.
 
 FireUX is platform-first. Its root page selects the named `default` layout
-through page metadata. FireUX registers the
-[`default` adapter](app/layouts/default.vue) using Core's `LayoutsDefault`.
+through page metadata and inherits the layout from Core.
 See the [shared page convention](../../../docs/concepts/workspace.md#app-experiences-and-page-structure).
 
 | Route | Composition |
@@ -27,7 +27,7 @@ See the [shared page convention](../../../docs/concepts/workspace.md#app-experie
 
 ## Components
 
-The development-only Library uses the shared FireUX Docs layout. FireUX owns
+The development-only Library uses the shared Docs reading experience. FireUX owns
 its [Item study](app/pages/docs/components/item.vue), which demonstrates
 Pill, Card and Detail with generic Item data and shows how to extend Detail
 through its default slot.

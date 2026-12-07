@@ -14,17 +14,13 @@ Apps declare their deployment settings and compose the sign-in experience.
 See the [FireUX canon](../../../docs/concepts/fireux.md) for project-wide
 principles. This README documents the implemented native layer.
 
-## Default layout component
+## Default layout
 
-[`LayoutsDefault`](app/components/Layouts/Default.vue) provides the
-native Nuxt UI header, main content slot and footer. Apps can compose it
-explicitly. Core leaves Nuxt fallback layout selection to the App.
-
-[`AppWordmark`](entities/App/components/Wordmark.vue) renders the running App's
-published wordmark in the active colour mode, with the App name as fallback.
-It shares Core's App Detail acquisition. Consuming layouts supply the link
-and placement. When the App name is unavailable, the component uses the
-optional `fallbackName` or displays Home.
+Core's native [`default` layout](app/layouts/default.vue) composes the
+[header](app/components/Layouts/Default/Header.vue), Nuxt UI main content and
+footer. Apps can select their own layout or omit it. The header links the
+[local App wordmark](../../../docs/concepts/brand-assets.md#artwork-authority)
+to the App home.
 
 ## Native App configuration
 

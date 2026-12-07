@@ -46,7 +46,6 @@ import type { MenuItem } from 'fireux-kitchens/models/menu'
 import { menuPriceStudy, menuStudyCurrency, tortillaStudy } from '../../../../dev/itemStudy'
 import MenuItemStudyCollection from '../../../../dev/MenuItemStudyCollection.vue'
 
-definePageMeta({ layout: 'docs' })
 useHead({ title: 'MenuItem · Misebox Components' })
 
 const open = ref(false)

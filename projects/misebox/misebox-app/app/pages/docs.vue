@@ -1,13 +1,15 @@
-<!-- projects/misebox/misebox-app/app/layouts/docs.vue -->
+<!-- projects/misebox/misebox-app/app/pages/docs.vue -->
 <template>
-  <LayoutsDocs :navigation="navigation">
-    <slot />
-  </LayoutsDocs>
+  <NuxtPage v-if="route.meta.layout === false" />
+  <DocsReading v-else :navigation="navigation">
+    <NuxtPage />
+  </DocsReading>
 </template>
 
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
 
+const route = useRoute()
 const navigation: NavigationMenuItem[] = [
   { label: 'Home', to: '/', exact: true },
   { label: 'Documentation', to: '/docs', exact: true },

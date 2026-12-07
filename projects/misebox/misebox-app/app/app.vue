@@ -1,13 +1,18 @@
 <!-- projects/misebox/misebox-app/app/app.vue -->
 <template>
   <UApp>
-    <NuxtLayout :key="experienceKey">
+    <KitchenWorkspaceShell v-if="route.meta.layout === 'workspace'" :key="experienceKey">
+      <NuxtPage />
+    </KitchenWorkspaceShell>
+    <NuxtLayout v-else :key="experienceKey">
       <NuxtPage />
     </NuxtLayout>
   </UApp>
 </template>
 
 <script setup lang="ts">
+import KitchenWorkspaceShell from '~/Kitchen/components/Workspace/Shell.vue'
+
 const session = useAuth()
 if (session) syncKitchenSelection(session)
 

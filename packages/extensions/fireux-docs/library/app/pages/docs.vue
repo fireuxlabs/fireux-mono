@@ -1,10 +1,13 @@
+<!-- packages/extensions/fireux-docs/library/app/pages/docs.vue -->
 <template>
-  <LayoutsDocs :navigation="navigation">
-    <slot />
-  </LayoutsDocs>
+  <NuxtPage v-if="route.meta.layout === false" />
+  <DocsReading v-else :navigation="navigation">
+    <NuxtPage />
+  </DocsReading>
 </template>
 
 <script setup lang="ts">
+const route = useRoute()
 const navigation = [
   { label: 'Home', to: '/', exact: true },
   { label: 'Documentation', to: '/docs', exact: true },

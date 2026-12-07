@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-docs/app/components/Docs/Reading.vue -->
 <template>
   <UContainer>
     <details class="docs-mobile-navigation">
@@ -8,9 +9,9 @@
       <template #left>
         <UNavigationMenu :items="navigation" orientation="vertical" aria-label="Documentation" />
       </template>
-      <main>
+      <div>
         <slot />
-      </main>
+      </div>
     </UPage>
   </UContainer>
 </template>

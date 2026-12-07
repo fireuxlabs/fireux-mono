@@ -1,27 +1,18 @@
+<!-- packages/extensions/fireux-docs/library/app/pages/docs/components/layouts/preview/[layout].vue -->
 <template>
-  <component :is="layouts[layout]" v-bind="layoutProps">
+  <NuxtLayout :name="name">
+    <template v-if="name === 'workspace'" #navigation>
+      <UNavigationMenu :items="[{ label: 'Overview', active: true }]" orientation="vertical" />
+    </template>
     <UPageHeader title="Page content" />
-  </component>
+  </NuxtLayout>
 </template>
 
 <script setup lang="ts">
-import { LayoutsDefault, LayoutsDocs, LayoutsWorkspace } from '#components'
-
 definePageMeta({ layout: false, key: route => route.path })
 
-const layouts = {
-  default: LayoutsDefault,
-  workspace: LayoutsWorkspace,
-  docs: LayoutsDocs,
-}
 const name = useRoute().params.layout
-if (name !== 'default' && name !== 'workspace' && name !== 'docs') {
+if (name !== 'default' && name !== 'workspace') {
   throw createError({ statusCode: 404, statusMessage: 'Layout preview not found' })
 }
-const layout = name
-const layoutProps = {
-  default: {},
-  workspace: { title: 'Workspace', navigation: [{ label: 'Overview', active: true }] },
-  docs: { navigation: [{ label: 'Introduction', active: true }] },
-}[layout]
 </script>

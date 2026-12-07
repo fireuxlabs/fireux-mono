@@ -18,10 +18,9 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'docs' })
 useHead({ title: 'System layouts' })
 
-const layouts = ['Default', 'Workspace', 'Docs']
+const layouts = ['Default', 'Workspace']
 </script>
 
 <style scoped>

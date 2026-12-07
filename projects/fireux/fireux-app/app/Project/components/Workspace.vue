@@ -1,21 +1,14 @@
-<!-- projects/fireux/fireux-app/app/layouts/workspace.vue -->
+<!-- projects/fireux/fireux-app/app/Project/components/Workspace.vue -->
 <template>
-  <UDashboardGroup>
-    <UDashboardSidebar>
-      <template #header>
-        <ULink to="/">
-          <AppWordmark />
-        </ULink>
-      </template>
+  <NuxtLayout :entity="project">
+    <template #navigation>
       <UNavigationMenu :items="navigation" orientation="vertical" aria-label="Workspace sections" />
-    </UDashboardSidebar>
-    <LayoutsWorkspace :entity="project">
-      <nav aria-label="Workspace navigation">
-        <UButton to="/projects" label="My projects" color="neutral" variant="outline" />
-      </nav>
-      <slot />
-    </LayoutsWorkspace>
-  </UDashboardGroup>
+    </template>
+    <nav aria-label="Workspace navigation">
+      <UButton to="/projects" label="My projects" color="neutral" variant="outline" />
+    </nav>
+    <slot />
+  </NuxtLayout>
 </template>
 
 <script setup lang="ts">

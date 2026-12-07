@@ -5,13 +5,12 @@ to the environment for managing an entity. The
 optional native layer is `fireux-workspace/layer`. Add it beside Core and the
 entity layer in the consuming App's Nuxt configuration.
 
-The shared `LayoutsWorkspace` renders a Dashboard panel with a main landmark
-and the acquired entity's name. It takes the entity and one default content
-slot. Pages own their content width and collection links.
-
-Pages choose `workspace` through `definePageMeta`. Misebox, FireUX and native
-Bären own their native layout entries. Each composes its sidebar and the shared
-`LayoutsWorkspace` panel and uses its protected entity reader for the heading.
+The native [`workspace` layout](app/layouts/workspace.vue) composes the
+Dashboard group, brand sidebar and [content panel](app/components/Layouts/Workspace/index.vue).
+FireUX Platform and Misebox select it through page metadata and pass the entity,
+sidebar navigation, actions and page content from their App composition.
+Pages own their content width. Apps such as Bären Native can compose their own
+layout with the shared panel.
 
 ## Approved Workspace direction
 

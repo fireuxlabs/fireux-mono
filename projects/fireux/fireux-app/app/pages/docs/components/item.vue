@@ -49,7 +49,6 @@
 <script setup lang="ts">
 import type { Item } from 'fireux-core/item'
 
-definePageMeta({ layout: 'docs' })
 useHead({ title: 'Item · FireUX Components' })
 
 const item: Item = {

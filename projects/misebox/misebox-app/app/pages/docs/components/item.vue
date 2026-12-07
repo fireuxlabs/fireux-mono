@@ -47,7 +47,6 @@
 import type { Item } from 'fireux-core/item'
 import model from 'fireux-core/item?raw'
 
-definePageMeta({ layout: 'docs' })
 useHead({ title: 'Item · Misebox Components' })
 
 const item: Item = {

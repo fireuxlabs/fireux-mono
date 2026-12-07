@@ -13,7 +13,6 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'docs' })
 useHead({ title: 'Kitchen · Misebox Components' })
 
 const kitchen = { name: 'Example Kitchen', currency: 'CHF' }

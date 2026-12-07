@@ -39,33 +39,18 @@ manages an App or Ecosystem. Operations and Analytics can also use dashboard
 structure. Each environment answers a different user need. Core + Entities
 remains the FireUX spine.
 
-Keep `LayoutsWorkspace` while it serves its existing consumers. Consider a shared
-Dashboard composition when a second environment demonstrates a common
-structural responsibility.
+## Layout ownership
 
-## Layout component placement
+Core owns the native [Default layout](../../packages/core/fireux-core/app/layouts/default.vue)
+for the shared header, main content and footer. FireUX Workspace owns the native
+[Workspace layout](../../packages/extensions/fireux-workspace/app/layouts/workspace.vue)
+for the dashboard group, brand sidebar and content panel. Both use a default
+content slot. Pages own content width and page-specific controls.
 
-Native Nuxt layout entry points live in `app/layouts/`. The root composition
-component for a layout lives at `app/components/Layouts/<Layout>/index.vue`.
-Nuxt discovers it as `Layouts<Layout>`. Supporting components belong in that
-same named layout directory when they have a distinct responsibility. Domain
-components stay in their own families. The Workspace package supplies the shared
-panel. Each consuming App's native layout supplies its entity context and
-sidebar composition.
-
-Core owns `LayoutsDefault`, Workspace owns `LayoutsWorkspace`, and Docs
-owns `LayoutsDocs`. Each accepts page content through its default slot.
-Default and Workspace leave content width to the page. Workspace provides
-a dashboard panel. Docs provides a reading area and responsive navigation.
-Each composition supplies a single main landmark for its content.
-
-Core's Default remains opt-in. The root supplies `NuxtPage` to the selected
-layout's default slot. Genuine route parents use another `NuxtPage` for their
-children. Route metadata selects `workspace` by name. Native App adapters
-and the shared Workspace panel expose only default page content. Apps compose
-Nuxt UI's slots directly for sidebar controls. The panel provides the shared
-header and body. A page can render its detail or collection directly and add a
-heading or controls when the page needs them.
+Apps choose their layout through native Nuxt routing. FireUX and Misebox supply
+the Workspace entity, navigation and actions from their App compositions.
+Tenants and standalone Apps can compose layouts suited to their own journeys.
+Documentation is a reading experience composed within Default.
 
 ## Current native Project reference
 
@@ -121,10 +106,8 @@ layout and page scopes at identity changes, so a new entity binds to a
 fresh endpoint and obsolete scopes can release their reads. The server
 still verifies every request independently.
 
-App-owned native layouts compose the Dashboard group, sidebar, navigation
-and controls using Nuxt UI. Misebox places the Kitchen switcher above the
-user menu. The shared `LayoutsWorkspace` panel consumes the exact entity
-and owns the heading and main landmark. Its only slot holds page content.
+The shared Workspace panel uses the acquired entity name for its heading.
+Misebox places the Kitchen switcher above the User menu in its sidebar actions.
 
 Exact Workspace reads use the entity's `require-read.ts` guard, named
 `require<Entity>Read`. The guard sets `Cache-Control: private, no-store`,

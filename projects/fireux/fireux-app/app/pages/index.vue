@@ -1,3 +1,4 @@
+<!-- projects/fireux/fireux-app/app/pages/index.vue -->
 <template>
   <UContainer class="workspace-home">
     <AppDetail />

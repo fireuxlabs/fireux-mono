@@ -51,7 +51,6 @@
 import MiseboxItemDetail from 'fireux-misebox/item/Detail.vue'
 import { kitchenMargherita, nameOnlyMargherita, supplierMargherita } from '../../../dev/miseboxItemStudy'
 
-definePageMeta({ layout: 'docs' })
 useHead({ title: 'Misebox Item · Misebox Components' })
 
 const examples = [
