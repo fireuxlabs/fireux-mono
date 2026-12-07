@@ -10,15 +10,25 @@ export function kitchenItemCapability(
   kitchen: Readonly<Ref<{ id: string; editingAvailable: boolean } | null | undefined>>,
 ) {
   const scopedId = isItemRouteId(kitchenId) ? kitchenId : undefined
-  const path = scopedId ? `/api/kitchen/${encodeURIComponent(scopedId)}/items` as const : undefined
+  const path = `/api/kitchen/${encodeURIComponent(scopedId ?? '')}/items` as const
 
   function useItemCollection() {
-    const { run, pending: creating } = useKitchenCommand()
-    const read = useAuthRead(path)
     const nuxtApp = useNuxtApp()
+    const session = useAuth()
+    const uid = session?.accountId.value
+    const read = useFetch(path, {
+      $fetch: nuxtApp.$firebaseFetch,
+      key: `${uid ?? ''}:${path}`,
+      server: false,
+      serialize: false,
+      enabled: () => Boolean(scopedId && uid && uid === session?.accountId.value),
+      watch: false,
+      dedupe: 'defer',
+    })
+    const { run, pending: creating } = useKitchenCommand()
 
     function create(input: KitchenItemIdentityChanges) {
-      if (!input.name || !path || !kitchen.value?.editingAvailable || kitchen.value.id !== scopedId) return
+      if (!input.name || !scopedId || !kitchen.value?.editingAvailable || kitchen.value.id !== scopedId) return
 
       return run(async (fetch, signal) => {
         const item = await fetch(`${path}/create`, {
@@ -26,7 +36,7 @@ export function kitchenItemCapability(
         })
         if (signal.aborted) return
         await nuxtApp.runWithContext(async () => {
-          clearAuthRead(path)
+          read.clear()
           await read.refresh({ dedupe: 'cancel', signal })
         })
         return signal.aborted ? undefined : item
@@ -38,19 +48,30 @@ export function kitchenItemCapability(
 
   function readDetail(itemId?: string) {
     const scopedItemId = isItemRouteId(itemId) ? itemId : undefined
-    const itemPath = path && scopedItemId ? `${path}/${encodeURIComponent(scopedItemId)}` as const : undefined
-    const read = useAuthRead(itemPath ? `${itemPath}/detail` : undefined)
-    const { run } = useKitchenCommand()
     const nuxtApp = useNuxtApp()
+    const session = useAuth()
+    const uid = session?.accountId.value
+    const itemPath = `${path}/${encodeURIComponent(scopedItemId ?? '')}` as const
+    const endpoint = `${itemPath}/detail` as const
+    const read = useFetch(endpoint, {
+      $fetch: nuxtApp.$firebaseFetch,
+      key: `${uid ?? ''}:${endpoint}`,
+      server: false,
+      serialize: false,
+      enabled: () => Boolean(scopedId && scopedItemId && uid && uid === session?.accountId.value),
+      watch: false,
+      dedupe: 'defer',
+    })
+    const { run } = useKitchenCommand()
 
     function update(changes: KitchenItemIdentityChanges) {
-      if (!path || !itemPath || read.data.value?.source !== 'items') return
+      if (!scopedId || !scopedItemId || read.data.value?.source !== 'items') return
 
       return run(async (fetch, signal) => {
         await fetch(`${itemPath}/update`, { method: 'PATCH', body: changes, signal })
         if (signal.aborted) return
         await nuxtApp.runWithContext(async () => {
-          clearAuthRead(path)
+          clearNuxtData(`${uid ?? ''}:${path}`)
           await read.refresh({ dedupe: 'cancel', signal })
         })
       })

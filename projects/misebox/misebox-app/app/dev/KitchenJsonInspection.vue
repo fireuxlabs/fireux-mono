@@ -72,7 +72,19 @@ import model from 'fireux-kitchens/models/kitchen?raw'
 import { previewKitchenAlignment } from './kitchen-alignment'
 
 const props = defineProps<{ response?: InternalApi['/api/kitchen/collection']['get'] }>()
-const { data, error } = useAuthRead('/api/dev/kitchen-documents')
+const { $firebaseFetch } = useNuxtApp()
+const session = useAuth()
+const uid = session?.accountId.value
+const path = '/api/dev/kitchen-documents'
+const { data, error } = useFetch(path, {
+  $fetch: $firebaseFetch,
+  key: `${uid ?? ''}:${path}`,
+  server: false,
+  serialize: false,
+  enabled: () => Boolean(uid && uid === session?.accountId.value),
+  watch: false,
+  dedupe: 'defer',
+})
 const raw = computed(() => data.value?.json)
 const api = computed(() => props.response === undefined ? undefined : JSON.stringify(props.response, null, 2))
 const toast = useToast()

@@ -10,22 +10,33 @@ export function useMenu(selection: { public?: true; kitchenId?: string; menuId?:
     return usePublicMenu(selection.kitchenId, selection.menuId)
   }
 
-  const path = selection.kitchenId ? `/api/kitchen/${encodeURIComponent(selection.kitchenId)}/menus` as const : undefined
+  const path = `/api/kitchen/${encodeURIComponent(selection.kitchenId ?? '')}/menus` as const
+  const hasKitchen = Boolean(selection.kitchenId)
   return 'menuId' in selection
-    ? useManagedMenu(path, selection.menuId)
-    : useMenuCollection(path)
+    ? useManagedMenu(path, hasKitchen, selection.menuId)
+    : useMenuCollection(path, hasKitchen)
 }
 
 type MenuPath = `/api/kitchen/${string}/menus`
 type ManagedMenuPath = `${MenuPath}/${string}`
 
-function useMenuCollection(path?: MenuPath) {
-  const read = useAuthRead(path)
-  const { run, pending: creating } = useKitchenCommand()
+function useMenuCollection(path: MenuPath, hasKitchen: boolean) {
   const app = useNuxtApp()
+  const session = useAuth()
+  const uid = session?.accountId.value
+  const read = useFetch(path, {
+    $fetch: app.$firebaseFetch,
+    key: `${uid ?? ''}:${path}`,
+    server: false,
+    serialize: false,
+    enabled: () => Boolean(hasKitchen && uid && uid === session?.accountId.value),
+    watch: false,
+    dedupe: 'defer',
+  })
+  const { run, pending: creating } = useKitchenCommand()
 
   function create(name: string) {
-    if (!path) return
+    if (!hasKitchen) return
     return run(async (fetch, signal) => {
       const draft = await fetch(path, {
         method: 'POST', body: { name }, retry: 0, signal,
@@ -39,21 +50,31 @@ function useMenuCollection(path?: MenuPath) {
   return { ...read, create, creating }
 }
 
-function useManagedMenu(collectionPath?: MenuPath, menuId?: string) {
-  const path: ManagedMenuPath | undefined = collectionPath && menuId ? `${collectionPath}/${encodeURIComponent(menuId)}` : undefined
-  const read = useAuthRead(path)
+function useManagedMenu(collectionPath: MenuPath, hasKitchen: boolean, menuId?: string) {
   const app = useNuxtApp()
+  const session = useAuth()
+  const uid = session?.accountId.value
+  const path: ManagedMenuPath = `${collectionPath}/${encodeURIComponent(menuId ?? '')}`
+  const read = useFetch(path, {
+    $fetch: app.$firebaseFetch,
+    key: `${uid ?? ''}:${path}`,
+    server: false,
+    serialize: false,
+    enabled: () => Boolean(hasKitchen && menuId && uid && uid === session?.accountId.value),
+    watch: false,
+    dedupe: 'defer',
+  })
   const { run, pending: saving } = useKitchenCommand()
 
   function change(changes: MenuChange) {
-    if (!path || !read.data.value) return
+    if (!hasKitchen || !menuId || !read.data.value) return
     return run(async (fetch, signal) => {
       const menu = await fetch(path, {
         method: 'PATCH', body: changes, retry: 0, signal,
       })
       if (signal.aborted) return
-      if (collectionPath && (changes.action === 'publish' || changes.action === 'unpublish')) {
-        app.runWithContext(() => clearAuthRead(collectionPath))
+      if (changes.action === 'publish' || changes.action === 'unpublish') {
+        app.runWithContext(() => clearNuxtData(`${uid ?? ''}:${collectionPath}`))
       }
       read.clear()
       read.data.value = menu

@@ -207,19 +207,21 @@ and subscription `free`. Rejoining returns the existing membership.
 Role and subscription remain separate server-controlled fields.
 
 Each protected read reports a stable reason and creation availability in its
-missing-entity response. Creation is currently unavailable. The POST checks
-its own authority independently.
-Pass a Nitro GET path to `useAuthRead('/api/user/detail')`. Nitro infers the
-response type. Consumers under the App's root Auth session share one native
-Nuxt async-data entry per endpoint. The read runs in the browser after Auth is
-ready, clears and cancels on account changes, and keeps results out of the Nuxt
-payload. For a dynamic endpoint, encode the ID and key the Detail component by
-that ID so changing routes releases the old read.
+missing-entity response. The POST checks its own authority independently.
+
+Use Nuxt `useFetch()` with the injected `$firebaseFetch`. The App keys the
+experience by the ready Auth account, and each read captures that account and
+the endpoint in a fixed key at setup. Consumers of the same account and
+endpoint share the read. Changing accounts disposes the old scope and starts a
+new read with a different key. Avoid reactive account keys because Nuxt can
+carry the previous result into the new entry. Use `server: false` and
+`serialize: false` to keep protected reads in the browser. The
+[`useUser()` read](entities/User/composables/useUser.ts) is the reference.
 
 Mutations use the authenticated fetch and start from their owning Entity.
 Domain callers cancel outdated actions and reconcile their own results.
-[clearAuthRead](app/composables/useAuthRead.ts) invalidates a protected read by
-endpoint for its next consumer.
+Use Nuxt's read controls to refresh or invalidate the affected account and
+endpoint.
 
 The [server handlers](server/api/) use singular kebab-case entity namespaces.
 Use `/api/{entity}/{responsibility}` for a trusted-context operation and

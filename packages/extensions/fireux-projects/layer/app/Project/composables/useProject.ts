@@ -8,15 +8,36 @@ export function useProject(selection?: { id?: string }) {
 }
 
 function useProjectDetail(id?: string) {
-  return useAuthRead(id ? `/api/project/${encodeURIComponent(id)}/detail` : undefined)
+  const { $firebaseFetch } = useNuxtApp()
+  const session = useAuth()
+  const uid = session?.accountId.value
+  const path = `/api/project/${encodeURIComponent(id ?? '')}/detail` as const
+  return useFetch(path, {
+    $fetch: $firebaseFetch,
+    key: `${uid ?? ''}:${path}`,
+    server: false,
+    serialize: false,
+    enabled: () => Boolean(id && uid && uid === session?.accountId.value),
+    watch: false,
+    dedupe: 'defer',
+  })
 }
 
 function useProjectCollection() {
   const { $firebaseFetch } = useNuxtApp()
   const session = useAuth()
-  const account = computed(() => session?.ready.value ? session.user.value : null)
-  const accountId = computed(() => account.value?.uid)
-  const read = useAuthRead('/api/project/collection')
+  const uid = session?.accountId.value
+  const accountId = computed(() => uid === session?.accountId.value ? uid : undefined)
+  const path = '/api/project/collection'
+  const read = useFetch(path, {
+    $fetch: $firebaseFetch,
+    key: `${uid ?? ''}:${path}`,
+    server: false,
+    serialize: false,
+    enabled: () => Boolean(accountId.value),
+    watch: false,
+    dedupe: 'defer',
+  })
   const creating = ref(false)
   let request: AbortController | undefined
 
@@ -24,12 +45,10 @@ function useProjectCollection() {
     request?.abort()
   }
 
-  watch(account, cancelCreation, { flush: 'sync' })
   onScopeDispose(cancelCreation)
 
   async function create(input: ProjectCreationInput) {
-    const user = account.value
-    if (!user || creating.value) return false
+    if (!accountId.value || creating.value) return false
 
     const body = { name: input.name.trim(), description: input.description?.trim() }
     request = new AbortController()
@@ -43,7 +62,7 @@ function useProjectCollection() {
         retry: 0,
         signal,
       })
-      if (signal.aborted) return false
+      if (signal.aborted || !accountId.value) return false
 
       const projects = read.data.value
       if (projects) {
@@ -53,9 +72,9 @@ function useProjectCollection() {
       } else {
         await read.refresh({ dedupe: 'cancel', signal })
       }
-      return !signal.aborted
+      return !signal.aborted && Boolean(accountId.value)
     } catch (error) {
-      if (!signal.aborted) throw error
+      if (!signal.aborted && accountId.value) throw error
       return false
     } finally {
       request = undefined

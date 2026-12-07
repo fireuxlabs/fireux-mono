@@ -5,7 +5,19 @@ export function useProjectWorkspace(id?: string) {
   const project = useProject({ id })
 
   function ecosystems() {
-    return useAuthRead(id ? `/api/project/${encodeURIComponent(id)}/ecosystems` : undefined)
+    const { $firebaseFetch } = useNuxtApp()
+    const session = useAuth()
+    const uid = session?.accountId.value
+    const path = `/api/project/${encodeURIComponent(id ?? '')}/ecosystems` as const
+    return useFetch(path, {
+      $fetch: $firebaseFetch,
+      key: `${uid ?? ''}:${path}`,
+      server: false,
+      serialize: false,
+      enabled: () => Boolean(id && uid && uid === session?.accountId.value),
+      watch: false,
+      dedupe: 'defer',
+    })
   }
 
   return { project, capabilities: { ecosystems } }

@@ -2,6 +2,7 @@
 export function useKitchenCommand() {
   const { $firebaseFetch } = useNuxtApp()
   const session = useAuth()
+  const uid = session?.accountId.value
   const account = computed(() => session?.ready.value ? session.user.value : null)
   const pending = ref(false)
   let request: AbortController | undefined
@@ -15,7 +16,7 @@ export function useKitchenCommand() {
 
   async function run<Result>(execute: (fetch: typeof $fetch, signal: AbortSignal) => Promise<Result>) {
     const user = account.value
-    if (!user || request) return
+    if (!user || user.uid !== uid || request) return
 
     request = new AbortController()
     const { signal } = request

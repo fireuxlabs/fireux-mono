@@ -57,7 +57,7 @@ See the [Core implementation](../../packages/core/fireux-core/README.md) and
 | Native Nuxt configuration and browser Auth | Implemented. The App declares deployment settings. Core installs VueFire on one browser App. |
 | Browser and Admin Firestore bindings | Implemented as `useFirestoreClient()` and `useFirestoreServer()`. |
 | Server Auth | Implemented. Token verification resolves caller identity. Callers acquire Firestore separately. |
-| Protected HTTP | Native authenticated `$fetch` installed. `useAuthRead()` retains synchronous account clearing. `useAuthPatch()` and data-source diagnostics retired. |
+| Protected HTTP | Protected reads use native Nuxt acquisition with `$firebaseFetch`. Account-keyed App lifecycles dispose old reads. |
 | Native consumer cutover | Misebox, FireUX Platform and Bären use the same Core Auth plugin and transport. Core emulator access retired. The SDK proof fixture is isolated. |
 | Final offline system audit | Core runtime, package and presentation files reviewed outside `entities/`. Nuxt scans discovered Entity component directories with existing names. Firebase browser initialization lives in its single calling plugin. All four package exports have consumers. |
 | System presentation | Flattened the default layout file with its public name intact. Item typography scoping and locale are queued for the existing Item review. |

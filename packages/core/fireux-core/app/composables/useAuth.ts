@@ -9,6 +9,7 @@ export function useAuth() {
   const current = auth ? useCurrentUser() : undefined
   const user = computed(() => current?.value ?? null)
   const ready = auth ? useIsCurrentUserLoaded() : ref(false)
+  const accountId = computed(() => ready.value ? user.value?.uid : undefined)
   const busy = useState('fireux-auth-busy', () => false)
   const error = useState('fireux-auth-error', () => '')
 
@@ -34,5 +35,5 @@ export function useAuth() {
     if (auth && user.value) return run(() => firebaseSignOut(auth), 'Could not sign out.')
   }
 
-  return { user, ready, busy, error, signIn, signOut }
+  return { user, ready, accountId, busy, error, signIn, signOut }
 }

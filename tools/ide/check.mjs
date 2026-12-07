@@ -19,6 +19,7 @@ const ideTests = [
   'digital-menu-kitchen.test.mjs',
   'firebase-pilot.test.mjs',
   'ide.test.mjs',
+  'nuxt-protected-acquisition.test.mjs',
   'workspace.test.mjs',
 ]
 const ignored = new Set([

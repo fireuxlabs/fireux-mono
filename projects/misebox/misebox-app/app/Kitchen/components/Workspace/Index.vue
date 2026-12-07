@@ -22,6 +22,9 @@
 
 <script setup lang="ts">
 const session = useAuth()
+const { $firebaseFetch } = useNuxtApp()
+const accountId = session?.accountId.value
+const creationPath = '/api/kitchen/creation'
 const selection = useKitchenSelection()
 const router = useRouter()
 const { data: kitchens, error, pending, refresh, status } = useKitchen()
@@ -31,9 +34,17 @@ const {
   pending: checkingCreation,
   refresh: refreshCreation,
   status: creationStatus,
-} = useAuthRead('/api/kitchen/creation')
+} = useFetch(creationPath, {
+  $fetch: $firebaseFetch,
+  key: `${accountId ?? ''}:${creationPath}`,
+  server: false,
+  serialize: false,
+  enabled: () => Boolean(accountId && accountId === session?.accountId.value),
+  watch: false,
+  dedupe: 'defer',
+})
 const creationAvailable = computed(() => creationStatus.value === 'success' && creation.value?.creationAvailable === true)
-const uid = computed(() => session?.ready.value ? session.user.value?.uid : undefined)
+const uid = computed(() => accountId === session?.accountId.value ? accountId : undefined)
 
 watch([uid, status, kitchens, selection], ([accountId, state, available, saved]) => {
   if (accountId && state === 'success' && saved?.uid === accountId && !available?.some(kitchen => kitchen.id === saved.id)) {

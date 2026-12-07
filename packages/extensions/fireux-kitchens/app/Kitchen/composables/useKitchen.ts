@@ -14,12 +14,23 @@ export function useKitchen(selection?: { id?: string }) {
 }
 
 function useKitchenDetail(id?: string) {
-  const path = id ? `/api/kitchen/${encodeURIComponent(id)}` as const : undefined
-  const read = useAuthRead(path ? `${path}/detail` : undefined)
+  const { $firebaseFetch } = useNuxtApp()
+  const session = useAuth()
+  const uid = session?.accountId.value
+  const path = `/api/kitchen/${encodeURIComponent(id ?? '')}` as const
+  const read = useFetch(`${path}/detail`, {
+    $fetch: $firebaseFetch,
+    key: `${uid ?? ''}:${path}/detail`,
+    server: false,
+    serialize: false,
+    enabled: () => Boolean(id && uid && uid === session?.accountId.value),
+    watch: false,
+    dedupe: 'defer',
+  })
   const { run, pending: updating, cancel: cancelUpdate } = useKitchenCommand()
 
   async function update(changes: KitchenChanges) {
-    if (!path || !read.data.value?.editingAvailable) return false
+    if (!id || !read.data.value?.editingAvailable) return false
 
     return await run(async (fetch, signal) => {
       const saved = await fetch(`${path}/update`, {
@@ -44,7 +55,19 @@ function useKitchenDetail(id?: string) {
 }
 
 function useKitchenCollection() {
-  const read = useAuthRead('/api/kitchen/collection')
+  const { $firebaseFetch } = useNuxtApp()
+  const session = useAuth()
+  const uid = session?.accountId.value
+  const path = '/api/kitchen/collection'
+  const read = useFetch(path, {
+    $fetch: $firebaseFetch,
+    key: `${uid ?? ''}:${path}`,
+    server: false,
+    serialize: false,
+    enabled: () => Boolean(uid && uid === session?.accountId.value),
+    watch: false,
+    dedupe: 'defer',
+  })
   const { run, pending: creating, cancel: cancelCreation } = useKitchenCommand()
 
   function create(input: KitchenCreationInput) {
@@ -71,5 +94,17 @@ function useKitchenCollection() {
 }
 
 export function useKitchenServices(id?: string) {
-  return useAuthRead(id ? `/api/kitchen/${encodeURIComponent(id)}/services` : undefined)
+  const { $firebaseFetch } = useNuxtApp()
+  const session = useAuth()
+  const uid = session?.accountId.value
+  const path = `/api/kitchen/${encodeURIComponent(id ?? '')}/services` as const
+  return useFetch(path, {
+    $fetch: $firebaseFetch,
+    key: `${uid ?? ''}:${path}`,
+    server: false,
+    serialize: false,
+    enabled: () => Boolean(id && uid && uid === session?.accountId.value),
+    watch: false,
+    dedupe: 'defer',
+  })
 }

@@ -3,9 +3,18 @@ export function useAppUser() {
   const appId = useRuntimeConfig().public.fireux?.appId
   const { $firebaseFetch } = useNuxtApp()
   const session = useAuth()
-  const account = computed(() => session?.ready.value ? session.user.value : null)
-  const accountId = computed(() => account.value?.uid)
-  const read = useAuthRead('/api/app-user/detail')
+  const accountId = computed(() => session?.accountId.value)
+  const uid = accountId.value
+  const path = '/api/app-user/detail'
+  const read = useFetch(path, {
+    $fetch: $firebaseFetch,
+    key: `${uid ?? ''}:${path}`,
+    server: false,
+    serialize: false,
+    enabled: () => Boolean(uid && uid === accountId.value),
+    watch: false,
+    dedupe: 'defer',
+  })
   const errorDetails = computed(() =>
     (read.error.value?.data as { data?: { code?: string; creationAvailable?: boolean } } | undefined)?.data
   )
@@ -21,12 +30,10 @@ export function useAppUser() {
     request?.abort()
   }
 
-  watch(account, cancelJoin, { flush: 'sync' })
   onScopeDispose(cancelJoin)
 
   async function join() {
-    const user = account.value
-    if (!user || joining.value) return
+    if (!uid || uid !== accountId.value || joining.value) return
 
     request = new AbortController()
     const { signal } = request
@@ -38,14 +45,14 @@ export function useAppUser() {
         retry: 0,
         signal,
       })
-      if (signal.aborted) return
+      if (signal.aborted || uid !== accountId.value) return
       if (membership.appId !== appId) throw new Error('Unexpected App membership identity')
 
       read.clear()
       read.data.value = membership
       read.status.value = 'success'
     } catch (error) {
-      if (!signal.aborted) throw error
+      if (!signal.aborted && uid === accountId.value) throw error
     } finally {
       request = undefined
       joining.value = false

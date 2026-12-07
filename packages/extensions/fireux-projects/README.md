@@ -18,7 +18,8 @@ The layer discovers Vue components and composables under
 [`app/Project/`](layer/app/Project/).
 
 - [`useProject({ id })`](layer/app/Project/composables/useProject.ts) acquires
-  one exact Project through Core's protected reader. `useProject()` acquires
+  one exact Project through native Nuxt acquisition and Core's authenticated
+  transport. `useProject()` acquires
   the current account's collection and exposes the existing create command.
   It cancels creation on account or view changes and reconciles the confirmed
   result into the shared collection.

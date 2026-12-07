@@ -1,7 +1,7 @@
 <!-- projects/misebox/misebox-app/app/app.vue -->
 <template>
   <UApp>
-    <NuxtLayout :key="workspaceKey">
+    <NuxtLayout :key="experienceKey">
       <NuxtPage />
     </NuxtLayout>
   </UApp>
@@ -11,15 +11,12 @@
 const session = useAuth()
 if (session) syncKitchenSelection(session)
 
-
 const route = useRouter().currentRoute
 const selection = useKitchenSelection()
-const workspaceKey = computed(() => {
-  const { meta, params } = route.value
-  if (meta.layout !== 'workspace') return
-
-  const uid = session?.user.value?.uid
-  if (route.value.path === '/') return JSON.stringify([uid])
+const experienceKey = computed(() => {
+  const { meta, params, path } = route.value
+  const uid = session?.accountId.value
+  if (meta.layout !== 'workspace' || path === '/') return JSON.stringify([uid])
 
   const id = meta.kitchenFromRoute ? params.id : selection.value?.id
   return JSON.stringify([uid, id])

@@ -1,7 +1,7 @@
 <!-- projects/fireux/fireux-app/app/app.vue -->
 <template>
   <UApp>
-    <NuxtLayout :key="workspaceKey">
+    <NuxtLayout :key="experienceKey">
       <NuxtPage />
     </NuxtLayout>
   </UApp>
@@ -18,13 +18,11 @@ const projectId = computed(() => {
   if (meta.layout === 'workspace' && typeof params.id === 'string') return params.id
 })
 
-watch([projectId, () => session?.ready.value, () => session?.user.value?.uid], ([id, ready, uid]) => {
-  if (id && ready && uid && (selection.value?.id !== id || selection.value.uid !== uid)) {
+watch([projectId, () => session?.accountId.value], ([id, uid]) => {
+  if (id && uid && (selection.value?.id !== id || selection.value.uid !== uid)) {
     selection.value = { id, uid }
   }
 }, { immediate: true, flush: 'sync' })
 
-const workspaceKey = computed(() =>
-  projectId.value ? JSON.stringify([session?.user.value?.uid, projectId.value]) : undefined,
-)
+const experienceKey = computed(() => JSON.stringify([session?.accountId.value, projectId.value]))
 </script>
