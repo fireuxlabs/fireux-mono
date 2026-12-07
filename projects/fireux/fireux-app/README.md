@@ -4,22 +4,21 @@ FireUX is the developer-facing reference App. It uses `fireux-core/layer`
 and Nuxt UI for App, Ecosystem, Auth, User and AppUser. It adds
 `fireux-projects/layer` for the [Project](../../../packages/extensions/fireux-projects/README.md)
 collection, creation and detail. Project ownership belongs to the User.
-The Project routes select the inherited Workspace layout. The layout currently
-shows the shared placeholder. The Project collection and underlying reads
-remain available.
-
-FireUX is platform-first. Its root page selects the named `default` layout
-through page metadata and inherits the layout from Core.
+FireUX is platform-first. The public Landing and individual Project details
+use Core's Default layout. Personal account content lives at `/account`.
+The separate `/workspace` route uses the inherited Workspace placeholder.
 See the [shared page convention](../../../docs/concepts/workspace.md#app-experiences-and-page-structure).
 
 | Route | Composition |
 | --- | --- |
-| `/` | App and Ecosystem identity, account, User profile and App membership |
+| `/` | Public Landing with FireUX App and Ecosystem identity |
+| `/workspace` | Shared Workspace shell |
+| `/account` | Sign-in, User profile and App membership |
 | `/docs/components` | Components entrance |
 | `/docs/components/item` | Universal Item contract and example data |
 | `/projects` | Owned Projects |
-| `/projects/[id]` | Workspace overview with owner-checked Project detail |
-| `/projects/[id]/ecosystems` | Read-only list of Ecosystems explicitly linked to the owned Project |
+| `/projects/[id]` | Project detail with an owner-checked read |
+| `/projects/[id]/ecosystems` | Workspace placeholder during the rebuild |
 
 ## Components
 

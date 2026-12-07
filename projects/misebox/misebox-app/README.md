@@ -6,11 +6,10 @@ experiences. It adds `fireux-kitchens/layer` for [Kitchen](../../../packages/ext
 Users can list and open their authorized Kitchens and create one on a writable
 target. AppUser membership is independent of Kitchen ownership. Misebox is operational-first and is the
 first implementation of the [shared Workspace page convention](../../../docs/concepts/workspace.md#app-experiences-and-page-structure).
-The [home page](app/pages/index.vue) and `/workspace` inherit the
-[shared Workspace layout](../../../packages/extensions/fireux-workspace/README.md).
-They currently display its Hello World checkpoint. Operator onboarding and
-Workspace pages are paused. The account page, Kitchen directory, public Menu
-and Collection routes remain separate.
+The [Workspace entrance](app/pages/workspace.vue) is available at `/workspace`
+and at its native alias `/`. It inherits the shared Workspace shell.
+The Kitchen directory lives at `/kitchens`, and direct Kitchen details use
+Core's Default layout. Personal account content lives at `/account`.
 
 In development, the Kitchen directory can compare the signed-in account’s
 Kitchen documents, the directory API response, and the native model. The raw read

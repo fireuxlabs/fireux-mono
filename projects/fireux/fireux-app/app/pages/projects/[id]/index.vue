@@ -4,7 +4,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'workspace' })
+definePageMeta({ layout: 'default', key: route => route.path })
 
 const route = useRoute()
 const id = typeof route.params.id === 'string' ? route.params.id : undefined

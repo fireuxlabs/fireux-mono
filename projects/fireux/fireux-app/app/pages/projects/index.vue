@@ -2,7 +2,7 @@
   <UContainer class="workspace-collection">
     <UPageHeader title="Projects" />
     <nav aria-label="Account">
-      <UButton to="/" label="Account" color="neutral" variant="outline" />
+      <UButton to="/account" label="Account" color="neutral" variant="outline" />
     </nav>
     <ProjectCollection :creation-enabled="false" :project-to="projectTo" />
   </UContainer>

@@ -19,10 +19,10 @@ declares its named layout through `definePageMeta`. Route hierarchy defines URLs
 and nested content. The App root renders `NuxtLayout` around `NuxtPage`, and the
 selected layout owns the surrounding environment.
 
-Workspace pages render entity components that implement the experience. A route
-directory groups related URLs. The Misebox Kitchen and FireUX Project pages
-select the named layout directly. Their native `workspace` layout entries
-accept only page content. The shared panel displays the acquired entity's name.
+The Workspace entrance has its own route. Entity collection and detail pages
+remain independently addressable, and direct details use Default. FireUX opens
+its public Landing at `/`. Misebox aliases `/` to its `/workspace` page so both
+URLs share one implementation.
 
 ## Dashboard pattern
 

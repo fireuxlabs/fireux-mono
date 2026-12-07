@@ -6,8 +6,10 @@ optional native layer is `fireux-workspace/layer`. Add it beside Core and the
 entity layer in the consuming App's Nuxt configuration.
 
 The native [`workspace` layout](app/layouts/workspace.vue) uses Nuxt UI's
-dashboard group, sidebar and panel. The sidebar shows the App wordmark and
-the panel shows the value from the Workspace composable. In Apps with an
+dashboard group and panel with a shared
+[sidebar component](app/components/Workspace/WorkspaceDashboardSidebar.vue).
+The sidebar shows the App wordmark and the panel shows the value from the
+Workspace composable. In Apps with an
 `/account` page, the sidebar footer links to it and shows the signed-in user's
 avatar and name. Signed-out visitors see the same link with a generic user icon.
 Misebox uses native layout props to connect `useKitchenWorkspace()` to the
