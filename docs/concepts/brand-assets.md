@@ -6,11 +6,10 @@ Role: map, not canon
 
 ## Artwork authority
 
-The App or Ecosystem owns its approved brand assets. An Entity owns its
-media fields and domain authorization. The App can compose those facts
-with the shared [Wordmark](../../packages/core/fireux-core/entities/App/components/Wordmark.vue)
-surface. A visual fallback does not grant write authority or replace the
-canonical artwork.
+The App or Ecosystem owns its approved brand assets. The shared
+[App wordmark](../../packages/core/fireux-core/entities/App/components/Wordmark.vue)
+uses the running App’s local files and its name in `app/app.config.ts`.
+The App record still owns media URLs for App detail and directory views.
 
 Photographs, original logos, generated concepts, and restored client
 assets can have distinct use and attribution constraints. Preserve their

@@ -12,18 +12,14 @@
 </template>
 
 <script setup lang="ts">
-const { fallbackName } = defineProps<{ fallbackName?: string }>()
-const { data: app } = useApp()
+const { app } = useAppConfig() as { app?: { name?: string } }
 const colorMode = useColorMode()
 const failedWordmark = ref<string>()
 
-const name = computed(() => app.value?.name ?? fallbackName ?? 'Home')
+const name = app?.name ?? 'Home'
 const wordmark = computed(() => {
   if (colorMode.unknown) return undefined
-  const media = app.value?.media
-  const light = media?.wordmark_light_url
-  const dark = media?.wordmark_dark_url
-  return colorMode.value === 'dark' ? dark ?? light : light ?? dark
+  return colorMode.value === 'dark' ? '/img/app/wordmark-dark.png' : '/img/app/wordmark-light.png'
 })
 </script>
 

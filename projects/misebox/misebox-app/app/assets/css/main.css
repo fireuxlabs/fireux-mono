@@ -1,6 +1,20 @@
 @import 'tailwindcss';
 @import '@nuxt/ui';
 
+@theme static {
+  --color-theme-50: #f2f4ec;
+  --color-theme-100: #e6e9da;
+  --color-theme-200: #d5dac1;
+  --color-theme-300: #c4cba9;
+  --color-theme-400: #b7c196;
+  --color-theme-500: #abb684;
+  --color-theme-600: #96a074;
+  --color-theme-700: #808863;
+  --color-theme-800: #666d4f;
+  --color-theme-900: #4d523b;
+  --color-theme-950: #3b402d;
+}
+
 .workspace-sidebar-footer {
   display: grid;
   justify-items: start;
