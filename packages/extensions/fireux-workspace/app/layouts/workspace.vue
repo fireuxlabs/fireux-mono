@@ -2,16 +2,10 @@
 <template>
   <UDashboardGroup>
     <WorkspaceDashboardSidebar />
-
-    <UDashboardPanel>
-      <template #body>
-        <main>{{ message }}</main>
-      </template>
-    </UDashboardPanel>
+    <WorkspaceDashboardPanel :use-workspace="props.useWorkspace" />
   </UDashboardGroup>
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{ useWorkspace?: () => string }>()
-const message = (props.useWorkspace ?? useWorkspace)()
+const props = defineProps<{ useWorkspace?: () => void }>()
 </script>
