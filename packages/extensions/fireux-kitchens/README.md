@@ -62,6 +62,8 @@ by [Misebox](../../../projects/misebox/misebox-app/README.md) and the
 [Bären Tenant preview](../../../projects/misebox/baeren-ringgenberg/native/README.md).
 It provides authenticated collection and detail for User-owned Kitchens.
 Kitchen CRUD stays in `useKitchen()`.
+[`useKitchenWorkspace()`](app/Kitchen/composables/useKitchenWorkspace.ts)
+composes the shared Workspace with the authorized Kitchen collection contract.
 Misebox uses the default `runtimeConfig.kitchen` scope of `owned`. A deployment
 with `scope: 'designated'` must set a valid Kitchen document `id` in its private
 runtime config. The server read boundaries restrict collection and detail to
