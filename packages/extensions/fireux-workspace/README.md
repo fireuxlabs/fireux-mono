@@ -14,11 +14,12 @@ avatar and name. It prefers the saved FireUX User avatar and falls back to the
 Firebase provider photo. Signed-out visitors see the same link with a generic
 user icon.
 
-Workspace pages call `useWorkspace()` or their Entity's Workspace composable
-and render the greeting as page content. The layout renders that content in
-the panel through its default slot. `useWorkspace()` composes Core Auth,
-the FireUX User profile, and the current AppUser membership. The Firebase
-identity lives at `auth.user`.
+The panel composes the [navbar](app/components/Workspace/DashboardNavbar.vue)
+above the page content. `useWorkspace()` exposes the account-scoped selection
+alongside Core Auth, the FireUX User profile, and current AppUser membership.
+Pages select from their authorized domain collection. The navbar shows the
+selected name or falls back to **Workspace**. Firebase identity lives at
+`auth.user`.
 
 ## Historical runtime
 

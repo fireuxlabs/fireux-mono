@@ -52,7 +52,8 @@ Menu route. The [Bären native Tenant preview](../../../../../projects/misebox/b
 is the designated-Kitchen comparison when that scope matters.
 
 - `useKitchenWorkspace()` composes the shared Workspace and authorized Kitchen
-  collection. The App owns selection and presentation on the Workspace entrance.
+  collection. The App selects from that collection through the shared Workspace
+  selection and owns presentation on the Workspace entrance.
   `useKitchen({ id })` acquires Kitchen details and owns the lazy Items capability.
   The Menu editor consumes `useMenu()`.
 - KitchenItem exists independently of Menus, Recipes, and Services. Its native

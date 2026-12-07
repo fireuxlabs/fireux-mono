@@ -27,7 +27,7 @@
 </template>
 
 <script setup lang="ts">
-const { auth, kitchen } = useKitchenWorkspace()
+const { auth, kitchen, selectedEntity } = useKitchenWorkspace()
 const firebaseUser = auth?.user
 const { data: kitchens, error: kitchenError } = kitchen
 const kitchenTabs = computed(() => (kitchens.value ?? []).map(entry => ({
@@ -35,13 +35,20 @@ const kitchenTabs = computed(() => (kitchens.value ?? []).map(entry => ({
   label: entry.name,
   value: entry.id,
 })))
-const selectedKitchenId = ref<string>()
+const selectedKitchenId = computed({
+  get: () => selectedEntity.value?.id,
+  set: (id) => selectKitchen(kitchens.value?.find(entry => entry.id === id)),
+})
 
-watch(kitchenTabs, (tabs) => {
-  if (!tabs.some(tab => tab.value === selectedKitchenId.value)) {
-    selectedKitchenId.value = tabs[0]?.value
-  }
+function selectKitchen(entry: NonNullable<typeof kitchens.value>[number] | undefined) {
+  selectedEntity.value = entry && { id: entry.id, name: entry.name }
+}
+
+watch(kitchens, (entries) => {
+  selectKitchen(entries?.find(entry => entry.id === selectedKitchenId.value) ?? entries?.[0])
 }, { immediate: true })
+
+onScopeDispose(() => selectKitchen(undefined))
 
 definePageMeta({
   alias: '/',
