@@ -14,8 +14,8 @@ The App record still owns media URLs for App detail and directory views.
 [Parent-brand attribution](../../packages/core/fireux-core/entities/App/components/Attribution.vue)
 uses `parentBrand` in the consuming App’s `app/app.config.ts`. Declare the
 parent name, home URL, and both hosted wordmark URLs. The browser loads
-artwork directly from the owning brand. Misebox attributes FireUX, and Bären
-Native attributes Misebox.
+artwork directly from the owning brand. Each App chooses where to display
+attribution on public-facing pages, including landing page footers.
 
 Photographs, original logos, generated concepts, and restored client
 assets can have distinct use and attribution constraints. Preserve their

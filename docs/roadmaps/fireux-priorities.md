@@ -23,6 +23,10 @@ outstanding.
 See the [Core implementation](../../packages/core/fireux-core/README.md) and
 [Misebox implementation](../../projects/misebox/misebox-app/README.md).
 
+**Implemented.** Misebox and Bären Native removed parent-brand attribution
+from their Workspace layouts. Bären Native retains it in the landing page
+footer. See [App branding](../concepts/brand-assets.md#artwork-authority).
+
 ## Working sequence
 
 1. **Architecture and organisation — complete in Core.** FireUX identity, the
