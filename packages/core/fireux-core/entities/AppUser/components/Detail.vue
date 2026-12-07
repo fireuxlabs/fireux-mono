@@ -1,5 +1,9 @@
+<!-- packages/core/fireux-core/entities/AppUser/components/Detail.vue -->
 <template>
-  <AppUserDetailCard v-if="data" :membership="data" />
+  <template v-if="data">
+    <AppUserDetailCard :membership="data" />
+    <slot />
+  </template>
   <AppUserCreate
     v-else-if="accountId && canJoin"
     :key="accountId"

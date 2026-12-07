@@ -8,8 +8,9 @@ target. AppUser membership is independent of Kitchen ownership. Misebox is opera
 first implementation of the [shared Workspace page convention](../../../docs/concepts/workspace.md#app-experiences-and-page-structure).
 The [home page](app/pages/index.vue) opens the native `workspace` layout with
 Core's sign-in or User Detail. A saved User profile reveals the App membership
-step. Profile and membership creation use Core's existing forms when the
-target allows writes, with an unavailable state otherwise. Each Kitchen Workspace page renders its
+step. A saved membership reveals the authorized Kitchen list and creation
+availability. The existing forms remain in the Workspace. Opening a Kitchen
+takes the operator to `/workspace`. Each Kitchen Workspace page renders its
 detail or collection directly into the Dashboard panel. Collections use the
 selected Kitchen in `/workspace` and the URL's Kitchen on direct Kitchen
 routes. Items are under Menus.
@@ -23,7 +24,7 @@ Account and Sign out. Signed-out visitors see the Account link.
 
 | Route | Composition |
 | --- | --- |
-| `/` | Workspace entrance with sign-in, User profile and App membership |
+| `/` | Workspace sign-in, User profile, App membership and Kitchen selection |
 | `/account` | App and Ecosystem identity, explicit sign-in, User profile and App membership |
 | `/docs/components` | Development-only component Library |
 | `/docs/components/item` | Shared FireUX Item model, Pill, Card and Detail |
@@ -72,8 +73,7 @@ records the agreed product hierarchy and how it was reconciled with discovery.
 
 ## Menu management and publication
 
-The editor and guest publication routes remain in source. Hosted operation is
-parked until an authorized development target and access policy are approved.
+The editor and guest Menu use the [Digital Menu pilot binding](#digital-menu-pilot).
 
 From **Menus** in the Kitchen Workspace, create a named private draft and
 choose existing KitchenItems. Move or remove placements, and set or clear
@@ -154,5 +154,20 @@ variables unset.
 
 The server verifies Kitchen access and uses the Kitchen-scoped Nitro reader
 for Items. Workspace mutations, profile provisioning, guest publication and
-Order submission remain gated on the hosted reference until the development
-target and its access policy are approved.
+Order submission remain gated on this hosted inspection binding.
+
+### Digital Menu pilot
+
+The isolated binding proposed in [firebase.config.ts](firebase.config.ts) is
+`misebox-78f9c / digital-menu`. The existing `misebox` database remains the
+inspection default. The pilot needs deny-by-default browser Rules, reviewed
+Nitro runtime IAM, and the configured App and Ecosystem identity records.
+Kitchen creation and acquisition use verified ownership on the pilot. The
+inspection database continues to use membership-stamped grants.
+
+On an approved pilot, set `NUXT_FIREBASE_DATABASE_ID` and
+`NUXT_PUBLIC_FIREBASE_CLIENT_DATABASE_ID` to the same approved database and
+explicitly enable `NUXT_FIREBASE_LIVE_READS`. Profile, membership, Kitchen,
+Item and Menu commands also require `NUXT_FIREBASE_PILOT_WRITES`.
+Published Menu reads require `NUXT_FIREBASE_PILOT_PUBLIC_READS` independently.
+Collection and Orders retain their previous restrictions.

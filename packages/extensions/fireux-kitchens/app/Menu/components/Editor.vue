@@ -5,8 +5,9 @@
   <template v-if="menu">
     <UPageHeader :title="menu.name" :description="menu.visible ? 'Published' : 'Private draft'" />
 
-    <UFieldGroup>
+    <UFieldGroup v-if="kitchen?.editingAvailable || publicPath">
       <UButton
+        v-if="kitchen?.editingAvailable"
         :label="menu.visible ? 'Unpublish' : 'Publish'"
         :disabled="saving"
         @click="setPublication(!menu.visible)"
@@ -15,14 +16,14 @@
       <UButton v-if="publicPath" :label="copied ? 'Link copied' : 'Copy link'" color="neutral" variant="outline" @click="copyLink" />
     </UFieldGroup>
 
-    <UForm :state="form" :disabled="saving" @submit="addItem">
+    <UForm v-if="kitchen?.editingAvailable" :state="form" :disabled="saving" @submit="addItem">
       <UFormField label="Kitchen Item" name="itemId">
         <USelect v-model="form.itemId" :items="choices" placeholder="Choose an Item" />
       </UFormField>
       <UButton label="Add to Menu" type="submit" :disabled="!form.itemId" />
     </UForm>
-    <p v-if="catalogue?.truncated">Showing the first 50 KitchenItems.</p>
-    <p v-if="!currency">Set the Kitchen currency in Overview to enter selling prices.</p>
+    <p v-if="kitchen?.editingAvailable && catalogue?.truncated">Showing the first 50 KitchenItems.</p>
+    <p v-if="kitchen?.editingAvailable && !currency">Set the Kitchen currency in Overview to enter selling prices.</p>
     <UAlert v-if="error" color="error" :description="error" />
 
     <UEmpty v-if="!menu.items.length" title="No MenuItems yet" />
@@ -32,12 +33,12 @@
           <h3>{{ item.name }}</h3>
           <p v-if="item.description">{{ item.description }}</p>
           <p>{{ formatPrice(item.price, currency) ?? 'Unpriced' }}</p>
-          <UFieldGroup>
+          <UFieldGroup v-if="kitchen?.editingAvailable">
             <UButton :aria-label="'Move ' + item.name + ' up'" label="Move up" :disabled="saving || index === 0" @click="apply({ action: 'move', itemId: item.item_id, direction: 'up' })" />
             <UButton :aria-label="'Move ' + item.name + ' down'" label="Move down" :disabled="saving || index === menu.items.length - 1" @click="apply({ action: 'move', itemId: item.item_id, direction: 'down' })" />
             <UButton :aria-label="'Remove ' + item.name" label="Remove" color="neutral" :disabled="saving" @click="apply({ action: 'remove', itemId: item.item_id })" />
           </UFieldGroup>
-          <form v-if="currency" @submit.prevent="savePrice(item.item_id, $event)">
+          <form v-if="kitchen?.editingAvailable && currency" @submit.prevent="savePrice(item.item_id, $event)">
             <UFormField :label="`Selling price for ${item.name} (${currency})`">
               <UInput :key="item.price ?? 'unpriced'" :model-value="item.price" name="price" type="number" min="0" step="0.01" :disabled="saving" />
             </UFormField>
@@ -61,7 +62,7 @@ const { data: catalogue } = capabilities.items.collection()
 const form = reactive({ itemId: '' })
 const error = ref('')
 const copied = ref(false)
-const publicPath = computed(() => menu.value?.visible && props.id
+const publicPath = computed(() => kitchen.value?.publicMenuAvailable && menu.value?.visible && props.id
   ? `/menu/${encodeURIComponent(props.id)}/${encodeURIComponent(menu.value.id)}`
   : undefined)
 

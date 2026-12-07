@@ -4,7 +4,7 @@ import { readItemDetail } from '../../../../../kitchen/records/item/read'
 import { requireKitchenReview } from '../../../../../kitchen/review'
 
 export default defineEventHandler(async (event) => {
-  const { reference, misebox } = await requireKitchenReview(event)
+  const { reference, misebox } = await requireKitchenReview(event, 'items')
   const id = requireDocumentId(event, 'Invalid Item ID', 'itemId')
   const detail = await readItemDetail(reference, id, misebox)
   if (!detail) throw createError({ statusCode: 404, statusMessage: 'Item not found' })

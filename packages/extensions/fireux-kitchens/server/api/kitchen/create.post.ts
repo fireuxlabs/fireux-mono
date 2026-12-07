@@ -1,11 +1,11 @@
 import { createError, defineEventHandler, readBody, setResponseHeader, setResponseStatus } from 'h3'
 import { createKitchen } from '../../kitchen/create'
-import { isKitchenDevelopmentWriteTarget } from '../../kitchen/development-write'
+import { isKitchenMenuWriteTarget } from '../../kitchen/digital-menu-access'
 
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
-  if (!isKitchenDevelopmentWriteTarget(event)) {
-    throw createError({ statusCode: 503, statusMessage: 'Kitchen creation requires the Misebox Kitchen development emulator' })
+  if (!isKitchenMenuWriteTarget(event)) {
+    throw createError({ statusCode: 503, statusMessage: 'Kitchen creation is unavailable on this target' })
   }
 
   const { uid, signInProvider } = await requireFirebaseUser(event)

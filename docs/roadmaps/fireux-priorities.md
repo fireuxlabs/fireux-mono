@@ -17,7 +17,11 @@ KitchenItem management, private Menu editing, live Menu publication and
 Collection ordering already exist in source. Hosted writes and guest
 publication remain gated pending an authorized target and policy. Misebox's
 Workspace entrance composes Core sign-in, User profile and App membership.
-The Digital Menu work continues with Kitchen creation and acquisition.
+The Digital Menu slice adds Kitchen creation and acquisition and enables the
+existing editor and public Menu projection on an approved pilot binding.
+Hosted verification awaits the proposed isolated `misebox-78f9c / digital-menu`
+database. The [pilot flags](../../projects/misebox/misebox-app/README.md#digital-menu-pilot)
+default to disabled.
 See the [Core implementation](../../packages/core/fireux-core/README.md) and
 [Misebox implementation](../../projects/misebox/misebox-app/README.md).
 

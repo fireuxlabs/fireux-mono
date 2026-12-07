@@ -10,5 +10,10 @@ const browser = {
   authDomain: 'misebox-78f9c.firebaseapp.com',
 } satisfies FirebaseOptions
 
-export const firebase = { projectId, databaseId, liveReads: false }
+export const firebase = {
+  projectId,
+  databaseId,
+  liveReads: false,
+  pilot: { projectId, databaseId: 'digital-menu', writes: false, publicReads: false },
+}
 export const firebaseClient = { ...browser, databaseId }

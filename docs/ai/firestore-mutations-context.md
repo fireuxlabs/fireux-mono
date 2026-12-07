@@ -46,7 +46,9 @@ Keep actor, resource, operation, and runtime target explicit.
 owns native client and Admin bindings. The
 [server Firebase utility](../../packages/core/fireux-core/server/utils/firebase-admin.ts)
 owns native Admin initialization. The [target policy](../../packages/core/fireux-core/server/utils/firebase-access.ts)
-requires explicitly configured hosted inspection and rejects SDK host overrides. Use the native server trust boundary and its
+requires explicit target configuration and rejects SDK host overrides.
+Pilot reads match the configured named database and browser binding. Writes
+and public projections require separate permissions. Use the native server trust boundary and its
 [verified account resolver](../../packages/core/fireux-core/server/utils/require-firebase-user.ts)
 when adding a native protected command.
 

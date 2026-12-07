@@ -1,57 +1,49 @@
 <!-- projects/misebox/misebox-app/app/Kitchen/components/Workspace/Index.vue -->
 <template>
-  <UPageHeader title="Your kitchen" description="Organise your items, create menus and serve customers." />
-
-  <p v-if="signedIn && (pending || status === 'idle')" role="status">Loading your kitchens…</p>
-  <UAlert v-else-if="signedIn && error" title="Could not load your kitchens." role="alert">
+  <UPageHeader :as="{ title: 'h2' }" title="Your kitchens" />
+  <p v-if="status === 'idle' || pending" role="status">Loading your kitchens…</p>
+  <UAlert v-else-if="error" title="Could not load your kitchens." role="alert">
     <template #actions>
       <UButton label="Try again" @click="() => refresh()" />
     </template>
   </UAlert>
-  <KitchenCollection
-    v-else-if="kitchens?.length"
-    :creation-enabled="false"
-    :open-kitchen="openKitchen"
-  />
-  <section v-if="!kitchens?.length" v-show="!signedIn || status === 'success'" aria-label="Kitchen setup">
-    <UTabs :items="sections" size="xs" variant="link">
-      <template #content="{ item }">
-        <p>{{ item.description }}</p>
+  <template v-else>
+    <UEmpty v-if="!kitchens?.length" title="No kitchens yet" size="sm" variant="naked" />
+    <KitchenCollection :creation-enabled="creationAvailable" :open-kitchen="openKitchen" :show-heading="false" />
+    <p v-if="creationStatus === 'idle' || checkingCreation" role="status">Checking kitchen creation availability…</p>
+    <UAlert v-else-if="creationError" title="Could not check kitchen creation availability." role="alert">
+      <template #actions>
+        <UButton label="Try again" @click="() => refreshCreation()" />
       </template>
-    </UTabs>
-    <KitchenWorkspaceSetup />
-  </section>
+    </UAlert>
+    <p v-else-if="!creationAvailable">Kitchen creation is unavailable here.</p>
+  </template>
 </template>
 
 <script setup lang="ts">
-import KitchenWorkspaceSetup from './Setup.vue'
-
 const session = useAuth()
 const selection = useKitchenSelection()
 const router = useRouter()
 const { data: kitchens, error, pending, refresh, status } = useKitchen()
-const signedIn = computed(() => session?.ready.value && session.user.value)
-const sections = [
-  { label: 'Overview', description: 'Set up your kitchen and see what is ready to use.' },
-  { label: 'Items', description: 'Keep a list of the dishes and products your kitchen makes.' },
-  { label: 'Menus', description: 'Choose what to offer and set the selling prices for each menu.' },
-  { label: 'Services', description: 'Set up how customers order for collection.' },
-  { label: 'Orders', description: 'See incoming collection orders in your workspace.' },
-]
+const {
+  data: creation,
+  error: creationError,
+  pending: checkingCreation,
+  refresh: refreshCreation,
+  status: creationStatus,
+} = useAuthRead('/api/kitchen/creation')
+const creationAvailable = computed(() => creationStatus.value === 'success' && creation.value?.creationAvailable === true)
+const uid = computed(() => session?.ready.value ? session.user.value?.uid : undefined)
 
-watch([signedIn, status, kitchens, selection], ([user, state, available, saved]) => {
-  if (!user || state !== 'success' || !saved || saved.uid !== user.uid) return
-  if (available?.some(kitchen => kitchen.id === saved.id)) {
-    void router.replace('/workspace')
-  } else {
+watch([uid, status, kitchens, selection], ([accountId, state, available, saved]) => {
+  if (accountId && state === 'success' && saved?.uid === accountId && !available?.some(kitchen => kitchen.id === saved.id)) {
     selection.value = null
   }
 }, { immediate: true })
 
 function openKitchen(id: string) {
-  const user = signedIn.value
-  if (!user) return
-  selection.value = { id, uid: user.uid }
+  if (!uid.value || !kitchens.value?.some(kitchen => kitchen.id === id)) return
+  selection.value = { id, uid: uid.value }
   return router.push('/workspace')
 }
 </script>

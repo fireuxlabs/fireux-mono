@@ -1,7 +1,11 @@
 // projects/misebox/misebox-app/app/utils/workspace-navigation.ts
 import type { NavigationMenuItem } from '@nuxt/ui'
 
-export function getWorkspaceNavigation(path: string, base: string, ordersAvailable = false): NavigationMenuItem[] {
+export function getWorkspaceNavigation(
+  path: string,
+  base: string,
+  { servicesAvailable, ordersAvailable }: { servicesAvailable?: boolean; ordersAvailable?: boolean } = {},
+): NavigationMenuItem[] {
   const itemsPath = `${base}/items`
   const itemsActive = path === itemsPath || path.startsWith(`${itemsPath}/`)
 
@@ -13,7 +17,7 @@ export function getWorkspaceNavigation(path: string, base: string, ordersAvailab
       defaultOpen: true,
       children: [{ label: 'Items', to: itemsPath, active: itemsActive }],
     },
-    { label: 'Services', to: `${base}/services` },
+    ...(servicesAvailable ? [{ label: 'Services', to: `${base}/services` }] : []),
     ...(ordersAvailable ? [{ label: 'Orders', to: `${base}/orders` }] : []),
   ]
 }

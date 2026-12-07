@@ -1,15 +1,16 @@
 // packages/extensions/fireux-kitchens/server/kitchen/review.ts
 import type { DocumentReference } from 'firebase-admin/firestore'
 import { createError, setResponseHeader, type H3Event } from 'h3'
+import { isKitchenMenuReadTarget } from './digital-menu-access'
 import { requireKitchenRead } from './require-read'
 import { isMiseboxKitchenInspection } from './misebox-inspection'
 
 const reviewLimit = 50
 
-export async function requireKitchenReview(event: H3Event) {
+export async function requireKitchenReview(event: H3Event, resource: 'items' | 'menus' | 'services') {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
   const misebox = isMiseboxKitchenInspection(event)
-  if (!misebox && !useRuntimeConfig(event).firebase.projectId.startsWith('demo-')) {
+  if (!misebox && (resource === 'services' || !isKitchenMenuReadTarget(event))) {
     throw createError({ statusCode: 503, statusMessage: 'Kitchen review is unavailable for this target' })
   }
   const { kitchen, db } = await requireKitchenRead(event)
