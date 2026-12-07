@@ -73,9 +73,9 @@ exact Project, and `useProject()` owns Collection and creation.
 ## Native Kitchen reference
 
 [Kitchen](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer)
-owns collection, detail, creation and update. Its exact read exposes
-`capabilities.items` for Kitchen-owned Records. The data contract remains with
-`useKitchen()`.
+owns collection and detail reads. Its exact read exposes `capabilities.items`
+for Kitchen-owned Records. The data contract remains with `useKitchen()`.
+Native Kitchen Workspace write actions are paused during the rebuild.
 
 ## Routing and access
 

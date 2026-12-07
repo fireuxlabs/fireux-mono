@@ -14,14 +14,7 @@
       </li>
     </ul>
     <slot name="inspection" :response="data" />
-    <KitchenCreate
-      v-if="creationEnabled && (!openKitchen || kitchens)"
-      :key="user.uid"
-      :create="create"
-      :submitting="creating"
-      @created="openKitchen?.($event)"
-      @vue:before-unmount="cancelCreation"
-    />
+    <UButton v-if="creationEnabled && (!openKitchen || kitchens)" label="Create Kitchen" disabled />
   </section>
   <UButton v-else-if="ready && signInTo" :to="signInTo" label="Sign in" />
 </template>
@@ -38,7 +31,7 @@ withDefaults(defineProps<{
 const session = useAuth()
 const ready = computed(() => session?.ready.value)
 const user = computed(() => ready.value ? session?.user.value : null)
-const { data, create, creating, cancelCreation } = useKitchen()
+const { data } = useKitchen()
 const kitchens = computed(() => data.value?.toSorted((a, b) =>
   a.name.localeCompare(b.name) || a.id.localeCompare(b.id),
 ))

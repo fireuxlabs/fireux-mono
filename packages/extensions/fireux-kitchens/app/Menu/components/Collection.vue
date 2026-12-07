@@ -1,13 +1,6 @@
 <!-- packages/extensions/fireux-kitchens/app/Menu/components/Collection.vue -->
 <template>
-  <UForm v-if="kitchen?.editingAvailable" :state="form" :disabled="creating" @submit="createDraft">
-    <UFormField label="Menu name" name="name" required>
-      <UInput v-model="form.name" maxlength="80" />
-    </UFormField>
-    <UButton label="Create draft" type="submit" :disabled="!form.name.trim()" :loading="creating" />
-  </UForm>
-
-  <UAlert v-if="error" color="error" :description="error" />
+  <UButton v-if="kitchen?.editingAvailable" label="Create draft" disabled />
   <UEmpty v-if="menus && !menus.rows.length" title="No Menus yet" />
   <template v-if="menus">
     <UPageCard
@@ -28,29 +21,12 @@
 <script setup lang="ts">
 const props = defineProps<{ id?: string; basePath: string }>()
 const { data: kitchen } = useKitchen({ id: props.id })
-const { data: menus, create, creating } = useMenu({ kitchenId: props.id })
-const router = useRouter()
-const form = reactive({ name: '' })
-const error = ref('')
+const { data: menus } = useMenu({ kitchenId: props.id })
 
 const formats = { document: 'Document menu', interactive: 'Interactive menu' }
 const statuses = { draft: 'Draft', published: 'Published', archived: 'Archived' }
 
 function menuTo(id: string) {
   return `${props.basePath.replace(/\/$/, '')}/${encodeURIComponent(id)}`
-}
-
-async function createDraft() {
-  if (!form.name.trim() || creating.value) return
-  error.value = ''
-  try {
-    const draft = await create(form.name)
-    if (draft) {
-      form.name = ''
-      await router.push(menuTo(draft.id))
-    }
-  } catch {
-    error.value = 'Could not create the Menu draft.'
-  }
 }
 </script>

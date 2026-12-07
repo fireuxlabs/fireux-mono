@@ -24,12 +24,9 @@ stores an empty description when the operator leaves it blank. Slug, operating
 currency, visibility, operational context and Place reference are optional.
 Authenticated reads project permitted fields and keep operational context and
 ownership out of the directory payload. The historical reader retains its
-existing authorization and identity fallbacks. The Kitchen Detail editor
-submits only the changed name, description, slug, currency or visibility.
-Detail offers editing when its protected response reports availability.
-Saving requires an authorized write target and verified document ownership
-inside the update transaction. A successful save updates the
-acquired Detail record with the fields returned by the server.
+existing authorization and identity fallbacks. Kitchen creation and editing
+are paused in the native UI. The retained server handlers still verify
+document ownership and enforce their existing write conditions.
 
 [Menu](shared/Menu/menu.model.ts) is an entity with Kitchen-scoped storage.
 [KitchenItem](shared/Kitchen/records/Item/item.model.ts) is a Kitchen-owned
@@ -69,14 +66,12 @@ with `scope: 'designated'` must set a valid Kitchen document `id` in its private
 runtime config. The server read boundaries restrict collection and detail to
 that document. Misebox lists owned Kitchens and merges Kitchens available
 through [verified historical grants](server/kitchen/legacy-misebox-kitchens.ts).
-Grants permit read-only access. The native Workspace creates owned Kitchens
-for verified users with a FireUX profile.
+Grants permit read-only access.
 [`useKitchen()`](app/Kitchen/composables/useKitchen.ts) acquires the
-authorized collection and owns its create command. `useKitchen({ id })`
-acquires the exact Kitchen, owns its update command and exposes
+authorized collection. `useKitchen({ id })` acquires the exact Kitchen and exposes
 `capabilities.items`. Its [Items capability](app/Kitchen/records/Item/kitchenItemCapability.ts)
 starts acquisition only when a consuming screen calls `collection()` or
-`detail(itemId)`. The exact Item operation returns the existing update command.
+`detail(itemId)`.
 The native Menu routes render
 [KitchenMenuCollection](app/Menu/components/Collection.vue).
 Use the
@@ -94,8 +89,7 @@ App supplies Detail composition.
 
 The native readers project basic price and currency from `items` and the
 read-only `dishes` fallback. They accept an existing HTTPS image URL without
-embedded credentials and return an empty string for unusable images. Native
-Item creation and editing accept identity fields from the form. The separate
+embedded credentials and return an empty string for unusable images. The separate
 [historical image command](src/runtime/kitchen/server/items/image.ts) owns
 authorized Firebase Storage uploads in the legacy runtime.
 
@@ -103,25 +97,23 @@ authorized Firebase Storage uploads in the legacy runtime.
 [Update](server/kitchen/records/item/update.ts) use the shared
 [owned Kitchen acquisition](server/kitchen/require-read.ts) and check
 [Kitchen ownership](server/kitchen/require-owner.ts) inside their transactions.
-The Items capability exposes creation from `collection()` and updates from
-`detail(itemId)`. Creation requires a name. Workspace identity edits preserve
-recorded prices, currency and choices. The retained handlers validate paired price and currency when supplied directly. The Item capability
-reads through the authorized Nitro routes. On an authorized write, it refreshes
-the active reader and invalidates cached Collection data.
+The Item capability reads through the authorized Nitro routes. Item creation
+and editing are paused in the native UI. The retained handlers validate paired
+price and currency when supplied directly.
 The historical Menu and ordering runtime retains its
 [choice rules](src/runtime/kitchen/utils/item-choices.ts) and its own authoring.
 
 The following sections describe the historical Kitchen module and
 `fireux-kitchens/legacy-layer`, including their data contracts and consumers.
 The historical `/kitchens/create` route now displays a placeholder for
-Place-backed directory contribution. The native Workspace owns Kitchen creation.
+Place-backed directory contribution.
 
 ## Collection service
 
 Kitchen owns the [Collection setup](server/kitchen/records/service/collection.ts)
 in its `offerings` collection. The owner-scoped command validates linked Menus within the same Kitchen. The guest projection only
-exposes names and live Menu links for an enabled Collection. Existing
-Offering inspection remains available. See the
+exposes names and live Menu links for an enabled Collection. Native Collection
+settings remain readable while saving is paused. See the
 [Misebox customer entrance](../../../projects/misebox/misebox-app/README.md#collection-service).
 
 ## App ordering configuration

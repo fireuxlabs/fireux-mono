@@ -2,12 +2,7 @@
 <template>
   <MiseboxItemDetail v-if="item" :item="item">
     <p v-if="recordedPrice !== undefined">Previously recorded price: {{ recordedPrice }}</p>
-    <KitchenItemForm
-      v-if="data?.source === 'items' && kitchen?.editingAvailable"
-      :key="item.id"
-      :item="item"
-      :save-changes="update"
-    />
+    <UButton v-if="data?.source === 'items' && kitchen?.editingAvailable" label="Edit Item" disabled />
   </MiseboxItemDetail>
 </template>
 
@@ -17,7 +12,7 @@ import MiseboxItemDetail from 'fireux-misebox/item/Detail.vue'
 
 const { kitchenId, itemId } = defineProps<{ kitchenId?: string; itemId?: string }>()
 const { data: kitchen, capabilities } = useKitchen({ id: kitchenId })
-const { data, update } = capabilities.items.detail(itemId)
+const { data } = capabilities.items.detail(itemId)
 const item = computed(() => data.value?.item)
 const recordedPrice = computed(() => formatPrice(item.value?.price, item.value?.currency_code))
 </script>

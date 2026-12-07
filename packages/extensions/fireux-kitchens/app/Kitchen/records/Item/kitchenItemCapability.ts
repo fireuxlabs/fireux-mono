@@ -1,14 +1,9 @@
 // packages/extensions/fireux-kitchens/app/Kitchen/records/Item/kitchenItemCapability.ts
-import type { Ref } from 'vue'
-import { useKitchenCommand } from '../../kitchenCommand'
 import type { KitchenItemChanges } from '../../../../shared/Kitchen/records/Item/item.model'
 
 export type KitchenItemIdentityChanges = Pick<KitchenItemChanges, 'name' | 'description' | 'item_kind'>
 
-export function kitchenItemCapability(
-  kitchenId: string | undefined,
-  kitchen: Readonly<Ref<{ id: string; editingAvailable: boolean } | null | undefined>>,
-) {
+export function kitchenItemCapability(kitchenId?: string) {
   const scopedId = isItemRouteId(kitchenId) ? kitchenId : undefined
   const path = `/api/kitchen/${encodeURIComponent(scopedId ?? '')}/items` as const
 
@@ -25,25 +20,7 @@ export function kitchenItemCapability(
       watch: false,
       dedupe: 'defer',
     })
-    const { run, pending: creating } = useKitchenCommand()
-
-    function create(input: KitchenItemIdentityChanges) {
-      if (!input.name || !scopedId || !kitchen.value?.editingAvailable || kitchen.value.id !== scopedId) return
-
-      return run(async (fetch, signal) => {
-        const item = await fetch(`${path}/create`, {
-          method: 'POST', body: input, retry: 0, signal,
-        })
-        if (signal.aborted) return
-        await nuxtApp.runWithContext(async () => {
-          read.clear()
-          await read.refresh({ dedupe: 'cancel', signal })
-        })
-        return signal.aborted ? undefined : item
-      })
-    }
-
-    return { data: read.data, create, creating }
+    return { data: read.data }
   }
 
   function readDetail(itemId?: string) {
@@ -62,22 +39,7 @@ export function kitchenItemCapability(
       watch: false,
       dedupe: 'defer',
     })
-    const { run } = useKitchenCommand()
-
-    function update(changes: KitchenItemIdentityChanges) {
-      if (!scopedId || !scopedItemId || read.data.value?.source !== 'items') return
-
-      return run(async (fetch, signal) => {
-        await fetch(`${itemPath}/update`, { method: 'PATCH', body: changes, signal })
-        if (signal.aborted) return
-        await nuxtApp.runWithContext(async () => {
-          clearNuxtData(`${uid ?? ''}:${path}`)
-          await read.refresh({ dedupe: 'cancel', signal })
-        })
-      })
-    }
-
-    return { data: read.data, update }
+    return { data: read.data }
   }
 
   return { collection: useItemCollection, detail: readDetail }

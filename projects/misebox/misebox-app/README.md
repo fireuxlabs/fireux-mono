@@ -3,8 +3,8 @@
 
 Misebox composes the native FireUX Core App, Ecosystem, Auth, User and AppUser
 experiences. It adds `fireux-kitchens/layer` for [Kitchen](../../../packages/extensions/fireux-kitchens/README.md).
-Users can list and open their authorized Kitchens and create one on a writable
-target. AppUser membership is independent of Kitchen ownership. Misebox is operational-first and is the
+Users can list and open their authorized Kitchens. AppUser membership is
+independent of Kitchen ownership. Misebox is operational-first and is the
 first implementation of the [shared Workspace page convention](../../../docs/concepts/workspace.md#app-experiences-and-page-structure).
 The [Workspace entrance](app/pages/workspace.vue) is available at `/workspace`
 and at its native alias `/`. It inherits the shared Workspace shell.
@@ -27,25 +27,18 @@ records the agreed product hierarchy and how it was reconciled with discovery.
 
 The editor and guest Menu use the [configured Misebox database](#local-firebase-connection).
 
-From **Menus** in the Kitchen Workspace, create a named private draft and
-choose existing KitchenItems. Move or remove placements, and set or clear
-each selling price. Configure the operating currency in Kitchen Overview
-before setting prices. Historical Menu lists remain available for inspection.
-
-Choose **Publish** in the editor, then **Copy link** or **Open public Menu**.
-Guests can open `/menu/<kitchenId>/<menuId>` without signing in. The public
-page shows the saved MenuItem prices with Kitchen currency and refreshes
-every five seconds while visible. Saving an edit updates the same Menu.
-**Unpublish** makes the same link unavailable again when publication is enabled.
+Kitchen and Item creation and editing, Menu draft creation, placement and price
+editing, and publishing or unpublishing are paused in the native Workspace.
+Saved Menus remain available through the existing authorized reads. Guests can
+open published Menus at `/menu/<kitchenId>/<menuId>` without signing in. The
+public page shows saved prices with Kitchen currency and refreshes while visible.
 
 
 ## Collection service
 
-From **Services**, choose one or more published Menus from the current
-Kitchen and enable **Collection**. Save, then open the customer entrance.
-Disabling Collection withdraws its guest link. The entrance only lists
-linked Menus that are still published. Direct published Menu links keep
-working independently.
+**Services** shows saved Collection settings. Changing linked Menus or enabling
+and disabling the entrance is paused. An existing customer entrance still
+lists its linked Menus that are currently published.
 
 Collection means pickup from the Kitchen. Guests choose a linked Menu, add
 priced Items to a basket, and provide a name and phone number. Orders are
@@ -55,14 +48,12 @@ remains gated. Order status changes and online payment remain future work.
 
 ## Item presentation
 
-Both Item entry points use `useKitchenWorkspace(id).capabilities.items`.
-The collection offers Pill and Card views. When Item editing is enabled, the
-same Kitchen-owned form creates and updates canonical Items. Name is required.
-Description and classification are optional.
+Both Item entry points use `useKitchen({ id }).capabilities.items`.
+The collection offers Pill and Card views.
 
 The App composes the shared Misebox Item Detail and presents existing amounts
-as **Previously recorded price** when present, including zero. The form sends
-identity fields only. Culinary fields display as unavailable until supplied
+as **Previously recorded price** when present, including zero. Culinary fields
+display as unavailable until supplied
 by an owning model. Detail and Card display an existing safe HTTPS image,
 with a placeholder when unavailable. Native Item management has no image write
 control.
