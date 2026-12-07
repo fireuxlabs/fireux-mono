@@ -1,4 +1,4 @@
-<!-- projects/misebox/misebox-app/app/components/Workspace/UserMenu.vue -->
+<!-- packages/extensions/fireux-workspace/app/components/Layouts/Workspace/UserMenu.vue -->
 <template>
   <UDropdownMenu v-if="user" :items="items">
     <UButton

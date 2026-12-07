@@ -4,7 +4,6 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'workspace' })
 const route = useRoute()
 const id = useWorkspaceKitchenId(route)
 </script>

@@ -47,9 +47,10 @@ for the shared header, main content and footer. FireUX Workspace owns the native
 for the dashboard group, brand sidebar and content panel. Both use a default
 content slot. Pages own content width and page-specific controls.
 
-Apps choose layouts through Nuxt route metadata. FireUX and Misebox supply
-the Workspace entity, navigation and actions in their local native Workspace
-layouts, using the shared layout for the dashboard structure.
+Apps choose layouts through Nuxt route metadata. The inherited Workspace
+renders navigation, entity switching, the account menu and content states.
+Misebox supplies Kitchen context through layout props. FireUX Platform uses
+a local layout for its Project composition.
 Tenant operator experiences use Workspace. A Tenant's branded public chrome
 belongs in its own `landing` layout. Standalone and Ecosystem Apps use Default
 for standard public pages and may provide specialist layouts when needed.
@@ -104,10 +105,10 @@ Native Bären uses its direct Kitchen URL and the server enforces designation.
 The entity's `useKitchen` or `useProject` reader acquires the record
 through Core's shared protected acquisition. FireUX supplies the route ID
 explicitly to the Project readers. The layout and Detail use
-the same endpoint and share its record. App roots key their Workspace
-layout and page scopes at identity changes, so a new entity binds to a
-fresh endpoint and obsolete scopes can release their reads. The server
-still verifies every request independently.
+the same endpoint and share its record. Misebox scopes Workspace content to
+the account and entity inside the inherited layout. FireUX keys its Project
+layout and page scope at the App root. The server verifies every request
+independently.
 
 The shared Workspace panel uses the acquired entity name for its heading.
 Misebox places the Kitchen switcher above the User menu in its sidebar actions.

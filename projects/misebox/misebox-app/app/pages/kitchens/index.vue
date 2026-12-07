@@ -6,7 +6,7 @@
       </template>
     </UPageHeader>
     <UPageBody>
-      <KitchenCollection :creation-enabled="false" :show-heading="false">
+      <KitchenCollection :key="accountId" :creation-enabled="false" :show-heading="false">
         <template v-if="showInspection" #inspection="{ response }">
           <KitchenJsonInspection :response="response" />
         </template>
@@ -18,5 +18,6 @@
 <script setup lang="ts">
 import KitchenJsonInspection from '../../dev/KitchenJsonInspection.vue'
 
+const accountId = useAuth()?.accountId
 const showInspection = import.meta.dev
 </script>

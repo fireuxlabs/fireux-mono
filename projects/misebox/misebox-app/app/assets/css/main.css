@@ -14,10 +14,3 @@
   --color-theme-900: #4d523b;
   --color-theme-950: #3b402d;
 }
-
-.workspace-sidebar-footer {
-  display: grid;
-  justify-items: start;
-  gap: var(--spacing);
-  inline-size: 100%;
-}

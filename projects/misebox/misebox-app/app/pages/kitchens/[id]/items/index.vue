@@ -6,7 +6,6 @@
 <script setup lang="ts">
 import WorkspaceItemCollection from '~/Kitchen/components/Workspace/ItemCollection.vue'
 
-definePageMeta({ layout: 'workspace', kitchenFromRoute: true })
 const route = useRoute()
 const kitchenId = useWorkspaceKitchenId(route)
 </script>

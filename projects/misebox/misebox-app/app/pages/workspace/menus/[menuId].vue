@@ -4,7 +4,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'workspace', key: route => route.path })
+definePageMeta({ key: route => route.path })
 const route = useRoute()
 const id = useWorkspaceKitchenId(route)
 const menuId = typeof route.params.menuId === 'string' ? route.params.menuId : undefined

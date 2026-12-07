@@ -14,13 +14,11 @@ takes the operator to `/workspace`. Each Kitchen Workspace page renders its
 detail or collection directly into the Dashboard panel. Collections use the
 selected Kitchen in `/workspace` and the URL's Kitchen on direct Kitchen
 routes. Items are under Menus.
-The [App Workspace layout](app/layouts/workspace.vue) uses
-`useKitchenWorkspace(id)` and shares the authorized
-`useKitchen({ id })` record with Kitchen Detail.
-The layout and pages are keyed by account and Kitchen. The Kitchen switcher uses
-the authorized collection for its choices and sits above the User menu in the
-native sidebar footer. The menu uses the existing Auth session and offers
-Account and Sign out. Signed-out visitors see the Account link.
+Misebox inherits the shared Workspace layout. The
+[Workspace route parents](app/pages/workspace.vue) pass
+[Kitchen context](app/composables/useWorkspaceKitchenId.ts) using native layout
+props. The shared layout scopes content to the account and Kitchen, and
+renders the switcher from the authorized Kitchen collection.
 
 
 | Route | Composition |

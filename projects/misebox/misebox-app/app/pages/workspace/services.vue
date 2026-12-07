@@ -4,7 +4,6 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'workspace' })
 const id = useWorkspaceKitchenId()
 const menusPath = useRoute().path.replace(/\/services\/?$/, '/menus')
 </script>

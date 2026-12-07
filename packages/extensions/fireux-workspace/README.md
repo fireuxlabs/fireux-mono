@@ -6,12 +6,11 @@ optional native layer is `fireux-workspace/layer`. Add it beside Core and the
 entity layer in the consuming App's Nuxt configuration.
 
 The native [`workspace` layout](app/layouts/workspace.vue) composes the
-Dashboard group, brand sidebar and [content panel](app/components/Layouts/Workspace/index.vue).
-Pages select `workspace` through Nuxt route metadata and own their content
-width. Apps with domain-specific navigation, entity context or actions can
-supply those in their own `app/layouts/workspace.vue` using the shared layout
-from `fireux-workspace/layouts/workspace.vue`. FireUX Platform and Misebox
-use this composition.
+Dashboard group, sidebar, navigation, entity switcher, account menu and content
+states. Misebox inherits it and supplies entity context and navigation through
+Nuxt layout props on its route parents. Pages own their content. FireUX Platform
+composes its Project-specific experience in its own native layout using
+`fireux-workspace/layouts/workspace.vue`.
 
 ## Approved Workspace direction
 

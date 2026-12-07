@@ -6,6 +6,5 @@
 <script setup lang="ts">
 import IncomingOrders from '~/components/Orders/Incoming.vue'
 
-definePageMeta({ layout: 'workspace' })
 const id = useWorkspaceKitchenId()
 </script>

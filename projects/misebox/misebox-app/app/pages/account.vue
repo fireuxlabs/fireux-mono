@@ -1,5 +1,5 @@
 <template>
-  <UContainer class="workspace-home">
+  <UContainer :key="accountId" class="workspace-home">
     <UPageHeader title="Account" />
     <AppDetail />
     <EcosystemDetail />
@@ -16,6 +16,7 @@
 <script setup lang="ts">
 import { GoogleAuthProvider } from 'firebase/auth'
 
+const accountId = useAuth()?.accountId
 const showLibrary = import.meta.dev
 const googleProvider = new GoogleAuthProvider()
 const { termsUrl, privacyUrl } = useRuntimeConfig().public.profileConsent
