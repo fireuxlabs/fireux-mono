@@ -73,7 +73,7 @@ records the agreed product hierarchy and how it was reconciled with discovery.
 
 ## Menu management and publication
 
-The editor and guest Menu use the [Digital Menu pilot binding](#digital-menu-pilot).
+The editor and guest Menu use the [configured Misebox database](#local-firebase-connection).
 
 From **Menus** in the Kitchen Workspace, create a named private draft and
 choose existing KitchenItems. Move or remove placements, and set or clear
@@ -143,31 +143,13 @@ readable during the transition. Menu visibility should be a boolean. Item
 identity can synchronize to MenuItems, which keep independent selling prices
 and share the Item image reference. The synchronization mechanism remains open.
 
-## Local read-only Misebox
+## Local Firebase connection
 
-[`firebase.config.ts`](firebase.config.ts) supplies the browser registration
-and private Firestore target. Core installs Auth and VueFire once. Run
-`pnpm --filter misebox-app dev` and open [port 3001](http://127.0.0.1:3001).
-For authorized hosted inspection, set `NUXT_FIREBASE_LIVE_READS=true` and use
-local Application Default Credentials. Leave the Firebase emulator host
-variables unset.
+[`firebase.config.ts`](firebase.config.ts) configures the browser registration
+and private Firestore target for `misebox-78f9c / misebox`. Core installs Auth
+and VueFire once. Run `pnpm --filter misebox-app dev` and open
+[port 3001](http://127.0.0.1:3001). Nitro uses Application Default Credentials.
 
-The server verifies Kitchen access and uses the Kitchen-scoped Nitro reader
-for Items. Workspace mutations, profile provisioning, guest publication and
-Order submission remain gated on this hosted inspection binding.
-
-### Digital Menu pilot
-
-The isolated binding proposed in [firebase.config.ts](firebase.config.ts) is
-`misebox-78f9c / digital-menu`. The existing `misebox` database remains the
-inspection default. The pilot needs deny-by-default browser Rules, reviewed
-Nitro runtime IAM, and the configured App and Ecosystem identity records.
-Kitchen creation and acquisition use verified ownership on the pilot. The
-inspection database continues to use membership-stamped grants.
-
-On an approved pilot, set `NUXT_FIREBASE_DATABASE_ID` and
-`NUXT_PUBLIC_FIREBASE_CLIENT_DATABASE_ID` to the same approved database and
-explicitly enable `NUXT_FIREBASE_LIVE_READS`. Profile, membership, Kitchen,
-Item and Menu commands also require `NUXT_FIREBASE_PILOT_WRITES`.
-Published Menu reads require `NUXT_FIREBASE_PILOT_PUBLIC_READS` independently.
-Collection and Orders retain their previous restrictions.
+The Workspace reads owned Kitchens and retains read access through valid
+historical grants. Kitchen management requires ownership. Guest Menu and
+Collection paths use the existing publication and Service eligibility checks.

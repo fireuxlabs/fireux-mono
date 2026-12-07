@@ -1,29 +1,27 @@
 // packages/extensions/fireux-kitchens/server/kitchen/review.ts
 import type { DocumentReference } from 'firebase-admin/firestore'
 import { createError, setResponseHeader, type H3Event } from 'h3'
-import { isKitchenMenuReadTarget } from './digital-menu-access'
+import { hasMiseboxKitchenWorkspace } from './read-scope'
 import { requireKitchenRead } from './require-read'
-import { isMiseboxKitchenInspection } from './misebox-inspection'
 
 const reviewLimit = 50
 
-export async function requireKitchenReview(event: H3Event, resource: 'items' | 'menus' | 'services') {
+export async function requireKitchenReview(event: H3Event) {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
-  const misebox = isMiseboxKitchenInspection(event)
-  if (!misebox && (resource === 'services' || !isKitchenMenuReadTarget(event))) {
-    throw createError({ statusCode: 503, statusMessage: 'Kitchen review is unavailable for this target' })
+  if (!hasMiseboxKitchenWorkspace(event)) {
+    throw createError({ statusCode: 503, statusMessage: 'Kitchen review is unavailable for this App' })
   }
   const { kitchen, db } = await requireKitchenRead(event)
-  return { reference: db.collection('kitchens').doc(kitchen.id), misebox }
+  return db.collection('kitchens').doc(kitchen.id)
 }
 
 function reviewRows<T, R>(records: T[], project: (record: T) => R) {
   return { rows: records.slice(0, reviewLimit).map(project), truncated: records.length > reviewLimit }
 }
 
-export async function readKitchenServices(reference: DocumentReference, misebox: boolean) {
+export async function readKitchenServices(reference: DocumentReference) {
   const offerings = await reference.collection('offerings').limit(reviewLimit + 1).get()
-  if (!misebox || !offerings.empty) {
+  if (!offerings.empty) {
     return { ...reviewRows(offerings.docs, snapshot => toService(snapshot.id, snapshot.data())), label: null, source: 'offerings' as const }
   }
 

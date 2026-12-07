@@ -80,16 +80,16 @@ AppUser membership stays independent of Kitchen ownership.
 
 Trusted commands validate account and exact resource access independently of
 browser state. Native Kitchen management uses the owner-scoped
-[development write gate](../../../../extensions/fireux-kitchens/server/kitchen/development-write.ts).
-The original Misebox account inspection is read-only and has its own
-[access reader](../../../../extensions/fireux-kitchens/server/kitchen/misebox-inspection.ts).
+[Kitchen reader](../../../../extensions/fireux-kitchens/server/kitchen/require-read.ts).
+[Historical grants](../../../../extensions/fireux-kitchens/server/kitchen/legacy-misebox-kitchens.ts)
+continue to allow read-only access.
 Keep private procurement terms, operator data, and protected Kitchen fields
 out of guest projections.
 
 Use the [Firestore authority context](../../../../../docs/ai/firestore-mutations-context.md)
 for changes involving writes or Rules. The ecosystem's
 [infrastructure notes](../infrastructure.md) own verified binding metadata.
-The [App read-only instructions](../../../../../projects/misebox/misebox-app/README.md#local-read-only-misebox)
+The [App connection instructions](../../../../../projects/misebox/misebox-app/README.md#local-firebase-connection)
 own startup and verification configuration. Live access and releases require separate
 authority.
 

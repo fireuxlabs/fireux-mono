@@ -2,7 +2,6 @@
 import { getAuth } from 'firebase-admin/auth'
 import { createError, getHeader, type H3Event } from 'h3'
 import { getFirebaseAdminApp } from './firebase-admin'
-import { requireFirebaseTarget } from './firebase-access'
 import { isFirestoreDocumentId } from './firestore-document-id'
 
 export async function requireFirebaseUser(event: H3Event) {
@@ -11,8 +10,7 @@ export async function requireFirebaseUser(event: H3Event) {
     throw createError({ statusCode: 401, statusMessage: 'Sign-in required' })
   }
 
-  const { projectId } = requireFirebaseTarget(event)
-  const app = getFirebaseAdminApp(projectId)
+  const app = getFirebaseAdminApp(event)
 
   const identity = await getAuth(app).verifyIdToken(token, true).catch((error: unknown) => {
     const code = (error as { code?: string } | null)?.code

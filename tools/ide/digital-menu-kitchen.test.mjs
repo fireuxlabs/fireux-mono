@@ -2,14 +2,13 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { isFirestoreDocumentId } from '../../packages/core/fireux-core/server/utils/firestore-document-id.ts'
-import { requireDocumentId } from '../../packages/core/fireux-core/server/utils/require-document-id.ts'
 import kitchenDetail from '../../packages/extensions/fireux-kitchens/server/api/kitchen/[id]/detail.get.ts'
 import managedMenu from '../../packages/extensions/fireux-kitchens/server/api/kitchen/[id]/menus/[menuId].get.ts'
 import kitchens from '../../packages/extensions/fireux-kitchens/server/api/kitchen/collection.get.ts'
 import creation from '../../packages/extensions/fireux-kitchens/server/api/kitchen/creation.get.ts'
 import publicMenu from '../../packages/extensions/fireux-kitchens/server/api/public-menu/[id]/[menuId].get.ts'
 import { createKitchen } from '../../packages/extensions/fireux-kitchens/server/kitchen/create.ts'
-import { isKitchenMenuWriteTarget, requireKitchenMenuWrite } from '../../packages/extensions/fireux-kitchens/server/kitchen/digital-menu-access.ts'
+import { requireOwnedKitchen } from '../../packages/extensions/fireux-kitchens/server/kitchen/require-read.ts'
 import { requireKitchenReview } from '../../packages/extensions/fireux-kitchens/server/kitchen/review.ts'
 import { createItem } from '../../packages/extensions/fireux-kitchens/server/kitchen/records/item/create.ts'
 import { changeManagedMenu, createMenuDraft } from '../../packages/extensions/fireux-kitchens/server/menu/manage.ts'
@@ -17,14 +16,9 @@ import { changeManagedMenu, createMenuDraft } from '../../packages/extensions/fi
 // Nitro's runtime auto-imports are supplied by each test event. The SDK is in-memory.
 Object.assign(globalThis, {
   isFirestoreDocumentId,
-  requireDocumentId,
   useRuntimeConfig: event => event.config,
   useFirestoreServer: event => event.db,
   requireFirebaseUser: async event => event.actor,
-  firebaseWritesAllowed: false,
-  isFirebasePilotReadTarget: event => event.policy.read,
-  isFirebasePilotWriteTarget: event => event.policy.write,
-  isFirebasePilotPublicReadTarget: event => event.policy.browse,
 })
 
 function firestore(documents) {
@@ -75,18 +69,17 @@ function event(db, overrides = {}) {
     db,
     actor: { uid: 'owner', signInProvider: 'google.com' },
     config: {
-      firebase: { projectId: 'misebox-78f9c', databaseId: 'digital-menu' },
+      firebase: { projectId: 'misebox-78f9c', databaseId: 'misebox' },
       public: { fireux: { appId: 'misebox-app' } },
       kitchen: { scope: 'owned', id: '' },
     },
     context: { params: { id: 'new-kitchen', menuId: 'lunch' } },
     node: { res: { setHeader() {} } },
-    policy: { read: true, write: true, browse: false },
     ...overrides,
   }
 }
 
-test('a newly created pilot Kitchen reads back for its owner without a legacy grant', async () => {
+test('a newly created Kitchen reads back for its owner without a legacy grant', async () => {
   const documents = { 'users/owner': { handle: 'owner' } }
   const db = firestore(documents)
   const active = event(db)
@@ -95,15 +88,15 @@ test('a newly created pilot Kitchen reads back for its owner without a legacy gr
   assert.equal(documents['kitchens/new-kitchen'].owner_id, 'owner')
   assert.deepEqual(await kitchens(active), [created])
   assert.deepEqual(await kitchenDetail(active), {
-    ...created, editingAvailable: true, menuAvailable: true, publicMenuAvailable: false,
-    servicesAvailable: false, ordersAvailable: false,
+    ...created, editingAvailable: true, menuAvailable: true, publicMenuAvailable: true,
+    servicesAvailable: true, ordersAvailable: true,
   })
   assert.deepEqual(await creation(active), { creationAvailable: true })
 
   active.actor = { uid: 'someone-else', signInProvider: 'google.com' }
   assert.deepEqual(await kitchens(active), [])
   await assert.rejects(kitchenDetail(active), { statusCode: 404 })
-  await assert.rejects(requireKitchenMenuWrite(active), { statusCode: 404 })
+  await assert.rejects(requireOwnedKitchen(active), { statusCode: 404 })
   await assert.rejects(createKitchen(db, 'someone-else', { name: 'Other' }), { statusCode: 403 })
   active.actor = { uid: 'owner', signInProvider: 'anonymous' }
   assert.deepEqual(await creation(active), { creationAvailable: false })
@@ -120,11 +113,8 @@ test('legacy grant and designated Kitchen scopes retain their restrictions', asy
   }
   const db = firestore(documents)
   const active = event(db)
-  active.config.firebase.databaseId = 'misebox'
-  assert.equal(isKitchenMenuWriteTarget(active), false)
-  assert.deepEqual(await creation(active), { creationAvailable: false })
-  assert.deepEqual((await kitchens(active)).map(kitchen => kitchen.id), ['old-kitchen'])
-  await assert.rejects(kitchenDetail(active), { statusCode: 404 })
+  assert.deepEqual((await kitchens(active)).map(kitchen => kitchen.id), ['new-kitchen', 'old-kitchen'])
+  assert.equal((await kitchenDetail(active)).name, 'No legacy grant')
   active.context.params.id = 'old-kitchen'
   assert.deepEqual(await kitchenDetail(active), {
     id: 'old-kitchen',
@@ -136,7 +126,8 @@ test('legacy grant and designated Kitchen scopes retain their restrictions', asy
     servicesAvailable: true,
     ordersAvailable: false,
   })
-  assert.equal((await requireKitchenReview(active, 'items')).misebox, true)
+  assert.equal((await requireKitchenReview(active)).id, 'old-kitchen')
+  await assert.rejects(requireOwnedKitchen(active), { statusCode: 404 })
   documents['apps/misebox-app/users/owner'].created.at = { seconds: 2, nanoseconds: 0 }
   await assert.rejects(kitchenDetail(active), { statusCode: 404 })
 
@@ -144,35 +135,23 @@ test('legacy grant and designated Kitchen scopes retain their restrictions', asy
   designated.config.public.fireux.appId = 'baeren-ringgenberg'
   designated.config.kitchen = { scope: 'designated', id: 'old-kitchen' }
   await assert.rejects(kitchenDetail(designated), { statusCode: 404 })
-  await assert.rejects(requireKitchenReview(designated, 'menus'), { statusCode: 503 })
-  assert.equal(isKitchenMenuWriteTarget(designated), false)
+  await assert.rejects(requireKitchenReview(designated), { statusCode: 503 })
 })
 
-test('pilot managed and published menu reads have separate availability from writes', async () => {
-  const documents = {
-    'kitchens/new-kitchen': { owner_id: 'owner', name: 'New Kitchen', currency: 'CHF' },
-    'kitchens/new-kitchen/menus/lunch': { name: 'Lunch', description: '', status: 'draft', visible: false, items: [] },
-  }
-  const db = firestore(documents)
-  const active = event(db, { policy: { read: true, write: false, browse: true } })
-  assert.equal((await managedMenu(active)).name, 'Lunch')
-  assert.equal((await requireKitchenReview(active, 'menus')).reference.id, 'new-kitchen')
-  await assert.rejects(requireKitchenReview(active, 'services'), { statusCode: 503 })
-  await assert.rejects(requireKitchenMenuWrite(active), { statusCode: 503 })
-  assert.deepEqual(await creation(active), { creationAvailable: false })
-  active.actor = undefined
-  await assert.rejects(publicMenu(active), { statusCode: 404 })
-  documents['kitchens/new-kitchen/menus/lunch'].status = 'published'
-  documents['kitchens/new-kitchen/menus/lunch'].visible = true
-  assert.equal((await publicMenu(active)).currency, 'CHF')
-  active.policy.browse = false
-  await assert.rejects(publicMenu(active), { statusCode: 404 })
+test('encoded nested paths cannot select a Kitchen or Menu document', async () => {
+  const db = firestore({ 'kitchens/new-kitchen': { owner_id: 'owner', name: 'New Kitchen' } })
+  const active = event(db)
+  active.context.params.menuId = 'lunch%2Fother%2Fmenu'
+  await assert.rejects(managedMenu(active), { statusCode: 400 })
+  await assert.rejects(publicMenu(active), { statusCode: 400 })
+  active.context.params.id = 'new-kitchen%2Fother%2Fkitchen'
+  await assert.rejects(kitchenDetail(active), { statusCode: 400 })
 })
 
 test('an operator can assemble, price and publish a Menu that a guest can read', async () => {
   const db = firestore({ 'kitchens/new-kitchen': { owner_id: 'owner', name: 'New Kitchen', currency: 'CHF' } })
-  const active = event(db, { policy: { read: true, write: true, browse: true } })
-  const { reference, uid } = await requireKitchenMenuWrite(active)
+  const active = event(db)
+  const { reference, uid } = await requireOwnedKitchen(active)
   const item = await createItem(reference, uid, { name: 'Soup' })
   const { id } = await createMenuDraft(reference, uid, { name: 'Lunch' })
   active.context.params.menuId = id

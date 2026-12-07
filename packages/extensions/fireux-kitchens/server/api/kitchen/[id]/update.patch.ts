@@ -1,8 +1,8 @@
 import { defineEventHandler, readBody } from 'h3'
-import { requireKitchenMenuWrite } from '../../../kitchen/digital-menu-access'
+import { requireOwnedKitchen } from '../../../kitchen/require-read'
 import { updateKitchen } from '../../../kitchen/update'
 
 export default defineEventHandler(async (event) => {
-  const { reference, uid } = await requireKitchenMenuWrite(event)
+  const { reference, uid } = await requireOwnedKitchen(event)
   return updateKitchen(reference.firestore, uid, reference.id, await readBody(event))
 })

@@ -8,9 +8,9 @@ function toItem(snapshot: DocumentSnapshot, kitchenCurrency?: unknown) {
   return projectItem(snapshot.id, snapshot.data() ?? {}, kitchenCurrency)
 }
 
-export async function readItemCollection(reference: DocumentReference, misebox: boolean) {
+export async function readItemCollection(reference: DocumentReference) {
   const items = await reference.collection('items').limit(limit + 1).get()
-  if (misebox && items.empty) return readLegacyDishCollection(reference)
+  if (items.empty) return readLegacyDishCollection(reference)
   return {
     rows: items.docs.slice(0, limit).map(snapshot => toItem(snapshot)),
     truncated: items.size > limit,
@@ -18,11 +18,11 @@ export async function readItemCollection(reference: DocumentReference, misebox: 
   }
 }
 
-export async function readItemDetail(reference: DocumentReference, id: string, misebox: boolean) {
+export async function readItemDetail(reference: DocumentReference, id: string) {
   const items = reference.collection('items')
   const item = await items.doc(id).get()
   if (item.exists) return { item: toItem(item), source: 'items' as const }
-  if (!misebox || !(await items.limit(1).get()).empty) return null
+  if (!(await items.limit(1).get()).empty) return null
   return readLegacyDishDetail(reference, id)
 }
 

@@ -1,7 +1,7 @@
 // packages/extensions/fireux-kitchens/server/api/kitchen/collection.get.ts
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
 import { readKitchenCollection, readKitchenDetail } from '../../kitchen/read'
-import { readMiseboxKitchenIds, readMiseboxKitchens } from '../../kitchen/misebox-inspection'
+import { readLegacyMiseboxKitchenIds, readLegacyMiseboxKitchens } from '../../kitchen/legacy-misebox-kitchens'
 import { getDesignatedKitchenId } from '../../kitchen/read-scope'
 
 export default defineEventHandler(async (event) => {
@@ -13,14 +13,18 @@ export default defineEventHandler(async (event) => {
   }
 
   const designatedId = getDesignatedKitchenId(event)
-  const kitchenIds = await readMiseboxKitchenIds(event, db, uid)
-  if (kitchenIds !== null) {
-    const ids = designatedId === null ? kitchenIds : kitchenIds.filter(id => id === designatedId)
-    return readMiseboxKitchens(db, ids)
+  if (designatedId !== null) {
+    const kitchen = await readKitchenDetail(db, uid, designatedId)
+    if (kitchen) return [kitchen]
+    const grantedIds = await readLegacyMiseboxKitchenIds(event, db, uid)
+    return grantedIds.includes(designatedId) ? readLegacyMiseboxKitchens(db, [designatedId]) : []
   }
 
-  if (designatedId === null) return readKitchenCollection(db, uid)
-
-  const kitchen = await readKitchenDetail(db, uid, designatedId)
-  return kitchen ? [kitchen] : []
+  const [owned, grantedIds] = await Promise.all([
+    readKitchenCollection(db, uid),
+    readLegacyMiseboxKitchenIds(event, db, uid),
+  ])
+  const ownedIds = new Set(owned.map(kitchen => kitchen.id))
+  const granted = await readLegacyMiseboxKitchens(db, grantedIds.filter(id => !ownedIds.has(id)))
+  return [...owned, ...granted]
 })

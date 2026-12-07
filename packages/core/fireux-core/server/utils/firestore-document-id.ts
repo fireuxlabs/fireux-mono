@@ -1,3 +1,4 @@
+// packages/core/fireux-core/server/utils/firestore-document-id.ts
 export function isFirestoreDocumentId(value: unknown): boolean {
   const segment = typeof value === 'string' ? value.trim() : ''
   return (

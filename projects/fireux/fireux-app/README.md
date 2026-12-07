@@ -36,12 +36,10 @@ through its default slot.
 
 Run `pnpm dev:fireux` and open [port 3000](http://127.0.0.1:3000).
 [`firebase.config.ts`](firebase.config.ts) declares the FireUX browser
-registration and private Firestore target. For authorized hosted inspection,
-set `NUXT_FIREBASE_LIVE_READS=true` and use local Application Default
-Credentials. Leave the Firebase emulator host variables unset. Native
-Nuxt environment overrides apply to the configured deployment settings.
+registration and private Firestore target. Nitro uses local Application Default
+Credentials. Native Nuxt environment overrides apply to deployment settings.
 
-User and Project provisioning remain gated. Profile consent URLs can be set
+Profile consent URLs can be set
 with `NUXT_PUBLIC_PROFILE_CONSENT_TERMS_URL` and
 `NUXT_PUBLIC_PROFILE_CONSENT_PRIVACY_URL` when provisioning is authorized.
 

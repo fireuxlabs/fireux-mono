@@ -3,6 +3,6 @@ import { requireKitchenReview } from '../../../kitchen/review'
 import { readKitchenMenus } from '../../../menu/read'
 
 export default defineEventHandler(async (event) => {
-  const { reference } = await requireKitchenReview(event, 'menus')
+  const reference = await requireKitchenReview(event)
   return readKitchenMenus(reference.collection('menus'))
 })

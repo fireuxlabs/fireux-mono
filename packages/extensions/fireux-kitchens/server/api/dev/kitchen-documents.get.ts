@@ -1,11 +1,12 @@
 import { DocumentReference } from 'firebase-admin/firestore'
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
-import { isMiseboxKitchenInspection, readMiseboxKitchenIds } from '../../kitchen/misebox-inspection'
+import { readLegacyMiseboxKitchenIds } from '../../kitchen/legacy-misebox-kitchens'
 import { getDesignatedKitchenId } from '../../kitchen/read-scope'
 
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
-  if (!import.meta.dev || !isMiseboxKitchenInspection(event)) {
+  const firebase = useRuntimeConfig(event).firebase
+  if (!import.meta.dev || firebase?.projectId !== 'misebox-78f9c' || firebase.databaseId !== 'misebox') {
     throw createError({ statusCode: 404 })
   }
 
@@ -16,7 +17,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const designatedId = getDesignatedKitchenId(event)
-  const grantedIds = await readMiseboxKitchenIds(event, db, uid) ?? []
+  const grantedIds = await readLegacyMiseboxKitchenIds(event, db, uid)
   const ids = designatedId === null ? grantedIds : grantedIds.filter(id => id === designatedId)
   const snapshots = ids.length ? await db.getAll(...ids.map(id => db.collection('kitchens').doc(id))) : []
   const documents = snapshots.flatMap((snapshot) => {

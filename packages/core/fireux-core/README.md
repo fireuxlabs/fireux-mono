@@ -66,8 +66,8 @@ Admin SDK instance for the private configured target. Protected routes verify
 the caller with [`requireFirebaseUser(event)`](server/utils/require-firebase-user.ts)
 and enforce domain permissions separately. The SDKs own CRUD and
 transactions. The owning Entity defines paths, validation and access policy.
-No write target is authorized. The isolated SDK proof fixture owns its local
-configuration and does not participate in Core access.
+The consuming App declares the project and database. The Admin SDK uses
+Application Default Credentials.
 
 ## Directory ownership
 
@@ -143,8 +143,7 @@ permitted public links and media.
 `AppDetail` handles acquisition states and renders the prop-driven
 `AppDetailCard`. `AppWordmark` renders branding. The existing `AppCollection`
 component presents **Other apps in this ecosystem** and excludes the running
-App in that view. The [Nitro routes](server/api/app/) enforce the current
-Firebase target gate.
+App in that view. The [Nitro routes](server/api/app/) use the configured Firebase target.
 App writes require an agreed operator experience and authority.
 
 ### Ecosystem Entity
@@ -191,7 +190,7 @@ private consent together.
 
 [UserDetail](entities/User/components/Detail.vue) shows
 [UserCreate](entities/User/components/Create.vue) after confirmed absence, when
-the development provisioning target permits creation and the App supplies
+the signed-in account can create a profile and the App supplies
 the Terms and Privacy URLs. The form owns its inputs, displays consent, and
 reports validation and request feedback.
 
@@ -200,7 +199,7 @@ explicit joining for the signed-in account and configured App. It cancels
 pending joins on account or view changes and reconciles the matching result
 into the shared client-only read. [AppUserDetail](entities/AppUser/components/Detail.vue)
 offers [AppUserCreate](entities/AppUser/components/Create.vue) after confirmed
-absence when the development target permits joining. The command supplies
+absence for an eligible signed-in account. The command supplies
 no role or subscription. The [join transaction](entities/AppUser/server/create.ts)
 requires a User profile before creating a new membership with role `user`
 and subscription `free`. Rejoining returns the existing membership.
@@ -232,7 +231,6 @@ scoped App. `/api/ecosystem/detail` uses the configured Ecosystem.
 `/api/user/detail` and `/api/user/create` resolve the verified caller.
 `/api/app-user/detail` and `/api/app-user/create` use that caller and the
 trusted configured App. Use GET for reads and POST for creation.
-User creation and AppUser self-join remain unavailable until a write target
-and policy are approved.
+User creation and AppUser self-join require a verified non-anonymous account.
 
 [Development checkpoint](../../../docs/handoffs/2026-11-26-native-core-checkpoint.md)

@@ -13,15 +13,13 @@ named-database reads are verified. An existing account signed in, loaded its
 User profile and App membership, and cleared both on sign-out. Hosted switching
 between two existing accounts remains unverified.
 
-KitchenItem management, private Menu editing, live Menu publication and
-Collection ordering already exist in source. Hosted writes and guest
-publication remain gated pending an authorized target and policy. Misebox's
-Workspace entrance composes Core sign-in, User profile and App membership.
-The Digital Menu slice adds Kitchen creation and acquisition and enables the
-existing editor and public Menu projection on an approved pilot binding.
-Hosted verification awaits the proposed isolated `misebox-78f9c / digital-menu`
-database. The [pilot flags](../../projects/misebox/misebox-app/README.md#digital-menu-pilot)
-default to disabled.
+Misebox's Workspace entrance composes sign-in, profiles and membership.
+The Digital Menu path uses the existing `misebox-78f9c / misebox` binding.
+Core acquires that database directly. Kitchen management uses ownership
+and existing read-only grants still resolve historical Kitchens. The built
+Misebox server returned `200` for hosted App and Ecosystem reads and `401` for
+signed-out User and Kitchen requests. Hosted write verification remains
+outstanding.
 See the [Core implementation](../../packages/core/fireux-core/README.md) and
 [Misebox implementation](../../projects/misebox/misebox-app/README.md).
 
@@ -64,9 +62,9 @@ See the [Core implementation](../../packages/core/fireux-core/README.md) and
 | Local verification | Misebox and FireUX Platform builds passed. Both Apps and Bären type-checked with identical Core component names and paths. All package exports resolved. Prior target-policy and loopback evidence remains recorded. |
 | Hosted verification | On `misebox-78f9c / misebox`, Nitro and the Firebase JavaScript SDK read the configured App and Ecosystem. In Firefox Developer Edition, Google sign-in worked, both protected account reads returned `200`, and sign-out cleared both sections. One profile read initially returned `503` during server token verification and succeeded on repeat. Signed-out protected routes returned `401`. Switching accounts still requires a second existing account. |
 
-Core owns connectivity. The App supplies deployment settings. Preserve
-current access restrictions and keep deployment policy separate from domain
-authorization. Hosted writes require an authorized exact target.
+Core owns connectivity. The App configures the target. Domain operations
+check permissions independently. Live verification requires authority for
+the exact target.
 
 ## Definition of done
 
@@ -77,8 +75,8 @@ completion and acceptance.
 
 ## Release and verification gates
 
-- **Hosted Firebase verification.** Establish an authorized development
-  target before hosted write verification. Reverify User privacy, browser
+- **Hosted Firebase verification.** Confirm authorized writes on
+  the configured target before hosted verification. Reverify User privacy, browser
   access and named-database portal SSR. Review the Admin named-database SDK
   release status before using it in production.
 - **Production Rules and IAM.** Verify the exact target, shared named-database

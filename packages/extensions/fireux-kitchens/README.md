@@ -67,13 +67,10 @@ Misebox activates its account-scoped persistence at the App root for
 Misebox uses the default `runtimeConfig.kitchen` scope of `owned`. A deployment
 with `scope: 'designated'` must set a valid Kitchen document `id` in its private
 runtime config. The server read boundaries restrict collection and detail to
-that document. Native readers require ownership. The original Misebox target
-requires a verified Kitchen association for the current App membership.
-Invalid scope configurations fail closed. The native create endpoint is
-unavailable pending an authorized write target. Local read-only Misebox inspection
-uses the existing account-scoped Kitchen IDs and the same authorization for
-Overview, Items, Menus and Services. The historical binding is isolated in
-[the Misebox inspection reader](server/kitchen/misebox-inspection.ts).
+that document. Misebox lists owned Kitchens and merges Kitchens available
+through [verified historical grants](server/kitchen/legacy-misebox-kitchens.ts).
+Grants permit read-only access. The native Workspace creates owned Kitchens
+for verified users with a FireUX profile.
 [`useKitchen()`](app/Kitchen/composables/useKitchen.ts) acquires the
 authorized collection and owns its create command. `useKitchen({ id })`
 acquires the exact Kitchen, owns its update command and exposes
@@ -104,8 +101,8 @@ Item creation and editing accept identity fields from the form. The separate
 authorized Firebase Storage uploads in the legacy runtime.
 
 [Create](server/kitchen/records/item/create.ts) and
-[Update](server/kitchen/records/item/update.ts) use the shared Kitchen
-[development write gate](server/kitchen/development-write.ts) and check
+[Update](server/kitchen/records/item/update.ts) use the shared
+[owned Kitchen acquisition](server/kitchen/require-read.ts) and check
 [Kitchen ownership](server/kitchen/require-owner.ts) inside their transactions.
 The Items capability exposes creation from `collection()` and updates from
 `detail(itemId)`. Creation requires a name. Workspace identity edits preserve
@@ -118,8 +115,7 @@ The historical Menu and ordering runtime retains its
 The following sections describe the historical Kitchen module and
 `fireux-kitchens/legacy-layer`, including their data contracts and consumers.
 The historical `/kitchens/create` route now displays a placeholder for
-Place-backed directory contribution. The native Workspace owns Kitchen creation. Its hosted Misebox reference
-keeps creation unavailable pending an authorized development target.
+Place-backed directory contribution. The native Workspace owns Kitchen creation.
 
 ## Collection service
 

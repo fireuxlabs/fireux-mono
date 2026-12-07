@@ -2,16 +2,8 @@ import type { Firestore } from 'firebase-admin/firestore'
 import type { H3Event } from 'h3'
 import { projectKitchenFields } from './read'
 
-/** Compatibility with the existing Misebox records in its original database. */
-export function isMiseboxKitchenInspection(event: H3Event) {
-  const config = useRuntimeConfig(event)
-  return config.firebase.projectId === 'misebox-78f9c' &&
-    config.firebase.databaseId === 'misebox' &&
-    config.public.fireux.appId === 'misebox-app'
-}
-
-export async function readMiseboxKitchenIds(event: H3Event, db: Firestore, uid: string) {
-  if (!isMiseboxKitchenInspection(event)) return null
+export async function readLegacyMiseboxKitchenIds(event: H3Event, db: Firestore, uid: string) {
+  if (useRuntimeConfig(event).public.fireux?.appId !== 'misebox-app') return []
 
   const [access, membership] = await db.getAll(
     db.collection('kitchen_access').doc(uid),
@@ -45,7 +37,7 @@ export async function readMiseboxKitchenIds(event: H3Event, db: Firestore, uid: 
   return ids as string[]
 }
 
-export async function readMiseboxKitchens(db: Firestore, kitchenIds: string[]) {
+export async function readLegacyMiseboxKitchens(db: Firestore, kitchenIds: string[]) {
   if (!kitchenIds.length) return []
   const roots = await db.getAll(...kitchenIds.map(id => db.collection('kitchens').doc(id)))
   const needsPlace = roots.filter(snapshot => {

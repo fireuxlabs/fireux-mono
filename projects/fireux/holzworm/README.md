@@ -12,7 +12,7 @@ The App ID is `holzworm` and the private deployment scope is `fireux`.
 The authoritative App document is `apps/holzworm` in the `holzworm` database
 of Firebase project `fireux-2005`. For authorized live development reads, set
 `NUXT_FIREBASE_PROJECT_ID=fireux-2005` and `NUXT_FIREBASE_DATABASE_ID=holzworm`.
-Enable `NUXT_FIREBASE_LIVE_READS=true` only for authorized hosted inspection.
+Nitro uses Application Default Credentials.
 See [Core configuration](../../../packages/core/fireux-core/README.md#native-app-configuration).
 The tracked catalogue data is the source for names, descriptions, categories
 and image paths. Moving records into a live catalogue requires approval.

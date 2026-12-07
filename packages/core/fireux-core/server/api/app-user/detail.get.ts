@@ -1,7 +1,6 @@
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
 import { readAppUserDetail } from '../../../entities/AppUser/server/read'
 import { isConfiguredAppId } from '../../../entities/App/server/read'
-import { isFirebasePilotWriteTarget } from '../../utils/firebase-access'
 import { requireFirebaseUser } from '../../utils/require-firebase-user'
 import { useFirestoreServer } from '../../utils/useFirestoreServer'
 
@@ -22,7 +21,7 @@ export default defineEventHandler(async (event) => {
       statusMessage: 'App membership not found',
       data: {
         code: 'APP_MEMBERSHIP_NOT_FOUND',
-        creationAvailable: signInProvider !== 'anonymous' && isFirebasePilotWriteTarget(event),
+        creationAvailable: signInProvider !== 'anonymous',
       },
     })
   }

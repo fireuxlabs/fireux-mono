@@ -45,12 +45,10 @@ Keep actor, resource, operation, and runtime target explicit.
 [Core Firestore foundation](../../packages/core/fireux-core/README.md#firestore-foundation)
 owns native client and Admin bindings. The
 [server Firebase utility](../../packages/core/fireux-core/server/utils/firebase-admin.ts)
-owns native Admin initialization. The [target policy](../../packages/core/fireux-core/server/utils/firebase-access.ts)
-requires explicit target configuration and rejects SDK host overrides.
-Pilot reads match the configured named database and browser binding. Writes
-and public projections require separate permissions. Use the native server trust boundary and its
-[verified account resolver](../../packages/core/fireux-core/server/utils/require-firebase-user.ts)
-when adding a native protected command.
+owns native Admin initialization. [Server Firestore acquisition](../../packages/core/fireux-core/server/utils/useFirestoreServer.ts)
+uses the private App configuration. The [verified account resolver](../../packages/core/fireux-core/server/utils/require-firebase-user.ts)
+authenticates protected requests. Domain operations enforce permissions and
+publication independently of connectivity.
 
 ## Targets and identity
 
@@ -79,9 +77,9 @@ inside an ordinary record update.
 For membership-bound domain access, validate the grant for the current App
 and its link to the current membership. Revocation or a replacement membership
 cannot revive old grants. Native Misebox writes use exact Kitchen ownership
-inside the [Kitchen gate](../../packages/extensions/fireux-kitchens/server/kitchen/development-write.ts)
+inside the [owned Kitchen reader](../../packages/extensions/fireux-kitchens/server/kitchen/require-read.ts)
 and [owner check](../../packages/extensions/fireux-kitchens/server/kitchen/require-owner.ts).
-The retained [Misebox inspection reader](../../packages/extensions/fireux-kitchens/server/kitchen/misebox-inspection.ts)
+The retained [historical grant reader](../../packages/extensions/fireux-kitchens/server/kitchen/legacy-misebox-kitchens.ts)
 has a separate, read-only account grant boundary.
 
 ## Ownership boundaries and verification
@@ -116,9 +114,8 @@ checks cannot protect records accessible under those deployed Rules. Keep
 this policy separate from local emulator behavior and future shipping policy.
 Live readback establishes what is deployed.
 
-The [Misebox reference](../../projects/misebox/misebox-app/README.md#local-read-only-misebox)
-uses hosted Auth and authorized Nitro reads. Hosted mutations and guest
-publication remain gated until the development target and access policy are approved.
+The [Misebox reference](../../projects/misebox/misebox-app/README.md#local-firebase-connection)
+uses the configured hosted target. Verify deployed Rules and IAM before release.
 
 The Misebox [Firestore](../../packages/ecosystem/fireux-misebox/src/config/firebase/firestore.production.rules)
 and [Storage](../../packages/ecosystem/fireux-misebox/src/config/firebase/storage.production.rules)
