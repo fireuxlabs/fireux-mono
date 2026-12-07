@@ -7,10 +7,11 @@ entity layer in the consuming App's Nuxt configuration.
 
 The native [`workspace` layout](app/layouts/workspace.vue) composes the
 Dashboard group, brand sidebar and [content panel](app/components/Layouts/Workspace/index.vue).
-FireUX Platform and Misebox select it through page metadata and pass the entity,
-sidebar navigation, actions and page content from their App composition.
-Pages own their content width. Apps such as Bären Native can compose their own
-layout with the shared panel.
+Pages select `workspace` through Nuxt route metadata and own their content
+width. Apps with domain-specific navigation, entity context or actions can
+supply those in their own `app/layouts/workspace.vue` using the shared layout
+from `fireux-workspace/layouts/workspace.vue`. FireUX Platform and Misebox
+use this composition.
 
 ## Approved Workspace direction
 

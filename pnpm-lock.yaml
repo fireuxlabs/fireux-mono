@@ -442,6 +442,9 @@ importers:
       fireux-notifications:
         specifier: workspace:*
         version: link:../fireux-notifications
+      fireux-workspace:
+        specifier: workspace:*
+        version: link:../fireux-workspace
 
   packages/extensions/fireux-documents:
     dependencies:

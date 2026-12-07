@@ -1,18 +1,13 @@
 <!-- projects/fireux/fireux-app/app/app.vue -->
 <template>
   <UApp>
-    <ProjectWorkspace v-if="route.meta.layout === 'workspace'" :key="experienceKey">
-      <NuxtPage />
-    </ProjectWorkspace>
-    <NuxtLayout v-else :key="experienceKey">
+    <NuxtLayout :key="layoutKey">
       <NuxtPage />
     </NuxtLayout>
   </UApp>
 </template>
 
 <script setup lang="ts">
-import ProjectWorkspace from '~/Project/components/Workspace.vue'
-
 const session = useAuth()
 if (session) syncProjectSelection(session)
 
@@ -29,5 +24,5 @@ watch([projectId, () => session?.accountId.value], ([id, uid]) => {
   }
 }, { immediate: true, flush: 'sync' })
 
-const experienceKey = computed(() => JSON.stringify([session?.accountId.value, projectId.value]))
+const layoutKey = computed(() => JSON.stringify([session?.accountId.value, projectId.value]))
 </script>

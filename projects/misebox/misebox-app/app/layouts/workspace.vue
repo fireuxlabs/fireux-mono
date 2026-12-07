@@ -1,6 +1,6 @@
-<!-- projects/misebox/misebox-app/app/Kitchen/components/Workspace/Shell.vue -->
+<!-- projects/misebox/misebox-app/app/layouts/workspace.vue -->
 <template>
-  <NuxtLayout :entity="kitchen" :persistent="false">
+  <WorkspaceLayout :entity="kitchen" :persistent="false">
     <template #navigation>
       <UNavigationMenu
         v-if="inWorkspace && kitchen"
@@ -25,10 +25,11 @@
         :actions="[{ label: 'Your Kitchens', to: '/kitchens' }]"
       />
     </UContainer>
-  </NuxtLayout>
+  </WorkspaceLayout>
 </template>
 
 <script setup lang="ts">
+import WorkspaceLayout from 'fireux-workspace/layouts/workspace.vue'
 import KitchenSwitcher from '~/Kitchen/components/Switcher.vue'
 
 const route = useRouter().currentRoute

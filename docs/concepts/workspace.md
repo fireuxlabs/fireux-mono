@@ -48,7 +48,8 @@ for the dashboard group, brand sidebar and content panel. Both use a default
 content slot. Pages own content width and page-specific controls.
 
 Apps choose layouts through Nuxt route metadata. FireUX and Misebox supply
-the Workspace entity, navigation and actions from their App compositions.
+the Workspace entity, navigation and actions in their local native Workspace
+layouts, using the shared layout for the dashboard structure.
 Tenant operator experiences use Workspace. A Tenant's branded public chrome
 belongs in its own `landing` layout. Standalone and Ecosystem Apps use Default
 for standard public pages and may provide specialist layouts when needed.

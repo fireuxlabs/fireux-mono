@@ -6,7 +6,7 @@ and Nuxt UI for App, Ecosystem, Auth, User and AppUser. It adds
 collection, creation and detail. Project ownership belongs to the User.
 The Project pages select the named Workspace layout directly. The URL
 supplies the exact Project ID and records a candidate for Resume in the
-signed-in account's tab. The [App composition](app/Project/components/Workspace.vue)
+signed-in account's tab. The [App Workspace layout](app/layouts/workspace.vue)
 uses `useProjectWorkspace(id)`
 and shares the protected `useProject({ id })` record with Project Detail.
 The linked Ecosystems page opens that Workspace capability. The App owns

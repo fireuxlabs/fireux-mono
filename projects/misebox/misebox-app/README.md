@@ -14,7 +14,7 @@ takes the operator to `/workspace`. Each Kitchen Workspace page renders its
 detail or collection directly into the Dashboard panel. Collections use the
 selected Kitchen in `/workspace` and the URL's Kitchen on direct Kitchen
 routes. Items are under Menus.
-The [App composition](app/Kitchen/components/Workspace/Shell.vue) uses
+The [App Workspace layout](app/layouts/workspace.vue) uses
 `useKitchenWorkspace(id)` and shares the authorized
 `useKitchen({ id })` record with Kitchen Detail.
 The layout and pages are keyed by account and Kitchen. The Kitchen switcher uses
