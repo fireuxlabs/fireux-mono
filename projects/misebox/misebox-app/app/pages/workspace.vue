@@ -4,10 +4,8 @@
 </template>
 
 <script setup lang="ts">
-import { useKitchenWorkspace } from 'fireux-kitchens/useKitchenWorkspace'
-
 definePageMeta({
   alias: '/',
-  layout: { name: 'workspace', props: { useEntityWorkspace: useKitchenWorkspace } },
+  layout: { name: 'workspace', props: { useWorkspace: useKitchenWorkspace } },
 })
 </script>

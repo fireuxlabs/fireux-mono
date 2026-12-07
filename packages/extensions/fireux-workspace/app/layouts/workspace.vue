@@ -12,9 +12,6 @@
 </template>
 
 <script setup lang="ts">
-import WorkspaceDashboardSidebar from '../components/Workspace/WorkspaceDashboardSidebar.vue'
-import { useWorkspace } from '../composables/useWorkspace'
-
-const { useEntityWorkspace = useWorkspace } = defineProps<{ useEntityWorkspace?: () => string }>()
-const message = useEntityWorkspace()
+const props = defineProps<{ useWorkspace?: () => string }>()
+const message = (props.useWorkspace ?? useWorkspace)()
 </script>

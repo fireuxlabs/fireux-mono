@@ -27,6 +27,10 @@ a demonstrated responsibility that direct composition cannot fulfill. Update
 affected consumers and retire superseded code within scope. Preserve persisted
 data, security and explicitly retained workflows.
 
+Use native Nuxt auto-imports for components and composables discovered by
+the App or its layers. Use explicit imports when Nuxt does not discover the
+dependency.
+
 ## Pre-release product development
 
 The product goal is to ship usable Misebox workflows for its first customers.

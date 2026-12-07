@@ -1,4 +1,4 @@
-<!-- packages/extensions/fireux-workspace/app/components/Workspace/WorkspaceDashboardSidebar.vue -->
+<!-- packages/extensions/fireux-workspace/app/components/Workspace/DashboardSidebar.vue -->
 <template>
   <UDashboardSidebar>
     <template #header>
