@@ -1,12 +1,10 @@
 <!-- projects/misebox/misebox-app/app/pages/workspace.vue -->
 <template>
-  <NuxtPage />
+  <div />
 </template>
 
 <script setup lang="ts">
-import { kitchenWorkspaceProps } from '~/utils/kitchen-workspace'
+import { useKitchenWorkspace } from 'fireux-kitchens/useKitchenWorkspace'
 
-definePageMeta({
-  layout: { name: 'workspace', props: kitchenWorkspaceProps },
-})
+definePageMeta({ layout: { name: 'workspace', props: { useEntityWorkspace: useKitchenWorkspace } } })
 </script>

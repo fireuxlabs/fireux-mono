@@ -4,6 +4,7 @@
 </template>
 
 <script setup lang="ts">
-const id = useWorkspace().id.value
+const param = useRoute().params.id
+const id = typeof param === 'string' ? param : undefined
 const menusPath = useRoute().path.replace(/\/services\/?$/, '/menus')
 </script>

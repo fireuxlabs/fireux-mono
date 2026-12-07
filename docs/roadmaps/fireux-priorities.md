@@ -13,7 +13,8 @@ named-database reads are verified. An existing account signed in, loaded its
 User profile and App membership, and cleared both on sign-out. Hosted switching
 between two existing accounts remains unverified.
 
-Misebox's Workspace entrance composes sign-in, profiles and membership.
+Misebox inherits the Workspace skeleton. Rebuild its operator experience one
+responsibility at a time.
 The Digital Menu path uses the existing `misebox-78f9c / misebox` binding.
 Core acquires that database directly. Kitchen management uses ownership
 and existing read-only grants still resolve historical Kitchens. The built

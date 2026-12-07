@@ -57,8 +57,8 @@ import { isCurrency } from 'fireux-core/currency'
 import type { MenuChange } from '../../../shared/Menu/menu.model'
 
 const props = defineProps<{ id?: string; menuId?: string; basePath: string }>()
-const { kitchen: { data: kitchen }, capabilities } = useKitchenWorkspace(props.id)
-const { data: menu, error: readError, change, saving } = capabilities.menus.detail(props.menuId)
+const { data: kitchen, capabilities } = useKitchen({ id: props.id })
+const { data: menu, error: readError, change, saving } = useMenu({ kitchenId: props.id, menuId: props.menuId })
 const { data: catalogue } = capabilities.items.collection()
 const form = reactive({ itemId: '' })
 const error = ref('')

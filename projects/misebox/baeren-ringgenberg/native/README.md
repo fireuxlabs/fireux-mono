@@ -12,9 +12,8 @@ registration and private database. Use the
 [Core hosted read policy](../../../../packages/core/fireux-core/README.md#native-app-configuration)
 for authorized inspection.
 The landing page shows the Bären App, Misebox Ecosystem and shared account
-experience. The Kitchen collection opens the selected Kitchen in the shared
-named `workspace` layout. The [App composition](app/Kitchen/components/Workspace.vue) uses `useKitchenWorkspace(id)` for
-the exact Kitchen heading under the existing designated read scope.
+experience. The Kitchen collection links to the shared Workspace, which currently displays
+the placeholder. The configured designation still applies to Kitchen reads.
 
 The trusted App ID is `baeren-ringgenberg`. The designated Kitchen is
 `ChIJE-GP3-Kjj0cRzAv0WviwcsY`, recorded in the

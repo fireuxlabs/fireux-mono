@@ -4,13 +4,9 @@ FireUX is the developer-facing reference App. It uses `fireux-core/layer`
 and Nuxt UI for App, Ecosystem, Auth, User and AppUser. It adds
 `fireux-projects/layer` for the [Project](../../../packages/extensions/fireux-projects/README.md)
 collection, creation and detail. Project ownership belongs to the User.
-The Project pages select the named Workspace layout directly. The URL
-supplies the exact Project ID and records a candidate for Resume in the
-signed-in account's tab. The [App Workspace layout](app/layouts/workspace.vue)
-uses `useProjectWorkspace(id)`
-and shares the protected `useProject({ id })` record with Project Detail.
-The linked Ecosystems page opens that Workspace capability. The App owns
-navigation and the shared Workspace panel displays the Project name.
+The Project routes select the inherited Workspace layout. The layout currently
+shows the shared placeholder. The Project collection and underlying reads
+remain available.
 
 FireUX is platform-first. Its root page selects the named `default` layout
 through page metadata and inherits the layout from Core.

@@ -44,13 +44,10 @@ remains the FireUX spine.
 Core owns the native [Default layout](../../packages/core/fireux-core/app/layouts/default.vue)
 for the shared header, main content and footer. FireUX Workspace owns the native
 [Workspace layout](../../packages/extensions/fireux-workspace/app/layouts/workspace.vue)
-for the dashboard group, brand sidebar and content panel. Both use a default
-content slot. Pages own content width and page-specific controls.
+for the operator experience. The current layout is a minimal checkpoint:
+Misebox passes its Kitchen Workspace composable through native route metadata
+and the inherited layout renders its value.
 
-Apps choose layouts through Nuxt route metadata. The inherited Workspace
-renders navigation, entity switching, the account menu and content states.
-Misebox supplies Kitchen context through layout props. FireUX Platform uses
-a local layout for its Project composition.
 Tenant operator experiences use Workspace. A Tenant's branded public chrome
 belongs in its own `landing` layout. Standalone and Ecosystem Apps use Default
 for standard public pages and may provide specialist layouts when needed.
@@ -72,19 +69,16 @@ Add files for demonstrated entity or relationship requirements. These four
 responsibilities belong to the entity. `useProject({ id })` acquires the
 exact Project, and `useProject()` owns Collection and creation.
 `useProjectWorkspace(id)` consumes that read and provides the linked
-Ecosystems capability. FireUX composes the shared frame and its own routes.
+Ecosystems capability. The Project Workspace route currently uses the shared
+placeholder layout.
 
 ## Native Kitchen reference
 
 [Kitchen](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer)
 owns collection, detail, creation and update. Its exact read exposes
-`capabilities.items` for Kitchen-owned Records. `useKitchenWorkspace(id)`
-reuses those Item operations. Collection and Detail invoke their respective
-acquisition methods in the consuming page's setup. The layout acquires Kitchen
-Detail without opening Item listeners. Misebox supplies the route identity
-policy. The Kitchen composable supplies navigation, and
-[`useWorkspace()`](../../packages/extensions/fireux-workspace/app/composables/useWorkspace.ts)
-owns remembered selection and account scope.
+`capabilities.items` for Kitchen-owned Records. `useKitchenWorkspace()`
+currently passes through the shared Workspace value. The data contract remains
+with `useKitchen()`.
 
 ## Routing and access
 
@@ -94,26 +88,8 @@ Selection carries identity. A route or a remembered account-scoped choice
 can supply it. App designation limits eligible IDs and is enforced at the
 data access boundary.
 
-In the current native reference Apps, Kitchen and Project have selection
-helpers that remember an ID by account in the current tab. These are current
-implementations of remembered selection.
-
-Misebox selects an ID from the account's authorized Kitchen collection.
-A FireUX Project URL supplies the candidate ID to Project selection.
-Misebox's direct Kitchen pages declare URL context in their metadata and select
-the same native layout used by `/workspace`.
-Native Bären uses its direct Kitchen URL and the server enforces designation.
-
-The entity's `useKitchen` or `useProject` reader acquires the record
-through Core's shared protected acquisition. FireUX supplies the route ID
-explicitly to the Project readers. The layout and Detail use
-the same endpoint and share its record. Misebox scopes Workspace content to
-the account and entity inside the inherited layout. FireUX keys its Project
-layout and page scope at the App root. The server verifies every request
-independently.
-
-The shared Workspace panel uses the acquired entity name for its heading.
-Misebox places the Kitchen switcher above the User menu in its sidebar actions.
+Selection, navigation and account lifecycle are paused while the Workspace
+pipeline is rebuilt. Authorized domain reads keep their existing server checks.
 
 Exact Workspace reads use the entity's `require-read.ts` guard, named
 `require<Entity>Read`. The guard sets `Cache-Control: private, no-store`,

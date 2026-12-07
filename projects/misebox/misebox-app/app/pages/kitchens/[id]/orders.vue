@@ -6,5 +6,6 @@
 <script setup lang="ts">
 import IncomingOrders from '~/components/Orders/Incoming.vue'
 
-const id = useWorkspace().id.value
+const param = useRoute().params.id
+const id = typeof param === 'string' ? param : undefined
 </script>

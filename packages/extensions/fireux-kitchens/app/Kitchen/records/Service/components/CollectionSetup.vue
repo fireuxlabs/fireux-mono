@@ -42,7 +42,7 @@
 
 <script setup lang="ts">
 const props = defineProps<{ id: string; menusPath: string }>()
-const { capabilities } = useKitchenWorkspace(props.id)
+const { capabilities } = useKitchen({ id: props.id })
 const { data, error: readError, save, saving } = capabilities.collectionService()
 const form = reactive({ enabled: false, menuIds: [] as string[] })
 const error = ref('')

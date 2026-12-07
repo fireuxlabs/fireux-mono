@@ -7,7 +7,7 @@
 
 <script setup lang="ts">
 const { kitchenId, basePath } = defineProps<{ kitchenId?: string; basePath: string }>()
-const { kitchen: { data: kitchen }, capabilities } = useKitchenWorkspace(kitchenId)
+const { data: kitchen, capabilities } = useKitchen({ id: kitchenId })
 const { data, create, creating } = capabilities.items.collection()
 const adding = ref(false)
 const router = useRouter()

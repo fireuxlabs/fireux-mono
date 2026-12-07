@@ -1,11 +1,6 @@
 <!-- packages/extensions/fireux-docs/library/app/pages/docs/components/layouts/preview/[layout].vue -->
 <template>
-  <WorkspaceLayout v-if="name === 'workspace'">
-    <template #navigation>
-      <UNavigationMenu :items="[{ label: 'Overview', active: true }]" orientation="vertical" />
-    </template>
-    <UPageHeader title="Page content" />
-  </WorkspaceLayout>
+  <WorkspaceLayout v-if="name === 'workspace'" />
   <NuxtLayout v-else :name="name">
     <UPageHeader title="Page content" />
   </NuxtLayout>

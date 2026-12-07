@@ -27,8 +27,8 @@
 
 <script setup lang="ts">
 const props = defineProps<{ id?: string; basePath: string }>()
-const { kitchen: { data: kitchen }, capabilities } = useKitchenWorkspace(props.id)
-const { data: menus, create, creating } = capabilities.menus.collection()
+const { data: kitchen } = useKitchen({ id: props.id })
+const { data: menus, create, creating } = useMenu({ kitchenId: props.id })
 const router = useRouter()
 const form = reactive({ name: '' })
 const error = ref('')

@@ -6,57 +6,11 @@ experiences. It adds `fireux-kitchens/layer` for [Kitchen](../../../packages/ext
 Users can list and open their authorized Kitchens and create one on a writable
 target. AppUser membership is independent of Kitchen ownership. Misebox is operational-first and is the
 first implementation of the [shared Workspace page convention](../../../docs/concepts/workspace.md#app-experiences-and-page-structure).
-The [home page](app/pages/index.vue) opens the native `workspace` layout with
-Core's sign-in or User Detail. A saved User profile reveals the App membership
-step. A saved membership reveals the authorized Kitchen list and creation
-availability. The existing forms remain in the Workspace. Opening a Kitchen
-takes the operator to `/workspace`. Each Kitchen Workspace page renders its
-detail or collection directly into the Dashboard panel. Collections use the
-selected Kitchen in `/workspace` and the URL's Kitchen on direct Kitchen
-routes. Items are under Menus.
-Misebox inherits the shared Workspace layout. The
-[Workspace route parents](app/pages/workspace.vue) pass
-[Kitchen Workspace props](app/utils/kitchen-workspace.ts) using native layout
-metadata. The Kitchen composable supplies its navigation and operations.
-The inherited layout scopes content to the account and Kitchen.
-
-
-| Route | Composition |
-| --- | --- |
-| `/` | Workspace sign-in, User profile, App membership and Kitchen selection |
-| `/account` | App and Ecosystem identity, explicit sign-in, User profile and App membership |
-| `/docs/components` | Development-only component Library |
-| `/docs/components/item` | Shared FireUX Item model, Pill, Card and Detail |
-| `/docs/components/misebox-item` | Shared hospitality presentation with Kitchen, Supplier and name-only examples |
-| `/docs/components/kitchen` | Kitchen example and link to its owned KitchenItem |
-| `/docs/components/kitchen/item` | Canonical KitchenItem and illustrative historical amount |
-| `/docs/components/menu` | Menu organization and link to MenuItem placements |
-| `/docs/components/menu/item` | MenuItem packets, placement prices and selected Detail |
-| `/workspace` | Selected Kitchen overview and switcher |
-| `/workspace/menus` | Selected Kitchen menus |
-| `/workspace/items` | Selected Kitchen Items |
-| `/workspace/items/[itemId]` | Selected Kitchen item detail |
-| `/workspace/services` | Selected Kitchen Services |
-| `/workspace/orders`, `/kitchens/[id]/orders` | Incoming Collection Orders for the Kitchen owner |
-| `/kitchens` | Read-only directory of Kitchens available to the signed-in account |
-| `/kitchens/[id]` | Overview with account-scoped Kitchen detail |
-| `/workspace/menus`, `/kitchens/[id]/menus` | Historical and canonical Menu list |
-| `/workspace/menus/[menuId]`, `/kitchens/[id]/menus/[menuId]` | Private draft detail |
-| `/kitchens/[id]/items` | Direct Kitchen Items |
-| `/kitchens/[id]/items/[itemId]` | Item detail |
-| `/kitchens/[id]/services` | Direct Kitchen Services |
-| `/collection/[kitchenId]` | Guest entrance for an enabled Collection setup |
-| `/collection/[kitchenId]/menus/[menuId]` | Guest basket and Order submission for one linked Menu |
-
-The selected Workspace sidebar shows destinations for the authorized current
-Kitchen. Items appears under Menus and keeps its own URL.
-
-Misebox keeps the selected Kitchen ID with the verified account UID in
-session storage for the current tab. The selection survives reloads, clears on
-sign-out or account changes, and is checked against the authorized Kitchen
-collection. Kitchen APIs independently authorize each protected request. The
-Workspace navigation stays within the selected Kitchen’s nested routes. Direct
-Kitchen-ID routes remain available and share the existing views.
+The [home page](app/pages/index.vue) and `/workspace` inherit the
+[shared Workspace layout](../../../packages/extensions/fireux-workspace/README.md).
+They currently display its Hello World checkpoint. Operator onboarding and
+Workspace pages are paused. The account page, Kitchen directory, public Menu
+and Collection routes remain separate.
 
 In development, the Kitchen directory can compare the signed-in account’s
 Kitchen documents, the directory API response, and the native model. The raw read

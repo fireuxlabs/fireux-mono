@@ -20,7 +20,7 @@
 import { collectionServiceId } from '../../../shared/Kitchen/records/Service/collection'
 
 const props = defineProps<{ id?: string; menusPath: string }>()
-const { kitchen: { data: kitchen } } = useKitchenWorkspace(props.id)
+const { data: kitchen } = useKitchen({ id: props.id })
 const { data: services } = useKitchenServices(props.id)
 const reviewRows = computed(() => services.value?.rows.filter(service =>
   !kitchen.value?.editingAvailable || services.value?.source !== 'offerings' || service.id !== collectionServiceId,

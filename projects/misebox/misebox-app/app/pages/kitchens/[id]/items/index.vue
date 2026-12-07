@@ -6,5 +6,7 @@
 <script setup lang="ts">
 import WorkspaceItemCollection from '~/Kitchen/components/Workspace/ItemCollection.vue'
 
-const kitchenId = useWorkspace().id.value
+const route = useRoute()
+const param = route.params.id
+const kitchenId = typeof param === 'string' ? param : undefined
 </script>

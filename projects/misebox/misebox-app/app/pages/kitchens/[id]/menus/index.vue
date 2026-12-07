@@ -4,5 +4,7 @@
 </template>
 
 <script setup lang="ts">
-const id = useWorkspace().id.value
+const route = useRoute()
+const param = route.params.id
+const id = typeof param === 'string' ? param : undefined
 </script>

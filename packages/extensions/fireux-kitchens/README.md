@@ -61,9 +61,8 @@ The [native Kitchen layer](nuxt.config.ts) is consumed as `fireux-kitchens/layer
 by [Misebox](../../../projects/misebox/misebox-app/README.md) and the
 [Bären Tenant preview](../../../projects/misebox/baeren-ringgenberg/native/README.md).
 It provides authenticated collection and detail for User-owned Kitchens.
-[`useKitchenWorkspace`](app/Kitchen/composables/useKitchenWorkspace.ts) uses
-the shared Workspace selection and account scope. It supplies Kitchen
-navigation, authorized switcher choices and capabilities.
+[`useKitchenWorkspace()`](app/Kitchen/composables/useKitchenWorkspace.ts)
+composes the shared Workspace placeholder. Kitchen CRUD stays in `useKitchen()`.
 Misebox uses the default `runtimeConfig.kitchen` scope of `owned`. A deployment
 with `scope: 'designated'` must set a valid Kitchen document `id` in its private
 runtime config. The server read boundaries restrict collection and detail to
@@ -74,8 +73,7 @@ for verified users with a FireUX profile.
 [`useKitchen()`](app/Kitchen/composables/useKitchen.ts) acquires the
 authorized collection and owns its create command. `useKitchen({ id })`
 acquires the exact Kitchen, owns its update command and exposes
-`capabilities.items`. [`useKitchenWorkspace(id)`](app/Kitchen/composables/useKitchenWorkspace.ts)
-reuses that contract. Its [Items capability](app/Kitchen/records/Item/kitchenItemCapability.ts)
+`capabilities.items`. Its [Items capability](app/Kitchen/records/Item/kitchenItemCapability.ts)
 starts acquisition only when a consuming screen calls `collection()` or
 `detail(itemId)`. The exact Item operation returns the existing update command.
 The native Menu routes render

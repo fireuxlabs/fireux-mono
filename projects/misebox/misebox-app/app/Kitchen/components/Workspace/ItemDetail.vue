@@ -16,7 +16,7 @@ import { formatPrice } from 'fireux-core/format-price'
 import MiseboxItemDetail from 'fireux-misebox/item/Detail.vue'
 
 const { kitchenId, itemId } = defineProps<{ kitchenId?: string; itemId?: string }>()
-const { kitchen: { data: kitchen }, capabilities } = useKitchenWorkspace(kitchenId)
+const { data: kitchen, capabilities } = useKitchen({ id: kitchenId })
 const { data, update } = capabilities.items.detail(itemId)
 const item = computed(() => data.value?.item)
 const recordedPrice = computed(() => formatPrice(item.value?.price, item.value?.currency_code))

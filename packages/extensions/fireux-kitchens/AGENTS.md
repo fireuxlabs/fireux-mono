@@ -6,7 +6,6 @@ Follow the [root operating agreement](../../../AGENTS.md) and
 
 `useKitchen()` owns Kitchen operations. For an exact Kitchen,
 `useKitchen({ id }).capabilities.items` owns access to KitchenItem records.
-`useKitchenWorkspace(id).capabilities.items` reuses the same operations.
 Keep acquisition lazy and use explicit Kitchen and Item IDs. Keep Item code
 under Kitchen's `records/Item/`. KitchenItem needs no standalone public
 composable.
