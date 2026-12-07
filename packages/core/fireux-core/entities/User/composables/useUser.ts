@@ -12,17 +12,17 @@ export function useUser() {
   const { $firebaseFetch } = useNuxtApp()
   const session = useAuth()
   const accountId = computed(() => session?.accountId.value)
-  const uid = accountId.value
   const path = '/api/user/detail'
   const read = useFetch(path, {
     $fetch: $firebaseFetch,
-    key: `${uid ?? ''}:${path}`,
+    key: computed(() => `${accountId.value ?? ''}:${path}`),
     server: false,
     serialize: false,
-    enabled: () => Boolean(uid && uid === accountId.value),
-    watch: false,
+    enabled: () => Boolean(accountId.value),
     dedupe: 'defer',
   })
+  // Nuxt can carry the previous key's data while the next account read starts.
+  const data = computed(() => accountId.value && read.status.value === 'success' ? read.data.value : undefined)
   const errorDetails = computed(() =>
     (read.error.value?.data as { data?: { code?: string; creationAvailable?: boolean } } | undefined)?.data
   )
@@ -39,9 +39,11 @@ export function useUser() {
   }
 
   onScopeDispose(cancelCreation)
+  watch(accountId, cancelCreation, { flush: 'sync' })
 
   async function create(input: UserCreationInput) {
-    if (!uid || uid !== accountId.value || creating.value || !input.acceptedTerms || !input.acknowledgedPrivacy) return
+    const uid = accountId.value
+    if (!uid || creating.value || !input.acceptedTerms || !input.acknowledgedPrivacy) return
 
     const body = {
       display_name: input.displayName.trim(),
@@ -74,5 +76,5 @@ export function useUser() {
     }
   }
 
-  return { data: read.data, error: read.error, accountId, missing, canCreate, create, creating, cancelCreation }
+  return { data, error: read.error, accountId, missing, canCreate, create, creating, cancelCreation }
 }

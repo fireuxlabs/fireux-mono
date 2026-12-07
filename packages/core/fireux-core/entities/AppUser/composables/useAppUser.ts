@@ -4,17 +4,17 @@ export function useAppUser() {
   const { $firebaseFetch } = useNuxtApp()
   const session = useAuth()
   const accountId = computed(() => session?.accountId.value)
-  const uid = accountId.value
   const path = '/api/app-user/detail'
   const read = useFetch(path, {
     $fetch: $firebaseFetch,
-    key: `${uid ?? ''}:${path}`,
+    key: computed(() => `${accountId.value ?? ''}:${path}`),
     server: false,
     serialize: false,
-    enabled: () => Boolean(uid && uid === accountId.value),
-    watch: false,
+    enabled: () => Boolean(accountId.value),
     dedupe: 'defer',
   })
+  // Nuxt can carry the previous key's data while the next account read starts.
+  const data = computed(() => accountId.value && read.status.value === 'success' ? read.data.value : undefined)
   const errorDetails = computed(() =>
     (read.error.value?.data as { data?: { code?: string; creationAvailable?: boolean } } | undefined)?.data
   )
@@ -31,9 +31,11 @@ export function useAppUser() {
   }
 
   onScopeDispose(cancelJoin)
+  watch(accountId, cancelJoin, { flush: 'sync' })
 
   async function join() {
-    if (!uid || uid !== accountId.value || joining.value) return
+    const uid = accountId.value
+    if (!uid || joining.value) return
 
     request = new AbortController()
     const { signal } = request
@@ -59,5 +61,5 @@ export function useAppUser() {
     }
   }
 
-  return { data: read.data, error: read.error, accountId, missing, canJoin, join, joining, cancelJoin }
+  return { data, error: read.error, accountId, missing, canJoin, join, joining, cancelJoin }
 }

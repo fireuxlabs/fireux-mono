@@ -2,20 +2,35 @@
 <template>
   <div>
     <h1>{{ greeting }}</h1>
-    <img v-if="user?.photoURL" :src="user.photoURL" alt="Account avatar" width="96" height="96">
+    <img v-if="firebaseUser?.photoURL" :src="firebaseUser.photoURL" alt="Account avatar" width="96" height="96">
     <pre>{{ {
-      ready: auth?.ready.value ?? false,
-      signedIn: Boolean(user),
-      uid: user?.uid ?? null,
-      displayName: user?.displayName ?? null,
-      email: user?.email ?? null,
-      photoURL: user?.photoURL ?? null,
+      auth: {
+        ready: auth?.ready.value ?? false,
+        signedIn: Boolean(firebaseUser),
+        uid: firebaseUser?.uid ?? null,
+        displayName: firebaseUser?.displayName ?? null,
+        email: firebaseUser?.email ?? null,
+        photoURL: firebaseUser?.photoURL ?? null,
+      },
+      user: profile ? {
+        id: profile.id,
+        displayName: profile.display_name,
+        handle: profile.handle,
+      } : null,
+      appUser: membership ? {
+        appId: membership.appId,
+        role: membership.role,
+        subscription: membership.subscription,
+      } : null,
     } }}</pre>
   </div>
 </template>
 
 <script setup lang="ts">
-const { auth, greeting, user } = useKitchenWorkspace()
+const { auth, user, appUser, greeting } = useKitchenWorkspace()
+const firebaseUser = auth?.user
+const { data: profile } = user
+const { data: membership } = appUser
 
 definePageMeta({
   alias: '/',

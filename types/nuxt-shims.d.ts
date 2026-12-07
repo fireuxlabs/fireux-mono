@@ -59,10 +59,24 @@ declare module '#build' {
   export default _default
 }
 
+declare module 'nuxt/app' {
+  interface NuxtApp {
+    $firebaseFetch: import('nuxt/app').$Fetch
+  }
+}
+
+declare module 'nuxt/schema' {
+  interface PublicRuntimeConfig {
+    fireux?: { appId?: string }
+  }
+}
+
 declare global {
   const defineAppConfig: typeof import('nuxt/app')['defineAppConfig']
   const computed: typeof import('vue')['computed']
   const ref: typeof import('vue')['ref']
+  const watch: typeof import('vue')['watch']
+  const onScopeDispose: typeof import('vue')['onScopeDispose']
   const definePageMeta: typeof import('../node_modules/nuxt/dist/pages/runtime/composables')['definePageMeta']
   const useRoute: typeof import('nuxt/app')['useRoute']
   const useRouter: typeof import('nuxt/app')['useRouter']
@@ -75,6 +89,8 @@ declare global {
   const useRuntimeConfig: typeof import('nuxt/app')['useRuntimeConfig']
   const useState: typeof import('nuxt/app')['useState']
   const useAuth: typeof import('../packages/core/fireux-core/app/composables/useAuth')['useAuth']
+  const useUser: typeof import('../packages/core/fireux-core/entities/User/composables/useUser')['useUser']
+  const useAppUser: typeof import('../packages/core/fireux-core/entities/AppUser/composables/useAppUser')['useAppUser']
   const useWorkspace: typeof import('../packages/extensions/fireux-workspace/app/composables/useWorkspace')['useWorkspace']
   const createError: typeof import('h3')['createError']
   const setResponseStatus: typeof import('h3')['setResponseStatus']
