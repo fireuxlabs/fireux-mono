@@ -30,7 +30,8 @@ export default defineNuxtPlugin(({ vueApp }) => {
         new URL(options.baseURL || '/', origin).origin !== origin) {
         throw new Error('Firebase credentials require a local API route')
       }
-      const account = user.value
+      // VueFire exposes a reactive User, while Firebase Auth holds the original object.
+      const account = toRaw(user.value)
       if (!account || auth.currentUser !== account) throw createError({ statusCode: 401, statusMessage: 'Sign-in required' })
 
       options.signal?.throwIfAborted()

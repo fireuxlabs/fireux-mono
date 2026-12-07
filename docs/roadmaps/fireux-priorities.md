@@ -1,6 +1,6 @@
 # FireUX priorities
 
-Updated: 2026-12-06
+Updated: 2026-12-07
 
 Role: current work and decisions
 
@@ -9,8 +9,9 @@ Role: current work and decisions
 **Phase 2, Technology integration, is the only active phase.** Core owns the
 Firebase bindings and one VueFire Auth path. Misebox, FireUX Platform and
 Bären supply their deployment settings. Hosted Misebox connectivity and
-named-database reads are verified. Signed-in authorization and account
-isolation remain unverified.
+named-database reads are verified. An existing account signed in, loaded its
+User profile and App membership, and cleared both on sign-out. Hosted switching
+between two existing accounts remains unverified.
 
 KitchenItem management, private Menu editing, live Menu publication and
 Collection ordering already exist in source. Hosted writes and guest
@@ -55,7 +56,7 @@ and [Misebox implementation](../../projects/misebox/misebox-app/README.md).
 | Final offline system audit | Core runtime, package and presentation files reviewed outside `entities/`. Nuxt scans discovered Entity component directories with existing names. Firebase browser initialization lives in its single calling plugin. All four package exports have consumers. |
 | System presentation | Flattened the default layout file with its public name intact. Item typography scoping and locale are queued for the existing Item review. |
 | Local verification | Misebox and FireUX Platform builds passed. Both Apps and Bären type-checked with identical Core component names and paths. All package exports resolved. Prior target-policy and loopback evidence remains recorded. |
-| Hosted verification | On `misebox-78f9c / misebox`, Nitro and the Firebase JavaScript SDK read the configured App and Ecosystem. Auth permits the localhost origin. Signed-out protected routes returned `401`. Existing test accounts are needed to verify sign-in, protected reads and account isolation. |
+| Hosted verification | On `misebox-78f9c / misebox`, Nitro and the Firebase JavaScript SDK read the configured App and Ecosystem. In Firefox Developer Edition, Google sign-in worked, both protected account reads returned `200`, and sign-out cleared both sections. One profile read initially returned `503` during server token verification and succeeded on repeat. Signed-out protected routes returned `401`. Switching accounts still requires a second existing account. |
 
 Core owns connectivity. The App supplies deployment settings. Preserve
 current access restrictions and keep deployment policy separate from domain
