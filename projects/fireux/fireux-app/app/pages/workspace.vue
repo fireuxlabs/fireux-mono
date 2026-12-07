@@ -2,11 +2,14 @@
 <template>
   <div>
     <h1>{{ greeting }}</h1>
-    <pre v-if="user">{{ {
-      uid: user.uid,
-      displayName: user.displayName,
-      email: user.email,
-      photoURL: user.photoURL,
+    <img v-if="user?.photoURL" :src="user.photoURL" alt="Account avatar" width="96" height="96">
+    <pre>{{ {
+      ready: auth?.ready.value ?? false,
+      signedIn: Boolean(user),
+      uid: user?.uid ?? null,
+      displayName: user?.displayName ?? null,
+      email: user?.email ?? null,
+      photoURL: user?.photoURL ?? null,
     } }}</pre>
   </div>
 </template>
@@ -14,5 +17,5 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'workspace' })
 
-const { greeting, user } = useWorkspace()
+const { auth, greeting, user } = useProjectWorkspace()
 </script>
