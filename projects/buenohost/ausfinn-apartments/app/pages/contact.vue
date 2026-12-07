@@ -53,7 +53,7 @@
 <script setup lang="ts">
 import { ausfinnContent } from '../content/site'
 
-definePageMeta({ layout: 'ausfinn-default' })
+definePageMeta({ layout: 'landing' })
 
 useSeoMeta({
   title: 'Contact | AUSFinn Apartments',

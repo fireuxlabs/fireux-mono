@@ -40,7 +40,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-definePageMeta({ layout: 'nats-default' })
+definePageMeta({ layout: 'landing' })
 
 const copied = ref(false)
 

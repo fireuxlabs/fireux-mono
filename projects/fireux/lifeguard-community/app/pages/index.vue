@@ -56,7 +56,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'default' })
+definePageMeta({ layout: 'landing' })
 useSeoMeta({
   title: 'Lifeguard Community',
   description:

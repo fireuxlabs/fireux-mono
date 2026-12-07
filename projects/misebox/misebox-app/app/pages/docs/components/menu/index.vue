@@ -15,6 +15,8 @@
 </template>
 
 <script setup lang="ts">
+definePageMeta({ layout: 'docs' })
+
 import { menuPriceStudy } from '../../../../dev/itemStudy'
 
 useHead({ title: 'Menu · Misebox Components' })

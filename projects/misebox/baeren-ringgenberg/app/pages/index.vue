@@ -4,14 +4,14 @@
 
 <script setup lang="ts">
 definePageMeta({
-  layout: 'baeren-default',
+  layout: 'landing',
   nav: {
     key: 'home',
     label: 'Home',
     icon: 'i-lucide-house',
     desktop: true,
     mobile: true,
-    menus: ['baeren-default'],
+    menus: ['landing'],
   },
 })
 

@@ -17,7 +17,6 @@
 <script setup lang="ts">
 import { useMiseboxTenantChrome } from 'fireux-misebox/runtime/composables/fireux/app/useMiseboxTenantChrome'
 
-defineOptions({ name: 'baeren-default' })
 
 const { chromeHidden } = useMiseboxTenantChrome()
 </script>

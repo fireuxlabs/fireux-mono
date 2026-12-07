@@ -71,7 +71,7 @@ import {
 } from '../content/site'
 
 definePageMeta({
-  layout: 'nats-default',
+  layout: 'landing',
 })
 
 const facts = [

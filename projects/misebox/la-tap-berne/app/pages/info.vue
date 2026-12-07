@@ -37,7 +37,7 @@ const websiteLabel = computed(() =>
 )
 
 definePageMeta({
-  layout: 'latap-default',
+  layout: 'landing',
 })
 
 useSeoMeta({

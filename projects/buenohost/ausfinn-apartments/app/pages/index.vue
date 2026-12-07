@@ -99,7 +99,7 @@
 <script setup lang="ts">
 import { ausfinnContent, featuredAusfinnStays } from '../content/site'
 
-definePageMeta({ layout: 'ausfinn-default' })
+definePageMeta({ layout: 'landing' })
 
 useSeoMeta({
   title: 'AUSFinn Apartments | Stay close to wonder',

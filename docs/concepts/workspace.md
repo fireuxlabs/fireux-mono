@@ -47,10 +47,12 @@ for the shared header, main content and footer. FireUX Workspace owns the native
 for the dashboard group, brand sidebar and content panel. Both use a default
 content slot. Pages own content width and page-specific controls.
 
-Apps choose their layout through native Nuxt routing. FireUX and Misebox supply
+Apps choose layouts through Nuxt route metadata. FireUX and Misebox supply
 the Workspace entity, navigation and actions from their App compositions.
-Tenants and standalone Apps can compose layouts suited to their own journeys.
-Documentation is a reading experience composed within Default.
+Tenant operator experiences use Workspace. A Tenant's branded public chrome
+belongs in its own `landing` layout. Standalone and Ecosystem Apps use Default
+for standard public pages and may provide specialist layouts when needed.
+FireUX Docs owns the shared native [`docs` layout](../../packages/extensions/fireux-docs/app/layouts/docs.vue).
 
 ## Current native Project reference
 

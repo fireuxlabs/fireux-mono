@@ -54,7 +54,7 @@
 import { computed, ref } from 'vue'
 import { ausfinnContent } from '../content/site'
 
-definePageMeta({ layout: 'ausfinn-default' })
+definePageMeta({ layout: 'landing' })
 
 const filters = ['All', 'Apartment', 'House', 'Villa'] as const
 const filter = ref<(typeof filters)[number]>('All')

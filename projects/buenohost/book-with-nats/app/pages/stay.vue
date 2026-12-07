@@ -40,7 +40,7 @@
 <script setup lang="ts">
 import { bookWithNatsContent } from '../content/site'
 
-definePageMeta({ layout: 'nats-default' })
+definePageMeta({ layout: 'landing' })
 
 useSeoMeta({
   title: 'Apartments | Book with Nats',

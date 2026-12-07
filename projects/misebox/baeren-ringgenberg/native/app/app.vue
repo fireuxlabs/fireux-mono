@@ -1,13 +1,18 @@
 <!-- projects/misebox/baeren-ringgenberg/native/app/app.vue -->
 <template>
   <UApp>
-    <NuxtLayout :key="experienceKey">
+    <KitchenWorkspace v-if="route.meta.layout === 'workspace'" :key="experienceKey">
+      <NuxtPage />
+    </KitchenWorkspace>
+    <NuxtLayout v-else :key="experienceKey">
       <NuxtPage />
     </NuxtLayout>
   </UApp>
 </template>
 
 <script setup lang="ts">
+import KitchenWorkspace from '~/Kitchen/components/Workspace.vue'
+
 const session = useAuth()
 const route = useRouter().currentRoute
 const experienceKey = computed(() => {

@@ -42,7 +42,7 @@
 import { computed } from 'vue'
 import { useAuth } from 'fireux-core/runtime/composables/fireux/firebase/useAuth'
 import { useCommunityDemo } from '../../composables/useCommunityDemo'
-definePageMeta({ layout: 'default' })
+definePageMeta({ layout: 'landing' })
 const route = useRoute()
 const { isAuthenticated } = useAuth()
 const { programmes, enrolments, enrol, complete } = useCommunityDemo()

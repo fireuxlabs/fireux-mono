@@ -35,7 +35,7 @@
 import { computed } from 'vue'
 import { useAuthRedirect } from 'fireux-core/runtime/composables/fireux/firebase/useAuthRedirect'
 import { useCommunityDemo } from '../composables/useCommunityDemo'
-definePageMeta({ layout: 'default' })
+definePageMeta({ layout: 'landing' })
 useAuthRedirect()
 const { enrolments, eligibleForCap } = useCommunityDemo()
 const enrolledCount = computed(() => Object.keys(enrolments.value).length)

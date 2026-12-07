@@ -48,6 +48,8 @@
 </template>
 
 <script setup lang="ts">
+definePageMeta({ layout: 'docs' })
+
 import MiseboxItemDetail from 'fireux-misebox/item/Detail.vue'
 import { kitchenMargherita, nameOnlyMargherita, supplierMargherita } from '../../../dev/miseboxItemStudy'
 

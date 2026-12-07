@@ -30,6 +30,6 @@
 
 <script setup lang="ts">
 import { useCommunityDemo } from '../../composables/useCommunityDemo'
-definePageMeta({ layout: 'default' })
+definePageMeta({ layout: 'landing' })
 const { programmes } = useCommunityDemo()
 </script>

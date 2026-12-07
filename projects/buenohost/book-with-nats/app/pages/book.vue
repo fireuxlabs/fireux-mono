@@ -121,7 +121,7 @@
 import { computed, reactive, ref } from 'vue'
 import { bookWithNatsContent, primaryNatsProperty } from '../content/site'
 
-definePageMeta({ layout: 'nats-default' })
+definePageMeta({ layout: 'landing' })
 
 const today = new Date().toISOString().slice(0, 10)
 const route = useRoute()

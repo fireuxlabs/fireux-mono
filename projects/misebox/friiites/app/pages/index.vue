@@ -38,7 +38,7 @@ const projection = computed(() => {
 })
 
 definePageMeta({
-  layout: 'templates',
+  layout: 'landing',
   nav: {
     key: 'home',
     label: 'Home',

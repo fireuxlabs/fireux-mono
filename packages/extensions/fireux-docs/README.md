@@ -20,11 +20,10 @@ FireUX and Misebox opt into [the Library layer](library/nuxt.config.ts). It
 shares the development-only route policy. Each App owns its pages and
 examples. The existing developer guides retain their own layer.
 
-The [Library route parent](library/app/pages/docs.vue) composes
-[`DocsReading`](app/components/Docs/Reading.vue) within Core's Default layout.
-An App can supply its own reading navigation in its Docs route parent. The
-system layout study at `/docs/components/layouts` renders the native Default
-and Workspace layouts in separate previews.
+The native [`docs` layout](app/layouts/docs.vue) composes the shared header,
+reading navigation and page content. Apps can supply their own navigation with
+`docsNavigation` in native App configuration. The system layout study at
+`/docs/components/layouts` previews the shared Default, Workspace and Docs layouts.
 
 The native layer provides [DocsSection](app/components/Docs/Section.vue) for
 headings and content, [DocsExample](app/components/Docs/Example.vue) for live

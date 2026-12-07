@@ -19,7 +19,7 @@ const pageTitle = page.title
 const pageSubtitle = page.subtitle
 
 definePageMeta({
-  layout: 'latap-default',
+  layout: 'landing',
 })
 
 useSeoMeta({

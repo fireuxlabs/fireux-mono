@@ -98,7 +98,7 @@
 import { computed, reactive, ref } from 'vue'
 import { ausfinnContent } from '../content/site'
 
-definePageMeta({ layout: 'ausfinn-default' })
+definePageMeta({ layout: 'landing' })
 
 const route = useRoute()
 const requestedStay = String(route.query.stay || '')

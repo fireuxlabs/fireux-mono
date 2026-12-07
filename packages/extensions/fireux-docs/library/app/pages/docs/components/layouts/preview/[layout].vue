@@ -12,7 +12,7 @@
 definePageMeta({ layout: false, key: route => route.path })
 
 const name = useRoute().params.layout
-if (name !== 'default' && name !== 'workspace') {
+if (name !== 'default' && name !== 'workspace' && name !== 'docs') {
   throw createError({ statusCode: 404, statusMessage: 'Layout preview not found' })
 }
 </script>

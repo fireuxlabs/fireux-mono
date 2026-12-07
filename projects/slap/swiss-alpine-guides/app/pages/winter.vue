@@ -20,7 +20,7 @@
 import { useSeo } from 'fireux-core/runtime/composables/fireux/seo/useSeo'
 import { activities } from '~/content/activities'
 import { buildSiteJsonLd } from '~/utils/site-seo'
-definePageMeta({ layout: 'alpine', colorMode: 'light' })
+definePageMeta({ layout: 'landing', colorMode: 'light' })
 useSeo({
   title: 'Winter mountain activities | Swiss Alpine Guides, Interlaken',
   description:

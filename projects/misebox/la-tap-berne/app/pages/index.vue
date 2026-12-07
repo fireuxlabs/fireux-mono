@@ -44,7 +44,7 @@ const page = laTapBerneContent.pages.index
 const home = laTapBerneContent.pages.home
 
 definePageMeta({
-  layout: 'latap-default',
+  layout: 'landing',
 })
 
 useSeoMeta({

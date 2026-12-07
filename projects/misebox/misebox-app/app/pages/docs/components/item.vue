@@ -44,6 +44,8 @@
 </template>
 
 <script setup lang="ts">
+definePageMeta({ layout: 'docs' })
+
 import type { Item } from 'fireux-core/item'
 import model from 'fireux-core/item?raw'
 

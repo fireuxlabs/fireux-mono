@@ -8,7 +8,7 @@ import { featuredActivities } from '~/content/activities'
 import { buildSiteJsonLd } from '~/utils/site-seo'
 
 definePageMeta({
-  layout: 'alpine',
+  layout: 'landing',
   colorMode: 'light',
 })
 

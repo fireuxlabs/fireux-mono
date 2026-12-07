@@ -32,6 +32,8 @@
 </template>
 
 <script setup lang="ts">
+definePageMeta({ layout: 'docs' })
+
 import { formatPrice } from 'fireux-core/format-price'
 import model from 'fireux-kitchens/models/item?raw'
 import { previouslyRecordedPrice, tortillaStudy } from '../../../../dev/itemStudy'

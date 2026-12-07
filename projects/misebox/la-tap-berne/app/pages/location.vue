@@ -15,7 +15,7 @@ const pageTitle = page.title
 const pageSubtitle = laTapBerneContent.brand.address
 
 definePageMeta({
-  layout: 'latap-default',
+  layout: 'landing',
 })
 
 useSeoMeta({

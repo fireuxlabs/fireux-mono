@@ -9,9 +9,9 @@
       <template #left>
         <UNavigationMenu :items="navigation" orientation="vertical" aria-label="Documentation" />
       </template>
-      <div>
+      <main>
         <slot />
-      </div>
+      </main>
     </UPage>
   </UContainer>
 </template>

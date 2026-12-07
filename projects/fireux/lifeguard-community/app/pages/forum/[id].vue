@@ -23,7 +23,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useCommunityDemo } from '../../composables/useCommunityDemo'
-definePageMeta({ layout: 'default' })
+definePageMeta({ layout: 'landing' })
 const route = useRoute()
 const { topics } = useCommunityDemo()
 const topic = computed(() =>
