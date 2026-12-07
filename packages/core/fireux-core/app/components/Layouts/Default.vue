@@ -1,3 +1,4 @@
+<!-- packages/core/fireux-core/app/components/Layouts/Default.vue -->
 <template>
   <div>
     <UHeader />

@@ -1,6 +1,6 @@
 # Runtime ownership
 
-Updated: 2026-12-04
+Updated: 2026-12-07
 Role: implementation map for the [FireUX spine](fireux.md#active-spine)
 
 FireUX colocates domain implementation in `entities/<Entity>/`. Nuxt owns
@@ -17,6 +17,9 @@ and consuming Apps retain their current layout until their own alignment.
 | Runtime-neutral domain contracts | `shared/` | Import explicitly and export a package path for external consumers. |
 | Trusted operations and storage models | `server/` | Native handlers in `server/api/` or `server/routes/` import the operations. |
 | Owned records | `records/<Record>/` | Apply the same placement within the Record where needed. |
+
+Keep system-wide assets in `app/assets/`. An Entity can keep assets it owns
+in `entities/<Entity>/assets/` when needed.
 
 Create directories only for responsibilities the Entity has. Include colocated
 files in the applicable Nuxt TypeScript projects. Keep pages, layouts,
