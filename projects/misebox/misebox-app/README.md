@@ -7,11 +7,13 @@ Users can list and open their authorized Kitchens. AppUser membership is
 independent of Kitchen ownership. Misebox is operational-first and is the
 first implementation of the [shared Workspace page convention](../../../docs/concepts/workspace.md#app-experiences-and-page-structure).
 The [Workspace entrance](app/pages/workspace.vue) is available at `/workspace`
-and at its native alias `/`. It inherits the shared Workspace shell and
+and at its native alias `/`. Its layout composes the shared Workspace shell and
 displays the account’s authorized Kitchens as tabs. The first available
-Kitchen is selected by default, with its summary below the tabs.
-The Kitchen directory lives at `/kitchens`, and direct Kitchen details use
-Core's Default layout. Personal account content lives at `/account`.
+Kitchen is selected by default, with its summary below the tabs. The sidebar
+links to the selected Kitchen’s pages and offers the same selection above the
+account link. The Kitchen directory lives at `/kitchens`. Kitchen detail and
+management pages share the Workspace layout. Personal account content lives
+at `/account`.
 
 In development, the Kitchen directory can compare the signed-in account’s
 Kitchen documents, the directory API response, and the native model. The raw read

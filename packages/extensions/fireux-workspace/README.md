@@ -12,14 +12,17 @@ group. The sidebar shows the App wordmark. In Apps with an
 `/account` page, the sidebar footer links to it and shows the signed-in user's
 avatar and name. It prefers the saved FireUX User avatar and falls back to the
 Firebase provider photo. Signed-out visitors see the same link with a generic
-user icon.
+user icon. Apps can supply domain navigation and an Entity switcher through
+the layout’s sidebar slots.
 
 The panel composes the [navbar](app/components/Workspace/DashboardNavbar.vue)
 above the page content. `useWorkspace()` exposes the account-scoped selection
 alongside Core Auth, the FireUX User profile, and current AppUser membership.
-Pages select from their authorized domain collection. The navbar shows the
-selected name or falls back to **Workspace**. Firebase identity lives at
-`auth.user`.
+Domains supply an authorized collection. Workspace maps its tabs, selects the
+first available record by default, and reconciles changes to the collection.
+The navbar shows the selected name or falls back to **Workspace**. The shared
+navigation renders Overview alongside destinations supplied by the App.
+Firebase identity lives at `auth.user`.
 
 ## Historical runtime
 

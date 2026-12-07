@@ -1,7 +1,6 @@
 <!-- projects/fireux/fireux-app/app/pages/workspace.vue -->
 <template>
   <div>
-    <h1>{{ greeting }}</h1>
     <img v-if="avatar" :src="avatar" alt="Account avatar" width="96" height="96">
     <pre>{{ {
       auth: {
@@ -31,7 +30,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'workspace' })
 
-const { auth, user, appUser, greeting } = useProjectWorkspace()
+const { auth, user, appUser } = useProjectWorkspace()
 const firebaseUser = auth?.user
 const { data: profile } = user
 const { data: membership } = appUser

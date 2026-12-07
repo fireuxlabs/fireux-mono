@@ -15,19 +15,34 @@ export function useWorkspaceSelection() {
   })
 }
 
-export function useWorkspace(entity?: string) {
+export function useWorkspace<Entity extends WorkspaceSelection>(getEntities?: () => readonly Entity[] | null | undefined) {
   const auth = useAuth()
   const user = useUser()
   const appUser = useAppUser()
-  const greeting = entity
-    ? `Hello ${entity} Workspace`
-    : 'Hello Workspace'
+  const selection = useWorkspaceSelection()
+  const entities = computed(() => getEntities?.() ?? [])
+  const selectedId = computed({
+    get: () => selection.value?.id,
+    set: id => select(entities.value.find(entity => entity.id === id)),
+  })
+  const selectedEntity = computed(() => entities.value.find(entity => entity.id === selectedId.value))
+  const tabs = computed(() => entities.value.map(({ id, name }) => ({ label: name, value: id })))
+
+  function select(entity?: WorkspaceSelection) {
+    selection.value = entity && { id: entity.id, name: entity.name }
+  }
+
+  if (getEntities) {
+    watch(entities, entries => select(selectedEntity.value ?? entries[0]), { immediate: true })
+    onScopeDispose(() => select())
+  }
 
   return {
     auth,
     user,
     appUser,
-    greeting,
-    selectedEntity: useWorkspaceSelection(),
+    selectedId,
+    selectedEntity,
+    tabs,
   }
 }

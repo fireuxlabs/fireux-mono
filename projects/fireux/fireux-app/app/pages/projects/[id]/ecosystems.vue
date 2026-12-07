@@ -1,7 +1,6 @@
 <!-- projects/fireux/fireux-app/app/pages/projects/[id]/ecosystems.vue -->
 <template>
   <section class="project-ecosystems">
-    <h1>{{ greeting }}</h1>
     <UPageHeader :as="{ title: 'h2' }" title="Ecosystems" />
     <template v-if="data?.length">
       <div v-for="ecosystem in data" :key="ecosystem.id">
@@ -21,7 +20,6 @@ definePageMeta({ layout: 'workspace' })
 
 const route = useRoute()
 const id = typeof route.params.id === 'string' ? route.params.id : undefined
-const { greeting } = useProjectWorkspace()
 const session = useAuth()
 const ready = computed(() => session?.ready.value)
 const user = computed(() => ready.value ? session?.user.value : null)
