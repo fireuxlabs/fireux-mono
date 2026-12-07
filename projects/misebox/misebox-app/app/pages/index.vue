@@ -1,10 +1,18 @@
 <!-- projects/misebox/misebox-app/app/pages/index.vue -->
 <template>
-  <KitchenWorkspaceIndex />
+  <UserDetail v-if="signedIn" :terms-url="termsUrl" :privacy-url="privacyUrl">
+    <AppUserDetail />
+  </UserDetail>
+  <AuthDetail v-else sign-in-label="Sign in with Google" :provider="googleProvider" />
 </template>
 
 <script setup lang="ts">
-import KitchenWorkspaceIndex from '~/Kitchen/components/Workspace/Index.vue'
+import { GoogleAuthProvider } from 'firebase/auth'
 
 definePageMeta({ layout: 'workspace' })
+
+const session = useAuth()
+const signedIn = computed(() => Boolean(session?.ready.value && session.user.value))
+const googleProvider = new GoogleAuthProvider()
+const { termsUrl, privacyUrl } = useRuntimeConfig().public.profileConsent
 </script>

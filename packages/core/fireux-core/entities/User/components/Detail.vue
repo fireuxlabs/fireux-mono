@@ -1,5 +1,9 @@
+<!-- packages/core/fireux-core/entities/User/components/Detail.vue -->
 <template>
-  <UserDetailCard v-if="data" :user="data" />
+  <template v-if="data">
+    <UserDetailCard :user="data" />
+    <slot />
+  </template>
   <UserCreate
     v-else-if="accountId && canCreate && termsUrl && privacyUrl"
     :key="accountId"

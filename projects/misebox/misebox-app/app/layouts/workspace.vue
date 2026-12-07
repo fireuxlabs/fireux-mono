@@ -15,7 +15,7 @@
       />
       <template #footer>
         <div class="workspace-sidebar-footer">
-          <KitchenSwitcher v-if="!directKitchen" :kitchen="kitchen" />
+          <KitchenSwitcher v-if="inWorkspace && !directKitchen" :kitchen="kitchen" />
           <WorkspaceUserMenu />
         </div>
       </template>
@@ -29,7 +29,7 @@
         <UEmpty
           v-if="inWorkspace && !kitchen && !pending"
           :title="error ? 'Could not open your Workspace' : 'Choose a Kitchen'"
-          :actions="[{ label: 'Your Kitchens', to: directKitchen ? '/kitchens' : '/' }]"
+          :actions="[{ label: 'Your Kitchens', to: '/kitchens' }]"
         />
       </UContainer>
     </LayoutsWorkspace>
@@ -42,7 +42,7 @@ import KitchenSwitcher from '~/Kitchen/components/Switcher.vue'
 const route = useRoute()
 const inWorkspace = computed(() => route.path !== '/')
 const directKitchen = computed(() => route.meta.kitchenFromRoute === true)
-const id = useWorkspaceKitchenId(useRouter().currentRoute.value)
+const id = inWorkspace.value ? useWorkspaceKitchenId(useRouter().currentRoute.value) : undefined
 const { kitchen: { data: kitchen, error, pending } } = useKitchenWorkspace(id)
 const navigation = computed(() => {
   const base = directKitchen.value && kitchen.value

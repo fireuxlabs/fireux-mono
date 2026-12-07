@@ -18,7 +18,10 @@ const workspaceKey = computed(() => {
   const { meta, params } = route.value
   if (meta.layout !== 'workspace') return
 
+  const uid = session?.user.value?.uid
+  if (route.value.path === '/') return JSON.stringify([uid])
+
   const id = meta.kitchenFromRoute ? params.id : selection.value?.id
-  return JSON.stringify([session?.user.value?.uid, id])
+  return JSON.stringify([uid, id])
 })
 </script>

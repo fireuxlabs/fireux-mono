@@ -1,8 +1,9 @@
+<!-- packages/core/fireux-core/app/components/Auth/Detail.client.vue -->
 <template>
   <UPageCard
     v-if="auth"
     as="section"
-    :description="ready && !user ? 'Sign in to access your profile and membership.' : undefined"
+    :description="ready && !user ? 'Sign in to access your profile.' : undefined"
   >
     <template #title><h2>{{ user ? 'Your account' : 'Sign in' }}</h2></template>
 
