@@ -2,7 +2,7 @@
 <template>
   <div>
     <h1>{{ greeting }}</h1>
-    <img v-if="firebaseUser?.photoURL" :src="firebaseUser.photoURL" alt="Account avatar" width="96" height="96">
+    <img v-if="avatar" :src="avatar" alt="Account avatar" width="96" height="96">
     <pre>{{ {
       auth: {
         ready: auth?.ready.value ?? false,
@@ -16,6 +16,8 @@
         id: profile.id,
         displayName: profile.display_name,
         handle: profile.handle,
+        avatar: profile.avatar.split(/[?#]/, 1)[0] || null,
+        bio: profile.bio,
       } : null,
       appUser: membership ? {
         appId: membership.appId,
@@ -33,4 +35,5 @@ const { auth, user, appUser, greeting } = useProjectWorkspace()
 const firebaseUser = auth?.user
 const { data: profile } = user
 const { data: membership } = appUser
+const avatar = computed(() => profile.value?.avatar || firebaseUser?.value?.photoURL)
 </script>
