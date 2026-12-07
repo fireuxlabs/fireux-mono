@@ -21,6 +21,8 @@
 </template>
 
 <script setup lang="ts">
+import { formatPrice } from 'fireux-core/format-price'
+
 const props = defineProps<{ kitchenId?: string }>()
 const { data, error, refresh } = useOrder({ kitchenId: props.kitchenId })
 

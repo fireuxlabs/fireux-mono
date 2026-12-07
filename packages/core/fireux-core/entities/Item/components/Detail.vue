@@ -28,6 +28,7 @@
 </template>
 
 <script setup lang="ts">
+import { formatPrice } from '../../../shared/utils/format-price'
 import type { Item } from '../shared/item'
 
 const props = defineProps<{ item: Item; currency?: string }>()

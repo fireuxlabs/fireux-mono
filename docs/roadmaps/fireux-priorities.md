@@ -57,8 +57,8 @@ See the [Core implementation](../../packages/core/fireux-core/README.md) and
 | Server Auth | Implemented. Token verification resolves caller identity. Callers acquire Firestore separately. |
 | Protected HTTP | Protected reads use native Nuxt acquisition with `$firebaseFetch`. Account-keyed App lifecycles dispose old reads. |
 | Native consumer cutover | Misebox, FireUX Platform and Bären use the same Core Auth plugin and transport. Core emulator access retired. The SDK proof fixture is isolated. |
-| Final offline system audit | Core runtime, package and presentation files reviewed outside `entities/`. Nuxt scans discovered Entity component directories with existing names. Firebase browser initialization lives in its single calling plugin. All four package exports have consumers. |
-| System presentation | Flattened the default layout file with its public name intact. Item typography scoping and locale are queued for the existing Item review. |
+| Final offline system audit | Core runtime, package and presentation files reviewed outside `entities/`. Nuxt scans discovered Entity component directories with existing names. Firebase browser initialization lives in its single calling plugin. Package exports were checked against their consumers. |
+| System presentation | Flattened the default layout file with its public name intact. Item typography scoping is queued for the existing Item review. |
 | Local verification | Misebox and FireUX Platform builds passed. Both Apps and Bären type-checked with identical Core component names and paths. All package exports resolved. Prior target-policy and loopback evidence remains recorded. |
 | Hosted verification | On `misebox-78f9c / misebox`, Nitro and the Firebase JavaScript SDK read the configured App and Ecosystem. In Firefox Developer Edition, Google sign-in worked, both protected account reads returned `200`, and sign-out cleared both sections. One profile read initially returned `503` during server token verification and succeeded on repeat. Signed-out protected routes returned `401`. Switching accounts still requires a second existing account. |
 

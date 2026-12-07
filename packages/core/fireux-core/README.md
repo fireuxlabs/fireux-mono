@@ -86,7 +86,7 @@ owner name. Generic App components use native `app/components/` discovery.
 ## Package interface
 
 The [package manifest](package.json) exposes `fireux-core/layer` to consuming
-Apps, `fireux-core/currency` and `fireux-core/item` to domain packages, and
+Apps, shared currency, price and Item utilities to domain packages, and
 `fireux-core/server/ecosystem-response` to the Project server. Core owns its
 Firebase browser and Admin SDKs, VueFire, and H3. Consuming Apps provide Nuxt,
 Nuxt UI, and Vue as peers.
@@ -115,8 +115,9 @@ The required `image` string
 is empty when an Item has no image. Core provides Pill, Card and
 [Detail](entities/Item/components/Detail.vue) presentations. Detail accepts a
 default slot for additional content and preserves the image area with a neutral
-icon when the image is empty. [Price formatting](app/utils/format-price.ts)
-is shared across record types.
+icon when the image is empty. [Price formatting](shared/utils/format-price.ts)
+is shared across record types through `fireux-core/format-price`. It uses the
+native Intl locale unless the caller supplies one.
 Item price validation accepts nonnegative amounts with up to two decimals.
 [Currency membership](shared/utils/is-currency.ts) is available through
 `fireux-core/currency`. Kitchen, KitchenItem and Product use it to check

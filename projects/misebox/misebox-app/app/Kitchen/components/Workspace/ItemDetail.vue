@@ -12,6 +12,7 @@
 </template>
 
 <script setup lang="ts">
+import { formatPrice } from 'fireux-core/format-price'
 import MiseboxItemDetail from 'fireux-misebox/item/Detail.vue'
 
 const { kitchenId, itemId } = defineProps<{ kitchenId?: string; itemId?: string }>()

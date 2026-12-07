@@ -46,6 +46,8 @@
 </template>
 
 <script setup lang="ts">
+import { formatPrice } from 'fireux-core/format-price'
+
 type MenuItem = { id: string; name: string; description?: string; price: number }
 type BasketItem = MenuItem & { quantity: number }
 const props = defineProps<{

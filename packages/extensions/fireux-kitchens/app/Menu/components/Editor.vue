@@ -52,6 +52,7 @@
 </template>
 
 <script setup lang="ts">
+import { formatPrice } from 'fireux-core/format-price'
 import { isCurrency } from 'fireux-core/currency'
 import type { MenuChange } from '../../../shared/Menu/menu.model'
 

@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     "./currency": "./shared/utils/is-currency.ts",
+    "./format-price": "./shared/utils/format-price.ts",
     "./item": "./entities/Item/shared/item.ts",
     "./server/ecosystem-response": "./entities/Ecosystem/server/to-response.ts",
     "./layer": "./nuxt.config.ts"

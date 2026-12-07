@@ -19,6 +19,7 @@
 </template>
 
 <script setup lang="ts">
+import { formatPrice } from 'fireux-core/format-price'
 import type { Menu, MenuItem } from 'fireux-kitchens/models/menu'
 
 defineProps<{ menu: Menu; currency: string }>()
