@@ -23,9 +23,11 @@ current product needs.
 **Native first. Compose second. Extend only where necessary.** Before adding
 functionality, inspect what Nuxt, Nuxt UI, Firebase, VueFire and existing
 FireUX code already provide. Every new file, abstraction or wrapper must own
-a demonstrated responsibility that direct composition cannot fulfill. Update
-affected consumers and retire superseded code within scope. Preserve persisted
-data, security and explicitly retained workflows.
+a demonstrated responsibility that direct composition cannot fulfill. Establish
+the intended ownership and composition first, then adapt affected consumers
+and retire superseded code within scope. Keep pass-through wiring only when it
+serves a current responsibility. Preserve persisted data, security and
+explicitly retained workflows.
 
 Use native Nuxt auto-imports for components and composables discovered by
 the App or its layers. Use explicit imports when Nuxt does not discover the

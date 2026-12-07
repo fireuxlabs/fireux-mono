@@ -71,7 +71,6 @@ declare global {
   const useFetch: typeof import('nuxt/app')['useFetch']
   const useAsyncData: typeof import('nuxt/app')['useAsyncData']
   const useNuxtApp: typeof import('nuxt/app')['useNuxtApp']
-  const useWorkspace: typeof import('../packages/extensions/fireux-workspace/app/composables/useWorkspace')['useWorkspace']
   const createError: typeof import('h3')['createError']
   const setResponseStatus: typeof import('h3')['setResponseStatus']
 }

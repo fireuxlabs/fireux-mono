@@ -76,9 +76,8 @@ placeholder layout.
 
 [Kitchen](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer)
 owns collection, detail, creation and update. Its exact read exposes
-`capabilities.items` for Kitchen-owned Records. `useKitchenWorkspace()`
-currently passes through the shared Workspace value. The data contract remains
-with `useKitchen()`.
+`capabilities.items` for Kitchen-owned Records. The data contract remains with
+`useKitchen()`.
 
 ## Routing and access
 

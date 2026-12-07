@@ -2,7 +2,3 @@
 <template>
   <UDashboardPanel />
 </template>
-
-<script setup lang="ts">
-useWorkspace()
-</script>
