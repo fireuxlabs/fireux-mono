@@ -6,6 +6,6 @@
 <script setup lang="ts">
 definePageMeta({
   alias: '/',
-  layout: { name: 'workspace', props: { useWorkspace: useKitchenWorkspace } },
+  layout: 'workspace',
 })
 </script>

@@ -4,7 +4,5 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{ useWorkspace?: () => void }>()
-const setupWorkspace = props.useWorkspace ?? useWorkspace
-setupWorkspace()
+useWorkspace()
 </script>

@@ -11,8 +11,7 @@ The native [`workspace` layout](app/layouts/workspace.vue) composes the
 group. The sidebar shows the App wordmark. In Apps with an
 `/account` page, the sidebar footer links to it and shows the signed-in user's
 avatar and name. Signed-out visitors see the same link with a generic user icon.
-Misebox passes `useKitchenWorkspace` to the panel through the inherited
-layout's `useWorkspace` prop. The panel defaults to the shared composable.
+The panel calls the shared `useWorkspace()` composable directly.
 
 ## Historical runtime
 

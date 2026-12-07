@@ -2,10 +2,6 @@
 <template>
   <UDashboardGroup>
     <WorkspaceDashboardSidebar />
-    <WorkspaceDashboardPanel :use-workspace="props.useWorkspace" />
+    <WorkspaceDashboardPanel />
   </UDashboardGroup>
 </template>
-
-<script setup lang="ts">
-const props = defineProps<{ useWorkspace?: () => void }>()
-</script>
