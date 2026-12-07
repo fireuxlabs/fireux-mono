@@ -5,11 +5,10 @@ to the environment for managing an entity. The
 optional native layer is `fireux-workspace/layer`. Add it beside Core and the
 entity layer in the consuming App's Nuxt configuration.
 
-The native [`workspace` layout](app/layouts/workspace.vue) currently renders
-only the value supplied by its Workspace composable. Misebox uses native
+The native [`workspace` layout](app/layouts/workspace.vue) uses Nuxt UI's
+dashboard group, sidebar and panel. The sidebar shows the App wordmark and
+the panel shows the value from the Workspace composable. Misebox uses native
 layout props to connect `useKitchenWorkspace()` to the inherited layout.
-The current checkpoint is complete when `Hello World` reaches the browser
-through that chain. Add Workspace responsibilities one at a time.
 
 ## Historical runtime
 

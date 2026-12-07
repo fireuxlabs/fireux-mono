@@ -1,6 +1,18 @@
 <!-- packages/extensions/fireux-workspace/app/layouts/workspace.vue -->
 <template>
-  <main>{{ message }}</main>
+  <UDashboardGroup>
+    <UDashboardSidebar>
+      <template #header>
+        <AppWordmark />
+      </template>
+    </UDashboardSidebar>
+
+    <UDashboardPanel>
+      <template #body>
+        <main>{{ message }}</main>
+      </template>
+    </UDashboardPanel>
+  </UDashboardGroup>
 </template>
 
 <script setup lang="ts">
