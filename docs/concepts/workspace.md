@@ -44,9 +44,8 @@ remains the FireUX spine.
 Core owns the native [Default layout](../../packages/core/fireux-core/app/layouts/default.vue)
 for the shared header, main content and footer. FireUX Workspace owns the native
 [Workspace layout](../../packages/extensions/fireux-workspace/app/layouts/workspace.vue)
-for the operator experience. The layout composes the sidebar and panel.
-The [Workspace layer](../../packages/extensions/fireux-workspace/README.md)
-connects route metadata to the panel through Vue context.
+for the operator experience. The layout composes the sidebar and renders
+page content in the panel's default slot.
 
 Tenant operator experiences use Workspace. A Tenant's branded public chrome
 belongs in its own `landing` layout. Standalone and Ecosystem Apps use Default
@@ -68,8 +67,8 @@ starts with four files:
 Add files for demonstrated entity or relationship requirements. These four
 responsibilities belong to the entity. `useProject({ id })` acquires the
 exact Project, and `useProject()` owns Collection and creation.
-`useProjectWorkspace()` supplies the Project greeting and exposes the linked
-Ecosystems capability, which takes the exact Project ID when called.
+`useProjectWorkspace()` supplies the Project greeting.
+`useProjectEcosystems(id)` acquires the linked Ecosystems for the exact Project.
 
 ## Native Kitchen reference
 

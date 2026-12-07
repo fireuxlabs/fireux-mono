@@ -24,8 +24,9 @@ The layer discovers Vue components and composables under
   It cancels creation on account or view changes and reconciles the confirmed
   result into the shared collection.
 - [`useProjectWorkspace()`](layer/app/Project/composables/useProjectWorkspace.ts)
-  composes the Project greeting. Its `capabilities.ecosystems(id)` acquires
-  linked active and inactive Ecosystems through the existing protected route.
+  composes the Project greeting. The Ecosystems page uses
+  [`useProjectEcosystems(id)`](layer/app/Project/composables/useProjectEcosystems.ts)
+  to read linked active and inactive Ecosystems through the protected route.
 - [FireUX](../../../projects/fireux/fireux-app/README.md) supplies the route ID,
   navigation, links, and account/Project layout key. It uses the Project
   layer's [remembered selection](layer/app/Project/composables/useProjectSelection.ts)

@@ -18,7 +18,7 @@ See the [shared page convention](../../../docs/concepts/workspace.md#app-experie
 | `/docs/components/item` | Universal Item contract and example data |
 | `/projects` | Owned Projects |
 | `/projects/[id]` | Project detail with an owner-checked read |
-| `/projects/[id]/ecosystems` | Project Workspace greeting during the rebuild |
+| `/projects/[id]/ecosystems` | Project Workspace greeting and linked Ecosystems |
 
 ## Components
 

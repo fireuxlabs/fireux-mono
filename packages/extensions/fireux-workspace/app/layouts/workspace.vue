@@ -2,6 +2,8 @@
 <template>
   <UDashboardGroup>
     <WorkspaceDashboardSidebar />
-    <WorkspaceDashboardPanel />
+    <WorkspaceDashboardPanel>
+      <slot />
+    </WorkspaceDashboardPanel>
   </UDashboardGroup>
 </template>

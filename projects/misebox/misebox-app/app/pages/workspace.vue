@@ -1,12 +1,13 @@
 <!-- projects/misebox/misebox-app/app/pages/workspace.vue -->
 <template>
-  <div />
+  <h1>{{ greeting }}</h1>
 </template>
 
 <script setup lang="ts">
+const { greeting } = useKitchenWorkspace()
+
 definePageMeta({
   alias: '/',
   layout: 'workspace',
-  workspaceGreeting: useKitchenWorkspace().greeting,
 })
 </script>

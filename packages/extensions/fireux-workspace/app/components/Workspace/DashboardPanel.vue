@@ -2,11 +2,9 @@
 <template>
   <UDashboardPanel>
     <template #body>
-      <main>{{ greeting }}</main>
+      <main>
+        <slot />
+      </main>
     </template>
   </UDashboardPanel>
 </template>
-
-<script setup lang="ts">
-const greeting = inject(workspaceGreetingKey)
-</script>

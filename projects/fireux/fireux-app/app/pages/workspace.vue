@@ -1,8 +1,10 @@
 <!-- projects/fireux/fireux-app/app/pages/workspace.vue -->
 <template>
-  <div />
+  <h1>{{ greeting }}</h1>
 </template>
 
 <script setup lang="ts">
 definePageMeta({ layout: 'workspace' })
+
+const { greeting } = useWorkspace()
 </script>

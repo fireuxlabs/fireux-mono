@@ -1,14 +1,11 @@
 <!-- packages/extensions/fireux-docs/library/app/pages/docs/components/layouts/preview/[layout].vue -->
 <template>
-  <WorkspaceLayout v-if="name === 'workspace'" />
-  <NuxtLayout v-else :name="name">
+  <NuxtLayout :name="name">
     <UPageHeader title="Page content" />
   </NuxtLayout>
 </template>
 
 <script setup lang="ts">
-import WorkspaceLayout from 'fireux-workspace/layouts/workspace.vue'
-
 definePageMeta({ layout: false, key: route => route.path })
 
 const name = useRoute().params.layout

@@ -1,11 +1,14 @@
 <!-- projects/misebox/misebox-app/app/pages/kitchens/[id].vue -->
 <template>
-  <NuxtPage />
+  <div>
+    <h1 v-if="route.meta.layout === 'workspace'">{{ greeting }}</h1>
+    <NuxtPage />
+  </div>
 </template>
 
 <script setup lang="ts">
-definePageMeta({
-  layout: 'workspace',
-  workspaceGreeting: useKitchenWorkspace().greeting,
-})
+definePageMeta({ layout: 'workspace' })
+
+const route = useRoute()
+const { greeting } = useKitchenWorkspace()
 </script>
