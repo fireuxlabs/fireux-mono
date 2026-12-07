@@ -8,10 +8,14 @@
     <nav aria-label="Workspace">
       <UButton to="/kitchens" label="Kitchen workspace" color="neutral" variant="outline" />
     </nav>
+    <footer>
+      <AppAttribution />
+    </footer>
   </UContainer>
 </template>
 
 <script setup lang="ts">
+import { AppAttribution } from '#components'
 import { GoogleAuthProvider } from 'firebase/auth'
 
 const googleProvider = new GoogleAuthProvider()

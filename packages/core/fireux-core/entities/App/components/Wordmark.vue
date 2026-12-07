@@ -12,14 +12,19 @@
 </template>
 
 <script setup lang="ts">
+const props = defineProps<{
+  brand?: { name: string; lightWordmark: string; darkWordmark: string }
+}>()
 const { app } = useAppConfig() as { app?: { name?: string } }
 const colorMode = useColorMode()
 const failedWordmark = ref<string>()
 
-const name = app?.name ?? 'Home'
+const name = computed(() => props.brand?.name ?? app?.name ?? 'Home')
 const wordmark = computed(() => {
   if (colorMode.unknown) return undefined
-  return colorMode.value === 'dark' ? '/img/app/wordmark-dark.png' : '/img/app/wordmark-light.png'
+  return colorMode.value === 'dark'
+    ? props.brand?.darkWordmark ?? '/img/app/wordmark-dark.png'
+    : props.brand?.lightWordmark ?? '/img/app/wordmark-light.png'
 })
 </script>
 

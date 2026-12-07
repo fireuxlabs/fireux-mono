@@ -17,6 +17,7 @@
         <div class="workspace-sidebar-footer">
           <KitchenSwitcher v-if="inWorkspace && !directKitchen" :kitchen="kitchen" />
           <WorkspaceUserMenu />
+          <AppAttribution />
         </div>
       </template>
     </UDashboardSidebar>
@@ -37,6 +38,7 @@
 </template>
 
 <script setup lang="ts">
+import { AppAttribution } from '#components'
 import KitchenSwitcher from '~/Kitchen/components/Switcher.vue'
 
 const route = useRoute()
