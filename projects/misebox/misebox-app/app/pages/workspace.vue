@@ -7,5 +7,6 @@
 definePageMeta({
   alias: '/',
   layout: 'workspace',
+  workspaceGreeting: useKitchenWorkspace().greeting,
 })
 </script>

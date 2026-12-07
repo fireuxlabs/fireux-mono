@@ -62,6 +62,8 @@ declare module '#build' {
 declare global {
   const defineAppConfig: typeof import('nuxt/app')['defineAppConfig']
   const computed: typeof import('vue')['computed']
+  const inject: typeof import('vue')['inject']
+  const defineNuxtPlugin: typeof import('nuxt/app')['defineNuxtPlugin']
   const definePageMeta: typeof import('../node_modules/nuxt/dist/pages/runtime/composables')['definePageMeta']
   const useRoute: typeof import('nuxt/app')['useRoute']
   const useRouter: typeof import('nuxt/app')['useRouter']
@@ -71,6 +73,8 @@ declare global {
   const useFetch: typeof import('nuxt/app')['useFetch']
   const useAsyncData: typeof import('nuxt/app')['useAsyncData']
   const useNuxtApp: typeof import('nuxt/app')['useNuxtApp']
+  const useWorkspace: typeof import('../packages/extensions/fireux-workspace/app/composables/useWorkspace')['useWorkspace']
+  const workspaceGreetingKey: typeof import('../packages/extensions/fireux-workspace/app/composables/useWorkspace')['workspaceGreetingKey']
   const createError: typeof import('h3')['createError']
   const setResponseStatus: typeof import('h3')['setResponseStatus']
 }

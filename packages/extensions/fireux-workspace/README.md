@@ -12,6 +12,10 @@ group. The sidebar shows the App wordmark. In Apps with an
 `/account` page, the sidebar footer links to it and shows the signed-in user's
 avatar and name. Signed-out visitors see the same link with a generic user icon.
 
+`useWorkspace()` supplies the greeting. Domain Workspace composables supply
+their Entity name, and the route declares the resulting greeting in its page
+metadata. The layer provides it to the panel through Vue context.
+
 ## Historical runtime
 
 The existing `./runtime/*` exports still point at the historical source.

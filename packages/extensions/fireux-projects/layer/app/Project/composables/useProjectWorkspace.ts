@@ -1,10 +1,6 @@
 // packages/extensions/fireux-projects/layer/app/Project/composables/useProjectWorkspace.ts
-import { useProject } from './useProject'
-
-export function useProjectWorkspace(id?: string) {
-  const project = useProject({ id })
-
-  function ecosystems() {
+export function useProjectWorkspace() {
+  function ecosystems(id?: string) {
     const { $firebaseFetch } = useNuxtApp()
     const session = useAuth()
     const uid = session?.accountId.value
@@ -20,5 +16,5 @@ export function useProjectWorkspace(id?: string) {
     })
   }
 
-  return { project, capabilities: { ecosystems } }
+  return { ...useWorkspace('Project'), capabilities: { ecosystems } }
 }

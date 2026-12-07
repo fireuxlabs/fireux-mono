@@ -4,5 +4,8 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'workspace' })
+definePageMeta({
+  layout: 'workspace',
+  workspaceGreeting: useKitchenWorkspace().greeting,
+})
 </script>

@@ -6,7 +6,7 @@ and Nuxt UI for App, Ecosystem, Auth, User and AppUser. It adds
 collection, creation and detail. Project ownership belongs to the User.
 FireUX is platform-first. The public Landing and individual Project details
 use Core's Default layout. Personal account content lives at `/account`.
-The separate `/workspace` route uses the inherited Workspace placeholder.
+The separate `/workspace` route shows the generic Workspace greeting.
 See the [shared page convention](../../../docs/concepts/workspace.md#app-experiences-and-page-structure).
 
 | Route | Composition |
@@ -18,7 +18,7 @@ See the [shared page convention](../../../docs/concepts/workspace.md#app-experie
 | `/docs/components/item` | Universal Item contract and example data |
 | `/projects` | Owned Projects |
 | `/projects/[id]` | Project detail with an owner-checked read |
-| `/projects/[id]/ecosystems` | Workspace placeholder during the rebuild |
+| `/projects/[id]/ecosystems` | Project Workspace greeting during the rebuild |
 
 ## Components
 

@@ -1,3 +1,4 @@
+<!-- projects/misebox/baeren-ringgenberg/native/app/pages/kitchens/[id].vue -->
 <template>
   <div>
     <nav aria-label="Workspace navigation">
@@ -8,5 +9,8 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'workspace' })
+definePageMeta({
+  layout: 'workspace',
+  workspaceGreeting: useKitchenWorkspace().greeting,
+})
 </script>
