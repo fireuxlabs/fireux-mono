@@ -2,7 +2,6 @@
 import { initializeApp, type FirebaseOptions } from 'firebase/app'
 import { getAuth } from 'firebase/auth'
 import { useCurrentUser, VueFire, VueFireAuth } from 'vuefire'
-import { isFirebaseProjectId } from '../../shared/firebase-target'
 
 export default defineNuxtPlugin(({ vueApp }) => {
   const { firebaseClient: config } = useRuntimeConfig().public as {
@@ -11,8 +10,9 @@ export default defineNuxtPlugin(({ vueApp }) => {
   if (!config) return
 
   const { databaseId, ...options } = config
-  if (!options.projectId || !isFirebaseProjectId(options.projectId) || !options.apiKey) {
-    throw new Error('Invalid Firebase browser application target')
+  if (typeof options.projectId !== 'string' || !options.projectId.trim() ||
+      typeof options.apiKey !== 'string' || !options.apiKey.trim()) {
+    throw new Error('Firebase browser project and API key are required')
   }
 
   // VueFire's Auth listener resolves the default App outside component setup.

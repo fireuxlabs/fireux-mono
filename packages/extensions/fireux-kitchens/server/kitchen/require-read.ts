@@ -13,7 +13,7 @@ export async function requireKitchenRead(event: H3Event) {
   }
 
   const id = getRouterParam(event, 'id', { decode: true })
-  if (!id || id !== id.trim() || !isFirestoreDocumentId(id)) {
+  if (!isFirestoreDocumentId(id)) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid kitchen ID' })
   }
   const designatedId = getDesignatedKitchenId(event)

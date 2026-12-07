@@ -66,7 +66,8 @@ Admin SDK instance for the private configured target. Protected routes verify
 the caller with [`requireFirebaseUser(event)`](server/utils/require-firebase-user.ts)
 and enforce domain permissions separately. The SDKs own CRUD and
 transactions. The owning Entity defines paths, validation and access policy.
-The consuming App declares the project and database. The Admin SDK uses
+The consuming App declares the project and database. Core requires those
+settings, and Firebase handles target validation. The Admin SDK uses
 Application Default Credentials.
 
 ## Directory ownership

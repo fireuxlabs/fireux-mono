@@ -11,7 +11,7 @@ export async function requireProjectRead(event: H3Event) {
   }
 
   const id = getRouterParam(event, 'id', { decode: true })
-  if (!id || id !== id.trim() || !isFirestoreDocumentId(id)) {
+  if (!isFirestoreDocumentId(id)) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid project ID' })
   }
   const project = await readProjectDetail(db, uid, id)

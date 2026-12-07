@@ -9,11 +9,11 @@ export default defineEventHandler((event) => {
     throw createError({ statusCode: 404, statusMessage: 'Collection unavailable' })
   }
   const kitchenId = getRouterParam(event, 'id', { decode: true })
-  if (!kitchenId || kitchenId !== kitchenId.trim() || !isFirestoreDocumentId(kitchenId)) {
+  if (!isFirestoreDocumentId(kitchenId)) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid Kitchen ID' })
   }
   const menuId = getRouterParam(event, 'menuId', { decode: true })
-  if (!menuId || menuId !== menuId.trim() || !isFirestoreDocumentId(menuId)) {
+  if (!isFirestoreDocumentId(menuId)) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid Menu ID' })
   }
   return readCollectionMenu(useFirestoreServer(event), kitchenId, menuId)

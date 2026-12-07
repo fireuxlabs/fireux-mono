@@ -9,7 +9,7 @@ export default defineEventHandler((event) => {
     throw createError({ statusCode: 404, statusMessage: 'Collection unavailable' })
   }
   const kitchenId = getRouterParam(event, 'id', { decode: true })
-  if (!kitchenId || kitchenId !== kitchenId.trim() || !isFirestoreDocumentId(kitchenId)) {
+  if (!isFirestoreDocumentId(kitchenId)) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid Kitchen ID' })
   }
   return readPublicCollection(useFirestoreServer(event), kitchenId)

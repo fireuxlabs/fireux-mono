@@ -32,7 +32,7 @@ export async function readLegacyMiseboxKitchenIds(event: H3Event, db: Firestore,
     created.nanoseconds < 0 || created.nanoseconds >= 1_000_000_000 ||
     created.seconds !== bound.seconds || created.nanoseconds !== bound.nanoseconds ||
     !Array.isArray(ids) || ids.length > 50 || new Set(ids).size !== ids.length ||
-    !ids.every(id => typeof id === 'string' && id === id.trim() && isFirestoreDocumentId(id))) return []
+    !ids.every(id => isFirestoreDocumentId(id))) return []
 
   return ids as string[]
 }

@@ -14,7 +14,7 @@ export default defineEventHandler(async (event) => {
   } catch {
     throw createError({ statusCode: 400, statusMessage: 'Invalid product ID' })
   }
-  if (id !== id.trim() || !isFirestoreDocumentId(id)) {
+  if (!isFirestoreDocumentId(id)) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid product ID' })
   }
 

@@ -4,6 +4,15 @@ import { createError, getHeader, type H3Event } from 'h3'
 import { getFirebaseAdminApp } from './firebase-admin'
 import { isFirestoreDocumentId } from './firestore-document-id'
 
+const invalidSignInCodes = [
+  'auth/argument-error',
+  'auth/invalid-id-token',
+  'auth/id-token-expired',
+  'auth/id-token-revoked',
+  'auth/user-disabled',
+  'auth/user-not-found',
+]
+
 export async function requireFirebaseUser(event: H3Event) {
   const token = /^Bearer ([^\s]+)$/i.exec(getHeader(event, 'authorization') ?? '')?.[1]
   if (!token) {
@@ -14,9 +23,7 @@ export async function requireFirebaseUser(event: H3Event) {
 
   const identity = await getAuth(app).verifyIdToken(token, true).catch((error: unknown) => {
     const code = (error as { code?: string } | null)?.code
-    if (code === 'auth/argument-error' || code === 'auth/invalid-id-token' ||
-      code === 'auth/id-token-expired' || code === 'auth/id-token-revoked' ||
-      code === 'auth/user-disabled' || code === 'auth/user-not-found') {
+    if (code && invalidSignInCodes.includes(code)) {
       throw createError({ statusCode: 401, statusMessage: 'Invalid Firebase sign-in' })
     }
     throw createError({ statusCode: 503, statusMessage: 'Could not verify sign-in' })

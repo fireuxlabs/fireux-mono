@@ -9,11 +9,11 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, statusMessage: 'Menu unavailable' })
   }
   const kitchen = getRouterParam(event, 'id', { decode: true })
-  if (!kitchen || kitchen !== kitchen.trim() || !isFirestoreDocumentId(kitchen)) {
+  if (!isFirestoreDocumentId(kitchen)) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid Kitchen ID' })
   }
   const menu = getRouterParam(event, 'menuId', { decode: true })
-  if (!menu || menu !== menu.trim() || !isFirestoreDocumentId(menu)) {
+  if (!isFirestoreDocumentId(menu)) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid Menu ID' })
   }
   return readPublicMenu(useFirestoreServer(event), kitchen, menu)

@@ -1,13 +1,11 @@
 // packages/core/fireux-core/server/utils/firestore-document-id.ts
-export function isFirestoreDocumentId(value: unknown): boolean {
-  const segment = typeof value === 'string' ? value.trim() : ''
-  return (
-    Boolean(segment) &&
-    segment !== '.' &&
-    segment !== '..' &&
-    !segment.includes('/') &&
-    !(segment.startsWith('__') && segment.endsWith('__')) &&
-    new TextEncoder().encode(segment).length <= 1_500
-  )
+export function isFirestoreDocumentId(value: unknown): value is string {
+  return typeof value === 'string' &&
+    value.length > 0 &&
+    value === value.trim() &&
+    value !== '.' &&
+    value !== '..' &&
+    !value.includes('/') &&
+    !(value.startsWith('__') && value.endsWith('__')) &&
+    new TextEncoder().encode(value).length <= 1_500
 }
-

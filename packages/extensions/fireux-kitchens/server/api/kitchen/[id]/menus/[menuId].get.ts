@@ -6,7 +6,7 @@ import { readManagedMenu } from '../../../../menu/manage'
 export default defineEventHandler(async (event) => {
   const { reference } = await requireOwnedKitchen(event)
   const menuId = getRouterParam(event, 'menuId', { decode: true })
-  if (!menuId || menuId !== menuId.trim() || !isFirestoreDocumentId(menuId)) {
+  if (!isFirestoreDocumentId(menuId)) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid Menu ID' })
   }
   return readManagedMenu(reference, menuId)

@@ -6,7 +6,7 @@ import { requireKitchenReview } from '../../../../../kitchen/review'
 export default defineEventHandler(async (event) => {
   const reference = await requireKitchenReview(event)
   const id = getRouterParam(event, 'itemId', { decode: true })
-  if (!id || id !== id.trim() || !isFirestoreDocumentId(id)) {
+  if (!isFirestoreDocumentId(id)) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid Item ID' })
   }
   const detail = await readItemDetail(reference, id)
