@@ -7,8 +7,11 @@ entity layer in the consuming App's Nuxt configuration.
 
 The native [`workspace` layout](app/layouts/workspace.vue) uses Nuxt UI's
 dashboard group, sidebar and panel. The sidebar shows the App wordmark and
-the panel shows the value from the Workspace composable. Misebox uses native
-layout props to connect `useKitchenWorkspace()` to the inherited layout.
+the panel shows the value from the Workspace composable. In Apps with an
+`/account` page, the sidebar footer links to it and shows the signed-in user's
+avatar and name. Signed-out visitors see the same link with a generic user icon.
+Misebox uses native layout props to connect `useKitchenWorkspace()` to the
+inherited layout.
 
 ## Historical runtime
 
