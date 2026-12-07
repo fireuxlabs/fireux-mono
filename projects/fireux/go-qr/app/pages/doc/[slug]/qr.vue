@@ -44,7 +44,7 @@
 
       <ULink to="https://go-qr.web.app">
         <span>Powered by</span>
-        <UAvatar src="/img/app/logo.svg" alt="Go QR" size="xs" />
+        <UAvatar src="/img/app/logo.png" alt="Go QR" size="xs" />
         <span>Go QR</span>
       </ULink>
     </div>

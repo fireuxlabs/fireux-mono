@@ -54,7 +54,7 @@ const config: NuxtConfig & {
     head: {
       ...fireux.app?.head,
       link: [
-        ...(fireux.app?.head?.link || []),
+        ...(fireux.app?.head?.link || []).filter(link => link.rel !== 'icon' && link.rel !== 'apple-touch-icon'),
         {
           key: 'fireux-apple-touch-icon',
           rel: 'apple-touch-icon',
@@ -63,9 +63,7 @@ const config: NuxtConfig & {
         },
         {
           rel: 'icon',
-          type: 'image/png',
-          sizes: '32x32',
-          href: '/img/app/favicon.png',
+          href: '/img/app/favicon.ico',
         },
       ],
     },

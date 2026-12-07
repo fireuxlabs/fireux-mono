@@ -81,16 +81,17 @@
           intended surface. Keep the same artwork and spacing in both.
         </p>
         <p>
-          Open your App’s <ULink to="/assets">assets page</ULink> to review the
-          files on light and dark backgrounds. From the repository root, run:
+          Review the artwork on light and dark backgrounds. Declare
+          <code>/img/app/favicon.ico</code> in the App’s Nuxt head configuration.
+          From the repository root, run:
         </p>
         <UCard variant="subtle">
           <pre><code>pnpm check:assets</code></pre>
         </UCard>
         <p>
-          Add an App directory to check just that App. CI, production App builds
-          and release checks reject missing, corrupt or incorrectly sized files.
-          Brand approval and visual contrast still need human review.
+          Add an App directory to check just that App. CI runs the same check
+          for missing, corrupt, or incorrectly sized files. Review the
+          approved artwork and its contrast in the rendered App.
         </p>
       </UPageSection>
 
