@@ -19,6 +19,6 @@
 
 <script setup lang="ts">
 const hasAccount = useRouter().hasRoute('account')
-const auth = useAuth()
+const { auth } = useWorkspace()
 const user = computed(() => auth?.ready.value ? auth.user.value : null)
 </script>

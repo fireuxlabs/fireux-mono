@@ -14,7 +14,8 @@ avatar and name. Signed-out visitors see the same link with a generic user icon.
 
 Workspace pages call `useWorkspace()` or their Entity's Workspace composable
 and render the greeting as page content. The layout renders that content in
-the panel through its default slot.
+the panel through its default slot. `useWorkspace()` exposes Core's existing
+Auth state to all Entity Workspaces. The sidebar uses it for the account footer.
 
 ## Historical runtime
 
