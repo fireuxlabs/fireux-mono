@@ -6,7 +6,7 @@
 <script setup lang="ts">
 definePageMeta({ key: route => route.path })
 const route = useRoute()
-const id = useWorkspaceKitchenId(route)
+const id = useWorkspace().id.value
 const menuId = typeof route.params.menuId === 'string' ? route.params.menuId : undefined
 const basePath = route.path.replace(/\/[^/]+\/?$/, '')
 </script>

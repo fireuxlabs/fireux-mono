@@ -81,8 +81,10 @@ owns collection, detail, creation and update. Its exact read exposes
 `capabilities.items` for Kitchen-owned Records. `useKitchenWorkspace(id)`
 reuses those Item operations. Collection and Detail invoke their respective
 acquisition methods in the consuming page's setup. The layout acquires Kitchen
-Detail without opening Item listeners. Misebox owns route IDs, remembered
-selection and navigation.
+Detail without opening Item listeners. Misebox supplies the route identity
+policy. The Kitchen composable supplies navigation, and
+[`useWorkspace()`](../../packages/extensions/fireux-workspace/app/composables/useWorkspace.ts)
+owns remembered selection and account scope.
 
 ## Routing and access
 

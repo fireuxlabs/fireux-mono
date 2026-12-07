@@ -6,5 +6,5 @@
 <script setup lang="ts">
 import IncomingOrders from '~/components/Orders/Incoming.vue'
 
-const id = useWorkspaceKitchenId()
+const id = useWorkspace().id.value
 </script>

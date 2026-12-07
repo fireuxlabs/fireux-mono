@@ -9,11 +9,11 @@
 </template>
 
 <script setup lang="ts">
-import { kitchenWorkspaceProps } from '~/composables/useWorkspaceKitchenId'
+import { kitchenWorkspaceProps } from '~/utils/kitchen-workspace'
 import { GoogleAuthProvider } from 'firebase/auth'
 import KitchenWorkspaceIndex from '~/Kitchen/components/Workspace/Index.vue'
 
-definePageMeta({ layout: { name: 'workspace', props: kitchenWorkspaceProps } })
+definePageMeta({ layout: { name: 'workspace', props: { ...kitchenWorkspaceProps, requiresEntity: false } } })
 
 const session = useAuth()
 const signedIn = computed(() => Boolean(session?.ready.value && session.user.value))

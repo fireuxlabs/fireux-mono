@@ -12,6 +12,23 @@ Nuxt layout props on its route parents. Pages own their content. FireUX Platform
 composes its Project-specific experience in its own native layout using
 `fireux-workspace/layouts/workspace.vue`.
 
+## Workspace migration acceptance criteria
+
+- `useWorkspace()` owns the authentication scope, remembered selection,
+  authorized switching and the layout lifecycle. Native layout props supply
+  the entity composable and route identity policy.
+- The Kitchen Workspace composes `useWorkspace()` and reuses `useKitchen()`
+  for acquisition and capabilities. It supplies Kitchen navigation and
+  labels. There is one Kitchen Workspace composable.
+- Misebox inherits Workspace and keeps a bare App root. Onboarding works
+  without a selected Kitchen. A direct Kitchen route uses its URL identity
+  without overwriting the remembered choice.
+- Navigation within one Kitchen keeps its scope. Switching Kitchens or
+  accounts replaces the old scope. A stale action cannot select for another
+  account, and the server independently checks all protected reads.
+- Check same-route switching, reload, direct routes and unauthorized access
+  in Misebox. Check consuming Apps for regressions before migrating them.
+
 ## Approved Workspace direction
 
 [Workspace instructions](AGENTS.md) describe the `useEntityWorkspace()`

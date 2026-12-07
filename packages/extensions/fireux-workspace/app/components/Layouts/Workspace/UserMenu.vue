@@ -17,7 +17,7 @@
 <script setup lang="ts">
 import type { DropdownMenuItem } from '@nuxt/ui'
 
-const auth = useAuth()
+const { auth } = useWorkspace()
 const user = computed(() => auth?.ready.value ? auth.user.value : null)
 const name = computed(() => user.value?.displayName || user.value?.email || 'Signed in')
 

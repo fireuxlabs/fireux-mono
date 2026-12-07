@@ -6,6 +6,5 @@
 <script setup lang="ts">
 import WorkspaceItemCollection from '~/Kitchen/components/Workspace/ItemCollection.vue'
 
-const route = useRoute()
-const kitchenId = useWorkspaceKitchenId(route)
+const kitchenId = useWorkspace().id.value
 </script>

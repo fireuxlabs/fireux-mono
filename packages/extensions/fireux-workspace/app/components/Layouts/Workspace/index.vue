@@ -38,11 +38,11 @@
       <template #body>
         <main>
           <UContainer v-if="workspace">
-            <slot v-if="!workspace.requiresEntity.value || currentEntity" />
-            <p v-else-if="workspace.pending.value" role="status">Loading Workspace…</p>
+            <slot v-if="state === 'ready'" />
+            <p v-else-if="state === 'loading'" role="status">Loading Workspace…</p>
             <UEmpty
               v-else
-              :title="workspace.error.value ? 'Could not open your Workspace' : workspace.emptyTitle"
+              :title="state === 'error' ? 'Could not open your Workspace' : workspace.emptyTitle"
               :actions="workspace.emptyActions"
             />
           </UContainer>
@@ -53,37 +53,20 @@
   </UDashboardGroup>
 </template>
 
-<script lang="ts">
-import type { Ref } from 'vue'
-import type { ButtonProps, DropdownMenuItem, NavigationMenuItem } from '@nuxt/ui'
-
-export type WorkspaceContext = {
-  useSelection: () => Readonly<Ref<string | undefined>>
-  useWorkspace: (id?: string) => {
-    entity: Readonly<Ref<{ name: string } | null | undefined>>
-    navigation: Readonly<Ref<NavigationMenuItem[]>>
-    requiresEntity: Readonly<Ref<boolean>>
-    pending: Readonly<Ref<boolean>>
-    error: Readonly<Ref<unknown>>
-    emptyTitle: string
-    emptyActions: ButtonProps[]
-    label: string
-    choices?: Readonly<Ref<DropdownMenuItem[] | undefined>>
-  }
-}
-</script>
-
 <script setup lang="ts">
+import type { WorkspaceContent } from '../../../composables/useWorkspace'
+
 const props = withDefaults(defineProps<{
   entity?: { name: string }
   entityId?: string
   persistent?: boolean
-  context?: WorkspaceContext
+  acquire?: (id?: string) => WorkspaceContent
 }>(), { persistent: true })
 
-const workspace = props.context?.useWorkspace(props.entityId)
+const workspace = props.acquire?.(props.entityId)
+const state = useWorkspace().contentState(workspace)
 const currentEntity = computed(() => workspace?.entity.value ?? props.entity)
-const choices = computed(() => workspace?.choices?.value)
+const choices = workspace?.useSwitcher()
 </script>
 
 <style scoped>
@@ -93,5 +76,4 @@ const choices = computed(() => workspace?.choices?.value)
   gap: var(--spacing);
   inline-size: 100%;
 }
-
 </style>

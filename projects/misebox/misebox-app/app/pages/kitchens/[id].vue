@@ -4,10 +4,9 @@
 </template>
 
 <script setup lang="ts">
-import { kitchenWorkspaceProps } from '~/composables/useWorkspaceKitchenId'
+import { kitchenWorkspaceProps } from '~/utils/kitchen-workspace'
 
 definePageMeta({
-  layout: { name: 'workspace', props: kitchenWorkspaceProps },
-  kitchenFromRoute: true,
+  layout: { name: 'workspace', props: { ...kitchenWorkspaceProps, entityFromRoute: true } },
 })
 </script>

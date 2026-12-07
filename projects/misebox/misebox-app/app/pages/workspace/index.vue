@@ -4,5 +4,5 @@
 </template>
 
 <script setup lang="ts">
-const id = useWorkspaceKitchenId()
+const id = useWorkspace().id.value
 </script>

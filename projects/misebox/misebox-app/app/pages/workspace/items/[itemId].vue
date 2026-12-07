@@ -8,6 +8,6 @@ import WorkspaceItemDetail from '~/Kitchen/components/Workspace/ItemDetail.vue'
 
 definePageMeta({ key: route => route.path })
 const route = useRoute()
-const kitchenId = useWorkspaceKitchenId(route)
+const kitchenId = useWorkspace().id.value
 const itemId = typeof route.params.itemId === 'string' ? route.params.itemId : undefined
 </script>

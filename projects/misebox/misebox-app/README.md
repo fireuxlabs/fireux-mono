@@ -16,9 +16,9 @@ selected Kitchen in `/workspace` and the URL's Kitchen on direct Kitchen
 routes. Items are under Menus.
 Misebox inherits the shared Workspace layout. The
 [Workspace route parents](app/pages/workspace.vue) pass
-[Kitchen context](app/composables/useWorkspaceKitchenId.ts) using native layout
-props. The shared layout scopes content to the account and Kitchen, and
-renders the switcher from the authorized Kitchen collection.
+[Kitchen Workspace props](app/utils/kitchen-workspace.ts) using native layout
+metadata. The Kitchen composable supplies its navigation and operations.
+The inherited layout scopes content to the account and Kitchen.
 
 
 | Route | Composition |

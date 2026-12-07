@@ -21,11 +21,10 @@
 </template>
 
 <script setup lang="ts">
-const session = useAuth()
+const workspace = useWorkspace()
 const { $firebaseFetch } = useNuxtApp()
-const accountId = session?.accountId.value
+const accountId = workspace.accountId.value
 const creationPath = '/api/kitchen/creation'
-const selection = useKitchenSelection()
 const router = useRouter()
 const { data: kitchens, error, pending, refresh, status } = useKitchen()
 const {
@@ -39,22 +38,16 @@ const {
   key: `${accountId ?? ''}:${creationPath}`,
   server: false,
   serialize: false,
-  enabled: () => Boolean(accountId && accountId === session?.accountId.value),
+  enabled: () => Boolean(accountId && accountId === workspace.accountId.value),
   watch: false,
   dedupe: 'defer',
 })
 const creationAvailable = computed(() => creationStatus.value === 'success' && creation.value?.creationAvailable === true)
-const uid = computed(() => accountId === session?.accountId.value ? accountId : undefined)
-
-watch([uid, status, kitchens, selection], ([accountId, state, available, saved]) => {
-  if (accountId && state === 'success' && saved?.uid === accountId && !available?.some(kitchen => kitchen.id === saved.id)) {
-    selection.value = null
-  }
+watch([status, kitchens], ([state, available]) => {
+  if (state === 'success') workspace.reconcile(available, accountId)
 }, { immediate: true })
 
 function openKitchen(id: string) {
-  if (!uid.value || !kitchens.value?.some(kitchen => kitchen.id === id)) return
-  selection.value = { id, uid: uid.value }
-  return router.push('/workspace')
+  if (workspace.select(id, kitchens.value, accountId)) return router.push('/workspace')
 }
 </script>

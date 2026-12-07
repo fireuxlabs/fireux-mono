@@ -3,7 +3,7 @@
   <LayoutsWorkspace
     :key="layoutKey"
     :entity="entity"
-    :context="context"
+    :acquire="acquire"
     :entity-id="entityId"
     :persistent="persistent"
   >
@@ -14,17 +14,19 @@
 </template>
 
 <script setup lang="ts">
-import type { WorkspaceContext } from '../components/Layouts/Workspace/index.vue'
+import type { WorkspaceContent } from '../composables/useWorkspace'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   entity?: { name: string }
   persistent?: boolean
-  context?: WorkspaceContext
-}>()
-const accountId = props.context ? useAuth()?.accountId : undefined
-const entityId = props.context?.useSelection()
-const route = useRouter().currentRoute
-const layoutKey = computed(() => props.context
-  ? JSON.stringify([accountId?.value, entityId?.value, route.value.matched[0]?.path])
-  : undefined)
+  acquire?: (id?: string) => WorkspaceContent
+  selectionKey?: string
+  requiresEntity?: boolean
+  entityFromRoute?: boolean
+}>(), { requiresEntity: true })
+const { id: entityId, layoutKey } = useWorkspace(props.selectionKey ? {
+  selectionKey: props.selectionKey,
+  requiresEntity: () => props.requiresEntity,
+  entityFromRoute: () => props.entityFromRoute ?? false,
+} : undefined)
 </script>

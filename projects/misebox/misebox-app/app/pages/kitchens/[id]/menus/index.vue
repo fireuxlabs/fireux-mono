@@ -4,6 +4,5 @@
 </template>
 
 <script setup lang="ts">
-const route = useRoute()
-const id = useWorkspaceKitchenId(route)
+const id = useWorkspace().id.value
 </script>

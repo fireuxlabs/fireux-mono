@@ -61,9 +61,9 @@ The [native Kitchen layer](nuxt.config.ts) is consumed as `fireux-kitchens/layer
 by [Misebox](../../../projects/misebox/misebox-app/README.md) and the
 [Bären Tenant preview](../../../projects/misebox/baeren-ringgenberg/native/README.md).
 It provides authenticated collection and detail for User-owned Kitchens.
-The Kitchen layer owns [`useKitchenSelection`](app/Kitchen/composables/useKitchenSelection.ts).
-Misebox activates its account-scoped persistence at the App root for
-`/workspace` and checks the selected ID against the authorized collection.
+[`useKitchenWorkspace`](app/Kitchen/composables/useKitchenWorkspace.ts) uses
+the shared Workspace selection and account scope. It supplies Kitchen
+navigation, authorized switcher choices and capabilities.
 Misebox uses the default `runtimeConfig.kitchen` scope of `owned`. A deployment
 with `scope: 'designated'` must set a valid Kitchen document `id` in its private
 runtime config. The server read boundaries restrict collection and detail to
