@@ -15,7 +15,8 @@ export default defineNuxtPlugin(({ vueApp }) => {
     throw new Error('Invalid Firebase browser application target')
   }
 
-  const app = initializeApp(options, 'fireux-client')
+  // VueFire's Auth listener resolves the default App outside component setup.
+  const app = initializeApp(options)
   vueApp.use(VueFire, { firebaseApp: app, modules: [VueFireAuth()] })
   const auth = getAuth(app)
   const user = useCurrentUser(app.name)
