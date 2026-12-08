@@ -6,7 +6,6 @@
   "type": "module",
   "exports": {
     "./layer": "./nuxt.config.ts",
-    "./layouts/workspace.vue": "./app/layouts/workspace.vue",
     "./runtime/*.vue": "./src/runtime/*.vue",
     "./runtime/*": "./src/runtime/*.ts",
     "./package.json": "./package.json"

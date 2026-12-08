@@ -5,24 +5,20 @@ to the environment for managing an entity. The
 optional native layer is `fireux-workspace/layer`. Add it beside Core and the
 entity layer in the consuming App's Nuxt configuration.
 
-The native [`workspace` layout](app/layouts/workspace.vue) composes the
-[sidebar](app/components/Workspace/DashboardSidebar.vue) and
-[panel](app/components/Workspace/DashboardPanel.vue) in a Nuxt UI dashboard
-group. The sidebar shows the App wordmark. In Apps with an
-`/account` page, the sidebar footer links to it and shows the signed-in user's
-avatar and name. It prefers the saved FireUX User avatar and falls back to the
-Firebase provider photo. Signed-out visitors see the same link with a generic
-user icon. Apps can supply domain navigation and an Entity switcher through
-the layout’s sidebar slots.
+The native [Workspace layout](app/layouts/workspace.vue) provides the context
+and composes the [sidebar](app/components/Workspace/DashboardSidebar.vue)
+and [panel](app/components/Workspace/DashboardPanel.vue) in a Nuxt UI
+dashboard group. The sidebar shows the App wordmark and links to `/account`
+when that route exists. It prefers the saved User avatar and falls back to
+the Firebase provider photo. The panel renders a Workspace navbar and the
+page’s content slot.
 
-The panel composes the [navbar](app/components/Workspace/DashboardNavbar.vue)
-above the page content. `useWorkspace()` exposes the account-scoped selection
-alongside Core Auth, the FireUX User profile, and current AppUser membership.
-Domains supply an authorized collection. Workspace maps its tabs, selects the
-first available record by default, and reconciles changes to the collection.
-The navbar shows the selected name or falls back to **Workspace**. The shared
-navigation renders Overview alongside destinations supplied by the App.
-Firebase identity lives at `auth.user`.
+`provideWorkspace()` provides Core Auth, the FireUX User profile, and the
+current AppUser membership through Vue context. Descendants consume that
+context with `useWorkspace()`. Firebase identity lives at `auth.user`.
+Entity acquisition stays with the Entity and its consuming page. Sidebar
+identity presentation still requires alignment with `user.detail.data`;
+see the [Workspace Foundation checkpoint](../../../docs/roadmaps/fireux-priorities.md#current-checkpoint).
 
 ## Historical runtime
 

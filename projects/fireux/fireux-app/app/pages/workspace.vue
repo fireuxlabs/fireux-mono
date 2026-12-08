@@ -30,7 +30,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'workspace' })
 
-const { auth, user, appUser } = useProjectWorkspace()
+const { auth, user, appUser } = useWorkspace()
 const firebaseUser = auth?.user
 const { data: profile } = user
 const { data: membership } = appUser

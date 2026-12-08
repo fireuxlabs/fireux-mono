@@ -159,12 +159,13 @@ It shares Core's [Ecosystem projection](entities/Ecosystem/server/to-response.ts
 
 ### Auth, User and AppUser
 
-The App configures Firebase and can render `AuthDetail`, `UserDetail` and
-`AppUserDetail` as siblings. VueFire supplies Auth readiness and identity.
-Core composes sign-in and sign-out and attaches ID tokens to protected requests.
-The client-only [Auth Detail](app/components/Auth/Detail.client.vue)
-presents the account and actions using the consuming App's sign-in label and
-native Firebase `AuthProvider`. Auth is a capability and has no persisted entity model.
+The App configures Firebase. VueFire supplies Auth readiness and identity.
+The Auth, User and AppUser views are pending alignment with the acquisition
+contracts below.
+[Core Auth](app/composables/useAuth.ts) exposes the Firebase User, session
+readiness, UID, and an explicit anonymous sign-in operation for configured
+browsers. The consuming experience decides when to call it. The Firebase
+client plugin attaches ID tokens to protected requests. Auth is a capability and has no persisted entity model.
 Both Detail components read through protected Nitro endpoints after sign-in.
 AppUser self-read and join use the verified caller and the configured App.
 They require the same active App and deployment scope as public App
@@ -178,42 +179,31 @@ profile and membership documents without audit stamps. User provisioning
 still records consent versions and server timestamps in a private document.
 The required versions are shared with the browser.
 
-[`useUser()`](entities/User/composables/useUser.ts) owns authenticated self-read
-and explicit profile creation. It uses the root Auth session and shares the
-client-only profile read through Nuxt. It cancels pending creation on an
-account or view change and reconciles the confirmed same-account result into
-the shared read. The [provisioning transaction](entities/User/server/create.ts)
-validates the input and writes the profile, unique handle reservation, and
-private consent together.
+[`useUser()`](entities/User/composables/useUser.ts) acquires the authenticated
+User through a client-only Nuxt request keyed by Firebase UID. Its `detail`
+exposes `data`, `status`, and `error`. The data is available only when the
+response ID matches the current UID. The
+[provisioning transaction](entities/User/server/create.ts) owns profile
+creation, handle reservation, and private consent.
 
-[UserDetail](entities/User/components/Detail.vue) shows
-[UserCreate](entities/User/components/Create.vue) after confirmed absence, when
-the signed-in account can create a profile and the App supplies
-the Terms and Privacy URLs. The form owns its inputs, displays consent, and
-reports validation and request feedback.
-
-[`useAppUser()`](entities/AppUser/composables/useAppUser.ts) owns self-read and
-explicit joining for the signed-in account and configured App. It cancels
-pending joins on account or view changes and reconciles the matching result
-into the shared client-only read. [AppUserDetail](entities/AppUser/components/Detail.vue)
-offers [AppUserCreate](entities/AppUser/components/Create.vue) after confirmed
-absence for an eligible signed-in account. The command supplies
-no role or subscription. The [join transaction](entities/AppUser/server/create.ts)
-requires a User profile before creating a new membership with role `user`
-and subscription `free`. Rejoining returns the existing membership.
-Role and subscription remain separate server-controlled fields.
+[`useAppUser()`](entities/AppUser/composables/useAppUser.ts) acquires AppUser
+Detail for the current Firebase UID and configured App. Its `detail` exposes
+`data`, `status`, and `error`, and only exposes data matching both identities.
+The [join transaction](entities/AppUser/server/create.ts) requires a User
+before creating a membership with role `user` and subscription `free`.
+Rejoining returns the existing membership.
 
 Each protected read reports a stable reason and creation availability in its
 missing-entity response. The POST checks its own authority independently.
 
-Use Nuxt `useFetch()` with the injected `$firebaseFetch`. The App keys the
-experience by the ready Auth account, and each read captures that account and
-the endpoint in a fixed key at setup. Consumers of the same account and
-endpoint share the read. Changing accounts disposes the old scope and starts a
-new read with a different key. Avoid reactive account keys because Nuxt can
-carry the previous result into the new entry. Use `server: false` and
-`serialize: false` to keep protected reads in the browser. The
-[`useUser()` read](entities/User/composables/useUser.ts) is the reference.
+User and AppUser use native Nuxt `useFetch()` with `$firebaseFetch`. The
+reactive key includes the UID and, for AppUser, the configured App ID.
+`enabled` gates acquisition until the required identity exists. Check the
+returned identity before exposing data because Nuxt can temporarily retain
+data across a key change. `server: false` keeps the read client-side.
+`serialize: false` keeps the browser response out of Nuxt payload data.
+`dedupe: 'defer'` shares pending requests for the same key. See the
+[Entity operation convention](../../../docs/concepts/entities.md#entity-and-workspace-patterns).
 
 Mutations use the authenticated fetch and start from their owning Entity.
 Domain callers cancel outdated actions and reconcile their own results.

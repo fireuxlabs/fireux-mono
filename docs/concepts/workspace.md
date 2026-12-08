@@ -67,7 +67,6 @@ starts with four files:
 Add files for demonstrated entity or relationship requirements. These four
 responsibilities belong to the entity. `useProject({ id })` acquires the
 exact Project, and `useProject()` owns Collection and creation.
-`useProjectWorkspace()` supplies the Project greeting.
 `useProjectEcosystems(id)` acquires the linked Ecosystems for the exact Project.
 
 ## Native Kitchen reference
@@ -85,18 +84,19 @@ Selection carries identity. A route or a remembered account-scoped choice
 can supply it. App designation limits eligible IDs and is enforced at the
 data access boundary.
 
-Selection, navigation and account lifecycle are paused while the Workspace
-pipeline is rebuilt. Authorized domain reads keep their existing server checks.
+The shared Workspace layout provides Auth, User and AppUser through Vue
+context and composes the Nuxt UI dashboard. The App owns the experience and
+the Entity owns acquisition. The Workspace Foundation rebuild starts with
+identity and one Entity. Selection and switching remain deferred. See the
+[current checkpoint](../roadmaps/fireux-priorities.md#current-checkpoint).
 
 Exact Workspace reads use the entity's `require-read.ts` guard, named
 `require<Entity>Read`. The guard sets `Cache-Control: private, no-store`,
-requires a signed-in account, and validates the route ID through Core's
-`requireDocumentId`. Server read boundaries enforce any designation supplied
+requires a signed-in account, and validates the route ID with Core’s Firestore document ID check. Server read boundaries enforce any designation supplied
 by trusted App runtime configuration. Designation limits the target. Management
 authority requires its own verification.
-The native Kitchen and Project readers acquire documents owned by the verified
-User. On the original Misebox target, the Kitchen read boundaries use the
-temporary [historical account association path](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer).
+Project authorizes its own reads. Kitchen evaluates its
+[App-scoped authority and assigned access](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer).
 Items, Menus and Services reuse the same Kitchen read boundary.
 Entity acquisition, selection and authorization stay with the App and entity owners.
 FireUX provides an Overview at `/projects/{id}` and an Ecosystems section at

@@ -1,14 +1,17 @@
 <!-- packages/extensions/fireux-workspace/app/layouts/workspace.vue -->
 <template>
   <UDashboardGroup>
-    <WorkspaceDashboardSidebar>
-      <slot name="navigation" />
-      <template v-if="$slots.switcher" #switcher>
-        <slot name="switcher" />
-      </template>
-    </WorkspaceDashboardSidebar>
-    <WorkspaceDashboardPanel>
+    <WorkspaceDashboardSidebar :navigation="navigation" />
+    <WorkspaceDashboardPanel :title="title">
       <slot />
     </WorkspaceDashboardPanel>
   </UDashboardGroup>
 </template>
+
+<script setup lang="ts">
+import type { NavigationMenuItem } from '@nuxt/ui'
+
+defineProps<{ title?: string; navigation?: NavigationMenuItem[] }>()
+
+provideWorkspace()
+</script>

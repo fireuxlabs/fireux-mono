@@ -19,14 +19,25 @@ boundaries for the native Workspace.
 
 The [Kitchen contract](server/kitchen/kitchen.model.ts) uses a generated
 Firestore document ID for new Kitchens. The document path supplies the domain
-`id`. The root stores `name`, `description` and the verified `owner_id`. Creation
-stores an empty description when the operator leaves it blank. Slug, operating
-currency, visibility, operational context and Place reference are optional.
-Authenticated reads project permitted fields and keep operational context and
-ownership out of the directory payload. The historical reader retains its
-existing authorization and identity fallbacks. Kitchen creation and editing
-are paused in the native UI. The retained server handlers still verify
-document ownership and enforce their existing write conditions.
+`id`. The contract requires `name` and `description`. Creation stores an empty
+description when the operator leaves it blank. Slug, operating
+currency, visibility, operational context, short name and artwork are optional.
+Kitchen owns its presentation. An optional explicit `place_id` references a
+Place whose information can populate Kitchen identity.
+Kitchen may exist without any assigned people. `owner_id` identifies the legal
+owner and responsible contact. `manager_id` identifies the Misebox professional
+who manages the Workspace on the owner's behalf and can act as an Operator.
+`operator_ids` identifies team members whose access follows their membership
+and entitlements. Dev is an AppUser role with Manager and Operator capabilities
+within its App scope. Management authority establishes no legal ownership.
+Authenticated reads project Kitchen-owned presentation and keep operational
+context and authority assignments out of the directory payload. Kitchen
+creation and editing are paused in the native UI. Creation requires active
+Misebox membership and a FireUX profile and creates an unassigned Kitchen.
+The [authority check](server/kitchen/access.ts) gates management on a direct
+Manager assignment or a Dev membership with a valid grant to that Kitchen.
+Owners, Operators and currently granted members can read the Kitchens in their
+authorized scope. Manager operations still require the Misebox Workspace App.
 
 [Menu](shared/Menu/menu.model.ts) is an entity with Kitchen-scoped storage.
 [KitchenItem](shared/Kitchen/records/Item/item.model.ts) is a Kitchen-owned
@@ -57,16 +68,15 @@ and consumers until that capability is reviewed.
 The [native Kitchen layer](nuxt.config.ts) is consumed as `fireux-kitchens/layer`
 by [Misebox](../../../projects/misebox/misebox-app/README.md) and the
 [Bären Tenant preview](../../../projects/misebox/baeren-ringgenberg/native/README.md).
-It provides authenticated collection and detail for User-owned Kitchens.
+It provides authenticated collection and detail for authorized Kitchens.
 Kitchen CRUD stays in `useKitchen()`.
-[`useKitchenWorkspace()`](app/Kitchen/composables/useKitchenWorkspace.ts)
-composes the shared Workspace with the authorized Kitchen collection contract.
+The [Misebox Kitchen directory](../../../projects/misebox/misebox-app/app/pages/kitchens/index.vue)
+consumes the authorized Kitchen collection.
 Misebox uses the default `runtimeConfig.kitchen` scope of `owned`. A deployment
 with `scope: 'designated'` must set a valid Kitchen document `id` in its private
 runtime config. The server read boundaries restrict collection and detail to
-that document. Misebox lists owned Kitchens and merges Kitchens available
-through [verified historical grants](server/kitchen/legacy-misebox-kitchens.ts).
-Grants permit read-only access.
+that document. Misebox merges directly assigned Kitchens and Kitchens available
+through verified membership-bound grants.
 [`useKitchen()`](app/Kitchen/composables/useKitchen.ts) acquires the
 authorized collection. `useKitchen({ id })` acquires the exact Kitchen and exposes
 `capabilities.items`. Its [Items capability](app/Kitchen/records/Item/kitchenItemCapability.ts)
@@ -74,9 +84,9 @@ starts acquisition only when a consuming screen calls `collection()` or
 `detail(itemId)`.
 The native Menu routes render
 [KitchenMenuCollection](app/Menu/components/Collection.vue).
-Use the
-[Workspace convention](../../../docs/concepts/workspace.md) alongside its
-Project counterpart.
+[`useKitchenWorkspace()`](app/Kitchen/composables/useKitchenWorkspace.ts)
+composes the shared Workspace identity with the authorized Kitchen collection
+from `useKitchen()`.
 
 The native [Item readers](server/kitchen/records/item/read.ts) use the Kitchen
 document path to scope a sellable. Menus, Services, Recipes, Ingredients,
@@ -95,8 +105,8 @@ authorized Firebase Storage uploads in the legacy runtime.
 
 [Create](server/kitchen/records/item/create.ts) and
 [Update](server/kitchen/records/item/update.ts) use the shared
-[owned Kitchen acquisition](server/kitchen/require-read.ts) and check
-[Kitchen ownership](server/kitchen/require-owner.ts) inside their transactions.
+[Kitchen acquisition](server/kitchen/require-read.ts) and recheck
+[management authority](server/kitchen/access.ts) inside their transactions.
 The Item capability reads through the authorized Nitro routes. Item creation
 and editing are paused in the native UI. The retained handlers validate paired
 price and currency when supplied directly.

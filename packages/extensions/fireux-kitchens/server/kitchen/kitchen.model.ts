@@ -1,13 +1,18 @@
 export type Kitchen = {
   id: string
-  slug?: string
   name: string
+  short_name?: string
+  slug?: string
   description: string
+  context?: string
+  logo_image?: string
+  image_url?: string
+  owner_id?: string
+  manager_id?: string
+  operator_ids?: string[]
+  place_id?: string
   currency?: string
   visible?: boolean
-  context?: string
-  owner_id: string
-  place_id?: string
 }
 
 export type KitchenDocument = Omit<Kitchen, 'id'>

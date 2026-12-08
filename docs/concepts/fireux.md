@@ -66,9 +66,9 @@ Authentication establishes identity and is available to every App role.
 Public functionality can be available without sign-in. Core supplies Firebase
 Auth and VueFire plus the shared account experience. Consuming Apps provide
 deployment settings, choose the sign-in provider and compose the experience.
-Auth is a capability. User describes the person. AppUser is that person's membership in one App. AppUser role,
-subscription and domain grants each have separate authority. Server operations enforce permissions
-independently of the UI.
+Auth is a Core system. User and AppUser are [Entities](entities.md#identity-plus-membership)
+with independent persistence and authority. Server operations enforce
+permissions independently of the UI.
 
 ## Configuration and acquisition
 

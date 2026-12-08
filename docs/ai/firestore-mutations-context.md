@@ -76,11 +76,10 @@ inside an ordinary record update.
 
 For membership-bound domain access, validate the grant for the current App
 and its link to the current membership. Revocation or a replacement membership
-cannot revive old grants. Native Misebox writes use exact Kitchen ownership
-inside the [owned Kitchen reader](../../packages/extensions/fireux-kitchens/server/kitchen/require-read.ts)
-and [owner check](../../packages/extensions/fireux-kitchens/server/kitchen/require-owner.ts).
-The retained [historical grant reader](../../packages/extensions/fireux-kitchens/server/kitchen/legacy-misebox-kitchens.ts)
-has a separate, read-only account grant boundary.
+cannot revive old grants. Native Misebox management verifies the current App
+membership and exact Kitchen authority at the route and again in write
+transactions. See the [Kitchen authority source](../../packages/extensions/fireux-kitchens/server/kitchen/access.ts)
+and its [role contract](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-and-its-records).
 
 ## Ownership boundaries and verification
 

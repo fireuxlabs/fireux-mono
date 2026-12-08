@@ -10,15 +10,16 @@ Place is the shared establishment profile (physical or non-physical) and owns
 its complete shared venue identity:
 `name`, story, location, `image_url`, `cover_image`, `gallery_images`,
 `logo_image`, `wordmark_image`, and its identity colour. Kitchen is the food
-operation at that Place. Its document id equals the Place id, so Kitchen owns
-no second venue identity or media object and stores no redundant `place_id`.
-The canonical Kitchen has root `id` and `identity.{slug,status,visibility,source?}`.
-Place owns the shared currency (`default_currency_code`) and name; Kitchen readers join it from
-`places/{kitchenId}` and new Kitchen writers do not persist a duplicate name.
+operation. The [native Kitchen model](../../packages/extensions/fireux-kitchens/server/kitchen/kitchen.model.ts)
+owns its presentation, including its name and optional short name, logo and
+profile image. An optional `place_id` references a Place. Place can supply
+initial identity values, and Kitchen presentation reads the Kitchen record.
+The document path remains the Kitchen identifier. Place retains its own venue
+profile and `default_currency_code`; Kitchen retains its operating currency.
 
-Kitchen cards and detail pages join the canonical Kitchen with that same-id
-Place. They present Place identity without copying or overriding it on
-Kitchen.
+Historical Kitchen roots used a same-ID Place for venue presentation. That
+relationship is evidence for the data migration. Existing read paths still
+need to be aligned after migration.
 
 Public Place and Kitchen details compose the same Place-owned `Header`,
 `Detail/About`, `Detail/Gallery`, `Detail/Contact` and `Detail/VisitInfo` components. Kitchen adds
@@ -35,8 +36,8 @@ retain the ordinary Place-only detail. Supplier public management composition in
 Supplier Identity separately composes these Place editors through its own trusted
 profile command, preserving the linked Business/explicit Place authority.
 
-Workspace Kitchen targets use the linked Place identity. Header, sidebar, Home
-and selection avatars use `kitchen/utils/kitchen-workspace-avatar.ts`. Kitchen,
+The historical Workspace used the linked Place identity. Header, sidebar, Home
+and selection avatars used `kitchen/utils/kitchen-workspace-avatar.ts`. Kitchen,
 Supplier and the Place header reuse Place's `utils/place-identity-media.ts`:
 prefer the saved logo, fit it within the frame and use the Place-owned backdrop.
 A profile-photo fallback retains cover fit without the brand backdrop. A wordmark
@@ -120,12 +121,11 @@ remain retained; this is not a Storage cleanup or migration.
 
 ## Migration
 
-The canonical Place field is `media_backdrop_color`. Kitchen `name`, `assets`,
-`brand_palette`, and `place_id` are retired venue-profile fields. Kitchen's current
-`identity` stores only its listing metadata; old venue-profile contents of that
-map are not a second identity owner. Misebox live
-storage has completed their guarded removal after every Kitchen received a
-same-id Place retaining the required identity and media.
+The canonical Place field is `media_backdrop_color`. The Kitchen identity
+migration preserves existing valid Kitchen fields and uses verified historical
+relationships to backfill missing identity. It records approved relationships
+as `place_id`. Legal ownership and Workspace access follow the
+[Kitchen authority contract](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-and-its-records).
 
 The pre-release `image_shade` values remain read-only compatibility input:
 `light` resolves to `#111827`, `dark` to `#ffffff`, and `none` to unset. Any migration is a separate, explicitly approved

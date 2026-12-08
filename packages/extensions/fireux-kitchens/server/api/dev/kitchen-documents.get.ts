@@ -1,6 +1,6 @@
 import { DocumentReference } from 'firebase-admin/firestore'
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
-import { readLegacyMiseboxKitchenIds } from '../../kitchen/legacy-misebox-kitchens'
+import { requireKitchenAccount } from '../../kitchen/require-read'
 import { getDesignatedKitchenId } from '../../kitchen/read-scope'
 
 export default defineEventHandler(async (event) => {
@@ -10,14 +10,9 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404 })
   }
 
-  const { uid, signInProvider } = await requireFirebaseUser(event)
-  const db = useFirestoreServer(event)
-  if (signInProvider === 'anonymous') {
-    throw createError({ statusCode: 403, statusMessage: 'Sign in with a FireUX account' })
-  }
-
+  const { db, access } = await requireKitchenAccount(event)
   const designatedId = getDesignatedKitchenId(event)
-  const grantedIds = await readLegacyMiseboxKitchenIds(event, db, uid)
+  const grantedIds = access.grantedIds
   const ids = designatedId === null ? grantedIds : grantedIds.filter(id => id === designatedId)
   const snapshots = ids.length ? await db.getAll(...ids.map(id => db.collection('kitchens').doc(id))) : []
   const documents = snapshots.flatMap((snapshot) => {

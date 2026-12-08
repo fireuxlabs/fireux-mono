@@ -47,13 +47,13 @@ Start with the [Misebox App README](../../../../../projects/misebox/misebox-app/
 [App registration](../../../../../projects/misebox/misebox-app/nuxt.config.ts),
 and [Kitchen layer README](../../../../extensions/fireux-kitchens/README.md).
 Misebox assembles the native Core, Kitchen, and Workspace layers. The App owns
-the Workspace landing, selected-Kitchen and direct Kitchen routes, and public
+the Workspace entrance, direct Kitchen routes, and public
 Menu route. The [Bären native Tenant preview](../../../../../projects/misebox/baeren-ringgenberg/native/README.md)
 is the designated-Kitchen comparison when that scope matters.
 
-- `useKitchenWorkspace()` supplies the authorized Kitchen collection to the shared
-  Workspace, which manages selection. The App composes the entrance and supplies
-  Kitchen-specific destinations.
+- The [Misebox Workspace entrance](../../../../../projects/misebox/misebox-app/README.md)
+  composes shared identity with the authorized Kitchen collection. The
+  Kitchen directory acquires the authorized collection independently.
   `useKitchen({ id })` acquires Kitchen details and owns the lazy Items capability.
   The Menu editor consumes `useMenu()`.
 - KitchenItem exists independently of Menus, Recipes, and Services. Its native
@@ -80,10 +80,9 @@ AppUser membership stays independent of Kitchen ownership.
 ## Authority and data
 
 Trusted commands validate account and exact resource access independently of
-browser state. Native Kitchen management uses the owner-scoped
-[Kitchen reader](../../../../extensions/fireux-kitchens/server/kitchen/require-read.ts).
-[Historical grants](../../../../extensions/fireux-kitchens/server/kitchen/legacy-misebox-kitchens.ts)
-continue to allow read-only access.
+browser state. Native Kitchen management follows the
+[Kitchen authority contract](../../../../extensions/fireux-kitchens/README.md#native-kitchen-and-its-records),
+including App-scoped Dev authority for Kitchens covered by a valid grant.
 Keep private procurement terms, operator data, and protected Kitchen fields
 out of guest projections.
 

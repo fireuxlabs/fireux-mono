@@ -40,16 +40,18 @@ function useKitchenCollection() {
   const auth = useAuth()
   const accountId = computed(() => auth?.accountId.value)
   const path = '/api/kitchen/collection'
-  const read = useFetch(path, {
-    $fetch: $firebaseFetch,
-    key: computed(() => `${accountId.value ?? ''}:${path}`),
-    server: false,
-    serialize: false,
-    enabled: () => Boolean(accountId.value),
-    dedupe: 'defer',
-  })
-  // Nuxt can carry the previous key's data while the next account read starts.
-  const data = computed(() => accountId.value && read.status.value === 'success' ? read.data.value : undefined)
+  const read = useAsyncData(
+    computed(() => `${accountId.value ?? ''}:${path}`),
+    async (_app, { signal }) => {
+      const uid = accountId.value
+      if (!uid) return { uid, kitchens: undefined }
+      return { uid, kitchens: await $firebaseFetch(path, { signal }) }
+    },
+    { server: false, serialize: false, enabled: () => Boolean(accountId.value), dedupe: 'defer' },
+  )
+  const data = computed(() => read.status.value === 'success' && read.data.value?.uid === accountId.value
+    ? read.data.value?.kitchens
+    : undefined)
 
   return { ...read, data }
 }

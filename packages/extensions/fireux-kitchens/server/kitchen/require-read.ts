@@ -1,41 +1,46 @@
 // packages/extensions/fireux-kitchens/server/kitchen/require-read.ts
 import { getRouterParam, createError, setResponseHeader, type H3Event } from 'h3'
-import { readKitchenDetail } from './read'
-import { readLegacyMiseboxKitchenIds, readLegacyMiseboxKitchens } from './legacy-misebox-kitchens'
+import { projectKitchen } from './read'
+import { kitchenAuthority, readKitchenAccess } from './access'
 import { getDesignatedKitchenId, hasMiseboxKitchenWorkspace } from './read-scope'
 
-export async function requireKitchenRead(event: H3Event) {
+export async function requireKitchenAccount(event: H3Event) {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
   const { uid, signInProvider } = await requireFirebaseUser(event)
-  const db = useFirestoreServer(event)
   if (signInProvider === 'anonymous') {
     throw createError({ statusCode: 403, statusMessage: 'Sign in with a FireUX account' })
   }
+  const appId = useRuntimeConfig(event).public.fireux?.appId
+  if (!isFirestoreDocumentId(appId)) {
+    throw createError({ statusCode: 503, statusMessage: 'Invalid Kitchen App scope' })
+  }
+  const db = useFirestoreServer(event)
+  return { db, access: await readKitchenAccess(db, uid, appId) }
+}
 
+export async function requireKitchenRead(event: H3Event) {
+  const { db, access } = await requireKitchenAccount(event)
   const id = getRouterParam(event, 'id', { decode: true })
   if (!isFirestoreDocumentId(id)) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid kitchen ID' })
   }
+  const unavailable = () => createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
   const designatedId = getDesignatedKitchenId(event)
-  if (designatedId !== null && id !== designatedId) {
-    throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
-  }
+  if (!access.active || (designatedId !== null && id !== designatedId)) throw unavailable()
 
-  const owned = await readKitchenDetail(db, uid, id)
-  if (owned) return { db, kitchen: owned, uid, owned: true }
+  const reference = db.collection('kitchens').doc(id)
+  const snapshot = await reference.get()
+  const data = snapshot.data()
+  if (!data) throw unavailable()
+  const authority = kitchenAuthority(id, data, access)
+  const kitchen = authority.read ? projectKitchen(snapshot) : null
+  if (!kitchen) throw unavailable()
 
-  const kitchenIds = await readLegacyMiseboxKitchenIds(event, db, uid)
-  const kitchen = kitchenIds.includes(id) ? (await readLegacyMiseboxKitchens(db, [id]))[0] : null
-  if (!kitchen) {
-    throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
-  }
-  return { db, kitchen, uid, owned: false }
+  return { db, reference, kitchen, uid: access.uid, manager: authority.manager && hasMiseboxKitchenWorkspace(event) }
 }
 
-export async function requireOwnedKitchen(event: H3Event) {
-  const { db, kitchen, uid, owned } = await requireKitchenRead(event)
-  if (!owned || !hasMiseboxKitchenWorkspace(event)) {
-    throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
-  }
-  return { reference: db.collection('kitchens').doc(kitchen.id), uid }
+export async function requireManagedKitchen(event: H3Event) {
+  const { reference, uid, manager } = await requireKitchenRead(event)
+  if (!manager) throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
+  return { reference, uid }
 }

@@ -46,8 +46,8 @@ selected Detail. The native customer surface currently presents the Menu
 list.
 
 `useMenu()` is the [primary Menu composable](../../packages/extensions/fireux-kitchens/app/Menu/composables/useMenu.ts).
-`useKitchenWorkspace(id).capabilities.menus` consumes the protected Menu
-contract. The App supplies the selected Kitchen or explicit route identity.
+The App supplies the selected Kitchen or explicit route identity to the
+protected Menu composable.
 The [trusted Menu commands](../../packages/extensions/fireux-kitchens/server/menu/manage.ts)
 verify the actor and Kitchen and operate on that Kitchen's native Menu.
 Adding an Item resolves it from the same Kitchen. The [collection projection](../../packages/extensions/fireux-kitchens/server/menu/read.ts)

@@ -1,6 +1,7 @@
 <template>
   <UCard>
     <template #header>
+      <UAvatar v-if="kitchen.logo_image || kitchen.image_url" :src="kitchen.logo_image || kitchen.image_url" :alt="kitchen.name" size="lg" />
       <h2>{{ kitchen.name }}</h2>
     </template>
     <p v-if="kitchen.description">{{ kitchen.description }}</p>
@@ -19,5 +20,5 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{ kitchen: { name: string; description?: string; slug?: string; currency?: string; visible?: boolean } }>()
+defineProps<{ kitchen: { name: string; description?: string; slug?: string; currency?: string; visible?: boolean; logo_image?: string; image_url?: string } }>()
 </script>

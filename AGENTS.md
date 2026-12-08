@@ -29,6 +29,17 @@ and retire superseded code within scope. Keep pass-through wiring only when it
 serves a current responsibility. Preserve persisted data, security and
 explicitly retained workflows.
 
+**Zero wombling.** Establish the intended architecture first, then align
+models, migrate affected data with approval, and update consumers.
+
+- **Backward wombling** accommodates historical implementations.
+- **Current wombling** preserves existing inconsistencies because they work.
+- **Forward wombling** adds complexity for hypothetical requirements.
+
+FireUX is pre-release. Retire obsolete contracts without compatibility
+adapters. Build and verify the smallest working slice before adding the
+next responsibility.
+
 Use native Nuxt auto-imports for components and composables discovered by
 the App or its layers. Use explicit imports when Nuxt does not discover the
 dependency.

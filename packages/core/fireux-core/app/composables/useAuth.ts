@@ -1,39 +1,27 @@
 // packages/core/fireux-core/app/composables/useAuth.ts
-import { signInWithPopup, signOut as firebaseSignOut, type AuthProvider } from 'firebase/auth'
-import { useCurrentUser, useFirebaseAuth, useIsCurrentUserLoaded } from 'vuefire'
+import { signInAnonymously } from 'firebase/auth'
+import {
+  useCurrentUser,
+  useFirebaseAuth,
+  useIsCurrentUserLoaded,
+} from 'vuefire'
 
 export function useAuth() {
-  if (!useRuntimeConfig().public.firebaseClient) return
+  const auth = import.meta.client && useRuntimeConfig().public.firebaseClient
+    ? useFirebaseAuth()
+    : null
 
-  const auth = import.meta.client ? useFirebaseAuth() : null
-  const current = auth ? useCurrentUser() : undefined
-  const user = computed(() => current?.value ?? null)
+  const user = auth ? useCurrentUser() : ref(null)
   const ready = auth ? useIsCurrentUserLoaded() : ref(false)
-  const accountId = computed(() => ready.value ? user.value?.uid : undefined)
-  const busy = useState('fireux-auth-busy', () => false)
-  const error = useState('fireux-auth-error', () => '')
+  const uid = computed(() => user.value?.uid)
 
-  async function run(action: () => Promise<unknown>, message: string) {
-    if (!ready.value || busy.value) return
+  async function anonymous() {
+    if (!auth) return
 
-    busy.value = true
-    error.value = ''
-    try {
-      await action()
-    } catch {
-      error.value = message
-    } finally {
-      busy.value = false
-    }
+    await auth.authStateReady()
+
+    if (!auth.currentUser) return signInAnonymously(auth)
   }
 
-  async function signIn(provider: AuthProvider) {
-    if (auth && !user.value) return run(() => signInWithPopup(auth, provider), 'Could not sign in.')
-  }
-
-  async function signOut() {
-    if (auth && user.value) return run(() => firebaseSignOut(auth), 'Could not sign out.')
-  }
-
-  return { user, ready, accountId, busy, error, signIn, signOut }
+  return { user, ready, uid, anonymous }
 }

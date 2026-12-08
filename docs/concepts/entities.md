@@ -22,6 +22,10 @@ and the [Firestore entity map](firestore-entity.md) for storage and authority.
 | Shape | Embedded, calculated, or transport data with no independent lifecycle |
 | Primitive | A reusable low-level value type |
 | Bucket | An organizational folder or grouping |
+| Detail | Single-Entity acquisition |
+| Collection | Multiple-Entity acquisition |
+| Data | The acquired Entity or Collection |
+| Fetch | The native technical acquisition mechanism |
 
 Classify the domain responsibility before introducing an Entity contract.
 Ask what the concept owns, what is referenced, and where the lifecycle and
@@ -29,8 +33,8 @@ authority belong. A document ID, route, or child collection alone does not
 answer those questions. A first-class Entity may be stored under another
 Entity's path. A Record can have a stable ID without an independent lifecycle.
 
-Entity source has a sibling domain root within each native runtime that uses
-it. Owner-specific Record code stays within its Entity. Keep canonical facts
+Entity source is colocated under `entities/<Entity>/` beside the native runtime
+entry points. Owner-specific Record code stays within its Entity. Keep canonical facts
 with their owners and treat read projections as Shapes. Storage scope,
 package placement, route composition, and access authority answer different
 questions.
@@ -57,7 +61,13 @@ READMEs to verify storage and authority for a concrete feature.
 
 ## Entity and Workspace patterns
 
-Use the Entity's primary composable for its supported operations. A Workspace
+Use one public `use<Entity>()` entry point. Compose supported operations
+inside it. For Detail, keep `use<Entity>Detail()` private to the same file
+and expose `detail: { data, status, error }`. Use `collection` where the
+Entity has a multiple-Entity operation. Use `GET /api/<entity>/detail`
+for trusted-context Detail and `GET /api/<entity>/collection` for Collection.
+Use an ID segment for caller-selected Detail. The [Core identity implementation](../../packages/core/fireux-core/README.md#auth-user-and-appuser)
+is the Detail reference. A Workspace
 composable can consume those operations and organize capabilities for the
 operator. Workspace selection supplies scope. The consuming App owns
 routing, navigation, and layout composition.

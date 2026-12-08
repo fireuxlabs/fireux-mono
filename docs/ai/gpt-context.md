@@ -47,6 +47,10 @@ evidence. Check deployed policy through authorized readback.
 
 ## Working and verification rules
 
+Use the [Entity operation vocabulary](../concepts/entities.md#entity-and-workspace-patterns)
+and the [pre-release operating agreement](../../AGENTS.md) when aligning a consumer.
+The owning source defines current behavior. Historical handovers supply evidence.
+
 - Use the [IDE workflow](../../tools/ide/README.md) for source-owned tests and
   generated tasks. Follow the
   [pre-release development guidance](../../AGENTS.md#pre-release-product-development).

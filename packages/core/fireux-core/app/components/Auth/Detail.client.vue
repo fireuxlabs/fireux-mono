@@ -5,9 +5,9 @@
     as="section"
     :description="ready && !user ? 'Sign in to access your profile.' : undefined"
   >
-    <template #title><h2>{{ user ? 'Your account' : 'Sign in' }}</h2></template>
+    <template #title><h2>{{ user && !user.isAnonymous ? 'Your account' : 'Sign in' }}</h2></template>
 
-    <template v-if="user" #description>
+    <template v-if="user && !user.isAnonymous" #description>
       <UUser
         :name="user.displayName || user.email || 'Signed in'"
         :description="user.displayName ? user.email ?? undefined : undefined"
@@ -22,7 +22,7 @@
     </template>
 
     <template v-if="ready" #footer>
-      <UButton v-if="user" label="Sign out" color="neutral" variant="outline" :loading="busy" @click="signOut" />
+      <UButton v-if="user && !user.isAnonymous" label="Sign out" color="neutral" variant="outline" :loading="busy" @click="signOut" />
       <UButton v-else :label="signInLabel" :loading="busy" @click="signIn?.(provider)" />
     </template>
   </UPageCard>

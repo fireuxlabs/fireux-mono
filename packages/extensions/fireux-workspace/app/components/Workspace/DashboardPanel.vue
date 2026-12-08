@@ -2,7 +2,7 @@
 <template>
   <UDashboardPanel>
     <template #header>
-      <WorkspaceDashboardNavbar />
+      <UDashboardNavbar :title="title || 'Workspace'" />
     </template>
 
     <template #body>
@@ -12,3 +12,7 @@
     </template>
   </UDashboardPanel>
 </template>
+
+<script setup lang="ts">
+defineProps<{ title?: string }>()
+</script>

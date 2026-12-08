@@ -1,11 +1,11 @@
 // packages/extensions/fireux-kitchens/server/api/kitchen/[id]/orders/index.get.ts
 import { defineEventHandler } from 'h3'
-import { requireOwnedKitchen } from '../../../../kitchen/require-read'
+import { requireManagedKitchen } from '../../../../kitchen/require-read'
 import type { OrderSubmission } from '../../../../../src/runtime/kitchen/records/order-submission'
 import { collectionServiceId } from '../../../../../shared/Kitchen/records/Service/collection'
 
 export default defineEventHandler(async (event) => {
-  const { reference } = await requireOwnedKitchen(event)
+  const { reference } = await requireManagedKitchen(event)
   const submitted = await reference.collection('submitted-orders').orderBy('created.at', 'desc').limit(51).get()
   return {
     orders: submitted.docs.slice(0, 50).flatMap((row) => {

@@ -3,7 +3,7 @@ import type { DocumentReference, Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 import { collectionServiceId, type CollectionSettings } from '../../../../shared/Kitchen/records/Service/collection'
 import { isNativeMenu } from '../../../menu/manage'
-import { requireKitchenOwner } from '../../require-owner'
+import { requireKitchenManager } from '../../access'
 
 const menuLimit = 50
 
@@ -71,7 +71,7 @@ export async function saveCollectionSetup(kitchen: DocumentReference, uid: strin
 
   const offering = collectionReference(kitchen)
   return kitchen.firestore.runTransaction(async (transaction) => {
-    await requireKitchenOwner(kitchen, uid, transaction)
+    await requireKitchenManager(kitchen, uid, transaction)
     const previous = requireSettings((await transaction.get(offering)).data())
     const toCheck = menuIds.filter(id => enabled || !previous.menuIds.includes(id))
     if (toCheck.length) {

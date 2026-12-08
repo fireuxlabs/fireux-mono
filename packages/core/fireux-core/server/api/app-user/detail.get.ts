@@ -25,5 +25,5 @@ export default defineEventHandler(async (event) => {
       },
     })
   }
-  return membership
+  return { ...membership, uid }
 })
