@@ -25,7 +25,7 @@ const readMembershipAccessIds = load(
   'readMembershipAccessIds'
 )
 const requirePortfolioMutationAuthority = load(
-  '../../../fireux-properties/src/runtime/portfolio/server/team/authority.ts',
+  '../../../fireux-properties/entities/Portfolio/server/team/authority.ts',
   {
     createError,
     readMembershipAccessIds,

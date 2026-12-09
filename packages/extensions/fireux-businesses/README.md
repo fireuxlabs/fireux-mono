@@ -11,10 +11,12 @@ first App registration for these tools.
 
 See [Business context](docs/ai/businesses-context.md) for source owners, migration
 and verification. Source migration does not convert live Company records.
+The [Business Entity](entities/Business/) owns components, composables, server
+operations and shared contracts. Pages and API handlers live under `app/pages/` and `server/api/`.
 
 Jobs and Supplier selection can also contribute a Business directory identity from a Place. That command grants no Team or operator access.
 
-The [public Business detail route](src/runtime/pages/businesses/%5Bid%5D/index.vue)
+The [public Business detail route](app/pages/businesses/%5Bid%5D/index.vue)
 is a placeholder for existing directory links. Jobs previews display the
 selected Business ID. Public Business self-claims require verified ownership
 proof before any claim controls can be offered.

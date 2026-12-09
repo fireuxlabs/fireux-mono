@@ -68,7 +68,7 @@
 
 <script setup lang="ts">
 import type { InternalApi } from 'nitropack/types'
-import model from 'fireux-kitchens/models/kitchen?raw'
+import model from 'fireux-kitchens/entities/Kitchen/server/kitchen.model?raw'
 import { previewKitchenAlignment } from './kitchen-alignment'
 
 const props = defineProps<{ response?: InternalApi['/api/kitchen/collection']['get'] }>()

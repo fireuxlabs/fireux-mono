@@ -1,7 +1,7 @@
 import { FieldValue, type Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 import { USER_CREATION_CONSENT } from '../shared/creation-consent'
-import type { UserDocument } from './user.model'
+import type { User } from './user.model'
 
 export async function provisionUser(db: Firestore, uid: string, input: unknown) {
   const { handle, display_name, terms_version, privacy_version } =
@@ -22,7 +22,7 @@ export async function provisionUser(db: Firestore, uid: string, input: unknown) 
   const reservation = db.collection('user_handles').doc(handle)
   const consent = user.collection('private').doc('consent')
   const conflicts = users.where('handle', '==', handle).limit(1)
-  const fields = { handle, display_name: display_name.trim(), bio: '', avatar: '' } satisfies UserDocument
+  const fields = { handle, display_name: display_name.trim(), bio: '', avatar: '' } satisfies User
 
   await db.runTransaction(async (transaction) => {
     const [existing, reserved, existingConsent, matching] = await Promise.all([

@@ -1,7 +1,7 @@
 import { DocumentReference } from 'firebase-admin/firestore'
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
-import { requireKitchenAccount } from '../../kitchen/require-read'
-import { getDesignatedKitchenId } from '../../kitchen/read-scope'
+import { requireKitchenAccount } from '../../../entities/Kitchen/server/require-read'
+import { getDesignatedKitchenId } from '../../../entities/Kitchen/server/read-scope'
 
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')

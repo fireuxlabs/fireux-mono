@@ -4,7 +4,7 @@ import { useRequireUser } from 'fireux-core/runtime/composables/fireux/firebase/
 import {
   requirePortfolioWrite,
   type PortfolioScope,
-} from 'fireux-properties/runtime/portfolio/composables/usePortfolioScope'
+} from 'fireux-properties/entities/Portfolio/composables/usePortfolioScope'
 import { useDocumentScope } from './useDocumentScope'
 
 export function useDocumentMutation(portfolio: PortfolioScope) {

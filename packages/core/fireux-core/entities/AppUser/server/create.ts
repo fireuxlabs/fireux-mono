@@ -1,7 +1,9 @@
+// packages/core/fireux-core/entities/AppUser/server/create.ts
 import type { Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
+import { appUserDefaults } from '#app-user-fields'
 import { matchActiveAppBinding } from '../../App/server/read'
-import type { AppUserDocument } from './app-user.model'
+import type { AppUser } from './app-user.model'
 import { toAppUserResponse } from './read'
 
 export async function joinApp(db: Firestore, appId: string, ecosystemId: string | undefined, uid: string) {
@@ -25,8 +27,12 @@ export async function joinApp(db: Firestore, appId: string, ecosystemId: string 
       throw createError({ statusCode: 403, statusMessage: 'A FireUX User profile is required to join' })
     }
 
-    const ordinaryMembership = { role: 'user', subscription: 'free' } satisfies AppUserDocument
+    const ordinaryMembership = {
+      ...appUserDefaults,
+      role: 'user',
+      subscription: 'free',
+    } satisfies AppUser
     transaction.create(membership, ordinaryMembership)
-    return { appId, ...ordinaryMembership }
+    return toAppUserResponse(appId, ordinaryMembership)
   })
 }

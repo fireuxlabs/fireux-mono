@@ -1,13 +1,36 @@
+// packages/extensions/fireux-kitchens/nuxt.config.ts
+import { fileURLToPath } from 'node:url'
+
+const entityPath = (path: string) => fileURLToPath(new URL(`./entities/${path}`, import.meta.url))
+
 export default defineNuxtConfig({
   components: [
-    'components',
-    { path: 'Kitchen/components', prefix: 'Kitchen' },
-    { path: 'Kitchen/records/Item/components', prefix: 'KitchenItem' },
-    { path: 'Kitchen/records/Service/components', prefix: 'KitchenService' },
-    { path: 'Menu/components', prefix: 'KitchenMenu' },
+    { path: entityPath('Kitchen/components'), prefix: 'Kitchen' },
+    { path: entityPath('Kitchen/records/Item/components'), prefix: 'KitchenItem' },
+    { path: entityPath('Kitchen/records/Service/components'), prefix: 'KitchenService' },
+    { path: entityPath('Menu/components'), prefix: 'KitchenMenu' },
   ],
   imports: {
-    dirs: ['Kitchen/composables', 'Menu/composables', 'Order/composables'],
+    dirs: [
+      entityPath('*/composables'),
+      entityPath('Kitchen/records/*/composables'),
+    ],
+  },
+  typescript: {
+    appTsConfig: {
+      include: [
+        entityPath('*/components/**/*'),
+        entityPath('*/composables/**/*'),
+        entityPath('Kitchen/records/*/components/**/*'),
+        entityPath('Kitchen/records/*/composables/**/*'),
+      ],
+    },
+    sharedTsConfig: {
+      include: [entityPath('*/shared/**/*'), entityPath('Kitchen/records/*/shared/**/*')],
+    },
+    serverTsConfig: {
+      include: [entityPath('*/server/**/*'), entityPath('Kitchen/records/*/server/**/*')],
+    },
   },
   runtimeConfig: {
     kitchen: {

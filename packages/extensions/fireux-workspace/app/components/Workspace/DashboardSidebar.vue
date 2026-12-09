@@ -4,13 +4,15 @@
     <template #header>
       <AppWordmark />
     </template>
-    <UNavigationMenu v-if="navigation?.length" :items="navigation" orientation="vertical" />
-    <template v-if="hasAccount" #footer>
+    <UNavigationMenu
+      :items="navigation"
+      orientation="vertical"
+      aria-label="Workspace"
+    />
+    <slot name="navigation" />
+    <template #footer>
       <UUser
-        to="/account"
-        aria-label="My account"
-        :name="accountName"
-        :description="isGuest ? 'Sign in' : 'My account'"
+        :name="name"
         :avatar="{ src: avatar, icon: 'i-lucide-user-round' }"
         size="sm"
       />
@@ -19,16 +21,22 @@
 </template>
 
 <script setup lang="ts">
-import type { NavigationMenuItem } from '@nuxt/ui'
+const navigation = [
+  { label: 'Overview', icon: 'i-lucide-layout-dashboard', to: '/workspace/overview' },
+  { label: 'Identity & Brand', icon: 'i-lucide-badge', to: '/workspace/identity' },
+  { label: 'Team', icon: 'i-lucide-users', to: '/workspace/team' },
+  { label: 'Settings', icon: 'i-lucide-settings', to: '/workspace/settings' },
+]
 
-defineProps<{ navigation?: NavigationMenuItem[] }>()
-
-const hasAccount = useRouter().hasRoute('account')
-const { auth, user: { data: profile } } = useWorkspace()
-const user = computed(() => auth?.ready.value ? auth.user.value : null)
-const isGuest = computed(() => !user.value || user.value.isAnonymous)
-const accountName = computed(() => isGuest.value
-  ? 'Guest'
-  : profile.value?.display_name || user.value?.displayName || user.value?.email || 'Signed in')
-const avatar = computed(() => profile.value?.avatar || user.value?.photoURL || undefined)
+const { auth, user: { detail: { data: profile } } } = useWorkspace()
+const account = computed(() => {
+  const user = auth.user.value
+  return auth.ready.value && user && !user.isAnonymous ? user : null
+})
+const name = computed(() => account.value
+  ? profile.value?.display_name || account.value.displayName || 'Signed in'
+  : 'Guest')
+const avatar = computed(() => account.value
+  ? profile.value?.avatar || account.value.photoURL || undefined
+  : undefined)
 </script>

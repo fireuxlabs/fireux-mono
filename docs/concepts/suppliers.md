@@ -62,14 +62,14 @@ adapter.
 
 ## Current source
 
-- Entity and children:
-  `packages/extensions/fireux-suppliers/src/runtime/supplier/models/Supplier.model.ts`
+- [Supplier model](../../packages/extensions/fireux-suppliers/entities/Supplier/server/supplier.model.ts)
+  and its [owned Record models](../../packages/extensions/fireux-suppliers/entities/Supplier/records/).
 - Atomic onboarding:
-  `packages/extensions/fireux-suppliers/src/runtime/supplier/server/index/onboarding.ts`
+  `packages/extensions/fireux-suppliers/entities/Supplier/server/index/onboarding.ts`
 - Workspace core:
-  `packages/extensions/fireux-suppliers/src/runtime/supplier/composables/workspace/useSupplierWorkspace.ts`
+  `packages/extensions/fireux-suppliers/entities/Supplier/composables/workspace/useSupplierWorkspace.ts`
 - Workspace capability model:
-  `packages/extensions/fireux-suppliers/src/runtime/supplier/models/capabilities.ts`
+  `packages/extensions/fireux-suppliers/entities/Supplier/shared/capabilities.ts`
 - Retired Misebox doorway redirect:
   `projects/misebox/misebox-app/app/middleware/misebox-suppliers-surface.global.ts`
 - Product host: `projects/bringli/bringli-app/nuxt.config.ts`

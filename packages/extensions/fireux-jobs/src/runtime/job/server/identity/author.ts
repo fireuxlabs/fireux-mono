@@ -9,7 +9,7 @@ import {
 } from 'fireux-core/runtime/server/utils/getRuntimeFirestore'
 import { requireFirestoreDocumentId } from 'fireux-core/runtime/server/utils/ids/path'
 import { serverAuditStamp } from 'fireux-core/runtime/server/utils/records/stamps'
-import { normalizeBusiness } from 'fireux-businesses/runtime/business/utils/normalize-business'
+import { normalizeBusiness } from 'fireux-businesses/entities/Business/shared/normalize-business'
 import { normalizePlace } from 'fireux-places/runtime/place/utils/normalize-place'
 import type {
   AuthorJobListResponse,

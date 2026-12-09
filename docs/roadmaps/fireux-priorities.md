@@ -1,16 +1,18 @@
 # FireUX priorities
 
-Updated: 2026-12-08
+Updated: 2026-12-09
 
 Role: current work and decisions
 
 ## Current checkpoint
 
-**Workspace Foundation is the active workstream.** Core's Auth, User Detail
-and AppUser Detail contracts are implemented. Their existing views and
-downstream consumers still need alignment. The acquisition checkpoint is
-ready for handover, with known type errors and integrated verification
-outstanding. See the [Workspace Foundation handover](../handoffs/2026-12-08-workspace-foundation.md).
+**Workspace Foundation is checkpointed.** FireUX and Misebox compose the
+shared Workspace shell and acquire a Project or Kitchen through the first
+explicit AppUser Entity reference. Misebox's canonical Kitchen Item
+Collection and Detail use authorized acquisition, preserve the approved
+visual designs, and share Core Pill and Card presentations. See the
+[Workspace and Kitchen Item checkpoint](../handoffs/2026-12-09-workspace-kitchen-item-checkpoint.md)
+for evidence and outstanding alignment.
 
 ## Working sequence
 
@@ -48,8 +50,6 @@ completion and acceptance.
 
 - **Kitchen data retention.** Review the tracked live-data dump and derived
   material separately before changing access or retention.
-- **Item availability.** Defer the KitchenItem flag that affects all Menu
-  placements while retaining them.
 - **Recipe ownership.** Resolve [ownership and authority](../concepts/entities.md#recipe-ownership-and-kitchen-use)
   before Recipe development or migration.
 - **Platform and tools.** Standalone Ecosystem provisioning needs an operator

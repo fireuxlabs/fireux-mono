@@ -41,7 +41,7 @@ const mediaUrl = (path) =>
   `https://firebasestorage.googleapis.com/v0/b/bucket/o/${encodeURIComponent(path)}?alt=media&token=test`
 
 const canonicalPropertyRoot = load(
-  '../runtime/property/utils/normalize-property.ts',
+  '../../entities/Property/shared/normalize-property.ts',
   'canonicalPropertyRoot',
   {
     isFirestoreDocumentId,
@@ -53,7 +53,7 @@ const canonicalPropertyRoot = load(
 )
 const targets = { properties: 'properties' }
 const authority = load(
-  '../runtime/property/server/team/authority.ts',
+  '../../entities/Property/server/team/authority.ts',
   'requirePropertyMutationAuthority',
   {
     ...managementDeps,
@@ -106,7 +106,7 @@ function harness() {
   ])
   let before = () => {}
   const update = load(
-    '../runtime/property/server/identity/update.ts',
+    '../../entities/Property/server/identity/update.ts',
     'updatePropertyIdentity',
     {
       createError,
@@ -251,7 +251,7 @@ test('Property public projection mirrors only supported profile fields and exclu
     if (key.startsWith('identity.')) data.identity[key.slice(9)] = value
   }
   const project = load(
-    '../runtime/property/server/index/read.ts',
+    '../../entities/Property/server/index/read.ts',
     'propertyDirectoryEntry',
     { createError, isFirestoreDocumentId }
   )

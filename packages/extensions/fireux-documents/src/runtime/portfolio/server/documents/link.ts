@@ -7,7 +7,7 @@ import { serverAuditStamp } from 'fireux-core/runtime/server/utils/records/stamp
 import {
   readPortfolioMutationActor,
   requirePortfolioMutationAuthority,
-} from 'fireux-properties/runtime/portfolio/server/team/authority'
+} from 'fireux-properties/entities/Portfolio/server/team/authority'
 import { stagePortfolioTaskCreate } from 'fireux-tasks/runtime/portfolio/server/tasks/commands'
 import { validateDocumentLinkTarget } from '../../utils/documents/validateDocumentLinkTarget'
 import { documentFields, documentString, invalidDocumentInput } from './input'

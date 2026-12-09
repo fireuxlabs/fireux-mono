@@ -108,7 +108,7 @@ function propertyIndexHarness(
     bindings
   )
   const usePropertyWorkspace = load(
-    '../runtime/property/composables/workspace/usePropertyWorkspace.ts',
+    '../../entities/Property/composables/workspace/usePropertyWorkspace.ts',
     'usePropertyWorkspace',
     { ...bindings, useWorkspaceSwitch }
   )
@@ -350,7 +350,7 @@ test('Portfolio detail hides Nuxt retained data during refresh, route changes, i
     handler,
     options
   const detail = load(
-    '../runtime/portfolio/composables/usePortfolioDetail.ts',
+    '../../entities/Portfolio/composables/usePortfolioDetail.ts',
     'usePortfolioDetail',
     {
       computed,

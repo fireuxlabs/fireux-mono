@@ -1,4 +1,4 @@
-import { BUSINESS_MUTATION_TARGETS } from 'fireux-businesses/runtime/business/server/mutation-targets'
+import { BUSINESS_MUTATION_TARGETS } from 'fireux-businesses/entities/Business/server/mutation-targets'
 import { getRuntimeFirestore } from 'fireux-core/runtime/server/utils/getRuntimeFirestore'
 import { runGuardedServerTransaction } from 'fireux-core/runtime/server/utils/firestore-mutations/server-transaction'
 import type { BusinessBooking } from '../../models/business-bookings'

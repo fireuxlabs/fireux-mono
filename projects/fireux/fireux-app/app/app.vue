@@ -1,28 +1,8 @@
 <!-- projects/fireux/fireux-app/app/app.vue -->
 <template>
   <UApp>
-    <NuxtLayout :key="layoutKey">
+    <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
   </UApp>
 </template>
-
-<script setup lang="ts">
-const session = useAuth()
-if (session) syncProjectSelection(session)
-
-const route = useRouter().currentRoute
-const selection = useProjectSelection()
-const projectId = computed(() => {
-  const { meta, params } = route.value
-  if (meta.layout === 'workspace' && typeof params.id === 'string') return params.id
-})
-
-watch([projectId, () => session?.accountId.value], ([id, uid]) => {
-  if (id && uid && (selection.value?.id !== id || selection.value.uid !== uid)) {
-    selection.value = { id, uid }
-  }
-}, { immediate: true, flush: 'sync' })
-
-const layoutKey = computed(() => JSON.stringify([session?.accountId.value, projectId.value]))
-</script>

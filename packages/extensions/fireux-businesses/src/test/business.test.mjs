@@ -28,12 +28,12 @@ const management = load(
   'readFireuxEntityManagement'
 ).readFireuxEntityManagement
 const { businessProfile } = load(
-  '../runtime/business/server/profile.ts',
+  '../../entities/Business/server/profile.ts',
   'businessProfile',
   { createError, isFirestoreDocumentId: validId }
 )
 const { normalizeBusiness } = load(
-  '../runtime/business/utils/normalize-business.ts',
+  '../../entities/Business/shared/normalize-business.ts',
   'normalizeBusiness',
   { readFireuxEntityManagement: management, isFirestoreDocumentId: validId }
 )
@@ -90,7 +90,7 @@ function authorityHarness({
     resolveFireuxEntityManagementAppId: (value) => value.app_id,
   }
   const fn = load(
-    '../runtime/business/server/team/authority.ts',
+    '../../entities/Business/server/team/authority.ts',
     'requireBusinessMutationAuthority',
     scope
   ).requireBusinessMutationAuthority
@@ -162,7 +162,7 @@ test('Free creation atomically creates Business, Team and membership grant, and 
     'readMembershipAccessIds, createMembershipAccess'
   )
   const { completeBusinessOnboarding } = load(
-    '../runtime/business/server/create.ts',
+    '../../entities/Business/server/create.ts',
     'completeBusinessOnboarding',
     {
       normalizeBusiness,
@@ -247,7 +247,7 @@ test('Free creation atomically creates Business, Team and membership grant, and 
 test('directory contribution creates an independent Business root without Team or operator grants', async () => {
   const writes = []
   const { materializeBusiness } = load(
-    '../runtime/business/server/business/materialize.ts',
+    '../../entities/Business/server/business/materialize.ts',
     'materializeBusiness',
     {
       createError,

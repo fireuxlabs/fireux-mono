@@ -6,6 +6,19 @@
   overflow-wrap: anywhere;
 }
 
+.title--editorial {
+  font-family: Georgia, serif;
+  font-size: clamp(3rem, 6.45cqi, 4.5rem);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.16;
+}
+
+.title--editorial::first-line {
+  font-style: normal;
+}
+
 .description {
   color: var(--ui-text-muted);
   max-inline-size: 42ch;

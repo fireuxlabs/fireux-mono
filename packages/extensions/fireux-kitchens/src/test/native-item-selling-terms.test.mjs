@@ -2,10 +2,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { FieldValue } from 'firebase-admin/firestore'
-import { createItem } from '../../server/kitchen/records/item/create.ts'
-import { readItemInput } from '../../server/kitchen/records/item/input.ts'
-import { projectItem } from '../../shared/Kitchen/records/Item/item.model.ts'
-import { updateItem } from '../../server/kitchen/records/item/update.ts'
+import { createItem } from '../../entities/Kitchen/records/Item/server/create.ts'
+import { readItemInput } from '../../entities/Kitchen/records/Item/server/input.ts'
+import { projectItem } from '../../entities/Kitchen/records/Item/shared/item.model.ts'
+import { updateItem } from '../../entities/Kitchen/records/Item/server/update.ts'
 
 function fixture(stored) {
   const writes = []

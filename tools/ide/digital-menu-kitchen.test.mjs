@@ -7,11 +7,11 @@ import managedMenu from '../../packages/extensions/fireux-kitchens/server/api/ki
 import kitchens from '../../packages/extensions/fireux-kitchens/server/api/kitchen/collection.get.ts'
 import creation from '../../packages/extensions/fireux-kitchens/server/api/kitchen/creation.get.ts'
 import publicMenu from '../../packages/extensions/fireux-kitchens/server/api/public-menu/[id]/[menuId].get.ts'
-import { createKitchen } from '../../packages/extensions/fireux-kitchens/server/kitchen/create.ts'
-import { requireOwnedKitchen } from '../../packages/extensions/fireux-kitchens/server/kitchen/require-read.ts'
-import { requireKitchenReview } from '../../packages/extensions/fireux-kitchens/server/kitchen/review.ts'
-import { createItem } from '../../packages/extensions/fireux-kitchens/server/kitchen/records/item/create.ts'
-import { changeManagedMenu, createMenuDraft } from '../../packages/extensions/fireux-kitchens/server/menu/manage.ts'
+import { createKitchen } from '../../packages/extensions/fireux-kitchens/entities/Kitchen/server/create.ts'
+import { requireOwnedKitchen } from '../../packages/extensions/fireux-kitchens/entities/Kitchen/server/require-read.ts'
+import { requireKitchenReview } from '../../packages/extensions/fireux-kitchens/entities/Kitchen/server/review.ts'
+import { createItem } from '../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/server/create.ts'
+import { changeManagedMenu, createMenuDraft } from '../../packages/extensions/fireux-kitchens/entities/Menu/server/manage.ts'
 
 // Nitro's runtime auto-imports are supplied by each test event. The SDK is in-memory.
 Object.assign(globalThis, {

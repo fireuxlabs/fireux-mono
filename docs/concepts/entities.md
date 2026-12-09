@@ -66,19 +66,16 @@ inside it. For Detail, keep `use<Entity>Detail()` private to the same file
 and expose `detail: { data, status, error }`. Use `collection` where the
 Entity has a multiple-Entity operation. Use `GET /api/<entity>/detail`
 for trusted-context Detail and `GET /api/<entity>/collection` for Collection.
-Use an ID segment for caller-selected Detail. The [Core identity implementation](../../packages/core/fireux-core/README.md#auth-user-and-appuser)
-is the Detail reference. A Workspace
-composable can consume those operations and organize capabilities for the
-operator. Workspace selection supplies scope. The consuming App owns
-routing, navigation, and layout composition.
+Use an ID segment for Detail scoped to an explicit Entity ID. The [Core identity implementation](../../packages/core/fireux-core/README.md#auth-user-and-appuser)
+is the Detail reference. The consuming App owns routing, navigation, and
+layout composition.
 
-- [Project and ProjectWorkspace](../../packages/extensions/fireux-projects/README.md)
-  are the simple reference. Project manages linked Ecosystems as a Workspace
-  capability.
-- [Kitchen and KitchenWorkspace](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer)
-  are the richer reference. Kitchen owns its reusable Items. The Items
-  capability is acquired on demand under an explicit Kitchen identity.
-  Workspace consumes Menu through its own primary composable.
+[Kitchen](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer)
+and [Project](../../packages/extensions/fireux-projects/README.md#project-workspace-reference)
+are parallel references. Each Entity composable takes an explicit ID and
+exposes Detail. Each Workspace composable passes that ID to its Entity and
+composes the Entity with `useWorkspace()`. Keep both composables under the
+owning layer's `entities/<Entity>/composables/`.
 
 Keep a single authoritative acquired record per authorization scope. A
 relationship view can combine independently owned facts without becoming
@@ -118,9 +115,8 @@ order.
 | KitchenSale | Kitchen owns the immutable result derived from a completed KitchenOrder |
 | Customer profile and Order link | User owns preferences and customer links. Orders own operational lifecycle |
 
-The retained [KitchenSale storage definition](../../packages/extensions/fireux-kitchens/src/runtime/kitchen/utils/sale.ts)
-puts Sales under Kitchen. The Order provides the originating identity and
-completion fact. See the [finance map](finance.md) for the accounting and
+Kitchen owns the KitchenSale storage scope. The Order provides the
+originating identity and completion fact. See the [finance map](finance.md) for the accounting and
 projection boundary.
 
 MenuSection and MenuEntry are parent-owned records in the section-based

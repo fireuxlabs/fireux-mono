@@ -1,6 +1,6 @@
 # Business context
 
-Updated: 2026-11-05
+Updated: 2026-12-08
 Role: living context
 Scope: Business identity, Workspace and migration from Company
 
@@ -23,16 +23,18 @@ management scope. Business profile fields do not confer a Business subscription.
 
 ## Current sources
 
-- `src/module.ts` and `src/config/module`: registration and native layer.
-- `src/runtime/business/models` and `utils/normalize-business.ts`: independent root, storage identity and browser-safe canonical validation.
-- `src/runtime/business/server/create.ts`, `update.ts`, `profile.ts`: trusted
+- `nuxt.config.ts` registers Entity discovery at the package root. `src/module.ts`
+  owns App settings. Nitro discovers native API entry points in `server/api/`.
+- `entities/Business/server/business.model.ts` defines the persisted Business.
+  `entities/Business/shared/` contains browser-safe validation and response contracts.
+- `entities/Business/server/create.ts`, `update.ts`, `profile.ts`: trusted
   creation, profile validation and location-link changes.
-- `src/runtime/business/server/team`: authority and roster commands.
-- `src/runtime/business/server/mutation-targets.ts`: root, Team and access targets.
-- `src/runtime/business/composables/useBusinessWorkspace.ts`: selected authorised
+- `entities/Business/server/team/`: authority and roster commands.
+- `entities/Business/server/mutation-targets.ts`: root, Team and access targets.
+- `entities/Business/composables/useBusinessWorkspace.ts`: selected authorised
   collection and captured browser command intent.
-- `src/runtime/business/components/Workspace`: profile, locations and roster tools.
-- `src/runtime/pages/workspace/business`: Core-framed Workspace entrance.
+- `entities/Business/components/`: Business presentation.
+- `app/pages/workspace/business`: Core-framed Workspace entrance.
 - `tools/workspace-migrations/business-identity.mjs`: offline source-to-destination
   plan retaining preimages. It does not connect to Firebase or apply writes.
 

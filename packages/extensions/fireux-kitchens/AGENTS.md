@@ -4,11 +4,12 @@ Follow the [root operating agreement](../../../AGENTS.md) and
 [Workspace instructions](../fireux-workspace/AGENTS.md). The
 [package README](README.md) describes the current runtime.
 
-`useKitchen()` owns Kitchen operations. For an exact Kitchen,
-`useKitchen({ id }).capabilities.items` owns access to KitchenItem records.
-Keep acquisition lazy and use explicit Kitchen and Item IDs. Keep Item code
-under Kitchen's `records/Item/`. KitchenItem needs no standalone public
-composable.
+`useKitchen(id)` owns authorized Kitchen Detail. `useKitchenWorkspace()`
+derives the selected Kitchen ID from the first AppUser `myKitchens` reference
+and exposes Kitchen Detail on demand. Both live under `entities/Kitchen/composables/`.
+`useKitchenItemWorkspace()` lives with the Item record and uses that Kitchen ID
+to scope acquisition and updates. Keep each read on demand. Availability belongs
+to the Kitchen Item and must never rewrite Menu placements.
 
 Preserve Kitchen authorization and trusted operations. Decide which
 capability results may be public before exposing any internal workflow or

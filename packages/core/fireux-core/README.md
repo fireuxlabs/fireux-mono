@@ -103,6 +103,12 @@ Core owns shared visual classes. Extensions own domain styling, Apps own
 branding and page containment, and components keep unique styles local.
 Use Nuxt UI theme tokens and primitives for their existing responsibilities.
 
+[`FirePhoto`](app/components/FirePhoto.vue) displays an existing image with the
+shared photography styles. Missing and failed images use the same placeholder.
+The photography atom also has opt-in portrait and landscape frames for tighter
+presentation crops. The editorial title modifier supplies the serif treatment
+used by Kitchen Item Detail.
+
 ## Current capabilities
 
 The shared [Item contract](entities/Item/shared/item.ts) defines the data used by Core's
@@ -114,6 +120,9 @@ default slot for additional content and preserves the image area with a neutral
 icon when the image is empty. [Price formatting](shared/utils/format-price.ts)
 is shared across record types through `fireux-core/format-price`. It uses the
 native Intl locale unless the caller supplies one.
+The [Pill](entities/Item/components/Pill.vue) accepts `crop` for compact
+thumbnails. The [Card](entities/Item/components/Card.vue) accepts `landscape`
+for a compact landscape photograph and a `metadata` slot for domain labels.
 Item price validation accepts nonnegative amounts with up to two decimals.
 [Currency membership](shared/utils/is-currency.ts) is available through
 `fireux-core/currency`. Kitchen, KitchenItem and Product use it to check
@@ -192,6 +201,13 @@ Detail for the current Firebase UID and configured App. Its `detail` exposes
 The [join transaction](entities/AppUser/server/create.ts) requires a User
 before creating a membership with role `user` and subscription `free`.
 Rejoining returns the existing membership.
+
+Core validates the common membership fields. Apps that own additional fields
+bind their AppUser model through the Nuxt `#app-user-fields` alias. The same
+App-owned model supplies stored defaults for a new membership and validates
+its fields for Detail. Misebox requires `myKitchens` and FireUX Platform
+requires `myProjects`. The arrays are stored on the existing membership
+document and exposed through `appUser.detail.data`.
 
 Each protected read reports a stable reason and creation availability in its
 missing-entity response. The POST checks its own authority independently.

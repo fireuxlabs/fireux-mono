@@ -1,7 +1,7 @@
 // packages/extensions/fireux-kitchens/server/api/kitchen/[id]/items/[itemId]/update.patch.ts
 import { createError, getRouterParam, defineEventHandler, readBody } from 'h3'
-import { updateItem } from '../../../../../kitchen/records/item/update'
-import { requireManagedKitchen } from '../../../../../kitchen/require-read'
+import { updateItem } from '../../../../../../entities/Kitchen/records/Item/server/update'
+import { requireManagedKitchen } from '../../../../../../entities/Kitchen/server/require-read'
 
 export default defineEventHandler(async (event) => {
   const { reference, uid } = await requireManagedKitchen(event)

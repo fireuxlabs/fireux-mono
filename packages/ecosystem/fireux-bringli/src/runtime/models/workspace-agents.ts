@@ -3,7 +3,7 @@ import {
   defineFireuxAgentNode,
   defineFireuxWorkspaceAgent,
 } from 'fireux-ai/runtime/models/agents/operation-agent'
-import { supplierCapabilityAgents } from 'fireux-suppliers/runtime/supplier/models/capability-agents'
+import { supplierCapabilityAgents } from 'fireux-suppliers/entities/Supplier/shared/capability-agents'
 
 export const bringliAgent = defineFireuxAgentNode({
   id: 'bringli.ai',

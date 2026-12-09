@@ -7,7 +7,7 @@ import { useUserSession } from 'fireux-core/runtime/user/composables/session/use
 import { useCommandScope } from 'fireux-core/runtime/composables/fireux/commands/useCommandScope'
 import { resolveReadOutcome } from 'fireux-core/runtime/utils/read-outcome'
 import { useCollectionById } from 'fireux-core/runtime/composables/shared/useCollectionById'
-import { usePropertyScope } from 'fireux-properties/runtime/property/composables/usePropertyScope'
+import { usePropertyScope } from 'fireux-properties/entities/Property/composables/usePropertyScope'
 import type {
   Reservation,
   ReservationListResponse,

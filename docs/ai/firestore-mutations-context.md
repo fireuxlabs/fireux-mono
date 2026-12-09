@@ -78,7 +78,7 @@ For membership-bound domain access, validate the grant for the current App
 and its link to the current membership. Revocation or a replacement membership
 cannot revive old grants. Native Misebox management verifies the current App
 membership and exact Kitchen authority at the route and again in write
-transactions. See the [Kitchen authority source](../../packages/extensions/fireux-kitchens/server/kitchen/access.ts)
+transactions. See the [Kitchen authority source](../../packages/extensions/fireux-kitchens/entities/Kitchen/server/access.ts)
 and its [role contract](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-and-its-records).
 
 ## Ownership boundaries and verification

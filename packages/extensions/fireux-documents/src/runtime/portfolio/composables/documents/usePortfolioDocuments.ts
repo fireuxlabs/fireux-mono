@@ -5,7 +5,7 @@ import { useCollectionById } from 'fireux-core/runtime/composables/shared/useCol
 import {
   usePortfolioScope,
   usePortfolioChildPath,
-} from 'fireux-properties/runtime/portfolio/composables/usePortfolioScope'
+} from 'fireux-properties/entities/Portfolio/composables/usePortfolioScope'
 import { DocumentStorage, type Document } from '../../models/document.model'
 
 export function usePortfolioDocuments(

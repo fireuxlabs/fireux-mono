@@ -2,12 +2,12 @@ import type { H3Event } from 'h3'
 import { getRuntimeFirestore } from 'fireux-core/runtime/server/utils/getRuntimeFirestore'
 import { runGuardedServerTransaction } from 'fireux-core/runtime/server/utils/firestore-mutations/server-transaction'
 import { requireFirestoreDocumentId } from 'fireux-core/runtime/server/utils/ids/path'
-import { canonicalPropertyRoot } from 'fireux-properties/runtime/property/utils/normalize-property'
-import type { Property } from 'fireux-properties/runtime/property/models/property.model'
+import { canonicalPropertyRoot } from 'fireux-properties/entities/Property/shared/normalize-property'
+import type { Property } from 'fireux-properties/entities/Property/shared/property.model'
 import {
   readPropertyMutationActor,
   requirePropertyMutationAuthority,
-} from 'fireux-properties/runtime/property/server/team/authority'
+} from 'fireux-properties/entities/Property/server/team/authority'
 import { reservationFail } from './records.ts'
 
 type Firestore = ReturnType<typeof getRuntimeFirestore>

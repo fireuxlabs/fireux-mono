@@ -8,7 +8,7 @@ import { computed, ref } from 'vue'
 test('Property active context never exposes a stale or unauthorized selected record', () => {
   const source = readFileSync(
     new URL(
-      '../runtime/property/composables/workspace/useActiveProperty.ts',
+      '../../entities/Property/composables/workspace/useActiveProperty.ts',
       import.meta.url
     ),
     'utf8'

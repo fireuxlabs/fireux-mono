@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import { compileFunction } from 'node:vm'
 const source = readFileSync(
-  new URL('../runtime/property/server/index/read.ts', import.meta.url),
+  new URL('../../entities/Property/server/index/read.ts', import.meta.url),
   'utf8'
 )
 const code = stripTypeScriptTypes(

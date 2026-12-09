@@ -1,7 +1,7 @@
 // packages/extensions/fireux-kitchens/server/api/kitchen/[id]/items/create.post.ts
 import { defineEventHandler, readBody, setResponseStatus } from 'h3'
-import { createItem } from '../../../../kitchen/records/item/create'
-import { requireManagedKitchen } from '../../../../kitchen/require-read'
+import { createItem } from '../../../../../entities/Kitchen/records/Item/server/create'
+import { requireManagedKitchen } from '../../../../../entities/Kitchen/server/require-read'
 
 export default defineEventHandler(async (event) => {
   const { reference, uid } = await requireManagedKitchen(event)

@@ -1,6 +1,6 @@
 import { runGuardedServerTransaction } from 'fireux-core/runtime/server/utils/firestore-mutations/server-transaction'
 import { defineFirestoreMutationTarget } from 'fireux-core/runtime/utils/firestore-mutations/target-definition'
-import { requirePropertyMutationAuthority } from 'fireux-properties/runtime/property/server/team/authority'
+import { requirePropertyMutationAuthority } from 'fireux-properties/entities/Property/server/team/authority'
 import type { H3Event } from 'h3'
 import { serverAuditStamp } from 'fireux-core/runtime/server/utils/records/stamps'
 import type { Reservation, ReservationCreateInput, ReservationResponse, ReservationUpdateInput } from '../../models/reservation.model.ts'

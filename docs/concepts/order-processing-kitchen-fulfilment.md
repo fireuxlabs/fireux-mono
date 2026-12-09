@@ -14,7 +14,7 @@ source and executable checks establish implementation.
 
 [Misebox](../../projects/misebox/misebox-app/README.md#collection-service)
 accepts guest Collection Orders on the development emulator. The
-[submission transaction](../../packages/extensions/fireux-kitchens/server/kitchen/records/order/submit-collection.ts)
+[submission transaction](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Order/server/submit-collection.ts)
 reuses the submitted Order and pricing shape. It checks the enabled Service,
 published Menu, eligible KitchenItems, and the prices the guest reviewed.
 The guest supplies a name and phone number and gets an Order reference.

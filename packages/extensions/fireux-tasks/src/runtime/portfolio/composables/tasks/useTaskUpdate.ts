@@ -1,4 +1,4 @@
-import { usePortfolioScope } from 'fireux-properties/runtime/portfolio/composables/usePortfolioScope'
+import { usePortfolioScope } from 'fireux-properties/entities/Portfolio/composables/usePortfolioScope'
 import type { TaskUpdateInput } from '../../models/task.model'
 import { useTaskMutation } from '../useTaskMutation'
 export function useTaskUpdate(portfolio: ReturnType<typeof usePortfolioScope>) {

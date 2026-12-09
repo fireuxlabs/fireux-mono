@@ -26,8 +26,8 @@
       "fireux-businesses/*": [
         "../../../packages/extensions/fireux-businesses/src/*"
       ],
-      "fireux-businesses/runtime/*": [
-        "../../../packages/extensions/fireux-businesses/src/runtime/*"
+      "fireux-businesses/entities/*": [
+        "../../../packages/extensions/fireux-businesses/entities/*"
       ],
       "fireux-jobs": ["../../../packages/extensions/fireux-jobs/src/module.ts"],
       "fireux-jobs/*": ["../../../packages/extensions/fireux-jobs/src/*"],

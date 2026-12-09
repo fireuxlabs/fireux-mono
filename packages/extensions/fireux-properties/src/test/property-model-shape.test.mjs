@@ -34,16 +34,16 @@ const readFireuxEntityManagement = load(
   'readFireuxEntityManagement'
 )
 const model = load(
-  '../runtime/property/models/property.model.ts',
+  '../../entities/Property/shared/property.model.ts',
   '({PropertyModel,PropertyManualModel})'
 )
 const canonicalPropertyRoot = load(
-  '../runtime/property/utils/normalize-property.ts',
+  '../../entities/Property/shared/normalize-property.ts',
   'canonicalPropertyRoot',
   { readFireuxEntityManagement, isFirestoreDocumentId }
 )
 const usePropertyInterface = load(
-  '../runtime/property/composables/firestore/utils/view/usePropertyInterface.ts',
+  '../../entities/Property/composables/firestore/utils/view/usePropertyInterface.ts',
   'usePropertyInterface',
   {
     PropertyManualModel: model.PropertyManualModel,
@@ -52,7 +52,7 @@ const usePropertyInterface = load(
   }
 )
 const build = load(
-  '../runtime/property/utils/property-create.ts',
+  '../../entities/Property/shared/property-create.ts',
   'buildPropertyCreateRoot',
   {
     normalizeSlug: (value) => value.toLowerCase().replace(/\s+/g, '-'),
@@ -189,7 +189,7 @@ test('Malformed granted Property roots fail the selector without clearing its se
     'resolveReadOutcome'
   )
   const collection = load(
-    '../runtime/property/composables/usePropertyCollection.ts',
+    '../../entities/Property/composables/usePropertyCollection.ts',
     'usePropertyCollection',
     {
       computed,
@@ -246,7 +246,7 @@ test('Malformed granted Property roots fail the selector without clearing its se
   const scope = effectScope()
   const index = scope.run(() =>
     load(
-      '../runtime/property/composables/workspace/usePropertyWorkspace.ts',
+      '../../entities/Property/composables/workspace/usePropertyWorkspace.ts',
       'usePropertyWorkspace',
       {
         computed,

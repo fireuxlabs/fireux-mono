@@ -7,9 +7,9 @@ import * as Vue from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { compileScript, parse } from 'vue/compiler-sfc'
 import ts from 'typescript'
-import { usePortfolioInterface } from '../runtime/portfolio/composables/firestore/utils/view/usePortfolioInterface.ts'
+import { usePortfolioInterface } from '../../entities/Portfolio/composables/firestore/utils/view/usePortfolioInterface.ts'
 const source = readFileSync(
-  new URL('../runtime/portfolio/server/index/read.ts', import.meta.url),
+  new URL('../../entities/Portfolio/server/index/read.ts', import.meta.url),
   'utf8'
 )
   .replace(/^import[\s\S]*?from ['"][^'"]+['"];?\n/gm, '')
@@ -123,7 +123,7 @@ test('malformed active public summaries fail explicitly and invalid cursors are 
 test('public SEO never falls back to internal notes or strategy', () => {
   const code = readFileSync(
     new URL(
-      '../runtime/portfolio/composables/usePortfolioSeo.ts',
+      '../../entities/Portfolio/composables/usePortfolioSeo.ts',
       import.meta.url
     ),
     'utf8'
@@ -158,7 +158,7 @@ test('Portfolio Overview renders the public identity without internal team conte
   const { portfolio } = await harness([['a', fixture]]).readPortfolioDetail('a')
   const card = usePortfolioInterface().profile(portfolio)
   const filename = new URL(
-    '../runtime/portfolio/components/Cards/Overview.vue',
+    '../../entities/Portfolio/components/Cards/Overview.vue',
     import.meta.url
   ).pathname
   const { descriptor } = parse(readFileSync(filename, 'utf8'), { filename })

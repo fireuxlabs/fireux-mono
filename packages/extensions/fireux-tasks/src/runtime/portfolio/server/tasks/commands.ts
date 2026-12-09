@@ -4,7 +4,7 @@ import { requireFirestoreDocumentId } from 'fireux-core/runtime/server/utils/ids
 import { defineFirestoreMutationTarget } from 'fireux-core/runtime/utils/firestore-mutations/target-definition'
 import { runGuardedServerTransaction, type GuardedServerTransaction } from 'fireux-core/runtime/server/utils/firestore-mutations/server-transaction'
 import { serverAuditStamp } from 'fireux-core/runtime/server/utils/records/stamps'
-import { readPortfolioMutationActor, requirePortfolioMutationAuthority } from 'fireux-properties/runtime/portfolio/server/team/authority'
+import { readPortfolioMutationActor, requirePortfolioMutationAuthority } from 'fireux-properties/entities/Portfolio/server/team/authority'
 import { TaskModel } from '../../models/task.model'
 
 function invalid(): never { throw createError({ statusCode: 400, statusMessage: 'Invalid Task input.' }) }

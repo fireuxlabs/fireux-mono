@@ -341,8 +341,8 @@ export const searchDemand = defineAppSearchDemand({
             scope:
               'Property identity and a Portfolio property reader exist, but the Properties surface remains a limited shell rather than a complete management journey. Source inspection only, not fresh live acceptance testing.',
             source_paths: [
-              'packages/extensions/fireux-properties/src/runtime/portfolio/components/Workspace/Properties/Read.vue',
-              'packages/extensions/fireux-properties/src/runtime/property/models/property.model.ts',
+              'packages/extensions/fireux-properties/entities/Portfolio/components/Workspace/Properties/Read.vue',
+              'packages/extensions/fireux-properties/entities/Property/shared/property.model.ts',
             ],
           },
         },
@@ -453,7 +453,7 @@ export const searchDemand = defineAppSearchDemand({
             scope:
               'No long-term tenancy lifecycle was established in the inspected Portfolio capability catalogue. Hospitality Reservation is not a substitute. Source inspection only, not fresh live acceptance testing.',
             source_paths: [
-              'packages/extensions/fireux-properties/src/runtime/portfolio/models/capabilities.ts',
+              'packages/extensions/fireux-properties/entities/Portfolio/shared/capabilities.ts',
               'packages/extensions/fireux-reservations/src/runtime/property/models/reservation.model.ts',
             ],
           },
@@ -668,7 +668,7 @@ export const searchDemand = defineAppSearchDemand({
             scope:
               'Team exists, but a roster is not a resident/owner messaging or disclosure workflow. Source inspection only, not fresh live acceptance testing.',
             source_paths: [
-              'packages/extensions/fireux-properties/src/runtime/portfolio/components/Workspace/Team.vue',
+              'packages/extensions/fireux-properties/entities/Portfolio/components/Workspace/Team.vue',
             ],
           },
         },

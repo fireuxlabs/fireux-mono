@@ -7,7 +7,7 @@ Role: map, not canon
 ## Reader ownership and evidence
 
 Entity Detail acquires one authorized record using the owning composable.
-A selected Workspace or an explicit route provides the identity. The
+The consuming experience supplies an explicit Entity ID where required. The
 consuming App chooses the layout and composes the owning views.
 Presentation consumes the acquired data. It can expose slots for
 App-specific actions and capabilities.
@@ -15,8 +15,8 @@ App-specific actions and capabilities.
 | Reference | Current source |
 | --- | --- |
 | App Detail | [App composable](../../packages/core/fireux-core/entities/App/composables/useApp.ts) and [Detail](../../packages/core/fireux-core/entities/App/components/Detail.vue) |
-| Kitchen Detail | [Kitchen composable](../../packages/extensions/fireux-kitchens/app/Kitchen/composables/useKitchen.ts) and [native layer](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer) |
-| Menu Detail | [Menu composable](../../packages/extensions/fireux-kitchens/app/Menu/composables/useMenu.ts) and [Menu contract](family-menu.md#native-menu-contract) |
+| Kitchen Detail | [Kitchen composable](../../packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchen.ts) and [native layer](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer) |
+| Menu Detail | [Menu composable](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useMenu.ts) and [Menu contract](family-menu.md#native-menu-contract) |
 | Generic Item Detail | [Core Item Detail](../../packages/core/fireux-core/entities/Item/components/Detail.vue) and [shared hospitality presentation](../../packages/ecosystem/fireux-misebox/README.md#misebox-item) |
 
 ## Shared spine

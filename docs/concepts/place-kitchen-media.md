@@ -10,7 +10,7 @@ Place is the shared establishment profile (physical or non-physical) and owns
 its complete shared venue identity:
 `name`, story, location, `image_url`, `cover_image`, `gallery_images`,
 `logo_image`, `wordmark_image`, and its identity colour. Kitchen is the food
-operation. The [native Kitchen model](../../packages/extensions/fireux-kitchens/server/kitchen/kitchen.model.ts)
+operation. The [native Kitchen model](../../packages/extensions/fireux-kitchens/entities/Kitchen/server/kitchen.model.ts)
 owns its presentation, including its name and optional short name, logo and
 profile image. An optional `place_id` references a Place. Place can supply
 initial identity values, and Kitchen presentation reads the Kitchen record.

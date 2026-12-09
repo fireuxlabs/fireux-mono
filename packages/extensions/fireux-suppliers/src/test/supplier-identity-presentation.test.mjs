@@ -6,7 +6,7 @@ import { stripTypeScriptTypes } from 'node:module'
 import { computed, ref, compile, createSSRApp, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { placeIdentityMedia } from '../../../fireux-places/src/runtime/place/utils/place-identity-media.ts'
-const runtime = new URL('../runtime/', import.meta.url)
+const runtime = new URL('../../', import.meta.url)
 function load(path, result, deps) {
   const source = readFileSync(new URL(path, runtime), 'utf8')
   const script = (

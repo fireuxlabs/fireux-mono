@@ -78,8 +78,8 @@
       "fireux-suppliers/*": [
         "../../../packages/extensions/fireux-suppliers/src/*"
       ],
-      "fireux-suppliers/runtime/*": [
-        "../../../packages/extensions/fireux-suppliers/src/runtime/*"
+      "fireux-suppliers/entities/*": [
+        "../../../packages/extensions/fireux-suppliers/entities/*"
       ]
     }
   },

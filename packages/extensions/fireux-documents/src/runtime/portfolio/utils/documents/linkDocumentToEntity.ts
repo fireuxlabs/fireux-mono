@@ -1,4 +1,4 @@
-import { usePortfolioScope } from 'fireux-properties/runtime/portfolio/composables/usePortfolioScope'
+import { usePortfolioScope } from 'fireux-properties/entities/Portfolio/composables/usePortfolioScope'
 import type { DocumentLinkTargetType } from '../../models/document-link.model'
 import { useDocumentMutation } from '../../composables/useDocumentMutation'
 

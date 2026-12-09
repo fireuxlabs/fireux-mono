@@ -46,7 +46,7 @@ const targets = {
   places: 'places',
 }
 const authority = load(
-  '../runtime/supplier/server/team/authority.ts',
+  '../../entities/Supplier/server/team/authority.ts',
   'requireSupplierMutationAuthority',
   {
     ...managementDeps,
@@ -130,7 +130,7 @@ const stagePlaceUpdate = load(
   }
 )
 const projectBusiness = load(
-  '../../../fireux-businesses/src/runtime/business/utils/normalize-business.ts',
+  '../../../fireux-businesses/entities/Business/shared/normalize-business.ts',
   'normalizeBusiness',
   {
     isFirestoreDocumentId,
@@ -166,7 +166,7 @@ function harness() {
   ])
   let before = () => {}
   const update = load(
-    '../runtime/supplier/server/identity/profile.ts',
+    '../../entities/Supplier/server/identity/profile.ts',
     'updateSupplierProfile',
     {
       createError,

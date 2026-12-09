@@ -46,7 +46,7 @@ function harness() {
   const identity = { propertyId: id, companyId, canWrite }
   const command = scope.run(() =>
     load(
-      '../runtime/property/composables/usePropertyIdentityUpdate.ts',
+      '../../entities/Property/composables/usePropertyIdentityUpdate.ts',
       'usePropertyIdentityUpdate',
       {
         useAuth: () => ({ currentUser: account }),
@@ -167,7 +167,7 @@ function editorHarness() {
   let release
   const state = scope.run(() =>
     load(
-      '../runtime/property/components/Workspace/Identity/Edit.vue',
+      '../../entities/Property/components/Workspace/Identity/Edit.vue',
       '({draft,save,error})',
       {
         ref,

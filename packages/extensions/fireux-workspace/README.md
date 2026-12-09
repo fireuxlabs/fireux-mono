@@ -5,20 +5,22 @@ to the environment for managing an entity. The
 optional native layer is `fireux-workspace/layer`. Add it beside Core and the
 entity layer in the consuming App's Nuxt configuration.
 
-The native [Workspace layout](app/layouts/workspace.vue) provides the context
-and composes the [sidebar](app/components/Workspace/DashboardSidebar.vue)
-and [panel](app/components/Workspace/DashboardPanel.vue) in a Nuxt UI
-dashboard group. The sidebar shows the App wordmark and links to `/account`
-when that route exists. It prefers the saved User avatar and falls back to
-the Firebase provider photo. The panel renders a Workspace navbar and the
-page’s content slot.
+The native [Workspace layout](app/layouts/workspace.vue) provides context
+and uses a Nuxt UI dashboard group, panel and navbar. The panel renders the
+page's content slot. The [sidebar](app/components/Workspace/DashboardSidebar.vue)
+shows the App wordmark, navigation and account identity. FireUX Platform and
+Misebox supply native pages at `/workspace/overview`, `/workspace/identity`,
+`/workspace/team` and `/workspace/settings`.
+The sidebar renders the four generic links for guests and signed-in users.
+App layouts compose the [shared dashboard](app/components/Workspace/Dashboard.vue)
+and pass their domain menu through its `navigation` slot. The App owns the
+destination pages. The sidebar uses the saved User name and avatar when
+available and the Firebase Auth identity otherwise.
 
-`provideWorkspace()` provides Core Auth, the FireUX User profile, and the
-current AppUser membership through Vue context. Descendants consume that
-context with `useWorkspace()`. Firebase identity lives at `auth.user`.
-Entity acquisition stays with the Entity and its consuming page. Sidebar
-identity presentation still requires alignment with `user.detail.data`;
-see the [Workspace Foundation checkpoint](../../../docs/roadmaps/fireux-priorities.md#current-checkpoint).
+`provideWorkspace()` provides Auth, User, and AppUser through Vue context.
+Descendants use `useWorkspace()`. The sidebar reads `auth.user` and
+`user.detail.data`. The shared layout works before an App supplies an
+Entity ID. Kitchen and Project acquisition stays with their respective Entities.
 
 ## Historical runtime
 

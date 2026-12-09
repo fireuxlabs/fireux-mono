@@ -1,6 +1,6 @@
 import { createError, defineEventHandler, readBody, setResponseHeader, setResponseStatus } from 'h3'
-import { createKitchen } from '../../kitchen/create'
-import { hasMiseboxKitchenWorkspace } from '../../kitchen/read-scope'
+import { createKitchen } from '../../../entities/Kitchen/server/create'
+import { hasMiseboxKitchenWorkspace } from '../../../entities/Kitchen/server/read-scope'
 
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')

@@ -80,7 +80,7 @@ export const researchReconciliation = {
       rationale:
         'Prove property/unit identity and Portfolio links; the read surface is not the full acquisition, lease or occupancy lifecycle.',
       source_paths: [
-        'packages/extensions/fireux-properties/src/runtime/portfolio/components/Workspace/Properties/Index.vue',
+        'packages/extensions/fireux-properties/entities/Portfolio/components/Workspace/Properties/Index.vue',
       ],
       source_capability_ids: ['properties'],
       source_observation_ids: ['manager-work'],

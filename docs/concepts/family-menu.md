@@ -28,9 +28,9 @@ The owner of the underlying Record retains data acquisition and authority.
 
 ## Native Menu contract
 
-[Menu](../../packages/extensions/fireux-kitchens/shared/Menu/menu.model.ts)
+[Menu](../../packages/extensions/fireux-kitchens/entities/Menu/shared/menu.model.ts)
 lives at `kitchens/{kitchenId}/menus/{menuId}`.
-[MenuItems](../../packages/extensions/fireux-kitchens/shared/Menu/records/Item/item.model.ts)
+[MenuItems](../../packages/extensions/fireux-kitchens/entities/Menu/shared/records/Item/item.model.ts)
 are an ordered array in that document. This is a flat list today. A packet
 carries the KitchenItem reference, display name, optional description and
 image reference, and an optional selling amount. It can render without a
@@ -45,12 +45,12 @@ a presentation opens the related Item. The component study illustrates
 selected Detail. The native customer surface currently presents the Menu
 list.
 
-`useMenu()` is the [primary Menu composable](../../packages/extensions/fireux-kitchens/app/Menu/composables/useMenu.ts).
+`useMenu()` is the [primary Menu composable](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useMenu.ts).
 The App supplies the selected Kitchen or explicit route identity to the
 protected Menu composable.
-The [trusted Menu commands](../../packages/extensions/fireux-kitchens/server/menu/manage.ts)
+The [trusted Menu commands](../../packages/extensions/fireux-kitchens/entities/Menu/server/manage.ts)
 verify the actor and Kitchen and operate on that Kitchen's native Menu.
-Adding an Item resolves it from the same Kitchen. The [collection projection](../../packages/extensions/fireux-kitchens/server/menu/read.ts)
+Adding an Item resolves it from the same Kitchen. The [collection projection](../../packages/extensions/fireux-kitchens/entities/Menu/server/read.ts)
 also supports read-only historical inspection.
 
 ## Item offer denomination
@@ -64,13 +64,13 @@ readable as recorded history and supply no default selling price.
 The native Menu editor derives denomination from the Kitchen. Changing a
 configured Kitchen currency is unavailable in the current native command.
 Currency transitions and advanced pricing remain later product work. The
-[Kitchen update command](../../packages/extensions/fireux-kitchens/server/kitchen/update.ts)
+[Kitchen update command](../../packages/extensions/fireux-kitchens/entities/Kitchen/server/update.ts)
 owns configuration validation. The Menu command validates placement amounts.
 
 ## Publication and customer access
 
 A Menu starts private. Publish and Unpublish change visibility on that same
-record. The [guest projection](../../packages/extensions/fireux-kitchens/server/menu/public.ts)
+record. The [guest projection](../../packages/extensions/fireux-kitchens/entities/Menu/server/public.ts)
 returns only display fields and current placement amounts for a published
 native Menu. A private or unpublished Menu is unavailable at its guest link.
 The guest link uses the Kitchen and Menu IDs and remains the same across

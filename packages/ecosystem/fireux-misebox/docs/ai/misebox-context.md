@@ -1,7 +1,6 @@
 # Misebox GPT context
 
-Updated: 2026-12-06
-Ref: f1f569535
+Updated: 2026-12-09
 Role: living context
 Scope: Misebox ecosystem and Apps
 
@@ -52,12 +51,14 @@ Menu route. The [Bären native Tenant preview](../../../../../projects/misebox/b
 is the designated-Kitchen comparison when that scope matters.
 
 - The [Misebox Workspace entrance](../../../../../projects/misebox/misebox-app/README.md)
-  composes shared identity with the authorized Kitchen collection. The
-  Kitchen directory acquires the authorized collection independently.
-  `useKitchen({ id })` acquires Kitchen details and owns the lazy Items capability.
-  The Menu editor consumes `useMenu()`.
+  composes shared identity with the first explicit `myKitchens` reference.
+  [Kitchen Workspace](../../../../extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
+  resolves that Kitchen and [Item Workspace](../../../../extensions/fireux-kitchens/entities/Kitchen/records/Item/composables/useKitchenItemWorkspace.ts)
+  coordinates authorized acquisition and edits for the canonical Item pages
+  under `/workspace/menus/items`.
 - KitchenItem exists independently of Menus, Recipes, and Services. Its native
-  management form edits identity fields. Existing Item amounts are recorded
+  management experience edits identity, classification and availability.
+  Existing Item amounts are recorded
   history. MenuItem owns its placement's selling price in Kitchen currency.
 - Menu is a Kitchen-scoped Entity and owns its ordered placements. An operator
   can create a private draft and publish it at a guest URL. Saved edits update

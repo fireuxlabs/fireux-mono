@@ -3,7 +3,7 @@ import type {
   LandingProductIndexContent,
   LandingProductSurface,
 } from 'fireux-app/runtime/models/landing/product'
-import { propertyCapabilities } from 'fireux-properties/runtime/property/models/capabilities'
+import { propertyCapabilities } from 'fireux-properties/entities/Property/shared/capabilities'
 
 export const content = {
   hero: {

@@ -64,7 +64,7 @@ test('Supplier access reports an App or grant error even when the other source i
     error: ref(Error('denied')),
   }
   const api = load(
-    '../runtime/supplier/composables/useSupplierAccess.ts',
+    '../../entities/Supplier/composables/useSupplierAccess.ts',
     'useSupplierAccess()',
     {
       computed,
@@ -106,7 +106,7 @@ function createHarness(controllerOptions = {}) {
     owner = ref('current')
   const api = scope.run(() =>
     load(
-      '../runtime/supplier/composables/firestore/mutations/useSupplierCreate.ts',
+      '../../entities/Supplier/composables/firestore/mutations/useSupplierCreate.ts',
       'useSupplierCreate(controllerOptions)',
       {
         controllerOptions,
@@ -280,7 +280,7 @@ function createFormHarness(input = {}) {
   let submitted
   const state = scope.run(() =>
     load(
-      '../runtime/supplier/components/Create/Write.vue',
+      '../../entities/Supplier/components/Create/Write.vue',
       '({ handleCreate, organizationName, businessId, isCreating, errorMessage })',
       {
         computed,

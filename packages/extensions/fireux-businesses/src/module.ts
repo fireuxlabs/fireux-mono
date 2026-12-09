@@ -1,10 +1,6 @@
-import { createResolver, defineNuxtModule } from '@nuxt/kit'
-import { registerComposablesDirs } from 'fireux-core/config/module/module-helpers'
+import { defineNuxtModule } from '@nuxt/kit'
 import type { FireuxSeoExtendContext } from 'fireux-core/config/app/seo-config'
 import { configureRuntimeDefaults } from 'fireux-core/config/module/runtime-config'
-import { configureComponents } from './config/module/components-config.ts'
-import { requireNativeRuntimeLayer } from 'fireux-core/config/module/runtime-layer'
-import { configureServer } from './config/module/server-config.ts'
 
 export interface ModuleOptions {
   prefix?: string
@@ -28,7 +24,6 @@ export default defineNuxtModule<ModuleOptions>({
   },
   defaults: { prefix: 'Fire' },
   async setup(_options, nuxt) {
-    const resolver = createResolver(import.meta.url)
     nuxt.hook('fireux:seo:extend' as any, (ctx: FireuxSeoExtendContext) => {
       ctx.addHub('/businesses')
       ctx.addStaticPath('/businesses/learn-more')
@@ -40,9 +35,5 @@ export default defineNuxtModule<ModuleOptions>({
       { enabled: true },
       { merge: true }
     )
-    registerComposablesDirs(resolver, ['./runtime/business/composables'])
-    configureComponents(resolver)
-    requireNativeRuntimeLayer(resolver, nuxt)
-    configureServer(resolver)
   },
 })

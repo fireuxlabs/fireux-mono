@@ -1,6 +1,6 @@
 // packages/extensions/fireux-kitchens/server/api/kitchen/[id]/detail.get.ts
 import { defineEventHandler } from 'h3'
-import { requireKitchenRead } from '../../../kitchen/require-read'
+import { requireKitchenRead } from '../../../../entities/Kitchen/server/require-read'
 
 export default defineEventHandler(async (event) => {
   const { kitchen, manager } = await requireKitchenRead(event)

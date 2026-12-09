@@ -53,7 +53,7 @@ function harness() {
     'useMembershipAccess'
   )
   const usePortfolioAccess = load(
-    '../runtime/portfolio/composables/usePortfolioAccess.ts',
+    '../../entities/Portfolio/composables/usePortfolioAccess.ts',
     {
       computed,
       useAppSession: () => app,
@@ -64,7 +64,7 @@ function harness() {
     'usePortfolioAccess'
   )
   const usePortfolioFetch = load(
-    '../runtime/portfolio/composables/firestore/fetch/usePortfolioFetch.ts',
+    '../../entities/Portfolio/composables/firestore/fetch/usePortfolioFetch.ts',
     {
       computed,
       isRef,
@@ -80,7 +80,7 @@ function harness() {
     'usePortfolioFetch'
   )
   const { usePortfolioScope, usePortfolioChildPath } = load(
-    '../runtime/portfolio/composables/usePortfolioScope.ts',
+    '../../entities/Portfolio/composables/usePortfolioScope.ts',
     {
       computed,
       toValue,

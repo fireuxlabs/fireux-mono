@@ -20,7 +20,7 @@
 
 <script setup lang="ts">
 import { formatPrice } from 'fireux-core/format-price'
-import type { Menu, MenuItem } from 'fireux-kitchens/models/menu'
+import type { Menu, MenuItem } from 'fireux-kitchens/entities/Menu/shared/menu.model'
 
 defineProps<{ menu: Menu; currency: string }>()
 const emit = defineEmits<{ select: [entry: MenuItem] }>()

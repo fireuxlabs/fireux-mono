@@ -5,7 +5,7 @@ import { useAsyncData } from 'nuxt/app'
 import type { AsyncData, NuxtError } from 'nuxt/app'
 import { computed, unref, type ComputedRef, type MaybeRef } from 'vue'
 import { useFireUXConfig } from 'fireux-core/runtime/app/composables/config/FireUXConfig'
-import type { Business } from 'fireux-businesses/runtime/business/models/business.model'
+import type { Business } from 'fireux-businesses/entities/Business/shared/business.model'
 import type { Place } from 'fireux-places/runtime/place/models/place.model'
 import { useFireuxJobsConfig } from '../../composables/config/useFireuxJobsConfig'
 import type {

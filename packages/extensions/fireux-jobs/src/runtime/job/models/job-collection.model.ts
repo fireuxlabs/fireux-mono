@@ -1,4 +1,4 @@
-import type { Business } from 'fireux-businesses/runtime/business/models/business.model'
+import type { Business } from 'fireux-businesses/entities/Business/shared/business.model'
 import type { Place } from 'fireux-places/runtime/place/models/place.model'
 import type {
   Job,

@@ -15,7 +15,7 @@ import {
   toValue,
   onScopeDispose,
 } from 'vue'
-import { normalizePortfolio } from '../runtime/portfolio/utils/normalize-portfolio.ts'
+import { normalizePortfolio } from '../../entities/Portfolio/shared/normalize-portfolio.ts'
 import { resolveReadOutcome } from '../../../../core/fireux-core/src/runtime/utils/read-outcome.ts'
 function load(file, result, deps = {}) {
   const source = readFileSync(new URL(file, import.meta.url), 'utf8')
@@ -28,7 +28,7 @@ function load(file, result, deps = {}) {
   )(...Object.values(deps))
 }
 const model = load(
-  '../runtime/portfolio/models/portfolio.model.ts',
+  '../../entities/Portfolio/shared/portfolio.model.ts',
   '({PortfolioModel,PortfolioStorage})'
 )
 const stamp = { at: { seconds: 1, nanoseconds: 0 }, by: 'u' }
@@ -74,7 +74,7 @@ test('Portfolio canonical root nests complete descriptive Identity, rejects reti
 })
 test('Nested creation input rejects implicit coercion and retired flat fields before dispatch', () => {
   const draft = load(
-    '../runtime/portfolio/server/index/onboarding/input.ts',
+    '../../entities/Portfolio/server/index/onboarding/input.ts',
     'portfolioDraft',
     {
       createError: (v) => Object.assign(Error(v.statusMessage), v),
@@ -110,7 +110,7 @@ test('Malformed granted Portfolio collection fails without exposing partial data
   })
   const ids = ref(new Set(['p', 'q']))
   const collection = load(
-    '../runtime/portfolio/composables/usePortfolioCollection.ts',
+    '../../entities/Portfolio/composables/usePortfolioCollection.ts',
     'usePortfolioCollection()',
     {
       computed,
@@ -148,7 +148,7 @@ test('Malformed granted Portfolio collection fails without exposing partial data
     scope = effectScope()
   const index = scope.run(() =>
     load(
-      '../runtime/portfolio/composables/workspace/usePortfolioWorkspaceIndex.ts',
+      '../../entities/Portfolio/composables/workspace/usePortfolioWorkspaceIndex.ts',
       'usePortfolioWorkspaceIndex()',
       {
         computed,
@@ -196,7 +196,7 @@ test('Settled malformed Portfolio detail is an explicit error and recovers witho
       error: ref(null),
     })
   const api = load(
-    '../runtime/portfolio/composables/firestore/fetch/usePortfolioFetch.ts',
+    '../../entities/Portfolio/composables/firestore/fetch/usePortfolioFetch.ts',
     'usePortfolioFetch(id)',
     {
       computed,
@@ -223,7 +223,7 @@ test('Settled malformed Portfolio detail is an explicit error and recovers witho
 })
 test('Portfolio card reads nested profile and never falls back to private descriptive context', () => {
   const card = load(
-    '../runtime/portfolio/composables/firestore/utils/view/usePortfolioInterface.ts',
+    '../../entities/Portfolio/composables/firestore/utils/view/usePortfolioInterface.ts',
     'usePortfolioInterface()',
     { PortfolioStorage: { rootCollection: 'portfolios' } }
   )
@@ -264,7 +264,7 @@ test('Unified Portfolio creation captures nested input before credentials and re
       ownerCurrent = ref(true)
     const api = owner.run(() =>
       load(
-        '../runtime/portfolio/composables/firestore/mutations/usePortfolioCreate.ts',
+        '../../entities/Portfolio/composables/firestore/mutations/usePortfolioCreate.ts',
         'usePortfolioCreate()',
         {
           useRoute: () => ({

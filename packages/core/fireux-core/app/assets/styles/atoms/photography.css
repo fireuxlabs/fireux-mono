@@ -22,3 +22,37 @@
   background: var(--ui-bg-muted);
   color: var(--ui-text-muted);
 }
+
+.photo-frame {
+  overflow: hidden;
+  border-radius: calc(var(--ui-radius) * 3);
+}
+
+.photo-frame--portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.photo-frame--card {
+  aspect-ratio: 23 / 10;
+}
+
+.photo-frame > :is(.photo, .card-photo) {
+  display: block;
+  block-size: 100%;
+  max-inline-size: none;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.photo-frame > .photo-placeholder {
+  display: grid;
+}
+
+.photo-frame--portrait > img {
+  transform: scale(1.25);
+}
+
+.photo-frame--card > img {
+  object-position: center 65%;
+  transform: scale(1.5625);
+}

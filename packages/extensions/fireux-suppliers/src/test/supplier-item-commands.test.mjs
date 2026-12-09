@@ -31,7 +31,7 @@ const readMembershipAccessIds = load(
   'readMembershipAccessIds'
 )
 const authorize = load(
-  '../runtime/supplier/server/team/authority.ts',
+  '../../entities/Supplier/server/team/authority.ts',
   'requireSupplierMutationAuthority',
   {
     createError,
@@ -68,7 +68,7 @@ function harness() {
   const reads = []
   let before = () => {}
   const commands = load(
-    '../runtime/supplier/server/items/commands.ts',
+    '../../entities/Supplier/server/items/commands.ts',
     '({createSupplierItem, updateSupplierItem, deleteSupplierItem})',
     {
       createError,
@@ -259,7 +259,7 @@ test('Missing Product/inactive Ingredient reject create; delete removes only the
 
 test('Supplier price presentation distinguishes unknown values from an explicitly free offer', () => {
   const interfaceOwner = load(
-    '../runtime/supplier/composables/item/useSupplierItemInterface.ts',
+    '../../entities/Supplier/composables/item/useSupplierItemInterface.ts',
     'useSupplierItemInterface',
     { safeString: (value) => String(value ?? '') }
   )()
@@ -288,7 +288,7 @@ test('Supplier price presentation distinguishes unknown values from an explicitl
 
 test('Currency scale and positive sub-cent unit costs never masquerade as free', () => {
   const owner = load(
-    '../runtime/supplier/composables/item/useSupplierItemInterface.ts',
+    '../../entities/Supplier/composables/item/useSupplierItemInterface.ts',
     'useSupplierItemInterface',
     { safeString: (value) => String(value ?? '') }
   )()

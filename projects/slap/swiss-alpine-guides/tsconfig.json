@@ -83,8 +83,8 @@
       "fireux-businesses/*": [
         "../../../packages/extensions/fireux-businesses/src/*"
       ],
-      "fireux-businesses/runtime/*": [
-        "../../../packages/extensions/fireux-businesses/src/runtime/*"
+      "fireux-businesses/entities/*": [
+        "../../../packages/extensions/fireux-businesses/entities/*"
       ],
       "fireux-compliance": [
         "../../../packages/extensions/fireux-compliance/src/module.ts"
@@ -126,8 +126,8 @@
       "fireux-properties/*": [
         "../../../packages/extensions/fireux-properties/src/*"
       ],
-      "fireux-properties/runtime/*": [
-        "../../../packages/extensions/fireux-properties/src/runtime/*"
+      "fireux-properties/entities/*": [
+        "../../../packages/extensions/fireux-properties/entities/*"
       ],
       "fireux-reservations": [
         "../../../packages/extensions/fireux-reservations/src/module.ts"
@@ -153,8 +153,8 @@
       "fireux-suppliers/*": [
         "../../../packages/extensions/fireux-suppliers/src/*"
       ],
-      "fireux-suppliers/runtime/*": [
-        "../../../packages/extensions/fireux-suppliers/src/runtime/*"
+      "fireux-suppliers/entities/*": [
+        "../../../packages/extensions/fireux-suppliers/entities/*"
       ],
       "fireux-tasks": [
         "../../../packages/extensions/fireux-tasks/src/module.ts"

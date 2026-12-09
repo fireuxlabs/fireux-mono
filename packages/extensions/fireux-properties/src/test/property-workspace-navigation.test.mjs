@@ -5,7 +5,7 @@ import { compileFunction } from 'node:vm'
 import { test } from 'node:test'
 import { computed, ref } from 'vue'
 
-const runtime = new URL('../runtime/', import.meta.url)
+const runtime = new URL('../../', import.meta.url)
 
 test('Property navigation uses current authorized choices and suppresses failed or loading choices', () => {
   const source = readFileSync(

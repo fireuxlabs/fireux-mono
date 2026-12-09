@@ -44,7 +44,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'docs' })
 
-import type { MenuItem } from 'fireux-kitchens/models/menu'
+import type { MenuItem } from 'fireux-kitchens/entities/Menu/shared/menu.model'
 import { menuPriceStudy, menuStudyCurrency, tortillaStudy } from '../../../../dev/itemStudy'
 import MenuItemStudyCollection from '../../../../dev/MenuItemStudyCollection.vue'
 

@@ -3,7 +3,7 @@ import {
   defineFireuxAgentNode,
   defineFireuxWorkspaceAgent,
 } from 'fireux-ai/runtime/models/agents/operation-agent'
-import { portfolioCapabilityAgents } from 'fireux-properties/runtime/portfolio/models/capability-agents'
+import { portfolioCapabilityAgents } from 'fireux-properties/entities/Portfolio/shared/capability-agents'
 
 export const graniteAgent = defineFireuxAgentNode({
   id: 'granite.ai',

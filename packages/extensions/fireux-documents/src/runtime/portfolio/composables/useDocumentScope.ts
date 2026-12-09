@@ -3,7 +3,7 @@ import { useCommandScope } from 'fireux-core/runtime/composables/fireux/commands
 import { useUserSession } from 'fireux-core/runtime/user/composables/session/useUserSession'
 import { useRoute } from '#imports'
 import { useAuth } from 'fireux-core/runtime/composables/fireux/firebase/useAuth'
-import type { PortfolioScope } from 'fireux-properties/runtime/portfolio/composables/usePortfolioScope'
+import type { PortfolioScope } from 'fireux-properties/entities/Portfolio/composables/usePortfolioScope'
 
 export function useDocumentScope(
   portfolio: PortfolioScope,

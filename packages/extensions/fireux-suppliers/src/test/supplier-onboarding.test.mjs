@@ -20,7 +20,7 @@ const accessHelpers = compileFunction(
 const createdAt = { seconds: 100, nanoseconds: 0 }
 
 const source = readFileSync(
-  new URL('../runtime/supplier/server/index/onboarding.ts', import.meta.url),
+  new URL('../../entities/Supplier/server/index/onboarding.ts', import.meta.url),
   'utf8'
 )
   .replace(/^import[\s\S]*?from '[^']+'\n/gm, '')

@@ -18,7 +18,7 @@ const compileFunction = (source, args = []) => {
     ...names.map((name) => mocks[name])
   )
 }
-import { normalizeSupplier } from '../runtime/supplier/utils/normalize-supplier.ts'
+import { normalizeSupplier } from '../../entities/Supplier/shared/normalize-supplier.ts'
 function load(file, result, deps = {}) {
   const source = readFileSync(new URL(file, import.meta.url), 'utf8')
     .replace(/^import[\s\S]*?from ['"][^'"]+['"];?\n/gm, '')
@@ -41,7 +41,7 @@ const root = () => ({
   updated: stamp,
 })
 const surface = load(
-  '../runtime/supplier/composables/firestore/utils/view/useSupplierInterface.ts',
+  '../../entities/Supplier/composables/firestore/utils/view/useSupplierInterface.ts',
   'useSupplierInterface()',
   {
     normalizeSupplier,
@@ -122,7 +122,7 @@ test('Directory uses nested eligibility, rejects malformed roots, and exact deta
   ]
   let related = []
   const readers = load(
-    '../runtime/supplier/server/identity/read.ts',
+    '../../entities/Supplier/server/identity/read.ts',
     '({ readSuppliers, readSupplier })',
     {
       normalizeSupplier,
@@ -176,7 +176,7 @@ test('Directory uses nested eligibility, rejects malformed roots, and exact deta
 })
 test('Supplier SEO uses nested publication without confusing catalogue mode with publication', () => {
   const build = load(
-    '../runtime/supplier/composables/useSupplierSeo.ts',
+    '../../entities/Supplier/composables/useSupplierSeo.ts',
     'buildSupplierJsonLd'
   )
   const place = { name: 'Business', tagline: 'Supply' }

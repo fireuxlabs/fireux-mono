@@ -24,7 +24,7 @@
 
 // Concurrent edit — 2026-07-20 22:24 CEST — Repo Efficiency Pass 5 of 6: compose Granite-owned portfolio child diagnostics.
 import { computed } from 'vue'
-import { usePortfolioScope } from 'fireux-properties/runtime/portfolio/composables/usePortfolioScope'
+import { usePortfolioScope } from 'fireux-properties/entities/Portfolio/composables/usePortfolioScope'
 
 definePageMeta({
   layout: 'diagnostics',

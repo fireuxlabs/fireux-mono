@@ -7,7 +7,7 @@ import {
 
 import { useRuntimeConfig } from '#imports'
 
-import type { Supplier } from 'fireux-suppliers/runtime/supplier/models/Supplier.model'
+import type { Supplier } from 'fireux-suppliers/entities/Supplier/shared/Supplier.model'
 import type { Place } from 'fireux-places/runtime/place/models/place.model'
 
 type SupplierDirectory = {

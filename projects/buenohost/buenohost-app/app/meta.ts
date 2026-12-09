@@ -1,6 +1,6 @@
 // Concurrent edit — 2026-07-20 17:03 CEST — Demo Data Spine pass: route product copy to the sanitized local preview.
 import { defineFireuxMeta } from 'fireux-core/runtime/app/literature/define-meta'
-import { propertyCapabilities } from 'fireux-properties/runtime/property/models/capabilities'
+import { propertyCapabilities } from 'fireux-properties/entities/Property/shared/capabilities'
 
 export const buenoHostProductSentence =
   'Digital stay guides for hosts, properties, and guests.'

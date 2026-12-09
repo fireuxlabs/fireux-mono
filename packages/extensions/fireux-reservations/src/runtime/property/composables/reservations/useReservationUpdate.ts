@@ -9,7 +9,7 @@ import {
   requirePropertyWrite,
   usePropertyScope,
   type PropertyScope,
-} from 'fireux-properties/runtime/property/composables/usePropertyScope'
+} from 'fireux-properties/entities/Property/composables/usePropertyScope'
 import type {
   ReservationResponse,
   ReservationUpdateInput,

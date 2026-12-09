@@ -1,7 +1,7 @@
 // packages/extensions/fireux-kitchens/server/api/public-collection/[id]/orders.post.ts
 import { getRouterParam, createError, defineEventHandler, readBody, setResponseHeader, setResponseStatus } from 'h3'
-import { hasMiseboxKitchenWorkspace } from '../../../kitchen/read-scope'
-import { submitCollectionOrder } from '../../../kitchen/records/order/submit-collection'
+import { hasMiseboxKitchenWorkspace } from '../../../../entities/Kitchen/server/read-scope'
+import { submitCollectionOrder } from '../../../../entities/Kitchen/records/Order/server/submit-collection'
 
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Cache-Control', 'no-store')

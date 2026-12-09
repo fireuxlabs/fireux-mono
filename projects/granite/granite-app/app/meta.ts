@@ -1,7 +1,7 @@
 // Concurrent edit — 2026-07-20 17:03 CEST — Demo Data Spine pass: remove stale entity samples from product metadata.
 // Concurrent edit — 2026-07-21 13:08 CEST — Operations catalogue: keep parked Portfolio work out of the public index.
 import { defineFireuxMeta } from 'fireux-core/runtime/app/literature/define-meta'
-import { portfolioCapabilities } from 'fireux-properties/runtime/portfolio/models/capabilities'
+import { portfolioCapabilities } from 'fireux-properties/entities/Portfolio/shared/capabilities'
 import { sourceMeta } from './content/meta/source'
 
 const aboutHero = sourceMeta.about.hero as {

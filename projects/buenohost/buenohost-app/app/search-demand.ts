@@ -332,7 +332,7 @@ export const searchDemand = defineAppSearchDemand({
             scope:
               'Property manual fields and tenant presentation exist. A complete reusable publication/access journey has not been proved. Source inspection only, not fresh live acceptance testing.',
             source_paths: [
-              'packages/extensions/fireux-properties/src/runtime/property/models/property.model.ts',
+              'packages/extensions/fireux-properties/entities/Property/shared/property.model.ts',
               'projects/buenohost/buenohost-app/app/content/landing.ts',
             ],
           },
@@ -442,7 +442,7 @@ export const searchDemand = defineAppSearchDemand({
             scope:
               'No turnover implementation was established in the bounded Property/Reservation source inspection. This is not a repository-wide absence claim. Source inspection only, not fresh live acceptance testing.',
             source_paths: [
-              'packages/extensions/fireux-properties/src/runtime/property/models/capabilities.ts',
+              'packages/extensions/fireux-properties/entities/Property/shared/capabilities.ts',
             ],
           },
         },
@@ -490,7 +490,7 @@ export const searchDemand = defineAppSearchDemand({
             scope:
               'No reusable guest-request workflow was established in the inspected Property/Reservation catalogue. Source inspection only, not fresh live acceptance testing.',
             source_paths: [
-              'packages/extensions/fireux-properties/src/runtime/property/models/capabilities.ts',
+              'packages/extensions/fireux-properties/entities/Property/shared/capabilities.ts',
             ],
           },
         },
@@ -543,7 +543,7 @@ export const searchDemand = defineAppSearchDemand({
             scope:
               'Property identity and tenant offer presentation exist; reusable pricing and channel distribution are unproved. Source inspection only, not fresh live acceptance testing.',
             source_paths: [
-              'packages/extensions/fireux-properties/src/runtime/property/models/property.model.ts',
+              'packages/extensions/fireux-properties/entities/Property/shared/property.model.ts',
               'projects/buenohost/ausfinn-apartments/app/pages/stays.vue',
             ],
           },

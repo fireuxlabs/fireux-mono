@@ -33,7 +33,7 @@
 </template>
 
 <script setup lang="ts">
-import { useBusinessCreate } from 'fireux-businesses/runtime/business/composables/firestore/business/mutations/useBusinessCreate'
+import { useBusinessCreate } from 'fireux-businesses/entities/Business/composables/firestore/business/mutations/useBusinessCreate'
 import { usePlaceCreate } from 'fireux-places/runtime/place/composables/firestore/mutations/usePlaceCreate'
 import type { PlaceUpsertInput } from 'fireux-places/runtime/place/models/place-onboarding.model'
 import { computed, ref } from 'vue'

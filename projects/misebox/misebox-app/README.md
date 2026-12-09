@@ -6,11 +6,19 @@ experiences. It adds `fireux-kitchens/layer` for [Kitchen](../../../packages/ext
 Users can list and open their authorized Kitchens. AppUser membership is
 independent of Kitchen ownership. Misebox is operational-first and is the
 first implementation of the [shared Workspace page convention](../../../docs/concepts/workspace.md#app-experiences-and-page-structure).
-The [Workspace entrance](app/pages/workspace.vue) is available at `/workspace`
+The [Workspace entrance](app/pages/workspace/index.vue) is available at `/workspace`
 and at its native alias `/`. It renders the shared Workspace shell with the
-account identity in the sidebar. The Overview shows the first authorized Kitchen
-for the signed-in account. Automatic guest sign-in, manifestation and identity
-editing are paused. An existing guest session can still link a sign-in provider.
+account identity in the sidebar. The entrance is available before a Kitchen
+ID is available. `useKitchenWorkspace()` resolves the first Kitchen in AppUser `myKitchens` and
+renders its name in the navbar and its DetailCard in the main panel.
+Menu management lives at `/workspace/menus`. The read-only Kitchen Item Collection
+at `/workspace/menus/items` and the Item Detail page both use `useKitchenItemWorkspace()`.
+Item links open `/workspace/menus/items/:itemId`. Authorised managers can edit
+native Items and change availability from the Detail. The seven capability
+sections remain placeholders.
+The [Misebox AppUser model](entities/AppUser/server/app-user.fields.ts) stores
+`myKitchens` as an array of Kitchen IDs on the existing membership document.
+New memberships store an empty array. AppUser Detail requires the stored field.
 The Kitchen directory lives at `/kitchens`. Direct Kitchen detail and management
 pages share the Workspace layout. Personal account content lives at `/account`.
 
@@ -30,8 +38,8 @@ records the agreed product hierarchy and how it was reconciled with discovery.
 
 The editor and guest Menu use the [configured Misebox database](#local-firebase-connection).
 
-Kitchen and Item creation and editing, Menu draft creation, placement and price
-editing, and publishing or unpublishing are paused in the native Workspace.
+Kitchen creation and editing, Item creation, Menu draft creation, placement and
+price editing, and publishing or unpublishing are paused in the native Workspace.
 Saved Menus remain available through the existing authorized reads. Guests can
 open published Menus at `/menu/<kitchenId>/<menuId>` without signing in. The
 public page shows saved prices with Kitchen currency and refreshes while visible.
@@ -51,8 +59,9 @@ remains gated. Order status changes and online payment remain future work.
 
 ## Item presentation
 
-Both Item entry points use `useKitchen({ id }).capabilities.items`.
-The collection offers Pill and Card views.
+The Item entry points still call the former Kitchen capability and require
+consumer alignment with the Workspace Foundation reference. The collection
+view offers Pill and Card views.
 
 The App composes the shared Misebox Item Detail and presents existing amounts
 as **Previously recorded price** when present, including zero. Culinary fields

@@ -9,7 +9,7 @@ import { renderToString } from 'vue/server-renderer'
 const components = {
   kitchen: '../runtime/kitchen/components/Workspace/Team/Index.vue',
   property:
-    '../../../fireux-properties/src/runtime/property/components/Workspace/Team.vue',
+    '../../../fireux-properties/entities/Property/components/Workspace/Team.vue',
   project:
     '../../../../extensions/fireux-projects/src/runtime/project/components/Workspace/Team/Index.vue',
 }

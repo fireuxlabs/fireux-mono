@@ -10,8 +10,8 @@ import {
   isFirestoreDocumentId,
   requireFirestoreDocumentId,
 } from 'fireux-core/runtime/server/utils/ids/path'
-import { BusinessStorage } from 'fireux-businesses/runtime/business/models/business.entity'
-import { normalizeBusiness } from 'fireux-businesses/runtime/business/utils/normalize-business'
+import { BusinessStorage } from 'fireux-businesses/entities/Business/shared/business.entity'
+import { normalizeBusiness } from 'fireux-businesses/entities/Business/shared/normalize-business'
 import { normalizePlace } from 'fireux-places/runtime/place/utils/normalize-place'
 import type {
   JobDetailResponse,

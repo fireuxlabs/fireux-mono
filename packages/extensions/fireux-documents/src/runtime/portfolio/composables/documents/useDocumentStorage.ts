@@ -1,4 +1,4 @@
-import { usePortfolioScope } from 'fireux-properties/runtime/portfolio/composables/usePortfolioScope'
+import { usePortfolioScope } from 'fireux-properties/entities/Portfolio/composables/usePortfolioScope'
 import { useDocumentMutation } from '../useDocumentMutation'
 
 /** Upload and metadata persistence share one retryable domain request. */

@@ -1,45 +1,19 @@
-import { createResolver, defineNuxtModule } from '@nuxt/kit'
-import { registerComposablesDirs } from 'fireux-core/config/module/module-helpers'
+import { defineNuxtModule } from '@nuxt/kit'
 import { registerReservedRootRouteKeys } from 'fireux-core/config/module/reserved-route-keys'
 import type { FireuxSeoExtendContext } from 'fireux-core/config/app/seo-config'
-import { configureComponents } from './config/module/components-config.ts'
-import { requireNativeRuntimeLayer } from 'fireux-core/config/module/runtime-layer'
-import { configureServer } from './config/module/server-config.ts'
 
-export type FireuxSuppliersModuleOptions = {
-  /**
-   * `owner` exposes the Supplier product, public routes, Workspace and trusted
-   * onboarding. `consumer` exposes only the shared Supplier presentation and
-   * projection helpers needed by Kitchen and marketplace consumers.
-   */
-  mode?: 'owner' | 'consumer'
-}
-
-export default defineNuxtModule<FireuxSuppliersModuleOptions>({
+export default defineNuxtModule({
   meta: {
     name: 'fireux-suppliers',
     version: '0.1.0',
     configKey: 'fireuxSuppliers',
     compatibility: { nuxt: '^4.1.0' },
   },
-  defaults: {
-    mode: 'owner',
-  },
-  setup(options, nuxt) {
-    const resolver = createResolver(import.meta.url)
-    const ownsSupplierProduct = options.mode === 'owner'
-
-    if (ownsSupplierProduct) {
-      registerReservedRootRouteKeys(nuxt, ['suppliers'])
-      nuxt.hook('fireux:seo:extend' as any, (ctx: FireuxSeoExtendContext) => {
-        ctx.addHub('/suppliers')
-        ctx.addStaticPath('/suppliers/learn-more')
-      })
-    }
-
-    registerComposablesDirs(resolver, ['./runtime/supplier/composables'])
-    configureComponents(resolver)
-    if (ownsSupplierProduct) requireNativeRuntimeLayer(resolver, nuxt)
-    if (ownsSupplierProduct) configureServer(resolver)
+  setup(_options, nuxt) {
+    registerReservedRootRouteKeys(nuxt, ['suppliers'])
+    nuxt.hook('fireux:seo:extend' as any, (ctx: FireuxSeoExtendContext) => {
+      ctx.addHub('/suppliers')
+      ctx.addStaticPath('/suppliers/learn-more')
+    })
   },
 })

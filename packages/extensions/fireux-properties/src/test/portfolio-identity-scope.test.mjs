@@ -59,7 +59,7 @@ test('Portfolio update captures fields and rejects credential/response account/A
       h.disposed.push(() => owner.stop())
       const api = owner.run(() =>
         load(
-          '../runtime/portfolio/composables/firestore/mutations/usePortfolioUpdate.ts',
+          '../../entities/Portfolio/composables/firestore/mutations/usePortfolioUpdate.ts',
           {
             useCommandScope,
             useAppSession: () => ({ appUser: ref({ id: 'u' }) }),
@@ -139,7 +139,7 @@ test('Portfolio Identity suppresses obsolete field success and error toasts', as
         calls = []
       let submittedSurface
       const api = load(
-        '../runtime/portfolio/components/Workspace/Identity/Edit/Index.vue',
+        '../../entities/Portfolio/components/Workspace/Identity/Edit/Index.vue',
         {
           defineProps: () => ({
             identity: { portfolioId: ref('p'), canWrite: ref(true) },

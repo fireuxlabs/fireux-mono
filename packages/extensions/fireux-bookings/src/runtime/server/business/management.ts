@@ -1,7 +1,7 @@
 import { createError, type H3Event } from 'h3'
 import { requireFirestoreDocumentId } from 'fireux-core/runtime/server/utils/ids/path'
 import { runGuardedServerTransaction } from 'fireux-core/runtime/server/utils/firestore-mutations/server-transaction'
-import { readBusinessMutationActor, requireBusinessMutationAuthority } from 'fireux-businesses/runtime/business/server/team/authority'
+import { readBusinessMutationActor, requireBusinessMutationAuthority } from 'fireux-businesses/entities/Business/server/team/authority'
 import { readBookingAvailability } from '../../utils/availability'
 import { businessBookingTargets } from './targets'
 

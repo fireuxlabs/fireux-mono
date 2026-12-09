@@ -7,42 +7,25 @@
   "types": "./src/module.ts",
   "exports": {
     ".": "./src/module.ts",
-    "./runtime/*.vue": {
-      "types": "./src/runtime/*.vue",
-      "default": "./src/runtime/*.vue"
-    },
-    "./runtime/*.css": {
-      "types": "./src/runtime/*.css",
-      "default": "./src/runtime/*.css"
-    },
-    "./runtime/*.scss": {
-      "types": "./src/runtime/*.scss",
-      "default": "./src/runtime/*.scss"
-    },
-    "./runtime/*": {
-      "types": "./src/runtime/*.ts",
-      "default": "./src/runtime/*.ts"
-    },
     "./package.json": "./package.json",
-    "./layer": "./src/runtime/nuxt.config.ts"
+    "./layer": "./nuxt.config.ts",
+    "./entities/*": {
+      "types": "./entities/*.ts",
+      "default": "./entities/*.ts"
+    }
   },
   "typesVersions": {
     "*": {
-      "runtime/*.vue": [
-        "src/runtime/*.vue"
-      ],
-      "runtime/*.css": [
-        "src/runtime/*.css"
-      ],
-      "runtime/*.scss": [
-        "src/runtime/*.scss"
-      ],
-      "runtime/*": [
-        "src/runtime/*.ts"
+      "entities/*": [
+        "entities/*.ts"
       ]
     }
   },
   "files": [
+    "nuxt.config.ts",
+    "app",
+    "entities",
+    "server",
     "src/**/*"
   ],
   "scripts": {

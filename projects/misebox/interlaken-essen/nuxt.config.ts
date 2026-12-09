@@ -27,7 +27,6 @@ export default defineFireuxApp({
     ],
     'fireux-sproochli',
     'fireux-marketplace',
-    ['fireux-suppliers', { mode: 'consumer' }],
     'fireux-places',
     'fireux-businesses',
     [

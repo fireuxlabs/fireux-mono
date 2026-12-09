@@ -1,6 +1,6 @@
 <!-- projects/misebox/misebox-app/app/pages/kitchens/[id]/services.vue -->
 <template>
-  <ServiceCollection :id="id" :menus-path="menusPath" />
+  <KitchenServiceCollection :id="id" :menus-path="menusPath" />
 </template>
 
 <script setup lang="ts">

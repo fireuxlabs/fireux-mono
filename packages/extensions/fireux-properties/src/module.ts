@@ -1,14 +1,10 @@
-import { createResolver, defineNuxtModule } from '@nuxt/kit'
-import { registerComposablesDirs } from 'fireux-core/config/module/module-helpers'
+import { defineNuxtModule } from '@nuxt/kit'
 import { registerReservedRootRouteKeys } from 'fireux-core/config/module/reserved-route-keys'
 import type {
   FireuxSeoExtendContext,
   FireuxSeoSitemapsExtendContext,
 } from 'fireux-core/config/app/seo-config'
 import { configureRuntimeDefaults } from 'fireux-core/config/module/runtime-config'
-import { configureComponents } from './config/module/components-config'
-import { requireNativeRuntimeLayer } from 'fireux-core/config/module/runtime-layer'
-import { configureServer } from './config/module/server-config'
 
 export interface ModuleOptions {
   enabled?: boolean
@@ -34,7 +30,6 @@ export default defineNuxtModule<ModuleOptions>({
     enabled: true,
   },
   setup(options, nuxt) {
-    const resolver = createResolver(import.meta.url)
     registerReservedRootRouteKeys(nuxt, ['portfolios', 'properties'])
     nuxt.hook('fireux:seo:extend' as any, (ctx: FireuxSeoExtendContext) => {
       ctx.addHub('/portfolios')
@@ -60,13 +55,5 @@ export default defineNuxtModule<ModuleOptions>({
       { enabled: options.enabled !== false },
       { merge: true }
     )
-    registerComposablesDirs(resolver, [
-      './runtime/composables',
-      './runtime/portfolio/composables',
-      './runtime/property/composables',
-    ])
-    configureComponents(resolver)
-    requireNativeRuntimeLayer(resolver, nuxt)
-    configureServer(resolver)
   },
 })

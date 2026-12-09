@@ -185,8 +185,8 @@ experience with one default page-content slot and composes Nuxt UI's slots
 where the interface needs them. See [Workspace](workspace.md) for the layout
 and Dashboard boundaries.
 
-Project is the simple Workspace reference. Kitchen is the richer reference.
-They share mechanics where their domain responsibilities match.
+Project and Kitchen are parallel Workspace references. Each composes the
+shared Workspace context with one Entity acquired by explicit ID.
 
 | Source family | Responsibility |
 | --- | --- |
@@ -196,17 +196,11 @@ They share mechanics where their domain responsibilities match.
 | Card and Pill | Present supplied data |
 | Create and Edit | Invoke the entity command and use its established reconciliation |
 
-Selection carries identity. Remember it when the experience needs to, with
-account isolation. Misebox remembers Kitchen selection with
-`useKitchenSelection()` and supplies explicit IDs to the Entity. Add a
-selection helper when the consuming experience needs remembered identity.
-
-An Entity can expose owned Record operations as lazy capabilities without a
-standalone public Record composable. Kitchen exposes Items through
-`useKitchen({ id }).capabilities.items`. Its Workspace reuses that capability.
-Implementation stays under the owning Entity's Record spine. KitchenItem
-reuses Core Item fields. Core Item is a shared contract with no independent
-persistence. Workspace capabilities can also compose tools, configuration
+The App supplies the Entity ID. Selection and remembered identity are
+deferred in the Detail reference. An Entity can expose owned Record
+operations as lazy capabilities. Kitchen owns KitchenItem, which reuses
+Core Item fields. Core Item is a shared contract with no independent
+persistence. Workspace capabilities can compose tools, configuration
 and workflows. See the [scoped Workspace instructions](../../packages/extensions/fireux-workspace/AGENTS.md).
 
 Keep composition direct. Each additional prop, slot, watcher, computed value,

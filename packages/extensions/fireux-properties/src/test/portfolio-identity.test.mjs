@@ -4,7 +4,7 @@ import test from 'node:test'
 import { readFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import { compileFunction } from 'node:vm'
-import { normalizePortfolio } from '../runtime/portfolio/utils/normalize-portfolio.ts'
+import { normalizePortfolio } from '../../entities/Portfolio/shared/normalize-portfolio.ts'
 function load(file, deps, name) {
   const source = readFileSync(new URL(file, import.meta.url), 'utf8')
     .replace(/^import[\s\S]*?from ['"][^'"]+['"];?\n/gm, '')
@@ -26,7 +26,7 @@ const readMembershipAccessIds = load(
   'readMembershipAccessIds'
 )
 const requirePortfolioMutationAuthority = load(
-  '../runtime/portfolio/server/team/authority.ts',
+  '../../entities/Portfolio/server/team/authority.ts',
   {
     createError,
     readMembershipAccessIds,
@@ -73,7 +73,7 @@ function harness() {
     ])
   let before = () => {}
   const update = load(
-    '../runtime/portfolio/server/identity/update.ts',
+    '../../entities/Portfolio/server/identity/update.ts',
     {
       createError,
       requireFirestoreDocumentId,
@@ -197,7 +197,7 @@ test('Identity transaction denies revoked/recreated authority, foreign managemen
 test('Identity thin HTTP handler preserves body for exact command validation', async () => {
   const source = readFileSync(
     new URL(
-      '../runtime/server/api/workspace/portfolio/identity.patch.ts',
+      '../../server/api/workspace/portfolio/identity.patch.ts',
       import.meta.url
     ),
     'utf8'

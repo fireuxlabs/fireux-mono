@@ -1,5 +1,7 @@
+// packages/core/fireux-core/entities/AppUser/server/read.ts
 import type { Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
+import { readAppUserFields } from '#app-user-fields'
 import { matchActiveAppBinding } from '../../App/server/read'
 import { APP_USER_ROLES, APP_USER_SUBSCRIPTIONS } from './app-user.model'
 
@@ -23,7 +25,7 @@ export function toAppUserResponse(appId: string, data: Record<string, unknown>) 
     throw createError({ statusCode: 409, statusMessage: 'Invalid stored App membership' })
   }
 
-  return { appId, ...membership }
+  return { appId, ...membership, ...readAppUserFields(data) }
 }
 
 function parseAppUserMembership(data: Record<string, unknown>) {

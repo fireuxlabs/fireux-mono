@@ -1,7 +1,7 @@
 // packages/extensions/fireux-kitchens/server/api/kitchen/[id]/menus/[menuId].get.ts
 import { createError, getRouterParam, defineEventHandler } from 'h3'
-import { requireManagedKitchen } from '../../../../kitchen/require-read'
-import { readManagedMenu } from '../../../../menu/manage'
+import { requireManagedKitchen } from '../../../../../entities/Kitchen/server/require-read'
+import { readManagedMenu } from '../../../../../entities/Menu/server/manage'
 
 export default defineEventHandler(async (event) => {
   const { reference } = await requireManagedKitchen(event)

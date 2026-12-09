@@ -1,4 +1,4 @@
-import { usePortfolioScope } from 'fireux-properties/runtime/portfolio/composables/usePortfolioScope'
+import { usePortfolioScope } from 'fireux-properties/entities/Portfolio/composables/usePortfolioScope'
 import type { TaskCreateInput } from '../../models/task.model'
 
 const normalize = (value: unknown) => String(value || '').trim()

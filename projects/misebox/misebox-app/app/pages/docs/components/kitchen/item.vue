@@ -35,7 +35,7 @@
 definePageMeta({ layout: 'docs' })
 
 import { formatPrice } from 'fireux-core/format-price'
-import model from 'fireux-kitchens/models/item?raw'
+import model from 'fireux-kitchens/entities/Kitchen/records/Item/shared/item.model?raw'
 import { previouslyRecordedPrice, tortillaStudy } from '../../../../dev/itemStudy'
 
 useHead({ title: 'KitchenItem · Misebox Components' })

@@ -3,7 +3,7 @@ import {
   defineFireuxAgentNode,
   defineFireuxWorkspaceAgent,
 } from 'fireux-ai/runtime/models/agents/operation-agent'
-import { propertyCapabilityAgents } from 'fireux-properties/runtime/property/models/capability-agents'
+import { propertyCapabilityAgents } from 'fireux-properties/entities/Property/shared/capability-agents'
 
 export const buenoHostAgent = defineFireuxAgentNode({
   id: 'buenohost.ai',

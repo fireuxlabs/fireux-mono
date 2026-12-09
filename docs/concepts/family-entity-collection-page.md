@@ -67,10 +67,9 @@ dev-only diagnostics at the nearest owner of the facts they show.
 
 ## Source examples
 
-- [Kitchens](../../packages/extensions/fireux-kitchens/src/runtime/pages/kitchens/index.vue)
-  shares its existing collection presentation with the Misebox landing. Its
-  [server reader](../../packages/extensions/fireux-kitchens/src/runtime/kitchen/server/index/read.ts)
-  supplies bounded Kitchen directory entries with Place and discovery facts.
+- The [Kitchen Collection route](../../packages/extensions/fireux-kitchens/server/api/kitchen/collection.get.ts)
+  projects authorized Kitchens. The Misebox directory requires consumer
+  alignment with the current Kitchen Entity contract.
 - [Menus](../../packages/extensions/fireux-kitchens/src/runtime/pages/menus/index.vue)
   uses its own scoped directory transport and contextual filters. See the
   [Menu family](family-menu.md) for those read contracts.
