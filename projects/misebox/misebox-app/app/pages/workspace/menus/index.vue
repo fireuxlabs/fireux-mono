@@ -1,4 +1,66 @@
 <!-- projects/misebox/misebox-app/app/pages/workspace/menus/index.vue -->
 <template>
-  <div />
+  <UPage class="menu-collection">
+    <header class="menu-collection-header">
+      <h2 class="title title--editorial menu-collection-title">Kitchen Menus</h2>
+      <p v-if="data" class="menu-collection-summary">{{ data.kitchenName }} · {{ countLabel }}</p>
+    </header>
+    <UAlert v-if="error" color="error" title="Could not load Kitchen Menus" />
+    <template v-else-if="data">
+      <UEmpty v-if="!data.rows.length" title="No Menus yet" />
+      <div v-else class="menu-collection-grid">
+        <KitchenMenuCard
+          v-for="menu in data.rows"
+          :key="menu.id"
+          :name="menu.name"
+          :description="menu.description"
+          :status="menu.status"
+          :item-count="menu.itemCount"
+          :format="menu.format"
+          :to="data.detailAvailable && menu.nativeMenu ? `/workspace/menus/${encodeURIComponent(menu.id)}` : undefined"
+        />
+      </div>
+      <p v-if="data.truncated">Showing the first {{ data.rows.length }} Menus.</p>
+    </template>
+  </UPage>
 </template>
+
+<script setup lang="ts">
+const { data, error } = useKitchenMenuWorkspace().collection()
+const countLabel = computed(() => {
+  const count = data.value?.rows.length ?? 0
+  return `${count} ${count === 1 ? 'Menu' : 'Menus'}${data.value?.truncated ? '+' : ''}`
+})
+</script>
+
+<style scoped>
+.menu-collection {
+  container-type: inline-size;
+  max-inline-size: 70rem;
+  margin-inline: auto;
+  padding: .375rem .25rem 2rem;
+}
+
+.menu-collection-header {
+  margin-block-end: 1.5rem;
+  padding-block-end: 1rem;
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.menu-collection-title {
+  color: var(--ui-text-highlighted);
+  font-size: clamp(2.5rem, 4.4cqi, 3.125rem);
+}
+
+.menu-collection-summary {
+  margin-block-start: .55rem;
+  color: var(--ui-text-muted);
+  font-size: .875rem;
+}
+
+.menu-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: 1.375rem;
+}
+</style>

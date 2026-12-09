@@ -43,4 +43,25 @@
   Item Detail Vite stylesheet 404 remain parked. The Vite issue was not
   reverified for this checkpoint.
 - Resume only after the developer chooses the next bounded slice. Menu
-  development is parked.
+  development was parked at the Kitchen Item checkpoint.
+
+## Menu Workspace follow-up
+
+- The [Menu Collection](../../projects/misebox/misebox-app/app/pages/workspace/menus/index.vue)
+  reads the selected Kitchen's saved Menus. Native Menus open through the
+  manager-authorised Detail read. The approved Collection uses near-square
+  Menu Cards, with one full-card link for each eligible Menu.
+- The [Menu Detail page](../../projects/misebox/misebox-app/app/pages/workspace/menus/%5BmenuId%5D.vue)
+  uses the acquired Menu name in the breadcrumb. Its approved portrait spread
+  composes the cover and the Kitchen, Items, Services, Theme, Translations,
+  Publishing and Notifications placeholders independently.
+- La Tap Berne's Drinks draft gained only `visible: false` and `items: []`.
+  Readback verified the two fields and the unchanged published Menu document
+  versions. Specials, Comida Casera and their placements remain on the
+  historical shape. The Drinks preimage is retained locally outside Git.
+- Verified the signed-in Drinks flow from Collection, keyboard activation
+  and direct Detail reload. Both approved layouts were checked in the browser
+  on desktop and mobile in light and dark modes. Existing client type errors
+  remain outside the changed Menu files.
+- Services is the next capability family. Menu editing, live preview, themes,
+  translations and the published Menu cutover remain separate slices.

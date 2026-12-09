@@ -11,7 +11,11 @@ and at its native alias `/`. It renders the shared Workspace shell with the
 account identity in the sidebar. The entrance is available before a Kitchen
 ID is available. `useKitchenWorkspace()` resolves the first Kitchen in AppUser `myKitchens` and
 renders its name in the navbar and its DetailCard in the main panel.
-Menu management lives at `/workspace/menus`. The read-only Kitchen Item Collection
+The read-only [Menu Collection](app/pages/workspace/menus/index.vue) at
+`/workspace/menus` uses `useKitchenMenuWorkspace()` to list the selected Kitchen's
+Menus. The native Menu Detail route at `/workspace/menus/:menuId` uses the same
+Workspace context and the existing manager-authorised Menu read.
+The read-only Kitchen Item Collection
 at `/workspace/menus/items` and the Item Detail page both use `useKitchenItemWorkspace()`.
 Item links open `/workspace/menus/items/:itemId`. Authorised managers can edit
 native Items and change availability from the Detail. The seven capability
