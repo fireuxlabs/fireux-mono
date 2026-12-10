@@ -2,10 +2,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { getAuth } from 'firebase-admin/auth'
-import { getFirebaseAdminApp } from '../../packages/core/fireux-core/server/utils/firebase-admin.ts'
+import { getFirebaseAdminApp, requireFirebaseUser, useFirestoreServer } from '../../packages/core/fireux-core/server/utils/firebase.ts'
 import { isFirestoreDocumentId } from '../../packages/core/fireux-core/server/utils/firestore-document-id.ts'
-import { requireFirebaseUser } from '../../packages/core/fireux-core/server/utils/require-firebase-user.ts'
-import { useFirestoreServer } from '../../packages/core/fireux-core/server/utils/useFirestoreServer.ts'
 
 globalThis.useRuntimeConfig = event => event.config
 

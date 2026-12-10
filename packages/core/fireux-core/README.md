@@ -57,9 +57,9 @@ references directly to VueFire where Security Rules authorize the operation
 and the full document. Protected Nitro requests use the plugin's authenticated
 fetch.
 
-[`useFirestoreServer(event)`](server/utils/useFirestoreServer.ts) returns the
+[`useFirestoreServer(event)`](server/utils/firebase.ts) returns the
 Admin SDK instance for the private configured target. Protected routes verify
-the caller with [`requireFirebaseUser(event)`](server/utils/require-firebase-user.ts)
+the caller with [`requireFirebaseUser(event)`](server/utils/firebase.ts)
 and enforce domain permissions separately. The SDKs own CRUD and
 transactions. The owning Entity defines paths, validation and access policy.
 The consuming App declares the project and database. Core requires those
@@ -214,6 +214,10 @@ missing-entity response. The POST checks its own authority independently.
 Unexpected token verification failures log the Firebase operation and SDK code
 on the server. The response stays generic and the diagnostic excludes tokens
 and account data.
+User Detail logs its response status, and unexpected AppUser Detail failures log
+their acquisition stage. A random identifier shared by the two browser requests
+correlates the outcomes for one page load. Unexpected exceptions still reach
+Nitro's native error logger with their original stacks.
 
 User and AppUser use native Nuxt `useFetch()` with `$firebaseFetch`. The
 reactive key includes the UID and, for AppUser, the configured App ID.

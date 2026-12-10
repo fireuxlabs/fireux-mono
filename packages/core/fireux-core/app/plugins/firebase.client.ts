@@ -20,6 +20,7 @@ export default defineNuxtPlugin(({ vueApp }) => {
   vueApp.use(VueFire, { firebaseApp: app, modules: [VueFireAuth()] })
   const auth = getAuth(app)
   const user = useCurrentUser(app.name)
+  const identityPage = crypto.randomUUID?.()
 
   const firebaseFetch = $fetch.create({
     retry: 0,
@@ -40,6 +41,9 @@ export default defineNuxtPlugin(({ vueApp }) => {
       if (auth.currentUser !== account) throw new DOMException('Account changed', 'AbortError')
 
       options.headers.set('Authorization', `Bearer ${token}`)
+      if (identityPage && (request === '/api/user/detail' || request === '/api/app-user/detail')) {
+        options.headers.set('X-FireUX-Identity-Page', identityPage)
+      }
     },
   })
 

@@ -1,7 +1,7 @@
 // packages/core/fireux-core/server/api/app/detail.get.ts
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
 import { isConfiguredAppId, readAppDetail } from '../../../entities/App/server/read'
-import { useFirestoreServer } from '../../utils/useFirestoreServer'
+import { useFirestoreServer } from '../../utils/firebase'
 
 export default defineEventHandler(event => {
   setResponseHeader(event, 'Cache-Control', 'no-store')

@@ -1,8 +1,7 @@
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
 import { joinApp } from '../../../entities/AppUser/server/create'
 import { isConfiguredAppId } from '../../../entities/App/server/read'
-import { requireFirebaseUser } from '../../utils/require-firebase-user'
-import { useFirestoreServer } from '../../utils/useFirestoreServer'
+import { requireFirebaseUser, useFirestoreServer } from '../../utils/firebase'
 
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')

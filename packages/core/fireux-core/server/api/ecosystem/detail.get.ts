@@ -1,6 +1,6 @@
 import { defineEventHandler, setResponseHeader } from 'h3'
 import { readEcosystemDetail } from '../../../entities/Ecosystem/server/read'
-import { useFirestoreServer } from '../../utils/useFirestoreServer'
+import { useFirestoreServer } from '../../utils/firebase'
 
 export default defineEventHandler(event => {
   setResponseHeader(event, 'Cache-Control', 'no-store')

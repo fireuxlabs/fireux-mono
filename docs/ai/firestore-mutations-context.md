@@ -44,11 +44,10 @@ Keep actor, resource, operation, and runtime target explicit.
 
 [Core Firestore foundation](../../packages/core/fireux-core/README.md#firestore-foundation)
 owns native client and Admin bindings. The
-[server Firebase utility](../../packages/core/fireux-core/server/utils/firebase-admin.ts)
-owns native Admin initialization. [Server Firestore acquisition](../../packages/core/fireux-core/server/utils/useFirestoreServer.ts)
-uses the private App configuration. The [verified account resolver](../../packages/core/fireux-core/server/utils/require-firebase-user.ts)
-authenticates protected requests. Domain operations enforce permissions and
-publication independently of connectivity.
+[server Firebase module](../../packages/core/fireux-core/server/utils/firebase.ts)
+initializes Admin, acquires the configured Firestore database and verifies
+the caller for protected requests. Domain operations enforce permissions
+and publication independently of connectivity.
 
 ## Targets and identity
 

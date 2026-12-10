@@ -1,8 +1,7 @@
 // packages/core/fireux-core/server/api/user/create.post.ts
 import { createError, defineEventHandler, readBody, setResponseHeader, setResponseStatus } from 'h3'
 import { provisionUser } from '../../../entities/User/server/create'
-import { requireFirebaseUser } from '../../utils/require-firebase-user'
-import { useFirestoreServer } from '../../utils/useFirestoreServer'
+import { requireFirebaseUser, useFirestoreServer } from '../../utils/firebase'
 
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')

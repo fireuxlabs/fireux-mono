@@ -1,6 +1,6 @@
 import { createError, defineEventHandler, getRouterParam, setResponseHeader } from 'h3'
 import { readAppDetail } from '../../../../entities/App/server/read'
-import { useFirestoreServer } from '../../../utils/useFirestoreServer'
+import { useFirestoreServer } from '../../../utils/firebase'
 
 export default defineEventHandler(event => {
   setResponseHeader(event, 'Cache-Control', 'no-store')
