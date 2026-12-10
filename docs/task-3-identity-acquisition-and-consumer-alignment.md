@@ -18,6 +18,12 @@ Consolidate genuinely duplicated mechanics using existing Nuxt/Firebase capabili
 
 Align Auth, User and AppUser consumers with their established contracts, removing legacy consumer-owned acquisition where redundant. Keep domain entity changes out of scope except what Task 2.4 already requires.
 
+## Component and composable convention — walking-mode agreement
+
+Components describe the UX and should have small, readable script sections. Entity composables own data acquisition, shared state and entity operations. A feature or parent composable can coordinate a page or component family; child components may consume that existing state/actions or receive them through props. Add dedicated Detail or creation composables only when their independent responsibility justifies it. Split by responsibility, not component count or arbitrary line limits. Keep entity mechanics within the entity family and Workspace orchestration within the Workspace.
+
+The inspected GitHub checkpoint has thin Auth Detail, User Detail and AppUser Detail scripts but those consumers expect older contracts than the current composables expose. User Create also contains form state, validation and submission logic (a candidate for extraction, not a mandatory new file). Recheck the actual local versions. Align the Core consumers with the current intended contracts, preserve working sign-in/out, explicit profile creation, consent and AppUser join behaviour, and extract substantial logic where it makes the ownership clearer. Do not restore obsolete contracts simply to satisfy stale consumers. Do not sweep unrelated components.
+
 ## Verification and constraints
 
 Verify sign-in, reload, sign-out, account switching, missing records, errors, deduplication and absence of stale identity data. Verify automatic acquisition is actually triggered once per eligible identity and that multiple consumers share the result. Check Misebox, Platform and FireUX Blank. Distinguish manual checks from automated checks; Task 2.3 remains outstanding until verified. Keep the intermittent AppUser 500 open pending evidence. Preserve all eight pending Service paths and unrelated local work. Apply first-line repository-relative path comments to touched source files where permitted.
