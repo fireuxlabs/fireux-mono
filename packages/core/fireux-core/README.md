@@ -175,7 +175,9 @@ contracts below.
 readiness, UID, and an explicit anonymous sign-in operation for configured
 browsers. The consuming experience decides when to call it. The Firebase
 client plugin attaches ID tokens to protected requests. Auth is a capability and has no persisted entity model.
-Both Detail components read through protected Nitro endpoints after sign-in.
+Both Detail views consume their own Entity composable. Profile creation and
+AppUser join are explicit actions that refresh the shared Detail after
+success.
 AppUser self-read and join use the verified caller and the configured App.
 They require the same active App and deployment scope as public App
 acquisition. An unscoped standalone App can support membership without an

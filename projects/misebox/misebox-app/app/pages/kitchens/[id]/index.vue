@@ -1,12 +1,12 @@
 <!-- projects/misebox/misebox-app/app/pages/kitchens/[id]/index.vue -->
 <template>
-  <KitchenDetail :key="accountId" :id="id" />
+  <KitchenDetail :key="uid" :id="id" />
 </template>
 
 <script setup lang="ts">
 definePageMeta({ key: route => route.path })
 
-const accountId = useAuth()?.accountId
+const { uid } = useAuth()
 const param = useRoute().params.id
 const id = typeof param === 'string' ? param : undefined
 </script>

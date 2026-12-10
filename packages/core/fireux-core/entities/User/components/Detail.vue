@@ -5,21 +5,21 @@
     <slot />
   </template>
   <UserCreate
-    v-else-if="accountId && canCreate && termsUrl && privacyUrl"
-    :key="accountId"
+    v-else-if="uid && canCreate && termsUrl && privacyUrl"
+    :key="uid"
     :terms-url="termsUrl"
     :privacy-url="privacyUrl"
     :create-profile="create"
     :submitting="creating"
-    @vue:before-unmount="cancelCreation"
   />
   <UAlert v-else-if="error && !missing" role="alert" color="error" variant="subtle" title="Could not load your profile." />
-  <UEmpty v-else-if="accountId && missing" title="No profile yet" description="Profile creation is unavailable here." size="sm" variant="naked" />
-  <UEmpty v-else-if="accountId && !error" role="status" loading title="Loading your profile…" size="sm" variant="naked" />
+  <UEmpty v-else-if="missing" title="No profile yet" description="Profile creation is unavailable here." size="sm" variant="naked" />
+  <UEmpty v-else-if="status === 'pending'" role="status" loading title="Loading your profile…" size="sm" variant="naked" />
 </template>
 
 <script setup lang="ts">
 defineProps<{ termsUrl?: string; privacyUrl?: string }>()
 
-const { data, error, accountId, missing, canCreate, create, creating, cancelCreation } = useUser()
+const { uid } = useAuth()
+const { create, creating, detail: { data, status, error, missing, canCreate } } = useUser()
 </script>

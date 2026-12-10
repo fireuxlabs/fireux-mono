@@ -3,7 +3,7 @@ import { createError, getHeader, setResponseHeader, type H3Event } from 'h3'
 import { isFirestoreDocumentId } from '../../../server/utils/firestore-document-id'
 import { requireFirebaseUser, useFirestoreServer } from '../../../server/utils/firebase'
 import { isConfiguredAppId, matchActiveAppBinding } from '../../App/server/read'
-import { APP_USER_ROLES, APP_USER_SUBSCRIPTIONS, type WorkspaceReference } from './app-user.model'
+import { APP_USER_ROLES, APP_USER_SUBSCRIPTIONS, type AppUser, type WorkspaceReference } from './app-user.model'
 
 export async function acquireAppUser(event: H3Event) {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
@@ -51,7 +51,7 @@ export async function acquireAppUser(event: H3Event) {
   return { ...toAppUserResponse(appId, data), uid }
 }
 
-export function toAppUserResponse(appId: string, data: Record<string, unknown>) {
+export function toAppUserResponse(appId: string, data: Record<string, unknown>): AppUser & { appId: string } {
   const role = APP_USER_ROLES.find(value => value === data.role)
   const subscription = APP_USER_SUBSCRIPTIONS.find(value => value === data.subscription)
   if (!role || !subscription) {

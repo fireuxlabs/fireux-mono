@@ -1,3 +1,4 @@
+<!-- projects/misebox/misebox-app/app/dev/KitchenJsonInspection.vue -->
 <template>
   <UCard>
     <template #header>
@@ -74,18 +75,18 @@ import { previewKitchenAlignment } from './kitchen-alignment'
 const props = defineProps<{ response?: InternalApi['/api/kitchen/collection']['get'] }>()
 const { $firebaseFetch } = useNuxtApp()
 const session = useAuth()
-const uid = session?.accountId.value
+const uid = session.uid.value
 const path = '/api/dev/kitchen-documents'
 const { data, error } = useFetch(path, {
   $fetch: $firebaseFetch,
   key: `${uid ?? ''}:${path}`,
   server: false,
   serialize: false,
-  enabled: () => Boolean(uid && uid === session?.accountId.value),
+  enabled: () => Boolean(uid && uid === session.uid.value),
   watch: false,
   dedupe: 'defer',
 })
-const raw = computed(() => data.value?.json)
+const raw = computed(() => uid === session.uid.value ? data.value?.json : undefined)
 const api = computed(() => props.response === undefined ? undefined : JSON.stringify(props.response, null, 2))
 const toast = useToast()
 

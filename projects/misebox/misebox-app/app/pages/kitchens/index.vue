@@ -1,3 +1,4 @@
+<!-- projects/misebox/misebox-app/app/pages/kitchens/index.vue -->
 <template>
   <UContainer>
     <UPageHeader title="Kitchen directory">
@@ -6,7 +7,7 @@
       </template>
     </UPageHeader>
     <UPageBody>
-      <KitchenCollection :key="accountId" :creation-enabled="false" :show-heading="false">
+      <KitchenCollection :key="uid" :creation-enabled="false" :show-heading="false">
         <template v-if="showInspection" #inspection="{ response }">
           <KitchenJsonInspection :response="response" />
         </template>
@@ -18,6 +19,6 @@
 <script setup lang="ts">
 import KitchenJsonInspection from '../../dev/KitchenJsonInspection.vue'
 
-const accountId = useAuth()?.accountId
+const { uid } = useAuth()
 const showInspection = import.meta.dev
 </script>
