@@ -202,12 +202,12 @@ The [join transaction](entities/AppUser/server/create.ts) requires a User
 before creating a membership with role `user` and subscription `free`.
 Rejoining returns the existing membership.
 
-Core validates the common membership fields. Apps that own additional fields
-bind their AppUser model through the Nuxt `#app-user-fields` alias. The same
-App-owned model supplies stored defaults for a new membership and validates
-its fields for Detail. Misebox requires `myKitchens` and FireUX Platform
-requires `myProjects`. The arrays are stored on the existing membership
-document and exposed through `appUser.detail.data`.
+Core owns the same AppUser Detail and join routes in every App. Each
+membership stores `myWorkspaces`, an array of typed Entity references that
+starts empty. An optional `primaryWorkspace` references one entry in that
+array. Apps resolve their own Entity types through the existing Workspace and
+Entity composables. References carry identity only. Entity operations still
+enforce their own authorization.
 
 Each protected read reports a stable reason and creation availability in its
 missing-entity response. The POST checks its own authority independently.

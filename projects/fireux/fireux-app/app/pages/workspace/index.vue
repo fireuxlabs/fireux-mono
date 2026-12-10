@@ -5,5 +5,9 @@
 
 <script setup lang="ts">
 const { appUser: { detail: { data } } } = useWorkspace()
-const id = computed(() => data.value?.myProjects[0])
+const id = computed(() => {
+  const membership = data.value
+  if (membership?.primaryWorkspace?.type === 'project') return membership.primaryWorkspace.id
+  return membership?.myWorkspaces.find(reference => reference.type === 'project')?.id
+})
 </script>

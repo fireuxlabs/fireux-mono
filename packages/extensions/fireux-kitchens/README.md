@@ -78,7 +78,7 @@ through verified membership-bound grants.
 [`useKitchen(id)`](entities/Kitchen/composables/useKitchen.ts) acquires one
 authorized Kitchen and exposes `detail: { data, status, error }`.
 [`useKitchenWorkspace()`](entities/Kitchen/composables/useKitchenWorkspace.ts)
-uses the first AppUser `myKitchens` reference as the Kitchen ID and exposes
+uses the primary or first Kitchen reference in AppUser `myWorkspaces` for the Kitchen ID and exposes
 Kitchen Detail on demand.
 The [Kitchen directory](../../../projects/misebox/misebox-app/app/pages/kitchens/index.vue)
 and native Service views still require consumer alignment.

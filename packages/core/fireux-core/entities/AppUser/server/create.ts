@@ -1,12 +1,24 @@
 // packages/core/fireux-core/entities/AppUser/server/create.ts
-import type { Firestore } from 'firebase-admin/firestore'
-import { createError } from 'h3'
-import { appUserDefaults } from '#app-user-fields'
-import { matchActiveAppBinding } from '../../App/server/read'
+import { createError, setResponseHeader, type H3Event } from 'h3'
+import { requireFirebaseUser, useFirestoreServer } from '../../../server/utils/firebase'
+import { isConfiguredAppId, matchActiveAppBinding } from '../../App/server/read'
 import type { AppUser } from './app-user.model'
 import { toAppUserResponse } from './read'
 
-export async function joinApp(db: Firestore, appId: string, ecosystemId: string | undefined, uid: string) {
+export async function createAppUser(event: H3Event) {
+  setResponseHeader(event, 'Cache-Control', 'private, no-store')
+  const config = useRuntimeConfig(event)
+  const { uid, signInProvider } = await requireFirebaseUser(event)
+  if (signInProvider === 'anonymous') {
+    throw createError({ statusCode: 403, statusMessage: 'Sign in with a FireUX account' })
+  }
+  const appId = config.public.fireux?.appId
+  if (!isConfiguredAppId(appId)) {
+    throw createError({ statusCode: 503, statusMessage: 'App is not configured' })
+  }
+
+  const db = useFirestoreServer(event)
+  const ecosystemId = config.fireux?.ecosystemId?.trim() || undefined
   const app = db.collection('apps').doc(appId)
   const user = db.collection('users').doc(uid)
   const membership = app.collection('users').doc(uid)
@@ -28,11 +40,12 @@ export async function joinApp(db: Firestore, appId: string, ecosystemId: string 
     }
 
     const ordinaryMembership = {
-      ...appUserDefaults,
       role: 'user',
       subscription: 'free',
+      myWorkspaces: [],
     } satisfies AppUser
+    const response = toAppUserResponse(appId, ordinaryMembership)
     transaction.create(membership, ordinaryMembership)
-    return toAppUserResponse(appId, ordinaryMembership)
+    return response
   })
 }

@@ -58,9 +58,12 @@ FireUX Docs owns the shared native [`docs` layout](../../packages/extensions/fir
 and [`useProject(id)`](../../packages/extensions/fireux-projects/entities/Project/composables/useProject.ts)
 each acquire one authorized Entity through `detail: { data, status, error }`.
 `useKitchenWorkspace()` composes `useWorkspace()` and derives the Kitchen ID
-from the first AppUser `myKitchens` reference. It exposes Kitchen Detail on
-demand. `useKitchenItemWorkspace()` uses that ID to scope Item Collection and
-Detail. FireUX supplies the first `myProjects` reference to `useProjectWorkspace(id)`.
+from AppUser `myWorkspaces` and exposes Kitchen Detail on demand.
+`useKitchenItemWorkspace()` uses that ID to scope Item Collection and Detail.
+FireUX supplies a Project ID from the same AppUser contract to
+`useProjectWorkspace(id)`. Each entrance uses the primary reference when it
+matches its Entity type, then the first reference of its own type when there
+is no matching primary.
 
 At both Workspace entrances, the acquired Entity supplies the navbar name and
 the DetailCard. An empty reference array leaves the main panel empty.

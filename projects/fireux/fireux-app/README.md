@@ -8,12 +8,11 @@ still require consumer alignment with the Workspace Foundation reference.
 FireUX is platform-first. The public Landing and individual Project details
 use Core's Default layout. Personal account content lives at `/account`.
 The separate `/workspace` route opens the shared Workspace layout with
-account identity in the sidebar. It acquires the first Project in AppUser
-`myProjects` and renders its name in the navbar and its DetailCard in the
-main panel.
-The [FireUX AppUser model](entities/AppUser/server/app-user.fields.ts) stores
-`myProjects` as an array of Project IDs on the existing membership document.
-New memberships store an empty array. AppUser Detail requires the stored field.
+account identity in the sidebar. It acquires the primary Project in AppUser
+`myWorkspaces`, or the first Project reference when there is no primary
+Project, and renders its name in the navbar and its DetailCard in the main
+panel. The [Core AppUser model](../../../packages/core/fireux-core/entities/AppUser/server/app-user.model.ts)
+owns the reference list on the existing membership document.
 See the [shared page convention](../../../docs/concepts/workspace.md#app-experiences-and-page-structure).
 
 | Route | Composition |
