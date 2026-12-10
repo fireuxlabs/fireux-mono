@@ -1,0 +1,27 @@
+# Task 3 — Identity acquisition and consumer alignment
+
+Status: agreed direction, 10 December 2026. Follow Task 2.4 (docs/task-2.4-appuser-workspace-consolidation.md) and its review; do not assume the remote checkpoint matches the local working tree.
+
+## Agreed mechanics
+
+- Auth establishes the UID. Once the eligible authenticated identity is ready, User and AppUser acquire independently in parallel.
+- User and AppUser use the same acquisition mechanics. Differences are their endpoint/document location, model, identity key and necessary entity-specific validation.
+- User lives at users/{uid}; AppUser lives at apps/{appId}/users/{uid}. The server derives the verified identity and configured App binding, not arbitrary client-supplied Firestore paths.
+- Identity acquires automatically; domain entities acquire on demand. Workspace references do not trigger acquisition of all associated entities on sign-in.
+- Entity composables expose data, status and error; consumers do not implement their own fetching. Clear user-specific data on sign-out/account changes and prevent stale responses from restoring it.
+
+## Task
+
+Compare the existing Auth, User and AppUser composables, endpoints, server readers and their consumers on the current local tree. Both identity composables on the reviewed GitHub checkpoint already use Nuxt useFetch and the shared authenticated Firebase fetch, but repeat nearly identical acquisition configuration and identity filtering.
+
+Consolidate genuinely duplicated mechanics using existing Nuxt/Firebase capabilities first. Keep separate typed entity contracts and legitimate AppUser binding validation. Preserve request deduplication, correct UID/App-scoped keys, independent acquisition, missing-record and error semantics, safe projections and existing security checks. Do not introduce a generic API accepting arbitrary document paths, a new state framework, aliases or speculative abstractions. If native shared mechanics are already sufficient, prefer direct aligned use over another wrapper.
+
+Align Auth, User and AppUser consumers with their established contracts, removing legacy consumer-owned acquisition where redundant. Keep domain entity changes out of scope except what Task 2.4 already requires.
+
+## Verification and constraints
+
+Verify sign-in, reload, sign-out, account switching, missing records, errors, deduplication and absence of stale identity data. Verify automatic acquisition is actually triggered once per eligible identity and that multiple consumers share the result. Check Misebox, Platform and FireUX Blank. Distinguish manual checks from automated checks; Task 2.3 remains outstanding until verified. Keep the intermittent AppUser 500 open pending evidence. Preserve all eight pending Service paths and unrelated local work. Apply first-line repository-relative path comments to touched source files where permitted.
+
+Report shared versus entity-specific mechanics, files changed or removed and verification results. Stop for review before Kitchen family consolidation.
+
+Zero wombling.
