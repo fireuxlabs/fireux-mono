@@ -20,6 +20,14 @@ Restore or establish Firebase Auth (anonymous when no existing identity is avail
 
 The UID is only the default first entity ID in its appropriate scope, not a general constraint on additional Workspace IDs or an authorisation credential. If the existing entity namespace cannot safely support this ID across Apps, report the collision/scope issue for review instead of broadening access or inventing a new scheme.
 
+## Workspace membership and capability equality — agreed 10 December 2026
+
+- All Workspaces are peers. A Workspace acquired through manifestation or an accepted invitation uses the same myWorkspaces reference mechanism, selection, acquisition and operating mechanics. Do not create a separate shared-Workspace acquisition system.
+- Authorised Workspace members operate as peers for ordinary capabilities today. Owner, manager and operator roles may describe responsibilities in future, but do not introduce role-based capability tiers or disempowered membership in this task. Preserve ownership, invitation acceptance, membership validation, private access and existing trusted security boundaries. Peer equality does not confer access to unrelated Workspaces or imply peer-to-peer networking.
+- No feature gating today: no subscription-based restrictions, capability quotas, entitlement checks or central gating framework. The existing default membership value, if required by the model, does not gate ordinary Workspace operation. The agreed registered-account requirement for public publishing remains an exception.
+- Keep the generic Workspace composable and entity-specific Workspace composables free of commercial restrictions. Future feature gating belongs within the individual capability (for example Suppliers, Menus or Items), with enforcement at the trusted operation boundary when actually implemented. Potential anonymous or subscription limits are review comments only; no numerical limits or subscription tiers have been agreed.
+- Prove the full manifestation, acquisition and ordinary operating pipeline first. Use the existing invitation mechanics where available; this clarification does not commission a new invitation or role-management system.
+
 ## Scope and review
 
 Returning anonymous visitors ordinarily retain access while Firebase browser authentication persistence survives. Linking a new permanent credential to the anonymous account can retain the UID; a credential already associated with another account is a distinct case, not an automatic merge. Do not implement merge, recovery, deletion cascades, abandoned-record tracking, temporary markers or cleanup scheduling today. Record these, abuse/cost exposure and long-term anonymous permission feasibility for future review. No compulsory warning modal. Public publication requires a non-anonymous account and existing authorisation checks.
