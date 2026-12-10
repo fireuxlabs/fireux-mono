@@ -18,6 +18,14 @@ myWorkspaces: { type: string; id: string }[]
 
 For example, a Kitchen reference has type `kitchen` and a Project reference has type `project`. A single app can hold references of multiple types without changing the AppUser model. Keep application-specific entity acquisition and presentation in the relevant entity families. Do not introduce a generic Workspace entity, resolver, registry or new storage collection for this change.
 
+## Workspace selection — walking-mode agreement
+
+AppUser holds lightweight type-and-ID references only. Do not duplicate entity names or logos into AppUser. Keep one primary Workspace reference rather than a primary flag on every array entry; it must refer to an available Workspace, and users with no Workspaces have no primary selection. Reuse existing selection mechanics where sufficient; the exact persisted field name and missing-primary fallback are implementation details to report, not reasons to introduce another subsystem.
+
+When entering the Workspace experience, acquire the primary (or currently selected) Workspace Detail. Other available Workspaces need only selector summaries (ID, display name and optional logo), not full Detail acquisition or their related entities. Switching the active Workspace releases its previous Detail acquisition when no other consumer needs it. Individual pages may acquire additional entities on demand. Cross-Workspace comparisons are future scope, not a task for today.
+
+Keep this as the selection contract; demonstrate the live acquisition behaviour in Task 4 rather than expanding Task 2.4 into a full Workspace rewrite.
+
 ## Codex task
 
 - Consolidate `myKitchens` and `myProjects` into Core-owned `myWorkspaces`, using the existing single AppUser document.
