@@ -18,7 +18,6 @@ Prioritise clean, working production pipelines over maintaining tests for retire
 - Inspect the current local worktree and preserve pending Service work. Synchronise this documentation-only handoff safely under AGENTS.md; do not discard concurrent changes.
 - No new testing infrastructure, broad refactor, feature work, data changes or deployment.
 - Keep the intermittent AppUser 500 and separate identity hydration concerns open for later bounded work. Do not introduce speculative fixes.
-- This is an interactive Codex task; the Walking Bridge's restricted worker does not permit the requested deletion or live browser verification. Publishing this Markdown does not trigger execution.
 
 ## Return
 
