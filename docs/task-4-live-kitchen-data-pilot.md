@@ -14,10 +14,16 @@ Inspect the current Kitchen entity composables, update operation and Firebase in
 
 Use a shared live acquisition for the same entity and scope, rather than a separate listener per component. Stop listening when no longer needed or when identity/target changes. Preserve existing loading/error behaviour and prevent stale updates. Retain existing security protections and safe data projections; no permissions redesign or broadening access. If native client listening is blocked by existing rules or would expose fields previously withheld by the server, report the blocker rather than bypassing it.
 
+## Walking-mode clarification: automatic updates and acquisition
+
+There is no Save button for editing existing entity fields. Changes persist automatically as the user types, including deletions; do not add a manual save or require blur/submit to persist. Local reactive feedback should be immediate and persisted changes should reach other connected consumers automatically. A small debounce may be used if needed to avoid excessive writes, provided the experience remains live, the latest valid value is persisted, and switching away does not silently lose an outstanding update. Preserve existing validation and surface write failures.
+
+The initial pilot uses the active Kitchen, not every Kitchen in AppUser.myWorkspaces. Reuse existing active Detail data wherever sufficient. Other Workspace selector entries need only ID/name/optional logo; reuse existing lightweight projections where available. Do not create a new summary collection or duplicate metadata in AppUser for this pilot. A direct Detail entry must still acquire its own entity when no suitable data is present. Collection and Detail may have different data needs but must reflect the same persisted changes. Additional page-specific acquisition remains on demand; cross-Workspace comparison features are deferred.
+
 ## Acceptance
 
 - Initial Kitchen data loads.
-- Editing the display name updates all active consumers of that Kitchen without manual refresh.
+- Typing and deleting characters in the display name automatically persists the latest valid value and updates all active consumers without a Save button or manual refresh.
 - A second authorised browser session displaying the same Kitchen receives the persisted change without manual refresh.
 - Changing Kitchen or signing out does not leave stale data or listeners.
 - Existing Kitchen operations remain functional.
