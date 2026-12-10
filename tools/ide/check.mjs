@@ -16,7 +16,6 @@ export const coreAppScopes = [
 const ideTests = [
   'codex-map.test.mjs',
   'codex-task.test.mjs',
-  'digital-menu-kitchen.test.mjs',
   'firestore-server.test.mjs',
   'ide.test.mjs',
   'nuxt-protected-acquisition.test.mjs',

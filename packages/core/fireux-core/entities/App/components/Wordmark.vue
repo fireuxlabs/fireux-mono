@@ -17,11 +17,14 @@ const props = defineProps<{
 }>()
 const { app } = useAppConfig() as { app?: { name?: string } }
 const colorMode = useColorMode()
+const mounted = ref(false)
 const failedWordmark = ref<string>()
+
+onMounted(() => { mounted.value = true })
 
 const name = computed(() => props.brand?.name ?? app?.name ?? 'Home')
 const wordmark = computed(() => {
-  if (colorMode.unknown) return undefined
+  if (!mounted.value || colorMode.unknown) return undefined
   return colorMode.value === 'dark'
     ? props.brand?.darkWordmark ?? '/img/app/wordmark-dark.png'
     : props.brand?.lightWordmark ?? '/img/app/wordmark-light.png'
