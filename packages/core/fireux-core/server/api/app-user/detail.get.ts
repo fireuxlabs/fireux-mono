@@ -7,13 +7,13 @@ import { useFirestoreServer } from '../../utils/useFirestoreServer'
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
   const { uid, signInProvider } = await requireFirebaseUser(event)
-  const db = useFirestoreServer(event)
   const { public: publicConfig, fireux } = useRuntimeConfig(event)
   const appId = publicConfig.fireux?.appId
   if (!isConfiguredAppId(appId)) {
     throw createError({ statusCode: 503, statusMessage: 'App is not configured' })
   }
 
+  const db = useFirestoreServer(event)
   const membership = await readAppUserDetail(db, appId, fireux?.ecosystemId?.trim() || undefined, uid)
   if (!membership) {
     throw createError({

@@ -23,9 +23,13 @@ export async function requireFirebaseUser(event: H3Event) {
 
   const identity = await getAuth(app).verifyIdToken(token, true).catch((error: unknown) => {
     const code = (error as { code?: string } | null)?.code
-    if (code && invalidSignInCodes.includes(code)) {
+    if (typeof code === 'string' && invalidSignInCodes.includes(code)) {
       throw createError({ statusCode: 401, statusMessage: 'Invalid Firebase sign-in' })
     }
+    const sdkCode = typeof code === 'string' && /^[a-z][a-z0-9-]{0,31}\/[a-z][a-z0-9-]{0,63}$/.test(code)
+      ? code
+      : 'unknown'
+    console.error('[Firebase Auth] verifyIdToken failed', { code: sdkCode })
     throw createError({ statusCode: 503, statusMessage: 'Could not verify sign-in' })
   })
 

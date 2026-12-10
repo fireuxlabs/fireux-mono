@@ -1,11 +1,5 @@
 // packages/core/fireux-core/entities/User/composables/useUser.ts
 export function useUser() {
-  const detail = useUserDetail()
-
-  return { detail }
-}
-
-function useUserDetail() {
   const { uid } = useAuth()
   const { $firebaseFetch } = useNuxtApp()
 
@@ -19,13 +13,15 @@ function useUserDetail() {
   })
 
   return {
-    data: computed(() => {
-      const current = data.value
-      return status.value === 'success' && current?.id === uid.value
-        ? current
-        : undefined
-    }),
-    status,
-    error,
+    detail: {
+      data: computed(() => {
+        const current = data.value
+        return status.value === 'success' && current?.id === uid.value
+          ? current
+          : undefined
+      }),
+      status,
+      error,
+    },
   }
 }

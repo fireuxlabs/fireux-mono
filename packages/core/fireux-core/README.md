@@ -211,6 +211,9 @@ document and exposed through `appUser.detail.data`.
 
 Each protected read reports a stable reason and creation availability in its
 missing-entity response. The POST checks its own authority independently.
+Unexpected token verification failures log the Firebase operation and SDK code
+on the server. The response stays generic and the diagnostic excludes tokens
+and account data.
 
 User and AppUser use native Nuxt `useFetch()` with `$firebaseFetch`. The
 reactive key includes the UID and, for AppUser, the configured App ID.
