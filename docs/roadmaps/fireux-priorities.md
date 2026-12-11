@@ -15,11 +15,11 @@ visual designs, and share Core Pill and Card presentations. See the
 for the Item baseline. Task 2.4 migrated the 30 memberships and verified live
 acquisition. Task 3 aligned shared identity acquisition. The developer accepted
 the [Task 2.3 reference verification](#task-23-identity-verification).
-[Alpha 6](../handoffs/2026-12-11-alpha-6-zero-wombling.md) parks
-[Task 4](../task-4-live-kitchen-data-pilot.md) and
-[Task 5](../task-5-workspace-manifestation.md) for instruction correction
-and a read-only tooling review. The hosted Kitchen projection and raw-read
-boundaries still need separate review.
+[Task 4](../task-4-live-kitchen-data-pilot.md) verified native Kitchen
+acquisition and autosave across two open Misebox pages. The deployed Kitchen
+read boundary remains a separate Rules issue.
+[Task 5](../task-5-workspace-manifestation.md) starts from the acquired AppUser
+and branches on `myWorkspaces`. The Service Catalogue remains parked.
 
 ## Task 2.3 identity verification
 

@@ -68,6 +68,7 @@ export function useAppUser() {
       }),
       status: computed(() => uid.value ? status.value : 'idle'),
       error: detailError,
+      refresh,
       missing,
       canJoin,
     },

@@ -1,6 +1,33 @@
 # Task 5 — Workspace manifestation
 
-Status: parked by the [Alpha 6 handover](handoffs/2026-12-11-alpha-6-zero-wombling.md). Resume only after Task 4 review and developer approval. This checkpoint deliberately changes the previously agreed anonymous AppUser eligibility policy; it does not authorise a general permissions rewrite.
+Status: developer-authorised Misebox slice under the
+[Alpha 6 handover](handoffs/2026-12-11-alpha-6-zero-wombling.md).
+
+## Current slice
+
+At Workspace entry, use the successfully acquired AppUser. If
+`myWorkspaces` is non-empty, acquire its primary or first Kitchen through
+`useKitchen()`. If it is empty, call the Kitchen-owned creation operation and
+refresh AppUser so the new reference follows the same acquisition path.
+
+The trusted operation checks the existing Misebox membership and creates the
+initial Kitchen and its AppUser reference in one transaction. A repeat request
+with a populated array performs no write. An existing Kitchen at the proposed
+ID is preserved. Identity creation and anonymous eligibility are outside this
+slice.
+
+- **Empty array:** locally verified with an in-memory transaction stand-in.
+  Checks covered creation and acquisition after AppUser refresh, repeated
+  requests, missing membership, a malformed Workspace array, and a Kitchen ID
+  collision.
+- **Non-empty array:** verified in Misebox with the reference account. La Tap
+  Berne loaded and the browser trace showed no Workspace creation request.
+- **Hosted creation:** unverified. The deployed Rules do not enforce a private
+  Kitchen root.
+
+## Earlier manifestation direction
+
+The remainder records the earlier product direction for future scope.
 
 ## Agreed experience
 
