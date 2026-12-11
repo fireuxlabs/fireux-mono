@@ -20,7 +20,6 @@ export default defineNuxtPlugin(({ vueApp }) => {
   vueApp.use(VueFire, { firebaseApp: app, modules: [VueFireAuth()] })
   const auth = getAuth(app)
   const user = useCurrentUser(app.name)
-  const identityPage = crypto.randomUUID?.()
 
   const firebaseFetch = $fetch.create({
     retry: 0,
@@ -31,7 +30,7 @@ export default defineNuxtPlugin(({ vueApp }) => {
         new URL(options.baseURL || '/', origin).origin !== origin) {
         throw new Error('Firebase credentials require a local API route')
       }
-      // VueFire exposes a reactive User, while Firebase Auth holds the original object.
+      // Firebase Auth can change before VueFire publishes the new user.
       const account = toRaw(user.value)
       if (!account || auth.currentUser !== account) throw createError({ statusCode: 401, statusMessage: 'Sign-in required' })
 
@@ -41,9 +40,6 @@ export default defineNuxtPlugin(({ vueApp }) => {
       if (auth.currentUser !== account) throw new DOMException('Account changed', 'AbortError')
 
       options.headers.set('Authorization', `Bearer ${token}`)
-      if (identityPage && (request === '/api/user/detail' || request === '/api/app-user/detail')) {
-        options.headers.set('X-FireUX-Identity-Page', identityPage)
-      }
     },
   })
 

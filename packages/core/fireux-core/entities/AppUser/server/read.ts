@@ -1,5 +1,5 @@
 // packages/core/fireux-core/entities/AppUser/server/read.ts
-import { createError, getHeader, setResponseHeader, type H3Event } from 'h3'
+import { createError, setResponseHeader, type H3Event } from 'h3'
 import { isFirestoreDocumentId } from '../../../server/utils/firestore-document-id'
 import { requireFirebaseUser, useFirestoreServer } from '../../../server/utils/firebase'
 import { isConfiguredAppId, matchActiveAppBinding } from '../../App/server/read'
@@ -7,29 +7,14 @@ import { APP_USER_ROLES, APP_USER_SUBSCRIPTIONS, type AppUser, type WorkspaceRef
 
 export async function acquireAppUser(event: H3Event) {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
-  const page = getHeader(event, 'x-fireux-identity-page')
-  let stage = 'verify identity'
-  event.node.res.once('finish', () => {
-    const status = event.node.res.statusCode
-    if (status >= 500) {
-      console.error('[AppUser Detail]', {
-        stage,
-        status,
-        page: page && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(page) ? page : undefined,
-      })
-    }
-  })
   const { uid, signInProvider } = await requireFirebaseUser(event)
-  stage = 'resolve App configuration'
   const { public: publicConfig, fireux } = useRuntimeConfig(event)
   const appId = publicConfig.fireux?.appId
   if (!isConfiguredAppId(appId)) {
     throw createError({ statusCode: 503, statusMessage: 'App is not configured' })
   }
 
-  stage = 'acquire Firestore'
   const db = useFirestoreServer(event)
-  stage = 'read and validate App membership'
   const app = db.collection('apps').doc(appId)
   const membership = app.collection('users').doc(uid)
   const [appSnapshot, memberSnapshot] = await db.getAll(app, membership)

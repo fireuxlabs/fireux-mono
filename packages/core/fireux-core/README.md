@@ -224,10 +224,8 @@ missing-entity response. The POST checks its own authority independently.
 Unexpected token verification failures log the Firebase operation and SDK code
 on the server. The response stays generic and the diagnostic excludes tokens
 and account data.
-User Detail logs its response status, and unexpected AppUser Detail failures log
-their acquisition stage. A random identifier shared by the two browser requests
-correlates the outcomes for one page load. Unexpected exceptions still reach
-Nitro's native error logger with their original stacks.
+Unexpected exceptions reach Nitro's native error logger with their original
+stacks.
 
 User and AppUser use native Nuxt `useFetch()` with `$firebaseFetch`. The
 reactive key includes the UID and, for AppUser, the configured App ID.
@@ -239,6 +237,9 @@ data across a key change. `server: false` keeps the read client-side.
 [Entity operation convention](../../../docs/concepts/entities.md#entity-and-workspace-patterns).
 
 Mutations use the authenticated fetch and start from their owning Entity.
+The transport checks that VueFire and Firebase Auth agree on the account before
+requesting its token, because Auth can change before VueFire publishes the new
+user. It checks Firebase Auth again after token acquisition.
 Domain callers cancel outdated actions and reconcile their own results.
 Use Nuxt's read controls to refresh or invalidate the affected account and
 endpoint.
