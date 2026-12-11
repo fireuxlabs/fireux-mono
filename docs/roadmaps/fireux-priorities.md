@@ -69,6 +69,21 @@ acceptance before starting the next slice.
   export when aligning Swiss Alpine Guides, Yellow Velo, Kjordi and
   Richies Reinigung. Verify normal `nuxt prepare` afterward.
 
+## Outstanding Firebase configuration alignment
+
+Misebox, FireUX Platform, and Bären Native follow the
+[Core configuration convention](../../packages/core/fireux-core/README.md#native-app-configuration).
+Blank, Holzworm, and the Michel catalogue use native Nuxt with inline
+server-only Firebase placeholders supplied by environment overrides. Move
+those settings into their owning Firebase config files when aligning those Apps.
+
+The 24 wrapper-based App and template configs remain for their respective
+alignment slices. Interlaken Bike Tours wraps the builder output in
+`defineNuxtConfig()` and still depends on the historical builder. The
+[App builder](../../packages/extensions/fireux-app/src/config.ts) requires
+`NUXT_FIREBASE_APP_ID` and imports the retired Core Firebase module. Preserve
+each App's Firebase target and capabilities when replacing its builder.
+
 ## Decisions to confirm before scheduling
 
 - **Kitchen data retention.** Review the tracked live-data dump and derived

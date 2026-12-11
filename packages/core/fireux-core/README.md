@@ -40,12 +40,20 @@ export default defineNuxtConfig({
 })
 ```
 
-[Misebox](../../../projects/misebox/misebox-app/firebase.config.ts) is the
-reference for private Admin and public browser runtime settings. Use native
-Nuxt environment overrides for values the App declares. Admin credentials
-come from Application Default Credentials and stay server-side. Hosted
-Admin reads require an explicit development setting. Native App account views
-use the same Core Auth and VueFire integration when the App configures Firebase.
+Apps using Firebase declare connection settings in `firebase.config.ts` and
+wire them into native `defineNuxtConfig()`. The file exports `firebase` for
+private Admin runtime settings and, when the App uses the browser SDK,
+`firebaseClient` for public runtime settings. Build `firebaseClient` from
+the SDK's `firebaseOptions` and the explicitly selected Firestore
+`databaseId`. See [Misebox](../../../projects/misebox/misebox-app/firebase.config.ts),
+[FireUX Platform](../../../projects/fireux/fireux-app/firebase.config.ts), and
+[Bären Native](../../../projects/misebox/baeren-ringgenberg/native/firebase.config.ts).
+
+The current Auth and Firestore bindings work without Firebase's web
+`appId`. FireUX's `runtimeConfig.public.fireux.appId` identifies the running
+FireUX App. Use native Nuxt environment overrides for values the App
+declares. Admin credentials come from Application Default Credentials and
+stay server-side. Hosted Admin reads require an explicit development setting.
 
 ## Firestore foundation
 
