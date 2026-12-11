@@ -1,7 +1,3 @@
-import {
-  weekdayHoursConstraints,
-  serviceHoursPolicy,
-} from './offering-test-helpers.mjs'
 import { commandScopeDeps } from './command-scope-fixture.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -28,6 +24,11 @@ function load(path, names, dependencies = {}) {
   )(...Object.values(dependencies))
 }
 const core = load('utils/weekday-time-core.ts', 'weekdayTimeCore')
+const weekdayHoursConstraints = load(
+  'utils/weekday-time-constraints.ts',
+  'weekdayHoursWithin,intersectWeekdayHours',
+  { weekdayTimeDays: core.weekdayTimeCore.days }
+)
 const config = load('utils/weekday-time-config.ts', 'weekdayTimeConfig', core)
 const format = load('utils/weekday-time-format.ts', 'weekdayTimeFormat', {
   ...core,
@@ -85,7 +86,6 @@ function command({ denied = false } = {}) {
       },
       requireOperatingHours,
       resolveKitchenOperationHours,
-      ...serviceHoursPolicy,
       readKitchenMutationActor: async () => ({ uid: 'operator' }),
       requireKitchenMutationAuthority: async () => {
         trace.push('authorize')

@@ -1,5 +1,4 @@
 import { readRecordString } from 'fireux-core/runtime/server/utils/records/read'
-import { readKitchenPublicOfferings } from '../../../kitchen/utils/public-offerings'
 import type {
   MenuDetailPayload,
   MenuDocumentFileKind,
@@ -36,14 +35,6 @@ export function buildMenuDocumentPayload(
       id: menuId,
       name: readRecordString(data, 'name') || menuId,
       description: readRecordString(data, 'description'),
-      ...(scope.kitchenId
-        ? {
-            offerings: readKitchenPublicOfferings(
-              scope.kitchen_offerings,
-              scope.kitchenMenuId || ''
-            ),
-          }
-        : {}),
       ...menuPayloadPresentation(data, scope, Boolean(scope.kitchenId)),
       fileKind,
       ...(hasMenuFile(file) ? { file: compactMenuFile(file) } : {}),

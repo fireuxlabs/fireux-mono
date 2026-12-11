@@ -75,24 +75,7 @@
         </template>
       </MenuDetailHeader>
 
-      <PublicKitchenOfferingsTimes
-        v-if="
-          !detailMenu?.content.daily &&
-          (detailMenu?.source?.kitchenId || documentMenu?.offerings)
-        "
-        :offerings="
-          detailMenu?.behaviour.offerings || documentMenu?.offerings || []
-        "
-        empty-message="Serving times have not been published."
-      />
-
-      <MenuDetailServices
-        v-if="browseSurfaceOptions.length"
-        :options="browseSurfaceOptions"
-      />
-
       <aside
-        v-else
         class="menu-browse__notice"
         :aria-label="browseSurfaceCopy.allergyAriaLabel"
       >
@@ -208,7 +191,6 @@ const {
   menuLanguage,
   menuDirection,
   menuDebug,
-  browseSurfaceOptions,
   documentUrl,
   themeClassName,
   themeStyleVars,

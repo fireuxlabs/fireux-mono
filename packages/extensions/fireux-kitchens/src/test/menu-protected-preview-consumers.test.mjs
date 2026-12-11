@@ -8,7 +8,7 @@ import { renderToString } from 'vue/server-renderer'
 import { parse, compileScript } from 'vue/compiler-sfc'
 import ts from 'typescript'
 import { useCommandScope } from '../../../../core/fireux-core/src/runtime/composables/fireux/commands/useCommandScope.ts'
-import { loadOfferingSource as load } from './offering-test-helpers.mjs'
+import { loadRuntimeSource as load } from './helpers/load-runtime-source.mjs'
 import { menuFilePreviewDependencies } from './menu-file-preview-test-helpers.mjs'
 const runtime = new URL('../runtime/', import.meta.url)
 const sourcePath = 'kitchen/components/Workspace/Menu/Menus/Uploads/Detail/File.vue'

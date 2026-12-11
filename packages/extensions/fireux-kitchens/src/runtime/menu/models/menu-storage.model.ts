@@ -47,7 +47,6 @@ export type MenuUpdateInput = Partial<
     | 'description'
     | 'sort_order'
     | 'audience'
-    | 'serving_hours'
     | 'theme_mode'
   >
 >

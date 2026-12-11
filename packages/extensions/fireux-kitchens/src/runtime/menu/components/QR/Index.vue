@@ -4,7 +4,6 @@
     data-menu-projection="qr"
     :data-menu-state="qr.qrState"
     :data-menu-id="qr.hasMenu ? qr.menuId : undefined"
-    :data-menu-context="qr.hasMenu ? qr.menuContext : undefined"
     :data-menu-render-kind="qr.hasMenu ? qr.renderKind : undefined"
     :data-menu-target-path="qr.hasMenu ? qr.menuPath : undefined"
     :data-menu-scope="qr.menuRouteScope.kind"

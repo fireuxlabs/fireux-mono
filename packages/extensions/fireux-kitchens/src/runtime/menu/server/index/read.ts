@@ -1,10 +1,6 @@
 import type { LiveProjectionSources } from 'fireux-core/runtime/server/utils/live-projection-sources'
 import { readMatchingMenuItems, matchesFoodSearch } from './food-search'
 import { MenuStorage } from '../../models/menu-storage.model'
-import {
-  menuServiceOfferings,
-  type MenuService,
-} from '../../utils/ordering/offerings'
 import { FieldPath } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 import { getRuntimeFirestore } from 'fireux-core/runtime/server/utils/getRuntimeFirestore'
@@ -23,10 +19,8 @@ import { readScopedMenuDirectoryContext } from './context'
 import { projectMenuDirectoryEntry } from './projection'
 
 export type ReadMenuDirectoryPageInput = {
-  offering?: unknown
   search?: unknown
   itemId?: unknown
-  service?: unknown
   kitchenSlug?: unknown
   cursor?: unknown
   limit?: unknown
@@ -151,23 +145,13 @@ async function readMenuDirectoryBatch(
         scopes.set(snapshot.id, scope)
         contexts.set(
           snapshot.id,
-          await readScopedMenuDirectoryContext(
-            db,
-            scope,
-            ['online', 'collection', 'delivery'].includes(text(input.service)),
-            input.sources
-          )
+          await readScopedMenuDirectoryContext(scope, input.sources)
         )
       })
     )
   }
   const scopedContext = scopedKitchen
-    ? await readScopedMenuDirectoryContext(
-        db,
-        scopedKitchen,
-        ['online', 'collection', 'delivery'].includes(text(input.service)),
-        input.sources
-      )
+    ? await readScopedMenuDirectoryContext(scopedKitchen, input.sources)
     : null
   const items = documents
     .map((document) => {
@@ -195,25 +179,9 @@ async function readMenuDirectoryBatch(
   return { scope, items, nextCursor }
 }
 
-/** Filter before returning a service page; skipped raw pages must not hide later matches. */
 export async function readMenuDirectoryPage(
   input: ReadMenuDirectoryPageInput = {}
 ): Promise<MenuDirectoryPage> {
-  if (
-    input.service !== undefined &&
-    input.service !== '' &&
-    input.service !== 'online' &&
-    input.service !== 'collection' &&
-    input.service !== 'delivery' &&
-    input.service !== 'table' &&
-    input.service !== 'room_service' &&
-    input.service !== 'eat_in' &&
-    input.service !== 'takeaway'
-  )
-    throw createError({
-      statusCode: 400,
-      statusMessage: 'Unknown Menu service.',
-    })
   const search = text(input.search).slice(0, 120)
   const itemId = text(input.itemId)
   if (
@@ -234,28 +202,7 @@ export async function readMenuDirectoryPage(
       cursor,
       limit: Math.max(1, limit - items.length),
     })
-    const eligible = page.items.filter(
-      (menu) =>
-        !input.service ||
-        (input.service === 'online'
-          ? menuServiceOfferings(menu, 'collection', text(input.offering))
-              .length > 0 ||
-            menuServiceOfferings(menu, 'delivery', text(input.offering))
-              .length > 0
-          : menuServiceOfferings(
-              menu,
-              input.service as MenuService,
-              text(input.offering)
-            ).length > 0)
-    )
-    for (const menu of eligible) {
-      if (
-        input.offering &&
-        !menu.offerings?.some(
-          (offering) => offering.id === text(input.offering)
-        )
-      )
-        continue
+    for (const menu of page.items) {
       if (!search && !itemId) {
         items.push(menu)
         continue

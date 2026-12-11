@@ -5,7 +5,16 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import * as Vue from 'vue'
 import { OrderChannels } from '../../types/ordering.ts'
-import { load } from './offering-test-helpers.mjs'
+function load(relative, names, deps = {}) {
+  const source = readFileSync(new URL(relative, import.meta.url), 'utf8')
+    .replace(/^import[\s\S]*?from ['"][^'"]+['"];?\n/gm, '')
+    .replace(/^export type .* from .*\n/gm, '')
+    .replace(/^export /gm, '')
+  return compileFunction(
+    `${stripTypeScriptTypes(source)}; return {${names}}`,
+    Object.keys(deps)
+  )(...Object.values(deps))
+}
 const ordering = load(
   '../../runtime/kitchen/utils/ordering.ts',
   'createOrderDraft,addOrderLine,updateOrderLineQuantity,removeOrderLine,readOrder,readSavedOrderDraft,OrderDraftCollection,requireOrderChannel',

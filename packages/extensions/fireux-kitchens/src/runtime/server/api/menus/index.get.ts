@@ -9,10 +9,8 @@ export default defineLiveProjection({
     const query = getQuery(event)
     return readMenuDirectoryPage({
       kitchenSlug: query.kitchenSlug,
-      service: query.service,
       search: query.search,
       itemId: query.itemId,
-      offering: query.offering,
       cursor: query.cursor,
       limit: query.limit,
       sources,

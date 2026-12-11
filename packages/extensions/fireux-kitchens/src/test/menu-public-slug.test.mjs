@@ -190,84 +190,6 @@ test('public scoped Menu resolves slug to stable ID without an ID alias', async 
   })
 })
 
-test('order choices use slug paths but preserve stable IDs for ordering', () => {
-  const menuChoices = load(
-    '../runtime/menu/server/manifest/choices.ts',
-    'menuChoices',
-    {
-      readRecordString: text,
-      normalizeKitchenOfferings: () => [],
-      readKitchenMenuOrdering: () => ({
-        order_types: [
-          {
-            type: 'collection',
-            kitchen_offering_id: 'lunch',
-            kitchen_offering_name: 'Lunch',
-          },
-        ],
-      }),
-      isMenuOrderingEnabled: () => true,
-      kitchenOrderTypeLabel: (type) => type,
-      menuChoiceContextForOrderType: (type) => type,
-      directoryMenuRouteScope: (kitchenSlug) => ({ kitchenSlug }),
-      tenantMenuRouteScope: () => ({ kind: 'tenant' }),
-      menuRoutePath: ({ scope, menuId, context, offeringId }) =>
-        `/kitchens/${scope.kitchenSlug}/menus/${menuId}.${context}?offering=${offeringId}`,
-    }
-  )
-  const [choice] = menuChoices({
-    data: {
-      slug: 'drinks',
-      ordering: { order_types: [{ type: 'collection' }] },
-    },
-    menuId: 'stable-456',
-    currentMenuId: 'stable-123',
-    kitchenSlug: 'venue',
-  })
-  assert.equal(choice.menu_id, 'stable-456')
-  assert.equal(
-    choice.to,
-    '/kitchens/venue/menus/drinks.collection?offering=lunch'
-  )
-  assert.equal(choice.kitchen_offering_id, 'lunch')
-})
-
-test('service identity survives Menu, canonical and QR links without changing the Menu slug', () => {
-  const routes = load(
-    '../runtime/menu/utils/navigation/route.ts',
-    '{ menuRoutePath, menuCanonicalPath, menuRouteQrPath }',
-    {
-      MenuRouteContexts: ['generic', 'collection'],
-    }
-  )
-  const options = {
-    scope: { kind: 'directory', kitchenSlug: 'venue' },
-    menuId: 'food',
-    context: 'collection',
-    offeringId: 'lunch',
-  }
-  assert.equal(
-    routes.menuRoutePath(options),
-    '/kitchens/venue/menus/food.collection?offering=lunch'
-  )
-  assert.equal(
-    routes.menuCanonicalPath(options),
-    '/kitchens/venue/menus/food.collection?offering=lunch'
-  )
-  assert.equal(
-    routes.menuRouteQrPath(options),
-    '/kitchens/venue/menus/food.collection/qr?offering=lunch'
-  )
-  assert.equal(
-    routes.menuRoutePath({
-      ...options,
-      offeringId: undefined,
-      context: 'generic',
-    }),
-    '/kitchens/venue/menus/food'
-  )
-})
-
 test('venue Menu entrance is singular while existing Menu and QR destinations stay stable', () => {
   const routes = load(
     '../runtime/menu/utils/navigation/route.ts',
@@ -332,26 +254,4 @@ test('protected group fails closed before detail or document content is assemble
     }),
     (error) => error.statusCode === 403
   )
-})
-
-test('collection entrance preserves its purpose while Browse remains the venue Menu', () => {
-  const path = load(
-    '../runtime/menu/utils/navigation/route.ts',
-    'menuRouteIndexPath',
-    { MenuRouteContexts: ['generic', 'collection'] }
-  )
-  const scope = { kind: 'directory', kitchenSlug: 'venue' }
-  assert.equal(path(scope, 'collection'), '/kitchens/venue/menu.collection')
-  assert.equal(path(scope), '/kitchens/venue/menu')
-})
-
-test('delivery entrance keeps its service without changing individual Menu and QR paths', () => {
-  const path = load(
-    '../runtime/menu/utils/navigation/route.ts',
-    'menuRouteIndexPath',
-    { MenuRouteContexts: ['generic', 'collection', 'delivery'] }
-  )
-  const scope = { kind: 'directory', kitchenSlug: 'venue' }
-  assert.equal(path(scope, 'delivery'), '/kitchens/venue/menu.delivery')
-  assert.equal(path(scope), '/kitchens/venue/menu')
 })

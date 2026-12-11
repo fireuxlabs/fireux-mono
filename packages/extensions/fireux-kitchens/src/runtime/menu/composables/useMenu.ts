@@ -6,7 +6,7 @@ import {
   toValue,
   type MaybeRefOrGetter,
 } from 'vue'
-import { createError, useRoute } from '#imports'
+import { createError } from '#imports'
 
 import {
   normalizeSproochliLanguage,
@@ -17,14 +17,12 @@ import type {
   MenuDocumentPayload,
   MenuManifest,
 } from '../models/menu-detail.model.ts'
-import type { MenuRouteContext } from '../models/menu-context.model.ts'
 import {
   menuRouteIndexPath,
   menuRoutePath,
   menuRouteQrPath,
   type MenuRouteScope,
 } from '../utils/navigation/route'
-import { normalizeMenuRouteContext } from '../utils/navigation/context'
 
 export type MenuRenderKind = 'document' | 'structured' | 'unavailable'
 
@@ -35,9 +33,7 @@ export type MenuLoadFailure = {
 }
 
 type UseMenuOptions = {
-  offeringId?: MaybeRefOrGetter<string>
   routeScope: MaybeRefOrGetter<MenuRouteScope>
-  menuContext?: MaybeRefOrGetter<MenuRouteContext | string | null | undefined>
   sproochliLanguage?: MaybeRefOrGetter<
     SproochliLanguageCode | string | null | undefined
   >
@@ -95,22 +91,12 @@ export function useMenu(
   menuId: MaybeRefOrGetter<string>,
   options: UseMenuOptions
 ) {
-  const route = useRoute()
-  const offeringId = computed(() =>
-    String(
-      toValue(options.offeringId) ??
-        (typeof route.query.offering === 'string' ? route.query.offering : '')
-    ).trim()
-  )
   const id = computed(() => String(toValue(menuId) || '').trim())
   const routeScope = computed(() => toValue(options.routeScope))
   const kitchenSlug = computed(() =>
     routeScope.value.kind === 'directory'
       ? String(routeScope.value.kitchenSlug || '').trim()
       : ''
-  )
-  const menuContext = computed(() =>
-    normalizeMenuRouteContext(toValue(options.menuContext))
   )
   const sproochliLanguage = computed(() =>
     normalizeSproochliLanguage(toValue(options.sproochliLanguage))
@@ -123,42 +109,27 @@ export function useMenu(
       `scope=${routeScope.value.kind}`,
       `kitchen=${keyPart(kitchenSlug.value)}`,
       `id=${keyPart(id.value)}`,
-      `context=${menuContext.value}`,
-      `offering=${keyPart(offeringId.value)}`,
       `sproochli=${sproochliLanguage.value}`,
     ].join('|')
   )
-  const indexPath = computed(() =>
-    menuRouteIndexPath(
-      routeScope.value,
-      menuContext.value === 'collection' || menuContext.value === 'delivery'
-        ? menuContext.value
-        : 'generic'
-    )
-  )
+  const indexPath = computed(() => menuRouteIndexPath(routeScope.value))
   const menuPath = computed(() =>
     menuRoutePath({
       scope: routeScope.value,
       menuId: id.value,
-      context: menuContext.value,
-      offeringId: offeringId.value,
     })
   )
   const qrPath = computed(() =>
     menuRouteQrPath({
       scope: routeScope.value,
       menuId: id.value,
-      context: menuContext.value,
-      offeringId: offeringId.value,
     })
   )
   const endpoint = computed(() => {
     if (!id.value) return ''
 
     const query = new URLSearchParams()
-    if (offeringId.value) query.set('offering', offeringId.value)
     if (kitchenSlug.value) query.set('kitchenSlug', kitchenSlug.value)
-    if (menuContext.value !== 'generic') query.set('context', menuContext.value)
     if (sproochliLanguage.value) {
       query.set('sproochli', sproochliLanguage.value)
     }
@@ -234,10 +205,8 @@ export function useMenu(
 
   return {
     id,
-    offeringId,
     routeScope,
     kitchenSlug,
-    menuContext,
     sproochliLanguage,
     indexPath,
     menuPath,

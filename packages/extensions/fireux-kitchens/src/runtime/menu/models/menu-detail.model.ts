@@ -2,7 +2,6 @@ import type { ItemChoiceGroup } from '../../kitchen/models/item.model'
 import type { PublicKitchenPromotion } from '../../kitchen/records/menus/promotions/promotion'
 import type { MenuDocument, MenuStatus } from './menu.model'
 import type { WorkspaceTheme } from 'fireux-core/types/theme'
-import type { KitchenPublicOffering } from '../../kitchen/utils/public-offerings'
 import type { CurrencyDisplayFormat } from '../../models/shared/currency-display.model.ts'
 import type {
   SproochliDefaultLanguage,
@@ -10,7 +9,6 @@ import type {
 } from 'fireux-sproochli/runtime/sproochli'
 import type { MenuBrowseSurfaceCopy } from '../utils/catalogue/surface-copy'
 import type { PlaceImageShade } from 'fireux-places/runtime/place/utils/place-spine'
-import type { MenuOfferingProfile } from './menu-ordering.model'
 
 export type MenuManifestPriceOption = {
   id: string
@@ -73,7 +71,6 @@ export type MenuManifestContent = {
   sections: MenuManifestSection[]
 }
 
-export type MenuManifestBehaviour = MenuOfferingProfile
 
 export type MenuKitchenPresentation = {
   currencyCode?: string
@@ -115,7 +112,6 @@ export type MenuManifestSproochli = {
 
 export type MenuManifest = {
   content: MenuManifestContent
-  behaviour: MenuManifestBehaviour
   presentation: MenuManifestPresentation
   source: MenuManifestSource
   sproochli?: MenuManifestSproochli
@@ -125,7 +121,6 @@ export type MenuDocumentFileKind = 'photo' | 'pdf' | 'document'
 
 export type MenuDocumentPayload = MenuKitchenPresentation & {
   audience?: 'private_link' | 'protected_group'
-  offerings?: KitchenPublicOffering[]
   id: string
   name: string
   description: string

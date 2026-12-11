@@ -1,19 +1,15 @@
 import { setResponseStatus, useRequestURL, useSeoMeta } from '#imports'
 import { computed, ref } from 'vue'
-import { useMenu, type MenuLoadFailure } from './useMenu'
-import type { MenuRouteContext } from '../models/menu-context.model.ts'
+import { useMenu } from './useMenu'
 import type { MenuRouteScope } from '../utils/navigation/route'
-import { menuManifestSupportsContext } from '../utils/navigation/context'
 
 export type MenuQrPageInput = {
   menuId: string
-  menuContext?: MenuRouteContext
   menuRouteScope: MenuRouteScope
 }
 export function useMenuQrPage(props: MenuQrPageInput) {
   const requestUrl = useRequestURL()
   const menuId = computed(() => String(props.menuId || '').trim())
-  const menuContext = computed(() => props.menuContext ?? 'generic')
   const menuRouteScope = computed(() => props.menuRouteScope)
   const {
     kitchenSlug,
@@ -27,7 +23,6 @@ export function useMenuQrPage(props: MenuQrPageInput) {
     ready,
   } = useMenu(menuId, {
     routeScope: menuRouteScope,
-    menuContext,
   })
   const menuIndexPath = computed(() => indexPath.value || '/menus')
   const menuUrl = computed(() =>
@@ -53,29 +48,8 @@ export function useMenuQrPage(props: MenuQrPageInput) {
         ''
     ).trim()
   )
-  const contextAvailable = computed(() => {
-    if (renderKind.value === 'document') return menuContext.value === 'generic'
-    if (renderKind.value !== 'structured') return false
-
-    return menuManifestSupportsContext(
-      manifestMenu.value?.behaviour,
-      menuContext.value
-    )
-  })
-  const qrFailure = computed<MenuLoadFailure | null>(() => {
-    if (failure.value || pending.value) return failure.value
-    if (contextAvailable.value) return null
-
-    return {
-      statusCode: 404,
-      title: 'Menu not found',
-      description:
-        'This menu is not available for the requested entry context.',
-    }
-  })
-  const hasMenu = computed(
-    () => renderKind.value !== 'unavailable' && !qrFailure.value
-  )
+  const qrFailure = failure
+  const hasMenu = computed(() => renderKind.value !== 'unavailable')
 
   const qrError = ref(false)
   function applyResponseStatus() {
@@ -111,7 +85,6 @@ export function useMenuQrPage(props: MenuQrPageInput) {
     headingId,
     hasMenu,
     menuId,
-    menuContext,
     menuRouteScope,
     renderKind,
     menuPath,

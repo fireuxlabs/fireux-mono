@@ -98,9 +98,3 @@ test('Large snapshots expose explicit truncation counts', () => {
   assert.equal(result.omittedOfferings, 3)
   assert.equal(result.offerings[0].omittedMenuIds, 2)
 })
-
-test('retired root arrays do not restore Offering diagnostics', () => {
-  const result = identityOperatingSourcesDebug({ services: [{ id: 'retired' }] }, [], [])
-  assert.deepEqual(result.offerings, [])
-  assert.equal(result.omittedOfferings, 0)
-})

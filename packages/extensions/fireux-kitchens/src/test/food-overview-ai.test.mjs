@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { loadOfferingSource } from './offering-test-helpers.mjs'
-const { kitchenAIInstruction } = loadOfferingSource(
+import { loadRuntimeSource } from './helpers/load-runtime-source.mjs'
+const { kitchenAIInstruction } = loadRuntimeSource(
   'kitchen/server/ai/role',
   'kitchenAIInstruction',
   {
@@ -18,7 +18,7 @@ function harness({
 } = {}) {
   const authorized = [],
     generated = []
-  const { answerFoodOverview } = loadOfferingSource(
+  const { answerFoodOverview } = loadRuntimeSource(
     'kitchen/server/food/answer',
     'answerFoodOverview',
     {
@@ -121,7 +121,7 @@ test('an AI reply for the previous Kitchen cannot replace the current overview',
   const response = deferred(),
     dispatched = deferred()
   const scope = effectScope()
-  const { useFoodOverviewAI } = loadOfferingSource(
+  const { useFoodOverviewAI } = loadRuntimeSource(
     'kitchen/composables/workspace/menu/ai-request',
     'useFoodOverviewAI',
     {

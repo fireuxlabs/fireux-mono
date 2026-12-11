@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { computed, ref, shallowRef, toValue, watch, onScopeDispose } from 'vue'
-import { loadOfferingSource as load } from './offering-test-helpers.mjs'
+import { loadRuntimeSource as load } from './helpers/load-runtime-source.mjs'
 
 /** Native AsyncData boundary: cancellation, enabled, watched refresh, and disposal. */
 export function menuFilePreviewDependencies(dependencies, acquisitions = []) {

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { loadOfferingSource } from './offering-test-helpers.mjs'
-const { foodItemSummary, foodMenuSummary, foodPromotionSummary } = loadOfferingSource(
+import { loadRuntimeSource } from './helpers/load-runtime-source.mjs'
+const { foodItemSummary, foodMenuSummary, foodPromotionSummary } = loadRuntimeSource(
   'kitchen/utils/food-catalogue-summary', 'foodItemSummary,foodMenuSummary,foodPromotionSummary'
 )
 test('items flag missing names and prices, allowing explicit zero but requiring a normal price even with variants', () => {

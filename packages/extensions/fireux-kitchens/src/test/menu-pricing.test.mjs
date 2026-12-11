@@ -16,15 +16,6 @@ const pricing = load(
   '../runtime/kitchen/utils/promotions/pricing.ts',
   'normalizeKitchenPromotion,promotionDay,promotionDays,promotionPricedItem,promotionPricedSections'
 )
-const hours = load(
-  '../../../fireux-places/src/runtime/place/utils/opening-hours-status.ts',
-  'readOpeningHoursStatus'
-)
-const { serviceSections } = load(
-  '../runtime/menu/utils/ordering/sections.ts',
-  'serviceSections',
-  { ...pricing, ...hours }
-)
 const rule = () => ({
   name: 'Sunday pizzas',
   status: 'active',
@@ -51,35 +42,6 @@ const item = () => ({
 })
 const section = () => ({ id: 'pizza', label: 'Pizza', items: [item()] })
 const sunday = new Date('2026-10-18T10:00:00Z')
-function source(
-  menuId,
-  offeringDays = ['friday', 'saturday', 'sunday', 'monday'],
-  promotion = publicRule()
-) {
-  return {
-    manifest: {
-      content: {
-        id: menuId,
-        name: menuId,
-        sections: [section()],
-        ...(promotion ? { promotions: promotion } : {}),
-      },
-      source: { menuId, kitchenId: 'k' },
-      presentation: { currencyCode: 'CHF' },
-    },
-    offerings: [
-      {
-        id: menuId,
-        name: menuId,
-        paused: false,
-        hours: {
-          timezone: 'Europe/Zurich',
-          windows: [{ days: offeringDays, open: '16:00', close: '23:00' }],
-        },
-      },
-    ],
-  }
-}
 test('promotion normalizes detached dish prices and rejects malformed entries', () => {
   const storedRule = () => ({ ...rule(), dishes: [{ item_id: 'margherita', price: 11 }] })
   const input = storedRule(),
@@ -187,56 +149,6 @@ test('Sunday daylight-saving transition retains venue-local pricing', () => {
       11
     )
 })
-test('next Sunday serving shows Sunday price; next Monday serving shows normal price', () => {
-  const nextSunday = serviceSections(
-    [source('Sunday', ['sunday'])],
-    new Date('2026-10-17T20:00:00Z')
-  )
-  assert.equal(nextSunday[0].items[0].item.price, 11)
-  const nextMonday = serviceSections(
-    [source('Monday', ['monday'])],
-    new Date('2026-10-18T21:30:00Z')
-  )
-  assert.equal(nextMonday[0].items[0].item.price, 13)
-})
-test('current service beats a future promotion; active promotion beats current normal offer', () => {
-  const friday = new Date('2026-10-16T16:00:00Z')
-  const normal = source('normal', ['friday', 'sunday'], null),
-    special = source('special', ['sunday'])
-  assert.equal(
-    serviceSections([special, normal], friday)[0].items[0].item.price,
-    13
-  )
-  for (const sources of [
-    [normal, special],
-    [special, normal],
-  ]) {
-    const rows = serviceSections(sources, new Date('2026-10-18T16:00:00Z'))[0]
-      .items
-    assert.equal(rows.length, 1)
-    assert.equal(rows[0].item.price, 11)
-    assert.equal(rows[0].alternatives[0].item.price, 13)
-    assert.deepEqual(
-      rows[0].offerings.map((row) => row.id),
-      ['special']
-    )
-  }
-})
-test('conflicting normal offers survive deduplication and are stable under source reorder', () => {
-  const a = source('a', ['sunday'], null),
-    b = source('b', ['sunday'], null)
-  b.manifest.content.sections[0].items[0].price = 16
-  for (const sources of [
-    [a, b],
-    [b, a],
-  ]) {
-    const rows = serviceSections(sources, sunday)[0].items
-    assert.equal(rows.length, 1)
-    assert.equal(rows[0].item.price, 13)
-    assert.equal(rows[0].alternatives[0].item.price, 16)
-  }
-})
-
 test('each promotional dish keeps its own decimal price without changing catalogue terms', () => {
   const dishes = [
     { ...item(), itemId: 'margherita' },
@@ -313,30 +225,5 @@ test('meal deals keep set prices and filter by the venue-local serving day', () 
       new Date('2026-10-19T10:00:00Z')
     ).length,
     0
-  )
-  const a = source('food')
-  a.manifest.content.sections = [
-    { id: 'deals', label: 'Deals', items: [bundle] },
-  ]
-  const b = source('other')
-  b.manifest.content.sections = structuredClone(a.manifest.content.sections)
-  const rows = serviceSections([a, b], sunday)
-  assert.equal(rows[0].items.length, 1)
-  assert.equal(rows[0].items[0].item.price, 15)
-  assert.equal(rows[0].items[0].item.mealDeal.groups[0].dishes[1].supplement, 3)
-})
-
-test('next-day collection uses the next local collection day while ordinary service prices stay unchanged', () => {
-  const picnic = source('picnic')
-  picnic.offerings[0].collection_timing = 'next_day'
-  const saturday = new Date('2026-10-17T20:00:00Z')
-  assert.equal(serviceSections([picnic], saturday)[0].items[0].item.price, 11)
-  const ordinary = source('ordinary')
-  assert.equal(serviceSections([ordinary], saturday)[0].items[0].item.price, 13)
-  assert.equal(ordinary.manifest.content.sections[0].items[0].price, 13)
-  const sundayNight = new Date('2026-10-18T20:00:00Z')
-  assert.equal(
-    serviceSections([picnic], sundayNight)[0].items[0].item.price,
-    13
   )
 })

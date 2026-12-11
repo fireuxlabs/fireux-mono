@@ -31,7 +31,6 @@ export function useMenuCardPresentation(
     if (shade === 'dark') return 'fx-avatar-shade--dark'
     return ''
   })
-  const menuOfferings = computed(() => source.value.offering_options ?? [])
   const effectiveRouteScope = computed(() => {
     const scope = toValue(routeScope)
     return scope.kind === 'root' && source.value.source?.kitchen_slug
@@ -51,7 +50,6 @@ export function useMenuCardPresentation(
     browseTo,
     kitchenImageUrl,
     kitchenName,
-    menuOfferings,
     menuDescription,
     menuName,
   }

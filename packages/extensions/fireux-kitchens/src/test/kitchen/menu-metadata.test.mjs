@@ -112,7 +112,6 @@ function harness(tier = 'pro') {
     serverKitchenMenusTarget: (k) => `kitchens/${k}/menus`,
     serverKitchenMenuSectionsTarget: (k, m) =>
       `kitchens/${k}/menus/${m}/sections`,
-    serverKitchenOfferingsTarget: (k) => `kitchens/${k}/offerings`,
     menuNameAndSlug: (_, name) => {
       if (typeof name !== 'string' || !name.trim())
         throw createError({ statusCode: 400 })
@@ -193,11 +192,6 @@ function harness(tier = 'pro') {
       '../../runtime/menu/server/records/update.ts',
       deps,
       '({updateKitchenMenu,renameKitchenMenu})'
-    ),
-    ...load(
-      '../../runtime/menu/server/records/delete.ts',
-      deps,
-      '({deleteKitchenMenu})'
     ),
   }
   return {
@@ -280,33 +274,30 @@ test('Free may edit operational metadata but only Pro may rename; strict field g
   assert.equal(conflict.records.get('kitchens/k/menus/m').slug, 'food')
   assert.equal(conflict.records.get('kitchens/k/menus/m').name, 'Dinner')
 })
-test('Metadata/Delete recheck revoked or replaced membership before writing', async () => {
-  for (const operation of ['update', 'delete'])
-    for (const change of [
-      (h) => h.records.delete('apps/app/users/u'),
-      (h) =>
-        (h.records.get('apps/app/users/u').created.at = {
-          seconds: 2,
-          nanoseconds: 0,
-        }),
-      (h) => (h.records.get('kitchen_access/u').apps.app.ids = []),
-    ]) {
-      const h = harness()
-      h.before(() => change(h))
-      await assert.rejects(
-        operation === 'update'
-          ? h.updateKitchenMenu(
-              {},
-              { kitchenId: 'k', menuId: 'm', changes: { description: 'New' } }
-            )
-          : h.deleteKitchenMenu({}, { kitchenId: 'k', menuId: 'm' })
+test('Metadata commands recheck revoked or replaced membership before writing', async () => {
+  for (const change of [
+    (h) => h.records.delete('apps/app/users/u'),
+    (h) =>
+      (h.records.get('apps/app/users/u').created.at = {
+        seconds: 2,
+        nanoseconds: 0,
+      }),
+    (h) => (h.records.get('kitchen_access/u').apps.app.ids = []),
+  ]) {
+    const h = harness()
+    h.before(() => change(h))
+    await assert.rejects(
+      h.updateKitchenMenu(
+        {},
+        { kitchenId: 'k', menuId: 'm', changes: { description: 'New' } }
       )
-      assert.equal(h.records.get('menus/stable').status, 'published')
-      assert.equal(h.records.has('kitchens/k/menus/m'), true)
-    }
+    )
+    assert.equal(h.records.get('menus/stable').status, 'published')
+    assert.equal(h.records.has('kitchens/k/menus/m'), true)
+  }
 })
 
-test('Archive preserves content and services; restore returns to draft without publishing', async () => {
+test('Archive preserves other records; restore returns to draft without publishing', async () => {
   const h = harness('free')
   h.records.set('kitchens/k/offerings/lunch', {
     name: 'Lunch',
@@ -328,42 +319,6 @@ test('Archive preserves content and services; restore returns to draft without p
     'restore'
   )
   assert.equal(h.records.get('kitchens/k/menus/m').status, 'draft')
-})
-
-for (const blocker of ['published', 'section', 'document', 'service', 'daily'])
-  test(`permanent Menu deletion rejects ${blocker}`, async () => {
-    const h = harness()
-    const menu = h.records.get('kitchens/k/menus/m')
-    menu.status = 'archived'
-    h.records.delete('kitchens/k/menus/m/sections/s')
-    if (blocker === 'published') menu.status = 'published'
-    if (blocker === 'section')
-      h.records.set('kitchens/k/menus/m/sections/old', { status: 'archived' })
-    if (blocker === 'document') menu.doc = { storage_path: 'owned/file.pdf' }
-    if (blocker === 'service')
-      h.records.set('kitchens/k/offerings/lunch', {
-        enabled: false,
-        menu_ids: ['m'],
-      })
-    if (blocker === 'daily') menu.schedule = 'daily'
-    const before = structuredClone(h.records)
-    await assert.rejects(
-      h.deleteKitchenMenu({}, { kitchenId: 'k', menuId: 'm' }),
-      { statusCode: 409 }
-    )
-    assert.deepEqual(h.records, before)
-  })
-
-test('permanent deletion removes only an empty unreferenced Menu', async () => {
-  const h = harness()
-  h.records.get('kitchens/k/menus/m').status = 'draft'
-  h.records.delete('kitchens/k/menus/m/sections/s')
-  const before = structuredClone(h.records)
-  await h.deleteKitchenMenu({}, { kitchenId: 'k', menuId: 'm' })
-  assert.equal(h.records.has('kitchens/k/menus/m'), false)
-  for (const [path, record] of before)
-    if (path !== 'kitchens/k/menus/m')
-      assert.deepEqual(h.records.get(path), record)
 })
 
 test('archive rechecks current authority and leaves Daily specials separate', async () => {

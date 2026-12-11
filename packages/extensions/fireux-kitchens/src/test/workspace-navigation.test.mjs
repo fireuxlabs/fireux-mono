@@ -234,30 +234,6 @@ test('every Kitchen sidebar group has one working index and operational screens 
   )
 })
 
-test('Orders retains its board and Services belongs to Menus', () => {
-  const index = navigation(join(root, 'orders/index.vue'))
-  assert.deepEqual(
-    index.children.map((item) => item.label),
-    ['Order board']
-  )
-  const offerings = navigation(join(root, 'menu/services/index.vue'))
-  assert.equal(offerings.label, 'Services')
-  assert.equal(offerings.key, 'workspace-kitchen-services')
-  assert.equal(offerings.hidden, true)
-  assert.equal(offerings.group, 'Menus')
-  assert.ok(!index.children.some((item) => item.to.includes('/services')))
-  assert.equal(existsSync(join(root, 'orders/channels/index.vue')), false)
-  for (const old of [
-    'orders/all.vue',
-    'orders/queue.vue',
-    'orders/pass.vue',
-    'orders/pre-orders.vue',
-    'orders/tables/index.vue',
-    'orders/tables/edit.vue',
-  ])
-    assert.equal(existsSync(join(root, old)), false, old)
-})
-
 test('Preparations, Recipes and Ingredients are production children outside the Menus group', () => {
   const prep = navigation(join(root, 'prep/index.vue'))
   for (const [label, path] of [
@@ -550,18 +526,6 @@ test('shared Workspace navigation preserves the agreed Kitchen group order', () 
       'Settings',
     ]
   )
-})
-
-test('Menus creation and service configuration have no redundant child pages', () => {
-  for (const file of [
-    'items/create.vue',
-    'menus/create.vue',
-    'services/[offering].vue',
-  ])
-    assert.equal(existsSync(join(root, 'menu', file)), false, file)
-  assert.ok(existsSync(join(root, 'menu/items/[itemId].vue')))
-  assert.ok(existsSync(join(root, 'menu/[menuSlug]/index.vue')))
-  assert.equal(existsSync(join(root, 'food/drinks')), false)
 })
 
 test('group child surfaces retain every entrance and compose summaries inside the standard card', () => {

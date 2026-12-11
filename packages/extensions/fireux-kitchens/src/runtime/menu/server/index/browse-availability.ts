@@ -6,7 +6,7 @@ import type { getRuntimeFirestore } from 'fireux-core/runtime/server/utils/getRu
 import { dailyMenuSelection, menuLocalDate } from '../../utils/calendar/daily'
 import type { KitchenDirectoryEntry } from '../../../kitchen/types/public'
 
-/** Public directory eligibility matches the Menu directory, independent of services. */
+/** Public directory eligibility matches the Menu directory. */
 export async function readPublishedPublicMenuSummary(
   db: ReturnType<typeof getRuntimeFirestore>,
   kitchenId: string,

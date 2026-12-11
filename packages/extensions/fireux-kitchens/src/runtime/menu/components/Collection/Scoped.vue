@@ -54,15 +54,7 @@
                 :description="menu.description || undefined"
                 icon="i-lucide-book-open"
                 variant="outline"
-              >
-                <template #footer>
-                  <PublicKitchenOfferingsTimes
-                    v-if="menu.offerings?.length"
-                    :offerings="menu.offerings"
-                    compact
-                  />
-                </template>
-              </UPageCard>
+              />
             </template>
             <template v-else>
               <MenuCardsPreview

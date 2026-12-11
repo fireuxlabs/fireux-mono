@@ -7,7 +7,6 @@ export default defineNuxtConfig({
   components: [
     { path: entityPath('Kitchen/components'), prefix: 'Kitchen' },
     { path: entityPath('Kitchen/records/Item/components'), prefix: 'KitchenItem' },
-    { path: entityPath('Kitchen/records/Service/components'), prefix: 'KitchenService' },
     { path: entityPath('Menu/components'), prefix: 'KitchenMenu' },
   ],
   imports: {

@@ -17,8 +17,6 @@ const navigation = [
     defaultOpen: true,
     children: [{ label: 'Items', icon: 'i-lucide-list', to: '/workspace/menus/items' }],
   },
-  { label: 'Services', icon: 'i-lucide-store', to: '/workspace/services' },
-  { label: 'Orders', icon: 'i-lucide-receipt', to: '/workspace/orders' },
   { label: 'Bookings', icon: 'i-lucide-calendar-days', to: '/workspace/bookings' },
   { label: 'Prep & Production', icon: 'i-lucide-chef-hat', to: '/workspace/prep-and-production' },
   { label: 'Stock & Purchasing', icon: 'i-lucide-package', to: '/workspace/stock-and-purchasing' },

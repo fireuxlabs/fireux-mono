@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { computed, ref, reactive, watch, toValue, effectScope } from 'vue'
 import { useCommandScope } from '../../../../core/fireux-core/src/runtime/composables/fireux/commands/useCommandScope.ts'
-import { loadOfferingSource } from './offering-test-helpers.mjs'
+import { loadRuntimeSource } from './helpers/load-runtime-source.mjs'
 
 const deferred = () => {
   let resolve
@@ -62,13 +62,13 @@ function harness(options = {}) {
   }
   Object.assign(
     deps,
-    loadOfferingSource(
+    loadRuntimeSource(
       'menu/composables/useMenuEditorScope',
       'useMenuEditorScope',
       deps
     )
   )
-  const { useMenuSourceUpload } = loadOfferingSource(
+  const { useMenuSourceUpload } = loadRuntimeSource(
     'kitchen/composables/workspace/menu/menus/useMenuSourceUpload',
     'useMenuSourceUpload',
     deps
@@ -106,7 +106,7 @@ test('a source-only import reuses passed context without requiring a Menu record
     activeKitchenAppId: ref('app'),
     canWrite: ref(true),
   }
-  const { useMenuSourceProcess } = loadOfferingSource(
+  const { useMenuSourceProcess } = loadRuntimeSource(
     'kitchen/composables/menu/useMenuSourceProcess',
     'useMenuSourceProcess',
     {

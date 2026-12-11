@@ -1,20 +1,17 @@
 <template>
   <MenuDetail
-    v-if="projection === 'browse'"
     :menu-id="menuTarget.menuId"
     :menu-route-scope="menuRouteScope"
     page-canvas
     propagate-response-status
   />
 
-  <MenuJson v-else :endpoint="endpoint" :query="query" />
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useFireUXConfig } from 'fireux-core/runtime/app/composables/config/FireUXConfig'
 import {
-  menuRouteProjection,
   parseMenuRouteTarget,
   rootMenuRouteScope,
   tenantMenuRouteScope,
@@ -33,20 +30,4 @@ const menuRouteScope = computed(
     (fireux.isTenant ? tenantMenuRouteScope() : rootMenuRouteScope())
 )
 const menuTarget = computed(() => parseMenuRouteTarget(props.routeMenuId))
-const projection = computed(() => menuRouteProjection(menuTarget.value.context))
-const endpoint = computed(
-  () => `/api/menus/${encodeURIComponent(menuTarget.value.menuId)}`
-)
-const query = computed(() => {
-  const value = {
-    ...(menuRouteScope.value.kind === 'directory'
-      ? { kitchenSlug: menuRouteScope.value.kitchenSlug }
-      : {}),
-    ...(projection.value === 'diagnostic'
-      ? { context: menuTarget.value.context }
-      : {}),
-  }
-
-  return Object.keys(value).length ? value : undefined
-})
 </script>

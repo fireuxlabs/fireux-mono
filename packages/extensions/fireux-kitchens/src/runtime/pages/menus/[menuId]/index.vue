@@ -15,12 +15,11 @@ import {
 } from '../../../menu/utils/navigation/route'
 
 definePageMeta({
-  layout: false,
+  layout: 'menu',
   title: 'Menu',
   description: 'View Menu details.',
   middleware: [
     'menu-tenant-route',
-    'menu-projection-layout',
     'kitchen-embedding',
   ],
   menuProjection: true,

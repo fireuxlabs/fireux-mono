@@ -1,5 +1,4 @@
 import { promotionPricedSections } from '../../kitchen/utils/promotions/pricing'
-import { useKitchenOfferingNow } from '../../kitchen/composables/services/useKitchenOfferingNow'
 import { computed, ref, watch } from 'vue'
 import { useRoute } from '#imports'
 import type { CurrencyDisplayFormat } from '../../models/shared/currency-display.model.ts'
@@ -16,7 +15,6 @@ import {
   menuCanonicalPath,
   type MenuRouteScope,
 } from '../utils/navigation/route'
-import { guestMenuSurfaceOptions } from '../utils/navigation/context'
 
 export function useMenuDetail(props: {
   menuId: string
@@ -33,7 +31,6 @@ export function useMenuDetail(props: {
   )
   const {
     pending,
-    offeringId,
     indexPath: menuIndexPath,
     menuPath,
     renderKind,
@@ -51,7 +48,6 @@ export function useMenuDetail(props: {
   )
 
   const hasMenu = computed(() => renderKind.value !== 'unavailable')
-  const { now: pricingNow } = useKitchenOfferingNow()
   const activeDetailMenu = computed(() => {
     const manifest = detailMenu.value
     return manifest
@@ -62,7 +58,7 @@ export function useMenuDetail(props: {
             sections: promotionPricedSections(
               manifest.content.sections,
               manifest.content.promotions,
-              pricingNow.value
+              new Date()
             ),
           },
         }
@@ -148,33 +144,6 @@ export function useMenuDetail(props: {
       ready_languages: sproochli.value?.readyLanguages ?? null,
     },
   }))
-  const preserveSproochliQuery = (to: string) => {
-    const language = sproochli.value?.language
-    if (!language) return to
-
-    const [pathAndQuery = '', hash = ''] = String(to || '').split('#', 2)
-    const [path, query = ''] = pathAndQuery.split('?', 2)
-    const params = new URLSearchParams(query)
-    params.set('sproochli', language)
-    const nextQuery = params.toString()
-
-    return `${path}${nextQuery ? `?${nextQuery}` : ''}${hash ? `#${hash}` : ''}`
-  }
-  const browseSurfaceOptions = computed(() =>
-    guestMenuSurfaceOptions({
-      behaviour: detailMenu.value?.behaviour,
-      menuId: detailMenu.value?.source.menuId || menuId.value,
-      menuSlug: menuId.value,
-      routeScope: menuRouteScope.value,
-      activeContext: 'generic',
-      activeOfferingId: offeringId.value,
-    })
-      .filter((option) => option.value !== 'generic')
-      .map((option) => ({
-        ...option,
-        to: preserveSproochliQuery(option.to),
-      }))
-  )
   const documentUrl = computed(() => documentMenu.value?.file?.url || '')
   const { className: themeClassName, styleVars: themeStyleVars } =
     useMenuThemeSurface({
@@ -226,7 +195,6 @@ export function useMenuDetail(props: {
     menuLanguage,
     menuDirection,
     menuDebug,
-    browseSurfaceOptions,
     documentUrl,
     themeClassName,
     themeStyleVars,

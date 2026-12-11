@@ -1,6 +1,5 @@
 import type { LiveProjectionSources } from 'fireux-core/runtime/server/utils/live-projection-sources'
 import { readKitchenPresentation } from '../../../kitchen/utils/kitchen-presentation'
-import { readKitchenOfferings } from '../../../kitchen/server/offerings/read'
 import { createError } from 'h3'
 import { getRuntimeFirestore } from 'fireux-core/runtime/server/utils/getRuntimeFirestore'
 import { readRecordString } from 'fireux-core/runtime/server/utils/records/read'
@@ -57,20 +56,7 @@ export const scopedTarget = async (
     sources
   )
 
-  const offerings = browseOnly
-    ? []
-    : await readKitchenOfferings(
-        getRuntimeFirestore(),
-        input.kitchenId,
-        { kitchen: input.rootKitchenData, place: placeData },
-        sources
-      )
   return {
-    orderingSource: {
-      kitchen: input.rootKitchenData,
-      place: placeData,
-      offerings,
-    },
     kind,
     routeMenuId: menuId,
     sourceMenuId,
@@ -81,7 +67,6 @@ export const scopedTarget = async (
     kitchenData: input.rootKitchenData,
     menuData,
     scope: {
-      kitchen_offerings: offerings,
       kitchenTimezone: String(placeData.timezone || ''),
       kitchenId: input.kitchenId,
       ...(kitchenPlaceId ? { kitchenPlaceId } : {}),

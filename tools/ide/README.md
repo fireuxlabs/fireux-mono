@@ -160,13 +160,16 @@ updates dev/stop tasks, browser/server debug entries, the root workspace and
 focused workspace files. Run `pnpm ide:check` to detect drift without writing;
 CI checks this. Do not edit generated tasks or launch entries by hand.
 
-Choose `Debug: <app> (<port>)` in Run and Debug. The Node debug terminal starts
-the App's dev command; its Nitro-ready output starts the matching Chrome debug
-session with the App root for source mapping. Google Chrome is required for
-this configuration. Browser entries can also be selected to debug an already
-running App. Check that the configured port is free before starting a new
-server; the IDE does not kill an occupied port or validate another process's
-ownership. Existing dev tasks remain available for ordinary terminal use.
+Use **Firefox Developer Edition** for development, application inspection,
+and browser verification. Open the App through FireUX Launcher, or start its
+existing IDE dev task and open the local URL in Firefox Developer Edition.
+Use Firefox Developer Tools for browser debugging. Chrome is reserved for
+ChatGPT. Safari is reserved for accountancy and personal logins.
+
+The generated `Debug: <app> (<port>)` and browser debug entries still launch
+Chrome. Use the dev tasks and Firefox workflow above. Check that the configured
+port is free before starting a new server. The IDE leaves any existing process
+on that port running.
 
 The local toolbar is linked to this source directory on the current machine.
 Reload the VS Code window to load its changes. Other installations need an

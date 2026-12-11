@@ -31,7 +31,6 @@
       </template>
     </FireCollectionHeader>
 
-    <MenuCollectionPicks v-model="selectedPicks" />
 
     <UAlert
       v-if="isLoading"
@@ -147,15 +146,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useDiagnosticsCollectionJson } from 'fireux-core/runtime/composables/diagnostics/useDiagnosticsCollectionJson'
 import { useCollectionSearch } from 'fireux-core/runtime/composables/shared/useCollectionSearch'
 import type { MenuDirectoryController } from '../../composables/useMenuDirectory'
 import type { MenuDirectoryEntry } from '../../models/menu-directory.response.ts'
-import {
-  menuMatchesCollectionPicks,
-  type MenuCollectionPick,
-} from '../../utils/catalogue/picks'
 import { rootMenuRouteScope } from '../../utils/navigation/route'
 
 const props = withDefaults(
@@ -190,12 +185,6 @@ const isLoading = computed(
 const isSettled = computed(
   () => outcome.value.kind === 'list' || outcome.value.kind === 'empty'
 )
-const selectedPicks = ref<MenuCollectionPick[]>([])
-const pickedCollection = computed<MenuDirectoryEntry[]>(() =>
-  collection.value.filter((menu: MenuDirectoryEntry) =>
-    menuMatchesCollectionPicks(menu, selectedPicks.value)
-  )
-)
 const { devJsonData, loadDevJson, unloadDevJson } =
   useDiagnosticsCollectionJson(collection)
 const totalCount = computed(() => collection.value.length)
@@ -205,7 +194,7 @@ const showSearchInput = computed(
 
 const { query, variant, toggleVariant, visibleItems, visibleCount } =
   useCollectionSearch({
-    items: pickedCollection,
+    items: collection,
     makeCard: (menu) => ({
       id: menu.id,
       name: menu.name,
@@ -228,7 +217,7 @@ const nextVariantLabel = computed(() => {
   return 'preview'
 })
 const hasActiveFilters = computed(() =>
-  Boolean(query.value.trim() || selectedPicks.value.length)
+  Boolean(query.value.trim())
 )
 
 const countLabel = computed(() =>
@@ -240,27 +229,17 @@ const loadMore = async () => {
   await props.index.loadMore()
 }
 
-const guestSurfaces = (contexts: MenuDirectoryEntry['contexts'] = []) => [
-  'browse',
-  ...contexts,
-]
-const devObjects = computed(() => ({
-  menus: devJsonData.value.map((menu, index) => ({
-    ...menu,
-    guest_surfaces: guestSurfaces(collection.value[index]?.contexts),
-  })),
-}))
+const devObjects = computed(() => ({ menus: devJsonData.value }))
 const devDerived = computed(() => ({
   family: 'Root Simple Collection Manager',
   source: {
     collectionGroup: 'menus',
     canonicalPath: 'kitchens/{kitchenId}/menus/{menuId}',
     relatedRecords:
-      'One bounded server batch per page resolves current Kitchen identity, effective service hours, and Menu guest-ordering contexts. Detail resolves content and theme.',
+      'One bounded server batch per page resolves current Kitchen identity and published Menus. Detail resolves content and theme.',
   },
   controls: {
     query: query.value,
-    picks: selectedPicks.value,
     variant: variant.value,
     showSearchInput: showSearchInput.value,
     hasMore: props.index.hasMore.value,
@@ -271,8 +250,6 @@ const devDerived = computed(() => ({
   },
   cards: visibleItems.value.map((menu) => ({
     id: menu.id,
-    guestSurfaces: guestSurfaces(menu.contexts),
-    contexts: menu.contexts,
     title: menu.name,
     subtitle: menu.source?.kitchen_name,
     description: menu.description,

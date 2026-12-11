@@ -1,5 +1,4 @@
 import type { LiveProjectionSources } from 'fireux-core/runtime/server/utils/live-projection-sources'
-import type { MenuRouteContext } from '../../models/menu-context.model.ts'
 import type { ScopedTargetKind } from '../ownership/target-types'
 import type { PlaceImageShade } from 'fireux-places/runtime/place/utils/place-spine'
 import type { CurrencyDisplayFormat } from '../../../models/shared/currency-display.model.ts'
@@ -37,12 +36,8 @@ export type MenuPayloadScope = {
   currencyFormat?: CurrencyDisplayFormat
   showCurrency?: boolean
   showItemImages?: boolean
-  kitchenOfferingId?: string
-  menuContext?: MenuRouteContext
   kitchen_theme?: WorkspaceTheme
-  choices?: unknown[]
   sections?: unknown[]
-  kitchen_offerings?: unknown
   sproochli?: SproochliAttachmentConfig
   sproochliLanguage?: SproochliLanguageCode
 }

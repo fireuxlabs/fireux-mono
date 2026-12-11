@@ -98,14 +98,12 @@ scheduled.
 
 ## Services Workspace boundary
 
-Kitchen owns service configuration. The
-[service glossary](../../packages/extensions/fireux-kitchens/docs/menu-service-glossary.md)
-defines Service, Offering, interaction, and serving times.
-Native [Collection setup](../../projects/misebox/misebox-app/README.md#collection-service)
-stores same-Kitchen Menu links and enabled state in the Kitchen-owned
-Offering. It exposes a web entrance for pickup. Timing and individual Order
-details have separate responsibilities. Browsing a published Menu is
-independent of Collection.
+Kitchen owns future Service configuration. Menu defines the offer. Services
+follow Kitchen → Items → Menus and may select Menus for customer entrances
+such as Collection or Delivery. The
+[Service glossary](../../packages/extensions/fireux-kitchens/docs/menu-service-glossary.md)
+records the product language. Browsing a published Menu is independent of
+Services.
 
 ## Verification
 

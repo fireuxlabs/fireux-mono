@@ -41,10 +41,6 @@ export type MenuDirectoryOutcome =
 
 type UseMenuDirectoryOptions = {
   routeScope?: MaybeRefOrGetter<MenuRouteScope>
-  service?: MaybeRefOrGetter<
-    'online' | 'collection' | 'delivery' | 'table' | 'room_service'
-  >
-  offering?: MaybeRefOrGetter<string>
   search?: MaybeRefOrGetter<string>
   pageSize?: number
 }
@@ -103,21 +99,14 @@ export function useMenuDirectory(
       onCleanup(() => clearTimeout(timer))
     }
   )
-  const service = computed(() => toValue(options.service))
   const pageSize = normalizePageSize(options.pageSize)
   const baseEndpoint = computed(() => {
     const query = new URLSearchParams({ limit: String(pageSize) })
     if (kitchenSlug.value) query.set('kitchenSlug', kitchenSlug.value)
-    if (service.value) query.set('service', service.value)
-    const offering = toValue(options.offering)
-    if (offering) query.set('offering', offering)
     if (search.value) query.set('search', search.value)
 
     return `/api/menus?${query.toString()}`
   })
-  // Reactive service changes refresh this owner through baseEndpoint; replacing
-  // its AsyncData key as well races the old live connection during disposal.
-  const initialService = service.value
   const key = computed(() =>
     [
       'menu-collection',
@@ -125,7 +114,6 @@ export function useMenuDirectory(
       `scope=${routeScope.value.kind}`,
       `kitchen=${encodeURIComponent(kitchenSlug.value)}`,
       `limit=${pageSize}`,
-      `service=${initialService || 'browse'}`,
     ].join('|')
   )
   const pageCount = ref(1)

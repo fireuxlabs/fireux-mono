@@ -1,8 +1,3 @@
-import {
-  MenuRouteContexts,
-  type MenuRouteContext,
-} from '../../models/menu-context.model.ts'
-
 export type MenuRouteScope =
   | { kind: 'root' }
   | { kind: 'tenant' }
@@ -10,14 +5,10 @@ export type MenuRouteScope =
 
 export type MenuRouteTarget = {
   menuId: string
-  context: MenuRouteContext
 }
-
-export type MenuRouteProjection = 'browse' | 'diagnostic'
 
 const text = (value: unknown) => String(value ?? '').trim()
 const segment = (value: unknown) => encodeURIComponent(text(value))
-const contextSet = new Set<string>(MenuRouteContexts)
 
 export const rootMenuRouteScope = (): MenuRouteScope => ({ kind: 'root' })
 
@@ -43,39 +34,20 @@ export function menuDocumentFilePath(options: {
   return `/api/menus/${menuId}/file${suffix ? `?${suffix}` : ''}`
 }
 
-export function menuRouteIndexPath(
-  scope: MenuRouteScope,
-  context: 'generic' | 'collection' | 'delivery' = 'generic'
-) {
+export function menuRouteIndexPath(scope: MenuRouteScope) {
   if (scope.kind === 'root' || scope.kind === 'tenant') return '/menus'
 
   const kitchenSlug = segment(scope.kitchenSlug)
-  return kitchenSlug
-    ? `/kitchens/${kitchenSlug}/menu${context === 'generic' ? '' : `.${context}`}`
-    : ''
-}
-
-export const menuContextualMenuId = (
-  menuId: unknown,
-  context: MenuRouteContext = 'generic'
-) => {
-  const id = text(menuId)
-
-  return !id || context === 'generic' ? id : `${id}.${context}`
+  return kitchenSlug ? `/kitchens/${kitchenSlug}/menu` : ''
 }
 
 export function menuRoutePath(options: {
   scope: MenuRouteScope
   menuId: unknown
-  context?: MenuRouteContext
-  offeringId?: string
 }) {
-  const menuId = segment(menuContextualMenuId(options.menuId, options.context))
+  const menuId = segment(options.menuId)
   if (!menuId) return ''
-  const query = options.offeringId
-    ? `?offering=${encodeURIComponent(options.offeringId)}`
-    : ''
-  if (options.scope.kind === 'tenant') return `/${menuId}${query}`
+  if (options.scope.kind === 'tenant') return `/${menuId}`
 
   // Individual Menu destinations are independent of the venue's Menu entrance.
   const indexPath =
@@ -85,14 +57,12 @@ export function menuRoutePath(options: {
         : ''
       : menuRouteIndexPath(options.scope)
 
-  return indexPath ? `${indexPath}/${menuId}${query}` : ''
+  return indexPath ? `${indexPath}/${menuId}` : ''
 }
 
 export function menuCanonicalPath(options: {
   scope: MenuRouteScope
   menuId: unknown
-  context?: MenuRouteContext
-  offeringId?: string
   sourceKitchenSlug?: unknown
   sourceMenuSlug?: unknown
 }) {
@@ -103,63 +73,23 @@ export function menuCanonicalPath(options: {
     return menuRoutePath({
       scope: directoryMenuRouteScope(sourceKitchenSlug),
       menuId: sourceMenuSlug,
-      context: options.context,
-      offeringId: options.offeringId,
     })
   }
 
   return menuRoutePath({
     scope: options.scope,
     menuId: options.menuId,
-    context: options.context,
-    offeringId: options.offeringId,
   })
 }
 
 export function menuRouteQrPath(options: {
   scope: MenuRouteScope
   menuId: unknown
-  context?: MenuRouteContext
-  offeringId?: string
 }) {
-  const menuPath = menuRoutePath({ ...options, offeringId: undefined })
-  const query = options.offeringId
-    ? `?offering=${encodeURIComponent(options.offeringId)}`
-    : ''
-  return menuPath ? `${menuPath}/qr${query}` : ''
-}
-
-export function menuRouteProjection(
-  context: MenuRouteContext
-): MenuRouteProjection {
-  if (context === 'generic') return 'browse'
-  if (
-    context === 'delivery' ||
-    context === 'collection' ||
-    context === 'table' ||
-    context === 'kiosk' ||
-    context === 'pre_order'
-  )
-    return 'browse'
-
-  return 'diagnostic'
+  const menuPath = menuRoutePath(options)
+  return menuPath ? `${menuPath}/qr` : ''
 }
 
 export function parseMenuRouteTarget(value: unknown): MenuRouteTarget {
-  const rawMenuId = text(value)
-  const [contextCandidate, ...menuParts] = rawMenuId.split('.').reverse()
-  const hasContextSuffix =
-    contextSet.has(text(contextCandidate)) && menuParts.length > 0
-
-  if (!hasContextSuffix) {
-    return {
-      menuId: rawMenuId,
-      context: 'generic',
-    }
-  }
-
-  return {
-    menuId: menuParts.reverse().join('.'),
-    context: contextCandidate as MenuRouteContext,
-  }
+  return { menuId: text(value) }
 }

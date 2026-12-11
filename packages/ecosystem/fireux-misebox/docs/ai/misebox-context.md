@@ -56,11 +56,8 @@ is the designated-Kitchen comparison when that scope matters.
   resolves that Kitchen and [Item Workspace](../../../../extensions/fireux-kitchens/entities/Kitchen/records/Item/composables/useKitchenItemWorkspace.ts)
   coordinates authorized acquisition and edits for the canonical Item pages
   under `/workspace/menus/items`.
-- The [Service Catalogue](../../../../extensions/fireux-kitchens/entities/Kitchen/records/Service/shared/catalogue.ts)
-  declares the capabilities shown at `/workspace/services`. The
-  [authorised Service reader](<../../../../extensions/fireux-kitchens/server/api/kitchen/[id]/services.get.ts>)
-  reads the selected Kitchen's `offerings` and supplies linked Menu names.
-  Catalogue membership by itself creates no Service setup.
+- Develop Kitchen → Items → Menus. Kitchen Services and dependent Collection
+  and Order routes are retired. Revisit Services after the Menu foundation.
 - KitchenItem exists independently of Menus, Recipes, and Services. Its native
   management experience edits identity, classification and availability.
   Existing Item amounts are recorded
@@ -107,9 +104,9 @@ the affected route. Follow links only as the task needs them. Consult
 [Kitchens glossary](../../../../extensions/fireux-kitchens/docs/menu-service-glossary.md)
 for product language.
 
-Use Firefox Developer Edition through the existing FireUX Launcher for local
-browser verification. Keep Chrome available for the developer. Use
-disposable data for authorized write verification and proportionate source-owned checks.
+Use Firefox Developer Edition for development and browser verification. See
+the [IDE browser convention](../../../../../tools/ide/README.md#apps-and-debugging).
+Use disposable data for authorized write verification and proportionate source-owned checks.
 Verify the real interaction, exact target and account isolation when those
 boundaries change. Local evidence applies to the exercised target and scope.
 

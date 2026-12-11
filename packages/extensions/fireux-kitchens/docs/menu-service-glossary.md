@@ -6,8 +6,7 @@ Role: Kitchen terminology
 
 Parent: [Menu family](../../../../docs/concepts/family-menu.md). Related: [Product language](../../../../docs/concepts/product-language.md).
 
-Use these terms in Menu discovery and Kitchen Services setup. Channel examples
-describe business options. Check the current
+These terms describe the product direction for Services. Check the current
 [Menu and Orders boundary](../../../../docs/concepts/menu-ordering.md)
 for available customer and staff surfaces.
 
@@ -41,8 +40,7 @@ own ID and stores `item_id` to reference an Item in its Kitchen. In native Miseb
 
 Picnic is a named Collection setup with its own menus, collection hours and
 next-day timing. Its saved identity and customer link survive changes to that
-timing. “From tomorrow” uses the venue's local calendar. The Services chooser
-currently creates one setup per type/channel.
+timing. “From tomorrow” uses the venue’s local calendar.
 See the [Services Workspace boundary](../../../../docs/concepts/family-menu.md#services-workspace-boundary)
 for ownership and current navigation.
 
@@ -79,36 +77,9 @@ hours or uses a narrower window. A regular interactive Menu is available
 throughout its linked services unless its own times narrow that availability.
 A reused Menu keeps its own schedule; each service limits it separately.
 Changes to a parent window constrain effective availability without rewriting
-the saved child schedules. Workspace editors flag conflicting saved times.
-
+the saved child schedules.
 | Term                | Meaning                                                                                        |
 | ------------------- | ---------------------------------------------------------------------------------------------- |
 | As soon as possible | Next available preparation or fulfilment time.                                                 |
 | Scheduled order     | Select a future collection or delivery time.                                                   |
 | Pre-order           | Choose food in advance, such as before a visit or group event; explain the particular purpose. |
-
-Current setup retains a distinct `pre_order` interaction for advance meal requests.
-Collection/Delivery also have scheduling settings. The glossary does not merge
-these records or change their behaviour. Pre-order is not another delivery method.
-
-## Source and verification
-
-- Kitchen setup choices in [`offering-options.ts`](../src/runtime/kitchen/utils/offering-options.ts) and the saved [`KitchenOffering` contract](../src/runtime/kitchen/utils/offering-policy.ts).
-- The [Item model](../src/runtime/kitchen/models/item.model.ts) owns identity and selling terms.
-- Service type labels: `packages/extensions/fireux-kitchens/src/runtime/kitchen/utils/kitchen-order-label.ts`.
-- Public directory labels: `packages/extensions/fireux-kitchens/src/runtime/kitchen/utils/service-summary.ts`.
-- Menu entrances: `packages/extensions/fireux-kitchens/src/runtime/menu/utils/navigation/context.ts`.
-- Checks: `offering-configuration.test.mjs`, `kitchen-service-summary.test.mjs`,
-  `menu-context.test.mjs` under the Kitchen package's `src/test`.
-
-`/menus` presents Collection/Delivery. Place and `/kitchens` present the broader
-venue offering. Table, room and kiosk customer entrances carry their own context.
-The current setup chooser does not expose every conceptual combination, including
-a separate counter-ordering option. Do not claim every glossary entry is configured
-or available at every venue. Refresh this map when service vocabulary changes.
-
-Services use one setup pattern: switch Off or On; On reveals inline configuration.
-Changes persist automatically through the existing service commands. Off retains
-configuration. Enabled and ready for customers are distinct: public availability
-still requires eligible published menus and serving hours. Room service has its
-own setup and contextual entrance; it is not part of the public service selector.

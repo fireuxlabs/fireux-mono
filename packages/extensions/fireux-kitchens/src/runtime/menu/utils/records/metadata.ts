@@ -1,4 +1,3 @@
-import { requireOperatingHours } from '../../../kitchen/utils/operating-hours'
 import type { MenuDocument } from '../../models/menu.model.ts'
 import type { MenuUpdateInput } from '../../models/menu-storage.model.ts'
 
@@ -17,7 +16,6 @@ export function normalizeMenuMetadataPatch(input: unknown): MenuUpdateInput {
           'description',
           'sort_order',
           'audience',
-          'serving_hours',
           'theme_mode',
         ].includes(key)
     )
@@ -68,21 +66,6 @@ export function normalizeMenuMetadataPatch(input: unknown): MenuUpdateInput {
         'Choose Public or Private link. Protected groups require secure access setup.'
       )
     result.audience = value.audience as 'public' | 'private_link'
-  }
-  if ('serving_hours' in value) {
-    if (value.serving_hours === null) result.serving_hours = null
-    else {
-      const raw = value.serving_hours as Record<string, unknown>
-      if (
-        !raw ||
-        raw.source !== 'custom' ||
-        Object.keys(raw).some(
-          (key) => !['source', 'timezone', 'windows'].includes(key)
-        )
-      )
-        throw new Error('Choose valid Menu serving hours.')
-      result.serving_hours = requireOperatingHours(raw, true)
-    }
   }
   return result
 }

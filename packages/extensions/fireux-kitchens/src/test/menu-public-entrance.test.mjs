@@ -290,32 +290,6 @@ test('real homepage Kitchen cards link to singular public Menu entrances', async
   assert.ok(!html.includes('Service details not published'), html)
 })
 
-test('Kitchen discovery projection keeps supplied services and normalizes the Menu link', () => {
-  const card = {
-    name: 'La Tapberne',
-    tagline: 'Alpine Swiss Tapas',
-    discoveryImageUrl: '/pulpo.jpg',
-    shortAddress: 'Bern',
-    badges: ['Hidden'],
-    categoryLabels: ['Tapas'],
-    serviceLabels: ['Browse menus', 'Delivery', 'Delivery'],
-    hasPublishedMenu: true,
-    to: '/kitchens/la-tapberne/',
-  }
-  const cell = toKitchenCollectionCell(card)
-  assert.equal(cell.to, '/kitchens/la-tapberne/menu')
-  assert.deepEqual(cell.badges, ['Hidden', 'Tapas'])
-  assert.equal(cell.image, card.discoveryImageUrl)
-  assert.deepEqual(card.serviceLabels, ['Browse menus', 'Delivery', 'Delivery'])
-
-  const unavailable = toKitchenCollectionCell({
-    ...card,
-    hasPublishedMenu: false,
-    to: '',
-  })
-  assert.equal(unavailable.to, '')
-  assert.ok(!unavailable.badges.includes('Browse menus'))
-})
 async function currency(service, place) {
   const spine = readFileSync(
     new URL(
@@ -368,39 +342,3 @@ async function currency(service, place) {
     Object.keys(deps)
   )(...Object.values(deps))
 }
-for (const service of ['collection', 'delivery'])
-  test(`${service} shows the current Place currency once in the shared heading`, async () => {
-    const place = ref({ default_currency_code: 'CHF' })
-    const code = await currency(service, place)
-    assert.equal(code.value, 'CHF')
-    const source = read('Detail/MenuHeader.vue')
-    const app = createSSRApp({
-      setup: () => ({
-        venue: { display_name: 'Venue' },
-        venuePath: '/venue',
-        title: service,
-        currencyCode: code,
-        logoFailed: false,
-        prominent: false,
-        coverFailed: false,
-        coverUrl: '',
-      }),
-      render: compile(template(source)),
-    })
-    app.component('UButton', { render: () => null })
-    app.component('UPageHeader', {
-      props: ['title', 'description'],
-      setup: (props) => () =>
-        h('header', [h('h1', props.title), h('p', props.description)]),
-    })
-    const html = await renderToString(app)
-    assert.equal((html.match(/Prices in CHF/g) || []).length, 1, html)
-    place.value = { default_currency_code: 'EUR' }
-    assert.equal(
-      code.value,
-      'EUR',
-      'currency follows Place rather than a hardcoded CHF label'
-    )
-    place.value = {}
-    assert.equal(code.value, '', 'missing currency does not invent a currency')
-  })

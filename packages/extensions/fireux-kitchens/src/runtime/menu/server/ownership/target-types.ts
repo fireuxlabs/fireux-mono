@@ -1,16 +1,8 @@
-import type { KitchenOffering } from '../../../kitchen/utils/offering-policy'
 import type { MenuKitchenScope } from './kitchen-scope'
-
-export type MenuOrderingSource = {
-  kitchen: Record<string, unknown>
-  place: Record<string, unknown>
-  offerings: KitchenOffering[]
-}
 
 export type ScopedTargetKind = 'tenant-menu' | 'directory-menu'
 
 export type ScopedMenuTarget = {
-  orderingSource?: MenuOrderingSource
   kind: ScopedTargetKind
   routeMenuId: string
   sourceMenuId: string

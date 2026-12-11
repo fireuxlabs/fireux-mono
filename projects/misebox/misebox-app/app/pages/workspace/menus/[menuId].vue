@@ -8,7 +8,6 @@
       <div class="menu-detail-index">
         <KitchenMenuKitchen />
         <KitchenMenuItems />
-        <KitchenMenuServices />
         <KitchenMenuTheme />
         <KitchenMenuTranslations />
         <KitchenMenuPublishing />

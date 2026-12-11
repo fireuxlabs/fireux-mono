@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { computed, ref, reactive, watch, effectScope } from 'vue'
 import { useCommandScope } from '../../../../core/fireux-core/src/runtime/composables/fireux/commands/useCommandScope.ts'
-import { loadOfferingSource as load } from './offering-test-helpers.mjs'
+import { loadRuntimeSource as load } from './helpers/load-runtime-source.mjs'
 import { starterMenu } from '../runtime/menu/content/starter-menu.ts'
 import { normalizeSlug } from '../../../../core/fireux-core/src/runtime/utils/slug/normalize-slug.ts'
 

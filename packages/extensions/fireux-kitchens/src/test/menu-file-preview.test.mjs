@@ -11,7 +11,7 @@ import {
   nextTick,
 } from 'vue'
 import { useCommandScope } from '../../../../core/fireux-core/src/runtime/composables/fireux/commands/useCommandScope.ts'
-import { loadOfferingSource as load } from './offering-test-helpers.mjs'
+import { loadRuntimeSource as load } from './helpers/load-runtime-source.mjs'
 import { menuFilePreviewDependencies } from './menu-file-preview-test-helpers.mjs'
 
 const settle = () => new Promise((resolve) => setImmediate(resolve))

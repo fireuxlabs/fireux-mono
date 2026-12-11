@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createHash, timingSafeEqual } from 'node:crypto'
 import { readMembershipAccessIds } from '../../../../core/fireux-core/src/runtime/app/utils/membership/membership-access.ts'
-import { loadOfferingSource as load } from './offering-test-helpers.mjs'
+import { loadRuntimeSource as load } from './helpers/load-runtime-source.mjs'
 
 const createError = (value) =>
   Object.assign(new Error(value.statusMessage), value)

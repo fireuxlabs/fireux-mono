@@ -24,15 +24,6 @@
           <p v-if="menuDescription && menuDescription !== kitchenName">
             {{ menuDescription }}
           </p>
-          <PublicKitchenOfferingsTimes
-            :offerings="menu.offerings || []"
-            :empty-message="
-              menu.source?.kitchen_id
-                ? 'Serving times have not been published.'
-                : ''
-            "
-            compact
-          />
         </div>
       </div>
       <MenuCardsActions

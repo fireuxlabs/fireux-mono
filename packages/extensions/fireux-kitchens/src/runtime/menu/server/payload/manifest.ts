@@ -1,4 +1,3 @@
-import { constrainMenuOfferings } from '../../utils/ordering/hours'
 import { readMenuPromotions } from '../../../kitchen/server/promotions/read'
 import { createError } from 'h3'
 import { readRecordString } from 'fireux-core/runtime/server/utils/records/read'
@@ -10,7 +9,6 @@ import type {
 import { readMenuManifestSections } from './sections'
 import { menuSourceFromData } from './source'
 import { menuPayloadPresentation } from './presentation'
-import { menuOfferingProfile } from './offering-profile'
 import { resolveMenuSproochli } from '../sproochli/resolve'
 import type { MenuPayloadScope } from './types'
 const text = (value: unknown) => String(value ?? '').trim()
@@ -58,17 +56,6 @@ export async function buildMenuManifestPayload(
       ...(scope.daily ? { daily: scope.daily } : {}),
       sections,
     },
-    behaviour: menuOfferingProfile(
-      scope.daily
-        ? { ...scope, kitchen_offerings: [], choices: [] }
-        : {
-            ...scope,
-            kitchen_offerings: constrainMenuOfferings(
-              scope.kitchen_offerings,
-              menuData.serving_hours
-            ),
-          }
-    ),
     presentation: {
       ...menuPayloadPresentation(menuData, scope, Boolean(source.kitchen_id)),
       currencyCode,

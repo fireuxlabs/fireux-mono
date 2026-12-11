@@ -25,7 +25,6 @@ const menus = [
       kitchen_slug: 'baren',
       menu_id: 'food',
     },
-    contexts: ['delivery'],
   },
   {
     id: 'drinks',
@@ -65,7 +64,7 @@ const menus = [
     },
   },
 ]
-const base = { query: '', service: 'all' }
+const base = { query: '' }
 test('all menus appear together, related menus group but names and cross-App ids do not merge', () => {
   const groups = groupPublicMenus(filterPublicMenus(menus, base))
   assert.equal(groups.length, 2)
@@ -75,17 +74,12 @@ test('all menus appear together, related menus group but names and cross-App ids
   )
   assert.equal(groups[1].menus[0].id, 'other')
 })
-test('search is accent insensitive and intersects service filters', () => {
+test('search is accent insensitive', () => {
   assert.deepEqual(
     filterPublicMenus(menus, {
       query: 'baren pizza',
-      service: 'delivery',
     }).map((x) => x.id),
     ['food']
-  )
-  assert.equal(
-    filterPublicMenus(menus, { ...base, service: 'collection' }).length,
-    0
   )
   assert.equal(
     filterPublicMenus(menus, { ...base, query: 'nonexistent' }).length,
@@ -104,22 +98,12 @@ const project = compileFunction(
   [
     'documentKindFromFile',
     'readRecordString',
-    'guestDiscoverableMenuContexts',
-    'readKitchenMenuOrdering',
     'menuSourceFromData',
-    'readKitchenPublicOfferings',
-    'constrainMenuOfferings',
-    'publicMenuOrderTypes',
   ]
 )(
   ({ contentType }) => (contentType === 'application/pdf' ? 'pdf' : 'document'),
   (r, k) => (typeof r[k] === 'string' ? r[k] : ''),
-  () => [],
-  () => null,
   (d) => d.source || {},
-  () => [],
-  (value) => value || [],
-  () => []
 )
 test('discovery projects canonical Kitchen Menus and rejects unowned or unpublished records', () => {
   const scope = { appId: 'a', kitchenId: 'k', kitchenSlug: 'baren' }
@@ -158,16 +142,6 @@ test('discovery projects canonical Kitchen Menus and rejects unowned or unpublis
   )
   assert.equal(doc.kind, 'doc')
   assert.equal(doc.file_kind, 'pdf')
-})
-
-test('offering action uses the canonical venue slug and documents open directly', () => {
-  const venue = {
-    ...menus[0],
-    source: { ...menus[0].source, kitchen_slug: 'baren' },
-  }
-  const groups = groupPublicMenus([venue, menus[2]])
-  assert.equal(groups[0].to, '/kitchens/baren/menu')
-  assert.equal(groups.length, 1)
 })
 
 test('Menus inside a Kitchen group follow sort_order with stable ties', () => {
@@ -244,54 +218,4 @@ test('private and protected Menus never enter scoped or global discovery, includ
       null
     )
   }
-})
-
-test('directory exposes enabled room-service schedules without changing public order types', () => {
-  const projectRoomMenu = compileFunction(
-    stripTypeScriptTypes(projectionSource) +
-      '; return projectMenuDirectoryEntry',
-    [
-      'documentKindFromFile',
-      'readRecordString',
-      'guestDiscoverableMenuContexts',
-      'readKitchenMenuOrdering',
-      'menuSourceFromData',
-      'readKitchenPublicOfferings',
-      'publicMenuOrderTypes',
-      'constrainMenuOfferings',
-    ]
-  )(
-    () => 'document',
-    (record, key) => (typeof record[key] === 'string' ? record[key] : ''),
-    () => [],
-    () => ({
-      order_types: [
-        {
-          type: 'room_service',
-          kitchen_offering_id: 'rooms',
-          kitchen_offering_name: 'Evening',
-        },
-        {
-          type: 'room_service',
-          kitchen_offering_id: 'paused',
-          availability: { paused: true },
-        },
-        { type: 'pre_order', kitchen_offering_id: 'preorder' },
-      ],
-    }),
-    () => ({}),
-    () => [{ id: 'rooms', paused: false, hours: { windows: [{}] } }],
-    () => [],
-    (value) => value || []
-  )
-  const result = projectRoomMenu(
-    { id: 'main', data: { status: 'published', slug: 'main', name: 'Main' } },
-    { kitchenId: 'k', appId: 'a' },
-    {}
-  )
-  assert.deepEqual(
-    result.offering_options.map((option) => option.kitchen_offering_id),
-    ['rooms']
-  )
-  assert.equal(result.offerings[0].id, 'rooms')
 })

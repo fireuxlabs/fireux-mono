@@ -23,7 +23,7 @@ function useKitchenDetail(kitchenId: MaybeRefOrGetter<string | undefined>) {
     key: () => `kitchen:detail:${uid.value ?? ''}:${encodedId.value}`,
     server: false,
     serialize: false,
-    pick: ['id', 'editingAvailable', 'menuAvailable', 'publicMenuAvailable', 'servicesAvailable', 'ordersAvailable'],
+    pick: ['id', 'editingAvailable', 'menuAvailable', 'publicMenuAvailable'],
     enabled: () => !!uid.value && !!id.value && id.value !== '.' && id.value !== '..',
     dedupe: 'defer',
   })

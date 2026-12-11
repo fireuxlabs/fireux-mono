@@ -1,11 +1,6 @@
-import { constrainMenuOfferings } from '../../utils/ordering/hours'
 import { documentKindFromFile } from 'fireux-core/runtime/server/utils/files/document-kind'
 import { readRecordString } from 'fireux-core/runtime/server/utils/records/read'
 import type { MenuDirectoryEntry } from '../../models/menu-directory.response.ts'
-import { guestDiscoverableMenuContexts } from '../../utils/navigation/context'
-import { readKitchenPublicOfferings } from '../../../kitchen/utils/public-offerings'
-import { publicMenuOrderTypes } from '../../utils/ordering/availability'
-import { readKitchenMenuOrdering } from '../offerings/projection'
 import { menuSourceFromData } from '../payload/source'
 import type { TenantMenuScope } from '../ownership/target-types'
 import type { MenuDirectoryContext } from './context'
@@ -40,16 +35,7 @@ export function projectMenuDirectoryEntry(
     kitchen_slug: scopedKitchen.kitchenSlug,
     ...(context.kitchenName ? { kitchen_name: context.kitchenName } : {}),
   }
-  const menuOfferings = constrainMenuOfferings(
-    context.kitchenOfferings,
-    data.serving_hours
-  )
-  const ordering =
-    data.schedule !== 'daily'
-      ? readKitchenMenuOrdering(menuOfferings, id)
-      : null
   const sortOrder = Number(data.sort_order)
-  const contexts = guestDiscoverableMenuContexts(ordering)
   const attachment =
     data.doc && typeof data.doc === 'object'
       ? (data.doc as Record<string, unknown>)
@@ -67,40 +53,11 @@ export function projectMenuDirectoryEntry(
     id,
     slug: readRecordString(data, 'slug'),
     kind,
-    ...(context.otherOfferings?.length
-      ? { other_offerings: context.otherOfferings }
-      : {}),
     ...(kind === 'doc' && fileKind ? { file_kind: fileKind } : {}),
     name: readRecordString(data, 'name') || id,
     ...(description ? { description } : {}),
     status: 'published',
-    offerings: readKitchenPublicOfferings(menuOfferings, id),
     ...(Number.isFinite(sortOrder) ? { sort_order: sortOrder } : {}),
-    ...(contexts.length ? { contexts } : {}),
-    ...(kind !== 'doc' && ordering?.order_types.length
-      ? {
-          offering_options: [
-            ...publicMenuOrderTypes(ordering),
-            ...publicMenuOrderTypes(ordering, 'kiosk'),
-            ...ordering.order_types.filter(
-              (option) =>
-                option.type === 'room_service' && !option.availability?.paused
-            ),
-          ].map(
-            ({
-              kitchen_offering_id,
-              kitchen_offering_name,
-              type,
-              availability,
-            }) => ({
-              kitchen_offering_id,
-              kitchen_offering_name,
-              type,
-              ...(availability?.paused ? { paused: true } : {}),
-            })
-          ),
-        }
-      : {}),
     ...(context.kitchen ? { kitchen: context.kitchen } : {}),
     ...(directorySource ? { source: directorySource } : {}),
   }

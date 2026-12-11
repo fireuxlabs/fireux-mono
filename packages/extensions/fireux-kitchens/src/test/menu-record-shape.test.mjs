@@ -9,7 +9,7 @@ import {
   readRecord,
   readRecordString,
 } from 'fireux-core/runtime/server/utils/records/read'
-import { loadOfferingSource } from './offering-test-helpers.mjs'
+import { loadRuntimeSource } from './helpers/load-runtime-source.mjs'
 import {
   isKitchenMenuDocumentPath,
   menuDocumentContentTypes,
@@ -140,12 +140,12 @@ test('one Menu format chooses interactive content or its document', async () => 
 })
 
 test('published file projections expose only a scoped route while URL-only records keep their web link', () => {
-  const fileReaders = loadOfferingSource(
+  const fileReaders = loadRuntimeSource(
     'menu/server/payload/file',
     'readMenuFile,hasMenuFile,readMenuDocumentKind',
     { readRecord, readRecordString, menuDocumentFilePath }
   )
-  const { buildMenuDocumentPayload } = loadOfferingSource(
+  const { buildMenuDocumentPayload } = loadRuntimeSource(
     'menu/server/payload/document',
     'buildMenuDocumentPayload',
     {

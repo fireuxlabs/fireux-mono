@@ -15,16 +15,10 @@ The read-only [Menu Collection](app/pages/workspace/menus/index.vue) at
 `/workspace/menus` uses `useKitchenMenuWorkspace()` to list the selected Kitchen's
 Menus. The native Menu Detail route at `/workspace/menus/:menuId` uses the same
 Workspace context and the existing manager-authorised Menu read.
-The read-only [Service Collection](app/pages/workspace/services/index.vue) uses
-`useKitchenServiceWorkspace()` to match the selected Kitchen's saved settings
-from `offerings` to Misebox's eight Service capabilities. It shows configuration
-states, linked Menu names and saved interaction settings. A capability without
-a saved setup can be viewed in the catalogue.
 The read-only Kitchen Item Collection
 at `/workspace/menus/items` and the Item Detail page both use `useKitchenItemWorkspace()`.
 Item links open `/workspace/menus/items/:itemId`. Authorised managers can edit
-native Items and change availability from the Detail. The seven capability
-sections remain placeholders.
+native Items and change availability from the Detail.
 The [Misebox AppUser model](entities/AppUser/server/app-user.fields.ts) stores
 `myKitchens` as an array of Kitchen IDs on the existing membership document.
 New memberships store an empty array. AppUser Detail requires the stored field.
@@ -54,17 +48,8 @@ open published Menus at `/menu/<kitchenId>/<menuId>` without signing in. The
 public page shows saved prices with Kitchen currency and refreshes while visible.
 
 
-## Collection service
-
-**Services** shows saved Collection settings. Changing linked Menus or enabling
-and disabling the entrance is paused. An existing customer entrance still
-lists its linked Menus that are currently published.
-
-Collection means pickup from the Kitchen. Guests choose a linked Menu, add
-priced Items to a basket, and provide a name and phone number. Orders are
-ASAP and payment is due on collection. The receipt shows the Order reference.
-The Kitchen owner sees incoming Orders under **Orders**. Guest Order submission
-remains gated. Order status changes and online payment remain future work.
+Operator Services, guest Collection and Collection Orders have been retired.
+Kitchen, Item and Menu development can proceed independently.
 
 ## Item presentation
 
@@ -115,5 +100,4 @@ and VueFire once. Run `pnpm --filter misebox-app dev` and open
 [port 3001](http://127.0.0.1:3001). Nitro uses Application Default Credentials.
 
 The Workspace reads owned Kitchens and retains read access through valid
-historical grants. Kitchen management requires ownership. Guest Menu and
-Collection paths use the existing publication and Service eligibility checks.
+historical grants. Kitchen management requires ownership. Guest Menus use the existing publication checks.

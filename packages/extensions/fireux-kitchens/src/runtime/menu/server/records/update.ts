@@ -9,8 +9,6 @@ import {
 import { serverKitchenMenusTarget } from '../../../kitchen/server/mutation-targets'
 import { normalizeMenuMetadataPatch } from '../../utils/records/metadata'
 import type { MenuUpdateInput } from '../../models/menu-storage.model'
-import { resolveKitchenOperationHours } from '../../../kitchen/utils/kitchen-readers'
-import { hoursWithinParent } from '../../../kitchen/utils/service-hours'
 
 export async function updateKitchenMenu(event: H3Event, input: unknown) {
   if (!input || typeof input !== 'object' || Array.isArray(input))
@@ -60,28 +58,6 @@ export async function updateKitchenMenu(event: H3Event, input: unknown) {
         statusCode: 400,
         statusMessage: 'Audience settings are for ordinary Menus.',
       })
-    if (changes.serving_hours !== undefined) {
-      if (
-        menu.data?.schedule === 'daily' ||
-        menu.data?.format === 'document' ||
-        menu.data?.doc?.url
-      )
-        throw createError({
-          statusCode: 400,
-          statusMessage: 'Serving windows apply to regular interactive Menus.',
-        })
-      if (
-        changes.serving_hours &&
-        !hoursWithinParent(
-          changes.serving_hours,
-          resolveKitchenOperationHours(access.rootData, access.placeData)
-        )
-      )
-        throw createError({
-          statusCode: 400,
-          statusMessage: 'Menu hours must fit within Kitchen service hours.',
-        })
-    }
     const stamp = serverAuditStamp({ by: actor.uid, appId: actor.runtimeAppId })
     tx.update(target, menuId, { ...changes, updated: stamp })
     return {

@@ -1,7 +1,6 @@
 <template>
   <UContainer
     data-menu-projection="diagnostic"
-    :data-menu-context="query?.context || undefined"
     :data-kitchen-slug="query?.kitchenSlug || undefined"
   >
     <FireState v-if="pending" entity="Menu" outcome="pending" />

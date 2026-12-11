@@ -21,7 +21,6 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useKitchenOfferingNow } from '../../kitchen/composables/services/useKitchenOfferingNow'
 import { promotionPricedSections } from '../../kitchen/utils/promotions/pricing'
 import { useMenu } from '../composables/useMenu'
 import { useMenuThemeSurface } from '../composables/useMenuThemeSurface'
@@ -52,7 +51,6 @@ const copy = computed(
   () =>
     selectedMenu.value?.sproochli?.surfaceCopy ?? resolveMenuBrowseSurfaceCopy()
 )
-const { now } = useKitchenOfferingNow()
 const sections = computed(() => {
   const content = selectedMenu.value?.content
   if (!content) return []
@@ -64,7 +62,7 @@ const sections = computed(() => {
       }))
       .filter((section) => section.items.length),
     content.promotions,
-    now.value
+    new Date()
   )
 })
 const { className, styleVars } = useMenuThemeSurface({

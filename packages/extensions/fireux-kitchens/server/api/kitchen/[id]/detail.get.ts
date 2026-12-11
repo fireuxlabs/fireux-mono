@@ -9,7 +9,5 @@ export default defineEventHandler(async (event) => {
     editingAvailable: manager,
     menuAvailable: manager,
     publicMenuAvailable: manager,
-    servicesAvailable: manager,
-    ordersAvailable: manager,
   }
 })

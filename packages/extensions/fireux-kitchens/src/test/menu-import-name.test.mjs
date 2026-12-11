@@ -5,10 +5,10 @@ import { readFileSync } from 'node:fs'
 import { compileFunction } from 'node:vm'
 import { stripTypeScriptTypes } from 'node:module'
 import { computed, ref, reactive, watch, effectScope } from 'vue'
-import { loadOfferingSource } from './offering-test-helpers.mjs'
+import { loadRuntimeSource } from './helpers/load-runtime-source.mjs'
 
 test('extraction carries a printed title into the merged draft without using the source identity', async () => {
-  const { extractMenuSourceWithAi } = loadOfferingSource(
+  const { extractMenuSourceWithAi } = loadRuntimeSource(
     'menu/server/ai/extraction',
     'extractMenuSourceWithAi',
     {
@@ -117,7 +117,7 @@ test('new imports require a reviewed name; existing Menu identity stays stable',
   let existing,
     collision = false
   const writes = []
-  const { writeKitchenMenuDraft } = loadOfferingSource(
+  const { writeKitchenMenuDraft } = loadRuntimeSource(
     'menu/server/draft/write',
     'writeKitchenMenuDraft',
     {

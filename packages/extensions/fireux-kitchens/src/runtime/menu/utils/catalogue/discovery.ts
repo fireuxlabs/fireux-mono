@@ -2,7 +2,6 @@ import type { MenuDirectoryEntry } from '../../models/menu-directory.response.ts
 
 export type MenuDiscoveryFilters = {
   query: string
-  service: 'all' | 'delivery' | 'collection' | 'pre_order'
 }
 
 export type MenuDiscoveryGroup = {
@@ -27,8 +26,6 @@ export function filterPublicMenus(
 ) {
   const terms = normalize(filters.query.trim()).split(/\s+/).filter(Boolean)
   return menus.filter((menu) => {
-    if (filters.service !== 'all' && !menu.contexts?.includes(filters.service))
-      return false
     const text = normalize(
       [menu.name, menu.description, menu.kitchen?.name]
         .filter(Boolean)

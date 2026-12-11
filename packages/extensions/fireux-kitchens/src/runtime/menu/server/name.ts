@@ -8,7 +8,6 @@ import { serverKitchenMenusTarget } from '../../kitchen/server/mutation-targets'
 const workspaceMenuRouteKeys = [
   'items',
   'promotions',
-  'services',
   'prepare',
   'uploads',
   'search-demand',

@@ -2,7 +2,6 @@
   <UMain>
     <MenuQR
       :menu-id="menuTarget.menuId"
-      :menu-context="menuTarget.context"
       :menu-route-scope="menuRouteScope"
     />
   </UMain>

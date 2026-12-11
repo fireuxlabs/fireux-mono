@@ -86,7 +86,7 @@ consume the same acquired Kitchen.
 uses the primary or first Kitchen reference in AppUser `myWorkspaces` for the Kitchen ID and exposes
 Kitchen Detail on demand.
 The [Kitchen directory](../../../projects/misebox/misebox-app/app/pages/kitchens/index.vue)
-and earlier Service setup views still require consumer alignment.
+still requires consumer alignment.
 
 [`useKitchenItemWorkspace()`](entities/Kitchen/records/Item/composables/useKitchenItemWorkspace.ts)
 scopes Item Collection, Detail and editing to the selected Kitchen. After a
@@ -117,26 +117,16 @@ the same Core presentations as the Item Detail previews.
 The Workspace Item Detail lets authorised managers edit name, description,
 classification and availability for native Items. The availability switch
 and form use the same guarded update. Missing `available` means available.
-The native public Menu and Collection consult canonical Item availability
-without changing Menu placements. Collection rechecks availability when an
-order is submitted. Item creation, image editing and price editing are outside
+The native public Menu consults canonical Item availability without changing
+Menu placements. Item creation, image editing and price editing are outside
 this Workspace surface. The handlers validate paired price and currency when
 supplied directly.
-## Service acquisition
+## Development order
 
-The [Service Catalogue route](<server/api/kitchen/[id]/services.get.ts>) uses the
-existing Misebox Kitchen authorization and reads saved Services from the
-Kitchen's `offerings` collection. It returns the fields used by the catalogue
-and the names of linked Menus from the same Kitchen. An empty collection
-leaves all catalogue capabilities unconfigured.
-
-## Collection service
-
-Kitchen owns the [Collection setup](entities/Kitchen/records/Service/server/collection.ts)
-in its `offerings` collection. The owner-scoped command validates linked Menus within the same Kitchen. The guest projection only
-exposes names and live Menu links for an enabled Collection. Native Collection
-settings remain readable while saving is paused. See the
-[Misebox customer entrance](../../../projects/misebox/misebox-app/README.md#collection-service).
+Develop Kitchen → Items → Menus. Service and Order workflows are deferred.
+The [Menu family map](../../../docs/concepts/family-menu.md#catalogue-and-order-dependency-direction)
+records their future responsibilities. The plain published Menu remains
+independent of Services.
 
 ## Runtime retirement
 

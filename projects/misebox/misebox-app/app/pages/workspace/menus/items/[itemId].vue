@@ -12,7 +12,6 @@
     />
     <KitchenItemKitchen />
     <KitchenItemMenus />
-    <KitchenItemServices />
     <KitchenItemPrep />
     <KitchenItemTeam />
     <KitchenItemHaccp />
