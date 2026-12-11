@@ -24,17 +24,21 @@ current product needs.
 functionality, inspect what Nuxt, Nuxt UI, Firebase, VueFire and existing
 FireUX code already provide. Every new file, abstraction or wrapper must own
 a demonstrated responsibility that direct composition cannot fulfill. Establish
-the intended ownership and composition first, then adapt affected consumers
-and retire superseded code within scope. Keep pass-through wiring only when it
-serves a current responsibility. Preserve persisted data, security and
-explicitly retained workflows.
+the intended ownership and composition, prove the working pipeline, then align
+affected consumers and retire superseded code in the relevant slice. Keep
+pass-through wiring only when it serves a current responsibility. Preserve
+persisted data and existing access controls.
 
-**Zero wombling.** Establish the intended architecture first, then align
-models, migrate affected data with approval, and update consumers.
+**Zero wombling.** Establish the pipeline, prove it, align consumers, and
+address additional requirements when they become relevant. Migrate affected
+data with approval. Downstream consumers may be temporarily unaligned while
+a pipeline is developed. Record them as outstanding alignment work and
+keep their verification and release status explicit. Consumer repairs and
+compatibility machinery are outside the pipeline slice.
 
-- **Backward wombling** accommodates historical implementations.
-- **Current wombling** preserves existing inconsistencies because they work.
-- **Forward wombling** adds complexity for hypothetical requirements.
+- **Historical wombling** forces development to accommodate deliberately superseded implementations.
+- **Current wombling** makes existing consumers a prerequisite for proving a pipeline under development.
+- **Future wombling** makes requirements that are not yet relevant prerequisites for current development.
 
 FireUX is pre-release. Retire obsolete contracts without compatibility
 adapters. Build and verify the smallest working slice before adding the
@@ -47,6 +51,9 @@ dependency.
 ## Pre-release product development
 
 The product goal is to ship usable Misebox workflows for its first customers.
+Use the developer’s existing Firebase identity, User, Misebox AppUser and
+La Tap Berne Workspace as the reference for ordinary authorised use. Choose
+verification data according to the operation and its impact.
 The [current checkpoint](docs/roadmaps/fireux-priorities.md#current-checkpoint)
 records the active phase and its verification status.
 
@@ -55,8 +62,9 @@ records the active phase and its verification status.
   compatibility, financial modelling and future business requirements.
 - Resolve routine, reversible choices within agreed scope. Escalate material
   changes to architecture, product direction, security or persisted data.
-- Match verification to the risk and complexity of the change. Preserve
-  existing security, data integrity and explicitly retained workflows.
+- Verify the reference pipeline and immediate correctness and access boundaries.
+  Report wider consumer, integration and release findings separately. Preserve
+  credentials, existing access controls and persisted data.
 
 ## Entity and Workspace direction
 
@@ -99,14 +107,16 @@ records the active phase and its verification status.
 - Protect credentials, persisted data and access boundaries. Before changing
   Firestore writes, storage scope or Rules, read the
   [mutation and release boundaries](docs/ai/firestore-mutations-context.md).
-  Live operations require authority for the exact target. Data migrations
+  An approved task covers routine authorised application interactions on its
+  agreed target. Changes to live access or data outside that scope require
+  separate authority. Data migrations
   require a reviewed plan, retained preimages, verification and separate
   authority for copy and retirement. Deployment requires separate approval.
 
 ## Verify and report
 
-Before implementation, inspect the owner, real consumers and nearest working
-reference. State the intended scope and deliberate differences. Inspect the
+Before implementation, inspect the owner, the reference consumer and nearest
+working example. State the intended scope and deliberate differences. Inspect the
 resulting source for ownership and composition. Verify affected behavior with
 focused tests and type or build checks as appropriate.
 For UI changes, exercise the real interaction at affected viewport sizes.

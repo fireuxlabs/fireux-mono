@@ -63,7 +63,7 @@ tabs unchanged. Assign a personal keyboard shortcut in VS Code; Daniel uses
 
 - `pnpm check:changed`: lint and check formatting of staged, unstaged and
   untracked files, then run owning packages' Node tests and type checks.
-  Core changes also type check Blank, Holzworm and Misebox. Root-owned edits
+  Core changes also type check Blank, Holzworm, FireUX Platform and Misebox. Root-owned edits
   run the focused IDE tests. The command stops at the first failure.
 - `pnpm lint:changed` / `pnpm format:changed`: read-only checks of changed files.
 - `pnpm check:scope projects/werkbox/richies-reinigung`: check one owner.
@@ -75,7 +75,7 @@ tabs unchanged. Assign a personal keyboard shortcut in VS Code; Daniel uses
   for a package with a `tsconfig.json`.
 - Add `--dry-run` to a focused command to inspect exactly what it will execute.
 - `pnpm test:unit`: runs the focused IDE tests and native Nuxt type checks
-  for Blank, Holzworm and Misebox. CI runs the same command. Install Blank
+  for Blank, Holzworm, FireUX Platform and Misebox. CI runs the same command. Install Blank
   separately with `pnpm --dir projects/fireux/fireux-blank install --frozen-lockfile`
   after the root workspace install.
 - `pnpm check:assets [App-directory]`: read-only inspection of the eight required
@@ -86,8 +86,11 @@ tabs unchanged. Assign a personal keyboard shortcut in VS Code; Daniel uses
 
 Tasks named `FireUX: …` expose these commands. Current-owner tasks need an open,
 saved file inside the owner. Checks do not format, stage, commit, push or deploy.
-They cover direct owners; a shared change can require checks of dependent Apps
-and live verification. No applicable tests/typecheck is not proof of coverage.
+Choose checks for the responsibility being proven. Record direct owner checks
+and reference workflow evidence separately from wider consumer integration
+and release checks. Record failing or unverified downstream consumers as
+outstanding alignment when they are outside the current slice. When no test
+or typecheck applies, report the evidence actually collected.
 `pnpm format` remains the explicit repository-wide formatting command.
 
 The controlled [native live API fixture](fixtures/live-api/README.md) exercises
@@ -115,7 +118,9 @@ Shared Node test resolution belongs here in
   include Nuxt preparation/build fixtures and other slower integration checks;
   inspect their setup and use `--dry-run` before an unfamiliar broad run.
 - `check:changed` uses direct ownership for changed source and includes the
-  three maintained consumers when the Core layer changes.
+  four maintained consumers when the Core layer changes. Explicit Core
+  `check:scope` and `typecheck:scope` also add those consumer typechecks.
+  Use an exact `test:scope` file or the reference App’s own scope for focused evidence.
 - Typechecks and browser journeys provide separate evidence; Node passing does
   not establish either.
 

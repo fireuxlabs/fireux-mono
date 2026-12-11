@@ -15,9 +15,12 @@ relationships across Apps, and reusable user experiences.
 Use native mechanisms and explicit dependencies. A FireUX abstraction earns
 its place through a demonstrated responsibility. Eliminate unnecessary code
 before relocating it. Git is the reference for historical implementations.
-Approved internal replacements update affected consumers and retire superseded
-implementations within scope. Existing deployments are development previews.
-Preserve explicitly retained workflows, authorization and persisted data.
+Prove the replacement through the reference pipeline, then align affected
+consumers and retire superseded implementations in scope. Historical code
+and existing consumers provide evidence for alignment. Existing deployments
+are development previews.
+Downstream consumers may remain temporarily unaligned. Record their actual
+status for a later alignment slice. Preserve authorization and persisted data.
 
 ## Organisation and identity
 

@@ -93,10 +93,13 @@ and its [role contract](../../packages/extensions/fireux-kitchens/README.md#nati
   established revision ownership, and cover cleanup of an unattached upload.
 - Verify scoped success and relevant denials, malformed input, and revocation
   when applicable. Protect account switching and stale completion. Inspect
-  the target and real consumers before changing shared behavior.
-- Verify writes with disposable data on the authorized development target. Source tests, authored
-  Rules, deployed Rules, stored data, and production access are separate
-  evidence. Report what was actually exercised.
+  the exact target and reference workflow before changing shared behavior.
+- Verify ordinary use through the authorized application workflow on its
+  configured target. Routine interactions within approved scope need no
+  repeated approval. Choose isolated data when an operation would otherwise
+  risk real records or access. Live repairs, migrations and deployments require
+  separate authorization. Source tests, authored Rules, deployed Rules, stored
+  data and production access are separate evidence. Report what was exercised.
 
 The [Core foundation verification record](../reviews/2026-12-05-core-firestore-phase-2-source-review.md)
 captures the native emulator and named-target checks. Use the owner's current

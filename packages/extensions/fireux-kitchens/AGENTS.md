@@ -5,8 +5,11 @@ Follow the [root operating agreement](../../../AGENTS.md) and
 [package README](README.md) describes the current runtime.
 
 `useKitchen(id)` owns authorized Kitchen Detail. `useKitchenWorkspace()`
-derives the selected Kitchen ID from the primary or first Kitchen reference in AppUser `myWorkspaces`
-and exposes Kitchen Detail on demand. Both live under `entities/Kitchen/composables/`.
+derives the active Kitchen ID from the primary or first Kitchen reference in
+AppUser `myWorkspaces` and exposes Kitchen Detail on demand. Both live under
+`entities/Kitchen/composables/`. Prove Kitchen pipeline changes through the
+ordinary authorised La Tap Berne Workspace workflow. Record temporarily
+unaligned consumers for a later slice.
 `useKitchenItemWorkspace()` lives with the Item record and uses that Kitchen ID
 to scope acquisition and updates. Keep each read on demand. Availability belongs
 to the Kitchen Item and must never rewrite Menu placements.

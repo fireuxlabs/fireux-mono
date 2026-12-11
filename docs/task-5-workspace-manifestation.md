@@ -1,6 +1,6 @@
 # Task 5 — Workspace manifestation
 
-Status: agreed direction, 10 December 2026; implementation pending. Follow Tasks 2.4, 3 and 4 and their reviews. This checkpoint deliberately changes the previously agreed anonymous AppUser eligibility policy; it does not authorise a general permissions rewrite.
+Status: parked by the [Alpha 6 handover](handoffs/2026-12-11-alpha-6-zero-wombling.md). Resume only after Task 4 review and developer approval. This checkpoint deliberately changes the previously agreed anonymous AppUser eligibility policy; it does not authorise a general permissions rewrite.
 
 ## Agreed experience
 
@@ -32,6 +32,6 @@ The UID is only the default first entity ID in its appropriate scope, not a gene
 
 Returning anonymous visitors ordinarily retain access while Firebase browser authentication persistence survives. Linking a new permanent credential to the anonymous account can retain the UID; a credential already associated with another account is a distinct case, not an automatic merge. Do not implement merge, recovery, deletion cascades, abandoned-record tracking, temporary markers or cleanup scheduling today. Record these, abuse/cost exposure and long-term anonymous permission feasibility for future review. No compulsory warning modal. Public publication requires a non-anonymous account and existing authorisation checks.
 
-Verify in an emulator or designated test environment before enabling anonymous writes in production: first visit, successful parallel identity acquisition with missing User, empty membership, exactly one private entity and reference, reload/return, existing non-empty membership, simultaneous tabs, failed acquisition, no overwrite, no cross-user or cross-App access, and denial of anonymous publishing. Keep all eight pending Service paths unchanged, preserve earlier tasks and unrelated local work, and apply repository-relative first-line comments to touched source files where permitted. Report blockers rather than bypassing existing rules. No live production writes for verification.
+Verify with the ordinary authorised Misebox experience on a target approved for the exact manifestation operation. Use the existing account and La Tap Berne to verify the returning-member path. Once first-visit creation is in the approved scope for that target, verify: first visit, successful parallel identity acquisition with missing User, empty membership, exactly one private entity and reference, reload/return, existing non-empty membership, simultaneous tabs, failed acquisition, no overwrite, no cross-user or cross-App access, and denial of anonymous publishing. Keep all eight pending Service paths unchanged, preserve earlier tasks and unrelated local work, and apply repository-relative first-line comments to touched source files where permitted. Preserve existing live access controls and report the exact operation if current access blocks it. Release verification is separate.
 
 Stop for review after the initial working manifestation path. Zero wombling.

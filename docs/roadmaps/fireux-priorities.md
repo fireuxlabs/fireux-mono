@@ -1,35 +1,41 @@
 # FireUX priorities
 
-Updated: 2026-12-09
+Updated: 2026-12-11
 
 Role: current work and decisions
 
 ## Current checkpoint
 
 **Workspace Foundation is checkpointed.** FireUX and Misebox compose the
-shared Workspace shell and acquire a Project or Kitchen through the first
-explicit AppUser Entity reference. Misebox's canonical Kitchen Item
+shared Workspace shell and acquire a Project or Kitchen through AppUser
+`myWorkspaces`. Misebox's canonical Kitchen Item
 Collection and Detail use authorized acquisition, preserve the approved
 visual designs, and share Core Pill and Card presentations. See the
 [Workspace and Kitchen Item checkpoint](../handoffs/2026-12-09-workspace-kitchen-item-checkpoint.md)
-for evidence and outstanding alignment.
+for the Item baseline. Task 2.4 migrated the 30 memberships and verified live
+acquisition. Task 3 aligned shared identity acquisition. Task 2.3 account
+lifecycle verification and the intermittent AppUser 500 remain open.
+[Alpha 6](../handoffs/2026-12-11-alpha-6-zero-wombling.md) parks
+[Task 4](../task-4-live-kitchen-data-pilot.md) and
+[Task 5](../task-5-workspace-manifestation.md) for instruction correction
+and a read-only tooling review. The hosted Kitchen projection and raw-read
+boundaries still need separate review.
 
 ## Working sequence
 
-1. Align consumers to the [Core identity contracts](../../packages/core/fireux-core/README.md#auth-user-and-appuser)
-   and verify one signed-in Workspace journey end to end.
-2. Build the entry experience one responsibility at a time in Misebox.
-   Establish the path from Auth through User and AppUser to one authorized Entity.
-3. Revisit domain workflows and product release work after the reference
-   journey is verified. Use the [Menu](../concepts/family-menu.md) and
-   [Order](../concepts/menu-ordering.md) contracts for their own slices.
+1. Establish one bounded pipeline at a time in Misebox.
+2. Prove it through ordinary authorised use in the reference Workspace.
+3. Align consumers to the proven contract in their own slices. Use the
+   [Menu](../concepts/family-menu.md) and [Order](../concepts/menu-ordering.md)
+   contracts for their workflows. Address release requirements before release.
 
 ## Definition of done
 
-A phase is complete when the agreed design is implemented, the source is
-inspected, relevant behavior is verified, superseded implementations and
-guidance are retired, and the changes are saved. Start the next phase after
-completion and acceptance.
+A pipeline checkpoint is ready for review when the agreed behavior is implemented,
+the source is inspected, and the reference workflow and its immediate
+correctness and access boundaries have been verified. Record unaligned
+consumers and their actual status as outstanding work. Save the bounded change separately and obtain
+acceptance before starting the next slice.
 
 ## Release and verification gates
 

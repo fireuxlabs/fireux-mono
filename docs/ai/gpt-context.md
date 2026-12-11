@@ -30,8 +30,9 @@ For routes across App experiences, see the
 
 During the native rebuild, establish the working Collection, Detail, Create
 and Edit paths first. Use Nuxt UI defaults. Add loading, empty and error
-presentation when the workflow needs it. Keep authorization, account isolation,
-validation and data integrity in place from the start.
+presentation when the workflow needs it. Preserve the authorization, account
+isolation, validation and data integrity required by each operation. Schedule
+additional safeguards and release checks when they become relevant.
 
 ## Data and mutations
 
@@ -43,13 +44,18 @@ for native SDK bindings and VueFire for authorized reactive acquisition.
 Use the [mutation context](firestore-mutations-context.md) and the owning App's
 release policy for Firestore work. Open development Rules apply only to their
 approved scope. Stored data, authored Rules and deployed Rules require separate
-evidence. Check deployed policy through authorized readback.
+evidence. Check deployed policy through authorized readback when verifying
+a hosted access boundary or release.
 
 ## Working and verification rules
 
 Use the [Entity operation vocabulary](../concepts/entities.md#entity-and-workspace-patterns)
 and the [pre-release operating agreement](../../AGENTS.md) when aligning a consumer.
 The owning source defines current behavior. Historical handovers supply evidence.
+Verify the current responsibility and its immediate correctness and access
+boundaries in the authorised reference experience. Record temporarily
+unaligned consumers as outstanding work and report their verification and
+release status separately.
 
 - Use the [IDE workflow](../../tools/ide/README.md) for source-owned tests and
   generated tasks. Follow the

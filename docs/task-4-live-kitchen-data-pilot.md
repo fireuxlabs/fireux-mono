@@ -1,6 +1,6 @@
 # Task 4 — Live Kitchen data pilot
 
-Status: agreed direction, 10 December 2026. Queue after Task 2.4 and Task 3 review; do not disturb unfinished identity work.
+Status: parked by the [Alpha 6 handover](handoffs/2026-12-11-alpha-6-zero-wombling.md). Resume only after developer approval.
 
 ## Agreed principle
 
@@ -8,11 +8,11 @@ Live data is a fundamental FireUX requirement. Acquire an entity when needed, sh
 
 ## First working example
 
-Use one existing authorised test/demo Kitchen in Misebox. Prove that editing its display name through the existing editor updates every active consumer of that Kitchen and another connected browser session without manual refresh.
+Use the developer’s existing Misebox account and La Tap Berne Workspace as the reference. Prove through the authorised application workflow that editing the Kitchen display name updates the reference view and a second authorised browser session without manual refresh. Routine application edits within the approved task and target are covered by that approval.
 
 Inspect the current Kitchen entity composables, update operation and Firebase integration. Prefer native Firestore snapshot listeners (onSnapshot) and Vue/Nuxt reactivity where compatible with existing access boundaries. The entity composable owns acquisition and exposes shared reactive data; components consume it and invoke entity update operations. Keep the existing server write path where appropriate. Do not introduce a custom event bus, polling system, generic subscription framework or new state library.
 
-Use a shared live acquisition for the same entity and scope, rather than a separate listener per component. Stop listening when no longer needed or when identity/target changes. Preserve existing loading/error behaviour and prevent stale updates. Retain existing security protections and safe data projections; no permissions redesign or broadening access. If native client listening is blocked by existing rules or would expose fields previously withheld by the server, report the blocker rather than bypassing it.
+Use a shared live acquisition for the same entity and scope, rather than a separate listener per component. Stop listening when no longer needed or when identity/target changes. Preserve existing loading/error behaviour and prevent stale updates. Retain existing security protections and safe data projections; no permissions redesign or broadening access. The hosted raw-read and authorised projection boundaries currently differ. Report the exact blocked operation if a native listener cannot preserve the existing boundary, and continue any independent in-scope work.
 
 ## Walking-mode clarification: automatic updates and acquisition
 
@@ -23,13 +23,13 @@ The initial pilot uses the active Kitchen, not every Kitchen in AppUser.myWorksp
 ## Acceptance
 
 - Initial Kitchen data loads.
-- Typing and deleting characters in the display name automatically persists the latest valid value and updates all active consumers without a Save button or manual refresh.
+- Typing and deleting characters in the display name automatically persists the latest valid value and updates the reference view without a Save button or manual refresh.
 - A second authorised browser session displaying the same Kitchen receives the persisted change without manual refresh.
 - Changing Kitchen or signing out does not leave stale data or listeners.
-- Existing Kitchen operations remain functional.
+- The reference flow preserves existing Kitchen authorisation and the data boundary.
 
-Use test/emulator data or a designated test Kitchen; do not alter production records for verification. Keep all eight pending Service paths unchanged. Preserve Task 2.3 and Task 2.4 work, existing diagnostics and unrelated local changes. Apply repository-relative first-line comments to touched source files where permitted.
+Verify only authorised ordinary use on the configured target. Any direct live repair, migration or deployed policy change needs separate approval. Keep all eight pending Service paths unchanged. Preserve Task 2.3 and Task 2.4 work, existing diagnostics and unrelated local changes. Apply repository-relative first-line comments to touched source files where permitted.
 
-Report files changed, actual test results and blockers. Stop for review before extending live acquisition to other entities. Do not claim cross-device verification if only local reactivity was tested.
+Report files changed, actual test results and blockers. Record temporarily unaligned consumers separately for later alignment. Stop for review before extending live acquisition to other entities. Do not claim cross-device verification if only local reactivity was tested.
 
 Zero wombling.

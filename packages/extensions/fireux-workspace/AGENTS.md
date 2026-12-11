@@ -3,7 +3,9 @@
 Follow the [root operating agreement](../../../AGENTS.md). The
 [package README](README.md) describes the current runtime.
 
-Build the operator's workflow first. In the approved direction,
+Build and prove the operator’s reference workflow before aligning other
+consumers. Record temporarily unaligned consumers for a later slice. In the
+approved direction,
 `useEntityWorkspace()` coordinates the entity's capabilities through
 `useEntity()`. Entity CRUD stays independent of Workspace. Capabilities
 can compose records, tools, configuration and multi-entity workflows.
