@@ -180,7 +180,7 @@ The App configures Firebase. VueFire supplies Auth readiness and identity.
 The account Auth view uses native Firebase provider sign-in and sign-out
 with the configured VueFire Auth instance.
 [Core Auth](app/composables/useAuth.ts) exposes the Firebase User, session
-readiness, UID, and an explicit anonymous sign-in operation for configured
+readiness, UID, and an explicit `signInAnonymously()` action for configured
 browsers. The consuming experience decides when to call it. The Firebase
 client plugin attaches ID tokens to protected requests. Auth is a capability and has no persisted entity model.
 Both Detail views consume their own Entity composable. Profile creation and

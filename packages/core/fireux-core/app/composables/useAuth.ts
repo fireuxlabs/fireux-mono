@@ -1,5 +1,5 @@
 // packages/core/fireux-core/app/composables/useAuth.ts
-import { signInAnonymously } from 'firebase/auth'
+import { signInAnonymously as firebaseSignInAnonymously } from 'firebase/auth'
 import {
   useCurrentUser,
   useFirebaseAuth,
@@ -15,13 +15,13 @@ export function useAuth() {
   const ready = auth ? useIsCurrentUserLoaded() : ref(false)
   const uid = computed(() => user.value?.uid)
 
-  async function anonymous() {
+  async function signInAnonymously() {
     if (!auth) return
 
     await auth.authStateReady()
 
-    if (!auth.currentUser) return signInAnonymously(auth)
+    if (!auth.currentUser) return firebaseSignInAnonymously(auth)
   }
 
-  return { user, ready, uid, anonymous }
+  return { user, ready, uid, signInAnonymously }
 }
