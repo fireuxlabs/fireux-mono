@@ -77,6 +77,11 @@ that document. Misebox merges directly assigned Kitchens and Kitchens available
 through verified membership-bound grants.
 [`useKitchen(id)`](entities/Kitchen/composables/useKitchen.ts) acquires one
 authorized Kitchen and exposes `detail: { data, status, error }`.
+The Misebox Workspace home uses `detail.editName()` to save name edits through
+the authorized Kitchen update route. After the Detail scope check, a native
+Firestore listener supplies the canonical Kitchen fields. The Detail scope
+check supplies capability flags, and the Workspace header and Detail card
+consume the same acquired Kitchen.
 [`useKitchenWorkspace()`](entities/Kitchen/composables/useKitchenWorkspace.ts)
 uses the primary or first Kitchen reference in AppUser `myWorkspaces` for the Kitchen ID and exposes
 Kitchen Detail on demand.

@@ -1,6 +1,8 @@
 # Task 4 — Live Kitchen data pilot
 
-Status: parked by the [Alpha 6 handover](handoffs/2026-12-11-alpha-6-zero-wombling.md). Resume only after developer approval.
+Status: native La Tap Berne name acquisition, autosave and delivery across
+two open browser pages verified under the [Alpha 6 handover](handoffs/2026-12-11-alpha-6-zero-wombling.md).
+The deployed Rules correction remains separate.
 
 ## Agreed principle
 
@@ -29,6 +31,32 @@ The initial pilot uses the active Kitchen, not every Kitchen in AppUser.myWorksp
 - The reference flow preserves existing Kitchen authorisation and the data boundary.
 
 Verify only authorised ordinary use on the configured target. Any direct live repair, migration or deployed policy change needs separate approval. Keep all eight pending Service paths unchanged. Preserve Task 2.3 and Task 2.4 work, existing diagnostics and unrelated local changes. Apply repository-relative first-line comments to touched source files where permitted.
+
+## Reference verification
+
+The existing [Kitchen Detail endpoint](<../packages/extensions/fireux-kitchens/server/api/kitchen/[id]/detail.get.ts>)
+checks the current App and Kitchen scope and supplies capability flags to the
+pilot. Once authorized, `useKitchen()` acquires the canonical `kitchens/{id}`
+document in the configured named database. One server-confirmed snapshot
+supplies the Kitchen fields exposed to consumers. The listener detaches on
+scope change or disposal. The existing authorised PATCH persists edits.
+
+Two open Misebox Workspace pages in the same signed-in Chrome profile loaded
+La Tap Berne. A temporary name edit in the first page reached the second
+page's header, Detail card and name field without a refresh. Restoring the
+original name in the second page propagated back to the first. This verifies
+delivery between open pages. Separate devices and listener cleanup on account
+switching were not exercised in the browser. Focused local lifecycle checks
+exercised unsubscribe on selection change, sign-out and disposal, and rejected
+cached, uncommitted and stale callbacks.
+
+The approved audience for the full canonical document is authorised Kitchen
+operators. The deployed `misebox` Rules still have a recursive unconditional
+allow. The narrow correction is to exclude Kitchen root documents from that
+allow and grant individual root reads through the existing active membership
+and Kitchen assignment or current grant checks. Keep browser root writes
+behind trusted commands and review any root collection reads before changing
+their access. A specific rule cannot override another matching allow.
 
 Report files changed, actual test results and blockers. Record temporarily unaligned consumers separately for later alignment. Stop for review before extending live acquisition to other entities. Do not claim cross-device verification if only local reactivity was tested.
 
