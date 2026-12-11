@@ -83,9 +83,8 @@ another persistence owner.
 
 ## Identity plus membership
 
-Auth supplies the verified identity and session. User owns the canonical
-personal profile. AppUser owns App-specific membership, role, and
-subscription. Membership does not substitute for a domain-specific access
+Auth supplies the verified identity and session. AppUser owns App-specific
+Workspace references. Membership does not substitute for a domain-specific access
 grant. Domain commands enforce resource authority independently of what the
 Workspace shows.
 

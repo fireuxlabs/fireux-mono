@@ -76,40 +76,17 @@
         <FireLandingProductCatalogue :content="networkCatalogue" />
       </template>
 
-      <template #apps>
-        <FireLandingAppCollection
-          :controller="appsController"
-          title="Werkbox's Apps"
-          action-label="Explore all Werkbox apps"
-          action-to="/apps"
-          :exclude-ids="['cleanbox-app']"
-          :minimum-items="2"
-        />
-      </template>
     </FireLandingProductIndex>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useAppCollection } from 'fireux-core/runtime/app/composables/useAppCollection'
 import EmployerValue from './EmployerValue.vue'
 import { content, networkCatalogue, surfaceItems } from '../../content/landing'
 
-const appsController = useAppCollection('/api/apps?limit=24')
 const { appName: pricingAppName, landingTiers } = useWerkboxPricing()
-const showApps = computed(
-  () =>
-    appsController.outcome.value === 'pending' ||
-    appsController.outcome.value === 'error' ||
-    appsController.apps.value.filter(
-      (app) => app.status === 'active' && app.id !== 'cleanbox-app'
-    ).length > 1
-)
-const baseRegionOrder = ['surfaces', 'specifics', 'solutions'] as const
-const regionOrder = computed(() =>
-  showApps.value ? ([...baseRegionOrder, 'apps'] as const) : baseRegionOrder
-)
+const regionOrder = ['surfaces', 'specifics', 'solutions'] as const
+
 </script>
 
 <style scoped>

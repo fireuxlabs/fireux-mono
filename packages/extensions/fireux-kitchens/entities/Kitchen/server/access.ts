@@ -8,13 +8,11 @@ export async function readKitchenAccess(db: Firestore, uid: string, appId: strin
   const references = appId === 'misebox-app' ? [membership, access] : [membership]
   const [member, grants] = await (transaction ? transaction.getAll(...references) : db.getAll(...references))
   const appUser = member?.data()
-  const active = ['user', 'admin', 'dev'].includes(appUser?.role) &&
-    ['free', 'pro', 'business'].includes(appUser?.subscription)
+  const active = member?.exists === true
 
   return {
     uid,
     active,
-    dev: active && appUser?.role === 'dev',
     grantedIds: active ? readGrantedIds(grants?.data(), appUser) : [],
   }
 }
@@ -50,7 +48,7 @@ type KitchenAccess = Awaited<ReturnType<typeof readKitchenAccess>>
 
 export function kitchenAuthority(id: string, kitchen: DocumentData, access: KitchenAccess) {
   const granted = access.grantedIds.includes(id)
-  const manager = access.active && (kitchen.manager_id === access.uid || (access.dev && granted))
+  const manager = access.active && kitchen.manager_id === access.uid
   const operator = Array.isArray(kitchen.operator_ids) && kitchen.operator_ids.includes(access.uid)
   const read = access.active && (manager || operator || granted || kitchen.owner_id === access.uid)
   return { read, manager }

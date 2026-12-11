@@ -28,15 +28,15 @@ const navigation = [
   { label: 'Settings', icon: 'i-lucide-settings', to: '/workspace/settings' },
 ]
 
-const { auth, user: { detail: { data: profile } } } = useWorkspace()
+const { auth } = useWorkspace()
 const account = computed(() => {
   const user = auth.user.value
   return auth.ready.value && user && !user.isAnonymous ? user : null
 })
 const name = computed(() => account.value
-  ? profile.value?.display_name || account.value.displayName || 'Signed in'
+  ? account.value.displayName || 'Signed in'
   : 'Guest')
 const avatar = computed(() => account.value
-  ? profile.value?.avatar || account.value.photoURL || undefined
+  ? account.value.photoURL || undefined
   : undefined)
 </script>

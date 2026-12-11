@@ -21,7 +21,7 @@ Check the owning App before treating a study as a shipped workflow.
 
 | Owner | Responsibility |
 | --- | --- |
-| FireUX Core | App and Ecosystem identity, Auth, User, AppUser, generic Item, and shared runtime and presentation |
+| FireUX Core | App and Ecosystem identity, Auth, AppUser, generic Item, and shared runtime and presentation |
 | Domain extensions | Entities, owned Records, trusted operations, and reusable domain components |
 | `fireux-misebox` | Shared hospitality presentation and reusable ecosystem composition |
 | Consuming App | Routes, navigation, layouts, deployment, and App-specific composition |
@@ -51,7 +51,9 @@ Menu route. The [Bären native Tenant preview](../../../../../projects/misebox/b
 is the designated-Kitchen comparison when that scope matters.
 
 - The [Misebox Workspace entrance](../../../../../projects/misebox/misebox-app/README.md)
-  composes shared identity with the first explicit `myKitchens` reference.
+  restores or establishes a Firebase session, acquires AppUser and reads
+  `myWorkspaces`. It creates and acquires a Kitchen when the array is empty.
+  An existing reference goes straight to acquisition.
   [Kitchen Workspace](../../../../extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
   resolves that Kitchen and [Item Workspace](../../../../extensions/fireux-kitchens/entities/Kitchen/records/Item/composables/useKitchenItemWorkspace.ts)
   coordinates authorized acquisition and edits for the canonical Item pages

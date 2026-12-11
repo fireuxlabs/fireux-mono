@@ -14,13 +14,11 @@ Misebox supply native pages at `/workspace/overview`, `/workspace/identity`,
 The sidebar renders the four generic links for guests and signed-in users.
 App layouts compose the [shared dashboard](app/components/Workspace/Dashboard.vue)
 and pass their domain menu through its `navigation` slot. The App owns the
-destination pages. The sidebar uses the saved User name and avatar when
-available and the Firebase Auth identity otherwise.
+destination pages. The sidebar uses Firebase Auth identity.
 
-`provideWorkspace()` provides Auth, User, and AppUser through Vue context.
-Descendants use `useWorkspace()`. The sidebar reads `auth.user` and
-`user.detail.data`. The shared layout works before an App supplies an
-Entity ID. Kitchen and Project acquisition stays with their respective Entities.
+`provideWorkspace()` supplies Auth and AppUser through Vue context.
+Descendants use `useWorkspace()`. Kitchen and Project acquisition stay with
+their respective Entities.
 
 ## Historical runtime
 

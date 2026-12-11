@@ -14,9 +14,8 @@
           load-more control.
         </p>
         <p>
-          The <ULink to="/apps">Apps directory</ULink> uses this pattern. See
-          <ULink to="/patterns/page-composition">Page composition</ULink> for
-          the code.
+          See <ULink to="/patterns/page-composition">Page composition</ULink> for
+          the pattern.
         </p>
       </UPageSection>
 

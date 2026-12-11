@@ -73,10 +73,6 @@ dev-only diagnostics at the nearest owner of the facts they show.
 - [Menus](../../packages/extensions/fireux-kitchens/src/runtime/pages/menus/index.vue)
   uses its own scoped directory transport and contextual filters. See the
   [Menu family](family-menu.md) for those read contracts.
-- [Ecosystem Apps](../../packages/extensions/fireux-ecosystem/src/runtime/pages/apps/index.vue)
-  uses an Ecosystem scope. The [FireUX Apps page](../../packages/core/fireux-core/entities/App/components/Collection.vue)
-  owns platform scope, page copy and structured SEO.
-
 ## Naming and verification
 
 Use Entity Collection Page for the route family. Name components for the work

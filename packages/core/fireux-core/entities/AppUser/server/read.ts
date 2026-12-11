@@ -3,11 +3,11 @@ import { createError, setResponseHeader, type H3Event } from 'h3'
 import { isFirestoreDocumentId } from '../../../server/utils/firestore-document-id'
 import { requireFirebaseUser, useFirestoreServer } from '../../../server/utils/firebase'
 import { isConfiguredAppId, matchActiveAppBinding } from '../../App/server/read'
-import { APP_USER_ROLES, APP_USER_SUBSCRIPTIONS, type AppUser, type WorkspaceReference } from './app-user.model'
+import type { AppUser, WorkspaceReference } from './app-user.model'
 
 export async function acquireAppUser(event: H3Event) {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
-  const { uid, signInProvider } = await requireFirebaseUser(event)
+  const { uid } = await requireFirebaseUser(event)
   const { public: publicConfig, fireux } = useRuntimeConfig(event)
   const appId = publicConfig.fireux?.appId
   if (!isConfiguredAppId(appId)) {
@@ -27,39 +27,19 @@ export async function acquireAppUser(event: H3Event) {
     throw createError({
       statusCode: 404,
       statusMessage: 'App membership not found',
-      data: {
-        code: 'APP_MEMBERSHIP_NOT_FOUND',
-        creationAvailable: signInProvider !== 'anonymous',
-      },
+      data: { code: 'APP_MEMBERSHIP_NOT_FOUND' },
     })
   }
   return { ...toAppUserResponse(appId, data), uid }
 }
 
 export function toAppUserResponse(appId: string, data: Record<string, unknown>): AppUser & { appId: string } {
-  const role = APP_USER_ROLES.find(value => value === data.role)
-  const subscription = APP_USER_SUBSCRIPTIONS.find(value => value === data.subscription)
-  if (!role || !subscription) {
-    throw createError({ statusCode: 409, statusMessage: 'Invalid stored App membership' })
-  }
-
-  const { myWorkspaces, primaryWorkspace } = data
+  const { myWorkspaces } = data
   if (!Array.isArray(myWorkspaces) || !myWorkspaces.every(isWorkspaceReference)) {
     throw createError({ statusCode: 409, statusMessage: 'Invalid stored AppUser Workspace references' })
   }
 
-  const workspaces = myWorkspaces.map(({ type, id }) => ({ type, id }))
-  const membership = { appId, role, subscription, myWorkspaces: workspaces }
-  if (primaryWorkspace === undefined) return membership
-
-  const primary = isWorkspaceReference(primaryWorkspace)
-    ? workspaces.find(({ type, id }) => type === primaryWorkspace.type && id === primaryWorkspace.id)
-    : undefined
-  if (!primary) {
-    throw createError({ statusCode: 409, statusMessage: 'Invalid stored AppUser primary Workspace' })
-  }
-
-  return { ...membership, primaryWorkspace: primary }
+  return { appId, myWorkspaces: myWorkspaces.map(({ type, id }) => ({ type, id })) }
 }
 
 function isWorkspaceReference(value: unknown): value is WorkspaceReference {

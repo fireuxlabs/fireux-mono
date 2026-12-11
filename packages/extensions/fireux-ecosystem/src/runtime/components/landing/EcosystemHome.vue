@@ -36,16 +36,6 @@
         </slot>
       </template>
 
-      <template v-if="showApps" #apps>
-        <FireLandingAppCollection
-          :controller="appsController"
-          :title="`${appName}'s Apps`"
-          action-label="Explore all apps"
-          action-to="/apps"
-          :exclude-ids="[appId]"
-          :minimum-items="2"
-        />
-      </template>
     </FireLandingProductIndex>
 
     <slot />
@@ -55,7 +45,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useFireUXConfig } from 'fireux-core/runtime/app/composables/config/FireUXConfig'
-import { useAppCollection } from 'fireux-core/runtime/app/composables/useAppCollection'
 import type {
   LandingPricingPlan,
   LandingOperationRailItem,
@@ -84,21 +73,7 @@ const props = withDefaults(
   }
 )
 
-const { appId, appName } = useFireUXConfig()
-const appsController = useAppCollection('/api/apps?limit=24')
-const eligibleApps = computed(() =>
-  appsController.apps.value.filter(
-    (app) => app.status === 'active' && app.id !== appId
-  )
-)
-const showApps = computed(
-  () =>
-    appsController.outcome.value === 'pending' ||
-    appsController.outcome.value === 'error' ||
-    eligibleApps.value.length > 1
-)
-const regionOrder = computed(() => [
-  ...(props.surfaceItems.length ? (['surfaces'] as const) : []),
-  ...(showApps.value ? (['apps'] as const) : []),
-])
+const { appName } = useFireUXConfig()
+const regionOrder = computed(() => props.surfaceItems.length ? ['surfaces'] as const : [])
+
 </script>

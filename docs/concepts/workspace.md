@@ -74,7 +74,7 @@ The consuming App owns navigation. CRUD stays with the Entity.
 App designation limits eligible IDs and is
 enforced at the data access boundary.
 
-The shared Workspace layout provides Auth, User and AppUser through Vue
+The shared Workspace layout provides Auth and AppUser through Vue
 context and composes the Nuxt UI dashboard. The App owns the experience and
 the Entity owns acquisition. The Workspace Foundation rebuild starts with
 identity and one Entity. Interactive switching remains deferred. See the

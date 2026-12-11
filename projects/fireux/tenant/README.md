@@ -7,7 +7,7 @@ catalogue. The App document supplies its role and application identity. The
 historical FireUX ecosystem scope is still explicit in Nuxt configuration.
 
 The landing page keeps Michel's public company and contact information
-and composes Core App Detail and the public Product Collection.
+and composes the public Product Collection.
 `/products/[id]` uses the shared Product Detail. Products require published
 records with `source_app_id: 'fireux-tenant'` in the App's configured database.
 

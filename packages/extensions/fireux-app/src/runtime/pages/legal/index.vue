@@ -6,7 +6,6 @@
     />
 
     <UPageBody>
-      <FireLegalAppNotices />
       <FireLegalDocuments />
     </UPageBody>
   </UPage>

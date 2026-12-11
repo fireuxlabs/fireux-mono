@@ -7,7 +7,7 @@ import { getDesignatedKitchenId, hasMiseboxKitchenWorkspace } from './read-scope
 export async function requireKitchenAccount(event: H3Event) {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
   const { uid, signInProvider } = await requireFirebaseUser(event)
-  if (signInProvider === 'anonymous') {
+  if (signInProvider === 'anonymous' && !hasMiseboxKitchenWorkspace(event)) {
     throw createError({ statusCode: 403, statusMessage: 'Sign in with a FireUX account' })
   }
   const appId = useRuntimeConfig(event).public.fireux?.appId

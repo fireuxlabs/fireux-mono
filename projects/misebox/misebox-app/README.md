@@ -1,16 +1,17 @@
 <!-- projects/misebox/misebox-app/README.md -->
 # Misebox App
 
-Misebox composes the native FireUX Core App, Ecosystem, Auth, User and AppUser
+Misebox composes the native FireUX Core App, Ecosystem, Auth and AppUser
 experiences. It adds `fireux-kitchens/layer` for [Kitchen](../../../packages/extensions/fireux-kitchens/README.md).
 Users can list and open their authorized Kitchens. AppUser membership is
 independent of Kitchen ownership. Misebox is operational-first and is the
 first implementation of the [shared Workspace page convention](../../../docs/concepts/workspace.md#app-experiences-and-page-structure).
 The [Workspace entrance](app/pages/workspace/index.vue) is available at `/workspace`
 and at its native alias `/`. It renders the shared Workspace shell with the
-account identity in the sidebar. The entrance is available before a Kitchen
-ID is available. `useKitchenWorkspace()` resolves the first Kitchen in AppUser `myKitchens` and
-renders its name in the navbar and its DetailCard in the main panel.
+account identity in the sidebar. The entrance restores the Firebase session or signs in anonymously when none
+exists. AppUser is acquired or created for that UID. The Kitchen Workspace
+creates and acquires a Kitchen when `myWorkspaces` is empty. It acquires an
+existing Kitchen from the array when one is present.
 The read-only [Menu Collection](app/pages/workspace/menus/index.vue) at
 `/workspace/menus` uses `useKitchenMenuWorkspace()` to list the selected Kitchen's
 Menus. The native Menu Detail route at `/workspace/menus/:menuId` uses the same
@@ -19,9 +20,8 @@ The read-only Kitchen Item Collection
 at `/workspace/menus/items` and the Item Detail page both use `useKitchenItemWorkspace()`.
 Item links open `/workspace/menus/items/:itemId`. Authorised managers can edit
 native Items and change availability from the Detail.
-The [Misebox AppUser model](entities/AppUser/server/app-user.fields.ts) stores
-`myKitchens` as an array of Kitchen IDs on the existing membership document.
-New memberships store an empty array. AppUser Detail requires the stored field.
+The [Core AppUser model](../../../packages/core/fireux-core/entities/AppUser/server/app-user.model.ts)
+stores typed `myWorkspaces` references on the membership document.
 The Kitchen directory lives at `/kitchens`. Direct Kitchen detail and management
 pages share the Workspace layout. Personal account content lives at `/account`.
 

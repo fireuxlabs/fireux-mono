@@ -1,9 +1,9 @@
 <!-- packages/core/fireux-core/README.md -->
 # fireux-core
 
-Core is the native Nuxt layer for FireUX’s App, Ecosystem, User, and AppUser
-capabilities. It owns the Firebase Admin connection, public App and Ecosystem
-reads, protected User and AppUser operations, and reusable Vue views.
+Core is the native Nuxt layer for FireUX’s App, Ecosystem, Auth, and AppUser
+capabilities. It owns the Firebase Admin connection, App admission, public Ecosystem
+reads, protected AppUser operations, and reusable Vue views.
 
 Consuming Apps own Nuxt assembly, page composition, and styling. Deployment
 configuration supplies Firebase targets and credentials. App, Ecosystem, and
@@ -77,7 +77,7 @@ Application Default Credentials.
 ## Directory ownership
 
 Core's FireUX domain spine lives in [`entities/`](entities/). App, AppUser,
-Ecosystem, Item and User keep their own components, composables, shared
+Ecosystem and Item keep their own components, composables, shared
 contracts and server operations there where needed. The native runtime spine
 keeps app infrastructure in `app/`, generic shared utilities in `shared/`, and
 Nitro routes and infrastructure in `server/`. See the
@@ -138,28 +138,15 @@ supported currency codes.
 Extensions define their own Item kinds and own acquisition, storage,
 authorization and specialized terms. Currency belongs to the commercial context.
 
-### App Entity reference
+### App admission
 
-App is the first native Entity reference. Its first slice covers reads.
-Core owns the [stored model](entities/App/server/app.model.ts), [trusted operations](entities/App/server/read.ts),
-and App presentation. The consuming application owns routes, layouts, and
-composition. The Firestore document ID gives the App its identity. Nitro
-validates the deployment scope and projects active App records, including
-permitted public links and media.
+The App ID comes from `runtimeConfig.public.fireux.appId`. AppUser verifies
+the caller and uses the [App admission check](entities/App/server/read.ts)
+to validate the configured App record's status, role and Ecosystem binding.
+The App record is read inside the membership creation transaction.
 
-[`useApp()`](entities/App/composables/useApp.ts) is the Vue entry point.
-
-| Call | Responsibility |
-| --- | --- |
-| `useApp()` | Acquire the configured App once per Nuxt SSR context. Detail, Wordmark, and the Holzworm landing layout reuse the hydrated result. |
-| `useApp({ id })` | Acquire one App within the configured Ecosystem. The ID can be reactive. Each selected ID has its own Nuxt data key. |
-| `useApp({ collection: true })` | Return the native Nuxt read and the next-page action for all active Apps within scope, including the running App when in scope. |
-
-`AppDetail` handles acquisition states and renders the prop-driven
-`AppDetailCard`. `AppWordmark` renders branding. The existing `AppCollection`
-component presents **Other apps in this ecosystem** and excludes the running
-App in that view. The [Nitro routes](server/api/app/) use the configured Firebase target.
-App writes require an agreed operator experience and authority.
+[AppWordmark](app/components/App/Wordmark.vue) uses bundled artwork and the
+name declared in `app/app.config.ts`.
 
 ### Ecosystem Entity
 
@@ -174,85 +161,36 @@ The [protected Project collection](../../extensions/fireux-projects/README.md)
 checks Project ownership and includes active and inactive linked Ecosystems.
 It shares Core's [Ecosystem projection](entities/Ecosystem/server/to-response.ts).
 
-### Auth, User and AppUser
+### Auth and AppUser
 
-The App configures Firebase. VueFire supplies Auth readiness and identity.
-The account Auth view uses native Firebase provider sign-in and sign-out
-with the configured VueFire Auth instance.
-[Core Auth](app/composables/useAuth.ts) exposes the Firebase User, session
-readiness, UID, and an explicit `signInAnonymously()` action for configured
-browsers. The consuming experience decides when to call it. The Firebase
-client plugin attaches ID tokens to protected requests. Auth is a capability and has no persisted entity model.
-Both Detail views consume their own Entity composable. Profile creation and
-AppUser join are explicit actions that refresh the shared Detail after
-success.
-AppUser self-read and join use the verified caller and the configured App.
-They require the same active App and deployment scope as public App
-acquisition. An unscoped standalone App can support membership without an
-Ecosystem. Their cards own entity presentation and render when data is available.
+Firebase Auth establishes the UID. VueFire supplies reactive session readiness
+and identity. [Core Auth](app/composables/useAuth.ts) exposes
+`signInAnonymously()` to experiences that need a session when none exists.
+The consuming App chooses how to present sign-in.
 
-User and AppUser have server-owned persistence models. Operations validate
-stored data and Nitro infers responses from their projections. Core reads
-ignore historical audit stamps. User provisioning and AppUser joining create
-profile and membership documents without audit stamps. User provisioning
-still records consent versions and server timestamps in a private document.
-The required versions are shared with the browser.
+[`useAppUser()`](entities/AppUser/composables/useAppUser.ts) acquires membership
+for the verified UID and configured App. When the membership read reports that
+the membership is missing, the composable uses the existing authenticated
+creation command. The [transaction](entities/AppUser/server/create.ts) checks
+the App’s active deployment binding and creates one ordinary membership with
+an empty `myWorkspaces` array. Existing memberships are reused. Account and
+App IDs scope the request and its published result.
 
-[`useUser()`](entities/User/composables/useUser.ts) acquires the authenticated
-User through a client-only Nuxt request keyed by Firebase UID. Its `detail`
-exposes `data`, `status`, and `error`. The data is available only when the
-response ID matches the current UID. The
-[provisioning transaction](entities/User/server/create.ts) owns profile
-creation, handle reservation, and private consent.
+`myWorkspaces` is the stored AppUser contract. It contains typed entity
+references. Workspace acquires from that array and creates a Kitchen when
+the array is empty. Domain operations enforce resource authorization
+independently. Existing User profiles and consent records remain stored.
 
-[`useAppUser()`](entities/AppUser/composables/useAppUser.ts) acquires AppUser
-Detail for the current Firebase UID and configured App. Its `detail` exposes
-`data`, `status`, and `error`, and only exposes data matching both identities.
-The [join transaction](entities/AppUser/server/create.ts) requires a User
-before creating a membership with role `user` and subscription `free`.
-Rejoining returns the existing membership.
-
-Core owns the same AppUser Detail and join routes in every App. Each
-membership stores `myWorkspaces`, an array of typed Entity references that
-starts empty. An optional `primaryWorkspace` references one entry in that
-array. Apps resolve their own Entity types through the existing Workspace and
-Entity composables. References carry identity only. Entity operations still
-enforce their own authorization.
-
-Each protected read reports a stable reason and creation availability in its
-missing-entity response. The POST checks its own authority independently.
-Unexpected token verification failures log the Firebase operation and SDK code
-on the server. The response stays generic and the diagnostic excludes tokens
-and account data.
-Unexpected exceptions reach Nitro's native error logger with their original
-stacks.
-
-User and AppUser use native Nuxt `useFetch()` with `$firebaseFetch`. The
-reactive key includes the UID and, for AppUser, the configured App ID.
-`enabled` gates acquisition until the required identity exists. Check the
-returned identity before exposing data because Nuxt can temporarily retain
-data across a key change. `server: false` keeps the read client-side.
-`serialize: false` keeps the browser response out of Nuxt payload data.
-`dedupe: 'defer'` shares pending requests for the same key. See the
-[Entity operation convention](../../../docs/concepts/entities.md#entity-and-workspace-patterns).
-
-Mutations use the authenticated fetch and start from their owning Entity.
-The transport checks that VueFire and Firebase Auth agree on the account before
-requesting its token, because Auth can change before VueFire publishes the new
-user. It checks Firebase Auth again after token acquisition.
-Domain callers cancel outdated actions and reconcile their own results.
-Use Nuxt's read controls to refresh or invalidate the affected account and
-endpoint.
+Unexpected token verification failures log the Firebase operation and SDK
+code without tokens or account data. Unexpected exceptions reach Nitro's
+native error logger.
 
 The [server handlers](server/api/) use singular kebab-case entity namespaces.
 Use `/api/{entity}/{responsibility}` for a trusted-context operation and
 `/api/{entity}/{id}/{responsibility}` where a caller can select an ID.
-For example, `/api/app/detail` resolves the configured App,
-`/api/app/collection` lists scoped Apps, and `/api/app/{id}/detail` selects a
-scoped App. `/api/ecosystem/detail` uses the configured Ecosystem.
-`/api/user/detail` and `/api/user/create` resolve the verified caller.
+`/api/ecosystem/detail` uses the configured Ecosystem.
 `/api/app-user/detail` and `/api/app-user/create` use that caller and the
 trusted configured App. Use GET for reads and POST for creation.
-User creation and AppUser self-join require a verified non-anonymous account.
+AppUser uses the verified Firebase UID, including an anonymous UID.
 
 [Development checkpoint](../../../docs/handoffs/2026-11-26-native-core-checkpoint.md)

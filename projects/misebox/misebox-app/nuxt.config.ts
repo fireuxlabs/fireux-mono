@@ -14,10 +14,6 @@ export default defineNuxtConfig({
     public: {
       fireux: { appId: 'misebox-app' },
       firebaseClient,
-      profileConsent: {
-        termsUrl: 'https://misebox.app/legal/terms',
-        privacyUrl: 'https://misebox.app/legal/privacy',
-      },
     },
   },
 })

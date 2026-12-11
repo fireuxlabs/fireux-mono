@@ -1,6 +1,5 @@
 <template>
   <UContainer>
-    <AppDetail />
     <section class="metalbau" aria-labelledby="metalbau-title">
       <div class="metalbau-hero">
         <p class="metalbau-kicker">

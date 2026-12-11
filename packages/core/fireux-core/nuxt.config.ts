@@ -6,11 +6,8 @@ const entityPath = (path: string) => fileURLToPath(new URL(`./entities/${path}`,
 export default defineNuxtConfig({
   components: [
     'components',
-    { path: entityPath('App/components'), prefix: 'App' },
-    { path: entityPath('AppUser/components'), prefix: 'AppUser' },
     { path: entityPath('Ecosystem/components'), prefix: 'Ecosystem' },
     { path: entityPath('Item/components'), prefix: 'Item' },
-    { path: entityPath('User/components'), prefix: 'User' },
   ],
   imports: {
     dirs: [entityPath('*/composables')],

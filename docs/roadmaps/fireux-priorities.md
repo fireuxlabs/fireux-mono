@@ -19,11 +19,15 @@ the [Task 2.3 reference verification](#task-23-identity-verification).
 acquisition and autosave across two open Misebox pages. The deployed Kitchen
 read boundary remains a separate Rules issue.
 [Task 5](../task-5-workspace-manifestation.md) starts from the acquired AppUser
-and branches on `myWorkspaces`. Develop Kitchen → Items → Menus. The earlier
+and branches on `myWorkspaces`. The current entry uses Auth → AppUser →
+Workspace. Native User profiles are retired and their stored records and
+consent history are retained. Develop Kitchen → Items → Menus. The earlier
 Service implementation, guest Collection and dependent Collection Orders are
 retired. Services will be rebuilt after the Menu foundation.
 
 ## Task 2.3 identity verification
+
+This records the earlier pipeline before the native User profile was retired.
 
 Manual verification used the existing Misebox account in Chrome on localhost.
 Initial load and signed-in reload restored Auth, User, and AppUser with
@@ -59,7 +63,7 @@ acceptance before starting the next slice.
 ## Release and verification gates
 
 - **Hosted Firebase verification.** Confirm authorized writes on
-  the configured target before hosted verification. Reverify User privacy, browser
+  the configured target before hosted verification. Reverify browser
   access and named-database portal SSR. Review the Admin named-database SDK
   release status before using it in production.
 - **Production Rules and IAM.** Verify the exact target, shared named-database

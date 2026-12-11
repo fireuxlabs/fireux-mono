@@ -1,4 +1,4 @@
-<!-- packages/core/fireux-core/entities/App/components/Wordmark.vue -->
+<!-- packages/core/fireux-core/app/components/App/Wordmark.vue -->
 <template>
   <img
     v-if="wordmark && wordmark !== failedWordmark"
@@ -12,9 +12,6 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{
-  brand?: { name: string; lightWordmark: string; darkWordmark: string }
-}>()
 const { app } = useAppConfig() as { app?: { name?: string } }
 const colorMode = useColorMode()
 const mounted = ref(false)
@@ -22,12 +19,12 @@ const failedWordmark = ref<string>()
 
 onMounted(() => { mounted.value = true })
 
-const name = computed(() => props.brand?.name ?? app?.name ?? 'Home')
+const name = computed(() => app?.name ?? 'Home')
 const wordmark = computed(() => {
   if (!mounted.value || colorMode.unknown) return undefined
   return colorMode.value === 'dark'
-    ? props.brand?.darkWordmark ?? '/img/app/wordmark-dark.png'
-    : props.brand?.lightWordmark ?? '/img/app/wordmark-light.png'
+    ? '/img/app/wordmark-dark.png'
+    : '/img/app/wordmark-light.png'
 })
 </script>
 

@@ -8,13 +8,10 @@ import {
   defineComponent,
   h,
   nextTick,
-  onScopeDispose,
   ref,
   shallowReactive,
-  watch,
 } from 'vue'
 import { useAppUser } from '../../packages/core/fireux-core/entities/AppUser/composables/useAppUser.ts'
-import { useUser } from '../../packages/core/fireux-core/entities/User/composables/useUser.ts'
 
 const nuxt = new URL('./dist/app/', import.meta.resolve('nuxt/package.json'))
 const modules = {
@@ -72,169 +69,120 @@ const hooks = registerHooks({
     return result
   },
 })
-const nativeModule = await import(new URL('composables/fetch.js', nuxt).href)
-const nativeUseFetch = nativeModule.useFetch
-assert.equal(
-  typeof nativeUseFetch,
-  'function',
-  Object.keys(nativeModule).join(',')
-)
+const { useAsyncData } = await import(new URL('composables/asyncData.js', nuxt).href)
 hooks.deregister()
 
-for (const [kind, useEntity, missingCode] of [
-  ['user', useUser, 'USER_PROFILE_NOT_FOUND'],
-  ['app-user', useAppUser, 'APP_MEMBERSHIP_NOT_FOUND'],
-]) {
-  test(`native ${kind} acquires once per account, cancels old work, and shares refreshes`, async (t) => {
-    const appId = 'test-app'
-    const account = ref('account-a')
-    const requests = []
-    const consumers = new Map()
-    let read
-    const payload = { data: {}, _errors: shallowReactive({}) }
-    const response = (uid, marker) => kind === 'user' ? { id: uid, marker } : { uid, appId, marker }
-    const nuxtApp = {
-      _asyncData: shallowReactive({}),
-      _asyncDataPromises: {},
-      payload,
-      static: { data: {} },
-      hook: () => () => {},
-      $firebaseFetch: (request, options) => new Promise((resolve, reject) => {
-        requests.push({ account: account.value, request, ...options, resolve, reject })
-      }),
-    }
-    const globals = {
-      protectedReadTestApp: nuxtApp,
-      useNuxtApp: () => nuxtApp,
-      useRuntimeConfig: () => ({ public: { fireux: { appId } } }),
-      useAuth: () => ({ uid: account }),
-      useFetch(...args) {
-        read = nativeUseFetch(...args)
-        return read
-      },
-      computed,
-      onScopeDispose,
-      ref,
-      watch,
-    }
-    Object.assign(globalThis, globals)
-    t.after(() => {
-      for (const name of Object.keys(globals)) delete globalThis[name]
-    })
-
-    const consumer = defineComponent({
-      props: { name: String },
-      setup(props) {
-        const entity = useEntity()
-        consumers.set(props.name, entity)
-        return () => h('span', entity.detail.data.value?.marker)
-      },
-    })
-    const root = defineComponent({
-      setup: () => () => h('main', [
-        h(consumer, { name: 'primary' }),
-        h(consumer, { name: 'secondary' }),
-      ]),
-    })
-    const { createApp } = createRenderer({
-      createElement: () => ({}),
-      insert() {},
-      remove() {},
-      setElementText() {},
-      patchProp() {},
-      parentNode: () => ({}),
-      nextSibling: () => null,
-    })
-    const app = createApp(root)
-    app.mount({})
-    t.after(() => app.unmount())
-
-    const primary = consumers.get('primary')
-    const secondary = consumers.get('secondary')
-    const request = (index, path, uid) => {
-      assert.equal(requests[index].request, `/api/${kind}/${path}`)
-      assert.equal(requests[index].account, uid)
-      return requests[index]
-    }
-    const submit = entity => kind === 'user' ? entity.create({
-      displayName: 'Account B',
-      handle: 'account-b',
-      acceptedTerms: true,
-      acknowledgedPrivacy: true,
-    }) : entity.join()
-    const missing = Object.assign(new Error('Missing identity'), {
-      statusCode: 404,
-      data: { data: { code: missingCode, creationAvailable: true } },
-    })
-
-    assert.equal(requests.length, 1)
-    const initialRead = read
-    request(0, 'detail', 'account-a').resolve(response('account-a', 'initial'))
-    await initialRead
-    assert.deepEqual(secondary.detail.data.value, response('account-a', 'initial'))
-
-    const staleRefresh = initialRead.refresh()
-    const staleRequest = request(1, 'detail', 'account-a')
-    account.value = 'account-b'
-    await nextTick()
-    assert.equal(staleRequest.signal.aborted, true)
-    assert.equal(requests.length, 3)
-    staleRequest.resolve(response('account-a', 'stale'))
-    await staleRefresh
-    assert.equal(primary.detail.data.value, undefined)
-
-    request(2, 'detail', 'account-b').reject(missing)
-    await new Promise(resolve => setImmediate(resolve))
-    assert.equal(primary.detail.missing.value, true)
-    assert.equal(secondary.detail.missing.value, true)
-
-    const creation = submit(primary)
-    const post = request(3, 'create', 'account-b')
-    assert.equal(post.method, 'POST')
-    if (kind === 'user') {
-      assert.equal(post.body.display_name, 'Account B')
-      assert.equal(post.body.handle, 'account-b')
-      assert.ok(post.body.terms_version)
-      assert.ok(post.body.privacy_version)
-    }
-    post.resolve({})
-    await new Promise(resolve => setImmediate(resolve))
-    request(4, 'detail', 'account-b').resolve(response('account-b', 'created'))
-    await creation
-    assert.deepEqual(secondary.detail.data.value, response('account-b', 'created'))
-    assert.deepEqual(payload.data, {})
-
-    const missingAgain = read.refresh()
-    request(5, 'detail', 'account-b').reject(missing)
-    await missingAgain
-    const cancelled = submit(primary)
-    const pending = request(6, 'create', 'account-b')
-    account.value = undefined
-    await nextTick()
-    assert.equal(pending.signal.aborted, true)
-    pending.resolve({})
-    await cancelled
-    assert.equal(primary.detail.data.value, undefined)
-    assert.equal(primary.detail.error.value, undefined)
-    assert.equal(primary.detail.status.value, 'idle')
-    assert.equal(requests.length, 7)
-
-    const available = kind === 'user' ? primary.detail.canCreate : primary.detail.canJoin
-    account.value = 'anonymous-account'
-    request(7, 'detail', 'anonymous-account').reject(Object.assign(new Error('Missing identity'), {
-      statusCode: 404,
-      data: { data: { code: missingCode, creationAvailable: false } },
-    }))
-    await new Promise(resolve => setImmediate(resolve))
-    assert.equal(primary.detail.missing.value, true)
-    assert.equal(available.value, false)
-
-    const failedRead = read.refresh()
-    request(8, 'detail', 'anonymous-account').reject(Object.assign(new Error('Unexpected error'), { statusCode: 500 }))
-    await failedRead
-    assert.equal(primary.detail.status.value, 'error')
-    assert.equal(primary.detail.error.value?.statusCode, 500)
-    assert.equal(primary.detail.missing.value, false)
-    assert.equal(available.value, false)
+test('AppUser acquires existing membership or creates it once for the current UID', async (t) => {
+  const appId = 'test-app'
+  const account = ref('account-a')
+  const requests = []
+  const consumers = []
+  const payload = { data: {}, _errors: shallowReactive({}) }
+  const membership = (uid, myWorkspaces = []) => ({ uid, appId, myWorkspaces })
+  const nuxtApp = {
+    _asyncData: shallowReactive({}),
+    _asyncDataPromises: {},
+    payload,
+    static: { data: {} },
+    hook: () => () => {},
+    $firebaseFetch: (path, options) => new Promise((resolve, reject) => {
+      requests.push({ path, uid: account.value, ...options, resolve, reject })
+    }),
+  }
+  const globals = {
+    protectedReadTestApp: nuxtApp,
+    useNuxtApp: () => nuxtApp,
+    useRuntimeConfig: () => ({ public: { fireux: { appId } } }),
+    useAuth: () => ({ uid: account }),
+    useAsyncData,
+    computed,
+  }
+  Object.assign(globalThis, globals)
+  t.after(() => {
+    for (const name of Object.keys(globals)) delete globalThis[name]
   })
-}
+
+  const consumer = defineComponent({
+    setup() {
+      const { detail } = useAppUser()
+      consumers.push(detail)
+      return () => h('span', detail.data.value?.uid)
+    },
+  })
+  const root = defineComponent({
+    setup: () => () => h('main', [h(consumer), h(consumer)]),
+  })
+  const { createApp } = createRenderer({
+    createElement: () => ({}),
+    insert() {},
+    remove() {},
+    setElementText() {},
+    patchProp() {},
+    parentNode: () => ({}),
+    nextSibling: () => null,
+  })
+  const app = createApp(root)
+  app.mount({})
+  t.after(() => app.unmount())
+
+  const [primary, secondary] = consumers
+  const request = (index, route, uid) => {
+    const entry = requests[index]
+    assert.equal(entry.path, `/api/app-user/${route}`)
+    assert.equal(entry.uid, uid)
+    return entry
+  }
+  const settle = () => new Promise(resolve => setImmediate(resolve))
+  const missing = Object.assign(new Error('Missing membership'), {
+    statusCode: 404,
+    data: { data: { code: 'APP_MEMBERSHIP_NOT_FOUND' } },
+  })
+
+  assert.equal(requests.length, 1)
+  const existing = membership('account-a', [{ type: 'kitchen', id: 'existing' }])
+  request(0, 'detail', 'account-a').resolve(existing)
+  await settle()
+  assert.deepEqual(secondary.data.value, existing)
+  assert.equal(requests.length, 1)
+
+  const staleRefresh = primary.refresh()
+  const stale = request(1, 'detail', 'account-a')
+  account.value = 'account-b'
+  await nextTick()
+  assert.equal(stale.signal.aborted, true)
+  stale.reject(missing)
+  await staleRefresh
+  assert.equal(primary.data.value, undefined)
+  assert.equal(requests.length, 3)
+
+  request(2, 'detail', 'account-b').reject(missing)
+  await settle()
+  const create = request(3, 'create', 'account-b')
+  assert.equal(create.method, 'POST')
+  create.resolve(membership('account-b'))
+  await settle()
+  assert.deepEqual(primary.data.value, membership('account-b'))
+  assert.deepEqual(secondary.data.value, membership('account-b'))
+  assert.deepEqual(payload.data, {})
+  assert.equal(requests.length, 4)
+
+  const next = primary.refresh()
+  request(4, 'detail', 'account-b').reject(missing)
+  await settle()
+  const pendingCreate = request(5, 'create', 'account-b')
+  account.value = undefined
+  await nextTick()
+  assert.equal(pendingCreate.signal.aborted, true)
+  pendingCreate.resolve(membership('account-b'))
+  await next
+  assert.equal(primary.data.value, undefined)
+  assert.equal(primary.error.value, undefined)
+  assert.equal(primary.status.value, 'idle')
+
+  account.value = 'account-c'
+  await nextTick()
+  request(6, 'detail', 'account-c').reject(Object.assign(new Error('App unavailable'), { statusCode: 404 }))
+  await settle()
+  assert.equal(primary.error.value?.statusCode, 404)
+  assert.equal(requests.length, 7)
+})

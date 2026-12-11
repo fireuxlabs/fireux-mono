@@ -9,13 +9,6 @@ Apps own their copy and pricing profiles. Core retains membership, subscription
 access and capacity checks, account consent, neutral controls and layout shells.
 Main discovery and child-App composition belong to `fireux-ecosystem`.
 
-## Public metadata reference
-
-The shared layer owns the retained metadata viewer. Native Core supplies
-[App public projections](../../core/fireux-core/entities/App/server/read.ts). An App
-owns route registration, public copy, and indexing. Confirm the consuming
-App exposes a metadata route before documenting it as available.
-
 ## App assembly
 
 [`defineFireuxApp`](src/config.ts) validates the App recipe and returns native

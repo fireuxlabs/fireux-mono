@@ -3,7 +3,7 @@
   <UPageCard
     v-if="auth"
     as="section"
-    :description="ready && !user ? 'Sign in to access your profile.' : undefined"
+    :description="ready && !user ? 'Sign in to access your account.' : undefined"
   >
     <template #title><h2>{{ user && !user.isAnonymous ? 'Your account' : 'Sign in' }}</h2></template>
 

@@ -18,7 +18,7 @@ explains policy composition.
 
 Keep actor, resource, operation, and runtime target explicit.
 
-- Firebase Auth verifies the caller. App membership, subscription, Workspace
+- Firebase Auth verifies the caller. App membership, Workspace
   access, Team roster, and ownership express separate facts. Check the exact
   App, account, and resource required by the operation. Resolve the current
   App from trusted runtime configuration. A selected route, an acquired UI
@@ -58,15 +58,12 @@ a client-write target. Canonical Project is in `fireux/projects`.
 The owning App or ecosystem determines the named database for its domain.
 Separate bindings retain their own lifecycle and Rules authority.
 
-Core User is canonical personal identity. AppUser is authority for membership
-in the configured App. The native
-[User transaction](../../packages/core/fireux-core/entities/User/server/create.ts)
-creates profile, handle reservation, and private consent atomically. The
+Firebase Auth owns session identity. The
 [AppUser transaction](../../packages/core/fireux-core/entities/AppUser/server/create.ts)
-requires a User profile and keeps membership role and subscription under
-server control. A locator can support discovery but cannot grant membership
-or resource access. Cross-database relationships require explicit
-reconciliation because one Firestore transaction cannot span databases.
+uses the verified UID and configured App to establish membership with an
+empty `myWorkspaces` array. Workspace references support acquisition.
+Membership and resource access require their own authority. Existing profile and consent
+records are retained.
 
 App's `ecosystem_id` owns its Ecosystem relationship. Reuse trusted App and
 Project creation when relationships must be established together. A
@@ -78,7 +75,7 @@ and its link to the current membership. Revocation or a replacement membership
 cannot revive old grants. Native Misebox management verifies the current App
 membership and exact Kitchen authority at the route and again in write
 transactions. See the [Kitchen authority source](../../packages/extensions/fireux-kitchens/entities/Kitchen/server/access.ts)
-and its [role contract](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-and-its-records).
+and its [Kitchen access contract](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-and-its-records).
 
 ## Ownership boundaries and verification
 

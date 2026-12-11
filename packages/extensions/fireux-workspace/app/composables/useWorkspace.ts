@@ -6,7 +6,6 @@ const workspaceKey: InjectionKey<ReturnType<typeof provideWorkspace>> = Symbol('
 export function provideWorkspace() {
   const workspace = {
     auth: useAuth(),
-    user: useUser(),
     appUser: useAppUser(),
   }
   provide(workspaceKey, workspace)

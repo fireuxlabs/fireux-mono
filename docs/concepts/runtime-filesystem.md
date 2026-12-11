@@ -48,8 +48,6 @@ identity vocabulary where the Entity has that property: `short_name`, `slug`,
 `updated_at`. Preserve audit authorship and domain lifecycle distinctions
 when migrating stored fields.
 
-User and AppUser keep their own profile and membership fields.
-[User](../../packages/core/fireux-core/entities/User/server/user.model.ts),
 [AppUser](../../packages/core/fireux-core/entities/AppUser/server/app-user.model.ts),
 [Kitchen](../../packages/extensions/fireux-kitchens/entities/Kitchen/server/kitchen.model.ts),
 [Project](../../packages/extensions/fireux-projects/entities/Project/server/project.model.ts),
@@ -66,13 +64,11 @@ route handlers.
 
 ## Native references
 
-- [Core App](../../packages/core/fireux-core/README.md#app-entity-reference)
-  is the first native Entity reference. It keeps the persisted model and
-  trusted operations in `entities/App/server/`, HTTP entry points in `server/api/app/`,
-  and the composable and presentations in `entities/App/`.
-  [Ecosystem](../../packages/core/fireux-core/entities/Ecosystem/),
-  [User](../../packages/core/fireux-core/entities/User/), and
-  [AppUser](../../packages/core/fireux-core/entities/AppUser/) colocate their domain code the same way.
+- Core keeps the [App admission check](../../packages/core/fireux-core/entities/App/server/read.ts)
+  under `entities/App/server/`. The [AppWordmark](../../packages/core/fireux-core/app/components/App/Wordmark.vue)
+  is native App infrastructure. [Ecosystem](../../packages/core/fireux-core/entities/Ecosystem/)
+  and [AppUser](../../packages/core/fireux-core/entities/AppUser/) own their
+  domain code under `entities/`.
 - [Project](../../packages/extensions/fireux-projects/entities/Project/)
   and [Kitchen](../../packages/extensions/fireux-kitchens/entities/Kitchen/)
   colocate presentation, acquisition, models and trusted operations under

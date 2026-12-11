@@ -15,10 +15,6 @@ export default defineNuxtConfig({
     public: {
       fireux: { appId: 'baeren-ringgenberg' },
       firebaseClient,
-      profileConsent: {
-        termsUrl: '',
-        privacyUrl: '',
-      },
     },
   },
 })

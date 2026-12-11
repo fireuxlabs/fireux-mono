@@ -6,7 +6,7 @@ Status: developer-authorised Misebox slice under the
 ## Current slice
 
 At Workspace entry, use the successfully acquired AppUser. If
-`myWorkspaces` is non-empty, acquire its primary or first Kitchen through
+`myWorkspaces` is non-empty, acquire its first Kitchen through
 `useKitchen()`. If it is empty, call the Kitchen-owned creation operation and
 refresh AppUser so the new reference follows the same acquisition path.
 

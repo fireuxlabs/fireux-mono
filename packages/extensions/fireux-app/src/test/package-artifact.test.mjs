@@ -71,11 +71,7 @@ for (const name of ['fireux-app', 'fireux-ecosystem']) {
         assert.equal(manifest.dependencies['fireux-app'], '0.1.0')
         assert.ok(existsSync(resolve(packed, manifest.exports['./layer'])))
         for (const file of [
-          'pages/apps/index.vue',
-          'pages/apps/[id].vue',
-          'pages/apps/create.vue',
-          'server/api/apps/index.get.ts',
-          'server/api/apps/[id].get.ts',
+          'components/landing/EcosystemHome.vue',
         ]) {
           assert.ok(existsSync(join(packed, 'src/runtime', file)), file)
         }

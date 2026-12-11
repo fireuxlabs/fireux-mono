@@ -1,8 +1,7 @@
 # Holzworm
 
 Holzworm is a standalone catalogue for wooden laser-engraving concepts in
-Bern. The landing page introduces the business and uses Core App Detail
-to read its published identity from `/api/app/detail` during SSR.
+Bern. The landing page introduces the business and presents its product catalogue.
 It extends [the native Product layer](../../../packages/extensions/fireux-products/README.md)
 to show the published catalogue on the home page and individual records at
 `/products/{id}`. The [parked catalogue source](app/catalogue/index.vue) and

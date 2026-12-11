@@ -69,8 +69,8 @@ Authentication establishes identity and is available to every App role.
 Public functionality can be available without sign-in. Core supplies Firebase
 Auth and VueFire plus the shared account experience. Consuming Apps provide
 deployment settings, choose the sign-in provider and compose the experience.
-Auth is a Core system. User and AppUser are [Entities](entities.md#identity-plus-membership)
-with independent persistence and authority. Server operations enforce
+Auth is a Core system. [AppUser](entities.md#identity-plus-membership) owns
+App-specific membership. Server operations enforce
 permissions independently of the UI.
 
 ## Configuration and acquisition
@@ -82,10 +82,8 @@ it. Nuxt renders it. Assign each fact a single authoritative owner.
   and layers in native Nuxt configuration. Environment overrides apply to
   declared settings. Credentials remain private.
 - **FireUX Core** owns Firebase integration and target validation.
-- **The Firestore App document** owns authoritative App identity and
-  metadata, including name, short name, description, contact information,
-  branding and published asset references, role, status and Ecosystem membership. The stored asset field remains
-  `media`. Bundled assets belong to the consuming App.
+- **The Firestore App document** supplies the status, role and Ecosystem
+  membership used by App admission. Bundled assets belong to the consuming App.
 - **Repository documentation** owns development context, product intent and
   working instructions.
 
@@ -93,27 +91,16 @@ Derive or validate any copies needed for build-time assets or trusted
 deployment restrictions. A private deployment scope is a security setting
 separate from the App document's stored Ecosystem membership. The server selects its own App by the configured
 App ID and Firebase target. A deployment with an Ecosystem scope requires a
-matching record. An Ecosystem-free deployment can read its own active,
-valid standalone App with absent membership. Peer acquisition requires its
-own configured Ecosystem scope. Both reads expose explicit public projections.
-App reads omit malformed optional metadata and select only permitted public
-links and media.
+matching record. An Ecosystem-free deployment can admit an active standalone
+App with absent membership.
 
-AppUser self-read and join use the verified caller and the configured App.
-They apply the same active App, role and deployment scope rules as public
-self-acquisition, including an unscoped standalone App with absent
-membership. New membership creation also requires a User profile.
+AppUser uses the verified caller and configured App. The same active App,
+role and deployment scope checks apply to membership acquisition and
+creation. The verified UID identifies the caller.
 
-App, Ecosystem, User and AppUser describe their stored documents in
-server-owned models. Document paths establish identity. Core has no common
-audit stamp requirement. Historical stamps remain private. Operations own
-runtime validation and project API responses. The entity’s `read.ts` owns
-detail and collection acquisition. Other responsibilities use descriptive
-filenames. Nitro infers the response types.
-Views declare component props where presentation needs a direct input.
-
-Use native Nuxt SSR to acquire the running App once and reuse the result
-across its presentation. Add no replacement configuration or state framework.
+Ecosystem and AppUser describe their stored documents in server-owned models.
+Document paths establish identity. Operations own runtime validation and
+project API responses. Nitro infers response types.
 
 Choose browser or Nitro access per operation. Direct browser reads require
 an authorized Rules boundary and approval for the full stored document.

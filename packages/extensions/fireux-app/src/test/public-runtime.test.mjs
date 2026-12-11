@@ -78,7 +78,6 @@ test('The App layer supplies public presentation without adding commercial surfa
         'AppPricingCatalogue',
         'AppPricingTier',
         'FireLegalDocuments',
-        'FireLegalAppNotices',
         'FireLegalBrowserStorage',
         'FireLegalPrivacyPolicy',
         'FireLegalTermsOfService',

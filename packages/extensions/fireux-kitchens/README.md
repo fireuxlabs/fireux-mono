@@ -74,7 +74,9 @@ Misebox uses the default `runtimeConfig.kitchen` scope of `owned`. A deployment
 with `scope: 'designated'` must set a valid Kitchen document `id` in its private
 runtime config. The server read boundaries restrict collection and detail to
 that document. Misebox merges directly assigned Kitchens and Kitchens available
-through verified membership-bound grants.
+through verified membership-bound read grants. Kitchen reads require App
+membership and a matching owner, manager, operator or read grant. Management
+requires the Kitchen's explicit manager assignment.
 [`useKitchen(id)`](entities/Kitchen/composables/useKitchen.ts) acquires one
 authorized Kitchen and exposes `detail: { data, status, error }`.
 The Misebox Workspace home uses `detail.editName()` to save name edits through
@@ -83,8 +85,8 @@ Firestore listener supplies the canonical Kitchen fields. The Detail scope
 check supplies capability flags, and the Workspace header and Detail card
 consume the same acquired Kitchen.
 [`useKitchenWorkspace()`](entities/Kitchen/composables/useKitchenWorkspace.ts)
-uses the primary or first Kitchen reference in AppUser `myWorkspaces` for the Kitchen ID and exposes
-Kitchen Detail on demand.
+uses the first Kitchen reference in AppUser `myWorkspaces` and exposes
+Kitchen Detail on demand. An empty array creates and acquires a Kitchen.
 The [Kitchen directory](../../../projects/misebox/misebox-app/app/pages/kitchens/index.vue)
 still requires consumer alignment.
 
