@@ -13,13 +13,30 @@ Collection and Detail use authorized acquisition, preserve the approved
 visual designs, and share Core Pill and Card presentations. See the
 [Workspace and Kitchen Item checkpoint](../handoffs/2026-12-09-workspace-kitchen-item-checkpoint.md)
 for the Item baseline. Task 2.4 migrated the 30 memberships and verified live
-acquisition. Task 3 aligned shared identity acquisition. Task 2.3 account
-lifecycle verification and the intermittent AppUser 500 remain open.
+acquisition. Task 3 aligned shared identity acquisition. The developer accepted
+the [Task 2.3 reference verification](#task-23-identity-verification).
 [Alpha 6](../handoffs/2026-12-11-alpha-6-zero-wombling.md) parks
 [Task 4](../task-4-live-kitchen-data-pilot.md) and
 [Task 5](../task-5-workspace-manifestation.md) for instruction correction
 and a read-only tooling review. The hosted Kitchen projection and raw-read
 boundaries still need separate review.
+
+## Task 2.3 identity verification
+
+Manual verification used the existing Misebox account in Chrome on localhost.
+Initial load and signed-in reload restored Auth, User, and AppUser with
+matching identities and the expected Kitchen reference. Sign-out cleared the
+UID, profile, membership, and Workspace references. Both Detail states became
+idle, with no new Detail requests after sign-out.
+
+Google sign-in and reopening the account page after closing its tab both
+restored the existing account. In each captured trace, User and AppUser
+started in parallel, issued one Detail request each, and returned HTTP 200.
+The traces showed no profile or membership creation calls.
+
+Account switching remains unverified. The intermittent AppUser HTTP 500 was
+not reproduced and remains unresolved. Resume investigation when new evidence
+is available.
 
 ## Working sequence
 

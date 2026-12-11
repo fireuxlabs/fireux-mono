@@ -22,22 +22,40 @@
     </template>
 
     <template v-if="ready" #footer>
-      <UButton v-if="user && !user.isAnonymous" label="Sign out" color="neutral" variant="outline" :loading="busy" @click="signOut" />
-      <UButton v-else :label="signInLabel" :loading="busy" @click="signIn?.(provider)" />
+      <UButton v-if="user && !user.isAnonymous" label="Sign out" color="neutral" variant="outline" :loading="busy" @click="changeSession('sign-out')" />
+      <UButton v-else :label="signInLabel" :loading="busy" @click="changeSession('sign-in')" />
     </template>
   </UPageCard>
 </template>
 
 <script setup lang="ts">
-import type { AuthProvider } from 'firebase/auth'
+import { signInWithPopup, signOut, type AuthProvider } from 'firebase/auth'
+import { useFirebaseAuth } from 'vuefire'
 
-defineProps<{
+const props = defineProps<{
   signInLabel: string
   provider: AuthProvider
 }>()
 
-const auth = useAuth()
-const { user, ready, busy, error, signIn, signOut } = auth ?? {}
+const auth = useRuntimeConfig().public.firebaseClient ? useFirebaseAuth() : null
+const { user, ready } = useAuth()
+const busy = ref(false)
+const error = ref('')
+
+async function changeSession(action: 'sign-in' | 'sign-out') {
+  if (!auth || !ready.value || busy.value) return
+
+  busy.value = true
+  error.value = ''
+  try {
+    if (action === 'sign-in') await signInWithPopup(auth, props.provider)
+    else await signOut(auth)
+  } catch {
+    error.value = action === 'sign-in' ? 'Could not sign in.' : 'Could not sign out.'
+  } finally {
+    busy.value = false
+  }
+}
 </script>
 
 <style scoped>

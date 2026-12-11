@@ -169,8 +169,8 @@ It shares Core's [Ecosystem projection](entities/Ecosystem/server/to-response.ts
 ### Auth, User and AppUser
 
 The App configures Firebase. VueFire supplies Auth readiness and identity.
-The Auth, User and AppUser views are pending alignment with the acquisition
-contracts below.
+The account Auth view uses native Firebase provider sign-in and sign-out
+with the configured VueFire Auth instance.
 [Core Auth](app/composables/useAuth.ts) exposes the Firebase User, session
 readiness, UID, and an explicit anonymous sign-in operation for configured
 browsers. The consuming experience decides when to call it. The Firebase
