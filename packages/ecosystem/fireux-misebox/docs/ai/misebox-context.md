@@ -56,6 +56,11 @@ is the designated-Kitchen comparison when that scope matters.
   resolves that Kitchen and [Item Workspace](../../../../extensions/fireux-kitchens/entities/Kitchen/records/Item/composables/useKitchenItemWorkspace.ts)
   coordinates authorized acquisition and edits for the canonical Item pages
   under `/workspace/menus/items`.
+- The [Service Catalogue](../../../../extensions/fireux-kitchens/entities/Kitchen/records/Service/shared/catalogue.ts)
+  declares the capabilities shown at `/workspace/services`. The
+  [authorised Service reader](<../../../../extensions/fireux-kitchens/server/api/kitchen/[id]/services.get.ts>)
+  reads the selected Kitchen's `offerings` and supplies linked Menu names.
+  Catalogue membership by itself creates no Service setup.
 - KitchenItem exists independently of Menus, Recipes, and Services. Its native
   management experience edits identity, classification and availability.
   Existing Item amounts are recorded

@@ -86,7 +86,7 @@ consume the same acquired Kitchen.
 uses the primary or first Kitchen reference in AppUser `myWorkspaces` for the Kitchen ID and exposes
 Kitchen Detail on demand.
 The [Kitchen directory](../../../projects/misebox/misebox-app/app/pages/kitchens/index.vue)
-and native Service views still require consumer alignment.
+and earlier Service setup views still require consumer alignment.
 
 [`useKitchenItemWorkspace()`](entities/Kitchen/records/Item/composables/useKitchenItemWorkspace.ts)
 scopes Item Collection, Detail and editing to the selected Kitchen. After a
@@ -122,6 +122,14 @@ without changing Menu placements. Collection rechecks availability when an
 order is submitted. Item creation, image editing and price editing are outside
 this Workspace surface. The handlers validate paired price and currency when
 supplied directly.
+## Service acquisition
+
+The [Service Catalogue route](<server/api/kitchen/[id]/services.get.ts>) uses the
+existing Misebox Kitchen authorization and reads saved Services from the
+Kitchen's `offerings` collection. It returns the fields used by the catalogue
+and the names of linked Menus from the same Kitchen. An empty collection
+leaves all catalogue capabilities unconfigured.
+
 ## Collection service
 
 Kitchen owns the [Collection setup](entities/Kitchen/records/Service/server/collection.ts)

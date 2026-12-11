@@ -19,7 +19,9 @@ the [Task 2.3 reference verification](#task-23-identity-verification).
 acquisition and autosave across two open Misebox pages. The deployed Kitchen
 read boundary remains a separate Rules issue.
 [Task 5](../task-5-workspace-manifestation.md) starts from the acquired AppUser
-and branches on `myWorkspaces`. The Service Catalogue remains parked.
+and branches on `myWorkspaces`. The
+[Service Catalogue reader](../../packages/extensions/fireux-kitchens/README.md#service-acquisition)
+uses canonical Kitchen `offerings`. Other Service work remains parked.
 
 ## Task 2.3 identity verification
 

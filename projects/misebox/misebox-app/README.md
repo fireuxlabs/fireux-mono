@@ -15,6 +15,11 @@ The read-only [Menu Collection](app/pages/workspace/menus/index.vue) at
 `/workspace/menus` uses `useKitchenMenuWorkspace()` to list the selected Kitchen's
 Menus. The native Menu Detail route at `/workspace/menus/:menuId` uses the same
 Workspace context and the existing manager-authorised Menu read.
+The read-only [Service Collection](app/pages/workspace/services/index.vue) uses
+`useKitchenServiceWorkspace()` to match the selected Kitchen's saved settings
+from `offerings` to Misebox's eight Service capabilities. It shows configuration
+states, linked Menu names and saved interaction settings. A capability without
+a saved setup can be viewed in the catalogue.
 The read-only Kitchen Item Collection
 at `/workspace/menus/items` and the Item Detail page both use `useKitchenItemWorkspace()`.
 Item links open `/workspace/menus/items/:itemId`. Authorised managers can edit
