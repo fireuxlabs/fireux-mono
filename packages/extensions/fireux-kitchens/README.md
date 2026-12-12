@@ -24,20 +24,10 @@ description when the operator leaves it blank. Slug, operating
 currency, visibility, operational context, short name and artwork are optional.
 Kitchen owns its presentation. An optional explicit `place_id` references a
 Place whose information can populate Kitchen identity.
-Kitchen may exist without any assigned people. `owner_id` identifies the legal
-owner and responsible contact. `manager_id` identifies the Misebox professional
-who manages the Workspace on the owner's behalf and can act as an Operator.
-`operator_ids` identifies team members whose access follows their membership
-and entitlements. Dev is an AppUser role with Manager and Operator capabilities
-within its App scope. Management authority establishes no legal ownership.
-Authenticated reads project Kitchen-owned presentation and keep operational
-context and authority assignments out of the directory payload. Kitchen
-creation and editing are paused in the native UI. Creation requires active
-Misebox membership and a FireUX profile and creates an unassigned Kitchen.
-The [authority check](entities/Kitchen/server/access.ts) gates management on a direct
-Manager assignment or a Dev membership with a valid grant to that Kitchen.
-Owners, Operators and currently granted members can read the Kitchens in their
-authorized scope. Manager operations still require the Misebox Workspace App.
+Kitchen may exist without assigned people. Existing owner, manager and
+operator fields are retained as stored information. Workspace access comes
+from the linked Misebox AppUser. Trusted creation writes the private Kitchen
+and its typed reference in one transaction.
 
 [Menu](entities/Menu/shared/menu.model.ts) is an entity with Kitchen-scoped storage.
 [KitchenItem](entities/Kitchen/records/Item/shared/item.model.ts) is a Kitchen-owned
@@ -73,10 +63,12 @@ authorized Kitchens.
 Misebox uses the default `runtimeConfig.kitchen` scope of `owned`. A deployment
 with `scope: 'designated'` must set a valid Kitchen document `id` in its private
 runtime config. The server read boundaries restrict collection and detail to
-that document. Misebox merges directly assigned Kitchens and Kitchens available
-through verified membership-bound read grants. Kitchen reads require App
-membership and a matching owner, manager, operator or read grant. Management
-requires the Kitchen's explicit manager assignment.
+that document. The verified caller’s Misebox AppUser at
+`apps/misebox-app/users/{uid}` must contain the exact `{ type: 'kitchen', id }`
+in `myWorkspaces` for Collection, Detail and updates. The server owns the
+array and rechecks the reference in write transactions. The authored
+Firestore Rules use the same relationship for direct reads. Kitchen root
+writes go through trusted Nitro operations.
 [`useKitchen(id)`](entities/Kitchen/composables/useKitchen.ts) acquires one
 authorized Kitchen and exposes `detail: { data, status, error }`.
 The Misebox Workspace home uses `detail.editName()` to save name edits through
@@ -115,8 +107,8 @@ the same Core presentations as the Item Detail previews.
 [Create](entities/Kitchen/records/Item/server/create.ts) and
 [Update](entities/Kitchen/records/Item/server/update.ts) use the shared
 [Kitchen acquisition](entities/Kitchen/server/require-read.ts) and recheck
-[management authority](entities/Kitchen/server/access.ts) inside their transactions.
-The Workspace Item Detail lets authorised managers edit name, description,
+[Kitchen reference](entities/Kitchen/server/read.ts) inside their transactions.
+The Workspace Item Detail lets authorised Workspace members edit name, description,
 classification and availability for native Items. The availability switch
 and form use the same guarded update. Missing `available` means available.
 The native public Menu consults canonical Item availability without changing

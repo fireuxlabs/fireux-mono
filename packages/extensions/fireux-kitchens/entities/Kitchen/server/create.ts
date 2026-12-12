@@ -28,8 +28,6 @@ export async function createKitchenWorkspace(db: Firestore, uid: string) {
     const document: Kitchen = {
       name: `My Workspace ${uid.slice(0, 5)}`,
       description: '',
-      owner_id: uid,
-      manager_id: uid,
       visible: false,
     }
     transaction.create(kitchen, document)

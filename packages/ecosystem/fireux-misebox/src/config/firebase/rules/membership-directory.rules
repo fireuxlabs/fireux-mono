@@ -1,3 +1,4 @@
+// packages/ecosystem/fireux-misebox/src/config/firebase/rules/membership-directory.rules
 // @fireux-ecosystem-rules-fragment misebox/membership-directory
     // @fireux-core-rules owner-stamp
     // @fireux-core-rules membership-path
@@ -21,30 +22,13 @@
       return /databases/$(database)/documents/$(collectionName)/$(workspaceId)/team/$(userId);
     }
 
-    function canReadKitchenWorkspace(kitchenId) {
-      let rootPath = workspaceRootPath('kitchens', kitchenId);
-      let teamPath = workspaceTeamPath('kitchens', kitchenId, request.auth.uid);
-      let member = get(teamPath);
-      return isAuthenticated() &&
-        exists(rootPath) &&
-        isAppMember('misebox-app') &&
-        exists(teamPath) &&
-        member.data.user_id == request.auth.uid &&
-        member.data.status == 'active' &&
-        member.data.role in ['owner', 'operator', 'member'];
-    }
-
-    function canOperateKitchenWorkspace(kitchenId) {
-      let rootPath = workspaceRootPath('kitchens', kitchenId);
-      let teamPath = workspaceTeamPath('kitchens', kitchenId, request.auth.uid);
-      let member = get(teamPath);
-      return isAuthenticated() &&
-        exists(rootPath) &&
-        isAppMember('misebox-app') &&
-        exists(teamPath) &&
-        member.data.user_id == request.auth.uid &&
-        member.data.status == 'active' &&
-        member.data.role in ['owner', 'operator'];
+    function hasKitchenWorkspace(kitchenId) {
+      let membership = appMembershipPath('misebox-app', request.auth.uid);
+      return request.auth != null &&
+        exists(workspaceRootPath('kitchens', kitchenId)) &&
+        exists(membership) &&
+        get(membership).data.myWorkspaces is list &&
+        {'type': 'kitchen', 'id': kitchenId} in get(membership).data.myWorkspaces;
     }
 
     function hasValidWorkspaceManagement(data) {

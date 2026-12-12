@@ -1,7 +1,7 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/server/create.ts
 import type { DocumentReference } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import { requireKitchenManager } from '../../../server/access'
+import { readKitchen } from '../../../server/read'
 import { readItemInput } from './input'
 import { projectItem } from '../shared/item.model'
 
@@ -14,7 +14,7 @@ export async function createItem(reference: DocumentReference, uid: string, inpu
   }
   const item = reference.collection('items').doc()
   await reference.firestore.runTransaction(async (transaction) => {
-    await requireKitchenManager(reference, uid, transaction)
+    await readKitchen(reference, uid, transaction)
     transaction.create(item, fields)
   })
   return projectItem(item.id, fields)

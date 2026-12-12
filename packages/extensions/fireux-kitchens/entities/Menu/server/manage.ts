@@ -5,7 +5,7 @@ import { isItemPrice } from 'fireux-core/item'
 import { createError } from 'h3'
 import type { MenuDocument } from '../shared/menu.model'
 import { projectItem } from '../../Kitchen/records/Item/shared/item.model'
-import { requireKitchenManager } from '../../Kitchen/server/access'
+import { readKitchen } from '../../Kitchen/server/read'
 
 type NativeMenu = MenuDocument & { status: 'draft' | 'published' }
 
@@ -32,7 +32,7 @@ export async function createMenuDraft(kitchen: DocumentReference, uid: string, i
   const draft: NativeMenu = { name: name.trim(), description: '', status: 'draft', visible: false, items: [] }
   const reference = kitchen.collection('menus').doc()
   await kitchen.firestore.runTransaction(async (transaction) => {
-    await requireKitchenManager(kitchen, uid, transaction)
+    await readKitchen(kitchen, uid, transaction)
     transaction.create(reference, draft)
   })
   return { id: reference.id }
@@ -43,7 +43,7 @@ export async function changeManagedMenu(kitchen: DocumentReference, uid: string,
   const reference = kitchen.collection('menus').doc(id)
 
   return await kitchen.firestore.runTransaction(async (transaction) => {
-    const owner = await requireKitchenManager(kitchen, uid, transaction)
+    const owner = await readKitchen(kitchen, uid, transaction)
     const data = (await transaction.get(reference)).data()
     if (!isNativeMenu(data)) throw createError({ statusCode: 404, statusMessage: 'Menu not found.' })
 

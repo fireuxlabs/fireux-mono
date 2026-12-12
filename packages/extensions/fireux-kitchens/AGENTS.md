@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-kitchens/AGENTS.md -->
 # Working in FireUX Kitchens
 
 Follow the [root operating agreement](../../../AGENTS.md) and
@@ -14,7 +15,11 @@ unaligned consumers for a later slice.
 to scope acquisition and updates. Keep each read on demand. Availability belongs
 to the Kitchen Item and must never rewrite Menu placements.
 
-Preserve Kitchen authorization and trusted operations. Decide which
+The verified account’s Misebox AppUser `myWorkspaces` Kitchen reference
+authorizes reads and edits. Trusted creation writes the reference with the
+Kitchen. Keep the reference server-controlled and recheck it inside write
+transactions. Existing assignments and grants are stored history. Review advanced security
+and Team roles separately before production release. Decide which
 capability results may be public before exposing any internal workflow or
 data. See the [Misebox Item contract](../../ecosystem/fireux-misebox/README.md#misebox-item)
 for optional hospitality presentation.

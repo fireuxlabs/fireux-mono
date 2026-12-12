@@ -3,7 +3,7 @@ import type { Firestore } from 'firebase-admin/firestore'
 import { isCurrency } from 'fireux-core/currency'
 import { createError } from 'h3'
 import type { Kitchen } from './kitchen.model'
-import { requireKitchenManager } from './access'
+import { readKitchen } from './read'
 
 type KitchenChanges = Partial<Pick<Kitchen, 'name' | 'description' | 'slug' | 'currency' | 'visible'>>
 
@@ -48,7 +48,7 @@ export async function updateKitchen(db: Firestore, uid: string, id: string, inpu
   const kitchens = db.collection('kitchens')
   const reference = kitchens.doc(id)
   return db.runTransaction(async (transaction) => {
-    const existing = await requireKitchenManager(reference, uid, transaction)
+    const existing = await readKitchen(reference, uid, transaction)
 
     const currency = existing.get('currency')
     if (changes.currency && isCurrency(currency) && changes.currency !== currency) {

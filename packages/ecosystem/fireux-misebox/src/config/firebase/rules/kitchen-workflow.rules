@@ -1,3 +1,4 @@
+// packages/ecosystem/fireux-misebox/src/config/firebase/rules/kitchen-workflow.rules
 // @fireux-ecosystem-rules-fragment misebox/kitchen-workflow
     match /kitchens/{kitchenId} {
         function hasKitchenWorkflowParent() {
@@ -38,10 +39,10 @@
           }
 
           allow get, list: if hasKitchenWorkflowParent() &&
-            canReadKitchenWorkspace(kitchenId);
+            hasKitchenWorkspace(kitchenId);
           allow create: if hasKitchenWorkflowParent() &&
             isValidFirestoreDocumentId(wasteEventId) &&
-            canOperateKitchenWorkspace(kitchenId) &&
+            hasKitchenWorkspace(kitchenId) &&
             isValidKitchenWasteEvent(request.resource.data) &&
             request.resource.data.occurred_at == request.time &&
             request.resource.data.created.at == request.time &&
@@ -58,10 +59,10 @@
 
         match /stations/{stationId} {
           allow get, list: if hasKitchenWorkflowParent() &&
-            (canReadKitchenWorkspace(kitchenId));
+            (hasKitchenWorkspace(kitchenId));
           allow create: if hasKitchenWorkflowParent() &&
             isValidFirestoreDocumentId(stationId) &&
-            (canOperateKitchenWorkspace(kitchenId)) &&
+            (hasKitchenWorkspace(kitchenId)) &&
             isValidKitchenStation(request.resource.data, kitchenId) &&
             request.resource.data.created.at == request.time &&
             request.resource.data.created.by == request.auth.uid &&
@@ -69,7 +70,7 @@
             request.resource.data.updated.at == request.time &&
             request.resource.data.updated.by == request.auth.uid;
           allow update: if hasKitchenWorkflowParent() &&
-            (canOperateKitchenWorkspace(kitchenId)) &&
+            (hasKitchenWorkspace(kitchenId)) &&
             isValidKitchenStation(request.resource.data, kitchenId) &&
             request.resource.data.kitchen_id == resource.data.kitchen_id &&
             request.resource.data.created == resource.data.created &&
@@ -79,7 +80,7 @@
             request.resource.data.updated.at == request.time &&
             request.resource.data.updated.by == request.auth.uid;
           allow delete: if hasKitchenWorkflowParent() &&
-            (canOperateKitchenWorkspace(kitchenId));
+            (hasKitchenWorkspace(kitchenId));
         }
 
 
@@ -187,10 +188,10 @@
           }
 
           allow get, list: if hasKitchenWorkflowParent() &&
-            (canReadKitchenWorkspace(kitchenId));
+            (hasKitchenWorkspace(kitchenId));
           allow create: if hasKitchenWorkflowParent() &&
             isValidFirestoreDocumentId(prepItemId) &&
-            (canOperateKitchenWorkspace(kitchenId)) &&
+            (hasKitchenWorkspace(kitchenId)) &&
             isValidKitchenPrepItem(request.resource.data) &&
             request.resource.data.created.at == request.time &&
             request.resource.data.created.by == request.auth.uid &&
@@ -198,7 +199,7 @@
             request.resource.data.updated.at == request.time &&
             request.resource.data.updated.by == request.auth.uid;
           allow update: if hasKitchenWorkflowParent() &&
-            (canOperateKitchenWorkspace(kitchenId)) &&
+            (hasKitchenWorkspace(kitchenId)) &&
             isValidKitchenPrepItem(request.resource.data) &&
             request.resource.data.kitchen_id == resource.data.kitchen_id &&
             request.resource.data.created == resource.data.created &&
@@ -210,7 +211,7 @@
             request.resource.data.updated.at == request.time &&
             request.resource.data.updated.by == request.auth.uid;
           allow delete: if hasKitchenWorkflowParent() &&
-            (canOperateKitchenWorkspace(kitchenId));
+            (hasKitchenWorkspace(kitchenId));
 
           match /{nested=**} {
             allow get, list, create, update, delete: if false;

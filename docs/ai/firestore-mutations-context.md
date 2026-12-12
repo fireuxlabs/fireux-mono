@@ -1,3 +1,4 @@
+<!-- docs/ai/firestore-mutations-context.md -->
 # Firestore mutation GPT context
 
 Updated: 2026-12-06
@@ -70,11 +71,13 @@ Project creation when relationships must be established together. A
 relationship move is a separately authorized operation. Do not hide it
 inside an ordinary record update.
 
-For membership-bound domain access, validate the grant for the current App
-and its link to the current membership. Revocation or a replacement membership
-cannot revive old grants. Native Misebox management verifies the current App
-membership and exact Kitchen authority at the route and again in write
-transactions. See the [Kitchen authority source](../../packages/extensions/fireux-kitchens/entities/Kitchen/server/access.ts)
+For the Kitchen Workspace MVP, the verified user’s Misebox AppUser
+`myWorkspaces` entry of type `kitchen` and exact document ID grants read and edit
+access. Trusted creation writes the Kitchen and its reference atomically.
+Nitro rechecks the current reference in write transactions. Authored Rules
+check the same relationship for direct Kitchen reads and deny client AppUser
+writes. Stored assignments, grant indexes and timestamps confer no Kitchen
+Workspace access. See the [Kitchen acquisition source](../../packages/extensions/fireux-kitchens/entities/Kitchen/server/read.ts)
 and its [Kitchen access contract](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-and-its-records).
 
 ## Ownership boundaries and verification

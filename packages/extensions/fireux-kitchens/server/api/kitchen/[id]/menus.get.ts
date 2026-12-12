@@ -8,6 +8,6 @@ export default defineEventHandler(async (event) => {
   if (!hasMiseboxKitchenWorkspace(event)) {
     throw createError({ statusCode: 503, statusMessage: 'Kitchen Menus are unavailable for this App' })
   }
-  const { reference, kitchen, manager } = await requireKitchenRead(event)
-  return { ...await readKitchenMenus(reference.collection('menus')), kitchenName: kitchen.name, detailAvailable: manager }
+  const { reference, kitchen } = await requireKitchenRead(event)
+  return { ...await readKitchenMenus(reference.collection('menus')), kitchenName: kitchen.name, detailAvailable: true }
 })

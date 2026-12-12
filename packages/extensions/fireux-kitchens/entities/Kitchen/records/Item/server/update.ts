@@ -3,7 +3,7 @@ import { isCurrency } from 'fireux-core/currency'
 import { isItemPrice } from 'fireux-core/item'
 import { FieldValue, type DocumentReference } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import { requireKitchenManager } from '../../../server/access'
+import { readKitchen } from '../../../server/read'
 import { readItemInput } from './input'
 import { projectItem } from '../shared/item.model'
 
@@ -11,7 +11,7 @@ export async function updateItem(reference: DocumentReference, uid: string, id: 
   const { identity, kind, available, priceTerms } = readItemInput(input)
   const item = reference.collection('items').doc(id)
   return reference.firestore.runTransaction(async (transaction) => {
-    await requireKitchenManager(reference, uid, transaction)
+    await readKitchen(reference, uid, transaction)
     const existing = await transaction.get(item)
     if (!existing.exists) throw createError({ statusCode: 404, statusMessage: 'Item not found' })
     const kitchenId: unknown = existing.get('kitchen_id')

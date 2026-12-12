@@ -8,6 +8,6 @@ export default defineEventHandler(async (event) => {
   if (!hasMiseboxKitchenWorkspace(event)) {
     throw createError({ statusCode: 404, statusMessage: 'Kitchen Workspace is unavailable.' })
   }
-  const { db, access } = await requireKitchenAccount(event)
-  return createKitchenWorkspace(db, access.uid)
+  const { db, uid } = await requireKitchenAccount(event)
+  return createKitchenWorkspace(db, uid)
 })

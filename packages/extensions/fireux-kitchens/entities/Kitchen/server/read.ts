@@ -1,9 +1,31 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/server/read.ts
-import type { DocumentSnapshot, Firestore } from 'firebase-admin/firestore'
+import type { DocumentReference, DocumentSnapshot, Firestore, Transaction } from 'firebase-admin/firestore'
+import { createError } from 'h3'
 import type { Kitchen } from './kitchen.model'
-import { kitchenAuthority, readKitchenAccess } from './access'
 
-type KitchenAccess = Awaited<ReturnType<typeof readKitchenAccess>>
+async function readKitchenIds(db: Firestore, uid: string, transaction?: Transaction) {
+  const reference = db.doc(`apps/misebox-app/users/${uid}`)
+  const membership = await (transaction ? transaction.get(reference) : reference.get())
+  const workspaces: unknown = membership.get('myWorkspaces')
+  if (!Array.isArray(workspaces)) return []
+
+  const ids = workspaces.flatMap((workspace) => {
+    if (!workspace || typeof workspace !== 'object' || Object.keys(workspace).length !== 2) return []
+    return workspace.type === 'kitchen' && isFirestoreDocumentId(workspace.id) ? [workspace.id] : []
+  })
+  return [...new Set(ids)]
+}
+
+export async function readKitchen(reference: DocumentReference, uid: string, transaction?: Transaction) {
+  const ids = await readKitchenIds(reference.firestore, uid, transaction)
+  if (!ids.includes(reference.id)) {
+    throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
+  }
+
+  const snapshot = await (transaction ? transaction.get(reference) : reference.get())
+  if (!snapshot.exists) throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
+  return snapshot
+}
 
 export function projectKitchen(snapshot: DocumentSnapshot) {
   const kitchen = snapshot.data() as Partial<Kitchen> | undefined
@@ -24,22 +46,11 @@ export function projectKitchen(snapshot: DocumentSnapshot) {
   }
 }
 
-export async function readKitchenCollection(db: Firestore, access: KitchenAccess, designatedId: string | null) {
-  if (!access.active) return []
+export async function readKitchenCollection(db: Firestore, uid: string, designatedId: string | null) {
+  const ids = await readKitchenIds(db, uid)
+  const kitchenIds = designatedId === null ? ids : ids.filter(id => id === designatedId)
+  if (!kitchenIds.length) return []
+
   const kitchens = db.collection('kitchens')
-  const granted = designatedId ? [designatedId] : access.grantedIds
-  const [byId, ...assigned] = await Promise.all([
-    granted.length ? db.getAll(...granted.map(id => kitchens.doc(id))) : [],
-    ...(designatedId ? [] : [
-      kitchens.where('owner_id', '==', access.uid).get(),
-      kitchens.where('manager_id', '==', access.uid).get(),
-      kitchens.where('operator_ids', 'array-contains', access.uid).get(),
-    ]),
-  ])
-  const snapshots = new Map([...assigned.flatMap(result => result.docs), ...byId].map(doc => [doc.id, doc]))
-  return [...snapshots.values()].flatMap(snapshot => {
-    const data = snapshot.data()
-    const kitchen = data && kitchenAuthority(snapshot.id, data, access).read ? projectKitchen(snapshot) : null
-    return kitchen ? [kitchen] : []
-  })
+  return db.getAll(...kitchenIds.map(id => kitchens.doc(id)))
 }

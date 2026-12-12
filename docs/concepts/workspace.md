@@ -83,11 +83,12 @@ identity and one Entity. Interactive switching remains deferred. See the
 Exact Workspace reads use the entity's `require-read.ts` guard, named
 `require<Entity>Read`. The guard sets `Cache-Control: private, no-store`,
 requires a signed-in account, and validates the route ID with Core’s Firestore document ID check. Server read boundaries enforce any designation supplied
-by trusted App runtime configuration. Designation limits the target. Management
-authority requires its own verification.
-Project authorizes its own reads. Kitchen evaluates its
-[App-scoped authority and assigned access](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer).
-Items, Menus and Services reuse the same Kitchen read boundary.
+by trusted App runtime configuration. Designation limits the target.
+Project authorizes its own reads. In the Kitchen Workspace MVP, a verified
+account’s exact Kitchen reference in Misebox AppUser `myWorkspaces` authorizes
+reads and edits. The trusted Kitchen creation operation creates the reference
+atomically. Items and Menus reuse the
+[Kitchen membership boundary](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer).
 The App supplies the ID and the Entity owns acquisition and authorization.
 FireUX provides an Overview at `/projects/{id}` and an Ecosystems section at
 `/projects/{id}/ecosystems`. The section reads Ecosystems whose existing

@@ -1,15 +1,16 @@
+// packages/ecosystem/fireux-misebox/src/config/firebase/rules/kitchen-operations.rules
 // @fireux-ecosystem-rules-fragment misebox/kitchen-operations
     match /kitchens/{kitchenId} {
-        allow get: if canReadKitchenWorkspace(kitchenId);
+        allow get: if hasKitchenWorkspace(kitchenId);
         allow list, create, update, delete: if false;
 
         match /team/{userId} {
-          allow get, list: if canReadKitchenWorkspace(kitchenId);
+          allow get, list: if hasKitchenWorkspace(kitchenId);
           allow create, update, delete: if false;
         }
 
         match /tests/{testId} {
-          allow get, list: if canReadKitchenWorkspace(kitchenId);
+          allow get, list: if hasKitchenWorkspace(kitchenId);
           allow create, update, delete: if false;
         }
 
@@ -46,15 +47,15 @@
               ).data.status == 'active';
           }
 
-          allow get, list: if canReadKitchenWorkspace(kitchenId);
-          allow create: if (canOperateKitchenWorkspace(kitchenId)) &&
+          allow get, list: if hasKitchenWorkspace(kitchenId);
+          allow create: if (hasKitchenWorkspace(kitchenId)) &&
             isValidKitchenIngredient(request.resource.data) &&
             hasActiveCanonicalIngredient() &&
             request.resource.data.created.at == request.time &&
             request.resource.data.created.by == request.auth.uid &&
             request.resource.data.updated.at == request.time &&
             request.resource.data.updated.by == request.auth.uid;
-          allow update: if (canOperateKitchenWorkspace(kitchenId)) &&
+          allow update: if (hasKitchenWorkspace(kitchenId)) &&
             isValidKitchenIngredient(request.resource.data) &&
             hasActiveCanonicalIngredient() &&
             request.resource.data.ingredient_id == resource.data.ingredient_id &&
@@ -66,7 +67,7 @@
             request.resource.data.updated.by == request.auth.uid;
           // Removing a stale selection remains possible after its canonical
           // root is deprecated or merged.
-          allow delete: if canOperateKitchenWorkspace(kitchenId);
+          allow delete: if hasKitchenWorkspace(kitchenId);
 
           match /{nested=**} {
             allow get, list, create, update, delete: if false;
@@ -74,17 +75,17 @@
         }
 
         match /orders/{orderId} {
-          allow get, list: if canOperateKitchenWorkspace(kitchenId);
+          allow get, list: if hasKitchenWorkspace(kitchenId);
           allow create, update, delete: if false;
         }
 
         match /sales/{saleId} {
-          allow get, list: if canOperateKitchenWorkspace(kitchenId);
+          allow get, list: if hasKitchenWorkspace(kitchenId);
           allow create, update, delete: if false;
         }
 
         match /items/{itemId} {
-          allow get, list: if canReadKitchenWorkspace(kitchenId);
+          allow get, list: if hasKitchenWorkspace(kitchenId);
           allow create, update, delete: if false;
         }
 
@@ -104,15 +105,15 @@
               validUpdatedStamp(data.updated);
           }
 
-          allow get, list: if canReadKitchenWorkspace(kitchenId);
-          allow create: if (canOperateKitchenWorkspace(kitchenId)) &&
+          allow get, list: if hasKitchenWorkspace(kitchenId);
+          allow create: if (hasKitchenWorkspace(kitchenId)) &&
             isValidRecipe(request.resource.data) &&
             request.resource.data.created.at == request.time &&
             request.resource.data.created.by == request.auth.uid &&
             request.resource.data.created.app_id == 'misebox-app' &&
             request.resource.data.updated.at == request.time &&
             request.resource.data.updated.by == request.auth.uid;
-          allow update: if (canOperateKitchenWorkspace(kitchenId)) &&
+          allow update: if (hasKitchenWorkspace(kitchenId)) &&
             isValidRecipe(request.resource.data) &&
             request.resource.data.kitchen_id == resource.data.kitchen_id &&
             request.resource.data.created == resource.data.created &&
@@ -122,15 +123,15 @@
             ]) &&
             request.resource.data.updated.at == request.time &&
             request.resource.data.updated.by == request.auth.uid;
-          allow delete: if canOperateKitchenWorkspace(kitchenId);
+          allow delete: if hasKitchenWorkspace(kitchenId);
         }
 
         match /menus/{menuId} {
-          allow get, list: if canReadKitchenWorkspace(kitchenId);
-          allow create, update: if (canOperateKitchenWorkspace(kitchenId)) &&
+          allow get, list: if hasKitchenWorkspace(kitchenId);
+          allow create, update: if (hasKitchenWorkspace(kitchenId)) &&
             request.resource.data.keys().size() <= 100 &&
             request.resource.data.kitchen_id == kitchenId;
-          allow delete: if canOperateKitchenWorkspace(kitchenId);
+          allow delete: if hasKitchenWorkspace(kitchenId);
 
           match /sections/{sectionId} {
             function hasValidMenuSectionScope(data) {
@@ -140,14 +141,14 @@
                 data.menu_id == menuId;
             }
 
-            allow get, list: if canReadKitchenWorkspace(kitchenId);
-            allow create: if (canOperateKitchenWorkspace(kitchenId)) &&
+            allow get, list: if hasKitchenWorkspace(kitchenId);
+            allow create: if (hasKitchenWorkspace(kitchenId)) &&
               hasValidMenuSectionScope(request.resource.data);
-            allow update: if (canOperateKitchenWorkspace(kitchenId)) &&
+            allow update: if (hasKitchenWorkspace(kitchenId)) &&
               hasValidMenuSectionScope(request.resource.data) &&
               request.resource.data.kitchen_id == resource.data.kitchen_id &&
               request.resource.data.menu_id == resource.data.menu_id;
-            allow delete: if canOperateKitchenWorkspace(kitchenId);
+            allow delete: if hasKitchenWorkspace(kitchenId);
 
             match /items/{entryId} {
               function hasValidMenuItemScope(data) {
@@ -163,16 +164,16 @@
                   );
               }
 
-              allow get, list: if canReadKitchenWorkspace(kitchenId);
-              allow create: if (canOperateKitchenWorkspace(kitchenId)) &&
+              allow get, list: if hasKitchenWorkspace(kitchenId);
+              allow create: if (hasKitchenWorkspace(kitchenId)) &&
                 hasValidMenuItemScope(request.resource.data);
-              allow update: if (canOperateKitchenWorkspace(kitchenId)) &&
+              allow update: if (hasKitchenWorkspace(kitchenId)) &&
                 hasValidMenuItemScope(request.resource.data) &&
                 request.resource.data.kitchen_id == resource.data.kitchen_id &&
                 request.resource.data.menu_id == resource.data.menu_id &&
                 request.resource.data.section_id == resource.data.section_id &&
                 request.resource.data.item_id == resource.data.item_id;
-              allow delete: if canOperateKitchenWorkspace(kitchenId);
+              allow delete: if hasKitchenWorkspace(kitchenId);
             }
 
             match /{nested=**} {
@@ -224,21 +225,21 @@
           }
 
           allow get, list: if isGenericKitchenChildCollection() &&
-            (canReadKitchenWorkspace(kitchenId));
+            (hasKitchenWorkspace(kitchenId));
           allow create, update: if isGenericKitchenChildCollection() &&
-            (canOperateKitchenWorkspace(kitchenId)) &&
+            (hasKitchenWorkspace(kitchenId)) &&
             request.resource.data.keys().size() <= 100;
           allow delete: if isGenericKitchenChildCollection() &&
-            (canOperateKitchenWorkspace(kitchenId));
+            (hasKitchenWorkspace(kitchenId));
 
           match /{nested=**} {
             allow get, list: if isGenericKitchenChildCollection() &&
-              (canReadKitchenWorkspace(kitchenId));
+              (hasKitchenWorkspace(kitchenId));
             allow create, update: if isGenericKitchenChildCollection() &&
-              (canOperateKitchenWorkspace(kitchenId)) &&
+              (hasKitchenWorkspace(kitchenId)) &&
               request.resource.data.keys().size() <= 100;
             allow delete: if isGenericKitchenChildCollection() &&
-              (canOperateKitchenWorkspace(kitchenId));
+              (hasKitchenWorkspace(kitchenId));
           }
         }
       }
