@@ -11,7 +11,7 @@ The preview listens on `127.0.0.1:3027`. Its
 registration and private database. Use the
 [Core hosted read policy](../../../../packages/core/fireux-core/README.md#native-app-configuration)
 for authorized inspection.
-The landing page shows the Bären App, Misebox Ecosystem and shared account
+The landing page shows the Bären App and shared account
 experience. The Kitchen collection links to the shared Workspace with the
 Kitchen greeting. The configured designation still applies to Kitchen reads.
 

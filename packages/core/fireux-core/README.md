@@ -1,9 +1,9 @@
 <!-- packages/core/fireux-core/README.md -->
 # fireux-core
 
-Core is the native Nuxt layer for FireUX’s App, Ecosystem, Auth, and AppUser
-capabilities. It owns the Firebase Admin connection, App admission, public Ecosystem
-reads, protected AppUser operations, and reusable Vue views.
+Core is the native Nuxt layer for Firebase connectivity, Auth, App admission
+and protected AppUser operations. It also provides the shared Item contract
+and reusable Vue views.
 
 Consuming Apps own Nuxt assembly, page composition, and styling. Deployment
 configuration supplies Firebase targets and credentials. App, Ecosystem, and
@@ -76,8 +76,8 @@ Application Default Credentials.
 
 ## Directory ownership
 
-Core's FireUX domain spine lives in [`entities/`](entities/). App, AppUser,
-Ecosystem and Item keep their own components, composables, shared
+Core's FireUX domain spine lives in [`entities/`](entities/). App, AppUser
+and Item keep their own components, composables, shared
 contracts and server operations there where needed. The native runtime spine
 keeps app infrastructure in `app/`, generic shared utilities in `shared/`, and
 Nitro routes and infrastructure in `server/`. See the
@@ -90,8 +90,7 @@ owner name. Generic App components use native `app/components/` discovery.
 ## Package interface
 
 The [package manifest](package.json) exposes `fireux-core/layer` to consuming
-Apps, shared currency, price and Item utilities to domain packages, and
-`fireux-core/server/ecosystem-response` to the Project server. Core owns its
+Apps and shared currency, price and Item utilities to domain packages. Core owns its
 Firebase browser and Admin SDKs, VueFire, and H3. Consuming Apps provide Nuxt,
 Nuxt UI, and Vue as peers.
 
@@ -143,23 +142,11 @@ authorization and specialized terms. Currency belongs to the commercial context.
 The App ID comes from `runtimeConfig.public.fireux.appId`. AppUser verifies
 the caller and uses the [App admission check](entities/App/server/read.ts)
 to validate the configured App record's status, role and Ecosystem binding.
-The App record is read inside the membership creation transaction.
+The App record is read inside the membership creation transaction. Admission
+compares the configured Ecosystem ID with `ecosystem_id` on the App record.
 
 [AppWordmark](app/components/App/Wordmark.vue) uses bundled artwork and the
 name declared in `app/app.config.ts`.
-
-### Ecosystem Entity
-
-[`useEcosystem()`](entities/Ecosystem/composables/useEcosystem.ts) shares the
-configured public Ecosystem read through native Nuxt SSR and hydration.
-The [Nitro reader](entities/Ecosystem/server/read.ts) uses the server-owned model,
-derives identity from the Firestore document ID, and serves only the
-configured active record. Ecosystem Detail passes the result to its
-prop-driven Detail card.
-
-The [protected Project collection](../../extensions/fireux-projects/README.md)
-checks Project ownership and includes active and inactive linked Ecosystems.
-It shares Core's [Ecosystem projection](entities/Ecosystem/server/to-response.ts).
 
 ### Auth and AppUser
 
@@ -188,7 +175,6 @@ native error logger.
 The [server handlers](server/api/) use singular kebab-case entity namespaces.
 Use `/api/{entity}/{responsibility}` for a trusted-context operation and
 `/api/{entity}/{id}/{responsibility}` where a caller can select an ID.
-`/api/ecosystem/detail` uses the configured Ecosystem.
 `/api/app-user/detail` and `/api/app-user/create` use that caller and the
 trusted configured App. Use GET for reads and POST for creation.
 AppUser uses the verified Firebase UID, including an anonymous UID.

@@ -8,15 +8,15 @@ Role: map, not canon
 
 The consuming App owns `nuxt.config.ts`, route composition, and explicit
 runtime settings. The [Core layer](../../packages/core/fireux-core/README.md)
-provides App, Ecosystem and identity surfaces. Extend the owning native
+provides App admission, Auth and AppUser. Extend the owning native
 layers for the capabilities the App actually uses. Workspace composition
 is optional. Start with [FireUX](../../projects/fireux/fireux-app/README.md)
 or [Misebox](../../projects/misebox/misebox-app/README.md).
 
 ## Public metadata reference
 
-App and Ecosystem readers project approved presentation fields. The App
-owns its page metadata and the use of those projections. See
+The App owns its page metadata. Core uses the configured Ecosystem ID
+to check the App record’s deployment binding during admission. See
 [identity and literature](../ai/identity-literature-context.md).
 
 ## Tenant and standalone Apps

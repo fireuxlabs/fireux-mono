@@ -1,7 +1,7 @@
 <!-- projects/misebox/misebox-app/README.md -->
 # Misebox App
 
-Misebox composes the native FireUX Core App, Ecosystem, Auth and AppUser
+Misebox composes native FireUX Core App admission, Auth and AppUser
 experiences. It adds `fireux-kitchens/layer` for [Kitchen](../../../packages/extensions/fireux-kitchens/README.md).
 Users can list and open their authorized Kitchens. AppUser membership is
 independent of Kitchen ownership. Misebox is operational-first and is the

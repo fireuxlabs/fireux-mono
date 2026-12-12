@@ -21,7 +21,9 @@ read boundary remains a separate Rules issue.
 [Task 5](../task-5-workspace-manifestation.md) starts from the acquired AppUser
 and branches on `myWorkspaces`. The current entry uses Auth → AppUser →
 Workspace. Native User profiles are retired and their stored records and
-consent history are retained. Develop Kitchen → Items → Menus. The earlier
+consent history are retained. The Core Ecosystem Entity and its linked
+Project view are retired. App admission still checks the configured
+Ecosystem ID against the App record. Develop Kitchen → Items → Menus. The earlier
 Service implementation, guest Collection and dependent Collection Orders are
 retired. Services will be rebuilt after the Menu foundation.
 

@@ -24,8 +24,6 @@ composes capabilities. The App owns routing and layout. A trusted server
 command owns domain validation, authority and persistence. Read acquisition
 and command completion stay scoped to the same account and resource.
 
-- [Project](../../packages/extensions/fireux-projects/README.md#project-workspace-reference)
-  demonstrates managing linked Ecosystems without owning their identity.
 - [Kitchen](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer)
   demonstrates a lazy capability for Kitchen-owned Items.
 - [Menu](family-menu.md#native-menu-contract) is a Kitchen-scoped Entity

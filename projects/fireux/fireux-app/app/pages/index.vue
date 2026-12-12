@@ -1,7 +1,6 @@
 <!-- projects/fireux/fireux-app/app/pages/index.vue -->
 <template>
   <UContainer class="landing">
-    <EcosystemDetail />
     <nav aria-label="FireUX">
       <UButton to="/workspace" label="Workspace" color="neutral" variant="outline" />
       <UButton to="/account" label="My account" color="neutral" variant="outline" />

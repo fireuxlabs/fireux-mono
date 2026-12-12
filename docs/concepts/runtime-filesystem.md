@@ -66,9 +66,8 @@ route handlers.
 
 - Core keeps the [App admission check](../../packages/core/fireux-core/entities/App/server/read.ts)
   under `entities/App/server/`. The [AppWordmark](../../packages/core/fireux-core/app/components/App/Wordmark.vue)
-  is native App infrastructure. [Ecosystem](../../packages/core/fireux-core/entities/Ecosystem/)
-  and [AppUser](../../packages/core/fireux-core/entities/AppUser/) own their
-  domain code under `entities/`.
+  is native App infrastructure. [AppUser](../../packages/core/fireux-core/entities/AppUser/)
+  owns its domain code under `entities/`.
 - [Project](../../packages/extensions/fireux-projects/entities/Project/)
   and [Kitchen](../../packages/extensions/fireux-kitchens/entities/Kitchen/)
   colocate presentation, acquisition, models and trusted operations under

@@ -43,7 +43,7 @@ questions.
 
 | Concept | Role and ownership |
 | --- | --- |
-| App, Ecosystem | Core Entities for Application identity and ecosystem organization |
+| App | Core admission using the configured App ID and Ecosystem scope |
 | User, AppUser | Core Entities for canonical personal identity and App-scoped membership |
 | Project | Workspace Entity owned by Projects |
 | Kitchen | Workspace Entity owned by Kitchens |

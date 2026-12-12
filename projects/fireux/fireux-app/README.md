@@ -1,7 +1,7 @@
 # FireUX App
 
 FireUX is the developer-facing reference App. It uses `fireux-core/layer`
-and Nuxt UI for App, Ecosystem, Auth and AppUser. It adds
+and Nuxt UI for App admission, Auth and AppUser. It adds
 `fireux-projects/layer` for the [Project](../../../packages/extensions/fireux-projects/README.md)
 domain. Project ownership belongs to the User. The native Project views
 still require consumer alignment with the Workspace Foundation reference.
@@ -16,7 +16,7 @@ See the [shared page convention](../../../docs/concepts/workspace.md#app-experie
 
 | Route | Composition |
 | --- | --- |
-| `/` | Public Landing with FireUX App and Ecosystem identity |
+| `/` | Public landing with FireUX App identity |
 | `/workspace` | Shared Workspace shell |
 | `/workspace/ecosystems` | Workspace Ecosystems destination |
 | `/account` | Sign-in |
@@ -24,7 +24,6 @@ See the [shared page convention](../../../docs/concepts/workspace.md#app-experie
 | `/docs/components/item` | Universal Item contract and example data |
 | `/projects` | Owned Projects |
 | `/projects/[id]` | Project detail with an owner-checked read |
-| `/projects/[id]/ecosystems` | Workspace layout and linked Ecosystems |
 
 ## Components
 

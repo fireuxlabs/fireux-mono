@@ -2,7 +2,6 @@
 <template>
   <UContainer class="workspace-home">
     <UPageHeader title="Account" />
-    <EcosystemDetail />
     <AuthDetail sign-in-label="Sign in with Google" :provider="googleProvider" />
     <nav aria-label="Workspace">
       <UButton to="/kitchens" label="Your Kitchens" color="neutral" variant="outline" />

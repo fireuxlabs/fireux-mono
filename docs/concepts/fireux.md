@@ -98,7 +98,7 @@ AppUser uses the verified caller and configured App. The same active App,
 role and deployment scope checks apply to membership acquisition and
 creation. The verified UID identifies the caller.
 
-Ecosystem and AppUser describe their stored documents in server-owned models.
+AppUser describes its stored document in a server-owned model.
 Document paths establish identity. Operations own runtime validation and
 project API responses. Nitro infers response types.
 
@@ -119,15 +119,14 @@ owns the two explicit SDK bindings.
 
 The FireUX spine is the **native Nuxt spine + FireUX entities**. Nuxt UI
 provides the presentation foundation. FireUX adds domain concepts and reusable
-experiences. Core is the foundational FireUX layer and defines App, Ecosystem,
-User and the shared Item contract. Layouts, templates and environments such as
+experiences. Core supplies Firebase connectivity, Auth, App admission,
+AppUser and the shared Item contract. Layouts, templates and environments such as
 Workspace describe the user experience. Blank uses Core alone.
 [Holzworm](../../projects/fireux/holzworm/README.md) adds Product for signed-out
 catalogue reads.
 
 [FireUX](../../projects/fireux/fireux-app/README.md) and
-[Misebox](../../projects/misebox/misebox-app/README.md) compose the same five
-Core experiences. They add Project and Kitchen respectively through their
+[Misebox](../../projects/misebox/misebox-app/README.md) share the Core identity pipeline. They add Project and Kitchen respectively through their
 native layers. See [Workspace](workspace.md).
 
 Core provides an industry-independent [Item contract](../../packages/core/fireux-core/entities/Item/shared/item.ts)

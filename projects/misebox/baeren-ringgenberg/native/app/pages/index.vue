@@ -1,6 +1,5 @@
 <template>
   <UContainer class="workspace-home">
-    <EcosystemDetail />
     <AuthDetail sign-in-label="Sign in with Google" :provider="googleProvider" />
     <nav aria-label="Workspace">
       <UButton to="/kitchens" label="Kitchen workspace" color="neutral" variant="outline" />
