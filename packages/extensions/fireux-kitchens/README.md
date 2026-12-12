@@ -70,12 +70,10 @@ array and rechecks the reference in write transactions. The authored
 Firestore Rules use the same relationship for direct reads. Kitchen root
 writes go through trusted Nitro operations.
 [`useKitchen(id)`](entities/Kitchen/composables/useKitchen.ts) acquires one
-authorized Kitchen and exposes `detail: { data, status, error }`.
-The Misebox Workspace home uses `detail.editName()` to save name edits through
-the authorized Kitchen update route. After the Detail scope check, a native
-Firestore listener supplies the canonical Kitchen fields. The Detail scope
-check supplies capability flags, and the Workspace header and Detail card
-consume the same acquired Kitchen.
+authorized Kitchen and exposes `data`, `status`, `error` and `update(changes)`.
+After Nitro checks the Kitchen scope, VueFire supplies live Kitchen data.
+The canonical Workspace editor saves name changes on blur through the
+authorized Kitchen update route.
 [`useKitchenWorkspace()`](entities/Kitchen/composables/useKitchenWorkspace.ts)
 uses the first Kitchen reference in AppUser `myWorkspaces` and exposes
 Kitchen Detail on demand. An empty array creates and acquires a Kitchen.

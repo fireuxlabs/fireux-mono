@@ -10,7 +10,7 @@ export function useKitchenWorkspace() {
     ...workspace,
     kitchenId,
     detail() {
-      const detail = useKitchen(kitchenId).detail
+      const detail = useKitchen(kitchenId)
       const creationError = shallowRef<unknown>()
       const { $firebaseFetch } = useNuxtApp()
       let creation: AbortController | undefined

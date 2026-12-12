@@ -1,6 +1,7 @@
+<!-- docs/roadmaps/fireux-priorities.md -->
 # FireUX priorities
 
-Updated: 2026-12-11
+Updated: 2026-12-12
 
 Role: current work and decisions
 
@@ -20,7 +21,10 @@ acquisition and autosave across two open Misebox pages. The deployed Kitchen
 read boundary remains a separate Rules issue.
 [Task 5](../task-5-workspace-manifestation.md) starts from the acquired AppUser
 and branches on `myWorkspaces`. The current entry uses Auth → AppUser →
-Workspace. Native User profiles are retired and their stored records and
+Workspace. Firefox Developer Edition verified returning-account acquisition and
+name persistence for La Tap Berne, plus anonymous AppUser and Kitchen creation
+and reacquisition after reload. Phase 2 begins with review of the Kitchen model
+and the canonical Workspace page for the Kitchen management MVP. Native User profiles are retired and their stored records and
 consent history are retained. The Core Ecosystem Entity and its linked
 Project view are retired. App admission still checks the configured
 Ecosystem ID against the App record. Develop Kitchen → Items → Menus. The earlier

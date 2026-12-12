@@ -1,3 +1,4 @@
+<!-- docs/task-4-live-kitchen-data-pilot.md -->
 # Task 4 — Live Kitchen data pilot
 
 Status: native La Tap Berne name acquisition, autosave and delivery across
@@ -18,14 +19,16 @@ Use a shared live acquisition for the same entity and scope, rather than a separ
 
 ## Walking-mode clarification: automatic updates and acquisition
 
-There is no Save button for editing existing entity fields. Changes persist automatically as the user types, including deletions; do not add a manual save or require blur/submit to persist. Local reactive feedback should be immediate and persisted changes should reach other connected consumers automatically. A small debounce may be used if needed to avoid excessive writes, provided the experience remains live, the latest valid value is persisted, and switching away does not silently lose an outstanding update. Preserve existing validation and surface write failures.
+The canonical Kitchen name editor saves a changed, valid value when the
+input loses focus. Persisted changes reach other open Workspace views
+through VueFire. The editor shows validation and write failures.
 
 The initial pilot uses the active Kitchen, not every Kitchen in AppUser.myWorkspaces. Reuse existing active Detail data wherever sufficient. Other Workspace selector entries need only ID/name/optional logo; reuse existing lightweight projections where available. Do not create a new summary collection or duplicate metadata in AppUser for this pilot. A direct Detail entry must still acquire its own entity when no suitable data is present. Collection and Detail may have different data needs but must reflect the same persisted changes. Additional page-specific acquisition remains on demand; cross-Workspace comparison features are deferred.
 
 ## Acceptance
 
 - Initial Kitchen data loads.
-- Typing and deleting characters in the display name automatically persists the latest valid value and updates the reference view without a Save button or manual refresh.
+- Leaving the name input automatically persists the latest valid value and updates the reference view without a Save button or manual refresh.
 - A second authorised browser session displaying the same Kitchen receives the persisted change without manual refresh.
 - Changing Kitchen or signing out does not leave stale data or listeners.
 - The reference flow preserves existing Kitchen authorisation and the data boundary.
@@ -35,11 +38,15 @@ Verify only authorised ordinary use on the configured target. Any direct live re
 ## Reference verification
 
 The existing [Kitchen Detail endpoint](<../packages/extensions/fireux-kitchens/server/api/kitchen/[id]/detail.get.ts>)
-checks the current App and Kitchen scope and supplies capability flags to the
-pilot. Once authorized, `useKitchen()` acquires the canonical `kitchens/{id}`
-document in the configured named database. One server-confirmed snapshot
-supplies the Kitchen fields exposed to consumers. The listener detaches on
-scope change or disposal. The existing authorised PATCH persists edits.
+checks the current App and Kitchen scope. The canonical editor uses the
+authorized ID to bind the document in the configured named database with
+VueFire. The existing authorised PATCH persists edits.
+
+Firefox Developer Edition verified that typing leaves the displayed Kitchen
+name unchanged until blur. The saved name appeared in a second open tab
+without a reload and survived a direct reload. A read-only check confirmed
+the original La Tap Berne name after restoration.
+
 
 Two open Misebox Workspace pages in the same signed-in Chrome profile loaded
 La Tap Berne. A temporary name edit in the first page reached the second

@@ -1,3 +1,4 @@
+<!-- docs/task-5-workspace-manifestation.md -->
 # Task 5 — Workspace manifestation
 
 Status: developer-authorised Misebox slice under the
@@ -16,14 +17,21 @@ with a populated array performs no write. An existing Kitchen at the proposed
 ID is preserved. Identity creation and anonymous eligibility are outside this
 slice.
 
-- **Empty array:** locally verified with an in-memory transaction stand-in.
-  Checks covered creation and acquisition after AppUser refresh, repeated
-  requests, missing membership, a malformed Workspace array, and a Kitchen ID
-  collision.
-- **Non-empty array:** verified in Misebox with the reference account. La Tap
-  Berne loaded and the browser trace showed no Workspace creation request.
-- **Hosted creation:** unverified. The deployed Rules do not enforce a private
-  Kitchen root.
+## Live development verification
+
+On 12 December 2026, Firefox Developer Edition verified both entry paths
+against the running Misebox development app at checkpoint `9953fc186`.
+
+- **Returning account:** `http://localhost:3001/workspace` acquired La Tap
+  Berne. A temporary name edit survived reload. The original name was restored
+  and also survived reload.
+- **First visit:** an isolated private window at
+  `http://127.0.0.1:3001/workspace` signed in anonymously, created the AppUser
+  and private Kitchen through the normal application flow, and displayed the
+  new Guest Workspace. Reload acquired the same Workspace.
+
+This verifies application behaviour on the development target. Firestore Rules
+deployment and production access verification remain separate.
 
 ## Earlier manifestation direction
 

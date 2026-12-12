@@ -1,164 +1,66 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchen.ts
-import { doc, onSnapshot, type DocumentData } from 'firebase/firestore'
+import { doc } from 'firebase/firestore'
 import type { MaybeRefOrGetter } from 'vue'
+import { useDocument } from 'vuefire'
+import type { Kitchen } from '../server/kitchen.model'
 
-export function useKitchen(id: MaybeRefOrGetter<string | undefined>) {
-  const detail = useKitchenDetail(id)
+type KitchenChanges = Partial<Pick<Kitchen, 'name' | 'description' | 'slug' | 'currency' | 'visible'>>
 
-  return { detail }
-}
-
-function useKitchenDetail(kitchenId: MaybeRefOrGetter<string | undefined>) {
+export function useKitchen(kitchenId: MaybeRefOrGetter<string | undefined>) {
   const { uid } = useAuth()
   const { $firebaseFetch } = useNuxtApp()
   const id = computed(() => toValue(kitchenId))
-  const encodedId = computed(() => encodeURIComponent(id.value ?? ''))
+  const path = computed(() => `/api/kitchen/${encodeURIComponent(id.value ?? '')}` as const)
   const config = useRuntimeConfig().public
   const firestore = import.meta.client && config.firebaseClient ? useFirestoreClient() : undefined
-  const document = shallowRef<DocumentData & { name: string; description: string }>()
-  const liveError = shallowRef<unknown>()
 
-  const { data, status, error } = useFetch(() => `/api/kitchen/${encodedId.value}/detail` as const, {
+  const access = useFetch(() => `${path.value}/detail` as const, {
     $fetch: $firebaseFetch,
-    key: () => `kitchen:detail:${uid.value ?? ''}:${encodedId.value}`,
+    key: () => `kitchen:detail:${uid.value ?? ''}:${id.value ?? ''}`,
     server: false,
     serialize: false,
-    pick: ['id', 'editingAvailable', 'menuAvailable', 'publicMenuAvailable'],
+    pick: ['id'],
     enabled: () => !!uid.value && !!id.value && id.value !== '.' && id.value !== '..',
     dedupe: 'defer',
   })
-
-  const authorized = computed(() => {
-    const current = data.value
-    return uid.value && id.value && status.value === 'success' && current?.id === id.value
-      ? current
-      : undefined
+  const source = computed(() => {
+    const target = id.value
+    return firestore && uid.value && target &&
+      access.status.value === 'success' && access.data.value?.id === target
+      ? doc(firestore, 'kitchens', target)
+      : null
   })
-  const authorizedId = computed(() => authorized.value?.id)
+  const live = firestore ? useDocument(source, { reset: true, maxRefDepth: 0 }) : undefined
+  if (live) watch(source, () => { live.error.value = undefined }, { flush: 'sync' })
 
-  if (import.meta.client && firestore) {
-    watch([uid, authorizedId], ([account, target], _previous, onCleanup) => {
-      document.value = undefined
-      liveError.value = undefined
-      if (!account || !target) return
+  const data = computed(() => {
+    const fields = live?.data.value
+    if (!source.value || live?.error.value || typeof fields?.name !== 'string' ||
+      !fields.name.trim() || typeof fields.description !== 'string') return
 
-      let active = true
-      const unsubscribe = onSnapshot(doc(firestore, 'kitchens', target), { includeMetadataChanges: true }, (snapshot) => {
-        if (!active || snapshot.metadata.fromCache || snapshot.metadata.hasPendingWrites) return
-
-        const fields = snapshot.data()
-        if (!fields || typeof fields.name !== 'string' || !fields.name.trim() || typeof fields.description !== 'string') {
-          document.value = undefined
-          liveError.value = new Error('Kitchen data is unavailable.')
-          return
-        }
-
-        document.value = { ...fields, name: fields.name, description: fields.description }
-        liveError.value = undefined
-      }, (cause) => {
-        if (!active) return
-        document.value = undefined
-        liveError.value = cause
-      })
-      onCleanup(() => {
-        active = false
-        unsubscribe()
-      })
-    }, { immediate: true, flush: 'sync' })
-  }
-
-  const kitchen = computed(() => authorized.value && document.value
-    ? { ...document.value, ...authorized.value }
-    : undefined)
-  const liveName = computed(() => kitchen.value?.name)
+    return {
+      id: source.value.id,
+      name: fields.name,
+      description: fields.description,
+      currency: typeof fields.currency === 'string' ? fields.currency : undefined,
+      visible: typeof fields.visible === 'boolean' ? fields.visible : undefined,
+    }
+  })
+  const error = computed(() => live?.error.value ?? access.error.value ??
+    (source.value && live && !live.pending.value && !data.value ? new Error('Kitchen data is unavailable.') : undefined))
+  const status = computed(() => {
+    if (error.value) return 'error'
+    if (access.status.value === 'success' && !data.value) return 'pending'
+    return access.status.value
+  })
 
   return {
-    data: kitchen,
-    status: computed(() => {
-      if (liveError.value) return 'error'
-      return authorized.value && !document.value ? 'pending' : status.value
-    }),
-    error: computed(() => liveError.value ?? error.value),
-    editName() {
-      const toast = useToast()
-      const draft = ref<string>()
-      const saving = ref(false)
-      const error = ref('')
-      let pending: string | undefined
-      let request: AbortController | undefined
-
-      function clearEdit() {
-        if (request) {
-          request.abort()
-          toast.add({ title: 'Kitchen name save was interrupted.', color: 'error' })
-        }
-        request = undefined
-        pending = undefined
-        draft.value = undefined
-        saving.value = false
-        error.value = ''
-      }
-
-      watch([uid, id], clearEdit, { flush: 'sync' })
-      onScopeDispose(clearEdit)
-      watch(liveName, (name) => {
-        if (!saving.value && draft.value?.trim() === name) draft.value = undefined
-      })
-
-      async function rename(value: string) {
-        if (!uid.value || !kitchen.value?.editingAvailable) return
-
-        draft.value = value
-        const name = value.trim()
-        if (!name || name.length > 80) {
-          pending = undefined
-          error.value = 'Enter a kitchen name of up to 80 characters.'
-          return
-        }
-
-        error.value = ''
-        pending = name
-        if (request) return
-
-        const controller = new AbortController()
-        const target = encodedId.value
-        let persisted: string | undefined
-        request = controller
-        try {
-          while (pending !== undefined && !controller.signal.aborted) {
-            const next = pending
-            pending = undefined
-            const current = kitchen.value
-            if (!current?.editingAvailable) {
-              error.value = 'Kitchen name editing is unavailable.'
-              break
-            }
-            if (next === persisted) continue
-
-            saving.value = true
-            try {
-              const updated = await $firebaseFetch(`/api/kitchen/${target}/update` as const, {
-                method: 'PATCH',
-                body: { name: next },
-                signal: controller.signal,
-              })
-              if (!controller.signal.aborted && updated.name !== undefined) persisted = updated.name
-            } catch {
-              if (!controller.signal.aborted && draft.value?.trim() === next) {
-                error.value = 'Could not save the Kitchen name.'
-              }
-            }
-          }
-        } finally {
-          if (request === controller) {
-            request = undefined
-            saving.value = false
-            if (draft.value?.trim() === liveName.value) draft.value = undefined
-          }
-        }
-      }
-
-      return { name: computed(() => draft.value ?? kitchen.value?.name ?? ''), saving, error, rename }
+    data,
+    status,
+    error,
+    update(changes: KitchenChanges, signal?: AbortSignal) {
+      if (!source.value || !data.value) throw new Error('Kitchen editing is unavailable.')
+      return $firebaseFetch(`${path.value}/update` as const, { method: 'PATCH', body: changes, signal })
     },
   }
 }
