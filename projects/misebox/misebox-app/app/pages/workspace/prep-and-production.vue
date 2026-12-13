@@ -1,4 +1,4 @@
 <!-- projects/misebox/misebox-app/app/pages/workspace/prep-and-production.vue -->
 <template>
-  <div />
+  <KitchenShiftBook book="prep" />
 </template>

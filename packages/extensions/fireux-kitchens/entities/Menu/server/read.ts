@@ -17,14 +17,14 @@ export function projectMenu(id: string, fields: Record<string, unknown> | undefi
     })
   }
 
-  return { id, name: fields.name, description: fields.description, items }
+  return { id, name: fields.name, description: fields.description, items, public_menu_enabled: fields.public_menu_enabled === true }
 }
 
 export async function readMenuCollection(kitchen: DocumentReference) {
   const { docs } = await kitchen.collection('menus').get()
   return docs.flatMap((snapshot) => {
     const menu = projectMenu(snapshot.id, snapshot.data())
-    return menu ? [{ id: menu.id, name: menu.name, description: menu.description, itemCount: menu.items.length }] : []
+    return menu ? [{ id: menu.id, name: menu.name, description: menu.description, itemCount: menu.items.length, published: menu.public_menu_enabled }] : []
   })
 }
 

@@ -7,7 +7,13 @@
     </header>
     <UAlert v-if="error" color="error" title="Could not load Kitchen Menus" />
     <template v-else-if="data">
-      <KitchenMenuForm :key="scopeKey" label="Create Menu" :submit="createMenu" />
+      <UPageBody>
+      <UCollapsible :default-open="!data.rows.length">
+        <UButton icon="i-lucide-plus" label="New Menu" />
+        <template #content>
+          <UCard><KitchenMenuForm :key="scopeKey" label="Create Menu" :submit="createMenu" /></UCard>
+        </template>
+      </UCollapsible>
       <UEmpty v-if="!data.rows.length" title="No Menus yet" />
       <div v-else class="menu-collection-grid">
         <KitchenMenuCard
@@ -16,10 +22,13 @@
           :name="menu.name"
           :description="menu.description"
           :item-count="menu.itemCount"
+          :status="menu.published ? 'published' : 'draft'"
           :to="`/workspace/menus/${encodeURIComponent(menu.id)}`"
         />
       </div>
+      </UPageBody>
     </template>
+    <UProgress v-else />
   </UPage>
 </template>
 

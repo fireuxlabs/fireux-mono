@@ -1,6 +1,7 @@
 <!-- packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Form.vue -->
 <template>
   <UForm :state="fields" @submit="save">
+    <UPageBody>
     <UFormField label="Name" name="name" required>
       <UInput v-model="fields.name" :disabled="saving" required />
     </UFormField>
@@ -9,6 +10,7 @@
     </UFormField>
     <UAlert v-if="error" color="error" :title="error" />
     <UButton type="submit" :label="label" :loading="saving" :disabled="!fields.name.trim()" />
+    </UPageBody>
   </UForm>
 </template>
 
@@ -20,6 +22,7 @@ const props = defineProps<{
 }>()
 
 const fields = reactive({ name: props.item?.name ?? '', description: props.item?.description ?? '' })
+const toast = useToast()
 const saving = ref(false)
 const error = ref('')
 let request: AbortController | undefined
@@ -34,6 +37,7 @@ async function save() {
   error.value = ''
   try {
     await props.submit({ ...fields }, controller.signal)
+    if (!controller.signal.aborted) toast.add({ title: 'Changes saved', duration: 1800 })
   } catch {
     if (!controller.signal.aborted) error.value = 'Could not save the Item.'
   } finally {

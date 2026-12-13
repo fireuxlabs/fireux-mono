@@ -29,19 +29,20 @@ retired. Services will be rebuilt after the Menu foundation.
 
 ## Workspace MVP progress
 
-Core, Workspace entry, Kitchen and Items are complete for the current MVP.
-The remaining sequence is Menus, the consistency sweep, production security
-and release.
+The reference pipeline runs through Core, Workspace entry and Kitchen
+to Items and Menus. The [Misebox Workspace](../../projects/misebox/misebox-app/README.md)
+now includes saved Menu preview, publication, sharing and withdrawal, seven
+operational books, Overview and Reports. Verification used isolated Firebase
+emulators and browser viewports. Owner authority, production Rules and IAM,
+hosted verification and release remain open.
 
 On 13 December 2026, the Misebox guest Workspace verified the Item catalogue
 end to end. Creating an Item opened its Detail page. Editing the name and
 description updated Detail, returning to Collection showed the edited Item,
 and reopening it and directly reloading preserved both values. Collection owns
-acquisition and creation, Detail owns acquisition and updating, and Item
-Workspace supplies the Kitchen scope.
-
-The catalogue still displays at most 50 Items and reports truncation. Keep
-that outstanding for a later slice in the agreed sequence.
+acquisition and creation, Detail owns acquisition and updating, and
+`useKitchenWorkspace()` supplies Kitchen scope directly. The catalogue now
+reads the full collection. An isolated check returned 52 Items.
 
 ## Task 2.3 identity verification
 

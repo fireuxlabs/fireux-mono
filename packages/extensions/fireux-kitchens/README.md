@@ -1,7 +1,7 @@
 <!-- packages/extensions/fireux-kitchens/README.md -->
 # FireUX Kitchens
 
-Updated: 2026-11-07
+Updated: 2026-12-13
 Role: package landing map, not canon
 
 `fireux-kitchens` owns reusable Kitchen domain contracts, Workspace surfaces,
@@ -31,8 +31,9 @@ fields are preserved.
 Its ordered placements reference existing Kitchen Items and carry an optional
 selling price in Kitchen currency. The Menu owns its name, description and
 placements. Creation and updates recheck the Kitchen reference in their
-transactions. Removing a placement leaves the Item intact. Publication and
-public delivery are deferred.
+transactions. Removing a placement leaves the Item intact. The
+[customer projection](entities/Menu/server/public.ts) reads only explicitly
+published Menus and resolves Items within that Kitchen.
 
 The native layer follows the [entity-first placement convention](../../../docs/concepts/runtime-filesystem.md).
 Kitchen and Menu have separate source roots within each runtime that owns code.
@@ -77,7 +78,17 @@ submitted fields and preserve stored data outside the catalogue contract.
 
 The canonical Menu editor creates and edits Menu identity, adds existing
 Items, changes placement order, removes placements, and sets or clears
-prices. Publication and public delivery are deferred.
+prices. The operator can preview, publish, copy the link and withdraw.
+See [publication](../../../docs/concepts/family-menu.md#publication-and-customer-access).
+
+## Kitchen shift records
+
+[Shift entries](entities/Kitchen/records/Shift/shared/shift.model.ts) live at
+`kitchens/{id}/shift-entries/{entryId}`. Seven operational books share
+dated entries with book-specific fields, states and validation. Writes check
+Kitchen access and revision in the transaction. Overview and Reports derive
+totals from the same entries. Team records confer no access. Finance records
+expenses only. The books load the Kitchen's history on demand.
 
 ## Development order
 

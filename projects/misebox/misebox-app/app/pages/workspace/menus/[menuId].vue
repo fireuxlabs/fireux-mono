@@ -3,14 +3,23 @@
   <UPage class="menu-detail-page">
     <UBreadcrumb :items="breadcrumb" class="menu-detail-breadcrumb" />
     <UAlert v-if="error" color="error" title="Could not load Kitchen Menu" />
-    <div v-else-if="menu" class="menu-detail-spread">
-      <KitchenMenuDetail :name="menu.name" :description="menu.description" />
+    <div v-else-if="menu && kitchenId" class="menu-detail-spread">
+      <UPageCard :title="menu.name" :description="menu.description || undefined" icon="i-lucide-book-open" variant="soft">
+        <template #footer>
+          <KitchenMenuPublishing :key="scopeKey" :menu="menu" :kitchen-id="kitchenId" :busy="saving" :update="update" />
+        </template>
+      </UPageCard>
       <div class="menu-detail-index">
-        <KitchenMenuKitchen />
-        <KitchenMenuForm :key="scopeKey" :menu="menu" :busy="saving" label="Save Menu" :submit="saveIdentity" />
-        <KitchenMenuItems :key="scopeKey" :kitchen-id="kitchenId" :placements="menu.items" :busy="saving" :update="update" />
+        <UCollapsible>
+          <UButton label="Edit Menu details" variant="outline" icon="i-lucide-pencil" />
+          <template #content>
+            <KitchenMenuForm :key="`identity-${scopeKey}`" :menu="menu" :busy="saving" label="Save Menu" :submit="saveIdentity" />
+          </template>
+        </UCollapsible>
+        <KitchenMenuItems :key="`placements-${scopeKey}`" :kitchen-id="kitchenId" :placements="menu.items" :busy="saving" :update="update" />
       </div>
     </div>
+    <UProgress v-else />
   </UPage>
 </template>
 

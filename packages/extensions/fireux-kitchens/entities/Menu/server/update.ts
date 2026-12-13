@@ -3,11 +3,12 @@ import type { DocumentReference } from 'firebase-admin/firestore'
 import { isCurrency } from 'fireux-core/currency'
 import { isItemPrice } from 'fireux-core/item'
 import { createError } from 'h3'
-import { readKitchen } from '../../Kitchen/server/read'
+import { readCustomerItems } from './public'
+import { projectKitchen, readKitchen } from '../../Kitchen/server/read'
 import { projectMenu } from './read'
 import { readMenuIdentity } from './validation'
 
-export async function updateMenu(kitchen: DocumentReference, uid: string, id: string, input: unknown) {
+export async function updateMenu(kitchen: DocumentReference, uid: string, id: string, input: unknown, signInProvider?: string) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) {
     throw createError({ statusCode: 400, statusMessage: 'Provide a Menu change.' })
   }
@@ -19,6 +20,27 @@ export async function updateMenu(kitchen: DocumentReference, uid: string, id: st
     const snapshot = await transaction.get(reference)
     const menu = projectMenu(id, snapshot.data())
     if (!menu) throw createError({ statusCode: 404, statusMessage: 'Menu not found.' })
+
+    if (action === 'publish' || action === 'withdraw') {
+      if (Object.keys(input).length !== 1) {
+        throw createError({ statusCode: 400, statusMessage: 'Provide only the publication action.' })
+      }
+      const published = action === 'publish'
+      if (published && (!signInProvider || signInProvider === 'anonymous')) {
+        throw createError({ statusCode: 403, statusMessage: 'Sign in before publishing.' })
+      }
+      if (published && !menu.items.length) {
+        throw createError({ statusCode: 409, statusMessage: 'Add an Item before publishing.' })
+      }
+      if (published) {
+        const venue = projectKitchen(kitchenSnapshot)
+        if (!venue) throw createError({ statusCode: 404, statusMessage: 'Kitchen not found.' })
+        const items = await readCustomerItems(transaction, kitchen, menu, venue.currency)
+        if (!items) throw createError({ statusCode: 409, statusMessage: 'Check the Menu Items and Kitchen currency.' })
+      }
+      transaction.update(reference, { public_menu_enabled: published })
+      return { ...menu, public_menu_enabled: published }
+    }
 
     if (action === 'edit') {
       if ('itemId' in input || 'direction' in input || 'price' in input ||
@@ -49,6 +71,9 @@ export async function updateMenu(kitchen: DocumentReference, uid: string, id: st
       if (index === -1) throw createError({ statusCode: 404, statusMessage: 'Menu placement not found.' })
       switch (action) {
         case 'remove':
+          if (menu.public_menu_enabled && storedItems.length === 1) {
+            throw createError({ statusCode: 409, statusMessage: 'Withdraw the Menu before removing its last Item.' })
+          }
           storedItems.splice(index, 1)
           break
         case 'move': {

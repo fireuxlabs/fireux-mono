@@ -4,7 +4,7 @@
     <UPageHeader title="Account" />
     <AuthDetail sign-in-label="Sign in with Google" :provider="googleProvider" />
     <nav aria-label="Workspace">
-      <UButton to="/kitchens" label="Your Kitchens" color="neutral" variant="outline" />
+      <UButton to="/workspace" label="Open Kitchen" color="neutral" variant="outline" />
       <UButton v-if="showLibrary" to="/docs/components" label="Components" color="neutral" variant="outline" />
     </nav>
   </UContainer>

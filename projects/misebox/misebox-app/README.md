@@ -3,63 +3,44 @@
 
 Misebox composes native FireUX Core App admission, Auth and AppUser
 experiences. It adds `fireux-kitchens/layer` for [Kitchen](../../../packages/extensions/fireux-kitchens/README.md).
-Users can list and open their authorized Kitchens. AppUser membership is
-independent of Kitchen ownership. Misebox is operational-first and is the
-first implementation of the [shared Workspace page convention](../../../docs/concepts/workspace.md#app-experiences-and-page-structure).
-The [Workspace entrance](app/pages/workspace/index.vue) is available at `/workspace`
-and at its native alias `/`. It renders the shared Workspace shell with the
-account identity in the sidebar. The entrance restores the Firebase session or signs in anonymously when none
-exists. AppUser is acquired or created for that UID. The Kitchen Workspace
-creates and acquires a Kitchen when `myWorkspaces` is empty. It acquires an
-existing Kitchen from the array when one is present.
-The [Menu Collection](app/pages/workspace/menus/index.vue) and Menu Detail page
-get the selected Kitchen ID directly from `useKitchenWorkspace()`, as do the
-Item Collection and Detail pages under `/workspace/menus/items`.
-Item links open `/workspace/menus/items/:itemId`. Authorised managers can edit
-native Items and change availability from the Detail.
-The [Core AppUser model](../../../packages/core/fireux-core/entities/AppUser/server/app-user.model.ts)
-stores typed `myWorkspaces` references on the membership document.
-The Kitchen directory lives at `/kitchens`. Direct Kitchen detail and management
-pages share the Workspace layout. Personal account content lives at `/account`.
+The [Workspace entrance](app/pages/workspace/index.vue) at `/` and `/workspace`
+restores Firebase Auth or offers Google sign-in and an explicit guest session.
+Guest work belongs to that UID. Signing into a separate account does not transfer it.
+Core acquires AppUser. An empty `myWorkspaces` creates a private Kitchen and
+its exact server-controlled reference together. The first Kitchen reference
+supplies reactive scope through `useKitchenWorkspace()`. Personal account
+content lives at `/account`. The older `/kitchens` directory needs alignment.
 
-In development, the Kitchen directory can compare the signed-in account’s
-Kitchen documents, the directory API response, and the native model. The raw read
-is limited to the existing Misebox database and the account’s verified Kitchen
-grants within the configured deployment scope. The alignment preview shows
-proposed additions, unresolved fields, and dispositions for saved properties.
-It preserves the original inspection output and performs no writes.
+## Kitchen operations
 
-The [Item and service review](../../../docs/audits/2026-11-29-misebox-item-and-service-review.md)
-records the historical models, dependency map and preview boundaries.
-The [Workspace direction](../../../docs/audits/2026-11-30-misebox-workspace-direction.md)
-records the agreed product hierarchy and how it was reconciled with discovery.
+Identity & Brand and Settings reuse the Kitchen editor for name, description,
+visibility and one-time currency selection. [Overview](app/pages/workspace/overview.vue)
+shows a service date and outstanding work. Reports summarise an inclusive date
+range. Both use the same [Kitchen records](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Shift/)
+as the dated, searchable books. Dates and times use the operator's local clock.
+
+- Team assigns station cover without granting access. Bookings tracks arrivals and covers.
+- Prep tracks batches. Purchasing tracks quantities through receipt.
+- Food Safety preserves the original temperature reading. Void and re-enter
+  incorrect readings. Resolution requires a corrective note.
+- Equipment tracks faults and servicing. Finance totals due and paid expenses
+  in Kitchen currency and does not transfer funds.
 
 ## Menu management and publication
 
-The editor and guest Menu use the [configured Misebox database](#local-firebase-connection).
+[Items](app/pages/workspace/menus/items/index.vue) and
+[Menus](app/pages/workspace/menus/index.vue) consume Kitchen scope directly.
+Collection reads and creates. Detail reads and edits. Items own name and
+description. Menus own ordered placements and optional prices. Removing
+a placement preserves the Item. Preview shows saved values.
 
-Kitchen creation and editing, Item creation, Menu draft creation, placement and
-price editing, and publishing or unpublishing are paused in the native Workspace.
-Saved Menus remain available through the existing authorized reads. Guests can
-open published Menus at `/menu/<kitchenId>/<menuId>` without signing in. The
-public page shows saved prices with Kitchen currency and refreshes while visible.
+A signed-in operator can publish a populated Menu, open or copy
+`/menu/<kitchenId>/<menuId>`, and withdraw it. Kitchen visibility is separate.
+The customer page requires no sign-in. Each request reads current saved
+content. Withdrawal makes subsequent requests unavailable. See the
+[Menu contract](../../../docs/concepts/family-menu.md#publication-and-customer-access).
 
-
-Operator Services, guest Collection and Collection Orders have been retired.
-Kitchen, Item and Menu development can proceed independently.
-
-## Item presentation
-
-The Item entry points still call the former Kitchen capability and require
-consumer alignment with the Workspace Foundation reference. The collection
-view offers Pill and Card views.
-
-The App composes the shared Misebox Item Detail and presents existing amounts
-as **Previously recorded price** when present, including zero. Culinary fields
-display as unavailable until supplied
-by an owning model. Detail and Card display an existing safe HTTPS image,
-with a placeholder when unavailable. Native Item management has no image write
-control.
+## Development studies
 
 The development-only [Item reference](app/pages/docs/components/item.vue)
 demonstrates the Core Item model and presentation with a Margherita fixture.
@@ -81,14 +62,6 @@ belong to the Kitchen context, while Core Item retains generic optional price
 support. Customer detail acquisition will need its own access boundary and
 must retain the selected MenuItem's selling price.
 
-The KitchenItem study illustrates the **Previously recorded price** label used
-in the Workspace.
-
-Kitchen owns its operating currency. Existing stored currency fields remain
-readable during the transition. Menu visibility should be a boolean. Item
-identity can synchronize to MenuItems, which keep independent selling prices
-and share the Item image reference. The synchronization mechanism remains open.
-
 ## Local Firebase connection
 
 [`firebase.config.ts`](firebase.config.ts) configures the browser registration
@@ -96,5 +69,6 @@ and private Firestore target for `misebox-78f9c / misebox`. Core installs Auth
 and VueFire once. Run `pnpm --filter misebox-app dev` and open
 [port 3001](http://127.0.0.1:3001). Nitro uses Application Default Credentials.
 
-The Workspace reads owned Kitchens and retains read access through valid
-historical grants. Kitchen management requires ownership. Guest Menus use the existing publication checks.
+Local development normally targets the configured database. Use isolated
+Firebase emulators for mutation tests. The Kitchen API checks the exact
+Workspace reference. It does not independently verify an owner field.

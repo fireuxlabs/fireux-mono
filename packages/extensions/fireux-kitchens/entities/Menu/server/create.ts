@@ -15,7 +15,7 @@ export async function createMenu(kitchen: DocumentReference, uid: string, input:
   if (!name) throw createError({ statusCode: 400, statusMessage: 'Enter a Menu name.' })
 
   const reference = kitchen.collection('menus').doc()
-  const menu: Menu = { name, description, items: [] }
+  const menu: Menu = { name, description, items: [], public_menu_enabled: false }
   await kitchen.firestore.runTransaction(async (transaction) => {
     await readKitchen(kitchen, uid, transaction)
     transaction.create(reference, menu)

@@ -1,4 +1,4 @@
 <!-- projects/misebox/misebox-app/app/pages/workspace/identity.vue -->
 <template>
-  <div />
+  <KitchenWorkspaceDetail section="identity" />
 </template>

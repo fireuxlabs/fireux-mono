@@ -4,10 +4,10 @@ import { requireKitchenWorkspace } from '../../../../../entities/Kitchen/server/
 import { updateMenu } from '../../../../../entities/Menu/server/update'
 
 export default defineEventHandler(async (event) => {
-  const { reference, uid } = await requireKitchenWorkspace(event)
+  const { reference, uid, signInProvider } = await requireKitchenWorkspace(event)
   const menuId = getRouterParam(event, 'menuId', { decode: true })
   if (!isFirestoreDocumentId(menuId)) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid Menu ID' })
   }
-  return updateMenu(reference, uid, menuId, await readBody(event))
+  return updateMenu(reference, uid, menuId, await readBody(event), signInProvider)
 })

@@ -1,10 +1,18 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Items.vue -->
 <template>
   <section class="menu-detail-section">
-    <UIcon class="menu-detail-section-icon" name="i-lucide-layers" size="34" aria-hidden="true" />
-    <div>
+    <UPageBody>
       <h3 class="title title--editorial">Items</h3>
-      <UAlert v-if="catalogueError" color="error" title="Could not load Kitchen Items." />
+      <UAlert
+        v-if="catalogueError"
+        color="error"
+        title="Could not load Kitchen Items."
+      />
+      <UButton
+        v-else-if="catalogue && !catalogue.rows.length"
+        to="/workspace/menus/items"
+        label="Create your first Item"
+      />
       <UFormField v-else label="Kitchen Item">
         <USelectMenu
           v-model="selectedId"
@@ -14,34 +22,100 @@
           :disabled="busy || !choices.length"
         />
       </UFormField>
-      <UButton label="Add Item" :disabled="busy || !selectedId || !!catalogueError" @click="addItem" />
+      <UButton
+        label="Add Item"
+        :disabled="busy || !selectedId || !!catalogueError"
+        @click="addItem"
+      />
       <UAlert v-if="error" color="error" :title="error" />
       <p v-if="!placements.length">No Items on this Menu yet.</p>
-      <ol v-else>
+      <UButton
+        v-if="catalogue && !catalogue.currency"
+        to="/workspace/settings"
+        variant="link"
+        label="Set Kitchen currency to price Items"
+      />
+      <ol v-if="placements.length">
         <li v-for="(placement, index) in placements" :key="placement.item_id">
           <UCard>
-            <h4>{{ itemNames.get(placement.item_id) ?? placement.item_id }}</h4>
+            <template #header>
+              <strong>{{
+                itemNames.get(placement.item_id) ?? 'Unavailable Item'
+              }}</strong>
+            </template>
             <UFieldGroup>
-              <UButton label="Move up" :disabled="busy || index === 0" @click="save({ action: 'move', itemId: placement.item_id, direction: 'up' })" />
-              <UButton label="Move down" :disabled="busy || index === placements.length - 1" @click="save({ action: 'move', itemId: placement.item_id, direction: 'down' })" />
-              <UButton label="Remove" color="neutral" :disabled="busy" @click="removeItem(placement.item_id)" />
-            </UFieldGroup>
-            <UFormField :label="`Price for ${itemNames.get(placement.item_id) ?? placement.item_id}`">
-              <UInput
-                :model-value="prices[placement.item_id] ?? (placement.price?.toString() ?? '')"
-                inputmode="decimal"
-                :disabled="busy"
-                @update:model-value="prices[placement.item_id] = $event"
+              <UButton
+                aria-label="Move up"
+                icon="i-lucide-arrow-up"
+                variant="soft"
+                :disabled="busy || index === 0"
+                @click="
+                  save({
+                    action: 'move',
+                    itemId: placement.item_id,
+                    direction: 'up',
+                  })
+                "
               />
-            </UFormField>
-            <UFieldGroup>
-              <UButton label="Set price" :disabled="busy || !prices[placement.item_id]?.trim()" @click="setPrice(placement.item_id)" />
-              <UButton label="Clear price" color="neutral" :disabled="busy || placement.price === undefined" @click="clearPrice(placement.item_id)" />
+              <UButton
+                aria-label="Move down"
+                icon="i-lucide-arrow-down"
+                variant="soft"
+                :disabled="busy || index === placements.length - 1"
+                @click="
+                  save({
+                    action: 'move',
+                    itemId: placement.item_id,
+                    direction: 'down',
+                  })
+                "
+              />
+              <UButton
+                label="Remove"
+                icon="i-lucide-x"
+                color="neutral"
+                :disabled="busy"
+                @click="removeItem(placement.item_id)"
+              />
             </UFieldGroup>
+            <template #footer>
+              <UFormField
+                :label="`Price for ${itemNames.get(placement.item_id) ?? placement.item_id}`"
+              >
+                <UInput
+                  :model-value="
+                    prices[placement.item_id] ??
+                    placement.price?.toString() ??
+                    ''
+                  "
+                  inputmode="decimal"
+                  :placeholder="catalogue?.currency"
+                  :disabled="busy"
+                  @update:model-value="prices[placement.item_id] = $event"
+                />
+              </UFormField>
+              <UFieldGroup>
+                <UButton
+                  label="Set price"
+                  :disabled="
+                    busy ||
+                    !catalogue?.currency ||
+                    !prices[placement.item_id]?.trim()
+                  "
+                  @click="setPrice(placement.item_id)"
+                />
+                <UButton
+                  label="Clear price"
+                  color="neutral"
+                  :disabled="busy || placement.price === undefined"
+                  @click="clearPrice(placement.item_id)"
+                />
+              </UFieldGroup>
+            </template>
           </UCard>
         </li>
       </ol>
-    </div>
+    </UPageBody>
   </section>
 </template>
 
@@ -56,15 +130,21 @@ const props = defineProps<{
   update: (changes: MenuChanges, signal?: AbortSignal) => Promise<void>
 }>()
 
-const { data: catalogue, error: catalogueError } = useKitchenItemCollection(() => props.kitchenId)
+const { data: catalogue, error: catalogueError } = useKitchenItemCollection(
+  () => props.kitchenId
+)
+const toast = useToast()
 const selectedId = ref<string>()
 const error = ref('')
 const prices = reactive<Record<string, string>>({})
-const itemNames = computed(() => new Map(catalogue.value?.rows.map(item => [item.id, item.name])))
+const itemNames = computed(
+  () => new Map(catalogue.value?.rows.map((item) => [item.id, item.name]))
+)
 const choices = computed(() => {
-  const placed = new Set(props.placements.map(item => item.item_id))
-  return (catalogue.value?.rows ?? []).filter(item => !placed.has(item.id))
-    .map(item => ({ label: item.name, value: item.id }))
+  const placed = new Set(props.placements.map((item) => item.item_id))
+  return (catalogue.value?.rows ?? [])
+    .filter((item) => !placed.has(item.id))
+    .map((item) => ({ label: item.name, value: item.id }))
 })
 let request: AbortController | undefined
 
@@ -77,12 +157,16 @@ async function save(changes: MenuChanges) {
   error.value = ''
   try {
     await props.update(changes, controller.signal)
+    if (!controller.signal.aborted)
+      toast.add({ title: 'Menu saved', duration: 1800 })
     return !controller.signal.aborted
   } catch (cause) {
     if (!controller.signal.aborted) {
       const response = cause as { statusCode?: number; statusMessage?: string }
-      error.value = ([400, 409].includes(response.statusCode ?? 0) && response.statusMessage)
-        || 'Could not save the Menu placement.'
+      error.value =
+        ([400, 409].includes(response.statusCode ?? 0) &&
+          response.statusMessage) ||
+        'Could not save the Menu placement.'
     }
     return false
   } finally {
@@ -91,7 +175,11 @@ async function save(changes: MenuChanges) {
 }
 
 async function addItem() {
-  if (selectedId.value && await save({ action: 'add', itemId: selectedId.value })) selectedId.value = undefined
+  if (
+    selectedId.value &&
+    (await save({ action: 'add', itemId: selectedId.value }))
+  )
+    selectedId.value = undefined
 }
 
 async function removeItem(itemId: string) {
@@ -100,7 +188,7 @@ async function removeItem(itemId: string) {
 
 async function setPrice(itemId: string) {
   const value = prices[itemId]?.trim()
-  const price = value ? Number(value) : NaN
+  const price = value ? Number(value.replace(',', '.')) : NaN
   if (!isItemPrice(price)) {
     error.value = 'Enter a non-negative price with up to two decimals.'
     return
@@ -109,6 +197,7 @@ async function setPrice(itemId: string) {
 }
 
 async function clearPrice(itemId: string) {
-  if (await save({ action: 'price', itemId, price: null })) delete prices[itemId]
+  if (await save({ action: 'price', itemId, price: null }))
+    delete prices[itemId]
 }
 </script>

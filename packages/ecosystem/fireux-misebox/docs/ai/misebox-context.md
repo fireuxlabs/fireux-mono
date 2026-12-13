@@ -51,7 +51,7 @@ Menu route. The [Bären native Tenant preview](../../../../../projects/misebox/b
 is the designated-Kitchen comparison when that scope matters.
 
 - The [Misebox Workspace entrance](../../../../../projects/misebox/misebox-app/README.md)
-  restores or establishes a Firebase session, acquires AppUser and reads
+  restores Auth or offers Google and guest entry, acquires AppUser and reads
   `myWorkspaces`. It creates and acquires a Kitchen when the array is empty.
   An existing reference goes straight to acquisition.
   [Kitchen Workspace](../../../../extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
@@ -60,13 +60,14 @@ is the designated-Kitchen comparison when that scope matters.
 - Develop Kitchen → Items → Menus. Kitchen Services and dependent Collection
   and Order routes are retired. Revisit Services after the Menu foundation.
 - KitchenItem exists independently of Menus, Recipes, and Services. Its native
-  management experience edits identity, classification and availability.
-  Existing Item amounts are recorded
-  history. MenuItem owns its placement's selling price in Kitchen currency.
+  management experience edits name and description. Existing Item amounts
+  are recorded history. MenuItem owns its placement's selling price in Kitchen currency.
 - Menu is a Kitchen-scoped Entity and owns its ordered placements. An operator
   can create a private draft and publish it at a guest URL. Saved edits update
   the same Menu. See the [Menu map](../../../../../docs/concepts/family-menu.md)
   for the offer, channel, and Order boundaries.
+- Kitchen owns the [shift books](../../../../extensions/fireux-kitchens/entities/Kitchen/records/Shift/).
+  Overview and Reports derive from their entries. Team schedules confer no access.
 - Keep selection scoped to the verified account. Preserve account and Kitchen
   isolation in acquisition, command completion, and navigation. Workspace
   navigation grants no access to a Kitchen.
@@ -86,7 +87,9 @@ AppUser membership stays independent of Kitchen ownership.
 Trusted commands validate account and exact resource access independently of
 browser state. Native Kitchen management follows the
 [Kitchen authority contract](../../../../extensions/fireux-kitchens/README.md#native-kitchen-and-its-records),
-including App-scoped Dev authority for Kitchens covered by a valid grant.
+using the exact server-controlled Kitchen reference for reads and edits.
+Publication additionally requires non-anonymous Auth. The public reader
+projects only display fields from explicitly published Menus.
 Keep private procurement terms, operator data, and protected Kitchen fields
 out of guest projections.
 

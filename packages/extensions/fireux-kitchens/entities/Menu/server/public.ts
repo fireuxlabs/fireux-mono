@@ -1,7 +1,79 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/public.ts
-import type { Firestore } from 'firebase-admin/firestore'
+import type { Menu } from './menu.model'
+import type {
+  DocumentReference,
+  Firestore,
+  Transaction,
+} from 'firebase-admin/firestore'
 import { createError } from 'h3'
+import { projectKitchen } from '../../Kitchen/server/read'
+import { projectMenu } from './read'
 
-export async function readPublicMenu(_db: Firestore, _kitchenId: string, _menuId: string) {
-  throw createError({ statusCode: 503, statusMessage: 'Public Menu acquisition is unavailable.' })
+export async function readPublicMenu(
+  db: Firestore,
+  kitchenId: string,
+  menuId: string
+) {
+  const kitchen = db.collection('kitchens').doc(kitchenId)
+  const reference = kitchen.collection('menus').doc(menuId)
+  const unavailable = () =>
+    createError({ statusCode: 404, statusMessage: 'Menu unavailable' })
+
+  return db.runTransaction(
+    async (transaction) => {
+      const [root, document] = await transaction.getAll(kitchen, reference)
+      if (!root || !document) throw unavailable()
+      const venue = projectKitchen(root)
+      const menu = projectMenu(menuId, document.data())
+      if (!venue || !menu?.public_menu_enabled || !menu.items.length)
+        throw unavailable()
+
+      const items = await readCustomerItems(
+        transaction,
+        kitchen,
+        menu,
+        venue.currency
+      )
+      if (!items) throw unavailable()
+      return {
+        kitchen: venue.name,
+        currency: venue.currency,
+        name: menu.name,
+        description: menu.description,
+        items,
+      }
+    },
+    { readOnly: true }
+  )
+}
+
+export async function readCustomerItems(
+  transaction: Transaction,
+  kitchen: DocumentReference,
+  menu: Menu,
+  currency?: string
+) {
+  const references = menu.items.map((row) =>
+    kitchen.collection('items').doc(row.item_id)
+  )
+  const snapshots = await transaction.getAll(...references)
+  const items = []
+  for (const [index, snapshot] of snapshots.entries()) {
+    const item = snapshot.data()
+    const price = menu.items[index]!.price
+    if (
+      !item ||
+      typeof item.name !== 'string' ||
+      !item.name.trim() ||
+      (item.kitchen_id != null && item.kitchen_id !== kitchen.id) ||
+      (price !== undefined && !currency)
+    )
+      return null
+    items.push({
+      name: item.name,
+      description: typeof item.description === 'string' ? item.description : '',
+      price,
+    })
+  }
+  return items
 }

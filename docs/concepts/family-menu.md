@@ -40,8 +40,7 @@ Collection owns acquisition and creation. Detail owns acquisition and
 updating. Workspace supplies the Kitchen scope. The
 [update operation](../../packages/extensions/fireux-kitchens/entities/Menu/server/update.ts)
 checks Kitchen authority in its transaction and resolves added Items from
-that Kitchen. Existing stored metadata is preserved. Publication and public
-delivery are deferred.
+that Kitchen. Existing stored metadata is preserved. The same transaction boundary covers publication.
 
 ## Item offer denomination
 
@@ -59,16 +58,18 @@ owns configuration validation. The Menu command validates placement amounts.
 
 ## Publication and customer access
 
-A Menu starts private. Publish and Unpublish change visibility on that same
-record. The [guest projection](../../packages/extensions/fireux-kitchens/entities/Menu/server/public.ts)
+A Menu starts private. Publish and Withdraw change `public_menu_enabled` on that
+record. Only an explicit true enables the public route. Publishing requires
+a non-anonymous Kitchen operator, a populated Menu, resolvable Items and
+currency for any prices. Withdraw before removing the last placement. The [guest projection](../../packages/extensions/fireux-kitchens/entities/Menu/server/public.ts)
 returns only display fields and current placement amounts for a published
 native Menu. A private or unpublished Menu is unavailable at its guest link.
 The guest link uses the Kitchen and Menu IDs and remains the same across
-publication changes. Owner-only management remains separate from that link.
+publication changes. Authenticated Kitchen management remains separate from that link.
 
-Published Menus reflect saved changes live. The native customer page
-[refreshes while visible](../../projects/misebox/misebox-app/app/pages/menu/%5BkitchenId%5D/%5BmenuId%5D.vue).
-The development emulator verifies the flow. Ordinary Menu actions use one
+Published Menus reflect saved changes on the next request. The
+[customer page](../../projects/misebox/misebox-app/app/pages/menu/%5BkitchenId%5D/%5BmenuId%5D.vue)
+uses a no-store response. The development emulator verifies the flow. Ordinary Menu actions use one
 saved record, with no separate public version to maintain. A future publication
 or release change must preserve the public projection boundary.
 
