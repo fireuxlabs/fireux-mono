@@ -11,10 +11,11 @@ Firestore document ID is used in the detail route. The layer provides protected 
 
 [`useProject(id)`](entities/Project/composables/useProject.ts) acquires one
 authorized Project and exposes `detail: { data, status, error }`.
-[`useProjectWorkspace(id)`](entities/Project/composables/useProjectWorkspace.ts)
-composes that Entity with the shared Auth, User and AppUser context.
+[`provideProjectWorkspace(workspace)`](entities/Project/composables/useProjectWorkspace.ts)
+selects the first Project reference from AppUser, acquires it once for the
+layout and supplies Project navigation. Detail uses `useProjectWorkspace()`.
 [FireUX](../../../projects/fireux/fireux-app/README.md) owns routing and
-navigation. Its native Project consumers still require alignment. The linked
+sidebar composition. The standalone Project views still require alignment. The linked
 Ecosystems view is disconnected following retirement of the Core Entity.
 
 ## Runtime retirement

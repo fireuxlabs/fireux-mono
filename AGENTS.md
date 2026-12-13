@@ -70,9 +70,10 @@ records the active phase and its verification status.
 
 - Give each persisted entity one owner-scoped `useEntity()` entry point for
   its authorized CRUD contract, including collection reads where needed.
-  A Workspace can add `useEntityWorkspace()` to consume that contract and
-  compose capabilities. Selection carries identity. Reuse native reactivity
-  and keep one authoritative acquired record per authorization scope.
+  An Entity Workspace provider consumes that contract and supplies capability
+  navigation. Descendants use `useEntityWorkspace()` to share the established scope.
+  Selection carries identity. Reuse native reactivity and keep one authoritative
+  acquired record per authorization scope.
 - Scope Workspace functionality by capability. A capability may manage
   records, configuration, tools or workflows. An Entity can expose its owned
   Records through lazy capabilities. Workspace reuses those operations, and

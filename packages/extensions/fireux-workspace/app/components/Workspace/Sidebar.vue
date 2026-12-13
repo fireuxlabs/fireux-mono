@@ -1,31 +1,39 @@
-<!-- packages/extensions/fireux-workspace/app/components/Workspace/DashboardSidebar.vue -->
+<!-- packages/extensions/fireux-workspace/app/components/Workspace/Sidebar.vue -->
 <template>
   <UDashboardSidebar>
     <template #header>
-      <AppWordmark />
+      <NuxtLink to="/workspace">
+        <AppWordmark />
+      </NuxtLink>
     </template>
+
     <UNavigationMenu
-      :items="navigation"
+      :items="[...navigation, ...items]"
       orientation="vertical"
       aria-label="Workspace"
     />
-    <slot name="navigation" />
+
     <template #footer>
-      <UUser
-        :name="name"
-        :avatar="{ src: avatar, icon: 'i-lucide-user-round' }"
-        size="sm"
-      />
+      <UPageList>
+        <slot />
+        <UUser
+          :to="hasAccount ? '/account' : undefined"
+          :name="name"
+          :avatar="{ src: avatar, icon: 'i-lucide-user-round' }"
+          size="sm"
+        />
+      </UPageList>
     </template>
   </UDashboardSidebar>
 </template>
 
 <script setup lang="ts">
+import type { NavigationMenuItem } from '@nuxt/ui'
+
+const { items = [] } = defineProps<{ items?: NavigationMenuItem[] }>()
+const hasAccount = useRouter().hasRoute('account')
 const navigation = [
   { label: 'Overview', icon: 'i-lucide-layout-dashboard', to: '/workspace/overview' },
-  { label: 'Identity & Brand', icon: 'i-lucide-badge', to: '/workspace/identity' },
-  { label: 'Team', icon: 'i-lucide-users', to: '/workspace/team' },
-  { label: 'Settings', icon: 'i-lucide-settings', to: '/workspace/settings' },
 ]
 
 const { auth } = useWorkspace()

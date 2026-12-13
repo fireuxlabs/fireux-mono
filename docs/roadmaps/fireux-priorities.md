@@ -7,32 +7,30 @@ Role: current work and decisions
 
 ## Current checkpoint
 
-**Workspace Foundation is checkpointed.** FireUX and Misebox compose the
-shared Workspace shell and acquire a Project or Kitchen through AppUser
-`myWorkspaces`. The [Kitchen Item checkpoint](../handoffs/2026-12-09-workspace-kitchen-item-checkpoint.md)
-records the earlier presentation baseline. Task 2.4 migrated the 30 memberships and verified live
-acquisition. Task 3 aligned shared identity acquisition. The developer accepted
-the [Task 2.3 reference verification](#task-23-identity-verification).
-[Task 4](../task-4-live-kitchen-data-pilot.md) verified native Kitchen
-acquisition and autosave across two open Misebox pages. The deployed Kitchen
-read boundary remains a separate Rules issue.
-[Task 5](../task-5-workspace-manifestation.md) starts from the acquired AppUser
-and branches on `myWorkspaces`. The current entry uses Auth → AppUser →
-Workspace. Firefox Developer Edition verified returning-account acquisition and
-name persistence for La Tap Berne, plus anonymous AppUser and Kitchen creation
-and reacquisition after reload. The four-field Kitchen management MVP is verified. Native User profiles are retired and their stored records and
-consent history are retained. The Core Ecosystem Entity and its linked
-Project view are retired. App admission still checks the configured
-Ecosystem ID against the App record. Develop Kitchen → Items → Menus. The earlier
+**The Workspace architectural MVP is complete for Misebox and FireUX Platform.**
+See the [13 December checkpoint](../handoffs/2026-12-13-workspace-architecture-checkpoint.md)
+for verification and open issues, and the [Workspace convention](../concepts/workspace.md#context-and-capabilities)
+for implementation guidance. Each App composes one shared context and one
+Entity provider. Both use the same Shell, Sidebar and AppUser Overview.
+Kitchen creates on empty membership and uses VueFire for live data. Project
+reads the selected Project without automatic creation. The Ecosystems link
+remains an empty destination following retirement of the Core Ecosystem Entity.
+App admission still checks the configured Ecosystem ID against the App record.
+
+Earlier evidence includes the [Kitchen Item baseline](../handoffs/2026-12-09-workspace-kitchen-item-checkpoint.md),
+[Menu checkpoint](../handoffs/2026-12-13-workspace-mvp-menu-checkpoint.md),
+[identity verification](#task-23-identity-verification), [live Kitchen pilot](../task-4-live-kitchen-data-pilot.md)
+and [Workspace entry](../task-5-workspace-manifestation.md). Native User profiles
+are retired with stored records and consent history retained. The earlier
 Service implementation, guest Collection and dependent Collection Orders are
-retired. Services will be rebuilt after the Menu foundation.
+retired. Production access and release remain separate gates.
 
 ## Workspace MVP progress
 
 The reference pipeline runs through Core, Workspace entry and Kitchen
 to Items and Menus. The [Misebox Workspace](../../projects/misebox/misebox-app/README.md)
 now includes saved Menu preview, publication, sharing and withdrawal, seven
-operational books, Overview and Reports. Verification used isolated Firebase
+operational books and Reports. Shared Overview lists AppUser references. Verification used isolated Firebase
 emulators and browser viewports. Owner authority, production Rules and IAM,
 hosted verification and release remain open.
 
@@ -98,7 +96,7 @@ acceptance before starting the next slice.
 
 The Core AppUser reader projects valid `type` and `id` values from references
 with extra keys. Kitchen authorisation requires exactly two stored keys.
-Review this discrepancy in a separate AppUser alignment slice.
+This historical observation is parked. The Workspace alignment leaves both boundaries unchanged.
 
 ## Outstanding Firebase configuration alignment
 

@@ -5,10 +5,12 @@ Follow the [root operating agreement](../../../AGENTS.md) and
 [Workspace instructions](../fireux-workspace/AGENTS.md). The
 [package README](README.md) describes the current runtime.
 
-`useKitchen(id)` owns authorized Kitchen Detail. `useKitchenWorkspace()`
-derives the active Kitchen ID from the first Kitchen reference in
-AppUser `myWorkspaces` and exposes Kitchen Detail on demand. Both live under
-`entities/Kitchen/composables/`. Prove Kitchen pipeline changes through the
+`useKitchen(id)` owns authorized Kitchen Detail. The layout calls
+`provideKitchenWorkspace(workspace)` to select the first Kitchen reference,
+handle initial creation for an empty AppUser reference array, and share
+one live Kitchen. Descendants use `useKitchenWorkspace()` to consume that
+scope. The composables live under `entities/Kitchen/composables/`.
+Prove Kitchen pipeline changes through the
 ordinary authorised La Tap Berne Workspace workflow. Record temporarily
 unaligned consumers for a later slice.
 Item and Menu pages pass that Kitchen ID directly to their respective

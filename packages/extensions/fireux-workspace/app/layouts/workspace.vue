@@ -1,6 +1,10 @@
 <!-- packages/extensions/fireux-workspace/app/layouts/workspace.vue -->
 <template>
-  <WorkspaceDashboard>
+  <WorkspaceShell>
     <slot />
-  </WorkspaceDashboard>
+  </WorkspaceShell>
 </template>
+
+<script setup lang="ts">
+provideWorkspace()
+</script>

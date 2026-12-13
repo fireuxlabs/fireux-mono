@@ -5,18 +5,22 @@ to the environment for managing an entity. The
 optional native layer is `fireux-workspace/layer`. Add it beside Core and the
 entity layer in the consuming App's Nuxt configuration.
 
-The native [Workspace layout](app/layouts/workspace.vue) provides context
-and uses a Nuxt UI dashboard group, panel and navbar. The panel renders the
-page's content slot. The [sidebar](app/components/Workspace/DashboardSidebar.vue)
-shows the App wordmark, navigation and account identity. FireUX Platform and
-Misebox supply native pages at `/workspace/overview`, `/workspace/identity`,
-`/workspace/team` and `/workspace/settings`.
-The sidebar renders the four generic links for guests and signed-in users.
-App layouts compose the [shared dashboard](app/components/Workspace/Dashboard.vue)
-and pass their domain menu through its `navigation` slot. The App owns the
-destination pages. The sidebar uses Firebase Auth identity.
+The [fallback Workspace layout](app/layouts/workspace.vue) and both App layouts
+render the [Shell](app/components/Workspace/Shell.vue). It composes
+`UDashboardGroup`, the [Sidebar](app/components/Workspace/Sidebar.vue),
+`UDashboardPanel` and `UDashboardNavbar`. The Shell renders page content in
+the panel’s `body` slot and passes its `entity` slot to the Sidebar’s default
+slot above Account.
 
-`provideWorkspace()` supplies Auth and AppUser through Vue context.
+The Sidebar links the App wordmark to `/workspace`, combines Overview with
+entity navigation supplied through `items`, and links Account to `/account`
+when the route exists. Misebox supplies Kitchen Settings and the Kitchen
+pill. FireUX Platform supplies the Project pill. Each App owns its routes.
+Both render the shared [Overview](app/components/Workspace/Overview.vue)
+from AppUser `myWorkspaces` without acquiring entities in the page.
+
+Each owning layout calls `provideWorkspace()` once to supply Auth and
+AppUser through Vue context.
 Descendants use `useWorkspace()`. Kitchen and Project acquisition stay with
 their respective Entities.
 

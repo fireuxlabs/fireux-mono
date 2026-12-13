@@ -1,9 +1,9 @@
 <!-- projects/misebox/misebox-app/app/pages/workspace.vue -->
 <template>
   <UProgress v-if="!mounted" />
-  <NuxtPage v-else-if="entrance || kitchenId" :key="entrance ? 'entry' : workspaceKey" />
-  <UAlert v-else-if="appUser.detail.error.value" color="error" title="Could not load your Kitchen." />
-  <UProgress v-else-if="!auth.ready.value || (auth.uid.value && !appUser.detail.data.value)" />
+  <NuxtPage v-else-if="entrance || overview || kitchenId" :key="entrance ? 'entry' : workspaceKey" />
+  <UAlert v-else-if="error" color="error" title="Could not load your Kitchen." />
+  <UProgress v-else-if="!auth.ready.value || (auth.uid.value && !membership?.myWorkspaces.length)" />
   <UEmpty v-else title="Open your Kitchen first">
     <template #actions><UButton to="/workspace" label="Open Kitchen" /></template>
   </UEmpty>
@@ -11,10 +11,12 @@
 
 <script setup lang="ts">
 definePageMeta({ layout: 'workspace' })
-const { auth, appUser, kitchenId } = useKitchenWorkspace()
+const { auth, appUser, kitchenId, error } = useKitchenWorkspace()
+const membership = appUser.detail.data
 const route = useRoute()
 const mounted = ref(false)
 onMounted(() => { mounted.value = true })
 const entrance = computed(() => ['/', '/workspace', '/workspace/'].includes(route.path))
+const overview = computed(() => route.path.replace(/\/$/, '') === '/workspace/overview')
 const workspaceKey = computed(() => `${auth.uid.value}:${kitchenId.value}`)
 </script>

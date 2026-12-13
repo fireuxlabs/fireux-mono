@@ -6,8 +6,9 @@ experiences. It adds `fireux-kitchens/layer` for [Kitchen](../../../packages/ext
 The [Workspace entrance](app/pages/workspace/index.vue) at `/` and `/workspace`
 restores Firebase Auth or offers Google sign-in and an explicit guest session.
 Guest work belongs to that UID. Signing into a separate account does not transfer it.
-Core acquires AppUser. An empty `myWorkspaces` creates a private Kitchen and
-its exact server-controlled reference together. The first Kitchen reference
+Core acquires AppUser. When `myWorkspaces` is empty, the Kitchen provider
+requests creation of a private Kitchen and its server-controlled reference
+together, then refreshes AppUser. This also works on direct capability entry. The first Kitchen reference
 supplies reactive scope through `useKitchenWorkspace()`. Personal account
 content lives at `/account`. The older `/kitchens` directory needs alignment.
 
@@ -15,8 +16,9 @@ content lives at `/account`. The older `/kitchens` directory needs alignment.
 
 Identity & Brand and Settings reuse the Kitchen editor for name, description,
 visibility and one-time currency selection. [Overview](app/pages/workspace/overview.vue)
-shows a service date and outstanding work. Reports summarise an inclusive date
-range. Both use the same [Kitchen records](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Shift/)
+lists the types and IDs in AppUser `myWorkspaces`. The logo and Kitchen
+pill open `/workspace`. Settings sits above the Kitchen and Account pills.
+Reports summarise an inclusive date range using the same [Kitchen records](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Shift/)
 as the dated, searchable books. Dates and times use the operator's local clock.
 
 - Team assigns station cover without granting access. Bookings tracks arrivals and covers.

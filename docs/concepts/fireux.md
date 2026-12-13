@@ -186,8 +186,10 @@ and Dashboard boundaries.
 | Card and Pill | Present supplied data. |
 | Create and Edit | Invoke the owning operation and report its result. |
 
-Generic Workspace provides Auth and AppUser. Entity Workspaces resolve the
-applicable reference. Records remain under their owning Entity regardless of
+Workspace owns the working environment. The selected entity owns the work
+performed within it. The App composes both. Follow the [Workspace convention](workspace.md#context-and-capabilities)
+for shared Auth and AppUser context, Entity providers and capability navigation.
+Records remain under their owning Entity regardless of
 route hierarchy. When creation establishes a stored relationship, write the
 record and relationship atomically. Recheck authority in write transactions.
 See the [scoped Workspace instructions](../../packages/extensions/fireux-workspace/AGENTS.md).

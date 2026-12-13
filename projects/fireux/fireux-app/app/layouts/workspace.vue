@@ -1,15 +1,21 @@
 <!-- projects/fireux/fireux-app/app/layouts/workspace.vue -->
 <template>
-  <WorkspaceDashboard>
-    <template #navigation>
-      <UNavigationMenu :items="navigation" orientation="vertical" aria-label="Project" />
+  <WorkspaceShell :items="navigation">
+    <template #entity>
+      <UUser
+        v-if="project.data.value"
+        to="/workspace"
+        :name="project.data.value.name"
+        :avatar="{ icon: 'i-lucide-folder' }"
+        size="sm"
+      />
     </template>
+
     <slot />
-  </WorkspaceDashboard>
+  </WorkspaceShell>
 </template>
 
 <script setup lang="ts">
-const navigation = [
-  { label: 'Ecosystems', icon: 'i-lucide-network', to: '/workspace/ecosystems' },
-]
+const workspace = provideWorkspace()
+const { project, navigation } = provideProjectWorkspace(workspace)
 </script>

@@ -24,7 +24,7 @@ Check the owning App before treating a study as a shipped workflow.
 | FireUX Core | App admission with Ecosystem scope, Auth, AppUser, generic Item, and shared runtime and presentation |
 | Domain extensions | Entities, owned Records, trusted operations, and reusable domain components |
 | `fireux-misebox` | Shared hospitality presentation and reusable ecosystem composition |
-| Consuming App | Routes, navigation, layouts, deployment, and App-specific composition |
+| Consuming App | Routes, navigation composition, layouts, deployment, and App-specific composition |
 | Kitchen operator | Authorized management of their Kitchen, Items, and Menus |
 
 The [Misebox Item contract and Detail](../../README.md#misebox-item) supply
@@ -51,8 +51,12 @@ Menu route. The [Bären native Tenant preview](../../../../../projects/misebox/b
 is the designated-Kitchen comparison when that scope matters.
 
 - The [Misebox Workspace entrance](../../../../../projects/misebox/misebox-app/README.md)
-  restores Auth or offers Google and guest entry, acquires AppUser and reads
-  `myWorkspaces`. It creates and acquires a Kitchen when the array is empty.
+  restores Auth or offers Google and guest entry. Core acquires AppUser.
+  The layout passes the result of `provideWorkspace()` to
+  `provideKitchenWorkspace(workspace)`. Kitchen supplies Identity & Brand, Team,
+  its other capability links and the Settings link above the Kitchen pill.
+  The Kitchen provider handles creation and membership refresh for an empty
+  array, including on direct capability entry.
   An existing reference goes straight to acquisition.
   [Kitchen Workspace](../../../../extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
   supplies the reactive Kitchen ID directly to the Item and Menu pages,
@@ -67,7 +71,9 @@ is the designated-Kitchen comparison when that scope matters.
   the same Menu. See the [Menu map](../../../../../docs/concepts/family-menu.md)
   for the offer, channel, and Order boundaries.
 - Kitchen owns the [shift books](../../../../extensions/fireux-kitchens/entities/Kitchen/records/Shift/).
-  Overview and Reports derive from their entries. Team schedules confer no access.
+  Reports derive from their entries. Team schedules confer no access.
+  The shared Overview reads only AppUser `myWorkspaces`. The layout and editor
+  share the Kitchen acquired by `provideKitchenWorkspace` for the selected reference.
 - Keep selection scoped to the verified account. Preserve account and Kitchen
   isolation in acquisition, command completion, and navigation. Workspace
   navigation grants no access to a Kitchen.

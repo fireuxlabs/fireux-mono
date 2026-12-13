@@ -44,7 +44,7 @@ questions.
 | Concept | Role and ownership |
 | --- | --- |
 | App | Core admission using the configured App ID and Ecosystem scope |
-| User, AppUser | Core Entities for canonical personal identity and App-scoped membership |
+| Auth, AppUser | Core exposes Firebase identity and owns App-scoped membership |
 | Project | Workspace Entity owned by Projects |
 | Kitchen | Workspace Entity owned by Kitchens |
 | Menu | Kitchen-scoped Entity, with its own acquisition, commands, and publication |
@@ -66,16 +66,18 @@ inside it. For Detail, keep `use<Entity>Detail()` private to the same file
 and expose `detail: { data, status, error }`. Use `collection` where the
 Entity has a multiple-Entity operation. Use `GET /api/<entity>/detail`
 for trusted-context Detail and `GET /api/<entity>/collection` for Collection.
-Use an ID segment for Detail scoped to an explicit Entity ID. The [Core identity implementation](../../packages/core/fireux-core/README.md#auth-user-and-appuser)
-is the Detail reference. The consuming App owns routing, navigation, and
-layout composition.
+Use an ID segment for Detail scoped to an explicit Entity ID. The [Core identity implementation](../../packages/core/fireux-core/README.md#auth-and-appuser)
+is the Detail reference. The App owns routes and layout composition. The
+[Entity Workspace provider](workspace.md#context-and-capabilities) owns
+selection and capability navigation. It receives the shared Workspace
+context and passes a reactive ID to the owning Entity once. Descendants
+consume that scope through the Entity Workspace consumer. Keep these
+composables under the owning layer's `entities/<Entity>/composables/`.
 
 [Kitchen](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer)
-and [Project](../../packages/extensions/fireux-projects/README.md#project-workspace-reference)
-are parallel references. Each Entity composable takes an explicit ID and
-exposes Detail. Each Workspace composable passes that ID to its Entity and
-composes the Entity with `useWorkspace()`. Keep both composables under the
-owning layer's `entities/<Entity>/composables/`.
+shares a live record and update operation.
+[Project](../../packages/extensions/fireux-projects/README.md#project-workspace-reference)
+shares its protected Detail result.
 
 Keep a single authoritative acquired record per authorization scope. A
 relationship view can combine independently owned facts without becoming

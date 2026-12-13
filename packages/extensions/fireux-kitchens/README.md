@@ -64,9 +64,11 @@ authorized Kitchen and exposes `data`, `status`, `error` and `update(changes)`.
 After Nitro checks the Kitchen scope, VueFire supplies live Kitchen data.
 The canonical Workspace editor saves name, description and currency on blur and visibility on
 toggle through the authorized Kitchen update route. A configured currency is read-only.
-[`useKitchenWorkspace()`](entities/Kitchen/composables/useKitchenWorkspace.ts)
-uses the first Kitchen reference in AppUser `myWorkspaces` and exposes
-Kitchen Detail on demand. An empty array creates and acquires a Kitchen.
+[`provideKitchenWorkspace()`](entities/Kitchen/composables/useKitchenWorkspace.ts)
+uses the first Kitchen reference in AppUser `myWorkspaces`. The Misebox
+layout acquires one live Kitchen for the sidebar and editor.
+The provider creates a Kitchen for an acquired AppUser with an empty array,
+then refreshes membership. Descendants use `useKitchenWorkspace()`.
 The [Kitchen directory](../../../projects/misebox/misebox-app/app/pages/kitchens/index.vue)
 still requires consumer alignment.
 
@@ -86,7 +88,7 @@ See [publication](../../../docs/concepts/family-menu.md#publication-and-customer
 [Shift entries](entities/Kitchen/records/Shift/shared/shift.model.ts) live at
 `kitchens/{id}/shift-entries/{entryId}`. Seven operational books share
 dated entries with book-specific fields, states and validation. Writes check
-Kitchen access and revision in the transaction. Overview and Reports derive
+Kitchen access and revision in the transaction. Reports derive
 totals from the same entries. Team records confer no access. Finance records
 expenses only. The books load the Kitchen's history on demand.
 

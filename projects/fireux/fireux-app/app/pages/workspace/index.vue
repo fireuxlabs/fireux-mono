@@ -1,12 +1,4 @@
 <!-- projects/fireux/fireux-app/app/pages/workspace/index.vue -->
 <template>
-  <ProjectWorkspaceDetail v-if="id" :key="id" :id="id" />
+  <ProjectWorkspaceDetail />
 </template>
-
-<script setup lang="ts">
-const { appUser: { detail: { data } } } = useWorkspace()
-const id = computed(() => {
-  const membership = data.value
-  return membership?.myWorkspaces.find(reference => reference.type === 'project')?.id
-})
-</script>

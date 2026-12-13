@@ -1,9 +1,6 @@
 <!-- projects/misebox/misebox-app/app/components/Kitchen/WorkspaceDetail.vue -->
 <template>
   <template v-if="kitchen">
-    <Teleport to="#workspace-entity-name">
-      {{ kitchen.name }}
-    </Teleport>
     <UPageHeader
       :title="
         section === 'identity'
@@ -21,7 +18,7 @@
       <template #links>
         <UButton
           to="/workspace/overview"
-          label="Service overview"
+          label="Overview"
           icon="i-lucide-layout-dashboard"
           variant="soft"
         />
@@ -96,12 +93,6 @@
           </template>
         </UPageCard>
       </UPageGrid>
-      <UButton
-        v-if="section === 'settings'"
-        to="/account"
-        label="Manage sign-in"
-        variant="outline"
-      />
       <p v-if="saving" role="status">Saving Kitchen changes…</p>
       <p v-if="error" role="alert">{{ error }}</p>
     </UPageBody>
@@ -120,7 +111,8 @@ import { isCurrency } from 'fireux-core/currency'
 defineProps<{ section?: 'identity' | 'settings' }>()
 const toast = useToast()
 const workspace = useKitchenWorkspace()
-const { data: kitchen, error: detailError, update } = workspace.detail()
+const { data: kitchen, update } = workspace.kitchen
+const detailError = workspace.error
 const draft = reactive<Parameters<typeof update>[0]>({})
 const request = shallowRef<AbortController>()
 const saving = computed(() => !!request.value)

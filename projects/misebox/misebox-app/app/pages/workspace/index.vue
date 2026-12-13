@@ -18,7 +18,7 @@ import { GoogleAuthProvider } from 'firebase/auth'
 
 definePageMeta({ alias: '/' })
 const provider = new GoogleAuthProvider()
-const { user, ready, signInAnonymously } = useAuth()
+const { user, ready, signInAnonymously } = useWorkspace().auth
 const busy = ref(false)
 const failed = ref(false)
 async function startGuest() {
