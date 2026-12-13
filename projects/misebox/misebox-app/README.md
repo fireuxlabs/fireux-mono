@@ -12,12 +12,9 @@ account identity in the sidebar. The entrance restores the Firebase session or s
 exists. AppUser is acquired or created for that UID. The Kitchen Workspace
 creates and acquires a Kitchen when `myWorkspaces` is empty. It acquires an
 existing Kitchen from the array when one is present.
-The read-only [Menu Collection](app/pages/workspace/menus/index.vue) at
-`/workspace/menus` uses `useKitchenMenuWorkspace()` to list the selected Kitchen's
-Menus. The native Menu Detail route at `/workspace/menus/:menuId` uses the same
-Workspace context and the existing manager-authorised Menu read.
-The read-only Kitchen Item Collection
-at `/workspace/menus/items` and the Item Detail page both use `useKitchenItemWorkspace()`.
+The [Menu Collection](app/pages/workspace/menus/index.vue) and Menu Detail page
+get the selected Kitchen ID directly from `useKitchenWorkspace()`, as do the
+Item Collection and Detail pages under `/workspace/menus/items`.
 Item links open `/workspace/menus/items/:itemId`. Authorised managers can edit
 native Items and change availability from the Detail.
 The [Core AppUser model](../../../packages/core/fireux-core/entities/AppUser/server/app-user.model.ts)

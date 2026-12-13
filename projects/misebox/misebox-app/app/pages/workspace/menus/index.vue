@@ -24,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-const { kitchenId } = useKitchenMenuWorkspace()
+const { kitchenId } = useKitchenWorkspace()
 const { data, error, create, scopeKey } = useKitchenMenuCollection(kitchenId)
 const countLabel = computed(() => {
   const count = data.value?.rows.length ?? 0

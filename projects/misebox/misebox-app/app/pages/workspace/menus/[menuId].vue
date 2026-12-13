@@ -17,7 +17,7 @@
 <script setup lang="ts">
 const route = useRoute()
 const menuId = computed(() => typeof route.params.menuId === 'string' ? route.params.menuId : undefined)
-const { kitchenId } = useKitchenMenuWorkspace()
+const { kitchenId } = useKitchenWorkspace()
 const { data: menu, error, scopeKey, saving, update } = useKitchenMenuDetail(kitchenId, menuId)
 const menus = { label: 'Menus', to: '/workspace/menus' }
 const breadcrumb = computed(() => menu.value ? [menus, { label: menu.value.name }] : [menus])

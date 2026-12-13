@@ -18,6 +18,6 @@
 <script setup lang="ts">
 const route = useRoute()
 const itemId = computed(() => typeof route.params.itemId === 'string' ? route.params.itemId : undefined)
-const { kitchenId } = useKitchenItemWorkspace()
+const { kitchenId } = useKitchenWorkspace()
 const { data: item, error, scopeKey, update } = useKitchenItemDetail(kitchenId, itemId)
 </script>

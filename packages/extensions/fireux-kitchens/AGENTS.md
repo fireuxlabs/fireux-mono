@@ -11,8 +11,8 @@ AppUser `myWorkspaces` and exposes Kitchen Detail on demand. Both live under
 `entities/Kitchen/composables/`. Prove Kitchen pipeline changes through the
 ordinary authorised La Tap Berne Workspace workflow. Record temporarily
 unaligned consumers for a later slice.
-`useKitchenItemWorkspace()` lives with the Item record and uses that Kitchen ID
-to scope acquisition and updates. Keep each read on demand. Availability belongs
+Item and Menu pages pass that Kitchen ID directly to their respective
+Collection and Detail composables. Keep each read on demand. Availability belongs
 to the Kitchen Item and must never rewrite Menu placements.
 
 The verified account’s Misebox AppUser `myWorkspaces` Kitchen reference

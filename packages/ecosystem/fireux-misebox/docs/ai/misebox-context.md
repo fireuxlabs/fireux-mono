@@ -55,9 +55,8 @@ is the designated-Kitchen comparison when that scope matters.
   `myWorkspaces`. It creates and acquires a Kitchen when the array is empty.
   An existing reference goes straight to acquisition.
   [Kitchen Workspace](../../../../extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
-  resolves that Kitchen and [Item Workspace](../../../../extensions/fireux-kitchens/entities/Kitchen/records/Item/composables/useKitchenItemWorkspace.ts)
-  coordinates authorized acquisition and edits for the canonical Item pages
-  under `/workspace/menus/items`.
+  supplies the reactive Kitchen ID directly to the Item and Menu pages,
+  which pass it to their Collection and Detail composables.
 - Develop Kitchen → Items → Menus. Kitchen Services and dependent Collection
   and Order routes are retired. Revisit Services after the Menu foundation.
 - KitchenItem exists independently of Menus, Recipes, and Services. Its native

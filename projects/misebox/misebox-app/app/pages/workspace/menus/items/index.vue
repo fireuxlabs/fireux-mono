@@ -15,7 +15,7 @@
 </template>
 
 <script setup lang="ts">
-const { kitchenId } = useKitchenItemWorkspace()
+const { kitchenId } = useKitchenWorkspace()
 const { data, error, create, scopeKey } = useKitchenItemCollection(kitchenId)
 async function createItem(fields: { name: string; description: string }, signal: AbortSignal) {
   const item = await create(fields, signal)

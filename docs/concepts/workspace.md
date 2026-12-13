@@ -59,7 +59,7 @@ and [`useProject(id)`](../../packages/extensions/fireux-projects/entities/Projec
 each acquire one authorized Entity through `detail: { data, status, error }`.
 `useKitchenWorkspace()` composes `useWorkspace()` and derives the Kitchen ID
 from AppUser `myWorkspaces` and exposes Kitchen Detail on demand.
-`useKitchenItemWorkspace()` uses that ID to scope Item Collection and Detail.
+Item and Menu pages use that ID to scope their Collection and Detail operations.
 FireUX supplies a Project ID from the same AppUser contract to
 `useProjectWorkspace(id)`. Each entrance uses the primary reference when it
 matches its Entity type, then the first reference of its own type when there
