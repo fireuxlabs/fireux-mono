@@ -1,9 +1,9 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/server/update.ts
-import type { Firestore } from 'firebase-admin/firestore'
+import type { DocumentReference } from 'firebase-admin/firestore'
 import { isCurrency } from 'fireux-core/currency'
 import { createError } from 'h3'
 import type { Kitchen } from './kitchen.model'
-import { readKitchen } from './read'
+import { projectKitchen, readKitchen } from './read'
 
 type KitchenChanges = Partial<Kitchen>
 
@@ -39,14 +39,14 @@ function readChanges(input: unknown): KitchenChanges {
   }
 }
 
-export async function updateKitchen(db: Firestore, uid: string, id: string, input: unknown) {
-  const changes = readChanges(input)
-  const reference = db.collection('kitchens').doc(id)
-  return db.runTransaction(async (transaction) => {
+export async function updateKitchen(reference: DocumentReference, uid: string, readInput: () => Promise<unknown>) {
+  return reference.firestore.runTransaction(async (transaction) => {
     const existing = await readKitchen(reference, uid, transaction)
+    const kitchen = projectKitchen(existing)
+    if (!kitchen) throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
 
-    const currency = existing.get('currency')
-    if (changes.currency && isCurrency(currency) && changes.currency !== currency) {
+    const changes = readChanges(await readInput())
+    if (changes.currency && kitchen.currency && changes.currency !== kitchen.currency) {
       throw createError({ statusCode: 409, statusMessage: 'Changing a configured Kitchen currency is unavailable.' })
     }
 

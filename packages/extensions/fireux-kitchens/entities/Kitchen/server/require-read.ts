@@ -10,20 +10,26 @@ export async function requireKitchenAccount(event: H3Event) {
   return { db, uid }
 }
 
-export async function requireKitchenRead(event: H3Event) {
+export async function requireKitchenTarget(event: H3Event) {
   const { db, uid } = await requireKitchenAccount(event)
   const id = getRouterParam(event, 'id', { decode: true })
   if (!isFirestoreDocumentId(id)) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid kitchen ID' })
   }
-  const unavailable = () => createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
   const designatedId = getDesignatedKitchenId(event)
-  if (designatedId !== null && id !== designatedId) throw unavailable()
+  if (designatedId !== null && id !== designatedId) {
+    throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
+  }
 
   const reference = db.collection('kitchens').doc(id)
+  return { db, reference, uid }
+}
+
+export async function requireKitchenRead(event: H3Event) {
+  const { db, reference, uid } = await requireKitchenTarget(event)
   const snapshot = await readKitchen(reference, uid)
   const kitchen = projectKitchen(snapshot)
-  if (!kitchen) throw unavailable()
+  if (!kitchen) throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
 
   return { db, reference, kitchen, uid }
 }
