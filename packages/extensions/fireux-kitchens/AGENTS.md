@@ -10,6 +10,9 @@ Follow the [root operating agreement](../../../AGENTS.md) and
 handle initial creation for an empty AppUser reference array, and share
 one live Kitchen. Descendants use `useKitchenWorkspace()` to consume that
 scope. The composables live under `entities/Kitchen/composables/`.
+Follow the [Kitchen identity scope](README.md#kitchen-identity). Verify the
+operational meaning of Kitchen visibility before exposing its editor.
+
 Prove Kitchen pipeline changes through the
 ordinary authorised La Tap Berne Workspace workflow. Record temporarily
 unaligned consumers for a later slice.

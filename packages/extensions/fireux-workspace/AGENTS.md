@@ -12,6 +12,11 @@ navigation. Descendants consume the established scope with `useEntityWorkspace()
 Entity CRUD stays independent of Workspace. Capabilities
 can compose records, tools, configuration and multi-entity workflows.
 
+Apply the [capability conventions](../../../docs/concepts/workspace.md#capability-conventions)
+before choosing an implementation. Keep common Entity capabilities local
+until working examples demonstrate repetition. Other Entities can adopt them
+independently.
+
 Decide public exposure when a public consumer needs it. Specify which data
 and behavior the consumer can access and enforce that boundary through data
 access and trusted operations. Preserve authorized public workflows.

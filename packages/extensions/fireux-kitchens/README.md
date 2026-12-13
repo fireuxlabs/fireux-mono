@@ -18,9 +18,9 @@ The [Kitchen instructions](AGENTS.md) define the Entity and capability
 boundaries for the native Workspace.
 
 The [Kitchen MVP contract](entities/Kitchen/server/kitchen.model.ts) requires a
-name, description and visibility. Acquisition treats missing visibility as
-private. Currency is optional until Menu pricing
-needs it. Firestore supplies the ID through the document path. Workspace
+name, description and visibility. Missing visibility reads as `false`.
+Currency can be absent until pricing Menu Items or recording expenses.
+Firestore supplies the ID through the document path. Workspace
 creation writes an empty description and `visible: false` with the typed
 Misebox AppUser reference in one transaction. Workspace access comes from
 that reference. Publication slugs, branding, Place links, assignments and
@@ -43,6 +43,22 @@ Future branches use `offerings`, `orders`, `ingredients`, `recipes`, `prep`,
 The native preparation branch is `prep`. Stored historical branches retain
 their existing data.
 
+## Kitchen identity
+
+Kitchen displays the common Identity capability as **Identity & Brand**.
+The accepted MVP covers Name, Description and Currency.
+
+The [current editor](entities/Kitchen/components/Identity.vue) saves name and
+description independently on blur. The landing only displays those fields.
+Currency requires explicit confirmation. The [Kitchen update](entities/Kitchen/server/update.ts)
+prevents changing a configured currency. Visibility editing is deferred
+until a product decision defines what `visible` controls and for whom.
+[Menu publication](entities/Menu/server/public.ts) has its own flag.
+
+Keep Settings at `/workspace/settings` above the Kitchen pill until a concrete
+configuration need justifies controls. Defer logo, cover image and additional
+branding until functional MVP coverage is complete.
+
 ## Native Kitchen layer
 
 The [native Kitchen layer](nuxt.config.ts) is consumed as `fireux-kitchens/layer`
@@ -62,8 +78,6 @@ writes go through trusted Nitro operations.
 [`useKitchen(id)`](entities/Kitchen/composables/useKitchen.ts) acquires one
 authorized Kitchen and exposes `data`, `status`, `error` and `update(changes)`.
 After Nitro checks the Kitchen scope, VueFire supplies live Kitchen data.
-The canonical Workspace editor saves name, description and currency on blur and visibility on
-toggle through the authorized Kitchen update route. A configured currency is read-only.
 [`provideKitchenWorkspace()`](entities/Kitchen/composables/useKitchenWorkspace.ts)
 uses the first Kitchen reference in AppUser `myWorkspaces`. The Misebox
 layout acquires one live Kitchen for the sidebar and editor.

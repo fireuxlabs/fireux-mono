@@ -14,7 +14,7 @@ and `inject` with typed `InjectionKey` values. Use native Nuxt discovery for
 components and composables. The App layout replaces the layer fallback,
 so only one layout establishes context.
 
-- **Workspace capabilities** operate on shared context. Both Apps route
+- **Shared Workspace capabilities** operate on shared context. Both Apps route
   `/workspace/overview` to [WorkspaceOverview](../../packages/extensions/fireux-workspace/app/components/Workspace/Overview.vue).
   It consumes only AppUser from `useWorkspace()` and displays the type and ID
   of each reference. Loading, empty and error states depend on AppUser.
@@ -30,6 +30,49 @@ so only one layout establishes context.
   their layouts. Keep pages declarative. The [Misebox layout](../../projects/misebox/misebox-app/app/layouts/workspace.vue)
   and [FireUX Platform layout](../../projects/fireux/fireux-app/app/layouts/workspace.vue)
   demonstrate this composition.
+
+## Capability conventions
+
+Classify a capability by the responsibility it serves.
+
+| Class | Scope | Examples |
+| --- | --- | --- |
+| Shared Workspace | Operates on shared context independently of Entity selection. | Overview |
+| Common Entity Workspace | Recurs across domains. Each adopting Entity owns its implementation. | Identity, Team, Settings, Reports |
+| Domain-specific Entity Workspace | Serves the selected Entity’s domain workflows. | Menus, Prep & Production, Food Safety |
+
+Vocabulary, ownership and implementation are independent decisions.
+**Standardise vocabulary early. Establish implementations independently.
+Centralise only demonstrated repetition.**
+
+- **Vocabulary.** Use consistent names, routes and composition where the
+  responsibility matches. Identity describes the Entity, Team concerns the
+  people working together, Settings holds operational configuration and
+  Reports interprets recorded results. Domain labels can be more specific.
+- **Ownership.** Each Entity can adopt, develop and enrich a common capability
+  independently. It owns the capability component, data, CRUD and validation.
+- **Implementation.** Prefer native Nuxt discovery, Vue composition, shared
+  presentation primitives and semantic styles. Avoid generic capability
+  infrastructure. Each Entity determines the fields it needs.
+
+Preserve the capability’s purpose when simplifying its implementation. Deliver
+the minimum useful behaviour across the agreed MVP before enriching individual
+capabilities. Historical implementations remain evidence for enrichment.
+[Trace and Shape](family-workspace-capability-tool.md#capability-discovery)
+inform scope decisions. Examples and discovery candidates are optional.
+
+### Component composition
+
+App pages own routing and declarative composition. A capability component
+composes meaningful interactions. Give each child one coherent interaction
+and only the state it needs. Extract a child when it has a distinct
+responsibility. File length alone is insufficient.
+
+For example, the [Misebox Identity & Brand page](../../projects/misebox/misebox-app/app/pages/workspace/identity.vue)
+renders [KitchenIdentity](../../packages/extensions/fireux-kitchens/entities/Kitchen/components/Identity.vue).
+`KitchenIdentityForm` saves text on blur and `KitchenCurrency` asks for explicit
+confirmation. Entity composables own acquisition and operations. Server
+operations own persistence and authoritative validation.
 
 ## App experiences and page structure
 

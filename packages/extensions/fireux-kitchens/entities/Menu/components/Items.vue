@@ -31,7 +31,7 @@
       <p v-if="!placements.length">No Items on this Menu yet.</p>
       <UButton
         v-if="catalogue && !catalogue.currency"
-        to="/workspace/settings"
+        to="/workspace/identity"
         variant="link"
         label="Set Kitchen currency to price Items"
       />

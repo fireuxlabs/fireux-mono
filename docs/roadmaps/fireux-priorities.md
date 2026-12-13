@@ -42,6 +42,19 @@ acquisition and creation, Detail owns acquisition and updating, and
 `useKitchenWorkspace()` supplies Kitchen scope directly. The catalogue now
 reads the full collection. An isolated check returned 52 Items.
 
+## Kitchen capability sequence
+
+Follow the [capability conventions](../concepts/workspace.md#capability-conventions).
+[Kitchen Identity & Brand](../../packages/extensions/fireux-kitchens/README.md#kitchen-identity)
+supports Name, Description and one-time Currency selection. Menu pricing and
+expense prompts lead there. Define the audience and effect of Kitchen
+Visibility before adding its editor. Keep Settings in place pending
+demonstrated configuration needs.
+
+Logo and cover image management are future enrichment. The historical
+editor read these images from Place. Decide whether Place or Kitchen should
+own each image before choosing persistence and upload behaviour.
+
 ## Task 2.3 identity verification
 
 This records the earlier pipeline before the native User profile was retired.

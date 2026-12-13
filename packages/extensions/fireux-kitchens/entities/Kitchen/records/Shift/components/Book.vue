@@ -25,7 +25,7 @@
       <template v-else>
         <UButton
           v-if="needsCurrency"
-          to="/workspace/settings"
+          to="/workspace/identity"
           label="Set Kitchen currency before recording expenses"
         />
         <UPageCard

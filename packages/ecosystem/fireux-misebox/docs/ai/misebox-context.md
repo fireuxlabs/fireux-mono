@@ -61,6 +61,10 @@ is the designated-Kitchen comparison when that scope matters.
   [Kitchen Workspace](../../../../extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
   supplies the reactive Kitchen ID directly to the Item and Menu pages,
   which pass it to their Collection and Detail composables.
+- Follow the [Kitchen Identity & Brand scope](../../../../extensions/fireux-kitchens/README.md#kitchen-identity).
+  Keep the [App route](../../../../../projects/misebox/misebox-app/app/pages/workspace/identity.vue)
+  declarative. Kitchen owns the editor. Keep the landing read-only and
+  Settings separate.
 - Develop Kitchen → Items → Menus. Kitchen Services and dependent Collection
   and Order routes are retired. Revisit Services after the Menu foundation.
 - KitchenItem exists independently of Menus, Recipes, and Services. Its native

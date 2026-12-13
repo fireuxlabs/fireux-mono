@@ -14,8 +14,12 @@ content lives at `/account`. The older `/kitchens` directory needs alignment.
 
 ## Kitchen operations
 
-Identity & Brand and Settings reuse the Kitchen editor for name, description,
-visibility and one-time currency selection. [Overview](app/pages/workspace/overview.vue)
+The Kitchen landing shows the saved name and description. Open
+[Identity & Brand](app/pages/workspace/identity.vue) from the sidebar to edit
+either field or set the Kitchen currency. Text saves on blur. Currency
+requires one-time confirmation.
+[Settings](app/pages/workspace/settings.vue)
+is a placeholder. [Overview](app/pages/workspace/overview.vue)
 lists the types and IDs in AppUser `myWorkspaces`. The logo and Kitchen
 pill open `/workspace`. Settings sits above the Kitchen and Account pills.
 Reports summarise an inclusive date range using the same [Kitchen records](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Shift/)
