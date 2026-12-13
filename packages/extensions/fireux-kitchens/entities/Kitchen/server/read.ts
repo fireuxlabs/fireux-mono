@@ -1,5 +1,6 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/server/read.ts
 import type { DocumentReference, DocumentSnapshot, Firestore, Transaction } from 'firebase-admin/firestore'
+import { isCurrency } from 'fireux-core/currency'
 import { createError } from 'h3'
 import type { Kitchen } from './kitchen.model'
 
@@ -36,13 +37,8 @@ export function projectKitchen(snapshot: DocumentSnapshot) {
     id: snapshot.id,
     name: kitchen.name,
     description: kitchen.description,
-    ...(typeof kitchen.short_name === 'string' && kitchen.short_name.trim() && { short_name: kitchen.short_name }),
-    ...(typeof kitchen.logo_image === 'string' && kitchen.logo_image.startsWith('https://') && { logo_image: kitchen.logo_image }),
-    ...(typeof kitchen.image_url === 'string' && kitchen.image_url.startsWith('https://') && { image_url: kitchen.image_url }),
-    ...(typeof kitchen.slug === 'string' && kitchen.slug.trim() && { slug: kitchen.slug }),
-    ...(typeof kitchen.currency === 'string' && /^[A-Z]{3}$/.test(kitchen.currency) && { currency: kitchen.currency }),
-    ...(typeof kitchen.visible === 'boolean' && { visible: kitchen.visible }),
-    ...(typeof kitchen.place_id === 'string' && isFirestoreDocumentId(kitchen.place_id) && { place_id: kitchen.place_id }),
+    ...(isCurrency(kitchen.currency) && { currency: kitchen.currency }),
+    visible: kitchen.visible === true,
   }
 }
 

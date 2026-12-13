@@ -17,17 +17,15 @@ terminology and the current customer/staff boundary.
 The [Kitchen instructions](AGENTS.md) define the Entity and capability
 boundaries for the native Workspace.
 
-The [Kitchen contract](entities/Kitchen/server/kitchen.model.ts) uses a generated
-Firestore document ID for new Kitchens. The document path supplies the domain
-`id`. The contract requires `name` and `description`. Creation stores an empty
-description when the operator leaves it blank. Slug, operating
-currency, visibility, operational context, short name and artwork are optional.
-Kitchen owns its presentation. An optional explicit `place_id` references a
-Place whose information can populate Kitchen identity.
-Kitchen may exist without assigned people. Existing owner, manager and
-operator fields are retained as stored information. Workspace access comes
-from the linked Misebox AppUser. Trusted creation writes the private Kitchen
-and its typed reference in one transaction.
+The [Kitchen MVP contract](entities/Kitchen/server/kitchen.model.ts) requires a
+name, description and visibility. Acquisition treats missing visibility as
+private. Currency is optional until Menu pricing
+needs it. Firestore supplies the ID through the document path. Workspace
+creation writes an empty description and `visible: false` with the typed
+Misebox AppUser reference in one transaction. Workspace access comes from
+that reference. Publication slugs, branding, Place links, assignments and
+audit metadata sit outside the active Kitchen contract. Existing stored
+fields are preserved.
 
 [Menu](entities/Menu/shared/menu.model.ts) is an entity with Kitchen-scoped storage.
 [KitchenItem](entities/Kitchen/records/Item/shared/item.model.ts) is a Kitchen-owned
@@ -72,8 +70,8 @@ writes go through trusted Nitro operations.
 [`useKitchen(id)`](entities/Kitchen/composables/useKitchen.ts) acquires one
 authorized Kitchen and exposes `data`, `status`, `error` and `update(changes)`.
 After Nitro checks the Kitchen scope, VueFire supplies live Kitchen data.
-The canonical Workspace editor saves name changes on blur through the
-authorized Kitchen update route.
+The canonical Workspace editor saves name, description and currency on blur and visibility on
+toggle through the authorized Kitchen update route. A configured currency is read-only.
 [`useKitchenWorkspace()`](entities/Kitchen/composables/useKitchenWorkspace.ts)
 uses the first Kitchen reference in AppUser `myWorkspaces` and exposes
 Kitchen Detail on demand. An empty array creates and acquires a Kitchen.

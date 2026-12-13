@@ -1,10 +1,11 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchen.ts
 import { doc } from 'firebase/firestore'
+import { isCurrency } from 'fireux-core/currency'
 import type { MaybeRefOrGetter } from 'vue'
 import { useDocument } from 'vuefire'
 import type { Kitchen } from '../server/kitchen.model'
 
-type KitchenChanges = Partial<Pick<Kitchen, 'name' | 'description' | 'slug' | 'currency' | 'visible'>>
+type KitchenChanges = Partial<Kitchen>
 
 export function useKitchen(kitchenId: MaybeRefOrGetter<string | undefined>) {
   const { uid } = useAuth()
@@ -42,8 +43,8 @@ export function useKitchen(kitchenId: MaybeRefOrGetter<string | undefined>) {
       id: source.value.id,
       name: fields.name,
       description: fields.description,
-      currency: typeof fields.currency === 'string' ? fields.currency : undefined,
-      visible: typeof fields.visible === 'boolean' ? fields.visible : undefined,
+      currency: isCurrency(fields.currency) ? fields.currency : undefined,
+      visible: fields.visible === true,
     }
   })
   const error = computed(() => live?.error.value ?? access.error.value ??
