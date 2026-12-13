@@ -4,14 +4,11 @@
     <UBreadcrumb :items="breadcrumb" class="menu-detail-breadcrumb" />
     <UAlert v-if="error" color="error" title="Could not load Kitchen Menu" />
     <div v-else-if="menu" class="menu-detail-spread">
-      <KitchenMenuDetail :name="menu.name" :description="menu.description" :visible="menu.visible" />
+      <KitchenMenuDetail :name="menu.name" :description="menu.description" />
       <div class="menu-detail-index">
         <KitchenMenuKitchen />
-        <KitchenMenuItems />
-        <KitchenMenuTheme />
-        <KitchenMenuTranslations />
-        <KitchenMenuPublishing />
-        <KitchenMenuNotifications />
+        <KitchenMenuForm :key="scopeKey" :menu="menu" :busy="saving" label="Save Menu" :submit="saveIdentity" />
+        <KitchenMenuItems :key="scopeKey" :kitchen-id="kitchenId" :placements="menu.items" :busy="saving" :update="update" />
       </div>
     </div>
   </UPage>
@@ -20,9 +17,13 @@
 <script setup lang="ts">
 const route = useRoute()
 const menuId = computed(() => typeof route.params.menuId === 'string' ? route.params.menuId : undefined)
-const { data: menu, error } = useKitchenMenuWorkspace().detail(menuId)
+const { kitchenId } = useKitchenMenuWorkspace()
+const { data: menu, error, scopeKey, saving, update } = useKitchenMenuDetail(kitchenId, menuId)
 const menus = { label: 'Menus', to: '/workspace/menus' }
 const breadcrumb = computed(() => menu.value ? [menus, { label: menu.value.name }] : [menus])
+function saveIdentity(fields: { name: string; description: string }, signal: AbortSignal) {
+  return update({ action: 'edit', ...fields }, signal)
+}
 </script>
 
 <style scoped>

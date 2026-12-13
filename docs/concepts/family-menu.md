@@ -1,3 +1,4 @@
+<!-- docs/concepts/family-menu.md -->
 # Menu family
 
 Updated: 2026-12-06
@@ -28,30 +29,19 @@ The owner of the underlying Record retains data acquisition and authority.
 
 ## Native Menu contract
 
-[Menu](../../packages/extensions/fireux-kitchens/entities/Menu/shared/menu.model.ts)
-lives at `kitchens/{kitchenId}/menus/{menuId}`.
-[MenuItems](../../packages/extensions/fireux-kitchens/entities/Menu/shared/records/Item/item.model.ts)
-are an ordered array in that document. This is a flat list today. A packet
-carries the KitchenItem reference, display name, optional description and
-image reference, and an optional selling amount. It can render without a
-separate KitchenItem read per row. Removing a placement leaves the KitchenItem
-intact. The same KitchenItem can appear on multiple Menus with different
-prices.
+[Menu](../../packages/extensions/fireux-kitchens/entities/Menu/server/menu.model.ts)
+lives at `kitchens/{kitchenId}/menus/{menuId}`. It stores its name, description
+and an ordered array of placements. A placement carries its Kitchen Item ID
+and optional selling price. The Item remains the source of its identity.
+Removing a placement leaves the Item intact. The same Item can appear on
+multiple Menus at different prices.
 
-The packet is the source for its current Menu display. The KitchenItem owns
-canonical identity and culinary facts. Packet refresh after changes to
-KitchenItem identity remains deferred. Preserve the MenuItem's price whenever
-a presentation opens the related Item. The component study illustrates
-selected Detail. The native customer surface currently presents the Menu
-list.
-
-`useMenu()` is the [primary Menu composable](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useMenu.ts).
-The App supplies the selected Kitchen or explicit route identity to the
-protected Menu composable.
-The [trusted Menu commands](../../packages/extensions/fireux-kitchens/entities/Menu/server/manage.ts)
-verify the actor and Kitchen and operate on that Kitchen's native Menu.
-Adding an Item resolves it from the same Kitchen. The [collection projection](../../packages/extensions/fireux-kitchens/entities/Menu/server/read.ts)
-also supports read-only historical inspection.
+Collection owns acquisition and creation. Detail owns acquisition and
+updating. Workspace supplies the Kitchen scope. The
+[update operation](../../packages/extensions/fireux-kitchens/entities/Menu/server/update.ts)
+checks Kitchen authority in its transaction and resolves added Items from
+that Kitchen. Existing stored metadata is preserved. Publication and public
+delivery are deferred.
 
 ## Item offer denomination
 
@@ -61,7 +51,7 @@ a valid Kitchen currency before entering a price. Zero is a price. Clearing a
 price restores the unpriced state. Existing KitchenItem amounts remain
 readable as recorded history and supply no default selling price.
 
-The native Menu editor derives denomination from the Kitchen. Changing a
+The Menu update operation validates denomination against the Kitchen. Changing a
 configured Kitchen currency is unavailable in the current native command.
 Currency transitions and advanced pricing remain later product work. The
 [Kitchen update command](../../packages/extensions/fireux-kitchens/entities/Kitchen/server/update.ts)

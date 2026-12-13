@@ -1,26 +1,36 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/read.ts
-import type { CollectionReference } from 'firebase-admin/firestore'
-import { isNativeMenu } from './manage'
+import type { DocumentReference } from 'firebase-admin/firestore'
+import { isItemPrice } from 'fireux-core/item'
+import { createError } from 'h3'
+import type { Menu, MenuPlacement } from './menu.model'
 
-const limit = 50
+export function projectMenu(id: string, fields: Record<string, unknown> | undefined): (Menu & { id: string }) | null {
+  if (!fields || typeof fields.name !== 'string' || !fields.name.trim() ||
+    typeof fields.description !== 'string' || !Array.isArray(fields.items)) return null
 
-export async function readKitchenMenus(collection: CollectionReference) {
-  const { docs } = await collection.limit(limit + 1).get()
-  const rows = docs.slice(0, limit).map((snapshot) => {
-    const data: Record<string, unknown> = snapshot.data()
-    const { name, description, slug, status, format } = data
-    const nativeMenu = isNativeMenu(data)
-    return {
-      id: snapshot.id,
-      nativeMenu,
-      name: typeof name === 'string' ? name : '',
-      description: typeof description === 'string' && description.trim() ? description.trim() : undefined,
-      itemCount: nativeMenu ? data.items.length : undefined,
-      slug: typeof slug === 'string' ? slug : undefined,
-      status: status === 'draft' || status === 'published' || status === 'archived' ? status : undefined,
-      format: format === 'interactive' || format === 'document' ? format : undefined,
-    } as const
+  const items: MenuPlacement[] = []
+  for (const placement of fields.items) {
+    if (!placement || typeof placement !== 'object' || !isFirestoreDocumentId(placement.item_id)) return null
+    items.push({
+      item_id: placement.item_id,
+      ...(isItemPrice(placement.price) && { price: placement.price }),
+    })
+  }
+
+  return { id, name: fields.name, description: fields.description, items }
+}
+
+export async function readMenuCollection(kitchen: DocumentReference) {
+  const { docs } = await kitchen.collection('menus').get()
+  return docs.flatMap((snapshot) => {
+    const menu = projectMenu(snapshot.id, snapshot.data())
+    return menu ? [{ id: menu.id, name: menu.name, description: menu.description, itemCount: menu.items.length }] : []
   })
+}
 
-  return { rows, truncated: docs.length > limit }
+export async function readMenuDetail(kitchen: DocumentReference, id: string) {
+  const snapshot = await kitchen.collection('menus').doc(id).get()
+  const menu = projectMenu(id, snapshot.data())
+  if (!menu) throw createError({ statusCode: 404, statusMessage: 'Menu not found.' })
+  return menu
 }

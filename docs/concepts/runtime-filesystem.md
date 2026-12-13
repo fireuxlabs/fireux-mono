@@ -1,3 +1,4 @@
+<!-- docs/concepts/runtime-filesystem.md -->
 # Runtime ownership
 
 Updated: 2026-12-08
@@ -89,9 +90,9 @@ route handlers.
   is an owned record. Its [shared model](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/shared/item.model.ts)
   describes the native record and its [server operations](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/server/)
   handle acquisition and basic writes.
-- [Menu](../../packages/extensions/fireux-kitchens/entities/Menu/shared/menu.model.ts)
+- [Menu](../../packages/extensions/fireux-kitchens/entities/Menu/server/menu.model.ts)
   has a distinct entity root despite Kitchen-scoped storage. Its study
-  [placement shape](../../packages/extensions/fireux-kitchens/entities/Menu/shared/records/Item/item.model.ts)
+  [placement shape](../../packages/extensions/fireux-kitchens/entities/Menu/server/menu.model.ts)
   lives under Menu and references a KitchenItem. The native
   [Kitchen-scoped Menu collection](../../packages/extensions/fireux-kitchens/entities/Menu/components/Collection.vue)
   retains its existing component name. The [Menu reader](../../packages/extensions/fireux-kitchens/entities/Menu/server/read.ts)

@@ -7,6 +7,7 @@
     </header>
     <UAlert v-if="error" color="error" title="Could not load Kitchen Menus" />
     <template v-else-if="data">
+      <KitchenMenuForm :key="scopeKey" label="Create Menu" :submit="createMenu" />
       <UEmpty v-if="!data.rows.length" title="No Menus yet" />
       <div v-else class="menu-collection-grid">
         <KitchenMenuCard
@@ -14,23 +15,25 @@
           :key="menu.id"
           :name="menu.name"
           :description="menu.description"
-          :status="menu.status"
           :item-count="menu.itemCount"
-          :format="menu.format"
-          :to="data.detailAvailable && menu.nativeMenu ? `/workspace/menus/${encodeURIComponent(menu.id)}` : undefined"
+          :to="`/workspace/menus/${encodeURIComponent(menu.id)}`"
         />
       </div>
-      <p v-if="data.truncated">Showing the first {{ data.rows.length }} Menus.</p>
     </template>
   </UPage>
 </template>
 
 <script setup lang="ts">
-const { data, error } = useKitchenMenuWorkspace().collection()
+const { kitchenId } = useKitchenMenuWorkspace()
+const { data, error, create, scopeKey } = useKitchenMenuCollection(kitchenId)
 const countLabel = computed(() => {
   const count = data.value?.rows.length ?? 0
-  return `${count} ${count === 1 ? 'Menu' : 'Menus'}${data.value?.truncated ? '+' : ''}`
+  return `${count} ${count === 1 ? 'Menu' : 'Menus'}`
 })
+async function createMenu(fields: { name: string; description: string }, signal: AbortSignal) {
+  const menu = await create(fields, signal)
+  if (menu && !signal.aborted) await navigateTo(`/workspace/menus/${encodeURIComponent(menu.id)}`)
+}
 </script>
 
 <style scoped>

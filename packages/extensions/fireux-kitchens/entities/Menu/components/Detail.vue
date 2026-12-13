@@ -3,23 +3,14 @@
   <header class="menu-detail-cover">
     <UIcon class="menu-detail-cover-icon" name="i-lucide-book-open" size="60" aria-hidden="true" />
     <h2 class="title title--editorial">{{ name }}</h2>
-    <UBadge
-      :color="visible ? 'success' : 'neutral'"
-      :class="{ 'menu-detail-status--published': visible }"
-      class="menu-detail-status"
-      variant="soft"
-      size="xl"
-    >
-      {{ visible ? 'Published' : 'Draft' }}
-    </UBadge>
     <p v-if="description" class="description menu-detail-description">{{ description }}</p>
   </header>
 </template>
 
 <script setup lang="ts">
-import type { Menu } from '../shared/menu.model'
+import type { Menu } from '../server/menu.model'
 
-defineProps<Pick<Menu, 'name' | 'description' | 'visible'>>()
+defineProps<Pick<Menu, 'name' | 'description'>>()
 </script>
 
 <style scoped>
@@ -45,16 +36,6 @@ defineProps<Pick<Menu, 'name' | 'description' | 'visible'>>()
 
 .menu-detail-cover .title {
   font-size: clamp(2.75rem, 22cqi, 4.5rem);
-}
-
-.menu-detail-status {
-  margin-block-start: 1.5rem;
-  border-radius: 999px;
-  font-weight: 600;
-}
-
-.menu-detail-status--published {
-  color: light-dark(var(--ui-color-success-800), var(--ui-color-success-300));
 }
 
 .menu-detail-description {

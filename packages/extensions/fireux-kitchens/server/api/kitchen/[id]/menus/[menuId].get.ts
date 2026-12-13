@@ -1,7 +1,7 @@
 // packages/extensions/fireux-kitchens/server/api/kitchen/[id]/menus/[menuId].get.ts
 import { createError, getRouterParam, defineEventHandler } from 'h3'
 import { requireKitchenWorkspace } from '../../../../../entities/Kitchen/server/require-read'
-import { readManagedMenu } from '../../../../../entities/Menu/server/manage'
+import { readMenuDetail } from '../../../../../entities/Menu/server/read'
 
 export default defineEventHandler(async (event) => {
   const { reference } = await requireKitchenWorkspace(event)
@@ -9,5 +9,5 @@ export default defineEventHandler(async (event) => {
   if (!isFirestoreDocumentId(menuId)) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid Menu ID' })
   }
-  return readManagedMenu(reference, menuId)
+  return readMenuDetail(reference, menuId)
 })

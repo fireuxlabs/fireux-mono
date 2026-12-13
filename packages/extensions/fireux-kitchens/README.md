@@ -27,21 +27,12 @@ that reference. Publication slugs, branding, Place links, assignments and
 audit metadata sit outside the active Kitchen contract. Existing stored
 fields are preserved.
 
-[Menu](entities/Menu/shared/menu.model.ts) is an entity with Kitchen-scoped storage.
-[KitchenItem](entities/Kitchen/records/Item/shared/item.model.ts) is a Kitchen-owned
-record. Their current branches are `kitchens/{kitchenId}/menus` and
-`kitchens/{kitchenId}/items`. A private draft has ordered
-[MenuItem placements](entities/Menu/shared/records/Item/item.model.ts) referencing
-KitchenItems. The packet price is the Menu's base selling price. The Kitchen
-supplies the operating currency. A draft may have unpriced placements and
-requires a valid Kitchen currency to set a price. In this slice a Kitchen can
-set its currency once. [Native Menu reads](entities/Menu/server/read.ts) retain the
-historical format and publication status projection.
-The Workspace Menus capability uses [`useMenu()`](entities/Menu/composables/useMenu.ts).
-[Menu management writes](entities/Menu/server/manage.ts) require an authorized write target and Kitchen ownership and act on a flat ordered list. Removing a placement leaves the
-KitchenItem intact. Publication toggles visibility on the same Menu document.
-The [public reader](entities/Menu/server/public.ts) projects only published native Menus
-and their MenuItem selling amounts in Kitchen currency.
+[Menu](entities/Menu/server/menu.model.ts) is a Kitchen-scoped Entity.
+Its ordered placements reference existing Kitchen Items and carry an optional
+selling price in Kitchen currency. The Menu owns its name, description and
+placements. Creation and updates recheck the Kitchen reference in their
+transactions. Removing a placement leaves the Item intact. Publication and
+public delivery are deferred.
 
 The native layer follows the [entity-first placement convention](../../../docs/concepts/runtime-filesystem.md).
 Kitchen and Menu have separate source roots within each runtime that owns code.
@@ -84,8 +75,9 @@ can list, acquire, create and update native Items. Creation and updates
 recheck the Kitchen reference in their transactions. Updates patch the
 submitted fields and preserve stored data outside the catalogue contract.
 
-Menu placement from Items and public Menu acquisition are paused pending
-Menu alignment. Existing Menu placements remain stored.
+The canonical Menu editor creates and edits Menu identity, adds existing
+Items, changes placement order, removes placements, and sets or clears
+prices. Publication and public delivery are deferred.
 
 ## Development order
 
