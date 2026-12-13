@@ -3,19 +3,16 @@ import type { DocumentReference } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 import { readKitchen } from '../../../server/read'
 import { readItemInput } from './input'
-import { projectItem } from '../shared/item.model'
 
 export async function createItem(reference: DocumentReference, uid: string, input: unknown) {
-  const { identity: { name, description }, kind, available, priceTerms } = readItemInput(input)
+  const { name, description = '' } = readItemInput(input)
   if (!name) throw createError({ statusCode: 400, statusMessage: 'Enter an Item name.' })
-  const fields = {
-    name, ...(description && { description }), ...(kind && { item_kind: kind }),
-    ...(available !== undefined && { available }), ...priceTerms,
-  }
+
   const item = reference.collection('items').doc()
+  const fields = { name, description }
   await reference.firestore.runTransaction(async (transaction) => {
     await readKitchen(reference, uid, transaction)
     transaction.create(item, fields)
   })
-  return projectItem(item.id, fields)
+  return { id: item.id, ...fields }
 }

@@ -6,9 +6,11 @@ export function useKitchenItemCollection(kitchenId: MaybeRefOrGetter<string | un
   const { $firebaseFetch } = useNuxtApp()
   const encodedId = computed(() => encodeURIComponent(toValue(kitchenId) ?? ''))
 
+  const scopeKey = computed(() => `kitchen:item-collection:${uid.value ?? ''}:${encodedId.value}`)
+
   const { data, status, error } = useFetch(() => `/api/kitchen/${encodedId.value}/items` as const, {
     $fetch: $firebaseFetch,
-    key: () => `kitchen:item-collection:${uid.value ?? ''}:${encodedId.value}`,
+    key: scopeKey,
     server: false,
     serialize: false,
     enabled: () => !!uid.value && !!encodedId.value,
@@ -18,5 +20,14 @@ export function useKitchenItemCollection(kitchenId: MaybeRefOrGetter<string | un
   return {
     data: computed(() => uid.value && encodedId.value && status.value === 'success' ? data.value : undefined),
     error,
+    scopeKey,
+    async create(fields: { name: string; description: string }, signal: AbortSignal) {
+      if (!uid.value || !encodedId.value) throw new Error('Kitchen Item creation is unavailable.')
+      const scope = scopeKey.value
+      const item = await $firebaseFetch(`/api/kitchen/${encodedId.value}/items/create` as const, {
+        method: 'POST', body: fields, signal,
+      })
+      if (!signal.aborted && scope === scopeKey.value) return item
+    },
   }
 }

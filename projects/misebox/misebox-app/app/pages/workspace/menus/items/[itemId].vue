@@ -2,14 +2,10 @@
 <template>
   <UPage>
     <UAlert v-if="error" color="error" title="Could not load Kitchen Item" />
-    <KitchenItemDetail
-      v-else
-      :key="scopeKey"
-      :item="item"
-      :editing-available="editingAvailable"
-      :saving="saving"
-      :save-changes="saveChanges"
-    />
+    <template v-else-if="item">
+      <KitchenItemDetail :item="item" />
+      <KitchenItemForm :key="scopeKey" :item="item" label="Save Item" :submit="update" />
+    </template>
     <KitchenItemKitchen />
     <KitchenItemMenus />
     <KitchenItemPrep />
@@ -22,5 +18,6 @@
 <script setup lang="ts">
 const route = useRoute()
 const itemId = computed(() => typeof route.params.itemId === 'string' ? route.params.itemId : undefined)
-const { data: item, error, editingAvailable, scopeKey, saving, saveChanges } = useKitchenItemWorkspace().detail(itemId)
+const { kitchenId } = useKitchenItemWorkspace()
+const { data: item, error, scopeKey, update } = useKitchenItemDetail(kitchenId, itemId)
 </script>

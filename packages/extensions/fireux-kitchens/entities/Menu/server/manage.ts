@@ -4,7 +4,6 @@ import { isCurrency } from 'fireux-core/currency'
 import { isItemPrice } from 'fireux-core/item'
 import { createError } from 'h3'
 import type { MenuDocument } from '../shared/menu.model'
-import { projectItem } from '../../Kitchen/records/Item/shared/item.model'
 import { readKitchen } from '../../Kitchen/server/read'
 
 type NativeMenu = MenuDocument & { status: 'draft' | 'published' }
@@ -58,55 +57,39 @@ export async function changeManagedMenu(kitchen: DocumentReference, uid: string,
     }
     const items = [...data.items]
     const index = items.findIndex(item => item.item_id === itemId)
-    if (action === 'add') {
-      if (index === -1) {
-        const snapshot = await transaction.get(kitchen.collection('items').doc(itemId))
-        const record = snapshot.data()
-        if (!record || (record.kitchen_id != null && record.kitchen_id !== kitchen.id)) {
-          throw createError({ statusCode: 404, statusMessage: 'Kitchen Item not found.' })
+    if (action === 'add') throw createError({ statusCode: 503, statusMessage: 'Adding Items to Menus is unavailable.' })
+    const item = items[index]
+    if (!item) throw createError({ statusCode: 404, statusMessage: 'Menu placement not found.' })
+    switch (action) {
+      case 'remove':
+        items.splice(index, 1)
+        break
+      case 'move': {
+        if (direction !== 'up' && direction !== 'down') {
+          throw createError({ statusCode: 400, statusMessage: 'Choose a move direction.' })
         }
-        const item = projectItem(itemId, record)
-        if (!item.name) throw createError({ statusCode: 409, statusMessage: 'The Kitchen Item needs a name.' })
-        items.push({
-          item_id: itemId, name: item.name,
-          ...(item.description && { description: item.description }),
-          ...(item.image && { image: item.image }),
-        })
-      }
-    } else {
-      const item = items[index]
-      if (!item) throw createError({ statusCode: 404, statusMessage: 'Menu placement not found.' })
-      switch (action) {
-        case 'remove':
+        const target = index + (direction === 'up' ? -1 : 1)
+        if (items[target]) {
           items.splice(index, 1)
-          break
-        case 'move': {
-          if (direction !== 'up' && direction !== 'down') {
-            throw createError({ statusCode: 400, statusMessage: 'Choose a move direction.' })
-          }
-          const target = index + (direction === 'up' ? -1 : 1)
-          if (items[target]) {
-            items.splice(index, 1)
-            items.splice(target, 0, item)
-          }
-          break
+          items.splice(target, 0, item)
         }
-        case 'price': {
-          if (price !== null && !isItemPrice(price)) {
-            throw createError({ statusCode: 400, statusMessage: 'Enter a non-negative price with up to two decimals.' })
-          }
-          if (price !== null && !isCurrency(owner.get('currency'))) {
-            throw createError({ statusCode: 409, statusMessage: 'Set the Kitchen currency before pricing Items.' })
-          }
-          const placement = { ...item }
-          if (price === null) delete placement.price
-          else placement.price = price
-          items[index] = placement
-          break
-        }
-        default:
-          throw createError({ statusCode: 400, statusMessage: 'Choose a Menu action.' })
+        break
       }
+      case 'price': {
+        if (price !== null && !isItemPrice(price)) {
+          throw createError({ statusCode: 400, statusMessage: 'Enter a non-negative price with up to two decimals.' })
+        }
+        if (price !== null && !isCurrency(owner.get('currency'))) {
+          throw createError({ statusCode: 409, statusMessage: 'Set the Kitchen currency before pricing Items.' })
+        }
+        const placement = { ...item }
+        if (price === null) delete placement.price
+        else placement.price = price
+        items[index] = placement
+        break
+      }
+      default:
+        throw createError({ statusCode: 400, statusMessage: 'Choose a Menu action.' })
     }
 
     transaction.update(reference, { items })

@@ -15,5 +15,5 @@ export default defineEventHandler(async (event) => {
   }
   const detail = await readItemDetail(reference, id)
   if (!detail) throw createError({ statusCode: 404, statusMessage: 'Item not found' })
-  return { ...detail, editingAvailable: detail.source === 'items' }
+  return detail
 })

@@ -1,7 +1,7 @@
 <!-- docs/roadmaps/fireux-priorities.md -->
 # FireUX priorities
 
-Updated: 2026-12-12
+Updated: 2026-12-13
 
 Role: current work and decisions
 
@@ -9,11 +9,8 @@ Role: current work and decisions
 
 **Workspace Foundation is checkpointed.** FireUX and Misebox compose the
 shared Workspace shell and acquire a Project or Kitchen through AppUser
-`myWorkspaces`. Misebox's canonical Kitchen Item
-Collection and Detail use authorized acquisition, preserve the approved
-visual designs, and share Core Pill and Card presentations. See the
-[Workspace and Kitchen Item checkpoint](../handoffs/2026-12-09-workspace-kitchen-item-checkpoint.md)
-for the Item baseline. Task 2.4 migrated the 30 memberships and verified live
+`myWorkspaces`. The [Kitchen Item checkpoint](../handoffs/2026-12-09-workspace-kitchen-item-checkpoint.md)
+records the earlier presentation baseline. Task 2.4 migrated the 30 memberships and verified live
 acquisition. Task 3 aligned shared identity acquisition. The developer accepted
 the [Task 2.3 reference verification](#task-23-identity-verification).
 [Task 4](../task-4-live-kitchen-data-pilot.md) verified native Kitchen
@@ -23,13 +20,28 @@ read boundary remains a separate Rules issue.
 and branches on `myWorkspaces`. The current entry uses Auth → AppUser →
 Workspace. Firefox Developer Edition verified returning-account acquisition and
 name persistence for La Tap Berne, plus anonymous AppUser and Kitchen creation
-and reacquisition after reload. Phase 2 begins with review of the Kitchen model
-and the canonical Workspace page for the Kitchen management MVP. Native User profiles are retired and their stored records and
+and reacquisition after reload. The four-field Kitchen management MVP is verified. Native User profiles are retired and their stored records and
 consent history are retained. The Core Ecosystem Entity and its linked
 Project view are retired. App admission still checks the configured
 Ecosystem ID against the App record. Develop Kitchen → Items → Menus. The earlier
 Service implementation, guest Collection and dependent Collection Orders are
 retired. Services will be rebuilt after the Menu foundation.
+
+## Workspace MVP progress
+
+Core, Workspace entry, Kitchen and Items are complete for the current MVP.
+The remaining sequence is Menus, the consistency sweep, production security
+and release.
+
+On 13 December 2026, the Misebox guest Workspace verified the Item catalogue
+end to end. Creating an Item opened its Detail page. Editing the name and
+description updated Detail, returning to Collection showed the edited Item,
+and reopening it and directly reloading preserved both values. Collection owns
+acquisition and creation, Detail owns acquisition and updating, and Item
+Workspace supplies the Kitchen scope.
+
+The catalogue still displays at most 50 Items and reports truncation. Keep
+that outstanding for a later slice in the agreed sequence.
 
 ## Task 2.3 identity verification
 
@@ -80,6 +92,12 @@ acceptance before starting the next slice.
 - **Legacy App installation.** Repair the missing `fireux-core/config/app/firebase`
   export when aligning Swiss Alpine Guides, Yellow Velo, Kjordi and
   Richies Reinigung. Verify normal `nuxt prepare` afterward.
+
+## Outstanding AppUser reference validation
+
+The Core AppUser reader projects valid `type` and `id` values from references
+with extra keys. Kitchen authorisation requires exactly two stored keys.
+Review this discrepancy in a separate AppUser alignment slice.
 
 ## Outstanding Firebase configuration alignment
 

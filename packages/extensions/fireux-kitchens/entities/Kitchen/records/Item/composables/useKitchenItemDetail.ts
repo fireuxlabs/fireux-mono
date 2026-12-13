@@ -1,6 +1,6 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/composables/useKitchenItemDetail.ts
 import type { MaybeRefOrGetter } from 'vue'
-import type { KitchenItem } from '../shared/item.model'
+import type { KitchenItemChanges } from '../shared/item.model'
 
 export function useKitchenItemDetail(
   kitchenId: MaybeRefOrGetter<string | undefined>,
@@ -9,43 +9,43 @@ export function useKitchenItemDetail(
   const { uid } = useAuth()
   const { $firebaseFetch } = useNuxtApp()
   const encodedKitchenId = computed(() => encodeURIComponent(toValue(kitchenId) ?? ''))
-  const id = computed(() => {
-    const value = toValue(itemId)
-    return isItemRouteId(value) ? value : undefined
-  })
+  const id = computed(() => toValue(itemId))
   const encodedItemId = computed(() => encodeURIComponent(id.value ?? ''))
 
+  const scopeKey = computed(() => `kitchen:item-detail:${uid.value ?? ''}:${encodedKitchenId.value}:${encodedItemId.value}`)
+  const path = computed(() => `/api/kitchen/${encodedKitchenId.value}/items/${encodedItemId.value}` as const)
+
   const { data, status, error } = useFetch(
-    () => `/api/kitchen/${encodedKitchenId.value}/items/${encodedItemId.value}/detail` as const,
+    () => `${path.value}/detail` as const,
     {
       $fetch: $firebaseFetch,
-      key: () => `kitchen:item-detail:${uid.value ?? ''}:${encodedKitchenId.value}:${encodedItemId.value}`,
+      key: scopeKey,
       server: false,
       serialize: false,
-      enabled: () => !!uid.value && !!encodedKitchenId.value && !!id.value,
+      enabled: () => !!uid.value && !!encodedKitchenId.value && !!id.value && id.value !== '.' && id.value !== '..',
       dedupe: 'defer',
     },
   )
 
   const current = computed(() => {
     const detail = data.value
-    return uid.value && encodedKitchenId.value && status.value === 'success' && detail?.item.id === id.value
+    return uid.value && encodedKitchenId.value && status.value === 'success' && detail?.id === id.value
       ? detail
       : undefined
   })
 
   return {
-    data: computed(() => current.value?.item),
-    editingAvailable: computed(() => current.value?.editingAvailable === true),
-    replaceItem(item: KitchenItem) {
-      const detail = current.value
-      if (detail?.item.id === item.id) data.value = { ...detail, item }
+    data: current,
+    scopeKey,
+    async update(changes: KitchenItemChanges, signal?: AbortSignal) {
+      if (!current.value) throw new Error('Kitchen Item editing is unavailable.')
+
+      const scope = scopeKey.value
+      const item = await $firebaseFetch(`${path.value}/update` as const, {
+        method: 'PATCH', body: changes, signal,
+      })
+      if (!signal?.aborted && scope === scopeKey.value) data.value = item
     },
     error,
   }
-}
-
-function isItemRouteId(value: unknown): value is string {
-  return typeof value === 'string' && Boolean(value) &&
-    value === value.trim() && value !== '.' && value !== '..' && !value.includes('/')
 }

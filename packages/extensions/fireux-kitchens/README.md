@@ -78,39 +78,15 @@ Kitchen Detail on demand. An empty array creates and acquires a Kitchen.
 The [Kitchen directory](../../../projects/misebox/misebox-app/app/pages/kitchens/index.vue)
 still requires consumer alignment.
 
-[`useKitchenItemWorkspace()`](entities/Kitchen/records/Item/composables/useKitchenItemWorkspace.ts)
-scopes Item Collection, Detail and editing to the selected Kitchen. After a
-save it updates the acquired Detail with the server response and clears the
-Item Collection cache for that account and Kitchen.
-The native [Item readers](entities/Kitchen/records/Item/server/read.ts) use the Kitchen
-document path to scope a sellable. Menus, Services, Recipes, Ingredients,
-and Preparations are optional relationships. `KitchenItem` narrows the shared
-[Item contract](../../core/fireux-core/entities/Item/shared/item.ts) to food, drink and
-merchandise. Firestore document IDs supply identity. The extension supplies
-[KitchenItemCollection](entities/Kitchen/records/Item/components/Collection.vue) and
-[KitchenItemForm](entities/Kitchen/records/Item/components/Form.vue). The consuming
-App supplies Detail composition.
+The Kitchen Item catalogue stores a name and description under
+`kitchens/{id}/items/{itemId}`. Firestore supplies the Item ID. The Workspace
+can list, acquire, create and update native Items. Creation and updates
+recheck the Kitchen reference in their transactions. Updates patch the
+submitted fields and preserve stored data outside the catalogue contract.
 
-Item Collection reads the Kitchen's `items` records. The existing Item Detail
-reader also has a read-only `dishes` fallback. Item readers accept an existing
-HTTPS image URL without embedded credentials and return an empty string for
-unusable images.
+Menu placement from Items and public Menu acquisition are paused pending
+Menu alignment. Existing Menu placements remain stored.
 
-The Workspace Collection searches the acquired Items by name and description
-and filters by classification and availability. Its Pill and Card views use
-the same Core presentations as the Item Detail previews.
-
-[Create](entities/Kitchen/records/Item/server/create.ts) and
-[Update](entities/Kitchen/records/Item/server/update.ts) use the shared
-[Kitchen acquisition](entities/Kitchen/server/require-read.ts) and recheck
-[Kitchen reference](entities/Kitchen/server/read.ts) inside their transactions.
-The Workspace Item Detail lets authorised Workspace members edit name, description,
-classification and availability for native Items. The availability switch
-and form use the same guarded update. Missing `available` means available.
-The native public Menu consults canonical Item availability without changing
-Menu placements. Item creation, image editing and price editing are outside
-this Workspace surface. The handlers validate paired price and currency when
-supplied directly.
 ## Development order
 
 Develop Kitchen → Items → Menus. Service and Order workflows are deferred.

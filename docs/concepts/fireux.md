@@ -1,3 +1,4 @@
+<!-- docs/concepts/fireux.md -->
 # FireUX Canon
 
 Status: established direction for the native rebuild. For current progress and
@@ -174,23 +175,22 @@ experience with one default page-content slot and composes Nuxt UI's slots
 where the interface needs them. See [Workspace](workspace.md) for the layout
 and Dashboard boundaries.
 
-Project and Kitchen are parallel Workspace references. Each composes the
-shared Workspace context with one Entity acquired by explicit ID.
-
 | Source family | Responsibility |
 | --- | --- |
-| `useEntity()` | Own the persisted entity's authorized CRUD contract, including scoped collection reads where needed |
-| `useEntityWorkspace()` | Consume entity operations and compose the Workspace's capabilities |
-| Collection and Detail | Render records acquired through the entity contract |
-| Card and Pill | Present supplied data |
-| Create and Edit | Invoke the entity command and use its established reconciliation |
+| Entity or Record model | Define the owned fields. The Firestore path supplies the document ID. |
+| `create.ts`, `read.ts`, `update.ts`, `delete.ts` | Implement the operations the owner supports. Keep native Nitro entry points in their discovery locations. |
+| Input validation | Validate inline for a single operation. Use owner-local `input.ts` when operations such as Create and Update share validation. |
+| Collection and Detail | Acquire through the Entity or Record contract. Use independent acquisition where callers need it. |
+| Entity or Record composables | Own acquisition, mutations and reconciliation of acquired data. Use native Nuxt acquisition by default and VueFire where live synchronisation is required. |
+| Workspace composables | Provide context and scope. Pair entity-specific entry orchestration with the Entity's own operations when the Workspace supports it. |
+| Card and Pill | Present supplied data. |
+| Create and Edit | Invoke the owning operation and report its result. |
 
-The App supplies the Entity ID. Selection and remembered identity are
-deferred in the Detail reference. An Entity can expose owned Record
-operations as lazy capabilities. Kitchen owns KitchenItem, which reuses
-Core Item fields. Core Item is a shared contract with no independent
-persistence. Workspace capabilities can compose tools, configuration
-and workflows. See the [scoped Workspace instructions](../../packages/extensions/fireux-workspace/AGENTS.md).
+Generic Workspace provides Auth and AppUser. Entity Workspaces resolve the
+applicable reference. Records remain under their owning Entity regardless of
+route hierarchy. When creation establishes a stored relationship, write the
+record and relationship atomically. Recheck authority in write transactions.
+See the [scoped Workspace instructions](../../packages/extensions/fireux-workspace/AGENTS.md).
 
 Keep composition direct. Each additional prop, slot, watcher, computed value,
 wrapper, stylesheet or fallback needs a demonstrated responsibility. Prefer
