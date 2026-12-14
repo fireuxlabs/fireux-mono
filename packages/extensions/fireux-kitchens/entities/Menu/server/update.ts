@@ -6,7 +6,7 @@ import { createError } from 'h3'
 import { readCustomerItems } from './public'
 import { projectKitchen, readKitchen } from '../../Kitchen/server/read'
 import { projectMenu } from './read'
-import { readMenuIdentity } from './validation'
+import { readMenuIdentity } from './input'
 
 export async function updateMenu(kitchen: DocumentReference, uid: string, id: string, input: unknown, signInProvider?: string) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) {

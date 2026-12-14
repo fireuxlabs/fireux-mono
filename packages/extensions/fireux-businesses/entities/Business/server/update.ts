@@ -4,7 +4,7 @@ import { serverAuditStamp } from 'fireux-core/runtime/server/utils/records/stamp
 import { requireFirestoreDocumentId } from 'fireux-core/runtime/server/utils/ids/path'
 import { PLACE_MUTATION_TARGETS } from 'fireux-places/runtime/place/server/mutation-targets'
 import { BUSINESS_MUTATION_TARGETS } from './mutation-targets'
-import { businessProfile } from './profile'
+import { businessProfile } from './input'
 import { readBusinessMutationActor, requireBusinessMutationAuthority } from './team/authority'
 export async function updateBusiness(event: H3Event, input: { id: unknown; profile: unknown }) {
   if (!input || Object.keys(input).some((key) => !['id', 'profile'].includes(key)))

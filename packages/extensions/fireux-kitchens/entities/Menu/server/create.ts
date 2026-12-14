@@ -3,7 +3,7 @@ import type { DocumentReference } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 import { readKitchen } from '../../Kitchen/server/read'
 import type { Menu } from './menu.model'
-import { readMenuIdentity } from './validation'
+import { readMenuIdentity } from './input'
 
 export async function createMenu(kitchen: DocumentReference, uid: string, input: unknown) {
   if (!input || typeof input !== 'object' || Array.isArray(input) ||

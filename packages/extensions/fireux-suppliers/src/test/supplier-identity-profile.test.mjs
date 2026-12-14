@@ -166,7 +166,7 @@ function harness() {
   ])
   let before = () => {}
   const update = load(
-    '../../entities/Supplier/server/identity/profile.ts',
+    '../../entities/Supplier/server/identity/update.ts',
     'updateSupplierProfile',
     {
       createError,

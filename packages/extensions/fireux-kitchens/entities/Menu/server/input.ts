@@ -1,4 +1,4 @@
-// packages/extensions/fireux-kitchens/entities/Menu/server/validation.ts
+// packages/extensions/fireux-kitchens/entities/Menu/server/input.ts
 import { createError } from 'h3'
 import type { MenuIdentityChanges } from './menu.model'
 

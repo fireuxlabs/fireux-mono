@@ -27,8 +27,8 @@ management scope. Business profile fields do not confer a Business subscription.
   owns App settings. Nitro discovers native API entry points in `server/api/`.
 - `entities/Business/server/business.model.ts` defines the persisted Business.
   `entities/Business/shared/` contains browser-safe validation and response contracts.
-- `entities/Business/server/create.ts`, `update.ts`, `profile.ts`: trusted
-  creation, profile validation and location-link changes.
+- `entities/Business/server/create.ts`, `update.ts` and `input.ts` own trusted
+  creation, profile updates and shared input validation.
 - `entities/Business/server/team/`: authority and roster commands.
 - `entities/Business/server/mutation-targets.ts`: root, Team and access targets.
 - `entities/Business/composables/useBusinessWorkspace.ts`: selected authorised

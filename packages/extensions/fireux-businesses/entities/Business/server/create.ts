@@ -1,6 +1,6 @@
 import { normalizeBusiness } from '../shared/normalize-business'
 import { resolveWorkspaceCanCreate } from 'fireux-workspace/runtime/workspace/utils/policy'
-import { businessProfile } from './profile'
+import { businessProfile } from './input'
 import { PLACE_MUTATION_TARGETS } from 'fireux-places/runtime/place/server/mutation-targets'
 import {
   createMembershipAccess,

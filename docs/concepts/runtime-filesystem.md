@@ -58,10 +58,11 @@ when migrating stored fields.
 and [Business](../../packages/extensions/fireux-businesses/entities/Business/server/business.model.ts)
 define their persisted fields in their Entity's `server/` directory.
 
-Use `read.ts`, `create.ts`, `update.ts` and `delete.ts` for the operations an
-entity actually exposes. Reuse owner-scoped guards and validation when multiple
-operations need them. Keep storage projection and legacy interpretation out of
-route handlers.
+Use `create.ts`, `read.ts`, `update.ts` and `delete.ts` for the server operations
+an Entity or Record actually exposes. Put shared input validation in
+`input.ts`. Validation specific to one operation may stay inline. Reuse
+owner-scoped guards. Keep storage projection and legacy interpretation out
+of route handlers.
 
 ## Native references
 

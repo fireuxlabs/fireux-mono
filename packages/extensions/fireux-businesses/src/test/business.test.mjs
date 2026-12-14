@@ -28,7 +28,7 @@ const management = load(
   'readFireuxEntityManagement'
 ).readFireuxEntityManagement
 const { businessProfile } = load(
-  '../../entities/Business/server/profile.ts',
+  '../../entities/Business/server/input.ts',
   'businessProfile',
   { createError, isFirestoreDocumentId: validId }
 )
