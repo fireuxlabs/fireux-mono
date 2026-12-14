@@ -9,7 +9,7 @@
         title="Could not load Kitchen Items."
       />
       <UButton
-        v-else-if="catalogue && !catalogue.rows.length"
+        v-else-if="catalogue && !catalogue.length"
         to="/workspace/menus/items"
         label="Create your first Item"
       />
@@ -30,7 +30,7 @@
       <UAlert v-if="error" color="error" :title="error" />
       <p v-if="!placements.length">No Items on this Menu yet.</p>
       <UButton
-        v-if="catalogue && !catalogue.currency"
+        v-if="catalogue && kitchen && !kitchen.currency"
         to="/workspace/identity"
         variant="link"
         label="Set Kitchen currency to price Items"
@@ -89,7 +89,7 @@
                     ''
                   "
                   inputmode="decimal"
-                  :placeholder="catalogue?.currency"
+                  :placeholder="kitchen?.currency"
                   :disabled="busy"
                   @update:model-value="prices[placement.item_id] = $event"
                 />
@@ -99,7 +99,7 @@
                   label="Set price"
                   :disabled="
                     busy ||
-                    !catalogue?.currency ||
+                    !kitchen?.currency ||
                     !prices[placement.item_id]?.trim()
                   "
                   @click="setPrice(placement.item_id)"
@@ -124,25 +124,23 @@ import { isItemPrice } from 'fireux-core/item'
 import type { MenuChanges, MenuPlacement } from '../server/menu.model'
 
 const props = defineProps<{
-  kitchenId: string | undefined
   placements: MenuPlacement[]
   busy: boolean
   update: (changes: MenuChanges, signal?: AbortSignal) => Promise<void>
 }>()
 
-const { data: catalogue, error: catalogueError } = useKitchenItemCollection(
-  () => props.kitchenId
-)
+const { kitchenId, kitchen: { data: kitchen } } = useKitchenWorkspace()
+const { data: catalogue, error: catalogueError } = useKitchenItemCollection(kitchenId)
 const toast = useToast()
 const selectedId = ref<string>()
 const error = ref('')
 const prices = reactive<Record<string, string>>({})
 const itemNames = computed(
-  () => new Map(catalogue.value?.rows.map((item) => [item.id, item.name]))
+  () => new Map(catalogue.value?.map((item) => [item.id, item.name]))
 )
 const choices = computed(() => {
   const placed = new Set(props.placements.map((item) => item.item_id))
-  return (catalogue.value?.rows ?? [])
+  return (catalogue.value ?? [])
     .filter((item) => !placed.has(item.id))
     .map((item) => ({ label: item.name, value: item.id }))
 })

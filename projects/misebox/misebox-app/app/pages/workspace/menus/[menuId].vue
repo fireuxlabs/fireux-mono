@@ -6,7 +6,7 @@
     <div v-else-if="menu && kitchenId" class="menu-detail-spread">
       <UPageCard :title="menu.name" :description="menu.description || undefined" icon="i-lucide-book-open" variant="soft">
         <template #footer>
-          <KitchenMenuPublishing :key="scopeKey" :menu="menu" :kitchen-id="kitchenId" :busy="saving" :update="update" />
+          <KitchenMenuPublishing :key="scopeKey" :menu="menu" :busy="saving" :update="update" />
         </template>
       </UPageCard>
       <div class="menu-detail-index">
@@ -16,7 +16,7 @@
             <KitchenMenuForm :key="`identity-${scopeKey}`" :menu="menu" :busy="saving" label="Save Menu" :submit="saveIdentity" />
           </template>
         </UCollapsible>
-        <KitchenMenuItems :key="`placements-${scopeKey}`" :kitchen-id="kitchenId" :placements="menu.items" :busy="saving" :update="update" />
+        <KitchenMenuItems :key="`placements-${scopeKey}`" :placements="menu.items" :busy="saving" :update="update" />
       </div>
     </div>
     <UProgress v-else />

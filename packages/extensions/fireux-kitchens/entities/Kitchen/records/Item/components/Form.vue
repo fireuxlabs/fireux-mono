@@ -15,10 +15,12 @@
 </template>
 
 <script setup lang="ts">
+import type { KitchenItemFields } from '../shared/item.model'
+
 const props = defineProps<{
-  item?: { name: string; description: string }
+  item?: KitchenItemFields
   label: string
-  submit: (fields: { name: string; description: string }, signal: AbortSignal) => Promise<unknown>
+  submit: (fields: KitchenItemFields, signal: AbortSignal) => Promise<unknown>
 }>()
 
 const fields = reactive({ name: props.item?.name ?? '', description: props.item?.description ?? '' })

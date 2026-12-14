@@ -55,7 +55,7 @@
       @click="publish(true)"
     />
     <UAlert
-      v-if="data && menu.items.length && !preview"
+      v-if="data && kitchen && menu.items.length && !preview"
       color="warning"
       title="Check for missing Items or Kitchen currency before publishing."
     />
@@ -72,13 +72,12 @@
 import type { Menu, MenuChanges } from '../server/menu.model'
 
 const props = defineProps<{
-  kitchenId: string
   menu: Menu & { id: string }
   busy: boolean
   update: (changes: MenuChanges, signal: AbortSignal) => Promise<void>
 }>()
-const { user } = useAuth()
-const { data } = useKitchenItemCollection(() => props.kitchenId)
+const { auth: { user }, kitchenId, kitchen: { data: kitchen } } = useKitchenWorkspace()
+const { data } = useKitchenItemCollection(kitchenId)
 const open = ref(false)
 const error = ref('')
 const toast = useToast()
@@ -86,11 +85,12 @@ const request = new AbortController()
 onScopeDispose(() => request.abort())
 const url = computed(
   () =>
-    `/menu/${encodeURIComponent(props.kitchenId)}/${encodeURIComponent(props.menu.id)}`
+    `/menu/${encodeURIComponent(kitchenId.value ?? '')}/${encodeURIComponent(props.menu.id)}`
 )
 const preview = computed(() => {
-  if (!data.value) return
-  const catalogue = new Map(data.value.rows.map((item) => [item.id, item]))
+  if (!data.value || !kitchen.value) return
+  const { name, currency } = kitchen.value
+  const catalogue = new Map(data.value.map((item) => [item.id, item]))
   const items = props.menu.items.map((row) => ({
     name: catalogue.get(row.item_id)?.name ?? '',
     description: catalogue.get(row.item_id)?.description ?? '',
@@ -99,14 +99,14 @@ const preview = computed(() => {
   if (
     items.some(
       (item) =>
-        !item.name || (item.price !== undefined && !data.value?.currency)
+        !item.name || (item.price !== undefined && !currency)
     )
   )
     return
   return {
     ...props.menu,
-    kitchen: data.value.kitchenName,
-    currency: data.value.currency,
+    kitchen: name,
+    currency,
     items,
   }
 })

@@ -4,9 +4,7 @@ import { projectItem } from '../shared/item.model'
 
 export async function readItemCollection(reference: DocumentReference) {
   const items = await reference.collection('items').get()
-  return {
-    rows: items.docs.map(snapshot => projectItem(snapshot.id, snapshot.data())),
-  }
+  return items.docs.map(snapshot => projectItem(snapshot.id, snapshot.data()))
 }
 
 export async function readItemDetail(reference: DocumentReference, id: string) {

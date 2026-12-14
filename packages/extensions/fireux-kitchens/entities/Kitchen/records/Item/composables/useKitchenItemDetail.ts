@@ -11,7 +11,7 @@ export function useKitchenItemDetail(
   const encodedKitchenId = computed(() => encodeURIComponent(toValue(kitchenId) ?? ''))
   const id = computed(() => toValue(itemId))
   const encodedItemId = computed(() => encodeURIComponent(id.value ?? ''))
-
+  const enabled = computed(() => !!uid.value && !!encodedKitchenId.value && !!id.value && id.value !== '.' && id.value !== '..')
   const scopeKey = computed(() => `kitchen:item-detail:${uid.value ?? ''}:${encodedKitchenId.value}:${encodedItemId.value}`)
   const path = computed(() => `/api/kitchen/${encodedKitchenId.value}/items/${encodedItemId.value}` as const)
 
@@ -22,17 +22,16 @@ export function useKitchenItemDetail(
       key: scopeKey,
       server: false,
       serialize: false,
-      enabled: () => !!uid.value && !!encodedKitchenId.value && !!id.value && id.value !== '.' && id.value !== '..',
+      enabled,
       dedupe: 'defer',
     },
   )
 
-  const current = computed(() => {
-    const detail = data.value
-    return uid.value && encodedKitchenId.value && status.value === 'success' && detail?.id === id.value
-      ? detail
-      : undefined
-  })
+  const current = computed(() =>
+    enabled.value && status.value === 'success' && data.value?.id === id.value
+      ? data.value
+      : undefined,
+  )
 
   return {
     data: current,

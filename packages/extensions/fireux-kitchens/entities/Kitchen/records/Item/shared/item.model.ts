@@ -1,11 +1,14 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/shared/item.model.ts
-export type KitchenItem = {
-  id: string
+export type KitchenItemFields = {
   name: string
   description: string
 }
 
-export type KitchenItemChanges = Partial<Omit<KitchenItem, 'id'>>
+export type KitchenItem = KitchenItemFields & {
+  id: string
+}
+
+export type KitchenItemChanges = Partial<KitchenItemFields>
 
 export function projectItem(id: string, fields: Record<string, unknown>): KitchenItem {
   return {
