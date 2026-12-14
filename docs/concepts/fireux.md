@@ -178,7 +178,7 @@ and Dashboard boundaries.
 | Source family | Responsibility |
 | --- | --- |
 | Entity or Record model | Define the owned fields. The Firestore path supplies the document ID. |
-| `create.ts`, `read.ts`, `update.ts`, `delete.ts` | Implement the operations the owner supports. Keep native Nitro entry points in their discovery locations. |
+| Server operations | Use the same filenames for every Entity and Record. Add only implemented operations (`create.ts`, `read.ts`, `update.ts`, `delete.ts`). Keep native Nitro entry points in their discovery locations. |
 | Input validation | Validate inline for a single operation. Use owner-local `input.ts` when operations such as Create and Update share validation. |
 | Collection and Detail | Acquire through the Entity or Record contract. Use independent acquisition where callers need it. |
 | Entity or Record composables | Own acquisition, mutations and reconciliation of acquired data. Use native Nuxt acquisition by default and VueFire where live synchronisation is required. |

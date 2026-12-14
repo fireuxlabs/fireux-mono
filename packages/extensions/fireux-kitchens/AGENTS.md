@@ -16,7 +16,7 @@ operational meaning of Kitchen visibility before exposing its editor.
 Prove Kitchen pipeline changes through the
 ordinary authorised La Tap Berne Workspace workflow. Record temporarily
 unaligned consumers for a later slice.
-Item and Menu pages pass that Kitchen ID directly to their respective
+Item and Menu capabilities pass the selected Kitchen ID directly to their
 Collection and Detail composables. Keep each read on demand. Availability belongs
 to the Kitchen Item and must never rewrite Menu placements.
 

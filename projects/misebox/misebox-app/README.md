@@ -34,8 +34,10 @@ as the dated, searchable books. Dates and times use the operator's local clock.
 
 ## Menu management and publication
 
-[Items](app/pages/workspace/menus/items/index.vue) and
-[Menus](app/pages/workspace/menus/index.vue) consume Kitchen scope directly.
+The [Items page](app/pages/workspace/menus/items/index.vue) renders
+[KitchenItemCollection](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Collection.vue).
+The Collection and the [Menus page](app/pages/workspace/menus/index.vue)
+consume Kitchen scope directly.
 Collection reads and creates. Detail reads and edits. Items own name and
 description. Menus own ordered placements and optional prices. Removing
 a placement preserves the Item. Preview shows saved values.

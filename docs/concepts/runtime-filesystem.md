@@ -1,7 +1,7 @@
 <!-- docs/concepts/runtime-filesystem.md -->
 # Runtime ownership
 
-Updated: 2026-12-08
+Updated: 2026-12-14
 Role: implementation map for the [FireUX spine](fireux.md#active-spine)
 
 FireUX colocates domain implementation in `entities/<Entity>/`. Nuxt owns
@@ -58,11 +58,9 @@ when migrating stored fields.
 and [Business](../../packages/extensions/fireux-businesses/entities/Business/server/business.model.ts)
 define their persisted fields in their Entity's `server/` directory.
 
-Use `create.ts`, `read.ts`, `update.ts` and `delete.ts` for the server operations
-an Entity or Record actually exposes. Put shared input validation in
-`input.ts`. Validation specific to one operation may stay inline. Reuse
-owner-scoped guards. Keep storage projection and legacy interpretation out
-of route handlers.
+Follow the [native source conventions](fireux.md#native-source-conventions)
+for server operations and input validation. Reuse owner-scoped guards.
+Keep storage projection and legacy interpretation out of route handlers.
 
 ## Native references
 
@@ -88,9 +86,10 @@ of route handlers.
   Pill, Card and Detail together. The [shared Item contract](../../packages/core/fireux-core/entities/Item/shared/item.ts)
   is available as `fireux-core/item`.
 - [KitchenItem](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/)
-  is an owned record. Its [shared model](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/shared/item.model.ts)
-  describes the native record and its [server operations](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/server/)
-  handle acquisition and basic writes.
+  is the reference for [server operations](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/server/)
+  and [validation shared by Create and Update](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/server/input.ts).
+  Its [shared model](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/shared/item.model.ts)
+  describes the native record.
 - [Menu](../../packages/extensions/fireux-kitchens/entities/Menu/server/menu.model.ts)
   has a distinct entity root despite Kitchen-scoped storage. Its study
   [placement shape](../../packages/extensions/fireux-kitchens/entities/Menu/server/menu.model.ts)
