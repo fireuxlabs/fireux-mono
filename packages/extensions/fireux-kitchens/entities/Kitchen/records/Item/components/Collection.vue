@@ -21,48 +21,17 @@
     <UProgress v-else-if="!items" aria-label="Loading Items" />
     <UEmpty v-else-if="!items.length" title="Create your first Item" description="Choose New Item to start your catalogue." />
     <template v-else>
-      <div class="item-tools">
-        <UInput
-          v-model="search"
-          class="item-search"
-          type="search"
-          icon="i-lucide-search"
-          size="xl"
-          placeholder="Search Items"
-          aria-label="Search Items"
-        />
-        <UButton
-          icon="i-lucide-arrow-down-up"
-          :label="alphabetical ? 'A–Z' : 'Sort'"
-          aria-label="Sort by name"
-          :aria-pressed="alphabetical"
-          color="neutral"
-          variant="outline"
-          @click="alphabetical = !alphabetical"
-        />
-        <UFieldGroup aria-label="Item layout" role="group">
-          <UButton
-            icon="i-lucide-rows-3"
-            aria-label="List view"
-            :aria-pressed="!grid"
-            color="neutral"
-            :variant="grid ? 'outline' : 'soft'"
-            @click="grid = false"
-          />
-          <UButton
-            icon="i-lucide-layout-grid"
-            aria-label="Grid view"
-            :aria-pressed="grid"
-            color="neutral"
-            :variant="grid ? 'soft' : 'outline'"
-            @click="grid = true"
-          />
-        </UFieldGroup>
-      </div>
+      <KitchenItemToolbar
+        v-model:search="search"
+        v-model:category="category"
+        v-model:alphabetical="alphabetical"
+        v-model:grid="grid"
+        :has-uncategorised="hasUncategorised"
+      />
 
       <UEmpty v-if="!rows.length" title="No matching Items">
         <template #actions>
-          <UButton label="Clear search" color="neutral" variant="outline" @click="search = ''" />
+          <UButton label="Clear filters" color="neutral" variant="outline" @click="clearFilters" />
         </template>
       </UEmpty>
       <ul v-else :class="grid ? 'item-grid' : 'item-list'">
@@ -80,12 +49,26 @@ import type { KitchenItemFields } from '../shared/item.model'
 const { kitchenId, kitchen: { data: kitchen }, error: kitchenError } = useKitchenWorkspace()
 const { data: items, error, create, scopeKey } = useKitchenItemCollection(kitchenId)
 const search = ref('')
+const category = ref('all')
 const alphabetical = ref(false)
 const grid = ref(false)
+
+const hasUncategorised = computed(() => items.value?.some(item => !item.item_kind))
+
+function clearFilters() {
+  search.value = ''
+  category.value = 'all'
+}
+
+watch(scopeKey, clearFilters)
+watch(hasUncategorised, (available) => {
+  if (available === false && category.value === 'uncategorised') category.value = 'all'
+})
 
 const rows = computed(() => {
   const query = search.value.trim().toLowerCase()
   const matches = (items.value ?? []).filter(item =>
+    (category.value === 'all' || (item.item_kind ?? 'uncategorised') === category.value) &&
     `${item.name} ${item.description}`.toLowerCase().includes(query))
   return alphabetical.value ? matches.sort((a, b) => a.name.localeCompare(b.name)) : matches
 })
@@ -104,20 +87,15 @@ async function createItem(fields: KitchenItemFields, signal: AbortSignal) {
 .item-index {
   container-type: inline-size;
   max-inline-size: 70rem;
-  margin-inline: auto;
-  padding-block: .375rem 2rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
 
-header, .item-tools {
+header {
   display: flex;
   flex-wrap: wrap;
   gap: .75rem;
-}
-
-header {
   align-items: center;
   justify-content: space-between;
 }
@@ -127,13 +105,6 @@ header p {
   margin-block-start: .5rem;
   color: var(--ui-text-muted);
   font-size: .875rem;
-}
-
-.item-search {
-  flex: 1;
-  min-inline-size: 8rem;
-  max-inline-size: 30rem;
-  margin-inline-end: auto;
 }
 
 .item-list li {

@@ -77,7 +77,9 @@ Firestore Rules use the same relationship for direct reads. Kitchen root
 writes go through trusted Nitro operations.
 [`useKitchen(id)`](entities/Kitchen/composables/useKitchen.ts) acquires one
 authorized Kitchen and exposes `data`, `status`, `error` and `update(changes)`.
-After Nitro checks the Kitchen scope, VueFire supplies live Kitchen data.
+The browser binds VueFire on mount. The document source stays empty until
+Nitro authorizes the selected Kitchen. This keeps the client subscription's
+prefetch hook out of setup while Vue generates the Workspace hydration IDs.
 [`provideKitchenWorkspace()`](entities/Kitchen/composables/useKitchenWorkspace.ts)
 uses the first Kitchen reference in AppUser `myWorkspaces`. The Misebox
 layout acquires one live Kitchen for the sidebar and editor.
@@ -86,8 +88,11 @@ then refreshes membership. Descendants use `useKitchenWorkspace()`.
 The [Kitchen directory](../../../projects/misebox/misebox-app/app/pages/kitchens/index.vue)
 still requires consumer alignment.
 
-The Kitchen Item catalogue stores a name and description under
-`kitchens/{id}/items/{itemId}`. Firestore supplies the Item ID. The Workspace
+The Kitchen Item catalogue stores name, description and category under
+`kitchens/{id}/items/{itemId}`. New Items require one [Item category](entities/Kitchen/records/Item/shared/item.model.ts)
+in `item_kind` (`food`, `drink` or `merchandise`). Existing Items can omit it.
+Only an explicit valid selection changes classification. Firestore supplies
+the Item ID. The Workspace
 can list, acquire, create and update native Items. Creation and updates
 recheck the Kitchen reference in their transactions. Updates patch the
 submitted fields and preserve stored data outside the catalogue contract.

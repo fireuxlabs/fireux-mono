@@ -6,7 +6,13 @@
     <div v-else-if="menu && kitchenId" class="menu-detail-spread">
       <UPageCard :title="menu.name" :description="menu.description || undefined" icon="i-lucide-book-open" variant="soft">
         <template #footer>
-          <KitchenMenuPublishing :key="scopeKey" :menu="menu" :busy="saving" :update="update" />
+          <KitchenMenuPublishing
+            :key="scopeKey"
+            :menu="menu"
+            :catalogue="catalogue"
+            :busy="saving"
+            :update="update"
+          />
         </template>
       </UPageCard>
       <div class="menu-detail-index">
@@ -16,7 +22,14 @@
             <KitchenMenuForm :key="`identity-${scopeKey}`" :menu="menu" :busy="saving" label="Save Menu" :submit="saveIdentity" />
           </template>
         </UCollapsible>
-        <KitchenMenuItems :key="`placements-${scopeKey}`" :placements="menu.items" :busy="saving" :update="update" />
+        <KitchenMenuItems
+          :key="`placements-${scopeKey}`"
+          :placements="menu.items"
+          :catalogue="catalogue"
+          :catalogue-failed="!!catalogueError"
+          :busy="saving"
+          :update="update"
+        />
       </div>
     </div>
     <UProgress v-else />
@@ -28,6 +41,7 @@ const route = useRoute()
 const menuId = computed(() => typeof route.params.menuId === 'string' ? route.params.menuId : undefined)
 const { kitchenId } = useKitchenWorkspace()
 const { data: menu, error, scopeKey, saving, update } = useKitchenMenuDetail(kitchenId, menuId)
+const { data: catalogue, error: catalogueError } = useKitchenItemCollection(() => menu.value ? kitchenId.value : undefined)
 const menus = { label: 'Menus', to: '/workspace/menus' }
 const breadcrumb = computed(() => menu.value ? [menus, { label: menu.value.name }] : [menus])
 function saveIdentity(fields: { name: string; description: string }, signal: AbortSignal) {
@@ -39,8 +53,6 @@ function saveIdentity(fields: { name: string; description: string }, signal: Abo
 .menu-detail-page {
   container-type: inline-size;
   max-inline-size: 70rem;
-  margin-inline: auto;
-  padding: clamp(.75rem, 3.3vw, 3rem) .25rem 2rem;
 }
 
 .menu-detail-breadcrumb {
@@ -52,25 +64,6 @@ function saveIdentity(fields: { name: string; description: string }, signal: Abo
 .menu-detail-spread {
   display: grid;
   gap: 1.5rem;
-}
-
-.menu-detail-index :deep(.menu-detail-section) {
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(1rem, 2.2cqi, 2rem);
-  min-block-size: 5.45rem;
-  padding: .625rem .625rem 1rem;
-}
-
-.menu-detail-index :deep(.menu-detail-section + .menu-detail-section) {
-  padding-block-start: .875rem;
-  border-block-start: 1px solid var(--ui-border);
-}
-
-.menu-detail-index :deep(.menu-detail-section-icon) {
-  flex: none;
-  margin-block-start: .45rem;
-  color: color-mix(in oklab, var(--ui-primary) 75%, var(--ui-text));
 }
 
 .menu-detail-index :deep(h3) {

@@ -55,7 +55,7 @@
       @click="publish(true)"
     />
     <UAlert
-      v-if="data && kitchen && menu.items.length && !preview"
+      v-if="catalogue && kitchen && menu.items.length && !preview"
       color="warning"
       title="Check for missing Items or Kitchen currency before publishing."
     />
@@ -69,15 +69,16 @@
 </template>
 
 <script setup lang="ts">
+import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
 import type { Menu, MenuChanges } from '../server/menu.model'
 
 const props = defineProps<{
+  catalogue?: KitchenItem[]
   menu: Menu & { id: string }
   busy: boolean
   update: (changes: MenuChanges, signal: AbortSignal) => Promise<void>
 }>()
 const { auth: { user }, kitchenId, kitchen: { data: kitchen } } = useKitchenWorkspace()
-const { data } = useKitchenItemCollection(kitchenId)
 const open = ref(false)
 const error = ref('')
 const toast = useToast()
@@ -88,9 +89,9 @@ const url = computed(
     `/menu/${encodeURIComponent(kitchenId.value ?? '')}/${encodeURIComponent(props.menu.id)}`
 )
 const preview = computed(() => {
-  if (!data.value || !kitchen.value) return
+  if (!props.catalogue || !kitchen.value) return
   const { name, currency } = kitchen.value
-  const catalogue = new Map(data.value.map((item) => [item.id, item]))
+  const catalogue = new Map(props.catalogue.map((item) => [item.id, item]))
   const items = props.menu.items.map((row) => ({
     name: catalogue.get(row.item_id)?.name ?? '',
     description: catalogue.get(row.item_id)?.description ?? '',

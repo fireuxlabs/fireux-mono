@@ -31,12 +31,20 @@ export function useKitchen(kitchenId: MaybeRefOrGetter<string | undefined>) {
       ? doc(firestore, 'kitchens', target)
       : null
   })
-  const live = firestore ? useDocument(source, { reset: true, maxRefDepth: 0 }) : undefined
-  if (live) watch(source, () => { live.error.value = undefined }, { flush: 'sync' })
+  // VueFire registers a server-prefetch hook during setup. Bind the browser
+  // subscription after hydration so both renders share the same Vue ID scope.
+  const subscribe = () => useDocument(source, { reset: true, maxRefDepth: 0 })
+  const live = shallowRef<ReturnType<typeof subscribe>>()
+  onMounted(() => {
+    if (!firestore) return
+    const document = subscribe()
+    live.value = document
+    watch(source, () => { document.error.value = undefined }, { flush: 'sync' })
+  })
 
   const data = computed(() => {
-    const fields = live?.data.value
-    if (!source.value || live?.error.value || typeof fields?.name !== 'string' ||
+    const fields = live.value?.data.value
+    if (!source.value || live.value?.error.value || typeof fields?.name !== 'string' ||
       !fields.name.trim() || typeof fields.description !== 'string') return
 
     return {
@@ -47,8 +55,8 @@ export function useKitchen(kitchenId: MaybeRefOrGetter<string | undefined>) {
       visible: fields.visible === true,
     }
   })
-  const error = computed(() => live?.error.value ?? access.error.value ??
-    (source.value && live && !live.pending.value && !data.value ? new Error('Kitchen data is unavailable.') : undefined))
+  const error = computed(() => live.value?.error.value ?? access.error.value ??
+    (source.value && live.value && !live.value.pending.value && !data.value ? new Error('Kitchen data is unavailable.') : undefined))
   const status = computed(() => {
     if (error.value) return 'error'
     if (access.status.value === 'success' && !data.value) return 'pending'

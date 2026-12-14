@@ -2,7 +2,7 @@
 <template>
   <UPage class="menu-collection">
     <header class="menu-collection-header">
-      <h2 class="title title--editorial menu-collection-title">Kitchen Menus</h2>
+      <h2 class="title">Kitchen Menus</h2>
       <p v-if="data" class="menu-collection-summary">{{ data.kitchenName }} · {{ countLabel }}</p>
     </header>
     <UAlert v-if="error" color="error" title="Could not load Kitchen Menus" />
@@ -49,19 +49,12 @@ async function createMenu(fields: { name: string; description: string }, signal:
 .menu-collection {
   container-type: inline-size;
   max-inline-size: 70rem;
-  margin-inline: auto;
-  padding: .375rem .25rem 2rem;
 }
 
 .menu-collection-header {
   margin-block-end: 1.5rem;
   padding-block-end: 1rem;
   border-block-end: 1px solid var(--ui-border);
-}
-
-.menu-collection-title {
-  color: var(--ui-text-highlighted);
-  font-size: clamp(2.5rem, 4.4cqi, 3.125rem);
 }
 
 .menu-collection-summary {

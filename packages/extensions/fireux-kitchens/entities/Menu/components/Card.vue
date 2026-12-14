@@ -4,7 +4,7 @@
     <template #header>
       <div class="menu-cover">
         <UIcon name="i-lucide-book-open" size="26" aria-hidden="true" />
-        <h3 class="title title--editorial menu-title">{{ name }}</h3>
+        <h3 class="title menu-title">{{ name }}</h3>
         <ULink v-if="to" :to="to" :aria-label="name" raw class="menu-card-link" />
         <UBadge
           v-if="status"

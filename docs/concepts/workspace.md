@@ -68,6 +68,13 @@ composes meaningful interactions. Give each child one coherent interaction
 and only the state it needs. Extract a child when it has a distinct
 responsibility. File length alone is insufficient.
 
+Keep shared acquisition and write coordination at the nearest common owner.
+Let a child own a local draft when its lifetime matches the interaction.
+For example, [Menu Items](../../packages/extensions/fireux-kitchens/entities/Menu/components/Items.vue)
+keys each placement by Item ID. Its [price editor](../../packages/extensions/fireux-kitchens/entities/Menu/components/PlacementPrice.vue)
+keeps the draft through reordering and discards it when the placement leaves
+the list. Use native component models for controls shared with a Collection.
+
 For example, the [Misebox Identity & Brand page](../../projects/misebox/misebox-app/app/pages/workspace/identity.vue)
 renders [KitchenIdentity](../../packages/extensions/fireux-kitchens/entities/Kitchen/components/Identity.vue).
 `KitchenIdentityForm` saves text on blur and `KitchenCurrency` asks for explicit
@@ -87,7 +94,9 @@ and nested content. The App root renders `NuxtLayout` around `NuxtPage`, and the
 selected layout owns the surrounding environment.
 
 The App's `/workspace` parent renders its native capability pages through
-`NuxtPage`. The index page owns the Workspace entrance. FireUX opens its
+an unconditional `NuxtPage`. When access or loading state gates the child,
+render that state inside the page slot so Nuxt can track the nested route.
+The index page owns the Workspace entrance. FireUX opens its
 public Landing at `/`. Misebox aliases `/` to its Workspace index so the
 alias applies only to the entrance. Explicit Entity URLs remain independently
 addressable.
@@ -104,6 +113,9 @@ such as `/menus` are reserved for public-facing experiences.
 [WorkspaceShell](../../packages/extensions/fireux-workspace/app/components/Workspace/Shell.vue)
 uses the native Nuxt UI `UDashboardGroup`, `UDashboardPanel` and
 `UDashboardNavbar`. Its default slot places page content in the panel body.
+The panel supplies responsive padding. Align management content to its
+leading edge. A capability can limit its width while retaining that edge.
+Avoid a second container or horizontal padding around the entire page.
 [WorkspaceSidebar](../../packages/extensions/fireux-workspace/app/components/Workspace/Sidebar.vue)
 uses `UDashboardSidebar` for desktop and mobile. It owns the wordmark,
 shared Overview link and Auth account pill. It combines Overview with the

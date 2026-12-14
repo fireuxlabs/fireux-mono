@@ -38,9 +38,18 @@ The [Items page](app/pages/workspace/items/index.vue) renders
 [KitchenItemCollection](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Collection.vue).
 The Collection and the [Menus page](app/pages/workspace/menus/index.vue)
 consume Kitchen scope directly.
-Collection reads and creates. Detail reads and edits. Items own name and
-description. Menus own ordered placements and optional prices. Removing
-a placement preserves the Item. Preview shows saved values.
+Collection reads and creates. Detail reads and edits. Choose Food, Drinks or Merchandise
+when creating an Item. The Items category filter combines with search and
+alphabetical sorting in List and Grid. Uncategorised appears only for
+catalogues with missing classifications. Those Items remain editable without
+selecting a category. Menus own ordered placements and optional prices. Removing
+a placement preserves the Item. The [Toolbar](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Toolbar.vue)
+edits the Collection's search, category, sort and layout models.
+
+[Menu Detail](app/pages/workspace/menus/[menuId].vue) reads the catalogue once
+for publishing and placement editing. Preview shows saved values. The picker
+owns the pending selection and each placement owns its price draft. Failed
+saves retain the draft for correction or retry.
 
 A signed-in operator can publish a populated Menu, open or copy
 `/menu/<kitchenId>/<menuId>`, and withdraw it. Kitchen visibility is separate.
