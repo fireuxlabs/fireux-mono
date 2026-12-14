@@ -15,7 +15,9 @@ Interactions reset on reload. This archive is independent of the App.
 The enriched views explore possibilities. They do not define fields, access
 or production behaviour. B and C remain design references.
 
-The archive uses the two [Misebox study photos](../../../projects/misebox/misebox-app/public/img/item/),
-eleven cutouts from the local Interlaken Pizza image study and
-[Lucide icons](https://github.com/lucide-icons/lucide/blob/main/LICENSE)
-from the installed Iconify set. The assets are for internal review.
+The archive reuses two Codex-generated [Misebox demonstration images](../../../projects/misebox/misebox-app/public/img/item/),
+`tortilla-study.jpg` and `margherita-study.jpg`. The eleven [WebP cutouts](photos/)
+are conversions from the [Interlaken Pizza catalogue](https://interlakenpizza.ch/).
+The [Lucide icons](https://github.com/lucide-icons/lucide/blob/main/LICENSE)
+come from the installed Iconify set. These assets are for internal review.
+The Working Index reads each Kitchen Item's own image URL independently.

@@ -2,6 +2,7 @@
 import type { DocumentReference } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 import { projectKitchen, readKitchen } from '../../../server/read'
+import { projectItem } from '../shared/item.model'
 import { readItemInput } from './input'
 
 export async function createItem(
@@ -19,6 +20,6 @@ export async function createItem(
 
     const fields = { name, description }
     transaction.create(item, fields)
-    return { id: item.id, ...fields }
+    return projectItem(item.id, fields)
   })
 }

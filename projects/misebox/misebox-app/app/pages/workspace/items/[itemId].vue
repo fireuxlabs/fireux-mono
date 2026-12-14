@@ -1,8 +1,8 @@
-<!-- projects/misebox/misebox-app/app/pages/workspace/menus/items/[itemId].vue -->
+<!-- projects/misebox/misebox-app/app/pages/workspace/items/[itemId].vue -->
 <template>
   <UPage>
-    <UButton to="/workspace/menus/items" label="All Items" variant="link" icon="i-lucide-arrow-left" />
-    <UAlert v-if="error" color="error" title="Could not load Kitchen Item" />
+    <UButton to="/workspace/items" label="All Items" variant="link" icon="i-lucide-arrow-left" />
+    <UAlert v-if="error" color="error" title="Could not load Item" />
     <template v-else-if="item">
       <KitchenItemDetail :item="item" />
       <KitchenItemForm :key="scopeKey" :item="item" label="Save Item" :submit="update" />

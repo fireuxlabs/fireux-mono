@@ -3,7 +3,7 @@
   <section class="item-index" aria-labelledby="items-title">
     <header>
       <div>
-        <h2 id="items-title" class="title title--editorial">Kitchen Items</h2>
+        <h2 id="items-title" class="title">Items</h2>
         <p v-if="kitchen">
           {{ kitchen.name }}
           <template v-if="items"> · {{ items.length }} {{ items.length === 1 ? 'Item' : 'Items' }}</template>
@@ -17,8 +17,8 @@
       </UModal>
     </header>
 
-    <UAlert v-if="error || kitchenError" color="error" title="Could not load Kitchen Items" />
-    <UProgress v-else-if="!items" aria-label="Loading Kitchen Items" />
+    <UAlert v-if="error || kitchenError" color="error" title="Could not load Items" />
+    <UProgress v-else-if="!items" aria-label="Loading Items" />
     <UEmpty v-else-if="!items.length" title="Create your first Item" description="Choose New Item to start your catalogue." />
     <template v-else>
       <div class="item-tools">
@@ -91,7 +91,7 @@ const rows = computed(() => {
 })
 
 function itemPath(id: string) {
-  return `/workspace/menus/items/${encodeURIComponent(id)}`
+  return `/workspace/items/${encodeURIComponent(id)}`
 }
 
 async function createItem(fields: KitchenItemFields, signal: AbortSignal) {
@@ -120,11 +120,6 @@ header, .item-tools {
 header {
   align-items: center;
   justify-content: space-between;
-}
-
-.title {
-  color: var(--ui-text-highlighted);
-  font-size: clamp(2rem, 5cqi, 3.125rem);
 }
 
 header p {

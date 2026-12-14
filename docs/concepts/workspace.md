@@ -92,9 +92,11 @@ public Landing at `/`. Misebox aliases `/` to its Workspace index so the
 alias applies only to the entrance. Explicit Entity URLs remain independently
 addressable.
 
-Use the longest meaningful nesting for operator destinations. Misebox puts
-Kitchen Items under `/workspace/menus/items`, with Item Detail at
-`/workspace/menus/items/:itemId`. Kitchen owns Items. Public namespaces
+Use the shortest route that preserves the necessary context. Navigation
+nesting supports discovery and need not mirror URL nesting. Misebox shows
+Items beneath Menus in the sidebar. Both belong to Kitchen independently,
+with Collections at `/workspace/items` and `/workspace/menus` and Detail at
+`/workspace/items/:itemId` and `/workspace/menus/:menuId`. Public namespaces
 such as `/menus` are reserved for public-facing experiences.
 
 ## Workspace presentation

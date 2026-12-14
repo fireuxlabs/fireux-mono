@@ -34,7 +34,7 @@ as the dated, searchable books. Dates and times use the operator's local clock.
 
 ## Menu management and publication
 
-The [Items page](app/pages/workspace/menus/items/index.vue) renders
+The [Items page](app/pages/workspace/items/index.vue) renders
 [KitchenItemCollection](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Collection.vue).
 The Collection and the [Menus page](app/pages/workspace/menus/index.vue)
 consume Kitchen scope directly.

@@ -6,19 +6,19 @@
       <UAlert
         v-if="catalogueError"
         color="error"
-        title="Could not load Kitchen Items."
+        title="Could not load Items."
       />
       <UButton
         v-else-if="catalogue && !catalogue.length"
-        to="/workspace/menus/items"
+        to="/workspace/items"
         label="Create your first Item"
       />
-      <UFormField v-else label="Kitchen Item">
+      <UFormField v-else label="Item">
         <USelectMenu
           v-model="selectedId"
           :items="choices"
           value-key="value"
-          placeholder="Select a Kitchen Item"
+          placeholder="Select an Item"
           :disabled="busy || !choices.length"
         />
       </UFormField>
