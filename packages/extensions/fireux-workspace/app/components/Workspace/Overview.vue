@@ -3,10 +3,10 @@
   <UPage>
     <UPageHeader title="Overview" />
     <UPageBody>
-      <UAlert v-if="error" color="error" title="Could not load your Workspaces." />
-      <UProgress v-else-if="status === 'pending'" aria-label="Loading Workspaces" />
-      <UEmpty v-else-if="!membership" title="Sign in to view your Workspaces" />
-      <UEmpty v-else-if="!membership.myWorkspaces.length" title="No Workspaces yet" />
+      <UProgress v-if="loading" aria-label="Loading Workspaces" />
+      <UEmpty v-else-if="!uid" title="Sign in to view your Workspaces" />
+      <UAlert v-else-if="error" color="error" title="Could not load your Workspaces." />
+      <UEmpty v-else-if="!membership?.myWorkspaces.length" title="No Workspaces yet" />
       <UPageList v-else divide>
         <UPageCard
           v-for="reference in membership.myWorkspaces"
@@ -21,6 +21,9 @@
 </template>
 
 <script setup lang="ts">
-const { appUserDetail } = useWorkspace()
-const { data: membership, status, error } = appUserDetail
+const { auth: { ready, uid }, appUserDetail } = useWorkspace()
+const { data: membership, error } = appUserDetail
+const mounted = ref(false)
+onMounted(() => { mounted.value = true })
+const loading = computed(() => !mounted.value || !ready.value || (!!uid.value && !membership.value && !error.value))
 </script>

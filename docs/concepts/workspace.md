@@ -7,7 +7,7 @@ performed within it. The App composes both.**
 ## Context and capabilities
 
 The owning Nuxt layout calls [`provideWorkspace()`](../../packages/extensions/fireux-workspace/app/composables/useWorkspace.ts)
-once. It exposes Core Auth and AppUser to descendants through `useWorkspace()`.
+once. It exposes Core Auth and the shared AppUser Detail acquisition to descendants through `useWorkspace()`.
 An App with an Entity Workspace passes the returned context directly to
 its Entity provider in the same layout. Both providers use Vue `provide`
 and `inject` with typed `InjectionKey` values. Use native Nuxt discovery for
@@ -16,8 +16,11 @@ so only one layout establishes context.
 
 - **Shared Workspace capabilities** operate on shared context. Both Apps route
   `/workspace/overview` to [WorkspaceOverview](../../packages/extensions/fireux-workspace/app/components/Workspace/Overview.vue).
-  It consumes only AppUser from `useWorkspace()` and displays the type and ID
-  of each reference. Loading, empty and error states depend on AppUser.
+  Sidebar and Overview render neutral loading indicators through hydration
+  and until Auth resolves. Sidebar presents signed-out and anonymous visitors
+  as Guest. Overview invites signed-out visitors to sign in. For any UID,
+  including an anonymous one, it waits for the shared `appUserDetail` result
+  and displays an error, an empty list message or each reference’s type and ID.
   No selection, Entity read or successful Entity acquisition is required.
 - **Entity Workspace capabilities** use the selected Entity's scope. The
   provider selects the first matching reference in Core's server-controlled

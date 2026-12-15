@@ -16,10 +16,12 @@
     <template #footer>
       <UPageList>
         <slot />
+        <UProgress v-if="!mounted || !ready" aria-label="Loading account" />
         <UUser
+          v-else
           :to="hasAccount ? '/account' : undefined"
-          :name="name"
-          :avatar="{ src: avatar, icon: 'i-lucide-user-round' }"
+          :name="account ? account.displayName || 'Signed in' : 'Guest'"
+          :avatar="{ src: account?.photoURL || undefined, icon: 'i-lucide-user-round' }"
           size="sm"
         />
       </UPageList>
@@ -36,15 +38,8 @@ const navigation = [
   { label: 'Overview', icon: 'i-lucide-layout-dashboard', to: '/workspace/overview' },
 ]
 
-const { auth } = useWorkspace()
-const account = computed(() => {
-  const user = auth.user.value
-  return auth.ready.value && user && !user.isAnonymous ? user : null
-})
-const name = computed(() => account.value
-  ? account.value.displayName || 'Signed in'
-  : 'Guest')
-const avatar = computed(() => account.value
-  ? account.value.photoURL || undefined
-  : undefined)
+const { auth: { user, ready } } = useWorkspace()
+const mounted = ref(false)
+onMounted(() => { mounted.value = true })
+const account = computed(() => user.value?.isAnonymous ? null : user.value)
 </script>

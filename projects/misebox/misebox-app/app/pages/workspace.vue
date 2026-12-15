@@ -1,8 +1,9 @@
 <!-- projects/misebox/misebox-app/app/pages/workspace.vue -->
 <template>
   <NuxtPage v-slot="{ Component }">
-    <UProgress v-if="!mounted" />
-    <component :is="Component" v-else-if="entrance || overview || kitchenId" :key="entrance ? 'entry' : workspaceKey" />
+    <component :is="Component" v-if="overview" />
+    <UProgress v-else-if="!mounted" />
+    <component :is="Component" v-else-if="entrance || kitchenId" :key="entrance ? 'entry' : workspaceKey" />
     <UAlert v-else-if="error" color="error" title="Could not load your Kitchen." />
     <UProgress v-else-if="!auth.ready.value || (auth.uid.value && !membership?.myWorkspaces.length)" />
     <UEmpty v-else title="Open your Kitchen first">

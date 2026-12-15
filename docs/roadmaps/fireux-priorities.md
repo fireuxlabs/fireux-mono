@@ -7,9 +7,10 @@ Role: current work and decisions
 
 ## Current checkpoint
 
-**53D is complete.** Core implements the [principal acquisition convention](../concepts/fireux.md#client-acquisition)
-for AppUser and uses GET and POST on `/api/app-user`. Workspace presentation
-and hydration remain for 53E.
+**53E is complete.** Isolated browser checks in Misebox and FireUX Platform
+confirmed stable Sidebar and Overview hydration. Anonymous visitors appear
+as Guest and retain their acquired Workspace references. Both Apps reuse
+Core’s shared AppUser Detail acquisition.
 The [working sequence](#working-sequence) separates approved
 direction from runtime alignment. The earlier Workspace MVP remains the
 verified reference for Misebox and FireUX Platform.
@@ -88,8 +89,8 @@ is available.
 | 53B | Independent challenge and reconciliation | Complete |
 | 53C | Architectural canon consolidation | Complete |
 | 53D | Core, Auth, App and AppUser | Complete |
-| 53E | Workspace | Next |
-| 53F | Project | Pending |
+| 53E | Workspace | Complete |
+| 53F | Project | Next |
 | 53G | Kitchen | Pending |
 | 53H | Item | Pending |
 | 53I | Menu, including [placement terminology](../concepts/family-menu.md#native-menu-contract) | Pending |

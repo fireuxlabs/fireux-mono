@@ -20,7 +20,8 @@ Both render the shared [Overview](app/components/Workspace/Overview.vue)
 from AppUser `myWorkspaces` without acquiring entities in the page.
 
 Each owning layout calls `provideWorkspace()` once to supply Auth and
-AppUser through Vue context.
+the shared `appUserDetail` acquisition through Vue context. See the
+[identity and membership states](../../../docs/concepts/workspace.md#context-and-capabilities).
 Descendants use `useWorkspace()`. Kitchen and Project acquisition stay with
 their respective Entities.
 
