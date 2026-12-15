@@ -1,3 +1,4 @@
+// tools/ide/ide.test.mjs
 import assert from 'node:assert/strict'
 import {
   mkdtempSync,
@@ -150,14 +151,12 @@ test('test scopes select exact files and directories once, including TypeScript 
   assert.deepEqual(selected(`${owner}/src/test/search.types.test.ts`), [])
   put('tools/ide/workspace.test.mjs')
   put('tools/ide/assets.test.mjs')
-  put('tools/ide/fixtures/live-api/menu-records.test.mjs')
   assert.deepEqual(selected('.'), [
     path.join(root, 'tools/ide/workspace.test.mjs'),
   ])
   assert.deepEqual(selected('tools/ide'), selected('.'))
-  assert.deepEqual(selected('tools/ide/fixtures/live-api'), [
-    path.join(root, 'tools/ide/fixtures/live-api/menu-records.test.mjs'),
-  ])
+  put('tools/ide/fixtures/live-api/seed.mjs')
+  assert.deepEqual(selected('tools/ide/fixtures/live-api'), [])
 })
 
 test('Core checks include each maintained Nuxt consumer once', (t) => {

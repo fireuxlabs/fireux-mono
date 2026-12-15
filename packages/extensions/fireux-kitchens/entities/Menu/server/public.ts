@@ -2,12 +2,13 @@
 import type { Menu } from './menu.model'
 import type {
   DocumentReference,
+  QueryDocumentSnapshot,
   Firestore,
   Transaction,
 } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 import { projectKitchen } from '../../Kitchen/server/read'
-import { projectMenu } from './read'
+import { projectMenu, readDefaultItems, effectivePlacements } from './read'
 
 export async function readPublicMenu(
   db: Firestore,
@@ -25,14 +26,19 @@ export async function readPublicMenu(
       if (!root || !document) throw unavailable()
       const venue = projectKitchen(root)
       const menu = projectMenu(menuId, document.data())
-      if (!venue || !menu?.public_menu_enabled || !menu.items.length)
+      if (!venue || !menu?.public_menu_enabled)
         throw unavailable()
+
+      const matches = await readDefaultItems(kitchen, menuId, transaction)
+      if (matches) menu.items = effectivePlacements(menu.items, matches)
+      else if (!menu.items.length) throw unavailable()
 
       const items = await readCustomerItems(
         transaction,
         kitchen,
         menu,
-        venue.currency
+        venue.currency,
+        matches
       )
       if (!items) throw unavailable()
       return {
@@ -51,12 +57,12 @@ export async function readCustomerItems(
   transaction: Transaction,
   kitchen: DocumentReference,
   menu: Menu,
-  currency?: string
+  currency?: string,
+  matches?: Map<string, QueryDocumentSnapshot>
 ) {
-  const references = menu.items.map((row) =>
-    kitchen.collection('items').doc(row.item_id)
-  )
-  const snapshots = await transaction.getAll(...references)
+  const snapshots = matches
+    ? menu.items.map(row => matches.get(row.item_id)!)
+    : await transaction.getAll(...menu.items.map(row => kitchen.collection('items').doc(row.item_id)))
   const items = []
   for (const [index, snapshot] of snapshots.entries()) {
     const item = snapshot.data()

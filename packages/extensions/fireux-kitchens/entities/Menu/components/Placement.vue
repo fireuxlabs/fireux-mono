@@ -20,6 +20,7 @@
         @click="save({ action: 'move', itemId: placement.item_id, direction: 'down' })"
       />
       <UButton
+        v-if="!automatic"
         label="Remove"
         icon="i-lucide-x"
         color="neutral"
@@ -43,6 +44,7 @@
 import type { MenuChanges, MenuPlacement } from '../server/menu.model'
 
 defineProps<{
+  automatic: boolean
   placement: MenuPlacement
   name?: string
   first: boolean

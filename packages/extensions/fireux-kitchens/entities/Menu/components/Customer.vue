@@ -6,7 +6,8 @@
       :title="menu.name"
       :description="menu.description || undefined"
     />
-    <UPageList divide>
+    <p v-if="!menu.items.length">There are no Items on this Menu right now.</p>
+    <UPageList v-else divide>
       <UPageCard
         v-for="(item, index) in menu.items"
         :key="index"

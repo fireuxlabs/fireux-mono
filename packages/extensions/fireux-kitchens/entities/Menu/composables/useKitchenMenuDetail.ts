@@ -49,7 +49,9 @@ export function useKitchenMenuDetail(
         const menu = await $firebaseFetch(path.value, {
           method: 'PATCH', body: changes, signal,
         })
-        if (!signal?.aborted && scope === scopeKey.value) data.value = menu
+        if (!signal?.aborted && scope === scopeKey.value && current.value) {
+          data.value = { ...current.value, ...menu }
+        }
       } finally {
         saving.value = false
       }

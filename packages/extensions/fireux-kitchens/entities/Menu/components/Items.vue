@@ -3,7 +3,9 @@
   <section class="menu-detail-section">
     <UPageBody>
       <h3 class="title">Items</h3>
+      <p v-if="automatic">Items appear here automatically by category.</p>
       <KitchenMenuItemPicker
+        v-else
         :catalogue="catalogue"
         :failed="catalogueFailed"
         :placements="placements"
@@ -22,6 +24,7 @@
         <li v-for="(placement, index) in placements" :key="placement.item_id">
           <KitchenMenuPlacement
             :placement="placement"
+            :automatic="automatic"
             :name="itemNames.get(placement.item_id)"
             :first="index === 0"
             :last="index === placements.length - 1"
@@ -40,6 +43,7 @@ import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
 import type { MenuChanges, MenuPlacement } from '../server/menu.model'
 
 const props = defineProps<{
+  automatic: boolean
   catalogue?: KitchenItem[]
   catalogueFailed: boolean
   placements: MenuPlacement[]

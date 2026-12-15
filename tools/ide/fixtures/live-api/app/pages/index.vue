@@ -1,3 +1,4 @@
+<!-- tools/ide/fixtures/live-api/app/pages/index.vue -->
 <template>
   <main>
     <h1>{{ mode }} live read fixture</h1>
@@ -35,11 +36,9 @@
     <button @click="ordinaryRead">Ordinary JSON read</button>
     <button @click="readMetrics">Read metrics</button>
     <button @click="control('reset-metrics')">Reset counters</button>
-    <MenuControls v-if="mode === 'kitchen'" @control="control" />
     <output data-testid="result">{{ result }}</output>
     <template v-if="mounted">
       <template v-if="mode === 'kitchen'">
-        <MenuReader />
         <KitchenReader label="directory" />
         <KitchenReader label="selected" :place-id="place" />
         <KitchenReader
@@ -60,8 +59,6 @@ import { useAuth } from 'fireux-core/runtime/composables/fireux/firebase/useAuth
 import KitchenReader from '../components/KitchenReader.vue'
 import ProjectReader from '../components/ProjectReader.vue'
 import NamedReader from '../components/NamedReader.vue'
-import MenuReader from '../components/MenuReader.vue'
-import MenuControls from '../components/MenuControls.vue'
 
 const mode = useRuntimeConfig().public.fixtureMode
 const auth = useAuth()

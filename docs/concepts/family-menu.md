@@ -36,7 +36,7 @@ daily maintenance and customer sharing before unrelated enrichment.
   `merchandise`), photography and future availability. It carries no Menu
   memberships, serving sizes, selling options or standard selling prices.
 - Menu owns identity, sections, presentation, publication, placement order
-  and commercial composition. Planned default membership follows Item category.
+  and commercial composition. Default membership follows Item category.
   Custom Menus select Items independently across categories.
 - Each placement owns the Item reference, section association, selling price
   and future named options with individual prices. A single price remains
@@ -45,7 +45,7 @@ daily maintenance and customer sharing before unrelated enrichment.
 - Future Order lines capture the selected offering and quantity. Fulfilment
   coordinates delivery of that selection.
 
-Category-driven membership, sections, options and availability are design
+Sections, options and availability are design
 decisions for later implementation. The current contract follows below.
 
 ## Native Menu contract
@@ -57,7 +57,16 @@ and optional selling price. The Item remains the source of its identity.
 Removing a placement leaves the Item intact. The same Item can appear on
 multiple Menus at different prices.
 
-Collection owns acquisition and creation. Detail owns acquisition and
+Food, Drinks and Merchandise select Items by `food`, `drink` and
+`merchandise` respectively. Uncategorised Items do not qualify. The stored
+array records order and pricing for defaults. Matching configured rows appear
+first. Remaining matches follow in Firestore document ID order
+without a price. Pricing an unconfigured Item appends just that row to the
+configured group. Clearing its price retains its position. Moving an Item
+stores the order through the affected positions. Changing category hides a
+row without deleting its configuration. Returning restores it. Manual addition and removal belong only to existing custom Menus.
+
+Kitchen creation supplies the defaults. Menu Collection reads only. Detail owns acquisition and
 updating. Workspace supplies the Kitchen scope. The
 [update operation](../../packages/extensions/fireux-kitchens/entities/Menu/server/update.ts)
 checks Kitchen authority in its transaction and resolves added Items from
@@ -82,7 +91,9 @@ owns configuration validation. The Menu command validates placement amounts.
 A Menu starts private. Publish and Withdraw change `public_menu_enabled` on that
 record. Only an explicit true enables the public route. Publishing requires
 a non-anonymous Kitchen operator, a populated Menu, resolvable Items and
-currency for any prices. Withdraw before removing the last placement. The [guest projection](../../packages/extensions/fireux-kitchens/entities/Menu/server/public.ts)
+currency for any prices. Withdraw a custom Menu before removing its last placement.
+A published default stays available at its URL even when reclassification
+empties it. Saving an Item changes the public result on the next request. The [guest projection](../../packages/extensions/fireux-kitchens/entities/Menu/server/public.ts)
 returns only display fields and current placement amounts for a published
 native Menu. A private or unpublished Menu is unavailable at its guest link.
 The guest link uses the Kitchen and Menu IDs and remains the same across

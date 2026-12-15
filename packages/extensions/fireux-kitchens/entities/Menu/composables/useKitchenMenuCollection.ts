@@ -20,14 +20,5 @@ export function useKitchenMenuCollection(kitchenId: MaybeRefOrGetter<string | un
   return {
     data: computed(() => uid.value && encodedId.value && status.value === 'success' ? data.value : undefined),
     error,
-    scopeKey,
-    async create(fields: { name: string; description: string }, signal?: AbortSignal) {
-      if (!uid.value || !encodedId.value) throw new Error('Kitchen Menu creation is unavailable.')
-      const scope = scopeKey.value
-      const menu = await $firebaseFetch(`/api/kitchen/${encodedId.value}/menus` as const, {
-        method: 'POST', body: fields, signal,
-      })
-      if (!signal?.aborted && scope === scopeKey.value) return menu
-    },
   }
 }

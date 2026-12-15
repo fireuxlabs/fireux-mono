@@ -1,8 +1,8 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/update.ts
 import type { DocumentReference } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import { readKitchen } from '../../Kitchen/server/read'
-import { projectMenu } from './read'
+import { projectKitchen, readKitchen } from '../../Kitchen/server/read'
+import { menuDetail, projectMenu, readDefaultItems, effectivePlacements } from './read'
 import { identityChanges } from './update/identity'
 import { placementChanges } from './update/placement'
 import { publicationChanges } from './update/publication'
@@ -16,21 +16,29 @@ export async function updateMenu(kitchen: DocumentReference, uid: string, id: st
 
   return kitchen.firestore.runTransaction(async (transaction) => {
     const kitchenSnapshot = await readKitchen(kitchen, uid, transaction)
+    if (!projectKitchen(kitchenSnapshot)) throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
     const snapshot = await transaction.get(reference)
     const menu = projectMenu(id, snapshot.data())
     if (!menu) throw createError({ statusCode: 404, statusMessage: 'Menu not found.' })
 
-    let changes
     if (change.action === 'edit') {
-      changes = identityChanges(menu, change)
-    } else if (change.action === 'publish' || change.action === 'withdraw') {
-      changes = await publicationChanges(transaction, kitchenSnapshot, menu, change, signInProvider)
+      const changes = identityChanges(menu, change)
+      transaction.update(reference, changes)
+      return { id, name: menu.name, description: menu.description, ...changes }
+    }
+
+    const matches = await readDefaultItems(kitchen, id, transaction)
+    if (matches) menu.items = effectivePlacements(menu.items, matches)
+
+    let changes
+    if (change.action === 'publish' || change.action === 'withdraw') {
+      changes = await publicationChanges(transaction, kitchenSnapshot, menu, change, signInProvider, matches)
     } else {
       changes = await placementChanges(transaction, kitchenSnapshot, menu, snapshot, change)
-      if (!changes) return menu
+      if (!changes) return menuDetail(menu, matches)
     }
 
     transaction.update(reference, changes)
-    return projectMenu(id, { ...menu, ...changes })!
+    return menuDetail(projectMenu(id, { ...menu, ...changes })!, matches)
   })
 }

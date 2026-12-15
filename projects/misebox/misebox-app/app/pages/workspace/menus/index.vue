@@ -8,13 +8,7 @@
     <UAlert v-if="error" color="error" title="Could not load Kitchen Menus" />
     <template v-else-if="data">
       <UPageBody>
-      <UCollapsible :default-open="!data.rows.length">
-        <UButton icon="i-lucide-plus" label="New Menu" />
-        <template #content>
-          <UCard><KitchenMenuForm :key="scopeKey" label="Create Menu" :submit="createMenu" /></UCard>
-        </template>
-      </UCollapsible>
-      <UEmpty v-if="!data.rows.length" title="No Menus yet" description="Create a Menu to start adding Kitchen Items." />
+      <UEmpty v-if="!data.rows.length" title="No Menus yet" />
       <div v-else class="menu-collection-grid">
         <KitchenMenuCard
           v-for="menu in data.rows"
@@ -34,15 +28,11 @@
 
 <script setup lang="ts">
 const { kitchenId } = useKitchenWorkspace()
-const { data, error, create, scopeKey } = useKitchenMenuCollection(kitchenId)
+const { data, error } = useKitchenMenuCollection(kitchenId)
 const countLabel = computed(() => {
   const count = data.value?.rows.length ?? 0
   return `${count} ${count === 1 ? 'Menu' : 'Menus'}`
 })
-async function createMenu(fields: { name: string; description: string }, signal: AbortSignal) {
-  const menu = await create(fields, signal)
-  if (menu && !signal.aborted) await navigateTo(`/workspace/menus/${encodeURIComponent(menu.id)}`)
-}
 </script>
 
 <style scoped>

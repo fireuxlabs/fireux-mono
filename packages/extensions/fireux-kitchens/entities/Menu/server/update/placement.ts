@@ -3,18 +3,23 @@ import type { DocumentSnapshot, Transaction } from 'firebase-admin/firestore'
 import { isCurrency } from 'fireux-core/currency'
 import { isItemPrice } from 'fireux-core/item'
 import { createError } from 'h3'
+import { isDefaultMenu } from '../../shared/defaults'
 import type { Menu } from '../menu.model'
 
 export async function placementChanges(
   transaction: Transaction,
   kitchen: DocumentSnapshot,
-  menu: Menu,
+  menu: Menu & { id: string },
   snapshot: DocumentSnapshot,
   input: Record<string, unknown>,
 ) {
   const { action, itemId, direction, price } = input
   if (!isFirestoreDocumentId(itemId)) {
     throw createError({ statusCode: 400, statusMessage: 'Choose a Kitchen Item.' })
+  }
+  const automatic = isDefaultMenu(menu.id)
+  if (automatic && (action === 'add' || action === 'remove')) {
+    throw createError({ statusCode: 409, statusMessage: 'Default Menu membership follows Item category.' })
   }
   const index = menu.items.findIndex(placement => placement.item_id === itemId)
   // Apply array edits to the stored placements so unrelated fields survive.
@@ -41,23 +46,41 @@ export async function placementChanges(
           throw createError({ statusCode: 400, statusMessage: 'Choose a move direction.' })
         }
         const target = index + (direction === 'up' ? -1 : 1)
-        if (target < 0 || target >= storedItems.length) return null
-        storedItems.splice(target, 0, ...storedItems.splice(index, 1))
+        if (target < 0 || target >= menu.items.length) return null
+        // Only explicit moves pin an ordered prefix. Keep dormant rows in their slots.
+        let slot = index
+        let other = target
+        if (automatic) {
+          const positions = new Map<string, number>(storedItems.map((row, i) => [row.item_id, i]))
+          for (const row of menu.items.slice(0, Math.max(index, target) + 1)) {
+            if (!positions.has(row.item_id)) positions.set(row.item_id, storedItems.push(row) - 1)
+          }
+          slot = positions.get(itemId)!
+          other = positions.get(menu.items[target]!.item_id)!
+        }
+        const moved = storedItems[slot]
+        storedItems[slot] = storedItems[other]
+        storedItems[other] = moved
         break
       }
-      case 'price':
+      case 'price': {
         if (price !== null && !isItemPrice(price)) {
           throw createError({ statusCode: 400, statusMessage: 'Enter a non-negative price with up to two decimals.' })
         }
         if (price !== null && !isCurrency(kitchen.get('currency'))) {
           throw createError({ statusCode: 409, statusMessage: 'Set the Kitchen currency before pricing Items.' })
         }
-        if (price === null) {
-          delete storedItems[index].price
+        const row = automatic ? storedItems.find(row => row.item_id === itemId) : storedItems[index]
+        if (!row) {
+          if (price === null) return null
+          storedItems.push({ item_id: itemId, price })
+        } else if (price === null) {
+          delete row.price
         } else {
-          storedItems[index].price = price
+          row.price = price
         }
         break
+      }
       default:
         throw createError({ statusCode: 400, statusMessage: 'Choose a Menu change.' })
     }

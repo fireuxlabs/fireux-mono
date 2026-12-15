@@ -33,7 +33,7 @@ New Kitchens receive Food (`food`), Drinks (`drinks`) and Merchandise
 membership reference and three Menu documents are created in one transaction.
 The document ID alone determines default identity and order. The Workspace
 protects the stored name and offers no Menu deletion operation.
-Descriptions and placements remain editable. Existing Kitchens receive no backfill.
+Descriptions, placement order and prices remain editable. Existing Kitchens receive no backfill.
 
 [Menu](entities/Menu/server/menu.model.ts) is a Kitchen-scoped Entity.
 Its ordered placements reference existing Kitchen Items and carry an optional
@@ -105,9 +105,10 @@ can list, acquire, create and update native Items. Creation and updates
 recheck the Kitchen reference in their transactions. Updates patch the
 submitted fields and preserve stored data outside the catalogue contract.
 
-The canonical Menu editor creates and edits Menu identity, adds existing
-Items, changes placement order, removes placements, and sets or clears
-prices. The operator can preview, publish, copy the link and withdraw.
+Default Menus automatically include Items matching their category. Existing
+custom Menus retain explicit mixed membership and editable names. The editor
+supports description, ordering and single-price edits. New custom Menu
+creation is unavailable. The operator can preview, publish, copy the link and withdraw.
 See [publication](../../../docs/concepts/family-menu.md#publication-and-customer-access).
 
 ## Kitchen shift records

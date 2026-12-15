@@ -24,6 +24,7 @@
         </UCollapsible>
         <KitchenMenuItems
           :key="`placements-${scopeKey}`"
+          :automatic="!!menu.catalogue"
           :placements="menu.items"
           :catalogue="catalogue"
           :catalogue-failed="!!catalogueError"
@@ -41,7 +42,10 @@ const route = useRoute()
 const menuId = computed(() => typeof route.params.menuId === 'string' ? route.params.menuId : undefined)
 const { kitchenId } = useKitchenWorkspace()
 const { data: menu, error, scopeKey, saving, update } = useKitchenMenuDetail(kitchenId, menuId)
-const { data: catalogue, error: catalogueError } = useKitchenItemCollection(() => menu.value ? kitchenId.value : undefined)
+const { data: choices, error: catalogueError } = useKitchenItemCollection(() =>
+  menu.value && !menu.value.catalogue ? kitchenId.value : undefined,
+)
+const catalogue = computed(() => menu.value?.catalogue ?? choices.value)
 const menus = { label: 'Menus', to: '/workspace/menus' }
 const breadcrumb = computed(() => menu.value ? [menus, { label: menu.value.name }] : [menus])
 function saveIdentity(fields: { name: string; description: string }, signal: AbortSignal) {

@@ -1,5 +1,5 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/update/publication.ts
-import type { DocumentSnapshot, Transaction } from 'firebase-admin/firestore'
+import type { DocumentSnapshot, QueryDocumentSnapshot, Transaction } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 import { projectKitchen } from '../../../Kitchen/server/read'
 import type { Menu } from '../menu.model'
@@ -11,6 +11,7 @@ export async function publicationChanges(
   menu: Menu,
   input: Record<string, unknown>,
   signInProvider?: string,
+  matches?: Map<string, QueryDocumentSnapshot>,
 ) {
   if (Object.keys(input).length !== 1) {
     throw createError({ statusCode: 400, statusMessage: 'Provide only the publication action.' })
@@ -25,7 +26,7 @@ export async function publicationChanges(
   if (published) {
     const venue = projectKitchen(kitchen)
     if (!venue) throw createError({ statusCode: 404, statusMessage: 'Kitchen not found.' })
-    const items = await readCustomerItems(transaction, kitchen.ref, menu, venue.currency)
+    const items = await readCustomerItems(transaction, kitchen.ref, menu, venue.currency, matches)
     if (!items) throw createError({ statusCode: 409, statusMessage: 'Check the Menu Items and Kitchen currency.' })
   }
   return { public_menu_enabled: published }

@@ -1,7 +1,8 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/read.ts
-import type { DocumentReference } from 'firebase-admin/firestore'
+import type { DocumentReference, QueryDocumentSnapshot, Transaction } from 'firebase-admin/firestore'
 import { isItemPrice } from 'fireux-core/item'
-import { menuOrder } from '../shared/defaults'
+import { projectItem } from '../../Kitchen/records/Item/shared/item.model'
+import { defaultMenus, menuOrder } from '../shared/defaults'
 import { createError } from 'h3'
 import type { Menu, MenuPlacement } from './menu.model'
 
@@ -21,11 +22,48 @@ export function projectMenu(id: string, fields: Record<string, unknown> | undefi
   return { id, name: fields.name, description: fields.description, items, public_menu_enabled: fields.public_menu_enabled === true }
 }
 
+export async function readDefaultItems(kitchen: DocumentReference, id: string, transaction?: Transaction) {
+  const definition = defaultMenus.find(menu => menu.id === id)
+  if (!definition) return
+
+  const query = kitchen.collection('items').where('category', '==', definition.category)
+  const { docs } = await (transaction ? transaction.get(query) : query.get())
+  // Firestore returns matches in document ID order. Stored placements take precedence.
+  return new Map(docs.map(doc => [doc.id, doc]))
+}
+
+export function effectivePlacements(stored: MenuPlacement[], matches: Map<string, QueryDocumentSnapshot>) {
+  const remaining = new Set(matches.keys())
+  const ordered = stored.filter(row => remaining.delete(row.item_id))
+  for (const item_id of remaining) ordered.push({ item_id })
+  return ordered
+}
+
+export function menuDetail(menu: Menu & { id: string }, matches: Map<string, QueryDocumentSnapshot> | undefined) {
+  return {
+    ...menu,
+    items: matches ? effectivePlacements(menu.items, matches) : menu.items,
+    catalogue: matches && Array.from(matches.values(), doc => projectItem(doc.id, doc.data())),
+  }
+}
+
 export async function readMenuCollection(kitchen: DocumentReference) {
   const { docs } = await kitchen.collection('menus').get()
-  return docs.flatMap((snapshot) => {
-    const menu = projectMenu(snapshot.id, snapshot.data())
-    return menu ? [{ id: menu.id, name: menu.name, description: menu.description, itemCount: menu.items.length, published: menu.public_menu_enabled }] : []
+  const menus = docs.flatMap(doc => projectMenu(doc.id, doc.data()) ?? [])
+  const defaults = defaultMenus.filter(row => menus.some(menu => menu.id === row.id))
+  const counts = new Map<string, number>()
+  if (defaults.length) {
+    const categories = defaults.map(row => row.category)
+    const items = await kitchen.collection('items').where('category', 'in', categories).select('category').get()
+    for (const doc of items.docs) {
+      const category = doc.get('category')
+      counts.set(category, (counts.get(category) ?? 0) + 1)
+    }
+  }
+  return menus.map(menu => {
+    const category = defaults.find(row => row.id === menu.id)?.category
+    const itemCount = category ? counts.get(category) ?? 0 : menu.items.length
+    return { id: menu.id, name: menu.name, description: menu.description, itemCount, published: menu.public_menu_enabled }
   }).sort((a, b) => menuOrder(a.id) - menuOrder(b.id))
 }
 
@@ -33,5 +71,5 @@ export async function readMenuDetail(kitchen: DocumentReference, id: string) {
   const snapshot = await kitchen.collection('menus').doc(id).get()
   const menu = projectMenu(id, snapshot.data())
   if (!menu) throw createError({ statusCode: 404, statusMessage: 'Menu not found.' })
-  return menu
+  return menuDetail(menu, await readDefaultItems(kitchen, id))
 }

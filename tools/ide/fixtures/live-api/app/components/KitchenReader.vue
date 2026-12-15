@@ -1,17 +1,10 @@
+<!-- tools/ide/fixtures/live-api/app/components/KitchenReader.vue -->
 <template>
   <section :data-testid="label">
     <h2>{{ label }}: {{ outcome }} ({{ count }})</h2>
     <p v-if="error">{{ String(error) }}</p>
     <div v-for="kitchen in collection" :key="kitchen.id">
       <p>{{ kitchen.id }}: {{ kitchen.identity.name }}</p>
-      <pre
-        v-if="kitchen.special"
-        :data-testid="`${label}-special-${kitchen.id}`"
-        >{{ JSON.stringify(kitchen.special) }}</pre
-      >
-      <p :data-testid="`${label}-publication-${kitchen.id}`">
-        Published menu: {{ kitchen.has_published_menu }}
-      </p>
     </div>
   </section>
 </template>

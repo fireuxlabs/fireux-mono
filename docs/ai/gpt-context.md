@@ -51,6 +51,11 @@ a hosted access boundary or release.
 
 ## Working and verification rules
 
+Use La Tap Berne for real-world Kitchen presentation, acquisition and
+compatibility. Use isolated, purpose-specific fixtures or emulators for
+mutation safety, authorisation, failures or reproducibility. Avoid repeating
+equivalent checks across environments.
+
 Use the [Entity operation vocabulary](../concepts/entities.md#entity-and-workspace-patterns)
 and the [pre-release operating agreement](../../AGENTS.md) when aligning a consumer.
 The owning source defines current behavior. Historical handovers supply evidence.

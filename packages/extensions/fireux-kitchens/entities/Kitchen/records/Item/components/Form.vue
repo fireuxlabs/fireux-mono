@@ -14,6 +14,9 @@
           :disabled="saving"
         />
       </UFormField>
+      <p v-if="fields.category && fields.category !== item?.category">
+        Saving updates matching default Menus immediately, including published Menus.
+      </p>
       <UFormField label="Description" name="description">
         <UTextarea v-model="fields.description" :disabled="saving" />
       </UFormField>

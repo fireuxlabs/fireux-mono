@@ -39,14 +39,17 @@ New Kitchens receive Food (`food`), Drinks (`drinks`) and Merchandise
 membership reference and three Menu documents are created in one transaction.
 The document ID alone determines default identity and order. The Workspace
 protects the stored name and offers no Menu deletion operation.
-Descriptions and placements remain editable. Existing Kitchens receive no backfill.
+Default Menus follow Item categories on each read. Uncategorised Items stay
+out. Order and prices survive category changes. Published defaults can show
+an empty Menu at the same URL. Only existing custom Menus have a picker and
+manual removal. There is no standalone creation route. Existing Kitchens receive no backfill.
 
 
 The [Items page](app/pages/workspace/items/index.vue) renders
 [KitchenItemCollection](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Collection.vue).
 The Collection and the [Menus page](app/pages/workspace/menus/index.vue)
 consume Kitchen scope directly.
-Collection reads and creates. Detail reads and edits. Choose Food, Drinks or Merchandise
+Item Collection reads and creates. Item Detail reads and edits. Choose Food, Drinks or Merchandise
 when creating an Item. The Items category filter combines with search and
 alphabetical sorting in List and Grid. Uncategorised appears only for
 catalogues with missing classifications. Those Items remain editable without
