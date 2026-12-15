@@ -3,7 +3,7 @@
   <UForm :state="fields" @submit="save">
     <UPageBody>
     <UFormField label="Menu name" name="name" required>
-      <UInput v-model="fields.name" maxlength="80" :disabled="busy || saving" required />
+      <UInput v-model="fields.name" :readonly="menu && isDefaultMenu(menu.id)" maxlength="80" :disabled="busy || saving" required />
     </UFormField>
     <UFormField label="Menu description" name="description">
       <UTextarea v-model="fields.description" maxlength="500" :disabled="busy || saving" />
@@ -15,8 +15,10 @@
 </template>
 
 <script setup lang="ts">
+import { isDefaultMenu } from '../shared/defaults'
+
 const props = defineProps<{
-  menu?: { name: string; description: string }
+  menu?: { id: string; name: string; description: string }
   label: string
   busy?: boolean
   submit: (fields: { name: string; description: string }, signal: AbortSignal) => Promise<unknown>

@@ -19,6 +19,7 @@
       </div>
     </template>
     <p v-if="description" class="description menu-description">{{ description }}</p>
+    <p v-else-if="itemCount === 0" class="description">Open this Menu to add Kitchen Items.</p>
     <template v-if="itemCount !== undefined || format" #footer>
       <div class="menu-facts">
         <span v-if="itemCount !== undefined">{{ itemCount }} {{ itemCount === 1 ? 'Item' : 'Items' }}</span>

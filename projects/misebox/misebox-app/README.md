@@ -34,6 +34,14 @@ as the dated, searchable books. Dates and times use the operator's local clock.
 
 ## Menu management and publication
 
+New Kitchens receive Food (`food`), Drinks (`drinks`) and Merchandise
+(`merchandise`) in that order. Each starts empty and unpublished. The Kitchen,
+membership reference and three Menu documents are created in one transaction.
+The document ID alone determines default identity and order. The Workspace
+protects the stored name and offers no Menu deletion operation.
+Descriptions and placements remain editable. Existing Kitchens receive no backfill.
+
+
 The [Items page](app/pages/workspace/items/index.vue) renders
 [KitchenItemCollection](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Collection.vue).
 The Collection and the [Menus page](app/pages/workspace/menus/index.vue)

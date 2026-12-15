@@ -1,6 +1,7 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/server/create.ts
 import type { Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
+import { createDefaultMenus } from '../../Menu/server/create'
 import type { Kitchen } from './kitchen.model'
 
 export async function createKitchenWorkspace(db: Firestore, uid: string) {
@@ -31,6 +32,7 @@ export async function createKitchenWorkspace(db: Firestore, uid: string) {
       visible: false,
     }
     transaction.create(kitchen, document)
+    createDefaultMenus(transaction, kitchen)
     transaction.update(membership, { myWorkspaces: [workspace] })
     return { created: true }
   })

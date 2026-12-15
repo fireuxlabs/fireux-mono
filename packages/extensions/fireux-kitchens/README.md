@@ -27,6 +27,14 @@ that reference. Publication slugs, branding, Place links, assignments and
 audit metadata sit outside the active Kitchen contract. Existing stored
 fields are preserved.
 
+
+New Kitchens receive Food (`food`), Drinks (`drinks`) and Merchandise
+(`merchandise`) in that order. Each starts empty and unpublished. The Kitchen,
+membership reference and three Menu documents are created in one transaction.
+The document ID alone determines default identity and order. The Workspace
+protects the stored name and offers no Menu deletion operation.
+Descriptions and placements remain editable. Existing Kitchens receive no backfill.
+
 [Menu](entities/Menu/server/menu.model.ts) is a Kitchen-scoped Entity.
 Its ordered placements reference existing Kitchen Items and carry an optional
 selling price in Kitchen currency. The Menu owns its name, description and

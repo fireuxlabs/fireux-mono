@@ -1,6 +1,7 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/read.ts
 import type { DocumentReference } from 'firebase-admin/firestore'
 import { isItemPrice } from 'fireux-core/item'
+import { menuOrder } from '../shared/defaults'
 import { createError } from 'h3'
 import type { Menu, MenuPlacement } from './menu.model'
 
@@ -25,7 +26,7 @@ export async function readMenuCollection(kitchen: DocumentReference) {
   return docs.flatMap((snapshot) => {
     const menu = projectMenu(snapshot.id, snapshot.data())
     return menu ? [{ id: menu.id, name: menu.name, description: menu.description, itemCount: menu.items.length, published: menu.public_menu_enabled }] : []
-  })
+  }).sort((a, b) => menuOrder(a.id) - menuOrder(b.id))
 }
 
 export async function readMenuDetail(kitchen: DocumentReference, id: string) {

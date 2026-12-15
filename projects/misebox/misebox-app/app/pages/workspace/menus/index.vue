@@ -2,7 +2,7 @@
 <template>
   <UPage class="menu-collection">
     <header class="menu-collection-header">
-      <h2 class="title">Kitchen Menus</h2>
+      <h2 class="title">Menus</h2>
       <p v-if="data" class="menu-collection-summary">{{ data.kitchenName }} · {{ countLabel }}</p>
     </header>
     <UAlert v-if="error" color="error" title="Could not load Kitchen Menus" />
@@ -14,7 +14,7 @@
           <UCard><KitchenMenuForm :key="scopeKey" label="Create Menu" :submit="createMenu" /></UCard>
         </template>
       </UCollapsible>
-      <UEmpty v-if="!data.rows.length" title="No Menus yet" />
+      <UEmpty v-if="!data.rows.length" title="No Menus yet" description="Create a Menu to start adding Kitchen Items." />
       <div v-else class="menu-collection-grid">
         <KitchenMenuCard
           v-for="menu in data.rows"
