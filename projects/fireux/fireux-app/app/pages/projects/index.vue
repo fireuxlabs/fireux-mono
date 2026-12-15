@@ -1,16 +1,16 @@
+<!-- projects/fireux/fireux-app/app/pages/projects/index.vue -->
 <template>
   <UContainer class="workspace-collection">
     <UPageHeader title="Projects" />
     <nav aria-label="Account">
       <UButton to="/account" label="Account" color="neutral" variant="outline" />
     </nav>
-    <ProjectCollection :creation-enabled="false" :project-to="projectTo" />
+    <ProjectCollection :project-to="projectTo" />
   </UContainer>
 </template>
 
 <script setup lang="ts">
 definePageMeta({ layout: false })
-
 
 function projectTo(id: string) {
   return `/projects/${encodeURIComponent(id)}`

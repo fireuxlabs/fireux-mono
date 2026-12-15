@@ -1,9 +1,21 @@
 <!-- packages/extensions/fireux-projects/entities/Project/components/Detail.vue -->
 <template>
-  <ProjectDetailCard v-if="data" :project="data" />
+  <UProgress v-if="!mounted || status === 'pending'" />
+  <UAlert v-else-if="error" color="error" title="Could not load this project." />
+  <UCard v-else-if="project">
+    <template #header>
+      <h2>{{ project.name }}</h2>
+    </template>
+    <p v-if="project.description">{{ project.description }}</p>
+  </UCard>
+  <UEmpty v-else title="Project unavailable" />
 </template>
 
 <script setup lang="ts">
-const { id } = defineProps<{ id?: string }>()
-const { data } = useProject({ id })
+const { projectDetail } = defineProps<{
+  projectDetail: ReturnType<ReturnType<typeof useProject>['detail']>
+}>()
+const { data: project, status, error } = projectDetail
+const mounted = ref(false)
+onMounted(() => { mounted.value = true })
 </script>

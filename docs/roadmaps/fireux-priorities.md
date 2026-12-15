@@ -7,7 +7,9 @@ Role: current work and decisions
 
 ## Current checkpoint
 
-**53E is complete.** Isolated browser checks in Misebox and FireUX Platform
+**53F is complete.** Project is the reference Entity for independent
+Collection and Detail acquisition and atomic Workspace creation.
+Isolated browser checks in Misebox and FireUX Platform
 confirmed stable Sidebar and Overview hydration. Anonymous visitors appear
 as Guest and retain their acquired Workspace references. Both Apps reuse
 Core’s shared AppUser Detail acquisition.
@@ -18,8 +20,8 @@ See the [13 December checkpoint](../handoffs/2026-12-13-workspace-architecture-c
 for verification and open issues, and the [Workspace convention](../concepts/workspace.md#context-and-capabilities)
 for implementation guidance. Each App composes one shared context and one
 Entity provider. Both use the same Shell, Sidebar and AppUser Overview.
-Kitchen creates on empty membership and uses VueFire for live data. Project
-reads the selected Project without automatic creation. The Ecosystems link
+Kitchen and Project provision on empty membership for guests and registered
+accounts. Kitchen uses VueFire for live data. The Ecosystems link
 remains an empty destination following retirement of the Core Ecosystem Entity.
 App admission still checks the configured Ecosystem ID against the App record.
 
@@ -90,18 +92,18 @@ is available.
 | 53C | Architectural canon consolidation | Complete |
 | 53D | Core, Auth, App and AppUser | Complete |
 | 53E | Workspace | Complete |
-| 53F | Project | Next |
-| 53G | Kitchen | Pending |
+| 53F | Project | Complete |
+| 53G | Kitchen | Next |
 | 53H | Item | Pending |
 | 53I | Menu, including [placement terminology](../concepts/family-menu.md#native-menu-contract) | Pending |
 | 53J | Final consistency and documentation verification | Pending |
 | 54 | Resume the Misebox commercial Menu journey | Pending |
 
 Prove each bounded pipeline through authorised reference use. Track consumer
-alignment separately. Verify the principal composable convention through
-Project before wider adoption. Review Project creation eligibility
-against the retired User profile lifecycle in 53F. Current responsibility-suffixed
-routes and separate Item and Menu readers await owner-level alignment.
+alignment separately. During 53G, compare the repeated empty-membership
+check, cancellation and AppUser refresh in the Kitchen and Project providers
+against the [Workspace convention](../concepts/workspace.md#workspace-creation).
+Item and Menu routes and readers await owner-level alignment.
 
 For 54 retain Menu sections and ordering, historical La Tap Berne Menu recovery,
 selling options and pricing, Item availability, Drinks import, customer-facing

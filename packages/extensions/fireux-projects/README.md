@@ -1,25 +1,23 @@
 # fireux-projects
 
-The [native Project layer](nuxt.config.ts) is consumed as `fireux-projects/layer`
-by the [FireUX developer App](../../../projects/fireux/fireux-app/README.md).
-The authenticated Firebase UID is the Project owner. Collection and exact Detail
-check that owner on the server independently of AppUser membership. Creation
-requires an existing User profile and an authorized write target. The generated
-Firestore document ID is used in the detail route. The layer provides protected Project acquisition and creation.
+The [FireUX App](../../../projects/fireux/fireux-app/README.md) uses
+`fireux-projects/layer`. [useProject()](entities/Project/composables/useProject.ts)
+establishes scope without reading. Invoke `.collection()` or `.detail(projectId)`
+independently during setup following the [client acquisition convention](../../../docs/concepts/fireux.md#client-acquisition).
 
-## Project Workspace reference
+- GET `/api/project` lists owned Projects. GET `/api/project/:projectId` reads
+  one. Both require Firebase authentication and match `owner_id`
+  against the verified UID. [Read operations](entities/Project/server/read.ts)
+  expose only the document ID, name and description.
+- [Project Workspace](entities/Project/composables/useProjectWorkspace.ts)
+  follows the [Workspace creation convention](../../../docs/concepts/workspace.md#workspace-creation).
+  POST `/api/project/workspace/provision` establishes **My Project** with an
+  empty description. The first Project reference selects one shared Detail
+  for the sidebar and entrance. The reference alone grants no read access.
+- Collection uses POST `/api/project` for explicit creation. Both routes share
+  [one operation](entities/Project/server/create.ts). Core checks the active
+  FireUX App and membership inside the transaction. The verified UID supplies
+  `owner_id`. Firestore generates each Project ID.
 
-[`useProject(id)`](entities/Project/composables/useProject.ts) acquires one
-authorized Project and exposes `detail: { data, status, error }`.
-[`provideProjectWorkspace(workspace)`](entities/Project/composables/useProjectWorkspace.ts)
-selects the first Project reference from AppUser, acquires it once for the
-layout and supplies Project navigation. Detail uses `useProjectWorkspace()`.
-[FireUX](../../../projects/fireux/fireux-app/README.md) owns routing and
-sidebar composition. The standalone Project views still require alignment. The linked
-Ecosystems view is disconnected following retirement of the Core Entity.
-
-## Runtime retirement
-
-[`entities/Project/`](entities/Project/) contains the native
-Project Entity and Workspace composables. The former runtime, module and
-ecosystem layer are retired and available in Git history.
+The standalone page supplies its own Detail acquisition to the same
+[ProjectDetail](entities/Project/components/Detail.vue) presentation.

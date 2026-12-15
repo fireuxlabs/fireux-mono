@@ -1,8 +1,9 @@
-import type { Firestore } from 'firebase-admin/firestore'
-import { createError } from 'h3'
+// packages/extensions/fireux-projects/entities/Project/server/create.ts
+import { createError, readBody, type H3Event } from 'h3'
+import { readAppUser, requireAppUserScope } from 'fireux-core/server/app-user'
 import type { Project } from './project.model'
 
-export async function createProject(db: Firestore, uid: string, input: unknown) {
+function projectIdentity(input: unknown) {
   const body = input as { name?: unknown; description?: unknown } | null
   const name = typeof body?.name === 'string' ? body.name.trim() : ''
   const description = typeof body?.description === 'string' ? body.description.trim() : undefined
@@ -14,17 +15,33 @@ export async function createProject(db: Firestore, uid: string, input: unknown) 
     throw createError({ statusCode: 400, statusMessage: 'Enter a description of up to 500 characters.' })
   }
 
-  const profile = db.collection('users').doc(uid)
-  const project = db.collection('projects').doc()
-  const identity = { name, description: description ?? '' }
-  const document: Project = { ...identity, owner_id: uid }
+  return { name, description: description ?? '' }
+}
 
-  await db.runTransaction(async (transaction) => {
-    if (!(await transaction.get(profile)).exists) {
-      throw createError({ statusCode: 403, statusMessage: 'Create your FireUX profile before creating a project.' })
+export async function createProject(event: H3Event, mode: 'initial' | 'explicit') {
+  const scope = await requireAppUserScope(event)
+  const { app, membership } = scope
+  if (app.id !== 'fireux-app') {
+    throw createError({ statusCode: 503, statusMessage: 'Project creation is unavailable' })
+  }
+
+  const identity = mode === 'initial'
+    ? { name: 'My Project', description: '' }
+    : projectIdentity(await readBody(event))
+  const project = app.firestore.collection('projects').doc()
+  const document: Project = { ...identity, owner_id: membership.id }
+
+  return app.firestore.runTransaction(async (transaction) => {
+    const member = await readAppUser(scope, transaction)
+    if (!member) {
+      throw createError({ statusCode: 403, statusMessage: 'FireUX membership is required' })
     }
-    transaction.create(project, document)
-  })
+    if (mode === 'initial' && member.myWorkspaces.length) return
 
-  return { id: project.id, ...identity }
+    transaction.create(project, document)
+    transaction.update(membership, {
+      myWorkspaces: [...member.myWorkspaces, { type: 'project', id: project.id }],
+    })
+    return { id: project.id, ...identity }
+  })
 }

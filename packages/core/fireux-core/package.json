@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./server/app-user": "./entities/AppUser/server/read.ts",
     "./currency": "./shared/utils/is-currency.ts",
     "./format-price": "./shared/utils/format-price.ts",
     "./item": "./entities/Item/shared/item.ts",

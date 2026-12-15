@@ -1,8 +1,12 @@
 <!-- packages/extensions/fireux-projects/entities/Project/components/Collection.vue -->
 <template>
-  <section v-if="accountId" aria-labelledby="my-projects">
+  <UProgress v-if="!mounted || !ready" />
+  <section v-else-if="user" aria-labelledby="my-projects">
     <h2 id="my-projects">My projects</h2>
-    <ul v-if="projects?.length">
+    <UAlert v-if="error" color="error" title="Could not load your projects." />
+    <UProgress v-else-if="!projects" />
+    <UEmpty v-else-if="!projects.length" title="No projects yet" />
+    <ul v-else>
       <li v-for="project in projects" :key="project.id">
         <UButton
           :to="projectTo(project.id)"
@@ -12,20 +16,29 @@
         />
       </li>
     </ul>
+    <UAlert v-if="membershipError" color="error" title="Could not load your membership." />
     <ProjectCreate
-      v-if="creationEnabled"
-      :key="accountId"
+      v-if="membership"
+      :key="user.uid"
       :create-project="create"
+      @created="navigateTo(projectTo($event))"
       :submitting="creating"
-      @vue:before-unmount="cancelCreation"
     />
   </section>
+  <UEmpty v-else title="Open your Workspace to get started">
+    <template #actions><UButton to="/workspace" label="Open Workspace" /></template>
+  </UEmpty>
 </template>
 
 <script setup lang="ts">
-defineProps<{ creationEnabled: boolean; projectTo: (id: string) => string }>()
-const { read, accountId, create, creating, cancelCreation } = useProject()
+defineProps<{ projectTo: (id: string) => string }>()
+const { user, ready } = useAuth()
+const { data: membership, error: membershipError } = useAppUser().detail()
+const projectCollection = useProject().collection()
+const { data, error, create, creating } = projectCollection
 const projects = computed(() =>
-  read.data.value?.toSorted((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id))
+  data.value?.toSorted((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id))
 )
+const mounted = ref(false)
+onMounted(() => { mounted.value = true })
 </script>

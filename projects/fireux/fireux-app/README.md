@@ -3,14 +3,15 @@
 FireUX is the developer-facing reference App. It uses `fireux-core/layer`
 and Nuxt UI for App admission, Auth and AppUser. It adds
 `fireux-projects/layer` for the [Project](../../../packages/extensions/fireux-projects/README.md)
-domain. Project ownership belongs to the User. The standalone Project views
-still require consumer alignment with the Workspace Foundation reference.
+domain. Start a guest Project at `/workspace` or sign in through `/account`.
+Explicit creation at `/projects` opens the new Detail without switching
+the selected Workspace.
 FireUX is platform-first. The public Landing and individual Project details
 use Core's Default layout. Personal account content lives at `/account`.
 The App-owned [Workspace layout](app/layouts/workspace.vue) renders the shared Shell with
 account identity in the sidebar. Project Workspace supplies the Ecosystems link
 and acquires the first Project in AppUser `myWorkspaces`. The layout shows
-its name above Account and the entrance page renders its DetailCard in
+its name above Account and the entrance page renders the same ProjectDetail as the standalone route in
 the main panel. The [Core AppUser model](../../../packages/core/fireux-core/entities/AppUser/server/app-user.model.ts)
 owns the reference list on the existing membership document.
 See the [shared page convention](../../../docs/concepts/workspace.md#app-experiences-and-page-structure).
@@ -24,7 +25,7 @@ See the [shared page convention](../../../docs/concepts/workspace.md#app-experie
 | `/account` | Sign-in |
 | `/docs/components` | Components entrance |
 | `/docs/components/item` | Universal Item contract and example data |
-| `/projects` | Owned Projects |
+| `/projects` | Owned Projects and explicit creation |
 | `/projects/[id]` | Project detail with an owner-checked read |
 
 ## Components

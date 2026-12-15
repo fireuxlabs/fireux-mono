@@ -13,8 +13,28 @@ export function provideProjectWorkspace(workspace: ReturnType<typeof provideWork
     return membership?.myWorkspaces.find(reference => reference.type === 'project')?.id
   })
 
-  const { detail: project } = useProject(projectId)
-  const context = { ...workspace, project, projectId, navigation }
+  const project = useProject()
+  const projectDetail = project.detail(projectId)
+  const provisioningError = shallowRef<unknown>()
+  const { appUserDetail } = workspace
+
+  if (import.meta.client) {
+    watch(appUserDetail.data, async (member, _, onCleanup) => {
+      provisioningError.value = undefined
+      if (!member || member.myWorkspaces.length) return
+
+      const request = new AbortController()
+      onCleanup(() => request.abort())
+      try {
+        await project.provision(request.signal)
+        if (!request.signal.aborted) await appUserDetail.refresh()
+      } catch (cause) {
+        if (!request.signal.aborted) provisioningError.value = cause
+      }
+    }, { immediate: true })
+  }
+
+  const context = { ...workspace, projectDetail, projectId, navigation, provisioningError }
   provide(projectWorkspaceKey, context)
   return context
 }

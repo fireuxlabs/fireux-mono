@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-projects/entities/Project/components/Create.vue -->
 <template>
   <UCard>
     <template #header>
@@ -20,9 +21,10 @@
 import type { ProjectCreationInput } from '../composables/useProject'
 
 const props = defineProps<{
-  createProject: (input: ProjectCreationInput) => Promise<boolean>
+  createProject: (input: ProjectCreationInput) => Promise<{ id: string } | undefined>
   submitting: boolean
 }>()
+const emit = defineEmits<{ created: [id: string] }>()
 const form = reactive({ name: '', description: '' })
 const failed = ref(false)
 
@@ -37,10 +39,8 @@ async function submit() {
   failed.value = false
 
   try {
-    if (await props.createProject(form)) {
-      form.name = ''
-      form.description = ''
-    }
+    const project = await props.createProject(form)
+    if (project) emit('created', project.id)
   } catch {
     failed.value = true
   }

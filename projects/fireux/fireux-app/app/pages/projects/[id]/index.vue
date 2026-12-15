@@ -1,11 +1,11 @@
 <!-- projects/fireux/fireux-app/app/pages/projects/[id]/index.vue -->
 <template>
-  <ProjectDetail :id="id" />
+  <ProjectDetail :project-detail="projectDetail" />
 </template>
 
 <script setup lang="ts">
 definePageMeta({ layout: 'default', key: route => route.path })
 
 const route = useRoute()
-const id = typeof route.params.id === 'string' ? route.params.id : undefined
+const projectDetail = useProject().detail(() => typeof route.params.id === 'string' ? route.params.id : undefined)
 </script>

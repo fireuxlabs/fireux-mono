@@ -3,9 +3,9 @@
   <WorkspaceShell :items="navigation">
     <template #entity>
       <UUser
-        v-if="project.data.value"
+        v-if="projectDetail.data.value"
         to="/workspace"
-        :name="project.data.value.name"
+        :name="projectDetail.data.value.name"
         :avatar="{ icon: 'i-lucide-folder' }"
         size="sm"
       />
@@ -17,5 +17,5 @@
 
 <script setup lang="ts">
 const workspace = provideWorkspace()
-const { project, navigation } = provideProjectWorkspace(workspace)
+const { projectDetail, navigation } = provideProjectWorkspace(workspace)
 </script>

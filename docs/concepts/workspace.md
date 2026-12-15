@@ -140,10 +140,24 @@ belongs in its own `landing` layout. Standalone and Ecosystem Apps use Default
 for standard public pages and may provide specialist layouts when needed.
 FireUX Docs owns the shared native [`docs` layout](../../packages/extensions/fireux-docs/app/layouts/docs.vue).
 
+## Workspace creation
+
+Anonymous and registered Firebase identities can create Workspace Entities.
+Registration is optional. Establish App admission and AppUser membership
+first. The owning Entity validates authority and creates the document and
+its exact `{ type, id }` reference atomically. Preserve existing references
+and unrelated membership fields. References provide discovery. The Entity
+determines whether a reference also grants access.
+
+For initial provisioning, act only on an acquired empty `myWorkspaces`.
+Recheck emptiness inside the transaction so concurrent requests and reloads
+cannot create additional Entities. Reacquire AppUser after provisioning.
+Explicit additional creation is separate and preserves the existing selection.
+
 ## Kitchen and Project references
 
-These are current provider calls. Their client signatures await
-[53F and 53G alignment](../roadmaps/fireux-priorities.md#working-sequence).
+Kitchen and Project implement this onboarding convention. Other Workspace
+Entities await owner-level alignment.
 
 ### Misebox
 
@@ -162,10 +176,10 @@ The editor can mount independently of this lifecycle.
 ### FireUX Platform
 
 [`provideProjectWorkspace(workspace)`](../../packages/extensions/fireux-projects/entities/Project/composables/useProjectWorkspace.ts)
-shares the protected [`useProject(projectId)`](../../packages/extensions/fireux-projects/entities/Project/composables/useProject.ts)
-Detail read between the sidebar and Project card. Nuxt `useFetch` keys the
-request by UID and Project ID. An absent Project reference leaves the
-Project unselected. This provider does not create Projects. It supplies the
+shares the protected [`useProject().detail(projectId)`](../../packages/extensions/fireux-projects/entities/Project/composables/useProject.ts)
+Detail read between the sidebar and Project Detail. Nuxt `useFetch` keys the
+request by UID and Project ID. A nonempty list without a Project leaves it
+unselected. See [Project creation](../../packages/extensions/fireux-projects/README.md). The provider supplies the
 Ecosystems link to the existing empty destination.
 
 ## Routing and access
@@ -173,16 +187,15 @@ Ecosystems link to the existing empty destination.
 Route grouping and selection grant no authority. Interactive switching is
 deferred. See the [current checkpoint](../roadmaps/fireux-priorities.md#current-checkpoint).
 
-Exact Workspace reads use the entity's `require-read.ts` guard, named
-`require<Entity>Read`. The guard sets `Cache-Control: private, no-store`,
-requires a signed-in account, and validates the route ID with Core’s Firestore document ID check. Server read boundaries enforce any designation supplied
+Protected Detail endpoints set `Cache-Control: private, no-store`, verify
+Firebase identity and validate the route ID with Core’s Firestore document ID check. Server read boundaries enforce any designation supplied
 by trusted App runtime configuration. Designation limits the target.
 Project authorizes its own reads. In the Kitchen Workspace MVP, a verified
 account’s exact Kitchen reference in Misebox AppUser `myWorkspaces` authorizes
 reads and edits. The trusted Kitchen creation operation creates the reference
 atomically. Items and Menus reuse the
 [Kitchen membership boundary](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer).
-Project reads require a non-anonymous Firebase identity and a matching
+Project reads require a verified Firebase identity and a matching
 [Project owner UID](../../packages/extensions/fireux-projects/entities/Project/server/read.ts).
 
 ## Historical composition
