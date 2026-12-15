@@ -1,4 +1,6 @@
 // packages/extensions/fireux-kitchens/entities/Menu/shared/menu.model.ts
+import type { MenuTheme } from './theme'
+
 export type MenuSection = { id: string; name: string }
 
 export type MenuItem = {
@@ -10,18 +12,19 @@ export type MenuItem = {
 export type Menu = {
   name: string
   description: string
+  theme?: MenuTheme
   sections?: MenuSection[]
   items: MenuItem[]
   public_menu_enabled: boolean
 }
 
-export type MenuSummary = Pick<Menu, 'name' | 'description'> & {
+export type MenuSummary = Pick<Menu, 'name' | 'description' | 'theme'> & {
   id: string
   itemCount: number
   published: boolean
 }
 
-export type MenuIdentityChanges = Partial<Pick<Menu, 'name' | 'description'>>
+export type MenuIdentityChanges = Partial<Pick<Menu, 'name' | 'description' | 'theme'>>
 
 export type MenuChanges =
   | { action: 'createSection'; name: string }

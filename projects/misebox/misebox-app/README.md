@@ -42,8 +42,8 @@ as the dated, searchable books. Dates and times use the operator's local clock.
 New Kitchens receive Food (`food`), Drinks (`drinks`) and Merchandise
 (`merchandise`) in that order. Each starts empty and unpublished. The Kitchen,
 membership reference and three Menu documents are created in one transaction.
-The document ID alone determines default identity and order. The Workspace
-protects the stored name and offers no Menu deletion operation.
+The document ID alone determines default identity and order. Operators can edit appearance independently for each Menu. Default names
+remain fixed. There is no Menu deletion operation.
 Default Menus follow Item categories on each read. Uncategorised Items stay
 out. Order and prices survive category changes. Published defaults can show
 an empty Menu at the same URL. Only existing custom Menus have a picker and
@@ -53,6 +53,7 @@ manual removal. There is no standalone creation route. Existing Kitchens receive
 The [Items page](app/pages/workspace/items/index.vue) renders
 [KitchenItemCollection](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Collection.vue).
 The [Menus page](app/pages/workspace/menus/index.vue) renders KitchenMenuCollection.
+The cover opens Studio. The status button manages publication independently.
 Both Collections consume Kitchen scope directly.
 Item Collection reads and creates. Item Detail reads and edits. Choose Food, Drinks or Merchandise
 when creating an Item. The Items category filter combines with search and
@@ -69,8 +70,9 @@ uses a section selector and previous/next controls. Open the row actions to
 assign or move an Item. Removing a section returns its Items to Unassigned
 with prices intact. Save an inline price with Enter or the save action.
 Erase the amount and confirm to clear it. Escape cancels a price edit.
-Unsaved edits are local to Studio and appear in the preview. Failed saves
-retain edits for retry. Preview and the public page share the
+Unsaved edits are local to Studio and appear in the preview. Save or discard
+them before registering. If an Item leaves the Menu, Studio clears its price
+draft and preserves edits to other Items. Preview and the public page share the
 [customer renderer](../../../packages/extensions/fireux-kitchens/entities/Menu/components/Customer.vue).
 Only saved data can reach the public page.
 

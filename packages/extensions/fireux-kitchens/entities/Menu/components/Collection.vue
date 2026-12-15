@@ -11,10 +11,14 @@
       <div v-else class="menu-collection-grid">
         <KitchenMenuCard
           v-for="menu in menus"
-          :key="menu.id"
+          :key="`${scopeKey}:${menu.id}`"
           :menu="menu"
-          :to="`/workspace/menus/${encodeURIComponent(menu.id)}`"
-        />
+        >
+          <KitchenMenuPublishing
+            cover :menu-id="menu.id" :name="menu.name" :published="menu.published"
+            :count="menu.itemCount" :busy="saving" :change="(action, signal) => publish(menu.id, action, signal)"
+          />
+        </KitchenMenuCard>
         <div v-for="offer in opportunities" :key="offer.id" :class="['opportunity', offer.id]">
           <div>
             <UIcon :name="offer.icon" aria-hidden="true" />
@@ -33,7 +37,7 @@
 
 <script setup lang="ts">
 const { kitchenId, kitchenDetail: { data: kitchen }, error: kitchenError } = useKitchenWorkspace()
-const { data: menus, error } = useKitchenMenu(kitchenId).collection()
+const { data: menus, error, scopeKey, saving, publish } = useKitchenMenu(kitchenId).collection()
 // Opportunities have no Menu record, route or editing authority.
 const opportunities = computed(() => [
   { id: 'christmas', label: 'Christmas', icon: 'i-lucide-snowflake' },

@@ -47,6 +47,7 @@ export async function readPublicMenu(
         currency: venue.currency,
         name: menu.name,
         description: menu.description,
+        ...(menu.theme && { theme: menu.theme }),
         items: customerRows(menu, items),
       }
     },

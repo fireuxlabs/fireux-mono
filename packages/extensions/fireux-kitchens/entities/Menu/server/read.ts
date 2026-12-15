@@ -2,6 +2,7 @@
 import type { DocumentReference, QueryDocumentSnapshot, Transaction } from 'firebase-admin/firestore'
 import { isItemPrice } from 'fireux-core/item'
 import { projectItem } from '../../Kitchen/records/Item/shared/item.model'
+import { readMenuTheme } from '../shared/theme'
 import { defaultMenus, menuOrder } from '../shared/defaults'
 import { createError } from 'h3'
 import type { Menu, MenuItem, MenuSection, MenuSummary } from '../shared/menu.model'
@@ -30,7 +31,12 @@ export function projectMenu(id: string, fields: Record<string, unknown> | undefi
     })
   }
 
-  return { id, name: fields.name, description: fields.description, sections, items, public_menu_enabled: fields.public_menu_enabled === true }
+  const theme = readMenuTheme(fields.theme)
+  return {
+    id, name: fields.name, description: fields.description, sections, items,
+    ...(theme && { theme }),
+    public_menu_enabled: fields.public_menu_enabled === true,
+  }
 }
 
 export async function readDefaultItems(kitchen: DocumentReference, id: string, transaction?: Transaction) {
@@ -74,7 +80,11 @@ export async function readMenuCollection(kitchen: DocumentReference): Promise<Me
   return menus.map(menu => {
     const category = defaults.find(row => row.id === menu.id)?.category
     const itemCount = category ? counts.get(category) ?? 0 : menu.items.length
-    return { id: menu.id, name: menu.name, description: menu.description, itemCount, published: menu.public_menu_enabled }
+    return {
+      id: menu.id, name: menu.name, description: menu.description, itemCount,
+      ...(menu.theme && { theme: menu.theme }),
+      published: menu.public_menu_enabled,
+    }
   }).sort((a, b) => menuOrder(a.id) - menuOrder(b.id))
 }
 

@@ -5,7 +5,9 @@
       v-if="groups.length > 1" aria-label="Jump to section" icon="i-lucide-list" :items="destinations"
       :model-value="index" :disabled="busy || !!editing"
       @update:model-value="select($event)"
-    />
+    >
+      {{ section ? `Section ${index + 1} of ${groups.length - 1}` : 'Unassigned' }}
+    </USelect>
     <span v-else>Sections</span>
     <UFieldGroup v-if="groups.length > 1">
       <UButton icon="i-lucide-chevron-left" aria-label="Previous section" color="neutral" variant="outline"
@@ -16,7 +18,7 @@
     <UButton label="Section" aria-label="Add section" icon="i-lucide-plus" variant="soft" color="neutral" :disabled="busy || !!editing" @click="begin('createSection')" />
   </nav>
 
-  <form v-if="editing" class="section-form" @submit.prevent="submit">
+  <form v-if="editing" class="section-form" @submit.prevent="submit" @keydown.esc="!busy && finish()">
     <UFormField :label="editing === 'createSection' ? 'New section' : 'Section name'">
       <UInput v-model="name" aria-label="Section name" required maxlength="80" :disabled="busy" autofocus />
     </UFormField>
@@ -46,8 +48,8 @@
   <div v-if="!group.items.length" class="empty">
     <UIcon name="i-lucide-utensils" />
     <strong>{{ emptyTitle }}</strong>
-    <p v-if="section && menu.items.length">Use ••• beside an Item to move it here.</p>
-    <p v-else-if="automatic">Choose {{ automatic.name }} when editing a Kitchen Item to include it here automatically.</p>
+    <p v-if="menu.items.length">Choose ••• beside an Item to move it {{ section ? 'here' : 'back to Unassigned' }}.</p>
+    <p v-else-if="automatic">Items in the {{ automatic.name }} category appear here automatically.</p>
     <p v-else>Select an Item from your Kitchen catalogue below.</p>
   </div>
   <KitchenMenuItem
@@ -58,7 +60,7 @@
     :currency="currency" :busy="busy" :save="save"
   />
   <div v-if="!automatic" class="actions">
-    <KitchenMenuItemPicker :catalogue="catalogue" :items="menu.items" :busy="busy" :save="save" @added="active = ''" />
+    <KitchenMenuItemPicker :catalogue="catalogue" :items="menu.items" :busy="busy || !!editing" :save="save" @added="active = ''" />
   </div>
   <footer>
     <UButton to="/workspace/items" label="Item catalogue" color="neutral" variant="link" trailing-icon="i-lucide-arrow-up-right" />
@@ -91,7 +93,7 @@ const group = computed(() => groups.value[index.value]!)
 const section = computed(() => group.value.section)
 const emptyTitle = computed(() => section.value ? 'No Items in this section' : props.menu.items.length ? 'All Items assigned' : 'No Items yet')
 const destinations = computed(() => groups.value.map(({ section, items }, value) => ({
-  label: (section?.name ?? 'Unassigned') + ' · ' + items.length + (items.some(item => prices.value[item.item_id]) ? ' •' : ''),
+  label: (section?.name ?? 'Unassigned') + ' · ' + items.length + (items.some(item => prices.value[item.item_id]) ? ' · Unsaved' : ''),
   id: section?.id,
   value,
 })))
@@ -156,6 +158,7 @@ p { margin-top: .45rem; }
 }
 @container studio (max-width: 32rem) {
   nav { gap: .3rem; }
+  h3 { font-size: 1.2rem; }
   nav button, nav [role=combobox] { min-height: 2.6rem; }
 }
 </style>

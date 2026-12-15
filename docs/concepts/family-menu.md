@@ -72,11 +72,25 @@ configured group. Clearing its price retains its position. Moving an Item
 stores the order through the affected positions. Changing category hides a
 row without deleting its configuration. Returning restores it. Manual addition and removal belong only to existing custom Menus.
 
-Kitchen creation supplies the defaults. Menu Collection reads only. Detail owns acquisition and
-updating. Workspace supplies the Kitchen scope. The
+Kitchen creation supplies the defaults. Collection and Detail independently
+acquire Menus and share publication through the same update operation.
+Collection needs no Detail request to publish or withdraw. Workspace supplies
+the Kitchen scope. The
 [update operation](../../packages/extensions/fireux-kitchens/entities/Menu/server/update.ts)
 checks Kitchen authority in its transaction and resolves added Items from
 that Kitchen. Existing stored metadata is preserved. The same transaction boundary covers publication.
+
+## Appearance and access
+
+An optional Menu-owned `theme` pairs background and foreground with heading and
+body typefaces. Covers, Studio previews and public pages resolve the same
+[Menu defaults](../../packages/extensions/fireux-kitchens/entities/Menu/shared/theme.ts).
+Kitchen appearance is independent. The server validates supported choices and
+projects display fields only.
+
+Kitchen operators can edit appearance through the authorised Menu transaction.
+Default names remain protected. Publication eligibility applies independently
+to every existing native Menu.
 
 ## Item offer denomination
 

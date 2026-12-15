@@ -1,0 +1,77 @@
+<!-- packages/extensions/fireux-kitchens/entities/Menu/components/Appearance.vue -->
+<template>
+  <UPopover v-model:open="open">
+    <UButton aria-label="Appearance" title="Appearance" icon="i-lucide-palette" color="neutral" variant="outline">
+      <span class="caption">Appearance{{ draft ? ' ·' : '' }}</span>
+    </UButton>
+    <template #content>
+      <div class="appearance">
+        <strong>Menu appearance</strong>
+        <div class="sample" :style="{ background: theme.background, color: theme.foreground }">
+          <span :style="{ fontFamily: fonts[theme.headingFont] }">{{ menu.name }}</span>
+          <small :style="{ fontFamily: fonts[theme.bodyFont] }">{{ palette }} · {{ theme.headingFont }} / {{ theme.bodyFont }}</small>
+        </div>
+        <div class="swatches" role="group" aria-label="Colour palette">
+          <button
+            v-for="(pair, label) in palettes" :key="label" :aria-label="label" :title="label"
+            :aria-pressed="label === palette" :disabled="busy" :style="{ background: pair.background, color: pair.foreground }"
+            @click="change(pair)"
+          >Aa</button>
+        </div>
+        <label>Headings <USelect aria-label="Heading font" :items="typefaces" :model-value="theme.headingFont" :disabled="busy" @update:model-value="change({ headingFont: $event })" /></label>
+        <label>Body <USelect aria-label="Body font" :items="typefaces" :model-value="theme.bodyFont" :disabled="busy" @update:model-value="change({ bodyFont: $event })" /></label>
+        <div>
+          <UButton label="Save appearance" color="neutral" :disabled="busy || !draft" @click="submit" />
+          <UButton label="Cancel" color="neutral" variant="ghost" :disabled="busy" @click="cancel" />
+        </div>
+      </div>
+    </template>
+  </UPopover>
+</template>
+
+<script setup lang="ts">
+import type { Menu, MenuChanges } from '../shared/menu.model'
+import { fonts, menuTheme, palettes, type MenuTheme } from '../shared/theme'
+
+const props = defineProps<{
+  menu: Menu & { id: string }
+  busy: boolean
+  save: (changes: MenuChanges) => Promise<boolean>
+}>()
+const draft = defineModel<MenuTheme>()
+const open = ref(false)
+const typefaces = Object.keys(fonts) as (keyof typeof fonts)[]
+const saved = computed(() => menuTheme(props.menu.id, props.menu.theme))
+const theme = computed(() => draft.value ?? saved.value)
+const palette = computed(() => Object.entries(palettes).find(([, pair]) => pair.background === theme.value.background)?.[0])
+
+function change(fields: Partial<MenuTheme>) {
+  const next = { ...theme.value, ...fields }
+  const original = saved.value
+  draft.value = next.background === original.background && next.headingFont === original.headingFont &&
+    next.bodyFont === original.bodyFont ? undefined : next
+}
+
+function cancel() {
+  draft.value = undefined
+  open.value = false
+}
+
+async function submit() {
+  if (draft.value && await props.save({ action: 'edit', theme: draft.value })) cancel()
+}
+</script>
+
+<style scoped>
+.appearance, .sample { display: grid; gap: .9rem; padding: 1rem; }
+.appearance { width: min(20rem, 89vw); font-size: .9rem; }
+.sample { border-radius: var(--ui-radius); overflow-wrap: anywhere; }
+.sample span { font-size: 1.6rem; font-weight: 600; line-height: 1.1; }
+.swatches, label { display: flex; align-items: center; justify-content: space-between; }
+.swatches button { border-radius: 50%; width: 2.75rem; height: 2.75rem; cursor: pointer; }
+.swatches button[aria-pressed=true] { outline: 2px solid var(--ui-text-highlighted); outline-offset: 2px; }
+label > * { width: 65%; }
+@container studio (max-width: 28rem) {
+  .caption { display: none; }
+}
+</style>

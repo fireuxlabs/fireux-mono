@@ -1,6 +1,6 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Item.vue -->
 <template>
-  <article :class="{ changed: draft }">
+  <article :class="{ changed: draft }" @keydown.esc="organising = false">
     <ULink v-if="item" class="dish" :to="'/workspace/items/' + encodeURIComponent(item.id)">
       <div class="photo-frame photo-frame--card"><FirePhoto :src="item.image" /></div>
       <span>{{ item.name }}</span>
@@ -32,9 +32,9 @@
         :disabled="busy" @update:model-value="save({ action: 'assign', itemId: row.item_id, sectionId: choices[$event]!.id ?? null })"
       />
       <UFieldGroup>
-        <UButton icon="i-lucide-arrow-up" aria-label="Move up" color="neutral" variant="outline" :disabled="busy || first"
+        <UButton icon="i-lucide-arrow-up" :aria-label="'Move ' + name + ' up'" color="neutral" variant="outline" :disabled="busy || first"
           @click="save({ action: 'move', itemId: row.item_id, direction: 'up' })" />
-        <UButton icon="i-lucide-arrow-down" aria-label="Move down" color="neutral" variant="outline" :disabled="busy || last"
+        <UButton icon="i-lucide-arrow-down" :aria-label="'Move ' + name + ' down'" color="neutral" variant="outline" :disabled="busy || last"
           @click="save({ action: 'move', itemId: row.item_id, direction: 'down' })" />
       </UFieldGroup>
       <UButton v-if="row.price !== undefined && !draft" label="Clear price" variant="ghost" color="neutral" :disabled="busy" @click="edit(''); organising = false" />
@@ -86,7 +86,8 @@ article {
   grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
   gap: .45rem;
-  padding: .68rem 0;
+  padding: .55rem 0;
+  scroll-margin-block: 10rem 6rem;
   border-top: 1px solid var(--ui-border);
 }
 .dish {

@@ -110,11 +110,13 @@ recheck the Kitchen reference in their transactions. Updates patch the
 submitted fields and preserve stored data outside the catalogue contract.
 
 Default Menus automatically include Items matching their category. Existing
-custom Menus retain explicit mixed membership and editable names. [Menu Studio](entities/Menu/components/Studio.vue)
-edits sections and embedded MenuItems. Covers, previews and guest pages
-use [Menu appearance defaults](entities/Menu/shared/theme.ts). The locked
-opportunities in the Collection create no records. Custom creation and theme
-editing remain unavailable.
+custom Menus retain explicit mixed membership. [Menu Studio](entities/Menu/components/Studio.vue)
+edits sections and embedded MenuItems. Covers, previews and guest pages resolve
+one [Menu appearance](entities/Menu/shared/theme.ts) independently of Kitchen.
+The same authorised Menu update transaction validates appearance choices,
+edits custom names and protects default names. The Collection status button
+controls publication without opening Studio.
+Locked opportunities in the Collection create no records.
 See [publication](../../../docs/concepts/family-menu.md#publication-and-customer-access).
 
 ## Kitchen shift records

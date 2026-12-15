@@ -1,6 +1,6 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Form.vue -->
 <template>
-  <form class="identity" @submit.prevent="save">
+  <form class="identity" @submit.prevent="save" @keydown.esc="!busy && cancel()">
     <UFormField label="Menu name" :hint="locked ? 'Default Menu · locked' : undefined">
       <UInput class="field" v-model="name" :readonly="locked" :disabled="busy" maxlength="80" required />
     </UFormField>

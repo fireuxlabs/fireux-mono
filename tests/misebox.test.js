@@ -136,6 +136,7 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
     { item_id: bread.id }, { item_id: item.id, price: 12.5, note: 'private' },
   ])
   await api(menu, 'PATCH', { action: 'assign', itemId: item.id, sectionId: starter.id }, 404)
+  await api(menu, 'PATCH', price, 404)
   await api(itemPath, 'PATCH', { category: 'food' })
   await api(menu, 'PATCH', { action: 'assign', itemId: item.id, sectionId: starter.id }, 409)
   await editMenu({ action: 'assign', itemId: item.id, sectionId: main.id })
@@ -159,6 +160,7 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   await membership.update({ myWorkspaces: [] })
   await api(itemPath, 'PATCH', { name: 'Denied' }, 404)
   await api(menu, 'PATCH', { action: 'publish' }, 404)
+  await api(menu, 'PATCH', { action: 'edit', theme: {} }, 404)
   await api(menu, 'PATCH', { action: 'removeSection', sectionId: main.id }, 404)
   await membership.update({ myWorkspaces: refs })
   assert.equal((await api(itemPath)).name, 'Soup')
@@ -196,14 +198,34 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   await api(menu, 'PATCH', { action: 'withdraw' })
   await anonymousGet(404)
   assert.deepEqual((await api(menu)).items, placements)
-  // Existing custom Menus support explicit cross-category membership.
+  // Custom Menus retain mixed membership and use the same appearance and publication operations.
   const custom = kitchen + '/menus/lunch'
-  await db.doc('kitchens/' + uid + '/menus/lunch').create({ name: 'Lunch', description: '', items: [] })
+  const lunch = db.doc('kitchens/' + uid + '/menus/lunch')
+  const theme = { background: '#171717', foreground: '#f7f1e6', headingFont: 'Georgia', bodyFont: 'Sans' }
+  const items = [{ item_id: item.id, price: 12.5 }, { item_id: second.id }]
+  await lunch.create({ name: 'Lunch', description: '', items: [] })
   await api(custom, 'PATCH', { action: 'add', itemId: second.id })
   await api(custom, 'PATCH', { action: 'add', itemId: item.id })
   await api(custom, 'PATCH', { action: 'move', itemId: item.id, direction: 'up' })
   await api(custom, 'PATCH', price)
-  assert.deepEqual((await api(custom)).items, [{ item_id: item.id, price: 12.5 }, { item_id: second.id }])
+  assert.deepEqual((await api(custom)).items, items)
+  const summary = async () => (await api(kitchen + '/menus')).find(row => row.id === 'lunch')
+  await api(custom, 'PATCH', { action: 'edit', theme: { ...theme, headingFont: 'Unknown' } }, 400)
+  await api(custom, 'PATCH', { action: 'edit', theme: { ...theme, foreground: theme.background } }, 400)
+  await api(custom, 'PATCH', { action: 'edit', theme })
+  assert.deepEqual((await summary()).theme, theme)
+  assert.deepEqual((await api(custom)).theme, theme)
+  assert.equal((await api(menu)).theme, undefined)
+  assert.deepEqual(await api(custom, 'PATCH', { action: 'publish' }), { id: 'lunch', public_menu_enabled: true })
+  assert.equal((await summary()).published, true)
+  const url = 'http://127.0.0.1:28193/api/public-menu/' + uid + '/lunch'
+  const publicLunch = await (await fetch(url)).json()
+  assert.deepEqual(publicLunch.theme, theme)
+  assert.equal(publicLunch.items[0].price, 12.5)
+  await api(custom, 'PATCH', { action: 'withdraw' })
+  assert.equal((await fetch(url)).status, 404)
+  assert.equal((await summary()).published, false)
+  assert.deepEqual((await lunch.get()).data(), { name: 'Lunch', description: '', items, theme, public_menu_enabled: false })
   await api(custom, 'PATCH', { action: 'remove', itemId: item.id })
   assert.deepEqual((await api(custom)).items, [{ item_id: second.id }])
   assert.deepEqual((await api(menu)).items, placements)

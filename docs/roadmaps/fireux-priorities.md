@@ -11,7 +11,10 @@ Role: current work and decisions
 was verified in the authenticated Workspace with eight sections, 35 Items
 and 32 prices. [Menu Studio](../../projects/misebox/misebox-app/README.md#menu-management-and-publication)
 shares its customer renderer with the public page. Local previews include
-unsaved changes. Published links serve saved content only.
+unsaved changes. Published links serve saved content only. Comida Casera
+now owns its recovered charcoal and cream palette. Collection and Studio
+share [publication](../concepts/family-menu.md#publication-and-customer-access).
+Keep `public_menu_enabled` until a coordinated reader and writer switch is approved.
 An isolated Misebox journey verified Kitchen provisioning, Item creation and
 editing, default membership, custom placement changes, prices, reload,
 publication and withdrawal.
@@ -114,7 +117,8 @@ is available.
 | 54 | Resume the Misebox commercial Menu journey | In progress |
 | 54A | Menu sections and Workspace design | Complete |
 | 54B–54B.7 | La Tap Berne recovery, Menu Collection and Menu Studio | Complete |
-| 54B.8 | Menu Studio commercial refinement | Next |
+| 54B.8–54B.9 | Independent Menu appearance and Collection publication | Complete. Hosted publication rename and commercial enforcement deferred. |
+| 56A | Cross-Workspace UX review and interactive Misebox studies | Next |
 
 Prove each bounded pipeline through authorised reference use. Track consumer
 alignment separately. Kitchen and Project share the [provisioning lifecycle](../concepts/workspace.md#workspace-creation).

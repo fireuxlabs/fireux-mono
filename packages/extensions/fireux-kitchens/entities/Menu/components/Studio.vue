@@ -20,21 +20,12 @@
         v-if="!expanded" aria-label="Edit Menu details" title="Edit Menu details" icon="i-lucide-pencil"
         color="neutral" variant="outline" :aria-expanded="details" @click="details = !details"
       />
-      <UPopover>
-        <UButton aria-label="Appearance" title="Appearance" icon="i-lucide-palette" color="neutral" variant="outline">
-          <span class="caption">Appearance</span>
-        </UButton>
-        <template #content>
-          <div class="appearance">
-            <strong><UIcon name="i-lucide-lock-keyhole" /> Appearance · Paid feature</strong>
-            <div><i :style="{ background: theme.background }" /> Background <span>{{ theme.background.startsWith('#') ? theme.background : 'Default' }}</span></div>
-            <div><i :style="{ background: theme.foreground }" /> Foreground <span>{{ theme.foreground.startsWith('#') ? theme.foreground : 'Default' }}</span></div>
-            <div>Heading font <span :style="{ fontFamily: theme.headingFont }">Default</span></div>
-            <div>Body font <span :style="{ fontFamily: theme.bodyFont }">Default</span></div>
-          </div>
-        </template>
-      </UPopover>
-      <KitchenMenuPublishing :menu="menu" :busy="saving" :dirty="dirty" :ready="!!preview" :save="save" />
+      <KitchenMenuAppearance v-model="appearance" :menu="menu" :busy="saving" :save="save" />
+      <KitchenMenuPublishing
+        :menu-id="menu.id" :name="menu.name" :published="menu.public_menu_enabled"
+        :count="menu.items.length" :busy="saving" :dirty="dirty" :blocked="!preview"
+        :change="(action, signal) => update({ action }, signal)"
+      />
     </div>
 
     <div class="workspace">
@@ -54,7 +45,8 @@
         <div class="preview-title">
           <span>{{ expanded ? 'Full customer preview' : 'Section preview' }}</span>
           <span v-if="dirty">Unsaved · preview only</span>
-          <span v-else>{{ menu.public_menu_enabled ? 'Published' : 'Private draft' }}</span>
+          <span v-else-if="saving">Saving…</span>
+          <span v-else-if="preview">{{ preview.items.length }} {{ preview.items.length === 1 ? 'Item' : 'Items' }}</span>
         </div>
         <div ref="paper" class="page" tabindex="0" aria-label="Menu preview">
           <p v-if="preview && !preview.items.length && menu.items.length" class="no-section">This group has no Items. Empty headings stay off the customer Menu.</p>
@@ -65,8 +57,11 @@
     <div class="feedback" role="status">
       <UAlert v-if="error" :title="error" color="error" close @update:open="error = ''" />
       <UAlert v-else-if="!preview" color="warning" title="Check for missing Items or Kitchen currency before publishing." />
-      <span v-else-if="saving">Saving…</span>
-      <span v-else-if="dirty">Unsaved changes · {{ menu.public_menu_enabled ? 'Customers see saved values' : 'Preview only' }}</span>
+      <span v-if="saving">Saving…</span>
+      <div v-else-if="dirty" class="drafts">
+        <span>Unsaved changes</span>
+        <UButton color="neutral" variant="outline" label="Discard changes" @click="discard" />
+      </div>
     </div>
   </div>
 </template>
@@ -75,8 +70,8 @@
 import { isItemPrice } from 'fireux-core/item'
 import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
 import type { Menu, MenuChanges } from '../shared/menu.model'
+import type { MenuTheme } from '../shared/theme'
 import { customerRows } from '../shared/sections'
-import { menuTheme } from '../shared/theme'
 import type { PriceDraft } from './Item.vue'
 
 const props = defineProps<{
@@ -86,7 +81,7 @@ const props = defineProps<{
   update: (changes: MenuChanges, signal: AbortSignal) => Promise<void>
 }>()
 const { kitchenDetail: { data: kitchen } } = useKitchenWorkspace()
-const theme = menuTheme(props.menu.id)
+const appearance = ref<MenuTheme>()
 const byId = computed(() => new Map(props.catalogue.map(item => [item.id, item])))
 const expanded = ref(false)
 const details = ref(false)
@@ -96,10 +91,12 @@ const active = ref(props.menu.sections?.[0]?.id ?? '')
 const editing = ref<'createSection' | 'renameSection'>()
 const sectionName = ref('')
 const prices = ref<Record<string, PriceDraft | undefined>>(Object.create(null))
-const dirty = computed(() => name.value !== props.menu.name || description.value !== props.menu.description ||
+const dirty = computed(() => !!appearance.value || name.value !== props.menu.name || description.value !== props.menu.description ||
   (editing.value === 'createSection' && !!sectionName.value.trim()) ||
   (editing.value === 'renameSection' && sectionName.value !== props.menu.sections?.find(s => s.id === active.value)?.name) ||
   Object.values(prices.value).some(Boolean))
+onBeforeRouteLeave(() => !dirty.value || window.confirm('Discard your unsaved Menu changes and leave Studio?'))
+
 const paper = useTemplateRef('paper')
 watch([active, expanded], () => paper.value?.scrollTo(0, 0))
 
@@ -118,6 +115,7 @@ const preview = computed(() => {
     ? { ...section, name: sectionName.value.trim() || section.name }
     : section)
   return {
+    theme: appearance.value ?? menu.theme,
     name: name.value.trim() || menu.name,
     description: description.value.trim(),
     kitchen: kitchen.value.name,
@@ -131,19 +129,41 @@ const toast = useToast()
 const request = new AbortController()
 onScopeDispose(() => request.abort())
 
+function discard() {
+  name.value = props.menu.name
+  description.value = props.menu.description
+  details.value = false
+  editing.value = undefined
+  sectionName.value = ''
+  prices.value = Object.create(null)
+  appearance.value = undefined
+  error.value = ''
+}
+
+watch(() => props.menu.items, (items) => {
+  const ids = new Set(items.map(row => row.item_id))
+  const missing = Object.keys(prices.value).filter(id => prices.value[id] && !ids.has(id))
+  if (!missing.length) return
+  for (const id of missing) delete prices.value[id]
+  toast.add({ title: 'Unsaved prices cleared for Items no longer on this Menu.', color: 'warning' })
+})
+
 async function save(changes: MenuChanges) {
   if (props.saving) return false
   error.value = ''
   try {
     await props.update(changes, request.signal)
     if (request.signal.aborted) return false
-    if (changes.action === 'remove') delete prices.value[changes.itemId]
-    const title = changes.action === 'publish' ? 'Menu published' : changes.action === 'withdraw' ? 'Menu withdrawn' : 'Changes saved'
-    toast.add({ id: 'menu-saved', title, duration: 1800 })
+    toast.add({ id: 'menu-saved', title: 'Changes saved', duration: 1800 })
     return true
   } catch (cause) {
     if (!request.signal.aborted) {
       const response = cause as { statusCode?: number; statusMessage?: string }
+      if (changes.action === 'price' && response.statusCode === 404) {
+        delete prices.value[changes.itemId]
+        error.value = 'This Item is no longer available. Its price draft was cleared. Reload to see the current Menu.'
+        return false
+      }
       error.value = ([400, 409].includes(response.statusCode ?? 0) && response.statusMessage)
         || 'Could not save the Menu. Please try again.'
     }
@@ -160,7 +180,7 @@ async function save(changes: MenuChanges) {
   gap: 1.6rem 1rem;
   color: var(--ui-text-highlighted);
 }
-.facts, .toolbar, .preview-title, .appearance div {
+.facts, .toolbar, .preview-title, .drafts {
   display: flex;
   align-items: center;
   gap: .55rem;
@@ -178,9 +198,6 @@ h2 {
   overflow-wrap: anywhere;
 }
 header p { color: var(--ui-text-toned); overflow-wrap: anywhere; }
-.appearance { display: grid; padding: 1.2rem; width: min(18rem, 88vw); gap: 1rem; font-size: .9rem; }
-.appearance i { width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 1px solid var(--ui-border); }
-.appearance div span { margin-left: auto; color: var(--ui-text-toned); }
 .workspace {
   grid-column: 1/-1;
   display: grid;
@@ -198,7 +215,15 @@ aside { position: sticky; top: 0; min-width: 0; }
 .expanded .toolbar { position: sticky; top: 0; z-index: 2; background: var(--ui-bg); padding-block: .85rem; }
 .expanded aside { max-width: 46rem; margin: auto; }
 .expanded .page { max-height: none; }
-.feedback { grid-column: 1/-1; position: sticky; bottom: 0; }
+.feedback { grid-column: 1/-1; position: sticky; bottom: 0; z-index: 1; }
+.drafts {
+  background: var(--ui-bg);
+  justify-content: space-between;
+  border-top: 1px solid var(--ui-border);
+  padding-block: .55rem;
+  font-size: .875rem;
+  font-weight: 550;
+}
 .feedback:empty { display: none; }
 .feedback > span { display: inline-block; padding: .65rem; background: var(--ui-bg-elevated); font-size: .85rem; border-radius: var(--ui-radius); }
 @container studio (max-width: 52rem) {
@@ -212,7 +237,6 @@ aside { position: sticky; top: 0; min-width: 0; }
   .toolbar button { min-height: 2.65rem; }
 }
 @container studio (max-width: 28rem) {
-  .toolbar .caption { display: none; }
   .toolbar { gap: .35rem; }
   .toolbar button { min-width: 2.55rem; justify-content: center; }
 }

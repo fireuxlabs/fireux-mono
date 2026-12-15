@@ -22,19 +22,24 @@ export async function updateMenu(kitchen: DocumentReference, uid: string, id: st
     const menu = projectMenu(id, snapshot.data())
     if (!menu) throw createError({ statusCode: 404, statusMessage: 'Menu not found.' })
 
+    const publication = change.action === 'publish' || change.action === 'withdraw'
     if (change.action === 'edit') {
       const changes = identityChanges(menu, change)
       transaction.update(reference, changes)
       return { id, name: menu.name, description: menu.description, ...changes }
     }
 
-    const matches = await readDefaultItems(kitchen, id, transaction)
+    const matches = change.action === 'withdraw' ? undefined : await readDefaultItems(kitchen, id, transaction)
     if (matches) menu.items = effectivePlacements(menu.items, matches)
 
+    if (publication) {
+      const changes = await publicationChanges(transaction, kitchenSnapshot, menu, change, signInProvider, matches)
+      transaction.update(reference, changes)
+      return { id, ...changes }
+    }
+
     let changes
-    if (change.action === 'publish' || change.action === 'withdraw') {
-      changes = await publicationChanges(transaction, kitchenSnapshot, menu, change, signInProvider, matches)
-    } else if (typeof change.action === 'string' && ['createSection', 'renameSection', 'moveSection', 'removeSection'].includes(change.action)) {
+    if (typeof change.action === 'string' && ['createSection', 'renameSection', 'moveSection', 'removeSection'].includes(change.action)) {
       changes = sectionChanges(snapshot, change)
     } else {
       changes = await placementChanges(transaction, kitchenSnapshot, menu, snapshot, change)

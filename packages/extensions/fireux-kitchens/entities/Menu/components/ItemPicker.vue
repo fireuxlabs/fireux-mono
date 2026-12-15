@@ -1,6 +1,6 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/ItemPicker.vue -->
 <template>
-  <UButton v-if="!catalogue.size" to="/workspace/items" label="Create your first Item" />
+  <UButton v-if="!catalogue.size" :disabled="busy" to="/workspace/items" label="Create your first Item" />
   <UFormField v-else label="Item">
     <USelectMenu
       v-model="selectedId"
@@ -34,7 +34,7 @@ const choices = computed(() => {
 })
 
 async function addItem() {
-  if (selectedId.value && await props.save({ action: 'add', itemId: selectedId.value })) {
+  if (!props.busy && selectedId.value && await props.save({ action: 'add', itemId: selectedId.value })) {
     selectedId.value = undefined
     emit('added')
   }

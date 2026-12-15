@@ -22,11 +22,12 @@
 
 <script setup lang="ts">
 import { formatPrice } from 'fireux-core/format-price'
-import { menuTheme } from '../shared/theme'
+import { menuTheme, fonts, type MenuTheme } from '../shared/theme'
 
 const props = defineProps<{
   menuId: string
   menu: {
+    theme?: MenuTheme
     kitchen: string
     name: string
     description: string
@@ -34,7 +35,7 @@ const props = defineProps<{
     items: { heading?: string; name: string; description: string; price?: number }[]
   }
 }>()
-const theme = computed(() => menuTheme(props.menuId))
+const theme = computed(() => menuTheme(props.menuId, props.menu.theme))
 </script>
 
 <style scoped>
@@ -43,7 +44,7 @@ const theme = computed(() => menuTheme(props.menuId))
   min-height: 100%;
   background: v-bind('theme.background');
   color: v-bind('theme.foreground');
-  font-family: v-bind('theme.bodyFont');
+  font-family: v-bind('fonts[theme.bodyFont]');
   overflow-wrap: anywhere;
 }
 .edition {
@@ -59,7 +60,7 @@ header p {
   font-weight: 600;
 }
 h1, h2 {
-  font-family: v-bind('theme.headingFont');
+  font-family: v-bind('fonts[theme.headingFont]');
   line-height: 1.08;
   text-wrap: balance;
   font-weight: 600;

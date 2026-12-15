@@ -1,34 +1,39 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Card.vue -->
 <template>
-  <ULink raw :to="to" class="menu-card" :aria-label="menu.name" :aria-describedby="factsId">
+  <article class="menu-card">
     <div class="menu-cover">
       <div :id="factsId" class="menu-facts">
         <span>{{ menu.itemCount }} {{ menu.itemCount === 1 ? 'Item' : 'Items' }}</span>
-        <span>{{ menu.published ? 'Published' : 'Draft' }}</span>
+        <slot />
       </div>
       <h3 class="menu-title">{{ menu.name }}</h3>
-      <span class="menu-open">Open Menu <UIcon name="i-lucide-arrow-up-right" aria-hidden="true" /></span>
+      <ULink
+        raw class="menu-open" :to="'/workspace/menus/' + encodeURIComponent(menu.id)"
+        :aria-label="'Open ' + menu.name" :aria-describedby="factsId"
+      >
+        Open Menu <UIcon name="i-lucide-arrow-up-right" aria-hidden="true" />
+      </ULink>
     </div>
-  </ULink>
+  </article>
 </template>
 
 <script setup lang="ts">
 import type { MenuSummary } from '../shared/menu.model'
-import { menuTheme } from '../shared/theme'
+import { fonts, menuTheme } from '../shared/theme'
 
-const props = defineProps<{ menu: MenuSummary; to: string }>()
-const theme = computed(() => menuTheme(props.menu.id))
+const props = defineProps<{ menu: MenuSummary }>()
+const theme = computed(() => menuTheme(props.menu.id, props.menu.theme))
 const factsId = useId()
 </script>
 
 <style scoped>
 .menu-card {
-  display: block;
+  position: relative;
   container-type: inline-size;
   border-radius: var(--ui-radius);
   background: v-bind('theme.background');
   color: v-bind('theme.foreground');
-  font-family: v-bind('theme.bodyFont');
+  font-family: v-bind('fonts[theme.bodyFont]');
 }
 
 .menu-cover {
@@ -52,7 +57,7 @@ const factsId = useId()
 }
 
 .menu-title {
-  font-family: v-bind('theme.headingFont');
+  font-family: v-bind('fonts[theme.headingFont]');
   font-size: 12cqi;
   line-height: 1.05;
   letter-spacing: -.045em;
@@ -70,12 +75,19 @@ const factsId = useId()
   font-size: 1.35em;
 }
 
-.menu-card:focus-visible {
+a.menu-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--ui-radius);
+}
+
+a.menu-open:focus-visible::after {
   outline: 3px solid var(--ui-text-highlighted);
   outline-offset: 3px;
 }
 
-.menu-card:is(:hover, :focus-visible) .menu-open {
+a.menu-open:is(:hover, :focus-visible) {
   text-decoration: underline;
   text-underline-offset: .2em;
 }

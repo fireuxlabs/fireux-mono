@@ -9,6 +9,18 @@ export function useKitchenMenu(kitchenId: MaybeRefOrGetter<string | undefined>) 
   const enabled = computed(() => !!uid.value && !!kitchen.value && kitchen.value !== '.' && kitchen.value !== '..')
   const path = computed(() => `/api/kitchen/${encodeURIComponent(kitchen.value ?? '')}/menus` as const)
 
+  const saving = ref(false)
+
+  async function patch(id: string, changes: MenuChanges, signal: AbortSignal) {
+    if (saving.value || !enabled.value || signal.aborted) throw new Error('Menu editing is unavailable.')
+    saving.value = true
+    try {
+      return await $firebaseFetch(`${path.value}/${encodeURIComponent(id)}` as const, { method: 'PATCH', body: changes, signal })
+    } finally {
+      saving.value = false
+    }
+  }
+
   function collection() {
     const scopeKey = computed(() => `kitchen:menu-collection:${uid.value ?? ''}:${path.value}`)
     const { data, status, error, refresh } = useFetch(path, {
@@ -20,9 +32,19 @@ export function useKitchenMenu(kitchenId: MaybeRefOrGetter<string | undefined>) 
       dedupe: 'defer',
     })
 
+    async function publish(id: string, action: 'publish' | 'withdraw', signal: AbortSignal) {
+      const scope = scopeKey.value
+      if (!data.value?.some(menu => menu.id === id)) throw new Error('Menu unavailable.')
+      const result = await patch(id, { action }, signal)
+      if (signal.aborted || scope !== scopeKey.value || !data.value) return
+      if ('public_menu_enabled' in result) {
+        data.value = data.value.map(menu => menu.id === id ? { ...menu, published: result.public_menu_enabled } : menu)
+      }
+    }
+
     return {
       data: computed(() => enabled.value && status.value === 'success' ? data.value : undefined),
-      status, error, refresh, scopeKey,
+      status, error, refresh, scopeKey, saving, publish,
     }
   }
 
@@ -42,19 +64,12 @@ export function useKitchenMenu(kitchenId: MaybeRefOrGetter<string | undefined>) 
       enabled.value && status.value === 'success' && data.value?.id === id.value ? data.value : undefined,
     )
 
-    const saving = ref(false)
-
     async function update(changes: MenuChanges, signal: AbortSignal) {
       if (!current.value || saving.value) throw new Error('Kitchen Menu editing is unavailable.')
       const scope = scopeKey.value
-      saving.value = true
-      try {
-        const menu = await $firebaseFetch(menuPath.value, { method: 'PATCH', body: changes, signal })
-        if (!signal.aborted && scope === scopeKey.value && current.value) {
-          data.value = { ...current.value, ...menu }
-        }
-      } finally {
-        saving.value = false
+      const menu = await patch(current.value.id, changes, signal)
+      if (!signal.aborted && scope === scopeKey.value && current.value) {
+        data.value = { ...current.value, ...menu }
       }
     }
 
