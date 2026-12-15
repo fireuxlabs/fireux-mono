@@ -1,4 +1,4 @@
-// packages/extensions/fireux-kitchens/entities/Menu/server/menu.model.ts
+// packages/extensions/fireux-kitchens/entities/Menu/shared/menu.model.ts
 export type MenuPlacement = {
   item_id: string
   price?: number

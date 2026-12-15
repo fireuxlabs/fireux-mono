@@ -2,7 +2,7 @@
 import type { DocumentSnapshot, QueryDocumentSnapshot, Transaction } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 import { projectKitchen } from '../../../Kitchen/server/read'
-import type { Menu } from '../menu.model'
+import type { Menu } from '../../shared/menu.model'
 import { readCustomerItems } from '../public'
 
 export async function publicationChanges(

@@ -4,7 +4,7 @@ import { isCurrency } from 'fireux-core/currency'
 import { isItemPrice } from 'fireux-core/item'
 import { createError } from 'h3'
 import { isDefaultMenu } from '../../shared/defaults'
-import type { Menu } from '../menu.model'
+import type { Menu } from '../../shared/menu.model'
 
 export async function placementChanges(
   transaction: Transaction,

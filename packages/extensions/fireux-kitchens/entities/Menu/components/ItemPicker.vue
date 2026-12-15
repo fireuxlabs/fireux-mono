@@ -16,7 +16,7 @@
 
 <script setup lang="ts">
 import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
-import type { MenuChanges, MenuPlacement } from '../server/menu.model'
+import type { MenuChanges, MenuPlacement } from '../shared/menu.model'
 
 const props = defineProps<{
   catalogue?: KitchenItem[]

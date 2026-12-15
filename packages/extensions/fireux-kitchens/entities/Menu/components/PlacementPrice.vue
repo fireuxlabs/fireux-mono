@@ -22,7 +22,7 @@
 
 <script setup lang="ts">
 import { isItemPrice } from 'fireux-core/item'
-import type { MenuChanges, MenuPlacement } from '../server/menu.model'
+import type { MenuChanges, MenuPlacement } from '../shared/menu.model'
 
 const props = defineProps<{
   placement: MenuPlacement

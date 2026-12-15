@@ -1,5 +1,5 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/public.ts
-import type { Menu } from './menu.model'
+import type { Menu } from '../shared/menu.model'
 import type {
   DocumentReference,
   QueryDocumentSnapshot,

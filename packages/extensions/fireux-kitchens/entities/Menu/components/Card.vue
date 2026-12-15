@@ -5,40 +5,35 @@
       <div class="menu-cover">
         <UIcon name="i-lucide-book-open" size="26" aria-hidden="true" />
         <h3 class="title menu-title">{{ name }}</h3>
-        <ULink v-if="to" :to="to" :aria-label="name" raw class="menu-card-link" />
+        <ULink :to="to" :aria-label="name" raw class="menu-card-link" />
         <UBadge
-          v-if="status"
-          :color="status === 'published' ? 'success' : 'neutral'"
-          :class="{ 'menu-badge--published': status === 'published' }"
+          :color="published ? 'success' : 'neutral'"
+          :class="{ 'menu-badge--published': published }"
           class="menu-badge"
           variant="soft"
           size="lg"
         >
-          {{ statusLabels[status] }}
+          {{ published ? 'Published' : 'Draft' }}
         </UBadge>
       </div>
     </template>
     <p v-if="description" class="description menu-description">{{ description }}</p>
     <p v-else-if="itemCount === 0" class="description">No Items on this Menu yet.</p>
-    <template v-if="itemCount !== undefined || format" #footer>
+    <template #footer>
       <div class="menu-facts">
-        <span v-if="itemCount !== undefined">{{ itemCount }} {{ itemCount === 1 ? 'Item' : 'Items' }}</span>
-        <span v-if="format">{{ formatLabels[format] }}</span>
+        <span>{{ itemCount }} {{ itemCount === 1 ? 'Item' : 'Items' }}</span>
       </div>
     </template>
   </UCard>
 </template>
 
 <script setup lang="ts">
-const statusLabels = { draft: 'Draft', published: 'Published', archived: 'Archived' }
-const formatLabels = { document: 'Document menu', interactive: 'Interactive menu' }
 defineProps<{
   name: string
-  description?: string
-  status?: keyof typeof statusLabels
-  itemCount?: number
-  format?: keyof typeof formatLabels
-  to?: string
+  description: string
+  published: boolean
+  itemCount: number
+  to: string
 }>()
 </script>
 

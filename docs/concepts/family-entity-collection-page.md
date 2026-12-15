@@ -57,9 +57,8 @@ responsibility.
 - The [Kitchen Collection route](../../packages/extensions/fireux-kitchens/server/api/kitchen/index.get.ts)
   projects authorized Kitchens for the Misebox directory via `useKitchen().collection()`.
 - [Menus](../../projects/misebox/misebox-app/app/pages/workspace/menus/index.vue)
-  currently composes the Collection in the App page using the selected Kitchen
-  and a [separate reader](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useKitchenMenuCollection.ts).
-  Review that boundary during 53I.
+  renders [KitchenMenuCollection](../../packages/extensions/fireux-kitchens/entities/Menu/components/Collection.vue).
+  The Collection uses `useKitchenMenu(kitchenId).collection()` and the live Workspace Kitchen name.
 
 ## Naming and verification
 

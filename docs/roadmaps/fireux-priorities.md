@@ -7,7 +7,13 @@ Role: current work and decisions
 
 ## Current checkpoint
 
-**53G is complete.** Kitchen is the operational Entity reference for live
+**Phase 53 architectural alignment is complete.** The next development
+phase is commercial Menu enrichment, pending approval of the first slice.
+An isolated Misebox journey verified Kitchen provisioning, Item creation and
+editing, default membership, custom placement changes, prices, reload,
+publication and withdrawal. Commercial enrichment remains separate.
+
+Kitchen is the operational Entity reference for live
 Detail acquisition and atomic provisioning. Its explicit Nuxt source
 directory produces identical client diagnostics in clean and development
 checkouts. Project remains the simpler reference for independent acquisitions.
@@ -99,13 +105,14 @@ is available.
 | 53G | Kitchen and deterministic source discovery | Complete |
 | 53G.2–3 | Shared Workspace provisioning and Entity error handling | Complete |
 | 53H | Kitchen Item reference Record | Complete |
-| 53I | Menu, including [placement terminology](../concepts/family-menu.md#native-menu-contract) | Next |
-| 53J | Final consistency and documentation verification | Pending |
-| 54 | Resume the Misebox commercial Menu journey | Pending |
+| 53I | Menu, including [placement terminology](../concepts/family-menu.md#native-menu-contract) | Complete |
+| 53J | Final consistency and documentation verification | Complete |
+| 53K | Architectural checkpoint and commercial preparation | Complete |
+| 54 | Resume the Misebox commercial Menu journey | Next |
 
 Prove each bounded pipeline through authorised reference use. Track consumer
 alignment separately. Kitchen and Project share the [provisioning lifecycle](../concepts/workspace.md#workspace-creation).
-Kitchen Item now uses independent acquisitions and resource routes. Menu alignment remains with 53I.
+Kitchen Item and Menu use independent acquisitions and resource routes.
 
 The [native development workflow](../../tools/ide/README.md) replaces the
 repository MJS tooling. Retirement removed 258 test files, including automated
@@ -114,14 +121,14 @@ these boundaries independently in affected slices. The IDE, asset and release
 checks are also retired. Keep the release gates below in force.
 
 At integration, Misebox had 20 existing client diagnostics and none on the
-server. After Item alignment Misebox passes native client and server
-TypeScript checks and the production build.
+server. At the architectural checkpoint Misebox passes native client and
+server TypeScript checks after Nuxt preparation, scoped lint and the production build.
 Standalone Workspace TypeScript passes. Wider package checks still expose
 retired Core imports and declaration portability errors. Keep the checks enabled.
 
 For 54 retain Menu sections and ordering, historical La Tap Berne Menu recovery,
-selling options and pricing, Item availability, Drinks import, customer-facing
-Menu presentation and verification of the complete operational journey.
+selling options and pricing, Item availability, Drinks adoption, customer-facing
+Menu presentation, publication and QR access.
 See [Menu](../concepts/family-menu.md) and [Order](../concepts/menu-ordering.md).
 Security and release work remains separately gated below.
 

@@ -1,46 +1,92 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Detail.vue -->
 <template>
-  <header class="menu-detail-cover">
-    <UIcon class="menu-detail-cover-icon" name="i-lucide-book-open" size="60" aria-hidden="true" />
-    <h2 class="title title--editorial">{{ name }}</h2>
-    <p v-if="description" class="description menu-detail-description">{{ description }}</p>
-  </header>
+  <UPage class="menu-detail-page">
+    <UBreadcrumb :items="breadcrumb" class="menu-detail-breadcrumb" />
+    <UAlert v-if="error || kitchenError" color="error" title="Could not load Kitchen Menu" />
+    <div v-else-if="menu && kitchenId" class="menu-detail-spread">
+      <UPageCard :title="menu.name" :description="menu.description || undefined" icon="i-lucide-book-open" variant="soft">
+        <template #footer>
+          <KitchenMenuPublishing
+            :key="scopeKey"
+            :menu="menu"
+            :catalogue="catalogue"
+            :busy="saving"
+            :update="update"
+          />
+        </template>
+      </UPageCard>
+      <div class="menu-detail-index">
+        <UCollapsible>
+          <UButton label="Edit Menu details" variant="outline" icon="i-lucide-pencil" />
+          <template #content>
+            <KitchenMenuForm :key="`identity-${scopeKey}`" :menu="menu" :busy="saving" label="Save Menu" :submit="saveIdentity" />
+          </template>
+        </UCollapsible>
+        <KitchenMenuItems
+          :key="`placements-${scopeKey}`"
+          :automatic="!!menu.catalogue"
+          :placements="menu.items"
+          :catalogue="catalogue"
+          :catalogue-failed="!!catalogueError"
+          :busy="saving"
+          :update="update"
+        />
+      </div>
+    </div>
+    <UProgress v-else />
+  </UPage>
 </template>
 
 <script setup lang="ts">
-import type { Menu } from '../server/menu.model'
-
-defineProps<Pick<Menu, 'name' | 'description'>>()
+const props = defineProps<{ menuId?: string }>()
+const { kitchenId, error: kitchenError } = useKitchenWorkspace()
+const { data: menu, error, scopeKey, saving, update } = useKitchenMenu(kitchenId).detail(() => props.menuId)
+const { data: choices, error: catalogueError } = useKitchenItem(() =>
+  menu.value && !menu.value.catalogue ? kitchenId.value : undefined,
+).collection()
+const catalogue = computed(() => menu.value?.catalogue ?? choices.value)
+const menus = { label: 'Menus', to: '/workspace/menus' }
+const breadcrumb = computed(() => menu.value ? [menus, { label: menu.value.name }] : [menus])
+function saveIdentity(fields: { name: string; description: string }, signal: AbortSignal) {
+  return update({ action: 'edit', ...fields }, signal)
+}
 </script>
 
 <style scoped>
-.menu-detail-cover {
+.menu-detail-page {
   container-type: inline-size;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  align-self: start;
-  aspect-ratio: 5 / 7;
-  padding: clamp(1.75rem, 4vw, 2.5rem);
-  padding-block-start: clamp(2.375rem, 5.3vw, 4rem);
-  border-radius: calc(var(--ui-radius) * 2.5);
-  background: color-mix(in oklab, var(--ui-primary) 24%, var(--ui-bg));
+  max-inline-size: 70rem;
+}
+
+.menu-detail-breadcrumb {
+  margin-block-end: 1.5rem;
+  padding-block-end: 1.5rem;
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.menu-detail-spread {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.menu-detail-index :deep(h3) {
   color: var(--ui-text-highlighted);
+  font-size: 1.75rem;
 }
 
-.menu-detail-cover-icon {
-  flex: none;
-  margin-block-end: 1.45rem;
-  color: color-mix(in oklab, var(--ui-primary) 75%, var(--ui-text));
-}
-
-.menu-detail-cover .title {
-  font-size: clamp(2.75rem, 22cqi, 4.5rem);
-}
-
-.menu-detail-description {
-  margin-block-start: 1.75rem;
+.menu-detail-index :deep(p) {
+  margin-block-start: .125rem;
   color: var(--ui-text-toned);
-  overflow-wrap: anywhere;
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+
+@container (min-width: 48rem) {
+  .menu-detail-breadcrumb { margin-block-end: 2.75rem; }
+
+  .menu-detail-spread {
+    grid-template-columns: minmax(0, 39fr) minmax(0, 58fr);
+    gap: 2.5rem;
+  }
 }
 </style>

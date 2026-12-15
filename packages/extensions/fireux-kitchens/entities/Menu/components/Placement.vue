@@ -41,7 +41,7 @@
 </template>
 
 <script setup lang="ts">
-import type { MenuChanges, MenuPlacement } from '../server/menu.model'
+import type { MenuChanges, MenuPlacement } from '../shared/menu.model'
 
 defineProps<{
   automatic: boolean

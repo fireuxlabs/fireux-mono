@@ -88,8 +88,7 @@ Keep storage projection and legacy interpretation out of route handlers.
 
 ## Resource routes
 
-The Kitchens layer implements the Item routes below. Menu routes illustrate
-the remaining [Nitro convention](fireux.md#nitro-routes) alignment.
+The Kitchens layer implements these [resource routes](fireux.md#nitro-routes).
 
 ```text
 server/api/kitchen/[id]/
@@ -144,7 +143,7 @@ signatures are at different stages of [alignment](../roadmaps/fireux-priorities.
   is another Record under `entities/Kitchen/records/`.
 - [Menu](../../packages/extensions/fireux-kitchens/entities/Menu/) stays at
   `entities/Menu/` with the `KitchenMenu` discovery prefix. Its [Collection page](../../projects/misebox/misebox-app/app/pages/workspace/menus/index.vue)
-  currently calls the [Collection composable](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useKitchenMenuCollection.ts).
+  renders the owner’s Collection. Both Menu views use [useKitchenMenu](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useKitchenMenu.ts).
   See [classification](entities.md#kitchen-owned-menu-identity).
 
 [Workspace](workspace.md) is a management environment, independent of

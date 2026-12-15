@@ -49,17 +49,16 @@ decisions for later implementation. The current contract follows below.
 
 ## Native Menu contract
 
-[Menu](../../packages/extensions/fireux-kitchens/entities/Menu/server/menu.model.ts)
+[Menu](../../packages/extensions/fireux-kitchens/entities/Menu/shared/menu.model.ts)
 lives at `kitchens/{kitchenId}/menus/{menuId}`. It stores its name, description
 and an ordered array of placements. A placement carries its Kitchen Item ID
 and optional selling price. The Item remains the source of its identity.
 Removing a placement leaves the Item intact. The same Item can appear on
 multiple Menus at different prices.
 
-**Open terminology decision for 53I.** Earlier designs called the offering a
-`MenuItem` Record. The linked native model embeds `MenuPlacement` in
-`Menu.items`. Reconcile the terms in the Menu review. No separate placement
-implementation or storage change is implied. See [Entity classification](entities.md#kitchen-owned-menu-identity).
+The native contract calls this embedded relationship `MenuPlacement`.
+Its position in `Menu.items` determines stored order. It has no separate
+document or acquisition. The MenuItem documentation illustrates this relationship. See [Entity classification](entities.md#kitchen-owned-menu-identity).
 
 Food, Drinks and Merchandise select Items by `food`, `drink` and
 `merchandise` respectively. Uncategorised Items do not qualify. The stored

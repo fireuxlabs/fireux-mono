@@ -35,7 +35,7 @@ The document ID alone determines default identity and order. The Workspace
 protects the stored name and offers no Menu deletion operation.
 Descriptions, placement order and prices remain editable. Existing Kitchens receive no backfill.
 
-[Menu](entities/Menu/server/menu.model.ts) is a Kitchen-scoped Entity.
+[Menu](entities/Menu/shared/menu.model.ts) is a Kitchen-scoped Entity.
 Its ordered placements reference existing Kitchen Items and carry an optional
 selling price in Kitchen currency. The Menu owns its name, description and
 placements. Creation and updates recheck the Kitchen reference in their

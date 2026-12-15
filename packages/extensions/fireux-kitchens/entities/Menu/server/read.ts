@@ -4,7 +4,7 @@ import { isItemPrice } from 'fireux-core/item'
 import { projectItem } from '../../Kitchen/records/Item/shared/item.model'
 import { defaultMenus, menuOrder } from '../shared/defaults'
 import { createError } from 'h3'
-import type { Menu, MenuPlacement } from './menu.model'
+import type { Menu, MenuPlacement } from '../shared/menu.model'
 
 export function projectMenu(id: string, fields: Record<string, unknown> | undefined): (Menu & { id: string }) | null {
   if (!fields || typeof fields.name !== 'string' || !fields.name.trim() ||
