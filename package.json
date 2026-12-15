@@ -25,6 +25,7 @@
     "typecheck:apps": "pnpm -r --filter './projects/*/*' exec nuxi typecheck",
     "typecheck:packages": "pnpm -r --no-bail --filter './packages/*/*' exec tsc --noEmit",
     "typecheck": "pnpm typecheck:packages && pnpm typecheck:apps",
+    "test:misebox": "firebase emulators:exec --config firebase.test.json --only auth,firestore --project demo-fireux-misebox 'node --test tests/misebox.test.js'",
     "lint": "eslint .",
     "format": "prettier --write .",
     "dev:buenohost": "pnpm --dir projects/buenohost/buenohost-app dev",

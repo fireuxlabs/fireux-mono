@@ -32,3 +32,36 @@ documents isolated local checks.
 The former test runner, asset checks and release preflight are retired.
 A local build does not establish release readiness. Follow the
 [release gates](../../docs/roadmaps/fireux-priorities.md#release-and-verification-gates).
+
+## Native verification ownership
+
+Run the consuming App's full Nuxt typecheck for its generated imports,
+Vue components, Nitro handlers, shared types and configuration. Run builds
+separately. Platform covers Project, Misebox covers Kitchen, Item and Menu,
+and both consume Core and Workspace. Blank exercises Core alone. Holzworm
+and Michel consume the Products layer. The Bären native preview has its
+own App root and requires a separate check.
+
+Keep both recursive package commands mandatory. They run all selected
+packages and return failure if any fail. A package using the root TypeScript
+declarations alone cannot certify its entire source. Ignite exports compiled
+JavaScript and needs its own build. Review historical module consumers
+before changing their build or declaration requirements.
+
+## Misebox emulator regression
+
+From the root, build the current source and run the [Node test](../../tests/misebox.test.js)
+with the Firebase CLI and a supported Java runtime on PATH.
+
+```sh
+pnpm --dir projects/misebox/misebox-app build
+pnpm test:misebox
+```
+
+The [emulator configuration](../../firebase.test.json) uses loopback ports
+28191–28196. The test starts its own Nitro process, uses Auth and the named
+`misebox` database in `demo-fireux-misebox`, and checks the local Rules
+candidate. The CLI discards the synthetic accounts and documents on exit.
+The test exercises SDK account changes, trusted API operations and direct
+Firestore access. Browser reactivity, hosted policy and release approval
+remain separate checks.

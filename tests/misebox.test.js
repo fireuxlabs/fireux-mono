@@ -1,0 +1,173 @@
+// tests/misebox.test.js
+import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
+import { once } from 'node:events'
+import { test } from 'node:test'
+import { initializeApp, deleteApp } from 'firebase/app'
+import { connectAuthEmulator, createUserWithEmailAndPassword, getAuth, signInAnonymously, signOut } from 'firebase/auth'
+import { initializeApp as adminApp, deleteApp as deleteAdmin } from 'firebase-admin/app'
+import { getFirestore } from 'firebase-admin/firestore'
+
+test('Misebox commercial workflow', { timeout: 60000 }, async t => {
+  const projectId = 'demo-fireux-misebox'
+  const databaseId = 'misebox'
+  const { GCLOUD_PROJECT, FIRESTORE_EMULATOR_HOST, FIREBASE_AUTH_EMULATOR_HOST } = process.env
+  assert.equal(GCLOUD_PROJECT, projectId)
+  assert.equal(FIRESTORE_EMULATOR_HOST, '127.0.0.1:28192')
+  assert.equal(FIREBASE_AUTH_EMULATOR_HOST, '127.0.0.1:28191')
+
+  // Never discover credentials through a cloud metadata endpoint during local tests.
+  process.env.METADATA_SERVER_DETECTION = 'none'
+  const server = spawn(process.execPath, ['projects/misebox/misebox-app/.output/server/index.mjs'], {
+    env: {
+      GCLOUD_PROJECT, FIRESTORE_EMULATOR_HOST, FIREBASE_AUTH_EMULATOR_HOST,
+      METADATA_SERVER_DETECTION: 'none',
+      NITRO_HOST: '127.0.0.1', NITRO_PORT: '28193',
+      NUXT_FIREBASE_PROJECT_ID: projectId, NUXT_FIREBASE_DATABASE_ID: databaseId,
+    },
+    stdio: ['ignore', 'pipe', 'inherit'],
+  })
+  t.after(() => server.kill())
+  const [startup] = await once(server.stdout, 'data', { signal: AbortSignal.timeout(10000) })
+  assert.match(String(startup), /Listening on http:\/\/127\.0\.0\.1:28193/)
+
+  const admin = adminApp({ projectId })
+  const db = getFirestore(admin, databaseId)
+  t.after(async () => {
+    await db.terminate()
+    await deleteAdmin(admin)
+  })
+  await db.doc('apps/misebox-app').set({ status: 'active', role: 'global', ecosystem_id: 'misebox' })
+
+  const client = initializeApp({ projectId, apiKey: 'demo-key' })
+  t.after(() => deleteApp(client))
+  const auth = getAuth(client)
+  connectAuthEmulator(auth, 'http://' + FIREBASE_AUTH_EMULATOR_HOST, { disableWarnings: true })
+
+  async function api(path, method = 'GET', body, status = 200) {
+    const headers = { 'Content-Type': 'application/json' }
+    if (auth.currentUser) headers.Authorization = 'Bearer ' + await auth.currentUser.getIdToken()
+    const response = await fetch('http://127.0.0.1:28193/api/' + path, {
+      method, headers, body: JSON.stringify(body), redirect: 'error',
+    })
+    assert.equal(response.status, status, method + ' ' + path + ' returned ' + response.status)
+    return response.json()
+  }
+
+  const provision = () => api('kitchen/workspace/provision', 'POST')
+  await api('app-user', 'GET', undefined, 401)
+  const guestUser = (await signInAnonymously(auth)).user
+  const guest = guestUser.uid
+  const guestToken = await guestUser.getIdToken()
+  await api('kitchen/workspace/provision', 'POST', undefined, 403)
+  await api('app-user', 'POST')
+  await provision()
+  await api('kitchen/' + guest + '/menus/food', 'PATCH', { action: 'publish' }, 403)
+  await signOut(auth)
+  await api('app-user', 'GET', undefined, 401)
+
+  const { user } = await createUserWithEmailAndPassword(auth, crypto.randomUUID() + '@example.test', crypto.randomUUID())
+  const uid = user.uid
+  assert.notEqual(uid, guest)
+  const kitchen = 'kitchen/' + uid
+  const menu = kitchen + '/menus/food'
+  const publicMenu = 'public-menu/' + uid + '/food'
+  const membership = db.doc('apps/misebox-app/users/' + uid)
+  const member = await api('app-user', 'POST')
+  assert.equal(member.uid, uid)
+  assert.deepEqual(member.myWorkspaces, [])
+  await api('kitchen/' + guest, 'GET', undefined, 404)
+  await api('kitchen/' + guest + '/items', 'POST', { name: 'Other', category: 'food' }, 404)
+
+  const results = await Promise.all([provision(), provision()])
+  assert.deepEqual(results.map(r => r.created).sort(), [false, true])
+  const refs = [{ type: 'kitchen', id: uid }]
+  assert.deepEqual((await api('app-user')).myWorkspaces, refs)
+  assert.deepEqual((await api(kitchen + '/menus')).map(m => m.id).sort(), ['drinks', 'food', 'merchandise'])
+  await membership.update({ myWorkspaces: [...refs, { type: 'project', id: 'existing' }] })
+  assert.equal((await provision()).created, false)
+  assert.deepEqual((await api('app-user', 'POST')).myWorkspaces, [...refs, { type: 'project', id: 'existing' }])
+
+  await api(menu, 'PATCH', { action: 'publish' }, 409)
+  await api(kitchen + '/items', 'POST', { name: 'Invalid', category: 'food', price: 3 }, 400)
+  const [item, second] = await Promise.all([
+    api(kitchen + '/items', 'POST', { name: 'Soup', category: 'food' }, 201),
+    api(kitchen + '/items', 'POST', { name: 'Mug', category: 'merchandise' }, 201),
+  ])
+  assert.notEqual(item.id, second.id)
+  assert.deepEqual((await api(kitchen + '/menus/merchandise')).items, [{ item_id: second.id }])
+  const itemPath = kitchen + '/items/' + item.id
+  const price = { action: 'price', itemId: item.id, price: 12.5 }
+  await api(menu, 'PATCH', price, 409)
+  await api(kitchen, 'PATCH', { currency: 'CHF' })
+  await api(menu, 'PATCH', price)
+  await api(menu, 'PATCH', { ...price, price: -1 }, 400)
+  await api(menu, 'PATCH', { action: 'remove', itemId: item.id }, 409)
+  await api(itemPath, 'PATCH', { description: 'Seasonal' })
+  assert.deepEqual((await api(menu)).items, [{ item_id: item.id, price: 12.5 }])
+  assert.deepEqual((await api(kitchen + '/menus/drinks')).items, [])
+
+  const editMenu = body => api(menu, 'PATCH', body)
+  const { sections: [starter] } = await editMenu({ action: 'createSection', name: 'Starters' })
+  const { sections: [, main] } = await editMenu({ action: 'createSection', name: 'Main' })
+  const reordered = await editMenu({ action: 'moveSection', sectionId: main.id, direction: 'up' })
+  assert.deepEqual(reordered.sections, [main, starter])
+  await editMenu({ action: 'assign', itemId: item.id, sectionId: starter.id })
+  const bread = await api(kitchen + '/items', 'POST', { name: 'Bread', category: 'food' }, 201)
+  await editMenu({ action: 'assign', itemId: bread.id, sectionId: starter.id })
+  await editMenu({ action: 'move', itemId: bread.id, direction: 'up' })
+  const stored = db.doc('kitchens/' + uid + '/menus/food')
+  const rows = (await stored.get()).get('items')
+  assert.deepEqual(rows.map(row => row.item_id), [bread.id, item.id])
+  // A category change hides the placement without discarding stored details.
+  await stored.update({ items: [rows[0], { ...rows[1], note: 'private' }] })
+  await api(itemPath, 'PATCH', { category: 'drink' })
+  assert.deepEqual((await api(menu)).items.map(row => row.item_id), [bread.id])
+  await editMenu({ action: 'removeSection', sectionId: starter.id })
+  assert.deepEqual((await stored.get()).get('items'), [
+    { item_id: bread.id }, { item_id: item.id, price: 12.5, note: 'private' },
+  ])
+  await api(menu, 'PATCH', { action: 'assign', itemId: item.id, sectionId: starter.id }, 404)
+  await api(itemPath, 'PATCH', { category: 'food' })
+  await api(menu, 'PATCH', { action: 'assign', itemId: item.id, sectionId: starter.id }, 409)
+  await editMenu({ action: 'assign', itemId: item.id, sectionId: main.id })
+  const placements = [{ item_id: bread.id }, { item_id: item.id, price: 12.5, section_id: main.id }]
+  assert.deepEqual((await api(menu)).items, placements)
+
+  await membership.update({ myWorkspaces: [] })
+  await api(itemPath, 'PATCH', { name: 'Denied' }, 404)
+  await api(menu, 'PATCH', { action: 'publish' }, 404)
+  await api(menu, 'PATCH', { action: 'removeSection', sectionId: main.id }, 404)
+  await membership.update({ myWorkspaces: refs })
+  assert.equal((await api(itemPath)).name, 'Soup')
+  const token = await user.getIdToken()
+  // Public access must work without sending an account token.
+  const anonymousGet = async status => {
+    const response = await fetch('http://127.0.0.1:28193/api/' + publicMenu)
+    assert.equal(response.status, status)
+    assert.match(response.headers.get('cache-control'), status === 200 ? /no-store/ : /no-cache|no-store/)
+    return response.json()
+  }
+  await anonymousGet(404)
+  await api(menu, 'PATCH', { action: 'publish' })
+  const published = await anonymousGet(200)
+  assert.equal(published.currency, 'CHF')
+  assert.deepEqual(published.items, [
+    { name: 'Soup', description: 'Seasonal', price: 12.5, heading: 'Main' },
+    { name: 'Bread', description: '' },
+  ])
+  assert.deepEqual(Object.keys(published).sort(), ['currency', 'description', 'items', 'kitchen', 'name'])
+
+  const document = 'http://' + FIRESTORE_EMULATOR_HOST + '/v1/projects/' + projectId +
+    '/databases/' + databaseId + '/documents/kitchens/' + uid + '/menus/food'
+  const headers = { Authorization: 'Bearer ' + token }
+  assert.equal((await fetch(document, { headers })).status, 200)
+  assert.equal((await fetch(document)).status, 403)
+  assert.equal((await fetch(document, { headers: { Authorization: 'Bearer ' + guestToken } })).status, 403)
+  assert.equal((await fetch(document, { method: 'DELETE', headers })).status, 403)
+  await api(menu, 'PATCH', { action: 'withdraw' })
+  await anonymousGet(404)
+  assert.deepEqual((await api(menu)).items, placements)
+  await signOut(auth)
+  await api(itemPath, 'GET', undefined, 401)
+})
