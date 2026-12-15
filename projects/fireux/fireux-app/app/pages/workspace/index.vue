@@ -1,13 +1,13 @@
 <!-- projects/fireux/fireux-app/app/pages/workspace/index.vue -->
 <template>
-  <UProgress v-if="!mounted || !ready || (uid && !membership && !error)" />
+  <UProgress v-if="!mounted || !ready" />
   <UEmpty v-else-if="!uid" title="Open your Project">
     <template #actions>
       <UButton to="/account" label="Sign in" />
       <UButton label="Try a guest Project" variant="outline" :loading="busy" @click="startGuest" />
     </template>
   </UEmpty>
-  <UAlert v-else-if="error || provisioningError" color="error" title="Could not load your Workspaces." />
+  <UAlert v-else-if="error" color="error" title="Could not load your Project." />
   <UProgress v-else-if="!membership?.myWorkspaces.length" />
   <UEmpty v-else-if="!projectId" title="No Project selected" />
   <ProjectDetail v-else :project-detail="projectDetail" />
@@ -15,8 +15,7 @@
 </template>
 
 <script setup lang="ts">
-const { auth: { ready, uid, signInAnonymously }, appUserDetail, projectId, projectDetail, provisioningError } = useProjectWorkspace()
-const { data: membership, error } = appUserDetail
+const { auth: { ready, uid, signInAnonymously }, appUserDetail: { data: membership }, projectId, projectDetail, error } = useProjectWorkspace()
 const mounted = ref(false)
 onMounted(() => { mounted.value = true })
 const busy = ref(false)

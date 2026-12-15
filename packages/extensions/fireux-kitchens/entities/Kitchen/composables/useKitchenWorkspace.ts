@@ -41,24 +41,7 @@ export function provideKitchenWorkspace(workspace: ReturnType<typeof provideWork
 
   const kitchen = useKitchen()
   const kitchenDetail = kitchen.detail(kitchenId)
-  const provisioningError = shallowRef<unknown>()
-  const { appUserDetail } = workspace
-
-  if (import.meta.client) {
-    watch(appUserDetail.data, async (member, _, onCleanup) => {
-      provisioningError.value = undefined
-      if (!member || member.myWorkspaces.length) return
-
-      const request = new AbortController()
-      onCleanup(() => request.abort())
-      try {
-        await kitchen.provision(request.signal)
-        if (!request.signal.aborted) await appUserDetail.refresh()
-      } catch (cause) {
-        if (!request.signal.aborted) provisioningError.value = cause
-      }
-    }, { immediate: true })
-  }
+  const provisioningError = useWorkspaceProvisioning(workspace, kitchen.provision)
 
   const context = {
     ...workspace,
@@ -66,7 +49,7 @@ export function provideKitchenWorkspace(workspace: ReturnType<typeof provideWork
     kitchenId,
     navigation,
     settings,
-    error: computed(() => provisioningError.value ?? appUserDetail.error.value ?? kitchenDetail.error.value),
+    error: computed(() => provisioningError.value ?? workspace.appUserDetail.error.value ?? kitchenDetail.error.value),
   }
   provide(kitchenWorkspaceKey, context)
   return context

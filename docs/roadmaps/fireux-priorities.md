@@ -97,15 +97,14 @@ is available.
 | 53E.4 | Repository MJS retirement and native development commands | Complete |
 | 53F | Project | Complete |
 | 53G | Kitchen and deterministic source discovery | Complete |
-| 53G.2 | Shared Workspace provisioning lifecycle | Next |
-| 53H | Item | Pending |
+| 53G.2–3 | Shared Workspace provisioning and Entity error handling | Complete |
+| 53H | Item | Next |
 | 53I | Menu, including [placement terminology](../concepts/family-menu.md#native-menu-contract) | Pending |
 | 53J | Final consistency and documentation verification | Pending |
 | 54 | Resume the Misebox commercial Menu journey | Pending |
 
 Prove each bounded pipeline through authorised reference use. Track consumer
-alignment separately. Kitchen and Project implement the same [provisioning lifecycle](../concepts/workspace.md#workspace-creation).
-Sharing empty-membership detection, cancellation and AppUser refresh awaits review.
+alignment separately. Kitchen and Project share the [provisioning lifecycle](../concepts/workspace.md#workspace-creation).
 Item and Menu routes and readers await owner-level alignment.
 
 The [native development workflow](../../tools/ide/README.md) replaces the

@@ -149,10 +149,17 @@ its exact `{ type, id }` reference atomically. Preserve existing references
 and unrelated membership fields. References provide discovery. The Entity
 determines whether a reference also grants access.
 
-For initial provisioning, act only on an acquired empty `myWorkspaces`.
-Recheck emptiness inside the transaction so concurrent requests and reloads
-cannot create additional Entities. Reacquire AppUser after provisioning.
+Kitchen and Project providers call [`useWorkspaceProvisioning(workspace, provision)`](../../packages/extensions/fireux-workspace/app/composables/useWorkspaceProvisioning.ts).
+It observes the existing AppUser Detail, invokes the Entity command only for
+an acquired empty `myWorkspaces`, and refreshes membership after success.
+It returns a reactive error and cancels pending commands on account change
+or disposal. The Entity rechecks emptiness inside its transaction so concurrent
+requests and reloads cannot create additional Entities.
 Explicit additional creation is separate and preserves the existing selection.
+
+Each Entity Workspace provider exposes one reactive `error` for provisioning,
+AppUser acquisition or Entity Detail failure. It preserves the original error.
+Consumers show the failure before checking for pending or empty membership.
 
 ## Kitchen and Project references
 
@@ -168,10 +175,8 @@ live. Kitchen supplies Identity & Brand, Team, Settings and its other capability
 links. Items and Menus are parallel Kitchen branches. Their Collection and
 Detail operations consume the selected Kitchen ID directly.
 
-An acquired AppUser with an empty reference array triggers initial Kitchen
-creation and an AppUser refresh on success, including on direct capability
-entry. The provider cancels pending creation on account change or disposal.
-The editor can mount independently of this lifecycle.
+Direct capability entry uses the same provisioning lifecycle independently
+of the Kitchen editor.
 
 ### FireUX Platform
 
