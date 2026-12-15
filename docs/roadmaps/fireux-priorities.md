@@ -7,8 +7,8 @@ Role: current work and decisions
 
 ## Current checkpoint
 
-**Phase 53 architectural alignment is complete.** The next development
-phase is commercial Menu enrichment, pending approval of the first slice.
+**Phase 53 architectural alignment is complete.** Commercial Menu enrichment
+continues with 54B, isolated La Tap Berne recovery before live approval.
 An isolated Misebox journey verified Kitchen provisioning, Item creation and
 editing, default membership, custom placement changes, prices, reload,
 publication and withdrawal. Commercial enrichment remains separate.
@@ -108,7 +108,9 @@ is available.
 | 53I | Menu, including [placement terminology](../concepts/family-menu.md#native-menu-contract) | Complete |
 | 53J | Final consistency and documentation verification | Complete |
 | 53K | Architectural checkpoint and commercial preparation | Complete |
-| 54 | Resume the Misebox commercial Menu journey | Next |
+| 54 | Resume the Misebox commercial Menu journey | In progress |
+| 54A | Menu sections and Workspace design | Complete |
+| 54B | La Tap Berne Menu recovery | In rehearsal |
 
 Prove each bounded pipeline through authorised reference use. Track consumer
 alignment separately. Kitchen and Project share the [provisioning lifecycle](../concepts/workspace.md#workspace-creation).

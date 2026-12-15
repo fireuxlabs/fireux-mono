@@ -3,6 +3,7 @@ import type { DocumentReference } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 import { projectKitchen, readKitchen } from '../../Kitchen/server/read'
 import { menuDetail, projectMenu, readDefaultItems, effectivePlacements } from './read'
+import { sectionChanges } from './update/section'
 import { identityChanges } from './update/identity'
 import { placementChanges } from './update/placement'
 import { publicationChanges } from './update/publication'
@@ -33,6 +34,8 @@ export async function updateMenu(kitchen: DocumentReference, uid: string, id: st
     let changes
     if (change.action === 'publish' || change.action === 'withdraw') {
       changes = await publicationChanges(transaction, kitchenSnapshot, menu, change, signInProvider, matches)
+    } else if (typeof change.action === 'string' && ['createSection', 'renameSection', 'moveSection', 'removeSection'].includes(change.action)) {
+      changes = sectionChanges(snapshot, change)
     } else {
       changes = await placementChanges(transaction, kitchenSnapshot, menu, snapshot, change)
       if (!changes) return menuDetail(menu, matches)

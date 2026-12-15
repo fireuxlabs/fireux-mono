@@ -4,22 +4,33 @@ import { isItemPrice } from 'fireux-core/item'
 import { projectItem } from '../../Kitchen/records/Item/shared/item.model'
 import { defaultMenus, menuOrder } from '../shared/defaults'
 import { createError } from 'h3'
-import type { Menu, MenuPlacement } from '../shared/menu.model'
+import type { Menu, MenuPlacement, MenuSection } from '../shared/menu.model'
 
 export function projectMenu(id: string, fields: Record<string, unknown> | undefined): (Menu & { id: string }) | null {
   if (!fields || typeof fields.name !== 'string' || !fields.name.trim() ||
     typeof fields.description !== 'string' || !Array.isArray(fields.items)) return null
+
+  const sections: MenuSection[] = []
+  const ids = new Set<string>()
+  if (fields.sections !== undefined && !Array.isArray(fields.sections)) return null
+  for (const section of fields.sections ?? []) {
+    if (!isFirestoreDocumentId(section?.id) || ids.has(section.id) ||
+      typeof section.name !== 'string' || !section.name.trim()) return null
+    ids.add(section.id)
+    sections.push({ id: section.id, name: section.name })
+  }
 
   const items: MenuPlacement[] = []
   for (const placement of fields.items) {
     if (!placement || typeof placement !== 'object' || !isFirestoreDocumentId(placement.item_id)) return null
     items.push({
       item_id: placement.item_id,
+      ...(ids.has(placement.section_id) && { section_id: placement.section_id }),
       ...(isItemPrice(placement.price) && { price: placement.price }),
     })
   }
 
-  return { id, name: fields.name, description: fields.description, items, public_menu_enabled: fields.public_menu_enabled === true }
+  return { id, name: fields.name, description: fields.description, sections, items, public_menu_enabled: fields.public_menu_enabled === true }
 }
 
 export async function readDefaultItems(kitchen: DocumentReference, id: string, transaction?: Transaction) {

@@ -8,17 +8,18 @@
     />
     <p v-if="!menu.items.length">There are no Items on this Menu right now.</p>
     <UPageList v-else divide>
-      <UPageCard
-        v-for="(item, index) in menu.items"
-        :key="index"
-        variant="ghost"
-        :title="item.name"
-        :description="item.description || undefined"
-      >
-        <template v-if="item.price !== undefined" #footer>
-          <strong>{{ formatPrice(item.price, menu.currency) }}</strong>
-        </template>
-      </UPageCard>
+      <template v-for="(item, index) in menu.items" :key="index">
+        <USeparator v-if="item.heading"><h2><strong>{{ item.heading }}</strong></h2></USeparator>
+        <UPageCard
+          variant="ghost"
+          :title="item.name"
+          :description="item.description || undefined"
+        >
+          <template v-if="item.price !== undefined" #footer>
+            <strong>{{ formatPrice(item.price, menu.currency) }}</strong>
+          </template>
+        </UPageCard>
+      </template>
     </UPageList>
   </UContainer>
 </template>
@@ -32,7 +33,7 @@ defineProps<{
     name: string
     description: string
     currency?: string
-    items: { name: string; description: string; price?: number }[]
+    items: { heading?: string; name: string; description: string; price?: number }[]
   }
 }>()
 </script>

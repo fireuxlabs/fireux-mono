@@ -4,17 +4,25 @@
     <UBreadcrumb :items="breadcrumb" class="menu-detail-breadcrumb" />
     <UAlert v-if="error || kitchenError" color="error" title="Could not load Kitchen Menu" />
     <div v-else-if="menu && kitchenId" class="menu-detail-spread">
-      <UPageCard :title="menu.name" :description="menu.description || undefined" icon="i-lucide-book-open" variant="soft">
-        <template #footer>
-          <KitchenMenuPublishing
-            :key="scopeKey"
-            :menu="menu"
-            :catalogue="catalogue"
-            :busy="saving"
-            :update="update"
-          />
-        </template>
-      </UPageCard>
+      <aside>
+        <UPageCard :title="menu.name" :description="menu.description || undefined" icon="i-lucide-book-open" variant="soft">
+          <template #footer>
+            <KitchenMenuPublishing
+              :key="scopeKey"
+              :menu="menu"
+              :catalogue="catalogue"
+              :busy="saving"
+              :update="update"
+            />
+          </template>
+        </UPageCard>
+        <UNavigationMenu
+          v-if="menu.sections?.length"
+          aria-label="Menu contents"
+          orientation="vertical"
+          :items="contents"
+        />
+      </aside>
       <div class="menu-detail-index">
         <UCollapsible>
           <UButton label="Edit Menu details" variant="outline" icon="i-lucide-pencil" />
@@ -26,6 +34,7 @@
           :key="`placements-${scopeKey}`"
           :automatic="!!menu.catalogue"
           :placements="menu.items"
+          :sections="menu.sections"
           :catalogue="catalogue"
           :catalogue-failed="!!catalogueError"
           :busy="saving"
@@ -46,6 +55,10 @@ const { data: choices, error: catalogueError } = useKitchenItem(() =>
 ).collection()
 const catalogue = computed(() => menu.value?.catalogue ?? choices.value)
 const menus = { label: 'Menus', to: '/workspace/menus' }
+const contents = computed(() => [
+  ...(menu.value?.sections ?? []).map(section => ({ label: section.name, to: '#section-' + section.id })),
+  { label: 'Unassigned', to: '#section-unassigned' },
+])
 const breadcrumb = computed(() => menu.value ? [menus, { label: menu.value.name }] : [menus])
 function saveIdentity(fields: { name: string; description: string }, signal: AbortSignal) {
   return update({ action: 'edit', ...fields }, signal)

@@ -1,4 +1,5 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/public.ts
+import { customerRows } from '../shared/sections'
 import type { Menu } from '../shared/menu.model'
 import type {
   DocumentReference,
@@ -46,7 +47,7 @@ export async function readPublicMenu(
         currency: venue.currency,
         name: menu.name,
         description: menu.description,
-        items,
+        items: customerRows(menu, items),
       }
     },
     { readOnly: true }

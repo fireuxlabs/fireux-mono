@@ -44,15 +44,18 @@ daily maintenance and customer sharing before unrelated enrichment.
 - Future Order lines capture the selected offering and quantity. Fulfilment
   coordinates delivery of that selection.
 
-Sections, options and availability are design
+Named options and availability are design
 decisions for later implementation. The current contract follows below.
 
 ## Native Menu contract
 
 [Menu](../../packages/extensions/fireux-kitchens/entities/Menu/shared/menu.model.ts)
 lives at `kitchens/{kitchenId}/menus/{menuId}`. It stores its name, description
-and an ordered array of placements. A placement carries its Kitchen Item ID
-and optional selling price. The Item remains the source of its identity.
+and ordered placements. Optional ordered `sections` contain an ID and name each.
+A placement carries its Kitchen Item ID, optional `section_id` and optional
+selling price. Within each section the placement array determines order.
+Unassigned follows named sections. Removing a section clears its references,
+including dormant ones. Preview and public reads omit empty headings and show unassigned Items without a heading. The Item remains the source of its identity.
 Removing a placement leaves the Item intact. The same Item can appear on
 multiple Menus at different prices.
 

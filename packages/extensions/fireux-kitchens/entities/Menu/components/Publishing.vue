@@ -70,6 +70,7 @@
 
 <script setup lang="ts">
 import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
+import { customerRows } from '../shared/sections'
 import type { Menu, MenuChanges } from '../shared/menu.model'
 
 const props = defineProps<{
@@ -108,7 +109,7 @@ const preview = computed(() => {
     ...props.menu,
     kitchen: name,
     currency,
-    items,
+    items: customerRows(props.menu, items),
   }
 })
 

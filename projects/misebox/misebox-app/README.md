@@ -61,7 +61,9 @@ edits the Collection's search, category, sort and layout models.
 
 [Menu Detail](../../../packages/extensions/fireux-kitchens/entities/Menu/components/Detail.vue)
 reuses the default Menu catalogue or acquires one Item Collection for a custom
-Menu. Publishing and placement editing share it. Preview shows saved values. The picker
+Menu. Publishing and placement editing share it. Use the contents list to jump
+to a section. Assign Items using the section picker and move them within that
+group. Removing a section returns its Items to Unassigned with prices intact. Preview shows saved values. The picker
 owns the pending selection and each placement owns its price draft. Failed
 saves retain the draft for correction or retry.
 

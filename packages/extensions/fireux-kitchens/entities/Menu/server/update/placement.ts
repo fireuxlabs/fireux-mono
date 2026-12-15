@@ -41,11 +41,27 @@ export async function placementChanges(
         }
         storedItems.splice(index, 1)
         break
+      case 'assign': {
+        const { sectionId } = input
+        if (sectionId !== null && !menu.sections?.some(section => section.id === sectionId)) {
+          throw createError({ statusCode: 409, statusMessage: 'Choose an existing section.' })
+        }
+        const row = storedItems.find(row => row.item_id === itemId)
+        if (sectionId === null) {
+          if (row) delete row.section_id
+        } else if (row) row.section_id = sectionId
+        else storedItems.push({ item_id: itemId, section_id: sectionId })
+        break
+      }
       case 'move': {
         if (direction !== 'up' && direction !== 'down') {
           throw createError({ statusCode: 400, statusMessage: 'Choose a move direction.' })
         }
-        const target = index + (direction === 'up' ? -1 : 1)
+        const step = direction === 'up' ? -1 : 1
+        let target = index + step
+        while (menu.items[target] && menu.items[target]!.section_id !== menu.items[index]!.section_id) {
+          target += step
+        }
         if (target < 0 || target >= menu.items.length) return null
         // Only explicit moves pin an ordered prefix. Keep dormant rows in their slots.
         let slot = index

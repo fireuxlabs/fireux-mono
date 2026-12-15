@@ -38,7 +38,7 @@ Descriptions, placement order and prices remain editable. Existing Kitchens rece
 [Menu](entities/Menu/shared/menu.model.ts) is a Kitchen-scoped Entity.
 Its ordered placements reference existing Kitchen Items and carry an optional
 selling price in Kitchen currency. The Menu owns its name, description and
-placements. Creation and updates recheck the Kitchen reference in their
+ordered sections and placements. Creation and updates recheck the Kitchen reference in their
 transactions. Removing a placement leaves the Item intact. The
 [customer projection](entities/Menu/server/public.ts) reads only explicitly
 published Menus and resolves Items within that Kitchen.
