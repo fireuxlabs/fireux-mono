@@ -13,7 +13,7 @@
           v-for="menu in menus"
           :key="menu.id"
           :name="menu.name"
-          :description="menu.description"
+          :menu-id="menu.id"
           :item-count="menu.itemCount"
           :published="menu.published"
           :to="`/workspace/menus/${encodeURIComponent(menu.id)}`"
@@ -53,7 +53,15 @@ const countLabel = computed(() => {
 
 .menu-collection-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
-  gap: 1.375rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.875rem, 2cqi, 1.5rem);
+}
+
+@container (max-width: 43rem) {
+  .menu-collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container (max-width: 20rem) {
+  .menu-collection-grid { grid-template-columns: 1fr; }
 }
 </style>

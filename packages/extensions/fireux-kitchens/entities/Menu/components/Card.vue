@@ -1,119 +1,97 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Card.vue -->
 <template>
-  <UCard as="article" class="menu-card">
-    <template #header>
-      <div class="menu-cover">
-        <UIcon name="i-lucide-book-open" size="26" aria-hidden="true" />
-        <h3 class="title menu-title">{{ name }}</h3>
-        <ULink :to="to" :aria-label="name" raw class="menu-card-link" />
-        <UBadge
-          :color="published ? 'success' : 'neutral'"
-          :class="{ 'menu-badge--published': published }"
-          class="menu-badge"
-          variant="soft"
-          size="lg"
-        >
-          {{ published ? 'Published' : 'Draft' }}
-        </UBadge>
-      </div>
-    </template>
-    <p v-if="description" class="description menu-description">{{ description }}</p>
-    <p v-else-if="itemCount === 0" class="description">No Items on this Menu yet.</p>
-    <template #footer>
-      <div class="menu-facts">
+  <ULink raw :to="to" class="menu-card" :data-menu="menuId" :aria-label="name" :aria-describedby="factsId">
+    <div class="menu-cover">
+      <div :id="factsId" class="menu-facts">
         <span>{{ itemCount }} {{ itemCount === 1 ? 'Item' : 'Items' }}</span>
+        <span>{{ published ? 'Published' : 'Draft' }}</span>
       </div>
-    </template>
-  </UCard>
+      <h3 class="menu-title">{{ name }}</h3>
+      <span class="menu-open">Open Menu <UIcon name="i-lucide-arrow-up-right" aria-hidden="true" /></span>
+    </div>
+  </ULink>
 </template>
 
 <script setup lang="ts">
 defineProps<{
+  menuId: string
   name: string
-  description: string
   published: boolean
   itemCount: number
   to: string
 }>()
+const factsId = useId()
 </script>
 
 <style scoped>
 .menu-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  aspect-ratio: 14 / 13;
-  padding: 3px;
+  display: block;
+  container-type: inline-size;
+  border-radius: var(--ui-radius);
+  background: var(--ui-bg-elevated);
+  color: var(--ui-text-highlighted);
 }
 
-.menu-card-link {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
+.menu-card[data-menu="food"] {
+  background: #962f21;
+  color: #ffebc8;
 }
 
-.menu-card-link:focus-visible {
-  outline: 2px solid var(--ui-primary);
-  outline-offset: 2px;
+.menu-card[data-menu="drinks"] {
+  background: #163d4a;
+  color: #bde0d9;
 }
 
-.menu-card:has(.menu-card-link:hover) .menu-title {
-  text-decoration: underline;
-}
-
-.menu-card > :deep([data-slot="header"]) {
-  padding: 0;
-  border: 0;
-}
-
-.menu-card > :deep([data-slot="body"]) {
-  flex: 1;
-  padding: 1rem;
-}
-
-.menu-card > :deep([data-slot="footer"]) {
-  margin-inline: 1rem;
-  padding: .875rem 0;
+.menu-card[data-menu="merchandise"] {
+  background: #efcd78;
+  color: #4e301c;
 }
 
 .menu-cover {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 4 / 5;
+  min-block-size: 100%;
+  padding: 9% 8%;
+  gap: 1rem;
+  font-size: clamp(.8rem, 4.4cqi, 1rem);
+  font-weight: 500;
+}
+
+.menu-facts, .menu-open {
+  display: flex;
   align-items: center;
-  gap: .75rem;
-  padding: 1.125rem 1rem;
-  border-radius: var(--ui-radius);
-  background: color-mix(in oklab, var(--ui-primary) 14%, var(--ui-bg));
-  color: var(--ui-primary);
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem;
 }
 
 .menu-title {
-  flex: 1 1 8ch;
-  min-inline-size: 0;
-  color: var(--ui-text-highlighted);
-  font-size: 1.625rem;
-}
-
-.menu-badge {
-  border-radius: 999px;
+  font-size: 12cqi;
+  line-height: 1.05;
+  letter-spacing: -.045em;
   font-weight: 600;
-}
-
-.menu-badge--published {
-  color: light-dark(var(--ui-color-success-800), var(--ui-color-success-300));
-}
-
-.menu-description {
-  color: var(--ui-text-toned);
-  font-size: .9375rem;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
-.menu-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem 1rem;
-  color: var(--ui-text-toned);
-  font-size: .875rem;
+.menu-open {
+  border-block-start: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  padding-block-start: 6%;
+}
+
+.menu-open > span {
+  font-size: 1.35em;
+}
+
+.menu-card:focus-visible {
+  outline: 3px solid var(--ui-text-highlighted);
+  outline-offset: 3px;
+}
+
+.menu-card:is(:hover, :focus-visible) .menu-open {
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 </style>
