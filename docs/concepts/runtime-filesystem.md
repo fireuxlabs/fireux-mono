@@ -63,14 +63,17 @@ in `shared/` (for example `item.model.ts`). Keep one declaration per shape.
 Do not move models for symmetry. Firestore paths supply document IDs.
 
 Only flat `name` and `description` fields are required on a Workspace Entity.
-Relationships and domain-specific properties are optional. Use the shared
-identity vocabulary where the Entity has that property: `short_name`, `slug`,
-`logo_image`, `image_url`, `tagline` and `context`. Use `owner_id`,
-`manager_id` and `operator_ids` for the respective roles, and explicit
-`<entity>_id` and `<entity>_ids` fields for relationships. Use `active` and
-`visible` where relevant and native Firestore timestamps in `created_at` and
-`updated_at`. Preserve audit authorship and domain lifecycle distinctions
-when migrating stored fields.
+Relationships and domain-specific properties are optional. Follow the
+[repository naming convention](fireux.md#naming) for new fields. Where
+applicable, use `shortName`, `slug`, `logoImage`, `imageUrl`, `tagline` and
+`context`. Use `ownerId`, `managerId` and `operatorIds` for roles. Name
+relationships after the referenced subject, with `Id` for one reference
+and `Ids` for many, such as `itemId` and `itemIds`. Use `active` and `visible`
+where relevant and native Firestore timestamps for `createdAt` and `updatedAt`.
+
+Existing models can still use fields such as `owner_id` and `created_at`.
+Follow the deployed contract until its migration. Preserve audit authorship
+and domain lifecycle distinctions when migrating stored fields.
 
 [AppUser](../../packages/core/fireux-core/entities/AppUser/server/app-user.model.ts),
 [Project](../../packages/extensions/fireux-projects/entities/Project/server/project.model.ts),
