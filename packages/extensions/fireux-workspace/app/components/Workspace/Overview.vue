@@ -21,6 +21,6 @@
 </template>
 
 <script setup lang="ts">
-const { appUser } = useWorkspace()
-const { data: membership, status, error } = appUser.detail
+const { appUserDetail } = useWorkspace()
+const { data: membership, status, error } = appUserDetail
 </script>

@@ -9,7 +9,7 @@ const navigation = [
 
 export function provideProjectWorkspace(workspace: ReturnType<typeof provideWorkspace>) {
   const projectId = computed(() => {
-    const membership = workspace.appUser.detail.data.value
+    const membership = workspace.appUserDetail.data.value
     return membership?.myWorkspaces.find(reference => reference.type === 'project')?.id
   })
 

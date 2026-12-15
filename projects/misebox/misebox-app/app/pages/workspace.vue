@@ -13,8 +13,8 @@
 
 <script setup lang="ts">
 definePageMeta({ layout: 'workspace' })
-const { auth, appUser, kitchenId, error } = useKitchenWorkspace()
-const membership = appUser.detail.data
+const { auth, appUserDetail, kitchenId, error } = useKitchenWorkspace()
+const membership = appUserDetail.data
 const route = useRoute()
 const mounted = ref(false)
 onMounted(() => { mounted.value = true })

@@ -104,9 +104,12 @@ test('AppUser acquires existing membership or creates it once for the current UI
 
   const consumer = defineComponent({
     setup() {
-      const { detail } = useAppUser()
-      consumers.push(detail)
-      return () => h('span', detail.data.value?.uid)
+      const before = requests.length
+      const appUser = useAppUser()
+      assert.equal(requests.length, before)
+      const appUserDetail = appUser.detail()
+      consumers.push(appUserDetail)
+      return () => h('span', appUserDetail.data.value?.uid)
     },
   })
   const root = defineComponent({
@@ -126,9 +129,10 @@ test('AppUser acquires existing membership or creates it once for the current UI
   t.after(() => app.unmount())
 
   const [primary, secondary] = consumers
-  const request = (index, route, uid) => {
+  const request = (index, method, uid) => {
     const entry = requests[index]
-    assert.equal(entry.path, `/api/app-user/${route}`)
+    assert.equal(entry.path, '/api/app-user')
+    assert.equal(entry.method ?? 'GET', method)
     assert.equal(entry.uid, uid)
     return entry
   }
@@ -140,13 +144,13 @@ test('AppUser acquires existing membership or creates it once for the current UI
 
   assert.equal(requests.length, 1)
   const existing = membership('account-a', [{ type: 'kitchen', id: 'existing' }])
-  request(0, 'detail', 'account-a').resolve(existing)
+  request(0, 'GET', 'account-a').resolve(existing)
   await settle()
   assert.deepEqual(secondary.data.value, existing)
   assert.equal(requests.length, 1)
 
   const staleRefresh = primary.refresh()
-  const stale = request(1, 'detail', 'account-a')
+  const stale = request(1, 'GET', 'account-a')
   account.value = 'account-b'
   await nextTick()
   assert.equal(stale.signal.aborted, true)
@@ -155,10 +159,9 @@ test('AppUser acquires existing membership or creates it once for the current UI
   assert.equal(primary.data.value, undefined)
   assert.equal(requests.length, 3)
 
-  request(2, 'detail', 'account-b').reject(missing)
+  request(2, 'GET', 'account-b').reject(missing)
   await settle()
-  const create = request(3, 'create', 'account-b')
-  assert.equal(create.method, 'POST')
+  const create = request(3, 'POST', 'account-b')
   create.resolve(membership('account-b'))
   await settle()
   assert.deepEqual(primary.data.value, membership('account-b'))
@@ -167,9 +170,9 @@ test('AppUser acquires existing membership or creates it once for the current UI
   assert.equal(requests.length, 4)
 
   const next = primary.refresh()
-  request(4, 'detail', 'account-b').reject(missing)
+  request(4, 'GET', 'account-b').reject(missing)
   await settle()
-  const pendingCreate = request(5, 'create', 'account-b')
+  const pendingCreate = request(5, 'POST', 'account-b')
   account.value = undefined
   await nextTick()
   assert.equal(pendingCreate.signal.aborted, true)
@@ -181,7 +184,7 @@ test('AppUser acquires existing membership or creates it once for the current UI
 
   account.value = 'account-c'
   await nextTick()
-  request(6, 'detail', 'account-c').reject(Object.assign(new Error('App unavailable'), { statusCode: 404 }))
+  request(6, 'GET', 'account-c').reject(Object.assign(new Error('App unavailable'), { statusCode: 404 }))
   await settle()
   assert.equal(primary.error.value?.statusCode, 404)
   assert.equal(requests.length, 7)

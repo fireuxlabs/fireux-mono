@@ -35,7 +35,7 @@ export function provideKitchenWorkspace(workspace: ReturnType<typeof provideWork
   ])
 
   const kitchenId = computed(() => {
-    const membership = workspace.appUser.detail.data.value
+    const membership = workspace.appUserDetail.data.value
     return membership?.myWorkspaces.find(reference => reference.type === 'kitchen')?.id
   })
 
@@ -53,7 +53,7 @@ export function provideKitchenWorkspace(workspace: ReturnType<typeof provideWork
   if (import.meta.client) {
     watch(workspace.auth.uid, cancelCreation, { flush: 'sync' })
     onScopeDispose(cancelCreation)
-    watch(workspace.appUser.detail.data, async (membership) => {
+    watch(workspace.appUserDetail.data, async (membership) => {
       if (!membership || membership.myWorkspaces.length || creation) return
 
       creationError.value = undefined
@@ -62,7 +62,7 @@ export function provideKitchenWorkspace(workspace: ReturnType<typeof provideWork
       try {
         await $firebaseFetch('/api/kitchen/workspace', { method: 'POST', signal: request.signal })
         if (!request.signal.aborted) {
-          await workspace.appUser.detail.refresh({ signal: request.signal })
+          await workspace.appUserDetail.refresh({ signal: request.signal })
         }
       } catch (cause) {
         if (!request.signal.aborted) creationError.value = cause
@@ -78,7 +78,7 @@ export function provideKitchenWorkspace(workspace: ReturnType<typeof provideWork
     kitchenId,
     navigation,
     settings,
-    error: computed(() => creationError.value ?? workspace.appUser.detail.error.value ?? kitchen.error.value),
+    error: computed(() => creationError.value ?? workspace.appUserDetail.error.value ?? kitchen.error.value),
   }
   provide(kitchenWorkspaceKey, context)
   return context

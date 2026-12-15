@@ -142,8 +142,9 @@ authorization and specialized terms. Currency belongs to the commercial context.
 The App ID comes from `runtimeConfig.public.fireux.appId`. AppUser verifies
 the caller and uses the [App admission check](entities/App/server/read.ts)
 to validate the configured App record's status, role and Ecosystem binding.
-The App record is read inside the membership creation transaction. Admission
-compares the configured Ecosystem ID with `ecosystem_id` on the App record.
+App admission runs on the server. The [AppUser reader](entities/AppUser/server/read.ts)
+reads the configured App and verified caller’s membership together. Creation
+uses the same read and validation inside the write transaction.
 
 [AppWordmark](app/components/App/Wordmark.vue) uses bundled artwork and the
 name declared in `app/app.config.ts`.
@@ -155,28 +156,25 @@ and identity. [Core Auth](app/composables/useAuth.ts) exposes
 `signInAnonymously()` to experiences that need a session when none exists.
 The consuming App chooses how to present sign-in.
 
-[`useAppUser()`](entities/AppUser/composables/useAppUser.ts) acquires membership
-for the verified UID and configured App. When the membership read reports that
-the membership is missing, the composable uses the existing authenticated
-creation command. The [transaction](entities/AppUser/server/create.ts) checks
+[`useAppUser()`](entities/AppUser/composables/useAppUser.ts) establishes the
+configured App and reactive Auth scope without reading membership. During
+setup, the Workspace provider calls `useAppUser().detail()` once and shares
+`data`, `status`, `error` and `refresh`. Only `APP_MEMBERSHIP_NOT_FOUND`
+triggers creation. The [transaction](entities/AppUser/server/create.ts) checks
 the App’s active deployment binding and creates one ordinary membership with
 an empty `myWorkspaces` array. Existing memberships are reused. Account and
 App IDs scope the request and its published result.
 
-`myWorkspaces` is the stored AppUser contract. It contains typed entity
-references. Workspace acquires from that array and creates a Kitchen when
-the array is empty. Domain operations enforce resource authorization
+Each `myWorkspaces` entry contains exactly `type` and `id`. The Misebox Kitchen provider requests initial Kitchen creation
+when the acquired array is empty. Domain operations enforce resource authorization
 independently. Existing User profiles and consent records remain stored.
 
 Unexpected token verification failures log the Firebase operation and SDK
 code without tokens or account data. Unexpected exceptions reach Nitro's
 native error logger.
 
-The [server handlers](server/api/) use singular kebab-case entity namespaces.
-Use `/api/{entity}/{responsibility}` for a trusted-context operation and
-`/api/{entity}/{id}/{responsibility}` where a caller can select an ID.
-`/api/app-user/detail` and `/api/app-user/create` use that caller and the
-trusted configured App. Use GET for reads and POST for creation.
-AppUser uses the verified Firebase UID, including an anonymous UID.
+The [resource handlers](server/api/app-user/) share `/api/app-user`.
+GET reads membership and POST creates it if absent. Both use the verified
+Firebase UID, including an anonymous UID, and the deployment’s App ID.
 
 [Development checkpoint](../../../docs/handoffs/2026-11-26-native-core-checkpoint.md)

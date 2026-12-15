@@ -152,17 +152,32 @@ Avoid compulsory files, empty directories, generic CRUD frameworks and factories
 
 Give each owner requiring client acquisition one principal public composable.
 Establishing scope performs no read. Invoke Collection and Detail independently
-during setup. Neither acquires the other. These are **approved target examples**
-to verify through Core and Project. Current signatures still differ.
+during setup. Neither acquires the other.
+
+Name the owner contract after its domain and append `Collection` or `Detail`
+to the acquisition. Use `.data` for the acquired records. Compose directly
+when only one acquisition is needed, as Core does for the current membership.
 
 ```ts
-const projects = useProject().collection()
-const project = useProject().detail(projectId)
-const kitchen = useKitchen().detail(kitchenId)
-const items = useKitchenItem(kitchenId).collection()
-const item = useKitchenItem(kitchenId).detail(itemId)
-const menus = useKitchenMenu(kitchenId).collection()
-const menu = useKitchenMenu(kitchenId).detail(menuId)
+const appUserDetail = useAppUser().detail()
+```
+
+**Approved target examples** for owners awaiting alignment:
+
+```ts
+const project = useProject()
+const projectCollection = project.collection()
+const projectDetail = project.detail(projectId)
+
+const kitchenDetail = useKitchen().detail(kitchenId)
+
+const item = useKitchenItem(kitchenId)
+const itemCollection = item.collection()
+const itemDetail = item.detail(itemId)
+
+const menu = useKitchenMenu(kitchenId)
+const menuCollection = menu.collection()
+const menuDetail = menu.detail(menuId)
 ```
 
 Acquire once at the nearest common consumer of each authorised scope.

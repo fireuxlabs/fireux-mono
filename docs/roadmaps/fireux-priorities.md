@@ -7,8 +7,9 @@ Role: current work and decisions
 
 ## Current checkpoint
 
-**53C is complete.** Daniel and G1 approved the consolidated
-[architectural canon](../concepts/fireux.md#native-source-conventions).
+**53D is complete.** Core implements the [principal acquisition convention](../concepts/fireux.md#client-acquisition)
+for AppUser and uses GET and POST on `/api/app-user`. Workspace presentation
+and hydration remain for 53E.
 The [working sequence](#working-sequence) separates approved
 direction from runtime alignment. The earlier Workspace MVP remains the
 verified reference for Misebox and FireUX Platform.
@@ -74,7 +75,7 @@ restored the existing account. In each captured trace, User and AppUser
 started in parallel, issued one Detail request each, and returned HTTP 200.
 The traces showed no profile or membership creation calls.
 
-Account switching remains unverified. The intermittent AppUser HTTP 500 was
+Live account switching remains unverified. The intermittent AppUser HTTP 500 was
 not reproduced and remains unresolved. Resume investigation when new evidence
 is available.
 
@@ -86,8 +87,8 @@ is available.
 | 53A | Canonical architectural proposal | Complete |
 | 53B | Independent challenge and reconciliation | Complete |
 | 53C | Architectural canon consolidation | Complete |
-| 53D | Core, Auth, App and AppUser | Next |
-| 53E | Workspace | Pending |
+| 53D | Core, Auth, App and AppUser | Complete |
+| 53E | Workspace | Next |
 | 53F | Project | Pending |
 | 53G | Kitchen | Pending |
 | 53H | Item | Pending |
@@ -97,7 +98,7 @@ is available.
 
 Prove each bounded pipeline through authorised reference use. Track consumer
 alignment separately. Verify the principal composable convention through
-Core and Project before wider adoption. Review Project creation eligibility
+Project before wider adoption. Review Project creation eligibility
 against the retired User profile lifecycle in 53F. Current responsibility-suffixed
 routes and separate Item and Menu readers await owner-level alignment.
 
@@ -130,11 +131,12 @@ acceptance before starting the next slice.
   export when aligning Swiss Alpine Guides, Yellow Velo, Kjordi and
   Richies Reinigung. Verify normal `nuxt prepare` afterward.
 
-## Outstanding AppUser reference validation
+## AppUser reference validation
 
-The Core AppUser reader projects valid `type` and `id` values from references
-with extra keys. Kitchen authorisation requires exactly two stored keys.
-This historical observation is parked. The Workspace alignment leaves both boundaries unchanged.
+Core requires exactly `type` and `id` per Workspace reference. Kitchen retains
+its independent access check. The Bären Native membership inspected during
+53D.1 lacks `myWorkspaces` and already fails the required array contract.
+Review that record separately before any data change.
 
 ## Outstanding Firebase configuration alignment
 
