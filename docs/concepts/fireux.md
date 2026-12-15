@@ -53,8 +53,9 @@ Ecosystem's established product pattern.
   product pattern.
 
 Global and Tenant Apps require Ecosystem membership. The App document owns
-this administrative relationship. It uses `ecosystemId` in application
-terminology and the single optional `ecosystem_id` field in storage.
+this administrative relationship. The [naming convention](#naming)
+uses `ecosystemId` throughout. The current App storage contract still uses
+the single optional field `ecosystem_id` pending migration.
 A Standalone App without membership omits the stored field. Ecosystem records
 own their own facts. App lists and counts derive from the App relationship.
 
@@ -147,6 +148,30 @@ Entities and Records share the same implementation vocabulary. Vary it only
 for demonstrated responsibilities or lifecycle needs. The [runtime map](runtime-filesystem.md)
 owns placement, filenames and discovery. Add only what the experience needs.
 Avoid compulsory files, empty directories, generic CRUD frameworks and factories.
+
+### Naming
+
+Use the same names across FireUX-owned TypeScript, API payloads and
+Firestore documents throughout the repository. Apply these conventions
+to new contracts and fields.
+
+- Use camelCase for properties, functions and composables, such as
+  `sectionId`, `createMenu()` and `useKitchenMenu()`. Keep the same field
+  name in storage and in code. Avoid mapping fields solely to change case.
+- Use PascalCase for types and Vue component filenames. Name a type for
+  one value and its array property in the plural, as in `items: MenuItem[]`.
+- Use plural camelCase for Firestore collection names, such as `menuItems`.
+  Embedded arrays remain embedded. Preserve document IDs.
+- Use lowercase CRUD filenames such as `update.ts` and kebab-case for
+  literal URL segments such as `/api/app-user`. Keep dynamic IDs intact.
+- Preserve external formats where required and translate at the integration
+  boundary.
+
+Existing storage names remain authoritative until the owning domain
+migrates them. Coordinate readers, writers, queries, indexes, Rules and
+tests with the [approved data migration](../ai/firestore-mutations-context.md).
+A change in meaning, such as defining what counts as published, needs its
+own review.
 
 ### Client acquisition
 
