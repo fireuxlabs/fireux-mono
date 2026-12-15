@@ -1,7 +1,6 @@
 # Menu and service glossary
 
-Updated: 2026-11-22
-Ref: eb57620fa
+Updated: 2026-12-15
 Role: Kitchen terminology
 
 Parent: [Menu family](../../../../docs/concepts/family-menu.md). Related: [Product language](../../../../docs/concepts/product-language.md).
@@ -15,17 +14,17 @@ for available customer and staff surfaces.
 | Term      | Meaning                                                                               |
 | --------- | ------------------------------------------------------------------------------------- |
 | Place     | Physical venue: name, address, branding and facilities.                               |
-| Kitchen   | Food operation at a Place; owns dishes, menus, promotions and service settings.       |
-| Item      | The Kitchen-owned record for a dish or drink. The operator catalogue is called Items. |
-| Menu      | Organises the Kitchen’s customer offer. Native Menu uses an ordered list of MenuItems.      |
+| Kitchen   | Food operation that owns its Item catalogue and supplies Menu scope.       |
+| Item      | The Kitchen-owned record for food, drink or merchandise. The operator catalogue is called Items. |
+| Menu      | Organises the Kitchen’s customer offer. Owns ordered placements and publication.      |
 | Promotion | A discount or meal deal supplying promotional prices.                                 |
 | Browse    | Explore menus without selecting how to receive food.                                  |
 | Surface   | A screen that presents existing food and service choices.                             |
 
 Use **dish** or **drink** in customer copy when it describes the food. In source
 and architecture docs, use **Item** for the Kitchen-owned record. The collection
-is `items` and the route parameter is `itemId`. A **Menu placement** has its
-own ID and stores `item_id` to reference an Item in its Kitchen. In native Misebox, the MenuItem owns its selling price and Kitchen supplies currency. See the [Menu contract](../../../../docs/concepts/family-menu.md#native-menu-contract).
+is `items` and the route parameter is `itemId`. A **Menu placement** references an
+Item by `item_id` and can carry a price. See the [native contract and terminology review](../../../../docs/concepts/family-menu.md#native-menu-contract).
 
 ## Kitchen Services
 

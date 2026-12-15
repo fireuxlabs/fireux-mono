@@ -6,11 +6,8 @@ Follow the [root operating agreement](../../../AGENTS.md). The
 Build and prove the operator’s reference workflow before aligning other
 consumers. Record temporarily unaligned consumers for a later slice. Follow the
 [Workspace convention](../../../docs/concepts/workspace.md#context-and-capabilities).
-The owning layout calls `provideWorkspace()` once. An Entity Workspace
-provider receives that context, acquires through `useEntity()` and supplies
-navigation. Descendants consume the established scope with `useEntityWorkspace()`.
-Entity CRUD stays independent of Workspace. Capabilities
-can compose records, tools, configuration and multi-entity workflows.
+Keep environment and selection separate from the
+[owner acquisition contract](../../../docs/concepts/fireux.md#client-acquisition).
 
 Apply the [capability conventions](../../../docs/concepts/workspace.md#capability-conventions)
 before choosing an implementation. Keep common Entity capabilities local

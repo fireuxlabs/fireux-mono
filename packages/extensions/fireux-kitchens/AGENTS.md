@@ -5,20 +5,17 @@ Follow the [root operating agreement](../../../AGENTS.md) and
 [Workspace instructions](../fireux-workspace/AGENTS.md). The
 [package README](README.md) describes the current runtime.
 
-`useKitchen(id)` owns authorized Kitchen Detail. The layout calls
-`provideKitchenWorkspace(workspace)` to select the first Kitchen reference,
-handle initial creation for an empty AppUser reference array, and share
-one live Kitchen. Descendants use `useKitchenWorkspace()` to consume that
-scope. The composables live under `entities/Kitchen/composables/`.
+For current provider behaviour see the [native Kitchen layer](README.md#native-kitchen-layer).
+Follow the [approved acquisition contract](../../../docs/concepts/fireux.md#client-acquisition)
+when aligning Kitchen, Item and Menu.
 Follow the [Kitchen identity scope](README.md#kitchen-identity). Verify the
 operational meaning of Kitchen visibility before exposing its editor.
 
 Prove Kitchen pipeline changes through the
 ordinary authorised La Tap Berne Workspace workflow. Record temporarily
 unaligned consumers for a later slice.
-Item and Menu capabilities pass the selected Kitchen ID directly to their
-Collection and Detail composables. Keep each read on demand. Availability belongs
-to the Kitchen Item and must never rewrite Menu placements.
+Use the selected Kitchen ID for Item and Menu operations on demand.
+Availability belongs to the Kitchen Item and must never rewrite Menu placements.
 
 The verified account’s Misebox AppUser `myWorkspaces` Kitchen reference
 authorizes reads and edits. Trusted creation writes the reference with the

@@ -1,7 +1,7 @@
 <!-- docs/concepts/runtime-filesystem.md -->
 # Runtime ownership
 
-Updated: 2026-12-14
+Updated: 2026-12-15
 Role: implementation map for the [FireUX spine](fireux.md#active-spine)
 
 FireUX colocates domain implementation in `entities/<Entity>/`. Nuxt owns
@@ -20,6 +20,22 @@ root `nuxt.config.ts` through `./layer` for Apps to extend.
 | Trusted operations and storage models | `server/` | Native handlers in `server/api/` or `server/routes/` import the operations. |
 | Owned records | `records/<Record>/` | Apply the same placement within the Record where needed. |
 
+Within an owning layer, use these roots for the reference domains.
+
+```text
+fireux-core/entities/AppUser/
+fireux-projects/entities/Project/
+fireux-kitchens/entities/Kitchen/
+fireux-kitchens/entities/Kitchen/records/Item/
+fireux-kitchens/entities/Kitchen/records/Shift/
+fireux-kitchens/entities/Menu/
+```
+
+Use `composables/use<Owner>.ts` for the principal contract. Include the
+scope in names such as `useKitchenItem` and `useKitchenMenu`. Keep
+`provide<Entity>Workspace` and `use<Entity>Workspace` together in
+`composables/use<Entity>Workspace.ts` where a provider is needed.
+
 Keep system-wide assets in `app/assets/`. An Entity can keep assets it owns
 in `entities/<Entity>/assets/` when needed.
 
@@ -33,11 +49,11 @@ Database nesting, navigation and source ownership can differ.
 
 ## Persisted Entity models
 
-Define each stored Entity as a plain TypeScript type with the Entity's name in
-`entities/<Entity>/server/`. The Firestore path owns the document ID. Readers
-can expose that ID in their responses. Defaults, validation, acquisition,
-projections and commands each belong with the code that uses them. A child
-Record owns its model.
+Use a PascalCase domain type and kebab-case `<name>.model.ts` within its
+Entity or Record. Place server-only persistence models in `server/` (for
+example `app-user.model.ts`) and contracts genuinely consumed on both sides
+in `shared/` (for example `item.model.ts`). Keep one declaration per shape.
+Do not move models for symmetry. Firestore paths supply document IDs.
 
 Only flat `name` and `description` fields are required on a Workspace Entity.
 Relationships and domain-specific properties are optional. Use the shared
@@ -62,7 +78,32 @@ Follow the [native source conventions](fireux.md#native-source-conventions)
 for server operations and input validation. Reuse owner-scoped guards.
 Keep storage projection and legacy interpretation out of route handlers.
 
+## Resource routes
+
+Approved target under the Kitchens layer, showing supported ordinary operations.
+This illustrates the [Nitro convention](fireux.md#nitro-routes), not the current tree.
+
+```text
+server/api/kitchen/[id]/
+├── items/
+│   ├── index.get.ts
+│   ├── index.post.ts
+│   ├── [itemId].get.ts
+│   └── [itemId].patch.ts
+└── menus/
+    ├── index.get.ts
+    ├── [menuId].get.ts
+    └── [menuId].patch.ts
+```
+
+For example, GET and POST share `/api/kitchen/:id/items`. GET and PATCH
+share `/api/kitchen/:id/items/:itemId`. Kitchen provisioning creates default
+Menus internally. No ordinary Menu POST is implied.
+
 ## Native references
+
+Current source locations demonstrate ownership. Their APIs and client
+signatures are at different stages of [alignment](../roadmaps/fireux-priorities.md#working-sequence).
 
 - Core keeps the [App admission check](../../packages/core/fireux-core/entities/App/server/read.ts)
   under `entities/App/server/`. The [AppWordmark](../../packages/core/fireux-core/app/components/App/Wordmark.vue)
@@ -90,18 +131,12 @@ Keep storage projection and legacy interpretation out of route handlers.
   and [validation shared by Create and Update](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/server/input.ts).
   Its [shared model](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/shared/item.model.ts)
   describes the native record.
-- [Menu](../../packages/extensions/fireux-kitchens/entities/Menu/server/menu.model.ts)
-  has a distinct entity root despite Kitchen-scoped storage. Its study
-  [placement shape](../../packages/extensions/fireux-kitchens/entities/Menu/server/menu.model.ts)
-  lives under Menu and references a KitchenItem. The native
-  [Kitchen-scoped Menu collection](../../packages/extensions/fireux-kitchens/entities/Menu/components/Collection.vue)
-  retains its existing component name. The [Menu reader](../../packages/extensions/fireux-kitchens/entities/Menu/server/read.ts)
-  projects saved format and status after the Kitchen API adapter verifies access.
-
-An entity owns a record when it owns that record's authority or lifecycle.
-A relationship stored as a reference can stay a reference. A folder under
-`records/` does not imply a standalone document or a separate lifecycle for
-an embedded shape. See [Entity classification](entities.md).
+- [Shift](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Shift/)
+  is another Record under `entities/Kitchen/records/`.
+- [Menu](../../packages/extensions/fireux-kitchens/entities/Menu/) stays at
+  `entities/Menu/` with the `KitchenMenu` discovery prefix. Its [Collection page](../../projects/misebox/misebox-app/app/pages/workspace/menus/index.vue)
+  currently calls the [Collection composable](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useKitchenMenuCollection.ts).
+  See [classification](entities.md#kitchen-owned-menu-identity).
 
 [Workspace](workspace.md) is a management environment, independent of
 domain ownership. Its structural layout lives in the Workspace layer.
@@ -113,12 +148,17 @@ contracts and authority in the owning package.
 
 ## Domain component surfaces
 
-Name reusable components by entity and responsibility, such as `ItemDetail`.
-Include the record owner when the component performs owner-specific work, such
-as `KitchenItemForm` or `KitchenMenuCollection`. Use Workspace in a name
-when it identifies a distinct experience. App routes and navigation can
-compose these surfaces independently of the source hierarchy.
+Use the discovery prefix plus a responsibility filename, such as
+`KitchenItemForm` from `Kitchen/records/Item/components/Form.vue`.
 
-Maintained legacy layers can still use navigation-shaped folders and names
-such as `<Entity>Workspace<Capability><Child>`. Keep those conventions with
-their existing consumers until the family is reviewed.
+| File | Responsibility |
+| --- | --- |
+| `Collection.vue` | Collection experience |
+| `Detail.vue` | Individual Entity or Record experience |
+| `Card.vue` | Compact representation of supplied data |
+| `Form.vue` | Reusable editable fields, draft and interaction |
+| `Create.vue`, `Edit.vue` | Independent creation or editing workflows where justified |
+
+Keep specialised components for distinct work, such as Menu publishing.
+An App's `WorkspaceDetail.vue` can compose an already selected Entity.
+Extract for a coherent interaction and avoid forwarding-only components.

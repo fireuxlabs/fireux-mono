@@ -63,12 +63,10 @@ inform scope decisions. Examples and discovery candidates are optional.
 
 ### Component composition
 
-App pages own routing and declarative composition. A capability component
-composes meaningful interactions. Give each child one coherent interaction
-and only the state it needs. Extract a child when it has a distinct
-responsibility. File length alone is insufficient.
-
-Keep shared acquisition and write coordination at the nearest common owner.
+Use the [component vocabulary](runtime-filesystem.md#domain-component-surfaces)
+and [acquisition contract](fireux.md#client-acquisition). A Workspace view
+consumes the selected Detail from its provider. Share capability-specific
+reads and write coordination at the nearest common consumer.
 Let a child own a local draft when its lifetime matches the interaction.
 For example, [Menu Items](../../packages/extensions/fireux-kitchens/entities/Menu/components/Items.vue)
 keys each placement by Item ID. Its [price editor](../../packages/extensions/fireux-kitchens/entities/Menu/components/PlacementPrice.vue)
@@ -140,6 +138,9 @@ for standard public pages and may provide specialist layouts when needed.
 FireUX Docs owns the shared native [`docs` layout](../../packages/extensions/fireux-docs/app/layouts/docs.vue).
 
 ## Kitchen and Project references
+
+These are current provider calls. Their client signatures await
+[53F and 53G alignment](../roadmaps/fireux-priorities.md#working-sequence).
 
 ### Misebox
 

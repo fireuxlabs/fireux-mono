@@ -1,21 +1,18 @@
 # Entity Detail
 
-Updated: 2026-12-06
-Ref: 2d514ec23
+Updated: 2026-12-15
 Role: map, not canon
 
 ## Reader ownership and evidence
 
-Entity Detail acquires one authorized record using the owning composable.
-The consuming experience supplies an explicit Entity ID where required. The
-consuming App chooses the layout and composes the owning views.
-Presentation consumes the acquired data. It can expose slots for
-App-specific actions and capabilities.
+Follow the [acquisition contract](fireux.md#client-acquisition). The examples
+below show current readers and presentation, including the separate Menu
+Detail composable awaiting alignment.
 
 | Reference | Current source |
 | --- | --- |
 | Kitchen Detail | [Kitchen composable](../../packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchen.ts) and [native layer](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer) |
-| Menu Detail | [Menu composable](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useMenu.ts) and [Menu contract](family-menu.md#native-menu-contract) |
+| Menu Detail | [Menu composable](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useKitchenMenuDetail.ts) and [Menu contract](family-menu.md#native-menu-contract) |
 | Generic Item Detail | [Core Item Detail](../../packages/core/fireux-core/entities/Item/components/Detail.vue) and [shared hospitality presentation](../../packages/ecosystem/fireux-misebox/README.md#misebox-item) |
 
 ## Shared spine

@@ -1,6 +1,6 @@
 # FireUX task guidance
 
-Updated: 2026-12-05
+Updated: 2026-12-15
 Role: living context
 Scope: repository-wide
 
@@ -10,15 +10,12 @@ when their subject applies.
 
 ## Native source placement
 
-Use the [FireUX spine](../concepts/fireux.md#active-spine) and
-[runtime ownership map](../concepts/runtime-filesystem.md). Core colocates
-domain code in `entities/` while keeping native Nuxt and Nitro entry points.
-Check the owning layer and the consuming App's generated Nuxt declarations
-after changing discovery.
-Use the owning Entity's lazy capability when it exposes Record operations,
-as in the [Kitchen reference](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer).
-The runtime map links the current reference families and calls out ownership
-decisions that are still open.
+Use the [Canon](../concepts/fireux.md#native-source-conventions) for approved
+contracts, [Entities](../concepts/entities.md) for classification and the
+[runtime map](../concepts/runtime-filesystem.md) for file and component names.
+Check [alignment status](../roadmaps/fireux-priorities.md#working-sequence)
+before copying an example. Verify discovery against the layer and consuming
+App's generated Nuxt declarations when discovery changes.
 
 ## UI implementation references
 
@@ -29,12 +26,6 @@ For Workspace ownership, follow the [provider convention](../concepts/workspace.
 and [capability conventions](../concepts/workspace.md#capability-conventions).
 For routes across App experiences, see the
 [native page and layout convention](../concepts/workspace.md#app-experiences-and-page-structure).
-
-During the native rebuild, establish the working Collection, Detail, Create
-and Edit paths first. Use Nuxt UI defaults. Add loading, empty and error
-presentation when the workflow needs it. Preserve the authorization, account
-isolation, validation and data integrity required by each operation. Schedule
-additional safeguards and release checks when they become relevant.
 
 ## Data and mutations
 

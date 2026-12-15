@@ -1,6 +1,6 @@
 # Entity Collection Page family
 
-Updated: 2026-11-23
+Updated: 2026-12-15
 Role: map, not canon
 
 An Entity Collection Page presents an owned collection, such as Places, Jobs,
@@ -10,11 +10,8 @@ or Menus. [Lasagne](lasagne.md) guides composition,
 
 ## Required responsibilities
 
-- **Route and page.** The App owns route policy, metadata, SEO and visible
-  composition. Use the existing Entity reader for the primary collection.
-  Acquire it once per page scope. A reusable Directory may own acquisition
-  when several routes or Apps use the same workflow. Pass supplied records
-  to presentation through named props where that boundary helps.
+- **Route and page.** Follow the [page convention](workspace.md#app-experiences-and-page-structure)
+  and [owner acquisition contract](fireux.md#client-acquisition).
 - **Reads and authority.** Entity readers own data scope, access, publication
   eligibility, errors and authoritative read outcomes. Root reads return the
   canonical Entity. A server reader can supply a bounded directory projection
@@ -37,11 +34,6 @@ or Menus. [Lasagne](lasagne.md) guides composition,
   meaningful for the screen. Preserve retry, refresh and HTTP status where
   the route already provides them. Keep the current-Entity or create action
   when it serves a real workflow. Trusted domain commands own mutations.
-- **SEO.** The page or its coordinator supplies titles, descriptions and
-  structured data through the existing SEO integration. Derive structured
-  facts from the same authorized read where appropriate. Preserve each App's
-  route scope and SEO policy. The existing `useSeo` builder precedence and
-  ordinary JSON-LD inputs still apply.
 
 ## Presentation choices
 
@@ -60,19 +52,16 @@ A presented row can use its Entity record or a bounded projection it actually
 needs. Extract shared presentation only when real consumers share a
 responsibility.
 
-Existing helpers such as `useCollectionPage`, `useCollectionSearch`,
-`FireState`, `FireCollectionPagination` and `FireCollectionCell` remain
-available to their consumers. Use a helper where it earns its place. Keep
-dev-only diagnostics at the nearest owner of the facts they show.
-
 ## Source examples
 
 - The [Kitchen Collection route](../../packages/extensions/fireux-kitchens/server/api/kitchen/collection.get.ts)
   projects authorized Kitchens. The Misebox directory requires consumer
   alignment with the current Kitchen Entity contract.
-- [Menus](../../packages/extensions/fireux-kitchens/src/runtime/pages/menus/index.vue)
-  uses its own scoped directory transport and contextual filters. See the
-  [Menu family](family-menu.md) for those read contracts.
+- [Menus](../../projects/misebox/misebox-app/app/pages/workspace/menus/index.vue)
+  currently composes the Collection in the App page using the selected Kitchen
+  and a [separate reader](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useKitchenMenuCollection.ts).
+  Review that boundary during 53I.
+
 ## Naming and verification
 
 Use Entity Collection Page for the route family. Name components for the work

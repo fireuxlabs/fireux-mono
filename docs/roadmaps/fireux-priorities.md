@@ -1,13 +1,17 @@
 <!-- docs/roadmaps/fireux-priorities.md -->
 # FireUX priorities
 
-Updated: 2026-12-13
+Updated: 2026-12-15
 
 Role: current work and decisions
 
 ## Current checkpoint
 
-**The Workspace architectural MVP is complete for Misebox and FireUX Platform.**
+**53C is complete.** Daniel and G1 approved the consolidated
+[architectural canon](../concepts/fireux.md#native-source-conventions).
+The [working sequence](#working-sequence) separates approved
+direction from runtime alignment. The earlier Workspace MVP remains the
+verified reference for Misebox and FireUX Platform.
 See the [13 December checkpoint](../handoffs/2026-12-13-workspace-architecture-checkpoint.md)
 for verification and open issues, and the [Workspace convention](../concepts/workspace.md#context-and-capabilities)
 for implementation guidance. Each App composes one shared context and one
@@ -76,11 +80,32 @@ is available.
 
 ## Working sequence
 
-1. Establish one bounded pipeline at a time in Misebox.
-2. Prove it through ordinary authorised use in the reference Workspace.
-3. Align consumers to the proven contract in their own slices. Use the
-   [Menu](../concepts/family-menu.md) and [Order](../concepts/menu-ordering.md)
-   contracts for their workflows. Address release requirements before release.
+| Instruction | Scope | Status |
+| --- | --- | --- |
+| 53 | Independent architectural audits | Complete |
+| 53A | Canonical architectural proposal | Complete |
+| 53B | Independent challenge and reconciliation | Complete |
+| 53C | Architectural canon consolidation | Complete |
+| 53D | Core, Auth, App and AppUser | Next |
+| 53E | Workspace | Pending |
+| 53F | Project | Pending |
+| 53G | Kitchen | Pending |
+| 53H | Item | Pending |
+| 53I | Menu, including [placement terminology](../concepts/family-menu.md#native-menu-contract) | Pending |
+| 53J | Final consistency and documentation verification | Pending |
+| 54 | Resume the Misebox commercial Menu journey | Pending |
+
+Prove each bounded pipeline through authorised reference use. Track consumer
+alignment separately. Verify the principal composable convention through
+Core and Project before wider adoption. Review Project creation eligibility
+against the retired User profile lifecycle in 53F. Current responsibility-suffixed
+routes and separate Item and Menu readers await owner-level alignment.
+
+For 54 retain Menu sections and ordering, historical La Tap Berne Menu recovery,
+selling options and pricing, Item availability, Drinks import, customer-facing
+Menu presentation and verification of the complete operational journey.
+See [Menu](../concepts/family-menu.md) and [Order](../concepts/menu-ordering.md).
+Security and release work remains separately gated below.
 
 ## Definition of done
 

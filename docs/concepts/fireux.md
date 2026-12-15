@@ -132,68 +132,72 @@ native layers. See [Workspace](workspace.md).
 
 Core provides an industry-independent [Item contract](../../packages/core/fireux-core/entities/Item/shared/item.ts)
 and reusable Item presentation. Entity layers define permitted Item kinds and
-own identity, storage and authorization. A price's currency comes from commercial
-context. The owning context is still open.
+own identity, storage and authorization. Currency comes from the commercial
+context. [Kitchen supplies it for Menu prices](family-menu.md#item-offer-denomination).
 
-Apps explicitly extend `fireux-core/layer`. Core's `entities/` spine
+Native Core consumers explicitly extend `fireux-core/layer`. Core's `entities/` spine
 groups domain implementation by owner alongside the native Nuxt and Nitro
 entry points. The [runtime ownership map](runtime-filesystem.md) defines
 record placement, discovery and cross-package contracts.
 
-Native Nitro handlers use singular kebab-case entity namespaces.
-Use `/api/{entity}/{responsibility}` for the trusted context and
-`/api/{entity}/{id}/{responsibility}` when an operation supports a supplied ID.
-The server resolves identity from trusted deployment configuration or verified
-authentication when the URL omits the ID. Use GET for Detail and Collection
-and POST for Create. The route convention grants no authority.
-
-Where an entity supports creation, its `Create.vue` submits an explicit
-authenticated POST to Nitro. The HTTP handler verifies the caller and invokes
-the entity's `create.ts` operation. The operation owns input validation,
-authorization, relationships and Firestore persistence. Return the permitted
-entity fields so the owning Detail can display the result. A protected read
-can report creation availability when it confirms absence. Diagnostics describe
-the data source, while the POST verifies creation authority. Developer-facing
-and customer-facing forms can use the same underlying operation when their
-authorization allows it.
-
-Create a directory when a real responsibility needs it. Core provides
-`fireux-core/layer` for Nuxt assembly and `fireux-core/item` for the shared
-Item type. The layer provides discovered components, shared imports, and
-typed HTTP routes. Consuming Apps own
-configuration and page composition. Domain access remains with the owning
-domain. Preserve explicit public projections and exact server-side authority
-checks.
-
 ## Native source conventions
 
-A page renders its main experience component and selects the native layout
-with `definePageMeta`. This applies to Default, Workspace and Docs. Route
-metadata can declare an identity source when the URL establishes one. A
-route parent needs a separate routing responsibility. A layout frames the
-experience with one default page-content slot and composes Nuxt UI's slots
-where the interface needs them. See [Workspace](workspace.md) for the layout
-and Dashboard boundaries.
+Colocate behaviour with its [domain owner](entities.md#working-vocabulary).
+Entities and Records share the same implementation vocabulary. Vary it only
+for demonstrated responsibilities or lifecycle needs. The [runtime map](runtime-filesystem.md)
+owns placement, filenames and discovery. Add only what the experience needs.
+Avoid compulsory files, empty directories, generic CRUD frameworks and factories.
 
-| Source family | Responsibility |
-| --- | --- |
-| Entity or Record model | Define the owned fields. The Firestore path supplies the document ID. |
-| Server operations | Use the same filenames for every Entity and Record. Add only implemented operations (`create.ts`, `read.ts`, `update.ts`, `delete.ts`). Keep native Nitro entry points in their discovery locations. Complex operations may compose owner-local functions under the operation name (for example, Menu `update/`). Keep transaction coordination in the CRUD file. Simple operations stay in one file. |
-| Input validation | Validate inline for a single operation. Use owner-local `input.ts` when operations such as Create and Update share validation. |
-| Collection and Detail | Acquire through the Entity or Record contract. Use independent acquisition where callers need it. |
-| Entity or Record composables | Own acquisition, mutations and reconciliation of acquired data. Use native Nuxt acquisition by default and VueFire where live synchronisation is required. |
-| Workspace composables | Provide context and scope. Pair entity-specific entry orchestration with the Entity's own operations when the Workspace supports it. |
-| Card and Pill | Present supplied data. |
-| Create and Edit | Invoke the owning operation and report its result. |
+### Client acquisition
 
-Workspace owns the working environment. The selected entity owns the work
-performed within it. The App composes both. Follow the [Workspace convention](workspace.md#context-and-capabilities)
-for shared Auth and AppUser context, Entity providers and capability navigation.
-Records remain under their owning Entity regardless of
-route hierarchy. When creation establishes a stored relationship, write the
-record and relationship atomically. Recheck authority in write transactions.
-See the [scoped Workspace instructions](../../packages/extensions/fireux-workspace/AGENTS.md).
+Give each owner requiring client acquisition one principal public composable.
+Establishing scope performs no read. Invoke Collection and Detail independently
+during setup. Neither acquires the other. These are **approved target examples**
+to verify through Core and Project. Current signatures still differ.
 
-Keep composition direct. Each additional prop, slot, watcher, computed value,
-wrapper, stylesheet or fallback needs a demonstrated responsibility. Prefer
-native presentation defaults and remove retired machinery from native source.
+```ts
+const projects = useProject().collection()
+const project = useProject().detail(projectId)
+const kitchen = useKitchen().detail(kitchenId)
+const items = useKitchenItem(kitchenId).collection()
+const item = useKitchenItem(kitchenId).detail(itemId)
+const menus = useKitchenMenu(kitchenId).collection()
+const menu = useKitchenMenu(kitchenId).detail(menuId)
+```
+
+Acquire once at the nearest common consumer of each authorised scope.
+Keep identities reactive, release subscriptions, cancel obsolete work and
+reject stale results on account or scope changes. Coordinate mutations and
+reconcile acquired data through the owner. Split internals for complexity
+without empty operations or forwarding wrappers. [Workspace](workspace.md#context-and-capabilities)
+provides environment, selection and navigation independently of CRUD.
+
+### Trusted operations
+
+Use only implemented `server/create.ts`, `read.ts`, `update.ts` and `delete.ts`
+under the owner. Keep single-operation validation inline when simple and
+shared input validation in `server/input.ts`. Trusted domain operations own
+business behaviour, validation, authority and persistence. Keep transaction
+coordination in the operation, recheck authority inside writes and establish
+new records and required relationships atomically. Complex operations may
+delegate to owner-local files such as [Menu update/](../../packages/extensions/fireux-kitchens/entities/Menu/server/update/).
+Name distinct projections, provisioning and workflows for their purpose.
+
+### Nitro routes
+
+Nitro owns HTTP entry points. Address ordinary CRUD by resource. GET reads
+a collection or one resource, POST creates, PATCH updates and DELETE removes
+when supported. This replaces ordinary `/collection`, `/detail`, `/create`
+and `/update` suffixes. See the [target route tree](runtime-filesystem.md#resource-routes).
+
+Resolve implicit identity from trusted deployment context or verified Auth,
+as for AppUser. Validate supplied IDs within their authorised scope. Preserve
+distinct endpoints for Workspace provisioning, public customer
+projections and specialised domain commands. Route shape grants no access.
+Authorised VueFire reads remain appropriate for live data.
+
+### Presentation
+
+Apps compose thin declarative pages and layouts. Domain components own
+experiences. Follow the [component vocabulary](runtime-filesystem.md#domain-component-surfaces)
+and [page convention](workspace.md#app-experiences-and-page-structure).

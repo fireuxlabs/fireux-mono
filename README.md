@@ -24,7 +24,7 @@ Use the owning README and source for implemented capabilities.
 
 | Name          | Purpose                                      | Documentation                                 |
 | ------------- | -------------------------------------------- | --------------------------------------------- |
-| `fireux-core` | Native shared layer for App, Ecosystem, identity, and reusable presentation. | [README](packages/core/fireux-core/README.md) |
+| `fireux-core` | Native layer for App admission, Auth, AppUser and shared presentation. | [README](packages/core/fireux-core/README.md) |
 
 ## Extensions
 
@@ -45,7 +45,7 @@ Extensions add reusable domains, integrations, and App capabilities.
 | `fireux-go-qr`         | Go QR provider integration and UI.                           | [README](packages/extensions/fireux-go-qr/README.md)         |
 | `fireux-ignite`        | Evidence-led App assembly and reconciliation.                | [Directory](packages/extensions/fireux-ignite/)              |
 | `fireux-jobs`          | Job postings and applications.                               | [README](packages/extensions/fireux-jobs/README.md)          |
-| `fireux-kitchens`      | Kitchen management, Menus, preparation, and staff Orders.    | [README](packages/extensions/fireux-kitchens/README.md)      |
+| `fireux-kitchens`      | Kitchen management, Items, Menus and Shift workflows. | [README](packages/extensions/fireux-kitchens/README.md)      |
 | `fireux-marketplace`   | Multi-vendor catalogues and offline order requests.          | [README](packages/extensions/fireux-marketplace/README.md)   |
 | `fireux-notifications` | Reusable email delivery and SMTP integration.                | [README](packages/extensions/fireux-notifications/README.md) |
 | `fireux-places`        | Place records and venue discovery.                           | [README](packages/extensions/fireux-places/README.md)        |

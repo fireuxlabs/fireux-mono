@@ -1,16 +1,10 @@
+<!-- docs/concepts/entities.md -->
 # Entities
-
-Updated: 2026-12-06
-Ref: f1f569535
-Role: map, not canon
 
 ## Purpose
 
-Explain FireUX's Entity, Record, Shape, and Primitive boundaries. The
-[FireUX canon](fireux.md) and [operating rules](../../AGENTS.md) guide new
-work. The owner's model, commands, readers, and routes establish the current
-implementation. Use the [runtime map](runtime-filesystem.md) for placement
-and the [Firestore entity map](firestore-entity.md) for storage and authority.
+This map owns domain classification. See the [Canon](fireux.md#native-source-conventions)
+for operations and the [runtime map](runtime-filesystem.md) for placement.
 
 ## Working vocabulary
 
@@ -18,13 +12,13 @@ and the [Firestore entity map](firestore-entity.md) for storage and authority.
 | --- | --- |
 | Entity | A first-class domain identity with a meaningful lifecycle |
 | Workspace Entity | An Entity with an operator management experience |
-| Record | Stored support truth owned by another Entity |
+| Record | Stored domain data managed as part of its owning Entity |
 | Shape | Embedded, calculated, or transport data with no independent lifecycle |
 | Primitive | A reusable low-level value type |
 | Bucket | An organizational folder or grouping |
-| Detail | Single-Entity acquisition |
-| Collection | Multiple-Entity acquisition |
-| Data | The acquired Entity or Collection |
+| Detail | Acquisition of one Entity or Record |
+| Collection | Acquisition of a set of Entities or Records |
+| Data | The acquired result |
 | Fetch | The native technical acquisition mechanism |
 
 Classify the domain responsibility before introducing an Entity contract.
@@ -33,11 +27,10 @@ authority belong. A document ID, route, or child collection alone does not
 answer those questions. A first-class Entity may be stored under another
 Entity's path. A Record can have a stable ID without an independent lifecycle.
 
-Entity source is colocated under `entities/<Entity>/` beside the native runtime
-entry points. Owner-specific Record code stays within its Entity. Keep canonical facts
-with their owners and treat read projections as Shapes. Storage scope,
-package placement, route composition, and access authority answer different
-questions.
+Distinguish storage nesting, access authority, implementation ownership and
+operational identity. An Entity can depend on another for existence and
+access while owning a meaningful lifecycle. Keep canonical facts with their
+owners and treat read projections as Shapes.
 
 ## Classification map
 
@@ -61,27 +54,9 @@ READMEs to verify storage and authority for a concrete feature.
 
 ## Entity and Workspace patterns
 
-Use one public `use<Entity>()` entry point. Compose supported operations
-inside it. For Detail, keep `use<Entity>Detail()` private to the same file
-and expose `detail: { data, status, error }`. Use `collection` where the
-Entity has a multiple-Entity operation. Use `GET /api/<entity>/detail`
-for trusted-context Detail and `GET /api/<entity>/collection` for Collection.
-Use an ID segment for Detail scoped to an explicit Entity ID. The [Core identity implementation](../../packages/core/fireux-core/README.md#auth-and-appuser)
-is the Detail reference. The App owns routes and layout composition. The
-[Entity Workspace provider](workspace.md#context-and-capabilities) owns
-selection and capability navigation. It receives the shared Workspace
-context and passes a reactive ID to the owning Entity once. Descendants
-consume that scope through the Entity Workspace consumer. Keep these
-composables under the owning layer's `entities/<Entity>/composables/`.
-
-[Kitchen](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer)
-shares a live record and update operation.
-[Project](../../packages/extensions/fireux-projects/README.md#project-workspace-reference)
-shares its protected Detail result.
-
-Keep a single authoritative acquired record per authorization scope. A
-relationship view can combine independently owned facts without becoming
-another persistence owner.
+Use the [principal acquisition contract](fireux.md#client-acquisition) and
+[Workspace provider convention](workspace.md#context-and-capabilities).
+A relationship view can combine facts without becoming a persistence owner.
 
 ## Identity plus membership
 
@@ -98,18 +73,18 @@ changing it.
 
 ## Kitchen-owned Menu identity
 
-Menu is one Kitchen-scoped Entity at `kitchens/{kitchenId}/menus/{menuId}`.
-Publishing changes its visibility on that record. The guest route projects
-it within the scope of the current release. The [Menu map](family-menu.md)
-explains MenuItem pricing and the separation between offer, service, and
-order.
+Kitchen supplies Menu scope, access and initial provisioning. Menu owns
+commercial composition, placement behaviour, ordering and publication.
+That operational lifecycle warrants its own Entity root. Kitchen owns the
+Item catalogue and each Item owns its identity and classification. See the
+[Menu contract and terminology review](family-menu.md#native-menu-contract).
 
 ## Parent-owned records
 
 | Record | Owner and responsibility |
 | --- | --- |
-| KitchenItem | Kitchen owns reusable identity and operational context. Menu references it |
-| MenuItem | Menu owns the placement, its order, and its selling price |
+| KitchenItem | Kitchen catalogue Record referenced by Menu |
+| Shift entry | Kitchen operational Record with revision checks |
 | KitchenStation and Preparation | Kitchen owns its operational records and associations |
 | SupplierItem | Supplier owns its offer. Kitchen-specific terms belong to the private purchasing relationship |
 | ProductPrice | Product owns its price record and the provider binding |
@@ -119,10 +94,6 @@ order.
 Kitchen owns the KitchenSale storage scope. The Order provides the
 originating identity and completion fact. See the [finance map](finance.md) for the accounting and
 projection boundary.
-
-MenuSection and MenuEntry are parent-owned records in the section-based
-runtime. The native Menu uses flat MenuItems. Keep persisted paths and
-compatibility requirements with the owning consumer.
 
 ## Directory and presentation views
 

@@ -68,31 +68,19 @@ records the active phase and its verification status.
 
 ## Entity and Workspace direction
 
-- Give each persisted entity one owner-scoped `useEntity()` entry point for
-  its authorized CRUD contract, including collection reads where needed.
-  An Entity Workspace provider consumes that contract and supplies capability
-  navigation. Descendants use `useEntityWorkspace()` to share the established scope.
-  Selection carries identity. Reuse native reactivity and keep one authoritative
-  acquired record per authorization scope.
-- Scope Workspace functionality by capability. A capability may manage
-  records, configuration, tools or workflows. An Entity can expose its owned
-  Records through lazy capabilities. Workspace reuses those operations, and
-  Record code stays under the owning Entity. Project is the simple reference and
-  Kitchen is the richer one. Follow the scoped
-  [Workspace](packages/extensions/fireux-workspace/AGENTS.md) and
-  [Kitchen](packages/extensions/fireux-kitchens/AGENTS.md) instructions.
-- Organize domain implementation under `entities/<Entity>/` alongside the
-  native Nuxt and Nitro entry points. Keep each runtime's import boundaries.
-  Core is the reference for this placement. See the
-  [runtime ownership map](docs/concepts/runtime-filesystem.md).
+- Follow the [Canon](docs/concepts/fireux.md#native-source-conventions),
+  [Entity classification](docs/concepts/entities.md) and
+  [runtime ownership map](docs/concepts/runtime-filesystem.md). Check the
+  [alignment sequence](docs/roadmaps/fireux-priorities.md#working-sequence)
+  before treating a current implementation as the target convention.
+- Follow the scoped [Workspace](packages/extensions/fireux-workspace/AGENTS.md)
+  and [Kitchen](packages/extensions/fireux-kitchens/AGENTS.md) instructions.
 - Keep pages declarative and let named layouts frame the experience with one
   content slot. Use Nuxt UI defaults and shared semantic styles. Get explicit
   approval for each exact authored Tailwind adjustment, including utilities,
   generated strings, `ui` overrides, styles and `@apply`.
 - Keep new testing infrastructure at the monorepo root. Defer SEO until
   marketing. Keep technical conventions with their owning documentation.
-  The approved composable direction above supersedes older prescriptions
-  for separate selection, identity and acquisition composables.
 
 ## Authority and Git
 

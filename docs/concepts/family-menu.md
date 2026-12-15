@@ -2,7 +2,6 @@
 # Menu family
 
 Updated: 2026-12-15
-Ref: f1f569535
 Role: map, not canon
 
 ## Purpose
@@ -19,7 +18,7 @@ documents the operator and customer flows available in the native App.
 | Kitchen | Workspace Entity that owns reusable Items and the operating currency |
 | KitchenItem | Kitchen-owned Record with reusable Item identity and Kitchen context |
 | Menu | Kitchen-scoped Entity that organizes offerings and owns its publication state |
-| MenuItem | Menu-owned Record that references a KitchenItem and supplies its selling amount for this Menu |
+| MenuPlacement | Embedded Menu data referencing a Kitchen Item with an optional selling price |
 | Service | Customer access and serving context for selected Menus |
 | Order | Customer commitment, with its own submission and fulfilment lifecycle |
 
@@ -57,6 +56,11 @@ and optional selling price. The Item remains the source of its identity.
 Removing a placement leaves the Item intact. The same Item can appear on
 multiple Menus at different prices.
 
+**Open terminology decision for 53I.** Earlier designs called the offering a
+`MenuItem` Record. The linked native model embeds `MenuPlacement` in
+`Menu.items`. Reconcile the terms in the Menu review. No separate placement
+implementation or storage change is implied. See [Entity classification](entities.md#kitchen-owned-menu-identity).
+
 Food, Drinks and Merchandise select Items by `food`, `drink` and
 `merchandise` respectively. Uncategorised Items do not qualify. The stored
 array records order and pricing for defaults. Matching configured rows appear
@@ -74,7 +78,7 @@ that Kitchen. Existing stored metadata is preserved. The same transaction bounda
 
 ## Item offer denomination
 
-Kitchen supplies one operating currency. MenuItem stores its selling amount.
+Kitchen supplies one operating currency. Each priced placement stores its selling amount.
 A draft can exist with unpriced placements before Kitchen currency is set. Set
 a valid Kitchen currency before entering a price. Zero is a price. Clearing a
 price restores the unpriced state. Existing KitchenItem amounts remain
