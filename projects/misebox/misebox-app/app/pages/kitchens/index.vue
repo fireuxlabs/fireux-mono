@@ -7,7 +7,7 @@
       </template>
     </UPageHeader>
     <UPageBody>
-      <KitchenCollection :key="uid" :creation-enabled="false" :show-heading="false">
+      <KitchenCollection :key="uid" :show-heading="false">
         <template v-if="showInspection" #inspection="{ response }">
           <KitchenJsonInspection :response="response" />
         </template>

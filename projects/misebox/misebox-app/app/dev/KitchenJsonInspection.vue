@@ -69,10 +69,10 @@
 
 <script setup lang="ts">
 import type { InternalApi } from 'nitropack/types'
-import model from 'fireux-kitchens/entities/Kitchen/server/kitchen.model?raw'
+import model from 'fireux-kitchens/entities/Kitchen/shared/kitchen.model?raw'
 import { previewKitchenAlignment } from './kitchen-alignment'
 
-const props = defineProps<{ response?: InternalApi['/api/kitchen/collection']['get'] }>()
+const props = defineProps<{ response?: InternalApi['/api/kitchen']['get'] }>()
 const { $firebaseFetch } = useNuxtApp()
 const session = useAuth()
 const uid = session.uid.value

@@ -1,25 +1,22 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/server/create.ts
-import type { Firestore } from 'firebase-admin/firestore'
-import { createError } from 'h3'
+import { readAppUser, requireAppUserScope } from 'fireux-core/server/app-user'
+import { createError, type H3Event } from 'h3'
 import { createDefaultMenus } from '../../Menu/server/create'
-import type { Kitchen } from './kitchen.model'
+import type { Kitchen } from '../shared/kitchen.model'
 
-export async function createKitchenWorkspace(db: Firestore, uid: string) {
-  const appId = 'misebox-app'
-  const membership = db.collection('apps').doc(appId).collection('users').doc(uid)
+export async function createKitchenWorkspace(event: H3Event) {
+  const scope = await requireAppUserScope(event)
+  const { membership } = scope
+  const db = membership.firestore
+  const uid = membership.id
   const kitchen = db.collection('kitchens').doc(uid)
 
   return db.runTransaction(async (transaction) => {
-    const member = await transaction.get(membership)
-    if (!member.exists) {
+    const member = await readAppUser(scope, transaction)
+    if (!member) {
       throw createError({ statusCode: 403, statusMessage: 'Misebox membership is required.' })
     }
-
-    const myWorkspaces = member.get('myWorkspaces')
-    if (!Array.isArray(myWorkspaces)) {
-      throw createError({ statusCode: 409, statusMessage: 'Invalid AppUser Workspace references.' })
-    }
-    if (myWorkspaces.length) return { created: false }
+    if (member.myWorkspaces.length) return { created: false }
 
     if ((await transaction.get(kitchen)).exists) {
       throw createError({ statusCode: 409, statusMessage: 'The initial Kitchen Workspace is unavailable.' })

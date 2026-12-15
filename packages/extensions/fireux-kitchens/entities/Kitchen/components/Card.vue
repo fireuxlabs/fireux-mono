@@ -1,4 +1,4 @@
-<!-- packages/extensions/fireux-kitchens/entities/Kitchen/components/DetailCard.vue -->
+<!-- packages/extensions/fireux-kitchens/entities/Kitchen/components/Card.vue -->
 <template>
   <UCard>
     <template #header>
@@ -11,14 +11,11 @@
       <dt>Visibility</dt>
       <dd>{{ kitchen.visible ? 'Visible' : 'Hidden' }}</dd>
     </dl>
-    <template v-if="$slots.actions" #footer>
-      <slot name="actions" />
-    </template>
   </UCard>
 </template>
 
 <script setup lang="ts">
-import type { Kitchen } from '../server/kitchen.model'
+import type { Kitchen } from '../shared/kitchen.model'
 
 defineProps<{ kitchen: Kitchen }>()
 </script>

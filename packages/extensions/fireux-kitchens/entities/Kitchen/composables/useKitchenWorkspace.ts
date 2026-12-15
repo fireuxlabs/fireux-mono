@@ -39,46 +39,34 @@ export function provideKitchenWorkspace(workspace: ReturnType<typeof provideWork
     return membership?.myWorkspaces.find(reference => reference.type === 'kitchen')?.id
   })
 
-  const kitchen = useKitchen(kitchenId)
-  const creationError = shallowRef<unknown>()
-  const { $firebaseFetch } = useNuxtApp()
-  let creation: AbortController | undefined
-
-  function cancelCreation() {
-    creation?.abort()
-    creation = undefined
-    creationError.value = undefined
-  }
+  const kitchen = useKitchen()
+  const kitchenDetail = kitchen.detail(kitchenId)
+  const provisioningError = shallowRef<unknown>()
+  const { appUserDetail } = workspace
 
   if (import.meta.client) {
-    watch(workspace.auth.uid, cancelCreation, { flush: 'sync' })
-    onScopeDispose(cancelCreation)
-    watch(workspace.appUserDetail.data, async (membership) => {
-      if (!membership || membership.myWorkspaces.length || creation) return
+    watch(appUserDetail.data, async (member, _, onCleanup) => {
+      provisioningError.value = undefined
+      if (!member || member.myWorkspaces.length) return
 
-      creationError.value = undefined
       const request = new AbortController()
-      creation = request
+      onCleanup(() => request.abort())
       try {
-        await $firebaseFetch('/api/kitchen/workspace', { method: 'POST', signal: request.signal })
-        if (!request.signal.aborted) {
-          await workspace.appUserDetail.refresh({ signal: request.signal })
-        }
+        await kitchen.provision(request.signal)
+        if (!request.signal.aborted) await appUserDetail.refresh()
       } catch (cause) {
-        if (!request.signal.aborted) creationError.value = cause
-      } finally {
-        if (creation === request) creation = undefined
+        if (!request.signal.aborted) provisioningError.value = cause
       }
     }, { immediate: true })
   }
 
   const context = {
     ...workspace,
-    kitchen,
+    kitchenDetail,
     kitchenId,
     navigation,
     settings,
-    error: computed(() => creationError.value ?? workspace.appUserDetail.error.value ?? kitchen.error.value),
+    error: computed(() => provisioningError.value ?? appUserDetail.error.value ?? kitchenDetail.error.value),
   }
   provide(kitchenWorkspaceKey, context)
   return context

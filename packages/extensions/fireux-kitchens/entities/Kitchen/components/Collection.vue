@@ -1,38 +1,33 @@
 <!-- packages/extensions/fireux-kitchens/entities/Kitchen/components/Collection.vue -->
 <template>
-  <section v-if="user" :aria-label="showHeading ? 'My kitchens' : undefined">
+  <UProgress v-if="!mounted || !ready" />
+  <section v-else-if="uid" aria-label="My kitchens">
     <h2 v-if="showHeading">My kitchens</h2>
-    <ul v-if="kitchens?.length">
+    <UAlert v-if="error" color="error" title="Could not load your Kitchens." />
+    <UProgress v-else-if="!kitchens" />
+    <UEmpty v-else-if="!kitchens.length" title="No Kitchens yet" />
+    <ul v-else>
       <li v-for="kitchen in kitchens" :key="kitchen.id">
         <UButton
-          :to="openKitchen ? undefined : `/kitchens/${encodeURIComponent(kitchen.id)}`"
+          :to="`/kitchens/${encodeURIComponent(kitchen.id)}`"
           :label="kitchen.name"
           color="neutral"
           variant="outline"
-          @click="openKitchen?.(kitchen.id)"
         />
       </li>
     </ul>
     <slot name="inspection" :response="data" />
-    <UButton v-if="creationEnabled && (!openKitchen || kitchens)" label="Create Kitchen" disabled />
   </section>
-  <UButton v-else-if="ready && signInTo" :to="signInTo" label="Sign in" />
 </template>
 
 <script setup lang="ts">
-withDefaults(defineProps<{
-  creationEnabled: boolean
-  showHeading?: boolean
-  openKitchen?: (id: string) => void
-  signInTo?: string
-}>(), {
-  showHeading: true,
-})
-const session = useAuth()
-const ready = computed(() => session?.ready.value)
-const user = computed(() => ready.value ? session?.user.value : null)
-const { data } = useKitchen()
+const { showHeading = true } = defineProps<{ showHeading?: boolean }>()
+const { ready, uid } = useAuth()
+const kitchenCollection = useKitchen().collection()
+const { data, error } = kitchenCollection
 const kitchens = computed(() => data.value?.toSorted((a, b) =>
   a.name.localeCompare(b.name) || a.id.localeCompare(b.id),
 ))
+const mounted = ref(false)
+onMounted(() => { mounted.value = true })
 </script>

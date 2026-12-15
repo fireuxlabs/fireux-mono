@@ -6,5 +6,5 @@
 </template>
 
 <script setup lang="ts">
-const { kitchen: { data: kitchen }, error } = useKitchenWorkspace()
+const { kitchenDetail: { data: kitchen }, error } = useKitchenWorkspace()
 </script>

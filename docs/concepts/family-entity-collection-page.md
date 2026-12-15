@@ -54,9 +54,8 @@ responsibility.
 
 ## Source examples
 
-- The [Kitchen Collection route](../../packages/extensions/fireux-kitchens/server/api/kitchen/collection.get.ts)
-  projects authorized Kitchens. The Misebox directory requires consumer
-  alignment with the current Kitchen Entity contract.
+- The [Kitchen Collection route](../../packages/extensions/fireux-kitchens/server/api/kitchen/index.get.ts)
+  projects authorized Kitchens for the Misebox directory via `useKitchen().collection()`.
 - [Menus](../../projects/misebox/misebox-app/app/pages/workspace/menus/index.vue)
   currently composes the Collection in the App page using the selected Kitchen
   and a [separate reader](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useKitchenMenuCollection.ts).

@@ -7,7 +7,7 @@
       </template>
     </UPageHeader>
     <UPageBody>
-      <KitchenDetailCard :kitchen="kitchen" />
+      <KitchenCard :kitchen="kitchen" />
     </UPageBody>
   </UPage>
 </template>
@@ -17,5 +17,5 @@ definePageMeta({ layout: 'docs' })
 
 useHead({ title: 'Kitchen · Misebox Components' })
 
-const kitchen = { name: 'Example Kitchen', currency: 'CHF' }
+const kitchen = { name: 'Example Kitchen', description: '', currency: 'CHF', visible: false }
 </script>

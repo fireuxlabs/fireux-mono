@@ -2,7 +2,7 @@
 import type { DocumentReference, DocumentSnapshot, Firestore, Transaction } from 'firebase-admin/firestore'
 import { isCurrency } from 'fireux-core/currency'
 import { createError } from 'h3'
-import type { Kitchen } from './kitchen.model'
+import type { Kitchen } from '../shared/kitchen.model'
 
 async function readKitchenIds(db: Firestore, uid: string, transaction?: Transaction) {
   const reference = db.doc(`apps/misebox-app/users/${uid}`)

@@ -7,8 +7,10 @@ Role: current work and decisions
 
 ## Current checkpoint
 
-**53F is complete.** Project is the reference Entity for independent
-Collection and Detail acquisition and atomic Workspace creation.
+**53G is complete.** Kitchen is the operational Entity reference for live
+Detail acquisition and atomic provisioning. Its explicit Nuxt source
+directory produces identical client diagnostics in clean and development
+checkouts. Project remains the simpler reference for independent acquisitions.
 Isolated browser checks in Misebox and FireUX Platform
 confirmed stable Sidebar and Overview hydration. Anonymous visitors appear
 as Guest and retain their acquired Workspace references. Both Apps reuse
@@ -94,16 +96,16 @@ is available.
 | 53E | Workspace | Complete |
 | 53E.4 | Repository MJS retirement and native development commands | Complete |
 | 53F | Project | Complete |
-| 53G | Kitchen | Next |
+| 53G | Kitchen and deterministic source discovery | Complete |
+| 53G.2 | Shared Workspace provisioning lifecycle | Next |
 | 53H | Item | Pending |
 | 53I | Menu, including [placement terminology](../concepts/family-menu.md#native-menu-contract) | Pending |
 | 53J | Final consistency and documentation verification | Pending |
 | 54 | Resume the Misebox commercial Menu journey | Pending |
 
 Prove each bounded pipeline through authorised reference use. Track consumer
-alignment separately. During 53G, compare the repeated empty-membership
-check, cancellation and AppUser refresh in the Kitchen and Project providers
-against the [Workspace convention](../concepts/workspace.md#workspace-creation).
+alignment separately. Kitchen and Project implement the same [provisioning lifecycle](../concepts/workspace.md#workspace-creation).
+Sharing empty-membership detection, cancellation and AppUser refresh awaits review.
 Item and Menu routes and readers await owner-level alignment.
 
 The [native development workflow](../../tools/ide/README.md) replaces the
@@ -113,7 +115,8 @@ these boundaries independently in affected slices. The IDE, asset and release
 checks are also retired. Keep the release gates below in force.
 
 At integration, Misebox had 20 existing client diagnostics and none on the
-server. Its native CI typecheck fails until those diagnostics are resolved.
+server. After Kitchen alignment four client diagnostics remain in the Item
+and Menu studies (53H and 53I). Native typechecking still fails on those.
 The separate package check also fails on unresolved Vue auto-imports
 (`provide` and `inject`) in Workspace. Keep both checks enabled.
 

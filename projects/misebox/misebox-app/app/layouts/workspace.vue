@@ -8,9 +8,9 @@
         aria-label="Settings"
       />
       <UUser
-        v-if="kitchen.data.value"
+        v-if="kitchenDetail.data.value"
         to="/workspace"
-        :name="kitchen.data.value.name"
+        :name="kitchenDetail.data.value.name"
         :avatar="{ icon: 'i-lucide-chef-hat' }"
         size="sm"
       />
@@ -22,5 +22,5 @@
 
 <script setup lang="ts">
 const workspace = provideWorkspace()
-const { kitchen, navigation, settings } = provideKitchenWorkspace(workspace)
+const { kitchenDetail, navigation, settings } = provideKitchenWorkspace(workspace)
 </script>

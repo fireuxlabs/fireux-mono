@@ -162,7 +162,7 @@ when only one acquisition is needed, as Core does for the current membership.
 const appUserDetail = useAppUser().detail()
 ```
 
-Project implements independent acquisitions. Kitchen, Item and Menu illustrate the approved target:
+Project and Kitchen implement independent acquisitions. Item and Menu illustrate the approved target:
 
 ```ts
 const project = useProject()

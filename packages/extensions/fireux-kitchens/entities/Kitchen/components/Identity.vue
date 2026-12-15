@@ -22,5 +22,5 @@
 </template>
 
 <script setup lang="ts">
-const { auth: { uid }, kitchen: { data: kitchen }, error } = useKitchenWorkspace()
+const { auth: { uid }, kitchenDetail: { data: kitchen }, error } = useKitchenWorkspace()
 </script>

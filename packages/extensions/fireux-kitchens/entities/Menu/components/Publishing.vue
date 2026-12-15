@@ -78,7 +78,7 @@ const props = defineProps<{
   busy: boolean
   update: (changes: MenuChanges, signal: AbortSignal) => Promise<void>
 }>()
-const { auth: { user }, kitchenId, kitchen: { data: kitchen } } = useKitchenWorkspace()
+const { auth: { user }, kitchenId, kitchenDetail: { data: kitchen } } = useKitchenWorkspace()
 const open = ref(false)
 const error = ref('')
 const toast = useToast()

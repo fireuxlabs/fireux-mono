@@ -47,6 +47,13 @@ middleware and routing with their native runtime and consuming App. Preserve
 Vue, shared and Nitro import boundaries independently of filesystem placement.
 Database nesting, navigation and source ownership can differ.
 
+Layer discovery must be reproducible from committed files. When a layer
+uses an optional `app/` alongside other source trees, declare `srcDir: 'app'`
+explicitly, as in [Kitchens](../../packages/extensions/fireux-kitchens/nuxt.config.ts).
+Otherwise Nuxt can fall back to the package root and include unrelated
+source in the client TypeScript project. Verify the generated includes
+and native discovery from a clean checkout.
+
 ## Persisted Entity models
 
 Use a PascalCase domain type and kebab-case `<name>.model.ts` within its
@@ -66,13 +73,14 @@ identity vocabulary where the Entity has that property: `short_name`, `slug`,
 when migrating stored fields.
 
 [AppUser](../../packages/core/fireux-core/entities/AppUser/server/app-user.model.ts),
-[Kitchen](../../packages/extensions/fireux-kitchens/entities/Kitchen/server/kitchen.model.ts),
 [Project](../../packages/extensions/fireux-projects/entities/Project/server/project.model.ts),
 [Property](../../packages/extensions/fireux-properties/entities/Property/server/property.model.ts),
 [Portfolio](../../packages/extensions/fireux-properties/entities/Portfolio/server/portfolio.model.ts),
 [Supplier](../../packages/extensions/fireux-suppliers/entities/Supplier/server/supplier.model.ts)
 and [Business](../../packages/extensions/fireux-businesses/entities/Business/server/business.model.ts)
 define their persisted fields in their Entity's `server/` directory.
+[Kitchen](../../packages/extensions/fireux-kitchens/entities/Kitchen/shared/kitchen.model.ts)
+shares its four-field contract between trusted operations and the client.
 
 Follow the [native source conventions](fireux.md#native-source-conventions)
 for server operations and input validation. Reuse owner-scoped guards.

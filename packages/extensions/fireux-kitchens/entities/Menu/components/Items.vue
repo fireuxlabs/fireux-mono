@@ -51,7 +51,7 @@ const props = defineProps<{
   update: (changes: MenuChanges, signal?: AbortSignal) => Promise<void>
 }>()
 
-const { kitchen: { data: kitchen } } = useKitchenWorkspace()
+const { kitchenDetail: { data: kitchen } } = useKitchenWorkspace()
 const toast = useToast()
 const error = ref('')
 const itemNames = computed(() => new Map(props.catalogue?.map(item => [item.id, item.name])))

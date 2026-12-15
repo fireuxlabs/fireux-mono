@@ -162,7 +162,7 @@ Entities await owner-level alignment.
 ### Misebox
 
 [`provideKitchenWorkspace(workspace)`](../../packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
-shares one [`useKitchen(kitchenId)`](../../packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchen.ts)
+shares one [`useKitchen().detail(kitchenId)`](../../packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchen.ts)
 acquisition with the sidebar and editor. VueFire keeps the authorized Kitchen
 live. Kitchen supplies Identity & Brand, Team, Settings and its other capability
 links. Items and Menus are parallel Kitchen branches. Their Collection and

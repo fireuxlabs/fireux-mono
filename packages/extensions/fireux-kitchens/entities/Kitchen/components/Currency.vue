@@ -28,7 +28,7 @@
 
 <script setup lang="ts">
 const props = defineProps<{ currency?: string }>()
-const { kitchen: { update } } = useKitchenWorkspace()
+const { kitchenDetail: { update } } = useKitchenWorkspace()
 const toast = useToast()
 const currencies = Intl.supportedValuesOf('currency')
 const selected = ref<string>()

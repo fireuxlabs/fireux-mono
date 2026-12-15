@@ -24,7 +24,7 @@
     "./package.json": "./package.json",
     "./entities/Kitchen/records/Item/shared/item.model": "./entities/Kitchen/records/Item/shared/item.model.ts",
     "./entities/Menu/shared/menu.model": "./entities/Menu/shared/menu.model.ts",
-    "./entities/Kitchen/server/kitchen.model": "./entities/Kitchen/server/kitchen.model.ts"
+    "./entities/Kitchen/shared/kitchen.model": "./entities/Kitchen/shared/kitchen.model.ts"
   },
   "typesVersions": {
     "*": {

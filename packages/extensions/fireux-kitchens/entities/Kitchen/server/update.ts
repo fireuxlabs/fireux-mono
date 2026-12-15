@@ -2,7 +2,7 @@
 import type { DocumentReference } from 'firebase-admin/firestore'
 import { isCurrency } from 'fireux-core/currency'
 import { createError } from 'h3'
-import type { Kitchen } from './kitchen.model'
+import type { Kitchen } from '../shared/kitchen.model'
 import { projectKitchen, readKitchen } from './read'
 
 type KitchenChanges = Partial<Kitchen>

@@ -1,4 +1,4 @@
-// packages/extensions/fireux-kitchens/server/api/kitchen/collection.get.ts
+// packages/extensions/fireux-kitchens/server/api/kitchen/index.get.ts
 import { defineEventHandler } from 'h3'
 import { projectKitchen, readKitchenCollection } from '../../../entities/Kitchen/server/read'
 import { requireKitchenAccount } from '../../../entities/Kitchen/server/require-read'

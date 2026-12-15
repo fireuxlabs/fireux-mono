@@ -1,13 +1,4 @@
 <!-- projects/misebox/misebox-app/app/pages/kitchens/[id]/items/[itemId].vue -->
 <template>
-  <WorkspaceItemDetail :kitchen-id="kitchenId" :item-id="itemId" />
+  <UAlert title="Open Items in the Workspace." />
 </template>
-
-<script setup lang="ts">
-import WorkspaceItemDetail from '~/Kitchen/components/Workspace/ItemDetail.vue'
-
-definePageMeta({ key: route => route.path })
-const route = useRoute()
-const kitchenId = typeof route.params.id === 'string' ? route.params.id : undefined
-const itemId = typeof route.params.itemId === 'string' ? route.params.itemId : undefined
-</script>

@@ -10,7 +10,9 @@ Core acquires AppUser. When `myWorkspaces` is empty, the Kitchen provider
 requests creation of a private Kitchen and its server-controlled reference
 together, then refreshes AppUser. This also works on direct capability entry. The first Kitchen reference
 supplies reactive scope through `useKitchenWorkspace()`. Personal account
-content lives at `/account`. The older `/kitchens` directory needs alignment.
+content lives at `/account`. The `/kitchens` directory lists authorised Kitchens. Its selected
+Detail reuses the Workspace acquisition when the IDs match. The old scoped
+Item and Menu pages direct operators to the Workspace.
 
 ## Kitchen operations
 

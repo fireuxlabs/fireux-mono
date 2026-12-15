@@ -1,7 +1,7 @@
 <!-- packages/extensions/fireux-kitchens/README.md -->
 # FireUX Kitchens
 
-Updated: 2026-12-13
+Updated: 2026-12-15
 Role: package landing map, not canon
 
 `fireux-kitchens` owns reusable Kitchen domain contracts, Workspace surfaces,
@@ -17,7 +17,7 @@ terminology and the current customer/staff boundary.
 The [Kitchen instructions](AGENTS.md) define the Entity and capability
 boundaries for the native Workspace.
 
-The [Kitchen MVP contract](entities/Kitchen/server/kitchen.model.ts) requires a
+The [Kitchen MVP contract](entities/Kitchen/shared/kitchen.model.ts) requires a
 name, description and visibility. Missing visibility reads as `false`.
 Currency can be absent until pricing Menu Items or recording expenses.
 Firestore supplies the ID through the document path. Workspace
@@ -83,18 +83,22 @@ in `myWorkspaces` for Collection, Detail and updates. The server owns the
 array and rechecks the reference in write transactions. The authored
 Firestore Rules use the same relationship for direct reads. Kitchen root
 writes go through trusted Nitro operations.
-[`useKitchen(id)`](entities/Kitchen/composables/useKitchen.ts) acquires one
-authorized Kitchen and exposes `data`, `status`, `error` and `update(changes)`.
+[`useKitchen()`](entities/Kitchen/composables/useKitchen.ts) establishes scope without a read.
+`.collection()` uses GET `/api/kitchen` for the directory. `.detail(id)` uses
+GET `/api/kitchen/:id` for access and PATCH on the same resource for edits.
+Its `kitchenDetail` contract exposes `data`, `status`, `error`, `refresh` and `update`.
 The browser binds VueFire on mount. The document source stays empty until
 Nitro authorizes the selected Kitchen. This keeps the client subscription's
 prefetch hook out of setup while Vue generates the Workspace hydration IDs.
 [`provideKitchenWorkspace()`](entities/Kitchen/composables/useKitchenWorkspace.ts)
 uses the first Kitchen reference in AppUser `myWorkspaces`. The Misebox
 layout acquires one live Kitchen for the sidebar and editor.
-The provider creates a Kitchen for an acquired AppUser with an empty array,
-then refreshes membership. Descendants use `useKitchenWorkspace()`.
-The [Kitchen directory](../../../projects/misebox/misebox-app/app/pages/kitchens/index.vue)
-still requires consumer alignment.
+The provider follows [Workspace creation](../../../docs/concepts/workspace.md#workspace-creation)
+through POST `/api/kitchen/workspace/provision` in the owned Misebox App.
+[Creation](entities/Kitchen/server/create.ts) reuses Core App admission and
+exact membership validation in the transaction. It checks the UID-named
+Kitchen for collisions before writing the Kitchen, reference and default Menus.
+Descendants use `useKitchenWorkspace()`.
 
 The Kitchen Item catalogue stores name, description and category under
 `kitchens/{id}/items/{itemId}`. New Items require one [Item category](entities/Kitchen/records/Item/shared/item.model.ts)
