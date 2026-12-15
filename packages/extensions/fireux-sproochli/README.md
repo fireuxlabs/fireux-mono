@@ -76,7 +76,6 @@ and authorization do not.
 - Host identity: `src/runtime/host.ts`
 - Host persistence: `src/runtime/server/menu/`
 - Provider client: `src/runtime/server/menu/provider-client.ts`
-- Localized-field checks: `src/test/translation-seed.test.mjs`
 
 ## Reviewed and generated copy
 

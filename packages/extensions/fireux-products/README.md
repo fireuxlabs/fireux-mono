@@ -42,9 +42,7 @@ is implied by installing this module.
 See [repository instructions](../../../AGENTS.md), the
 [runtime package map](../../../docs/concepts/runtime-package.md), and the owning
 source under `src/runtime/product` and `src/runtime/server/api/stripe`.
-Run the source-owned checks with
-`node --test packages/extensions/fireux-products/src/test/*.test.mjs` from the
-repository root, plus the consuming App's generated Nuxt typechecks.
+Verify the consuming App with native Nuxt typechecking.
 
 Catalogue-only creation uses the same trusted Product command with an explicit
 empty `priceInputs` array. It validates and creates the catalogue record atomically

@@ -1,7 +1,5 @@
+const fs = require('node:fs')
 const path = require('node:path')
-const { pathToFileURL } = require('node:url')
-
-// Presentation only. App manifests and the launcher discovery own paths and ports.
 const presentation = {
   fireux: {
     name: 'FireUX',
@@ -132,10 +130,20 @@ const presentation = {
 
 async function getApps(repoRoot) {
   if (!repoRoot) return []
-  const { getAppRegistryEntries } = await import(
-    pathToFileURL(path.join(repoRoot, 'tools/fireux-launcher/apps.mjs')).href
+  const { configurations } = JSON.parse(
+    fs.readFileSync(path.join(repoRoot, '.vscode/launch.json'), 'utf8')
   )
-  return getAppRegistryEntries(repoRoot).map((app) => {
+  return configurations.flatMap((entry) => {
+    if (!entry.name.startsWith('Browser: ') || !entry.webRoot || !entry.url) return []
+    const launch = configurations.find((config) => config.serverReadyAction?.name === entry.name)
+    if (!launch?.command) return []
+    const key = entry.name.slice('Browser: '.length)
+    const app = {
+      key,
+      ecosystem: entry.webRoot.split('/')[2],
+      port: new URL(entry.url).port,
+      baseUrl: entry.url,
+    }
     const display = presentation[app.key] ?? {
       name: app.key,
       icon: '$(server-process)',
@@ -144,13 +152,12 @@ async function getApps(repoRoot) {
         .map((part) => part[0].toUpperCase() + part.slice(1))
         .join('')}`,
     }
-    const directory = `'${app.directory.replaceAll("'", "'\"'\"'")}'`
     return {
       ...app,
       ...display,
       taskLabel: `pnpm dev:${app.key}`,
       terminalName: `${display.name} (${app.port})`,
-      pnpmCommand: `pnpm --dir ${directory} dev`,
+      pnpmCommand: launch.command,
       tooltip: `Start ${display.name} dev (port ${app.port})`,
       url: app.baseUrl,
     }

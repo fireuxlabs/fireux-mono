@@ -52,11 +52,7 @@ yarn.lock
 # Build output
 dist
 build/
-!packages/core/fireux-core/build/
-packages/core/fireux-core/build/*
-!packages/core/fireux-core/build/config.mjs
 .nuxt/
-fireux-ide-components.generated.d.ts
 .data/
 .output/
 .cache/

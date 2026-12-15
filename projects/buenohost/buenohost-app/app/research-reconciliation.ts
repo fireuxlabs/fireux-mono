@@ -59,9 +59,7 @@ export const researchReconciliation = {
       'The arrival-guide authoring, publication and guest delivery workflow is not implemented.',
       'Existing reservation notes are private host context, not a guest-facing guide.',
     ],
-    checks: [
-      'packages/extensions/fireux-reservations/src/test/reservation-command.test.mjs',
-    ],
+    checks: [],
   },
   workspace: 'Property',
   reviewed_at: '2026-10-05',

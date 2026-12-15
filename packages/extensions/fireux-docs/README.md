@@ -11,9 +11,6 @@ The hand-maintained Core public component catalogue has been removed. Public
 component documentation will be reconsidered separately; existing hand-authored
 examples and guides remain.
 
-The full source inventory is `/dev/core-components` during local development.
-It and its component detail routes are excluded from production.
-
 ## Native Library
 
 FireUX and Misebox opt into [the Library layer](library/nuxt.config.ts). It

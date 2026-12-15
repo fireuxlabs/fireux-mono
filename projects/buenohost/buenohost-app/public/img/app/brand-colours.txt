@@ -35,4 +35,4 @@ Rendered canon files:
 - favicon.ico 64x64
 
 Render and project:
-node scripts/render-buenohost-brand-assets.mjs --write
+The former asset renderer has been retired.

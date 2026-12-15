@@ -50,9 +50,7 @@ remembered implementations are not authority.
   layers. Modules retain domain options and route filtering. The global App
   includes Job, Place, and Company layers; the tenant does not.
   Core's native runtime assertion checks public resolved-layer membership and
-  rejects missing config-time declarations; no private insertion fallback remains. Generated discovery and Jobs
-  capability filtering are covered by `runtime-layer.test.mjs`; layer presence
-  alone does not imply a capability is enabled.
+  rejects missing config-time declarations. Verify generated discovery and Jobs capability filtering independently.
 - The main Werkbox App follows the shared Main App product-landing spine while
   retaining its own truthful content and photography. Start at
   `projects/werkbox/werkbox-app/app/components/Landing`, and verify the
@@ -106,10 +104,7 @@ remembered implementations are not authority.
   and selects the shared Core open-development fragment. Adjacent domain Rules
   fragments are retained inactive policy, not current access protection. Follow
   `docs/ai/firestore-mutations-context.md` for backup, exact-target deployment
-  verification and the required shipping-policy replacement. Nuxt/Firebase App
-  artifacts use `tools/firebase-release` with App-owned targets, origins and
-  reviewed runtime environments; backend provisioning and Rules deployment
-  remain separate.
+  verification and the required shipping-policy replacement. Verify targets, origins and runtime environments before release.
 
 ## Living context
 

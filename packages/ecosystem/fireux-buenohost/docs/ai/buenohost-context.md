@@ -70,8 +70,7 @@ It consumes FireUX AI's research contract for sourced operator jobs, ranked prop
 Tool hypotheses and independent need/readiness assessments. Research does not
 change Property or Reservation authority, Workspace navigation or tenant-App
 policy. Refresh source findings and bounded implementation assessments when their
-inputs change. Verify shared rendering and evidence references with FireUX AI's
-`src/test/research/review.test.mjs`; operator acceptance remains a separate proof.
+inputs change. Verify shared rendering and evidence references separately from operator acceptance.
 
 ## Refresh and verification
 
@@ -82,8 +81,7 @@ Verify direct App dependencies, module/layer registration, brand assets,
 Reservation command authority and availability locking through source review
 and relevant tests, plus affected App preparation/build and route checks.
 The brand renderer, former guard suite and Rules deployment wrappers remain
-removed. Nuxt/Firebase App artifacts use `tools/firebase-release`; App manifests
-own targets and build origins, and each App requires a reviewed runtime environment.
+removed. Verify App targets, build origins and runtime environments separately.
 This does not provision backend resources or deploy Rules. Before an authorized deployment, establish the exact Firebase target,
 compile/test the intended Rules, retain the current release and source, and
 read back the deployed source as required by the mutation context. The current

@@ -62,5 +62,5 @@ and leave a link when useful.
 Use `Updated`, `Ref`, and `Role` on living contexts and concept maps.
 `Ref` identifies the reviewed source baseline. Preserve current inbound links
 or repoint them, and pin historical links when the previous wording matters.
-Keep Codex Map IDs while their concepts serve a purpose. Verify links, anchors,
+Verify links, anchors,
 applicable consumer checks, and `git diff --check`.

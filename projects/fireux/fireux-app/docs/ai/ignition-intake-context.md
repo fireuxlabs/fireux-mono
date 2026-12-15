@@ -72,7 +72,7 @@ release, billing, or requester-contact authority.
 
 ## Refresh and verification
 
-Inspect the form, parser, handlers, administrator authority and real UI together before changing intake or delivery. Verify that source/branding/page choices, privacy acknowledgement and validated origin remain App-owned. Check current consuming App compilation and appropriate parser/handler behaviour; live authenticated intake and delivery verification are separate from a package test. For reconciliation changes, run the package's `src/test/reconciliation.test.mjs`, recheck every reference path and compile the consuming App. Source-reviewed, checks-passed and journey-proved evidence remain separate.
+Inspect the form, parser, handlers, administrator authority and real UI together before changing intake or delivery. Verify that source/branding/page choices, privacy acknowledgement and validated origin remain App-owned. Check current consuming App compilation and appropriate parser/handler behaviour; live authenticated intake and delivery verification are separate from a package test. For reconciliation changes, recheck every reference path and compile the consuming App. Source-reviewed, checks-passed and journey-proved evidence remain separate.
 
 No authority to mutate records, deploy or contact a requester follows from reading this context. Follow current user authorization and existing command boundaries.
 

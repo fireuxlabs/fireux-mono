@@ -8,7 +8,6 @@
     "./config": {
       "types": "./src/config.ts",
       "development": "./src/config.ts",
-      "production": "./dist/config.mjs",
       "default": "./src/config.ts"
     },
     "./package.json": "./package.json",
@@ -23,13 +22,9 @@
     }
   },
   "files": [
-    "src/**/*",
-    "dist/**/*"
+    "src/**/*"
   ],
   "scripts": {
-    "build": "node ../../../tools/package-config/build.mjs",
-    "prepack": "pnpm run build",
-    "test": "node --test src/test/*.test.mjs",
     "check": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {

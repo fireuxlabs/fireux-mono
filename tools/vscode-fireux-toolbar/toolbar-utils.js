@@ -213,10 +213,7 @@ function findRepoRoot(startDir) {
   let current = startDir && path.resolve(startDir)
   while (current) {
     const hasWorkspace = fs.existsSync(path.join(current, 'pnpm-workspace.yaml'))
-    const hasRegistry = fs.existsSync(
-      path.join(current, 'tools', 'fireux-launcher', 'apps.mjs')
-    )
-    if (hasWorkspace && hasRegistry) return current
+    if (hasWorkspace) return current
 
     const parent = path.dirname(current)
     if (parent === current) return undefined

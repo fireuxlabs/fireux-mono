@@ -44,11 +44,8 @@ The recipe also prepares a development-task handoff named from the generated
 App's manifest identity and source path. Accepted FireUX App requests and the
 Codex operator enter the same App-owned Conversation delivery queue. The App's
 admin-guarded command owns approval, canonical project build identity, worker
-claims and its immutable task link. The local operator worker owns source
-materialization and calls `tools/ide/codex-task.mjs` afterwards; Codex owns thread
-persistence. One claiming worker and ignored local receipts prevent duplicate
-external effects across retries. Unknown task outcomes require reconciliation,
-not automatic claim expiry/takeover. The website never connects to a personal
+claims and its immutable task link. Automated local Codex task creation is retired.
+Reconcile uncertain delivery outcomes before retrying. The website never connects to a personal
 Codex daemon. Prepared source/task handoff, operational product readiness and
 visibility in a particular desktop project remain distinct evidence.
 Prove each supported path through its actual commands and preview before
@@ -101,19 +98,15 @@ The [FireUX App intake context](../../../../../projects/fireux/fireux-app/docs/a
 
 - `package.json` and `tsconfig.build.json`: prepack compiles the explicitly consumed runtime to `dist`, rewriting relative TypeScript imports to JavaScript; external Node consumers execute JavaScript without a TypeScript loader. This package owns no provider credentials or automatic code-generation executor.
 
-- `src/runtime/models/industry-comparison.ts`, `src/runtime/utils/compare-industries.ts` and `src/test/industry-comparison.test.mjs`: shared language, explicit deltas, missing-evidence and source checks.
+- `src/runtime/models/industry-comparison.ts`, `src/runtime/utils/compare-industries.ts`: shared language, explicit deltas, missing-evidence and source checks.
 - `src/runtime/models/ignition.ts`: brief, search-plan, assembly and evidence contracts.
-- `src/runtime/utils/review-search-plan.ts` and `src/test/search-plan.test.mjs`: declared origin, page/journey and indexing-policy review.
+- `src/runtime/utils/review-search-plan.ts`: declared origin, page/journey and indexing-policy review.
 - `src/runtime/utils/ignition-method.ts`: reusable evidence-led build/reconciliation loop.
 - Its `development-task` step requires the owning task after local creation,
   with source, scope, consumers and acceptance in the handoff. The App recipe
   and local operator adapter provide the implementation; this method does not
   open desktop connections itself.
 - `src/runtime/utils/reconcile-ignition.ts`: declared coverage and dependency validation.
-- `src/test/reconciliation.test.mjs`: absent-proposal, invalid-reference, cycle, evidence and reference-source checks.
-- `src/test/package-artifact.test.mjs`: packed root/subpath exports execute under plain Node outside the workspace.
-- FireUX App `shared/ignition-preview.ts`, `ignition/prepare.mjs` and `app/tests/ignition-preview.test.mjs`: one source recipe and its website/CLI materialization contract.
-- Core `runtime/app/server/initialization/initialize.ts` and `src/test/app-context-creation.test.mjs`: guarded, idempotent canonical Ecosystem bootstrap for a global main App.
 - [App intake context](../../../../../projects/fireux/fireux-app/docs/ai/ignition-intake-context.md): concrete FireUX App request and delivery owner.
 
 ## Refresh and verification
@@ -129,7 +122,7 @@ proof, and must not be bypassed to manufacture it.
 
 Read the source, the consuming App case and its referenced owners before changing a case. Recheck paths and observations after migrations. Supply an independent assembly proposal before reporting proposal gaps. Classify semantic differences through review as missing knowledge, missing building blocks, incorrect composition or justified domain choices; the structural comparator does not make those judgments automatically.
 
-Run the package tests and typecheck, and the consuming App check when contracts change. For the FireUX source recipe, also materialize a disposable generated App and typecheck it; this catches missing native layers or workspace dependencies. External consumer proofs install versioned artifacts in an independent directory without monorepo aliases or workspace links. Local tarball acceptance is distinct from public publication, authenticated domain behaviour and release. Keep source-reviewed, checks-passed and journey-proved evidence separate. General industry generation, paid subscription reconciliation, independent sibling acceptance and release remain separate unfinished responsibilities; no live AI calls or deployment are needed to check this foundation.
+Run the package typecheck, and the consuming App check when contracts change. For the FireUX source recipe, also materialize a disposable generated App and typecheck it; this catches missing native layers or workspace dependencies. External consumer proofs install versioned artifacts in an independent directory without monorepo aliases or workspace links. Local tarball acceptance is distinct from public publication, authenticated domain behaviour and release. Keep source-reviewed, checks-passed and journey-proved evidence separate. General industry generation, paid subscription reconciliation, independent sibling acceptance and release remain separate unfinished responsibilities; no live AI calls or deployment are needed to check this foundation.
 
 ## Infrastructure knowledge at creation
 
@@ -161,8 +154,7 @@ uses it only for first creation. FireUX ecosystem Project App creation accepts
 This package guides preparation and verification; it does not own persistence,
 run an automatic model call or create a separate context registry. Context is
 background, distinct from public description, instructions and approved settings.
-Verify Core's `app-context-creation.test.mjs` and FireUX App's
-`project-relationship-authority.test.mjs` alongside this package's method checks.
+Verify Core admission and Project relationship authority in the consuming App.
 
 ## Living maintenance
 

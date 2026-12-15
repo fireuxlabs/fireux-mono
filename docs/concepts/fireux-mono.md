@@ -69,25 +69,8 @@ Workspace when no owned product surface proves one.
 - pnpm-workspace.yaml owns workspace package globs and install-script policy.
 - tsconfig.base.json owns package path mapping; project App TypeScript
   configuration is shared through projects/tsconfig.projects.json.
-- tools/fireux-launcher/apps.mjs discovers Apps and their development ports from
-  App-owned manifests and commands. The toolbar and IDE configuration generator
-  reuse this discovery; App manifests remain the command and port owners.
-- tools/ide owns focused local checks and generated VS Code workspace, task and
-  launch configuration. See [the IDE workflow](../../tools/ide/README.md).
-- [`tools/ide/codex-map.mjs`](../../tools/ide/codex-map.mjs) derives the complete
-  library, App and tool inventory, observed source spines, context entrypoints
-  and declared internal dependencies. It also indexes concept maps under
-  `docs/concepts/` and their heading hierarchy, linking owners through current
-  context/README references and concept-section links to existing source files.
-  File links retain their containing concept and ancestors, with the owning
-  package/App/tool derived from the current inventory. Optional tasks use
-  explicit concept IDs.
-  `pnpm codex:map` prints JSON; optional thread metadata and JSON/HTML outputs
-  are local snapshots, not another ownership registry or authority for task
-  completion.
-- `tools/firebase-release` owns shared Nuxt/Firebase artifact preparation and local
-  preflight mechanics. App manifests own targets, build origins and release
-  policy. The native Misebox reset still needs deployment verification. See [release tooling](../../tools/firebase-release/README.md).
+- App manifests define development commands and ports. VS Code tasks and
+  debug configurations are maintained directly.
 - Generated Nuxt output, dist and node_modules are not authored source.
 
 Use the [IDE workflow](../../tools/ide/README.md) for focused checks and the

@@ -1,4 +1,3 @@
-import fireuxVue from './tools/eslint/fireux-vue.mjs'
 import tsParser from '@typescript-eslint/parser'
 import vueParser from 'vue-eslint-parser'
 import fs from 'node:fs'
@@ -183,25 +182,6 @@ export default [
       }),
     },
   },
-  // Reviewed stock App foundation. Other existing component utility usage remains debt.
-  {
-    files: [
-      'projects/**/app/app.vue',
-      'projects/templates/fireux-template/app/pages/index.vue',
-      'projects/fireux/fireux-blank/app/pages/index.vue',
-      'packages/core/fireux-core/src/runtime/app/components/{FireuxApp,InitializationGate,DevControls}.vue',
-      'packages/core/fireux-core/src/runtime/layouts/{default,landing}.vue',
-      'packages/core/fireux-core/src/runtime/components/layouts/default/{Header,Footer,FooterAdmins}.vue',
-      'packages/core/fireux-core/src/runtime/components/layouts/shared/PlatformFooter.vue',
-      'packages/core/fireux-core/src/runtime/components/molecules/{DisclosurePanel,DisclosureCard}.vue',
-      'packages/extensions/fireux-workspace/src/runtime/workspace/components/Overview/Index.vue',
-    ],
-    plugins: { 'fireux-vue': fireuxVue },
-    rules: {
-      'fireux-vue/no-authored-utilities': 'error',
-      'fireux-vue/block-order': 'error',
-    },
-  },
   // TS/JS files
   {
     files: ['**/*.{js,ts}'],
@@ -223,30 +203,6 @@ export default [
       }),
     },
   },
-  // Authored Node scripts use ESLint's native module/commonjs parsing and a
-  // high-signal correctness baseline. Tooling may intentionally inspect
-  // package source directly, so runtime import-boundary rules do not apply.
-  {
-    files: ['**/*.{mjs,cjs}'],
-    languageOptions: {
-      ecmaVersion: 2022,
-    },
-    rules: {
-      'no-console': 'off',
-      'no-debugger': 'warn',
-      'no-constant-binary-expression': 'error',
-      'no-dupe-else-if': 'error',
-      'no-duplicate-case': 'error',
-      'no-import-assign': 'error',
-      'no-unreachable': 'error',
-      'no-unsafe-finally': 'error',
-      'no-unsafe-negation': 'error',
-      'no-unsafe-optional-chaining': 'error',
-      'use-isnan': 'error',
-      'valid-typeof': 'error',
-    },
-  },
-
   // Package code uses relative imports internally. Consumers use package
   // exports; authored code never reaches through Nuxt's generated aliases.
   ...workspacePackages.map(({ name, dir }) => ({

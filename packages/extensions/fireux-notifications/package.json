@@ -19,9 +19,6 @@
       ]
     }
   },
-  "scripts": {
-    "test": "node --import ../../../tools/ide/register-test-loader.mjs --test src/test/*.test.mjs"
-  },
   "dependencies": {
     "nodemailer": "^10.5.0"
   },

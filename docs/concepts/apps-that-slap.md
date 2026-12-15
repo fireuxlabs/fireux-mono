@@ -63,8 +63,6 @@ remains local.
 - `packages/ecosystem/fireux-slap/src/module.ts`
 - `packages/ecosystem/fireux-slap/src/config/firebase/ecosystem.config.ts`
 - `packages/ecosystem/fireux-slap/src/config/module/runtime-config.ts`
-- `tools/fireux-launcher/apps.mjs`
-- `tools/ide/check.mjs` and `tools/ide/assets.mjs`
 - `packages/extensions/fireux-app/src/runtime/composables/landing/`
 - App `nuxt.config.ts`, `package.json`, `firebase.json`, and `public/img/app/*`
 
@@ -81,7 +79,7 @@ remains local.
 ## Verification and maintenance
 
 Build/type-check `fireux-slap` after package changes, then run the affected App’s
-focused checks and scoped asset audit. The former `scripts/guards` suite and
+focused checks and inspect its assets. The former `scripts/guards` suite and
 `pnpm guard` command are removed. Update this map when the family relationship,
 admission test, stable key, or presentation boundary changes. Keep candidate
 App lists and temporary migration status in implementation reports, not here.

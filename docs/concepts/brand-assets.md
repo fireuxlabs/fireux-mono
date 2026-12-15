@@ -41,7 +41,7 @@ at `/img/app/favicon.ico`. Each App owns its `ui.colors` settings in
 `app/app.config.ts` and any custom palette tokens in its stylesheet. Keep
 distinct artwork originals with the App outside its public kit.
 
-Run `pnpm check:assets` for the local files. Check the relevant page and colour
+Inspect the local files against the dimensions above. Check the relevant page and colour
 mode for the rendered artwork. Firestore media URLs and domain-owned assets
 have their own owners.
 

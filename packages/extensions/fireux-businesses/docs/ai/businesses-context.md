@@ -35,8 +35,6 @@ management scope. Business profile fields do not confer a Business subscription.
   collection and captured browser command intent.
 - `entities/Business/components/`: Business presentation.
 - `app/pages/workspace/business`: Core-framed Workspace entrance.
-- `tools/workspace-migrations/business-identity.mjs`: offline source-to-destination
-  plan retaining preimages. It does not connect to Firebase or apply writes.
 
 ## Migration boundary
 

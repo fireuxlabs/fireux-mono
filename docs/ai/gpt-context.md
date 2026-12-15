@@ -55,13 +55,9 @@ boundaries in the authorised reference experience. Record temporarily
 unaligned consumers as outstanding work and report their verification and
 release status separately.
 
-- Use the [IDE workflow](../../tools/ide/README.md) for source-owned tests and
-  generated tasks. Follow the
-  [pre-release development guidance](../../AGENTS.md#pre-release-product-development).
-- Follow the [authority and Git rules](../../AGENTS.md#authority-and-git)
-  for routine synchronization and checkpoints. Use the
-  [Walking Bridge guide](../../tools/walking-bridge/README.md) for its separate
-  controller and worker rules.
+- Use the [native commands](../../tools/ide/README.md) for App verification.
+  Follow the [authority and Git rules](../../AGENTS.md#authority-and-git)
+  for synchronization and checkpoints.
 
 ## Coordination and handoffs
 
@@ -72,8 +68,7 @@ In working mode, implement and verify agreed work and carry forward outstanding
 actions. The main Codex chat owns integration, verification and reporting. For
 cross-owner work, identify the responsible owner and affected consumers. Ask
 for authority, verification or documentation
-input when the scope calls for it. Use the [Codex Map](../../tools/ide/README.md#repository-and-codex-map)
-to find pinned specialist chats. Executable subagents are separate from those chats.
+input when the scope calls for it.
 
 After a meaningful checkpoint, update the relevant handoff or add a short one
 if the work needs a shared record. Include what changed, what was verified,

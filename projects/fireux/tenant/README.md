@@ -19,4 +19,4 @@ The App document uses the `standalone` role and `ecosystem_id: 'fireux'`.
 The legacy tenant setup and join pages are preserved under [legacy](legacy/)
 outside Nuxt discovery. Review any deployed usage of `/join` and
 `/onboarding`, verify authoritative database and catalogue records, and review
-the existing release tooling before a production cutover.
+the release gates before a production cutover.

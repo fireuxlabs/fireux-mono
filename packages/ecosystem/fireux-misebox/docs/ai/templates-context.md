@@ -74,7 +74,6 @@ injected owner data.
   consumers. It validates the explicit Kitchen path and reads the canonical
   root before projecting the saved flagship choice. App inputs remain request
   context. Main App previews can read a tenant Kitchen by its explicit ID.
-  `item-reader-internals.test.mjs` verifies these boundaries.
 - The `/templates` catalogue selects one Kitchen, displays its effective
   presentation inputs, checks Kitchen-level template readiness, and lists
   compatible presentations. The readiness check reports supplied values and

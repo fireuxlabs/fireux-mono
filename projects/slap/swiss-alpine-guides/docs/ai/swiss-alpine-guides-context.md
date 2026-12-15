@@ -56,15 +56,11 @@ direction before altering the absent approved portrait/helicopter assets.
 Re-read the App manifest, route, layout, API adapter and tests when changing
 this flow. Follow the repository hierarchy/spine, App config, layouts,
 components, brand-assets and Bookings maps for the relevant seam.
-Use App `prepare`, `typecheck`, `test` and `build:release` commands;
-run `test:site` and `test:seo` against the serving App for rendered metadata, connected graphs,
-route links, 404s and preview sitemap/robots outcomes; run the
-scoped asset audit and check mobile/desktop presentation. Verify API validation,
+Use App `prepare`, `typecheck` and `build`. Inspect rendered metadata, links,
+404s, sitemap, robots, assets and mobile/desktop presentation. Verify API validation,
 draft-only outcomes, route selection, reduced-motion handling and listener
 cleanup. A successful build does not prove live email delivery or booking.
-The manifest and `firebase.json` own the exact preview target; shared release
-tooling owns artifact preparation and Rules readback. Deployment remains an
-explicit action. No production launch or Rules/data change is implied.
+Verify the preview target, artifact and Rules independently before any authorised deployment.
 
 ## Living-context maintenance
 

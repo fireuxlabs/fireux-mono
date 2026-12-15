@@ -11,8 +11,7 @@ landing preserves the mountain animation and links into summer, winter, courses
 and all activity pages. Existing heli detail pages remain available. The App
 owns these facts and routes; Core owns canonical/social metadata, robots and
 sitemap transport. `app/utils/site-seo.ts` adds visible, sourced facts to Core’s
-graph. Legacy activities do not claim a current Service. `test:seo` and
-`test:site` check rendered responses and content coverage.
+graph. Legacy activities do not claim a current Service. Inspect rendered responses and content coverage.
 
 ## Before production indexing
 

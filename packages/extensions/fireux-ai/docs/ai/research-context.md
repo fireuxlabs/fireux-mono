@@ -71,9 +71,7 @@ Published context and proposed capabilities grant no execution permission.
 Start from the [research data contract](../../src/runtime/app/models/search-demand.ts),
 [reference validation](../../src/runtime/app/utils/search-demand.ts), and
 [server-only App-file loader](../../src/runtime/app/server/research/load-search-demand.ts).
-Use a currently registered App source when claiming a consumer. The
-[static review](../../src/test/research/review.test.mjs) exercises the
-presentation with AI execution disabled.
+Confirm a registered App consumer and inspect the presentation with AI execution disabled.
 
 ## Refresh and verification
 
@@ -82,13 +80,8 @@ implementation. Retain original observation dates; append new observations rathe
 than presenting historical findings as a fresh study. Validate source identities,
 job/tool/capability references, source paths and first-proof acceptance scope.
 
-Use the source-owned [research tests](../../../../../packages/extensions/fireux-ai/src/test/research/review.test.mjs)
-and [context tests](../../src/test/research-context.test.mjs), plus appropriate
-consumer typechecks and a visual check when the public presentation changes.
-Do not make live model requests merely to verify static context.
-The static-review regression exercises the real API with AI execution disabled,
-loads an App-owned fixture and renders all four review stages. Keep the loader's
-`jiti` dependency in this package. Apps importing the contract or validator
+Check consumer types and rendered research with AI execution disabled.
+Keep the loader's `jiti` dependency in this package. Apps importing the contract or validator
 declare `fireux-ai` directly; their authored data stays in the Apps.
 
 ## App context preparation

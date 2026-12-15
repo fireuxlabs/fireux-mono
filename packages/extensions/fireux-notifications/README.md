@@ -25,4 +25,4 @@ Consumers: Blank `/sandbox/notifications`, Docs `/docs/components/notifications`
 and Interlaken Bike Tours' development-only booking notification hook and preview.
 WhatsApp is not implemented in this email slice.
 
-Run `pnpm test:scope packages/extensions/fireux-notifications/src/test`.
+Verify delivery with the local preview transport before testing a live provider.

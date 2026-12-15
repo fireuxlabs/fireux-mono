@@ -137,6 +137,6 @@ consumer types.
 
 Start with the canonical Place/Kitchen models, `place-spine.ts`,
 `kitchen-readers.ts`, trusted media mutation boundaries, public/Workspace
-projectors, and Place's `src/test/identity-authority.test.mjs`. Verify the focused
+projectors and Place identity authority. Verify the focused
 package typechecks/builds and visually inspect logo, both wordmarks, card
 override, inherited Place fallback, and photographic Place media.

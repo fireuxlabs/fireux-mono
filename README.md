@@ -114,15 +114,9 @@ Concrete Apps, the reusable starter, and local test harnesses.
 
 | Name                    | Purpose                                             | Documentation                                |
 | ----------------------- | --------------------------------------------------- | -------------------------------------------- |
-| `eslint`                | FireUX Vue lint rules.                              | [Directory](tools/eslint/)                   |
-| `firebase-release`      | Portable Firebase SSR release artifacts and checks. | [README](tools/firebase-release/README.md)   |
 | `firefox-running-apps`  | Firefox integration for locally running Apps.       | [Directory](tools/firefox-running-apps/)     |
-| `fireux-launcher`       | Pick and launch local Apps.                         | [Directory](tools/fireux-launcher/)          |
-| `ide`                   | Editor setup, focused checks, and Codex Map.        | [README](tools/ide/README.md)                |
-| `mcp-firestore`         | Firestore MCP integration.                          | [Directory](tools/mcp-firestore/)            |
+| `ide`                   | Native development and verification commands.        | [README](tools/ide/README.md)                |
 | `misebox-migrations`    | Misebox data migration scripts and notes.           | [README](tools/misebox-migrations/README.md) |
-| `package-config`        | Build package configuration exports.                | [Directory](tools/package-config/)           |
 | `scripts-parked`        | Parked repository scripts.                          | [Directory](tools/scripts-parked/)           |
 | `vscode-fireux-toolbar` | VS Code toolbar for local FireUX Apps and files.    | [Directory](tools/vscode-fireux-toolbar/)    |
-| `walking-bridge`        | Approved GitHub handoffs for local Codex execution. | [README](tools/walking-bridge/README.md)     |
 | `workspace-migrations`  | Workspace record migration and planning scripts.    | [Directory](tools/workspace-migrations/)     |

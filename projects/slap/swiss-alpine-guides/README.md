@@ -26,11 +26,8 @@ draft addressed to the appropriate published operator contact. It does not store
 customer data, send email, allocate inventory, take payment or confirm bookings.
 The visitor reviews and sends the draft through their mail client.
 
-Run App `dev` on port 3036, `typecheck`, `test`, `test:seo`, `test:site`, and
-`build:release`. Rendered tests require the serving App; set `ALPINE_TEST_ORIGIN`
-for the deployed preview. Release commands use the existing Slap Firebase project,
-artifact tooling and development Rules readback. They do not change Rules or live
-business records. Preserve unrelated work in the shared checkout.
+Run App `dev` on port 3036, `typecheck` and `build`. Verify rendered responses manually.
+The automated release preflight is retired. Verify the target and deployed policy before any approved upload.
 
 Preview: https://prototype-swiss-alpine-guides.web.app
 Earlier alias: https://swiss-alpine-guides-prototype.web.app

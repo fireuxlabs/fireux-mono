@@ -73,9 +73,6 @@ rendering. Neither side copies the other's data authority.
 - `scripts/firebase/sharer/firebase.json`
 - `scripts/firebase/sharer/firestore.rules`
 - `scripts/firebase/sharer/firestore.indexes.json`
-- `scripts/_lib/app-registry.mjs`
-- `scripts/guards/ecosystem.mjs`
-- `scripts/guards/projects.mjs`
 
 ## Delta register
 

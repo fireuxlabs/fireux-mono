@@ -130,10 +130,9 @@ membership fields require reconciliation before reuse.
 ## Release and migration
 
 Rules, Hosting, Auth, Storage, and data releases have distinct scope. Approval
-for one does not authorize the others. The
-[Firebase release tool](../../tools/firebase-release/README.md) is intended
-to verify App upload targets. Its missing Rules composer is a
-[release tooling blocker](../roadmaps/fireux-priorities.md#release-and-verification-gates).
+for one does not authorize the others. The former release preflight is retired.
+Verify the [release gates](../roadmaps/fireux-priorities.md#release-and-verification-gates)
+independently before any authorised upload.
 
 - For an authorized Rules change, confirm the exact project, named database
   or Storage bucket and reviewed source. Preserve the current deployed

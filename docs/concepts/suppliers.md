@@ -133,13 +133,11 @@ A known price requires a currency. Updates check this invariant against the curr
 record inside the same transaction as Supplier authority. Metadata accepts JSON
 values representable by Firestore, excluding directly nested arrays. Presentation
 uses the currency's minor-unit precision and distinguishes unknown, zero and
-positive fractional unit prices. `src/test/supplier-item-commands.test.mjs` proves
-these value, immutable-reference and membership-revocation boundaries.
+positive fractional unit prices.
 
 ## Verification
 
-Run focused `src/test/supplier-model-shape.test.mjs`,
-`src/test/supplier-detail.test.mjs`, Supplier onboarding and Team checks for their respective changes. Use the owning Bringli App typecheck and
+Verify model shape, Detail, onboarding and Team as affected. Use the Bringli App typecheck and
 route checks for runtime changes. The former guard suite is removed. Rules
 changes require separately authorized target-specific verification; browser
 projection tests do not prove deployed Rules or production readiness.

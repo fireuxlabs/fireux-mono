@@ -147,16 +147,9 @@ async function activate(context) {
   const killApp = async (app) => {
     if (!app) return
 
-    if (!app.killScript) {
-      await vscode.window.showWarningMessage(`No stop command is defined for ${app.name}. Stop its dev task or terminal.`)
-      return
-    }
-    const taskLabel = `pnpm kill:${app.key}`
-    const ranTask = await runTaskIfPresent(taskLabel)
-    if (ranTask) return
-
-    const terminal = ensureNamedTerminal(`Kill ${app.name} (${app.port})`, { cwd })
-    terminal.sendText(`pnpm kill:${app.key}`)
+    const execution = vscode.tasks.taskExecutions.find(({ task }) => task.name === app.taskLabel)
+    if (execution) execution.terminate()
+    else await vscode.window.showInformationMessage('Stop this server in its development terminal.')
   }
 
   const resolveAppFromArg = (arg) => {

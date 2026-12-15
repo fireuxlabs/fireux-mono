@@ -92,6 +92,7 @@ is available.
 | 53C | Architectural canon consolidation | Complete |
 | 53D | Core, Auth, App and AppUser | Complete |
 | 53E | Workspace | Complete |
+| 53E.4 | Repository MJS retirement and native development commands | Complete |
 | 53F | Project | Complete |
 | 53G | Kitchen | Next |
 | 53H | Item | Pending |
@@ -104,6 +105,17 @@ alignment separately. During 53G, compare the repeated empty-membership
 check, cancellation and AppUser refresh in the Kitchen and Project providers
 against the [Workspace convention](../concepts/workspace.md#workspace-creation).
 Item and Menu routes and readers await owner-level alignment.
+
+The [native development workflow](../../tools/ide/README.md) replaces the
+repository MJS tooling. Retirement removed 258 test files, including automated
+coverage of authorisation, account changes and transaction behaviour. Verify
+these boundaries independently in affected slices. The IDE, asset and release
+checks are also retired. Keep the release gates below in force.
+
+At integration, Misebox had 20 existing client diagnostics and none on the
+server. Its native CI typecheck fails until those diagnostics are resolved.
+The separate package check also fails on unresolved Vue auto-imports
+(`provide` and `inject`) in Workspace. Keep both checks enabled.
 
 For 54 retain Menu sections and ordering, historical La Tap Berne Menu recovery,
 selling options and pricing, Item availability, Drinks import, customer-facing
@@ -128,8 +140,10 @@ acceptance before starting the next slice.
 - **Production Rules and IAM.** Verify the exact target, shared named-database
   compatibility, permissions and rollback source before release. See the
   [Rules release boundary](../ai/firestore-mutations-context.md#explicit-open-development-rules).
-- **Release CLI.** Repair the missing Core Rules composer import in the
-  [release CLI](../../tools/firebase-release/cli.mjs) and verify startup.
+- **Release preflight.** The shared CLI and automated checks are retired.
+  Keep release blocked until the exact App, project, origin, Hosting site,
+  function target, artifact contents and deployed policy have been verified.
+  Native builds do not perform these checks.
 - **Legacy App installation.** Repair the missing `fireux-core/config/app/firebase`
   export when aligning Swiss Alpine Guides, Yellow Velo, Kjordi and
   Richies Reinigung. Verify normal `nuxt prepare` afterward.

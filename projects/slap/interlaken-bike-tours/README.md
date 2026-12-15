@@ -10,13 +10,8 @@ or assembly.
 - `pnpm typecheck`: check Vue and TypeScript sources.
 - `firebase.json`: dedicated prototype Hosting site and App-owned SSR function.
 
-For the existing noindex preview, run `pnpm build:release`,
-`pnpm deploy:preflight`, then `pnpm deploy:preview`. The release build uses the
-preview's HTTPS origin and this App's Firebase web identity from the build
-environment. The preview function uses Firebase-provided runtime settings and
-the reviewed [runtime environment](server/firebase.runtime-env.json). Upload
-checks the deployed Slap development Rules against the ecosystem template before
-updating the preview's Hosting site and SSR codebase.
+The preview release preflight is retired. Verify the HTTPS origin, Firebase identity,
+[runtime environment](server/firebase.runtime-env.json), deployed Rules, Hosting site and SSR target before release.
 
 Core and Slap are registered through the App's native runtime layers. The App
 also directly registers `fireux-bookings` for its server-side Google Calendar
@@ -39,8 +34,7 @@ It validates the confirmed API response and passes the host’s reference, group
 price, local departure/timezone and catalogue meeting point through the shared
 receipt-details contract. A failed or malformed completion remains uncertain;
 repeating that intent in the current form does not send another request.
-This is in-memory protection, not durable replay after reload. Source checks for
-this boundary live in `tests/composables/tour-booking.test.mjs`.
+This in-memory protection ends on reload.
 
 Enquiry controls open a prepared WhatsApp/email draft; they do not persist
 enquiries or send messages. `/book` is the separate instant-confirmation flow.
@@ -87,7 +81,7 @@ removes the preference, owned worker and cache, while Update and reload
 deliberately applies a waiting worker. An already-open page may retain worker
 control until reloaded or closed. Shared behavior is owned by Core
 `src/config/app/pwa.ts`, `src/runtime/composables/pwa/controller.ts`,
-`src/runtime/components/Pwa` and `src/test/pwa.test.mjs`.
+`src/runtime/components/Pwa`.
 
 The public layout uses the Core header, with Blog and Products available in its
 navigation. It consumes Core `FireLayoutsSharedPlatformFooter` for FireUX attribution
@@ -106,15 +100,8 @@ spoken guide languages do not establish translated pages. Search measurement
 is planned, not connected. The existing business website remains the public
 reference until a separately approved launch and migration.
 
-After building and serving the production output locally, run `pnpm test:seo`
-(default origin `http://127.0.0.1:3035`; override with `BIKE_TOURS_TEST_ORIGIN`).
-These checks verify rendered canonical/noindex/social metadata, preview sitemap
-exclusion, missing-tour status, manifest identity and the generated robots file.
-They do not establish public deployment or search performance.
-
-Run `pnpm test:bookings` for the local booking/Calendar boundary checks. The
-tests use an in-memory booking store and mocked Google responses; they do not
-write the App's Firebase database or Ben's Calendar.
+Inspect rendered metadata, sitemap exclusions, missing-tour status, manifest and robots locally.
+Verify booking and Calendar boundaries without live provider writes.
 
 ## Client and launch scope
 
@@ -137,8 +124,7 @@ at 09:00; a confirmed date becomes unavailable. References start with `local-`.
 Restarting the server clears test bookings. This does not write Firestore or Google
 Calendar and does not test provider credentials or durable persistence.
 
-Run `pnpm test:scope projects/slap/interlaken-bike-tours/tests/booking-local.test.mjs`
-for confirmation, conflict and validation checks.
+Verify confirmation, conflict and validation locally.
 
 ## Business Workspace
 

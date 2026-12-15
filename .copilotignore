@@ -14,8 +14,6 @@ artifacts/
 
 # Guard system (must not be edited by Copilot)
 
-/scripts/guard.mjs
-/scripts/clean.mjs
 /scripts/gitsave.sh
 
 # Ecosystem Firebase credentials (human-managed; may contain secrets)

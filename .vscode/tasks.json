@@ -36,22 +36,6 @@
       }
     },
     {
-      "label": "pnpm kill:bringli",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:bringli"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
       "label": "pnpm dev:buenohost",
       "type": "process",
       "command": "pnpm",
@@ -59,22 +43,6 @@
         "--dir",
         "projects/buenohost/buenohost-app",
         "dev"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "pnpm kill:buenohost",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:buenohost"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -104,22 +72,6 @@
       }
     },
     {
-      "label": "pnpm kill:book-with-nats",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:book-with-nats"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
       "label": "pnpm dev:ausfinn-apartments",
       "type": "process",
       "command": "pnpm",
@@ -127,22 +79,6 @@
         "--dir",
         "projects/buenohost/ausfinn-apartments",
         "dev"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "pnpm kill:ausfinn-apartments",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:ausfinn-apartments"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -172,22 +108,6 @@
       }
     },
     {
-      "label": "pnpm kill:fireux",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:fireux"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
       "label": "pnpm dev:tenant",
       "type": "process",
       "command": "pnpm",
@@ -195,22 +115,6 @@
         "--dir",
         "projects/fireux/tenant",
         "dev"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "pnpm kill:tenant",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:tenant"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -240,22 +144,6 @@
       }
     },
     {
-      "label": "pnpm kill:find-my-seo",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:find-my-seo"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
       "label": "pnpm dev:sproochli",
       "type": "process",
       "command": "pnpm",
@@ -263,22 +151,6 @@
         "--dir",
         "projects/fireux/sproochli",
         "dev"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "pnpm kill:sproochli",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:sproochli"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -308,22 +180,6 @@
       }
     },
     {
-      "label": "pnpm kill:go-qr",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:go-qr"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
       "label": "pnpm dev:fireux-blank",
       "type": "process",
       "command": "pnpm",
@@ -331,22 +187,6 @@
         "--dir",
         "projects/fireux/fireux-blank",
         "dev"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "pnpm kill:fireux-blank",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:fireux-blank"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -376,22 +216,6 @@
       }
     },
     {
-      "label": "pnpm kill:holzworm",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:holzworm"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
       "label": "pnpm dev:lifeguard-community",
       "type": "process",
       "command": "pnpm",
@@ -399,22 +223,6 @@
         "--dir",
         "projects/fireux/lifeguard-community",
         "dev"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "pnpm kill:lifeguard-community",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:lifeguard-community"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -462,22 +270,6 @@
       }
     },
     {
-      "label": "pnpm kill:granite",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:granite"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
       "label": "pnpm dev:misebox",
       "type": "process",
       "command": "pnpm",
@@ -485,22 +277,6 @@
         "--dir",
         "projects/misebox/misebox-app",
         "dev"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "pnpm kill:misebox",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:misebox"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -530,22 +306,6 @@
       }
     },
     {
-      "label": "pnpm kill:la-tap-berne",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:la-tap-berne"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
       "label": "pnpm dev:bangin-coffee",
       "type": "process",
       "command": "pnpm",
@@ -553,22 +313,6 @@
         "--dir",
         "projects/misebox/bangin-coffee",
         "dev"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "pnpm kill:bangin-coffee",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:bangin-coffee"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -598,22 +342,6 @@
       }
     },
     {
-      "label": "pnpm kill:baeren-ringgenberg",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:baeren-ringgenberg"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
       "label": "pnpm dev:interlaken-essen",
       "type": "process",
       "command": "pnpm",
@@ -621,22 +349,6 @@
         "--dir",
         "projects/misebox/interlaken-essen",
         "dev"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "pnpm kill:interlaken-essen",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:interlaken-essen"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -666,22 +378,6 @@
       }
     },
     {
-      "label": "pnpm kill:friiites",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:friiites"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
       "label": "pnpm dev:sharer",
       "type": "process",
       "command": "pnpm",
@@ -689,22 +385,6 @@
         "--dir",
         "projects/sharer/sharer-app",
         "dev"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "pnpm kill:sharer",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:sharer"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -734,22 +414,6 @@
       }
     },
     {
-      "label": "pnpm kill:kjordi",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:kjordi"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
       "label": "pnpm dev:slap",
       "type": "process",
       "command": "pnpm",
@@ -768,22 +432,6 @@
       }
     },
     {
-      "label": "pnpm kill:slap",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:slap"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
       "label": "pnpm dev:yellow-velo",
       "type": "process",
       "command": "pnpm",
@@ -791,22 +439,6 @@
         "--dir",
         "projects/slap/yellow-velo",
         "dev"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "pnpm kill:yellow-velo",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:yellow-velo"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -872,22 +504,6 @@
       }
     },
     {
-      "label": "pnpm kill:werkbox",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:werkbox"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
       "label": "pnpm dev:richies",
       "type": "process",
       "command": "pnpm",
@@ -895,191 +511,6 @@
         "--dir",
         "projects/werkbox/richies-reinigung",
         "dev"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "pnpm kill:richies",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "kill:richies"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "FireUX: Check changed files",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "check:changed"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [
-        "$eslint-stylish",
-        "$tsc"
-      ],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "FireUX: Lint changed files",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "lint:changed"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": "$eslint-stylish",
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "FireUX: Check formatting of changed files",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "format:changed"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "FireUX: Test current file or owner",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "test:scope",
-        "${file}"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "FireUX: Typecheck current owner",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "typecheck:scope",
-        "${file}"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": "$tsc",
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "FireUX: Check current owner",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "check:scope",
-        "${file}"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [
-        "$eslint-stylish",
-        "$tsc"
-      ],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "FireUX: Unit tests",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "test:unit"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "FireUX: Verify IDE configuration",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "ide:check"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "FireUX: Check local development setup",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "ide:doctor"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "FireUX: Open checkout in VS Code",
-      "type": "process",
-      "command": "pnpm",
-      "args": [
-        "ide:open"
       ],
       "options": {
         "cwd": "${workspaceFolder}"

@@ -172,7 +172,6 @@ reports into one generic Finance workspace.
 - `packages/extensions/fireux-finance/src/runtime/components/Finance/ReportMetricSummary.vue`
 - `packages/extensions/fireux-finance/src/runtime/components/Finance/ReportTrend.vue`
 - `packages/extensions/fireux-finance/src/runtime/server/finance/financial-fact.ts`
-- `scripts/guards/finance.mjs`
 - `packages/extensions/fireux-kitchens/src/runtime/kitchen/models/order.model.ts`
 - `packages/extensions/fireux-kitchens/src/runtime/kitchen/models/sale.model.ts`
 - `packages/extensions/fireux-kitchens/src/runtime/kitchen/models/finance-report.model.ts`
@@ -193,7 +192,6 @@ reports into one generic Finance workspace.
 - `packages/extensions/fireux-kitchens/src/runtime/server/api/menus/[menuId]/orders/[orderId]/checkout-session.post.ts`
 - `packages/ecosystem/fireux-misebox/src/config/firebase/firestore.template.rules`
 - `scripts/firebase/misebox/firestore.rules`
-- `scripts/deploy-misebox-firestore-rules.mjs`
 
 ## Refresh and verification
 

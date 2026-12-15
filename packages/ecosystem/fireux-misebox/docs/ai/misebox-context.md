@@ -118,8 +118,7 @@ the affected route. Follow links only as the task needs them. Consult
 [Kitchens glossary](../../../../extensions/fireux-kitchens/docs/menu-service-glossary.md)
 for product language.
 
-Use Firefox Developer Edition for development and browser verification. See
-the [IDE browser convention](../../../../../tools/ide/README.md#apps-and-debugging).
+Use Firefox Developer Edition for development and browser verification.
 Use disposable data for authorized write verification and proportionate source-owned checks.
 Verify the real interaction, exact target and account isolation when those
 boundaries change. Local evidence applies to the exercised target and scope.

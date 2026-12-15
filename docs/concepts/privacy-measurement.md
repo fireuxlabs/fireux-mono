@@ -66,7 +66,7 @@ process memory; it never persists or logs a raw address.
 
 The PWA policy and verification entrypoints are Core `src/config/app/pwa.ts`,
 `src/runtime/composables/pwa/controller.ts`, `src/runtime/components/Pwa`,
-`src/runtime/components/Legal/BrowserStorage.vue` and `src/test/pwa.test.mjs`.
+`src/runtime/components/Legal/BrowserStorage.vue`.
 Browser checks must separately confirm fresh-visit storage, opt-in, cache
 contents, removal and deliberate update/reload behavior.
 

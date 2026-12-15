@@ -186,8 +186,7 @@ Offline safety checks:
 
 ## La Tap preparation and recipe import
 
-The `la-tap-prep/import.mjs` runner is retired and refuses execution before
-credentials or Firebase access. Its JSON inputs and pure validation tests remain
+The preparation importer and its tests are retired. Retained JSON inputs are
 historical evidence, not approved La Tap recipes. They contain internet-derived
 guesses that must not be reapplied as venue facts.
 

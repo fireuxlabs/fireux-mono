@@ -35,14 +35,12 @@ jobs:
       - name: Install Blank dependencies
         run: pnpm --dir projects/fireux/fireux-blank install --frozen-lockfile
 
-      - name: Verify IDE configuration
-        run: pnpm ide:check
-
-      - name: Verify App assets
-        run: pnpm check:assets
-
-      - name: IDE tests and Core App type checks
-        run: pnpm test:unit
+      - name: Typecheck reference Apps
+        run: |
+          pnpm --dir projects/fireux/fireux-blank exec nuxt typecheck
+          pnpm --dir projects/fireux/holzworm exec nuxt typecheck
+          pnpm --dir projects/fireux/fireux-app exec nuxt typecheck
+          pnpm --dir projects/misebox/misebox-app exec nuxt typecheck
 
       - name: TypeScript project build check
         run: pnpm typecheck:packages

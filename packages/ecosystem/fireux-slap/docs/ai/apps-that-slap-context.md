@@ -74,10 +74,8 @@ composition references. The App does not maintain a separate site-wide CSS
 system. `Booking` (`components/Booking/Index.vue`) owns the visitor form and consumes the existing App
 booking API; shared domain authority stays in Bookings.
 
-Bike Tours owns its noindex preview release commands in its
-[App manifest](../../../../../projects/slap/interlaken-bike-tours/package.json).
-They use the shared artifact tooling with the existing Slap development Rules
-readback and the App's explicit preview target.
+Bike Tours retains a noindex preview. Verify its target and deployed Rules
+independently before any authorised release.
 
 Swiss Alpine Guides (`projects/slap/swiss-alpine-guides`) composes the ordinary
 `FireuxApp` root with an App-local branded layout and landing scenes. Its
@@ -167,7 +165,7 @@ changes; keep candidate lists and migration plans out of living context.
 - If an App changes ecosystem, separately verify its manifest, Nuxt config,
   Firebase/database authority, dependencies, brand assets, and affected routes.
   Check that its deployment command still has an implementation before use;
-  Nuxt/Firebase artifact mechanics now live in `tools/firebase-release`;
+  the former automated release preflight is retired.
   App targets, reviewed runtime environment and release policy remain explicit.
   Backend provisioning and Rules deployment remain separate.
   Presentation consumption alone requires none of those ownership changes.
