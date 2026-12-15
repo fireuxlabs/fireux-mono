@@ -116,8 +116,8 @@ checks are also retired. Keep the release gates below in force.
 At integration, Misebox had 20 existing client diagnostics and none on the
 server. After Kitchen alignment four client diagnostics remain in the Item
 and Menu studies (53H and 53I). Native typechecking still fails on those.
-The separate package check also fails on unresolved Vue auto-imports
-(`provide` and `inject`) in Workspace. Keep both checks enabled.
+Standalone Workspace TypeScript passes. Wider package checks still expose
+retired Core imports and declaration portability errors. Keep the checks enabled.
 
 For 54 retain Menu sections and ordering, historical La Tap Berne Menu recovery,
 selling options and pricing, Item availability, Drinks import, customer-facing
@@ -146,9 +146,9 @@ acceptance before starting the next slice.
   Keep release blocked until the exact App, project, origin, Hosting site,
   function target, artifact contents and deployed policy have been verified.
   Native builds do not perform these checks.
-- **Legacy App installation.** Repair the missing `fireux-core/config/app/firebase`
-  export when aligning Swiss Alpine Guides, Yellow Velo, Kjordi and
-  Richies Reinigung. Verify normal `nuxt prepare` afterward.
+- **Legacy App installation.** Yellow Velo, Kjordi and Richies Reinigung
+  skip preparation under CI. Replace their historical builder when aligning
+  each App and verify ordinary installation outside CI.
 
 ## AppUser reference validation
 
@@ -165,10 +165,10 @@ Blank, Holzworm, and the Michel catalogue use native Nuxt with inline
 server-only Firebase placeholders supplied by environment overrides. Move
 those settings into their owning Firebase config files when aligning those Apps.
 
-The 24 wrapper-based App and template configs remain for their respective
-alignment slices. Interlaken Bike Tours wraps the builder output in
-`defineNuxtConfig()` and still depends on the historical builder. The
-[App builder](../../packages/extensions/fireux-app/src/config.ts) requires
+Swiss Alpine Guides and Interlaken Bike Tours use native configuration for
+preparation. Both still require runtime and Firebase alignment before release.
+Remaining wrapper-based Apps and templates depend on the historical
+[App builder](../../packages/extensions/fireux-app/src/config.ts), which requires
 `NUXT_FIREBASE_APP_ID` and imports the retired Core Firebase module. Preserve
 each App's Firebase target and capabilities when replacing its builder.
 

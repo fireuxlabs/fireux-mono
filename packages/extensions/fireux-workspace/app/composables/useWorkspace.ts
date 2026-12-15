@@ -1,9 +1,14 @@
 // packages/extensions/fireux-workspace/app/composables/useWorkspace.ts
-import type { InjectionKey } from 'vue'
+import { inject, provide, type InjectionKey } from 'vue'
 
-const workspaceKey: InjectionKey<ReturnType<typeof provideWorkspace>> = Symbol('workspace')
+interface Workspace {
+  auth: ReturnType<typeof useAuth>
+  appUserDetail: ReturnType<ReturnType<typeof useAppUser>['detail']>
+}
 
-export function provideWorkspace() {
+const workspaceKey: InjectionKey<Workspace> = Symbol('workspace')
+
+export function provideWorkspace(): Workspace {
   const workspace = {
     auth: useAuth(),
     appUserDetail: useAppUser().detail(),

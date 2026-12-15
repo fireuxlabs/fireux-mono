@@ -4,7 +4,9 @@ Complete source-backed client-review website for the operator’s summer and win
 activities, courses, rentals, gift vouchers, private groups and contact enquiries.
 The original mountain-ascent landing and traditional navigation remain.
 
-The App uses `FireuxApp`, native Nuxt UI and Core SEO transport. App content owns
+Native Nuxt configuration loads Core, Slap and Nuxt UI. Installation runs
+`nuxt prepare`. The historical shell and SEO imports still require alignment
+before a build or preview release. App content owns
 17 activity families and 44 non-heli programmes, plus five heli routes. Original
 activity photographs, English/German source links and conflicting published facts
 are recorded in `app/content/activities.json` and `docs/content-sources.md`.

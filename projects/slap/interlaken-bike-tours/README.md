@@ -6,16 +6,17 @@ page metadata live in `app/content`; the website has no runtime Ignition brief
 or assembly.
 
 - `pnpm dev`: local preview on port 3035.
-- `pnpm build`: compile the FireUX runtime for Firebase SSR.
+- `pnpm build`: check the native build. Preparation passes, but historical
+  Core imports and Firebase SSR configuration still require alignment before release.
 - `pnpm typecheck`: check Vue and TypeScript sources.
 - `firebase.json`: dedicated prototype Hosting site and App-owned SSR function.
 
 The preview release preflight is retired. Verify the HTTPS origin, Firebase identity,
 [runtime environment](server/firebase.runtime-env.json), deployed Rules, Hosting site and SSR target before release.
 
-Core and Slap are registered through the App's native runtime layers. The App
-also directly registers `fireux-bookings` for its server-side Google Calendar
-adapter in `server/utils/tour-calendar.ts`. The visitor booking page checks a
+The App extends Core, Slap, Businesses and Bookings layers. Its native
+configuration registers Bookings components and server imports directly.
+`server/utils/tour-calendar.ts` consumes the Calendar adapter. The visitor booking page checks a
 configured departure (09:00 by default) against Ben's calendar, working days, closed dates and a Business-scoped daily booking lock. It composes the shared `confirmBooking` lifecycle with an App-owned tour adapter, Business-scoped storage and Calendar integration, then inserts the Calendar event before showing an
 on-screen confirmation. Current catalog prices are fixed per person. There is
 no payment, production confirmation email or cancellation flow. The Business Workspace manages availability and shows booking records. A provider failure after event creation begins retains the pending reservation for manual reconciliation and returns its booking reference. Do not retry it until the operator has reconciled Calendar and storage.

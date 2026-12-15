@@ -30,30 +30,70 @@ jobs:
           cache: 'pnpm'
 
       - name: Install dependencies
+        id: install
         run: pnpm install --frozen-lockfile
 
       - name: Install Blank dependencies
+        id: blank
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: pnpm --dir projects/fireux/fireux-blank install --frozen-lockfile
 
-      - name: Typecheck reference Apps
-        run: |
-          pnpm --dir projects/fireux/fireux-blank exec nuxt typecheck
-          pnpm --dir projects/fireux/holzworm exec nuxt typecheck
-          pnpm --dir projects/fireux/fireux-app exec nuxt typecheck
-          pnpm --dir projects/misebox/misebox-app exec nuxt typecheck
+      - name: Prepare Blank
+        id: prepare_blank
+        if: ${{ !cancelled() && steps.blank.outcome == 'success' }}
+        run: pnpm --dir projects/fireux/fireux-blank exec nuxt prepare
 
-      - name: TypeScript project build check
-        run: pnpm typecheck:packages
+      - name: Typecheck Blank
+        if: ${{ !cancelled() && steps.prepare_blank.outcome == 'success' }}
+        run: pnpm --dir projects/fireux/fireux-blank exec nuxt typecheck
 
-      - name: ESLint
-        run: pnpm lint
-
-      - name: Build packages
-        run: pnpm build:packages
-
-      - name: Build baseline Nuxt app
+      - name: Build Blank
+        if: ${{ !cancelled() && steps.prepare_blank.outcome == 'success' }}
         run: pnpm build:nuxt-baseline
 
-      - name: Summary
-        run: |
-          echo 'CI completed.'
+      - name: Prepare Holzworm
+        id: prepare_holzworm
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm --dir projects/fireux/holzworm exec nuxt prepare
+
+      - name: Typecheck Holzworm
+        if: ${{ !cancelled() && steps.prepare_holzworm.outcome == 'success' }}
+        run: pnpm --dir projects/fireux/holzworm exec nuxt typecheck
+
+      - name: Prepare Platform
+        id: prepare_platform
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm --dir projects/fireux/fireux-app exec nuxt prepare
+
+      - name: Typecheck Platform
+        if: ${{ !cancelled() && steps.prepare_platform.outcome == 'success' }}
+        run: pnpm --dir projects/fireux/fireux-app exec nuxt typecheck
+
+      - name: Build Platform
+        if: ${{ !cancelled() && steps.prepare_platform.outcome == 'success' }}
+        run: pnpm --dir projects/fireux/fireux-app build
+
+      - name: Prepare Misebox
+        id: prepare_misebox
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm --dir projects/misebox/misebox-app exec nuxt prepare
+
+      - name: Typecheck Misebox
+        if: ${{ !cancelled() && steps.prepare_misebox.outcome == 'success' }}
+        run: pnpm --dir projects/misebox/misebox-app exec nuxt typecheck
+
+      - name: Build Misebox
+        if: ${{ !cancelled() && steps.prepare_misebox.outcome == 'success' }}
+        run: pnpm --dir projects/misebox/misebox-app build
+
+      - name: ESLint
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm lint
+
+      - name: Typecheck packages
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm typecheck:packages
+
+      - name: Build packages
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm build:packages
