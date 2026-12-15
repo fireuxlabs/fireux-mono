@@ -47,7 +47,7 @@
 import type { KitchenItemFields } from '../shared/item.model'
 
 const { kitchenId, kitchenDetail: { data: kitchen }, error: kitchenError } = useKitchenWorkspace()
-const { data: items, error, create, scopeKey } = useKitchenItemCollection(kitchenId)
+const { data: items, error, create, scopeKey } = useKitchenItem(kitchenId).collection()
 const search = ref('')
 const category = ref('all')
 const alphabetical = ref(false)

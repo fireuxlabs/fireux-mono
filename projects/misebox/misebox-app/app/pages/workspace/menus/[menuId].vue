@@ -42,9 +42,9 @@ const route = useRoute()
 const menuId = computed(() => typeof route.params.menuId === 'string' ? route.params.menuId : undefined)
 const { kitchenId } = useKitchenWorkspace()
 const { data: menu, error, scopeKey, saving, update } = useKitchenMenuDetail(kitchenId, menuId)
-const { data: choices, error: catalogueError } = useKitchenItemCollection(() =>
+const { data: choices, error: catalogueError } = useKitchenItem(() =>
   menu.value && !menu.value.catalogue ? kitchenId.value : undefined,
-)
+).collection()
 const catalogue = computed(() => menu.value?.catalogue ?? choices.value)
 const menus = { label: 'Menus', to: '/workspace/menus' }
 const breadcrumb = computed(() => menu.value ? [menus, { label: menu.value.name }] : [menus])

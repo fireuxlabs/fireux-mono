@@ -1,4 +1,4 @@
-// packages/extensions/fireux-kitchens/server/api/kitchen/[id]/items/create.post.ts
+// packages/extensions/fireux-kitchens/server/api/kitchen/[id]/items/index.post.ts
 import { createError, defineEventHandler, readBody, setResponseStatus } from 'h3'
 import { createItem } from '../../../../../entities/Kitchen/records/Item/server/create'
 import { hasMiseboxKitchenWorkspace } from '../../../../../entities/Kitchen/server/read-scope'

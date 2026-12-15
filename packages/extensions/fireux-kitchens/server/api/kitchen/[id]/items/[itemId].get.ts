@@ -1,8 +1,8 @@
-// packages/extensions/fireux-kitchens/server/api/kitchen/[id]/items/[itemId]/detail.get.ts
+// packages/extensions/fireux-kitchens/server/api/kitchen/[id]/items/[itemId].get.ts
 import { getRouterParam, createError, defineEventHandler } from 'h3'
-import { readItemDetail } from '../../../../../../entities/Kitchen/records/Item/server/read'
-import { hasMiseboxKitchenWorkspace } from '../../../../../../entities/Kitchen/server/read-scope'
-import { requireKitchenRead } from '../../../../../../entities/Kitchen/server/require-read'
+import { readItemDetail } from '../../../../../entities/Kitchen/records/Item/server/read'
+import { hasMiseboxKitchenWorkspace } from '../../../../../entities/Kitchen/server/read-scope'
+import { requireKitchenRead } from '../../../../../entities/Kitchen/server/require-read'
 
 export default defineEventHandler(async (event) => {
   if (!hasMiseboxKitchenWorkspace(event)) {

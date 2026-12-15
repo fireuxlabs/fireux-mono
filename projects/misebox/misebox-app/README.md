@@ -82,15 +82,11 @@ source, ingredients, explicit allergen statuses, and nutrition with a serving
 or quantity basis. Production and procurement stay in their respective
 example content. The App supplies all fixtures.
 
-The [KitchenItem study](app/pages/docs/components/kitchen/item.vue) and the
-[MenuItem study](app/pages/docs/components/menu/item.vue) share a fixture for one
-unpriced Tortilla de Patata KitchenItem. The Lunch Menu placement supplies
-CHF 12 and the Evening Menu placement supplies CHF 16. Each placement's
-selling price is used in the listing and in Detail after selection. The
-KitchenItem supplies identity and culinary information. Production economics
-belong to the Kitchen context, while Core Item retains generic optional price
-support. Customer detail acquisition will need its own access boundary and
-must retain the selected MenuItem's selling price.
+The [KitchenItem study](app/pages/docs/components/kitchen/item.vue) shows the
+current model and the shared Tortilla de Patata example. The
+[MenuItem study](app/pages/docs/components/menu/item.vue) references that
+Item by ID. Its Lunch and Evening placements supply CHF 12 and CHF 16
+respectively in both the listing and the selected Detail.
 
 ## Local Firebase connection
 

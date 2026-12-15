@@ -3,7 +3,7 @@
   <UPage>
     <UPageHeader
       title="MenuItem"
-      description="Each MenuItem references a KitchenItem and carries the selling price for its Menu."
+      description="Both Menus reference the same Kitchen Item. Each placement can set its own selling price."
     >
       <template #links>
         <UButton to="/docs/components/menu" label="Menu" color="neutral" variant="outline" />
@@ -13,24 +13,30 @@
 
     <UPageBody>
       <UPageGrid>
-        <MenuItemStudyCollection
-          v-for="menu in menuPriceStudy"
-          :key="menu.id"
-          :menu="menu"
-          :currency="menuStudyCurrency"
-          @select="openItem(menu.name, $event)"
-        />
+        <UPageCard v-for="menu in menuPriceStudy" :key="menu.id" as="section" :aria-label="menu.name" :title="menu.name">
+          <template v-for="placement in menu.items" :key="placement.item_id">
+            <div v-if="placement.item_id === item.id">
+              <h3>{{ item.name }}</h3>
+              <p>{{ formatPrice(placement.price, menuStudyCurrency) }}</p>
+              <UModal :title="menu.name" description="Item details and allergen information.">
+                <UButton
+                  label="View details"
+                  :aria-label="'View details for ' + item.name + ' on the ' + menu.name"
+                  color="neutral"
+                  variant="outline"
+                  trailing-icon="i-lucide-arrow-up-right"
+                />
+                <template #body>
+                  <ItemDetail :item="{ ...item, price: placement.price }" :currency="menuStudyCurrency">
+                    <UAlert color="warning" variant="subtle" title="Allergens" :description="tortillaStudy.allergens" />
+                    <p>{{ tortillaStudy.ingredients }}</p>
+                  </ItemDetail>
+                </template>
+              </UModal>
+            </div>
+          </template>
+        </UPageCard>
       </UPageGrid>
-
-      <UModal v-model:open="open" :title="selected?.menuName" description="Item details and allergen information.">
-        <template #body>
-          <ItemDetail v-if="selectedItem" :item="selectedItem" :currency="menuStudyCurrency">
-            <UAlert color="warning" variant="subtle" title="Allergens" :description="tortillaStudy.allergens" />
-            <p>{{ tortillaStudy.ingredients }}</p>
-          </ItemDetail>
-          <UEmpty v-else title="Item details unavailable" />
-        </template>
-      </UModal>
 
       <UAccordion :items="[{ label: 'MenuItem packets', slot: 'packets' }]">
         <template #packets>
@@ -44,24 +50,11 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'docs' })
 
-import type { MenuItem } from 'fireux-kitchens/entities/Menu/shared/menu.model'
+import { formatPrice } from 'fireux-core/format-price'
 import { menuPriceStudy, menuStudyCurrency, tortillaStudy } from '../../../../dev/itemStudy'
-import MenuItemStudyCollection from '../../../../dev/MenuItemStudyCollection.vue'
 
 useHead({ title: 'MenuItem · Misebox Components' })
 
-const open = ref(false)
-const selected = shallowRef<{ menuName: string; placement: MenuItem }>()
-const selectedItem = computed(() => {
-  const placement = selected.value?.placement
-  if (placement?.item_id !== tortillaStudy.item.id) return
-
-  return { ...tortillaStudy.item, price: placement.price }
-})
+const { item } = tortillaStudy
 const packetExamples = JSON.stringify(Object.fromEntries(menuPriceStudy.map(menu => [menu.name, menu.items])), null, 2)
-
-function openItem(menuName: string, placement: MenuItem) {
-  selected.value = { menuName, placement }
-  open.value = true
-}
 </script>

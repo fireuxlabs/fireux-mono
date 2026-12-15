@@ -88,8 +88,8 @@ Keep storage projection and legacy interpretation out of route handlers.
 
 ## Resource routes
 
-Approved target under the Kitchens layer, showing supported ordinary operations.
-This illustrates the [Nitro convention](fireux.md#nitro-routes), not the current tree.
+The Kitchens layer implements the Item routes below. Menu routes illustrate
+the remaining [Nitro convention](fireux.md#nitro-routes) alignment.
 
 ```text
 server/api/kitchen/[id]/
@@ -138,7 +138,8 @@ signatures are at different stages of [alignment](../roadmaps/fireux-priorities.
   is the reference for [server operations](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/server/)
   and [validation shared by Create and Update](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/server/input.ts).
   Its [shared model](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/shared/item.model.ts)
-  describes the native record.
+  describes the native record. [`useKitchenItem(kitchenId)`](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/composables/useKitchenItem.ts)
+  exposes independent Collection and Detail acquisitions.
 - [Shift](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Shift/)
   is another Record under `entities/Kitchen/records/`.
 - [Menu](../../packages/extensions/fireux-kitchens/entities/Menu/) stays at

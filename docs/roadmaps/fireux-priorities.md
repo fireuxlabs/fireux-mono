@@ -98,14 +98,14 @@ is available.
 | 53F | Project | Complete |
 | 53G | Kitchen and deterministic source discovery | Complete |
 | 53G.2–3 | Shared Workspace provisioning and Entity error handling | Complete |
-| 53H | Item | Next |
-| 53I | Menu, including [placement terminology](../concepts/family-menu.md#native-menu-contract) | Pending |
+| 53H | Kitchen Item reference Record | Complete |
+| 53I | Menu, including [placement terminology](../concepts/family-menu.md#native-menu-contract) | Next |
 | 53J | Final consistency and documentation verification | Pending |
 | 54 | Resume the Misebox commercial Menu journey | Pending |
 
 Prove each bounded pipeline through authorised reference use. Track consumer
 alignment separately. Kitchen and Project share the [provisioning lifecycle](../concepts/workspace.md#workspace-creation).
-Item and Menu routes and readers await owner-level alignment.
+Kitchen Item now uses independent acquisitions and resource routes. Menu alignment remains with 53I.
 
 The [native development workflow](../../tools/ide/README.md) replaces the
 repository MJS tooling. Retirement removed 258 test files, including automated
@@ -114,8 +114,8 @@ these boundaries independently in affected slices. The IDE, asset and release
 checks are also retired. Keep the release gates below in force.
 
 At integration, Misebox had 20 existing client diagnostics and none on the
-server. After Kitchen alignment four client diagnostics remain in the Item
-and Menu studies (53H and 53I). Native typechecking still fails on those.
+server. After Item alignment Misebox passes native client and server
+TypeScript checks and the production build.
 Standalone Workspace TypeScript passes. Wider package checks still expose
 retired Core imports and declaration portability errors. Keep the checks enabled.
 

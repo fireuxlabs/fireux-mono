@@ -1,10 +1,15 @@
 <!-- packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Detail.vue -->
 <template>
-  <UPageHeader v-if="item" :title="item.name" :description="item.description" />
+  <UAlert v-if="error" color="error" title="Could not load Item" />
+  <template v-else-if="item">
+    <UPageHeader :title="item.name" :description="item.description" />
+    <KitchenItemForm :key="scopeKey" :item="item" label="Save Item" :submit="update" />
+  </template>
+  <USkeleton v-else />
 </template>
 
 <script setup lang="ts">
-import type { KitchenItem } from '../shared/item.model'
-
-defineProps<{ item?: KitchenItem }>()
+const props = defineProps<{ itemId?: string }>()
+const { kitchenId } = useKitchenWorkspace()
+const { data: item, error, scopeKey, update } = useKitchenItem(kitchenId).detail(() => props.itemId)
 </script>

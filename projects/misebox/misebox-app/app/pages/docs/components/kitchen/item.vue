@@ -3,7 +3,7 @@
   <UPage>
     <UPageHeader
       title="KitchenItem"
-      description="The canonical Kitchen-owned Record. It can exist before it appears on any Menu."
+      description="A Kitchen-owned Record. Its category determines its default Menu."
     >
       <template #links>
         <UButton to="/docs/components/kitchen" label="Kitchen" color="neutral" variant="outline" />
@@ -19,13 +19,8 @@
       </ItemDetail>
 
       <DocsSection title="Model">
-        <p>KitchenItem extends Core Item with Kitchen classifications and an optional currency code.</p>
+        <p>New Items require a name and category. Existing Items without a category remain editable.</p>
         <DocsCode :code="model" />
-      </DocsSection>
-
-      <DocsSection title="Previously recorded price">
-        <p>{{ formatPrice(previouslyRecordedPrice.amount, previouslyRecordedPrice.currency) }}</p>
-        <p>Illustrative historical amount for review.</p>
       </DocsSection>
     </UPageBody>
   </UPage>
@@ -34,9 +29,8 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'docs' })
 
-import { formatPrice } from 'fireux-core/format-price'
 import model from 'fireux-kitchens/entities/Kitchen/records/Item/shared/item.model?raw'
-import { previouslyRecordedPrice, tortillaStudy } from '../../../../dev/itemStudy'
+import { tortillaStudy } from '../../../../dev/itemStudy'
 
 useHead({ title: 'KitchenItem · Misebox Components' })
 </script>
