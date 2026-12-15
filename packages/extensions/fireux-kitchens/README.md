@@ -98,7 +98,7 @@ still requires consumer alignment.
 
 The Kitchen Item catalogue stores name, description and category under
 `kitchens/{id}/items/{itemId}`. New Items require one [Item category](entities/Kitchen/records/Item/shared/item.model.ts)
-in `item_kind` (`food`, `drink` or `merchandise`). Existing Items can omit it.
+in `category` (`food`, `drink` or `merchandise`). Existing Items can omit it.
 Only an explicit valid selection changes classification. Firestore supplies
 the Item ID. The Workspace
 can list, acquire, create and update native Items. Creation and updates

@@ -15,11 +15,11 @@ export async function createItem(
     const kitchen = await readKitchen(reference, uid, transaction)
     if (!projectKitchen(kitchen)) throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
 
-    const { name, description = '', item_kind } = readItemInput(await readInput())
+    const { name, description = '', category } = readItemInput(await readInput())
     if (!name) throw createError({ statusCode: 400, statusMessage: 'Enter an Item name.' })
-    if (!item_kind) throw createError({ statusCode: 400, statusMessage: 'Choose an Item category.' })
+    if (!category) throw createError({ statusCode: 400, statusMessage: 'Choose an Item category.' })
 
-    const fields = { name, description, item_kind }
+    const fields = { name, description, category }
     transaction.create(item, fields)
     return projectItem(item.id, fields)
   })

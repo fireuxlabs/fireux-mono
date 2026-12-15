@@ -5,16 +5,16 @@ export const itemCategories = [
   { label: 'Merchandise', value: 'merchandise' },
 ] as const
 
-export type KitchenItemKind = typeof itemCategories[number]['value']
+export type KitchenItemCategory = typeof itemCategories[number]['value']
 
-export function isKitchenItemKind(value: unknown): value is KitchenItemKind {
+export function isKitchenItemCategory(value: unknown): value is KitchenItemCategory {
   return itemCategories.some(category => category.value === value)
 }
 
 export type KitchenItemFields = {
   name: string
   description: string
-  item_kind?: KitchenItemKind
+  category?: KitchenItemCategory
 }
 
 export type KitchenItem = KitchenItemFields & {
@@ -30,7 +30,7 @@ export function projectItem(id: string, fields: Record<string, unknown>): Kitche
     id,
     name: typeof fields.name === 'string' ? fields.name : '',
     description: typeof fields.description === 'string' ? fields.description : '',
-    ...(isKitchenItemKind(fields.item_kind) && { item_kind: fields.item_kind }),
+    ...(isKitchenItemCategory(fields.category) && { category: fields.category }),
     image: url?.protocol === 'https:' && !url.username && !url.password ? url.href : '',
   }
 }

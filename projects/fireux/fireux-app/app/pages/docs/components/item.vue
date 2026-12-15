@@ -59,7 +59,7 @@ const item: Item = {
   image: '/images/demo/desk-lamp.jpg',
   description: 'Adjustable reading light',
   price: 40,
-  item_kind: 'lighting',
+  category: 'lighting',
 }
 
 const usage = '<ItemDetail :item="item" currency="CHF" />'

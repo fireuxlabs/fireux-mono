@@ -1,7 +1,7 @@
 <!-- docs/concepts/family-menu.md -->
 # Menu family
 
-Updated: 2026-12-06
+Updated: 2026-12-15
 Ref: f1f569535
 Role: map, not canon
 
@@ -26,6 +26,27 @@ documents the operator and customer flows available in the native App.
 KitchenItem can exist with no Menu. A Menu can exist with no Service or Orders.
 Customer-facing presentation can reuse Core Item and the shared Misebox Detail.
 The owner of the underlying Record retains data acquisition and authority.
+
+## Agreed ownership and delivery direction
+
+Complete the operator journey from bringing an existing Menu online through
+daily maintenance and customer sharing before unrelated enrichment.
+
+- Kitchen Item owns its name, description, one category (`food`, `drink` or
+  `merchandise`), photography and future availability. It carries no Menu
+  memberships, serving sizes, selling options or standard selling prices.
+- Menu owns identity, sections, presentation, publication, placement order
+  and commercial composition. Planned default membership follows Item category.
+  Custom Menus select Items independently across categories.
+- Each placement owns the Item reference, section association, selling price
+  and future named options with individual prices. A single price remains
+  sufficient. For example, a Feldschlösschen placement could offer 3 dl at 4
+  and 5 dl at 6, with different sizes and prices on another Menu.
+- Future Order lines capture the selected offering and quantity. Fulfilment
+  coordinates delivery of that selection.
+
+Category-driven membership, sections, options and availability are design
+decisions for later implementation. The current contract follows below.
 
 ## Native Menu contract
 

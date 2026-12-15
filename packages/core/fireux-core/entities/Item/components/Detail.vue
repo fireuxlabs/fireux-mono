@@ -18,7 +18,7 @@
         <h2 class="title">{{ item.name }}</h2>
         <p v-if="item.description" class="description">{{ item.description }}</p>
         <p v-if="priceLabel" class="price">{{ priceLabel }}</p>
-        <UBadge v-if="item.item_kind" color="neutral" variant="subtle" :label="item.item_kind" />
+        <UBadge v-if="item.category" color="neutral" variant="subtle" :label="item.category" />
       </div>
     </div>
     <div v-if="$slots.default" class="detail-content">

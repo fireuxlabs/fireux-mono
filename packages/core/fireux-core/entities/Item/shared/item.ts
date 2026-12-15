@@ -5,7 +5,7 @@ export type Item = {
   image: string
   description?: string
   price?: number
-  item_kind?: string
+  category?: string
 }
 
 export const isItemPrice = (value: unknown): value is number =>

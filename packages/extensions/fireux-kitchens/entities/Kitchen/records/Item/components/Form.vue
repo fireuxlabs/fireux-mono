@@ -5,9 +5,9 @@
       <UFormField label="Name" name="name" required>
         <UInput v-model="fields.name" :disabled="saving" required />
       </UFormField>
-      <UFormField label="Category" name="item_kind" :required="!item">
+      <UFormField label="Category" name="category" :required="!item">
         <USelect
-          v-model="fields.item_kind"
+          v-model="fields.category"
           :items="[...itemCategories]"
           :content="{ position: 'item-aligned' }"
           :placeholder="item ? 'Uncategorised' : 'Choose category'"
@@ -35,9 +35,9 @@ const props = defineProps<{
 const fields = reactive<KitchenItemFields>({
   name: props.item?.name ?? '',
   description: props.item?.description ?? '',
-  item_kind: props.item?.item_kind,
+  category: props.item?.category,
 })
-const canSave = computed(() => !!fields.name.trim() && (!!props.item || !!fields.item_kind))
+const canSave = computed(() => !!fields.name.trim() && (!!props.item || !!fields.category))
 const toast = useToast()
 const saving = ref(false)
 const error = ref('')

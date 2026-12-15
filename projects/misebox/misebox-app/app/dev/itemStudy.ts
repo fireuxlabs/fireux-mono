@@ -8,7 +8,7 @@ export const tortillaStudy = {
     name: 'Tortilla de Patata',
     description: 'Golden Spanish omelette with tender sliced potatoes and slow-cooked onions.',
     image: '/img/item/tortilla-study.jpg',
-    item_kind: 'food',
+    category: 'food',
     available: true,
   } satisfies KitchenItem,
   ingredients: 'Potatoes, eggs, onion, olive oil and sea salt.',

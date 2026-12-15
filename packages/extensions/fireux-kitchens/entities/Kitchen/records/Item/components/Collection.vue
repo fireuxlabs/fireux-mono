@@ -53,7 +53,7 @@ const category = ref('all')
 const alphabetical = ref(false)
 const grid = ref(false)
 
-const hasUncategorised = computed(() => items.value?.some(item => !item.item_kind))
+const hasUncategorised = computed(() => items.value?.some(item => !item.category))
 
 function clearFilters() {
   search.value = ''
@@ -68,7 +68,7 @@ watch(hasUncategorised, (available) => {
 const rows = computed(() => {
   const query = search.value.trim().toLowerCase()
   const matches = (items.value ?? []).filter(item =>
-    (category.value === 'all' || (item.item_kind ?? 'uncategorised') === category.value) &&
+    (category.value === 'all' || (item.category ?? 'uncategorised') === category.value) &&
     `${item.name} ${item.description}`.toLowerCase().includes(query))
   return alphabetical.value ? matches.sort((a, b) => a.name.localeCompare(b.name)) : matches
 })

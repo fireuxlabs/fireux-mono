@@ -8,7 +8,7 @@ export const kitchenMargherita = {
   name: 'Kitchen-made Margherita',
   image: servingImage,
   description: 'A wood-fired pizza finished with fresh basil.',
-  item_kind: 'food',
+  category: 'food',
   culinarySource: 'Illustrative Kitchen recipe',
   ingredients: ['Wheat flour', 'Tomatoes', 'Mozzarella', 'Fresh basil', 'Olive oil'],
   allergens: [
@@ -24,7 +24,7 @@ export const supplierMargherita = {
   name: 'Supplier-packaged Margherita',
   image: servingImage,
   description: 'A frozen Margherita for oven finishing. Shown as a serving suggestion.',
-  item_kind: 'food',
+  category: 'food',
   culinarySource: 'Illustrative Supplier label',
   ingredients: ['Wheat flour', 'Tomatoes', 'Mozzarella', 'Rapeseed oil', 'Dried basil'],
   allergens: [

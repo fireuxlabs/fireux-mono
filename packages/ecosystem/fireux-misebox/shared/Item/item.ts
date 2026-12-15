@@ -5,7 +5,7 @@ type AllergenStatus = 'contains' | 'confirmed-absent' | 'unknown'
 
 /** Hospitality presentation supplied by the owner of an Item. */
 export type MiseboxItem = Pick<Item, 'name'> & Partial<Pick<Item, 'id' | 'description' | 'image'>> & {
-  item_kind?: 'food' | 'drink' | 'merchandise'
+  category?: 'food' | 'drink' | 'merchandise'
   culinarySource?: string
   ingredients?: readonly string[]
   allergens?: readonly { name: string; status: AllergenStatus }[]

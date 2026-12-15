@@ -7,7 +7,7 @@
       </div>
       <img v-else class="card-photo" loading="lazy" :src="item.image" alt="" width="520" referrerpolicy="no-referrer">
     </template>
-    <UBadge v-if="item.item_kind && !$slots.metadata" color="neutral" variant="subtle" :label="item.item_kind" />
+    <UBadge v-if="item.category && !$slots.metadata" color="neutral" variant="subtle" :label="item.category" />
     <p v-if="priceLabel">{{ priceLabel }}</p>
     <slot />
     <template v-if="$slots.metadata" #footer>

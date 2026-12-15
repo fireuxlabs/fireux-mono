@@ -56,7 +56,7 @@ const item: Item = {
   name: 'Margherita',
   description: 'Wood-fired pizza with tomato, mozzarella and fresh basil.',
   image: '/img/item/margherita-study.jpg',
-  item_kind: 'food',
+  category: 'food',
 }
 
 const detailUsage = '<ItemDetail :item="item" />'

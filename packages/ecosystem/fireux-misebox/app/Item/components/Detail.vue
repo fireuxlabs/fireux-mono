@@ -50,7 +50,7 @@ const coreItem = computed(() => ({
   name: props.item.name,
   image: props.item.image ?? '',
   description: props.item.description,
-  item_kind: props.item.item_kind,
+  category: props.item.category,
 }))
 
 const allergenLabels = {

@@ -1,3 +1,4 @@
+// tools/ide/fixtures/live-api/server/utils/menu-records.mjs
 // Canonical seed recipe supplied by the Kitchen owner for this isolated fixture.
 export const fixtureMenuDate = '2099-11-23'
 export const fixtureMenuPath = 'kitchens/place-000/menus/special-menu'
@@ -60,7 +61,7 @@ export function fixtureMenuRecords(stamp) {
         name: 'Octopus Roll',
         description: 'Served with fries',
         status: 'active',
-        item_kind: 'food',
+        category: 'food',
         price: 25,
         image: '',
         choice_groups: fixtureItemChoices(),

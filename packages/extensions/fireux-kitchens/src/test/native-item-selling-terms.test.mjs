@@ -81,10 +81,10 @@ test('basic price can be replaced and cleared on an Item with no choices', async
 })
 
 test('native projection keeps recorded and fallback currency and normalizes images', () => {
-  for (const item_kind of ['food', 'drink', 'merchandise']) {
-    assert.equal(projectItem('item', { name: 'Item', item_kind }).item_kind, item_kind)
+  for (const category of ['food', 'drink', 'merchandise']) {
+    assert.equal(projectItem('item', { name: 'Item', category }).category, category)
   }
-  assert.equal(projectItem('item', { item_kind: 'other' }).item_kind, undefined)
+  assert.equal(projectItem('item', { category: 'other' }).category, undefined)
   assert.equal(projectItem('item', { price: 10, currency_code: 'EUR' }, 'CHF').currency_code, 'EUR')
   assert.equal(projectItem('dish', { price: 10 }, 'CHF').currency_code, 'CHF')
   assert.equal(projectItem('item', { price: '10', currency_code: 'ZZZ' }).price, undefined)
