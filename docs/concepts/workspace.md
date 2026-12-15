@@ -71,10 +71,12 @@ and [acquisition contract](fireux.md#client-acquisition). A Workspace view
 consumes the selected Detail from its provider. Share capability-specific
 reads and write coordination at the nearest common consumer.
 Let a child own a local draft when its lifetime matches the interaction.
-For example, [Menu Items](../../packages/extensions/fireux-kitchens/entities/Menu/components/Items.vue)
-keys each placement by Item ID. Its [price editor](../../packages/extensions/fireux-kitchens/entities/Menu/components/PlacementPrice.vue)
-keeps the draft through reordering and discards it when the placement leaves
-the list. Use native component models for controls shared with a Collection.
+[Menu Studio](../../packages/extensions/fireux-kitchens/entities/Menu/components/Studio.vue)
+shares local price drafts by Item ID between the
+[inline editor](../../packages/extensions/fireux-kitchens/entities/Menu/components/Item.vue)
+and customer preview. Drafts survive section changes and reordering. A successful
+save, cancellation, removal or change of scope discards the affected draft.
+Use native component models for controls shared with a Collection.
 
 For example, the [Misebox Identity & Brand page](../../projects/misebox/misebox-app/app/pages/workspace/identity.vue)
 renders [KitchenIdentity](../../packages/extensions/fireux-kitchens/entities/Kitchen/components/Identity.vue).

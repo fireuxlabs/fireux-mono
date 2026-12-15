@@ -1,25 +1,23 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Card.vue -->
 <template>
-  <ULink raw :to="to" class="menu-card" :data-menu="menuId" :aria-label="name" :aria-describedby="factsId">
+  <ULink raw :to="to" class="menu-card" :aria-label="menu.name" :aria-describedby="factsId">
     <div class="menu-cover">
       <div :id="factsId" class="menu-facts">
-        <span>{{ itemCount }} {{ itemCount === 1 ? 'Item' : 'Items' }}</span>
-        <span>{{ published ? 'Published' : 'Draft' }}</span>
+        <span>{{ menu.itemCount }} {{ menu.itemCount === 1 ? 'Item' : 'Items' }}</span>
+        <span>{{ menu.published ? 'Published' : 'Draft' }}</span>
       </div>
-      <h3 class="menu-title">{{ name }}</h3>
+      <h3 class="menu-title">{{ menu.name }}</h3>
       <span class="menu-open">Open Menu <UIcon name="i-lucide-arrow-up-right" aria-hidden="true" /></span>
     </div>
   </ULink>
 </template>
 
 <script setup lang="ts">
-defineProps<{
-  menuId: string
-  name: string
-  published: boolean
-  itemCount: number
-  to: string
-}>()
+import type { MenuSummary } from '../shared/menu.model'
+import { menuTheme } from '../shared/theme'
+
+const props = defineProps<{ menu: MenuSummary; to: string }>()
+const theme = computed(() => menuTheme(props.menu.id))
 const factsId = useId()
 </script>
 
@@ -28,23 +26,9 @@ const factsId = useId()
   display: block;
   container-type: inline-size;
   border-radius: var(--ui-radius);
-  background: var(--ui-bg-elevated);
-  color: var(--ui-text-highlighted);
-}
-
-.menu-card[data-menu="food"] {
-  background: #962f21;
-  color: #ffebc8;
-}
-
-.menu-card[data-menu="drinks"] {
-  background: #163d4a;
-  color: #bde0d9;
-}
-
-.menu-card[data-menu="merchandise"] {
-  background: #efcd78;
-  color: #4e301c;
+  background: v-bind('theme.background');
+  color: v-bind('theme.foreground');
+  font-family: v-bind('theme.bodyFont');
 }
 
 .menu-cover {
@@ -68,6 +52,7 @@ const factsId = useId()
 }
 
 .menu-title {
+  font-family: v-bind('theme.headingFont');
   font-size: 12cqi;
   line-height: 1.05;
   letter-spacing: -.045em;

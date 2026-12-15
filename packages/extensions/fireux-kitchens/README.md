@@ -110,9 +110,11 @@ recheck the Kitchen reference in their transactions. Updates patch the
 submitted fields and preserve stored data outside the catalogue contract.
 
 Default Menus automatically include Items matching their category. Existing
-custom Menus retain explicit mixed membership and editable names. The editor
-supports description, ordering and single-price edits. New custom Menu
-creation is unavailable. The operator can preview, publish, copy the link and withdraw.
+custom Menus retain explicit mixed membership and editable names. [Menu Studio](entities/Menu/components/Studio.vue)
+edits sections and embedded MenuItems. Covers, previews and guest pages
+use [Menu appearance defaults](entities/Menu/shared/theme.ts). The locked
+opportunities in the Collection create no records. Custom creation and theme
+editing remain unavailable.
 See [publication](../../../docs/concepts/family-menu.md#publication-and-customer-access).
 
 ## Kitchen shift records
@@ -128,7 +130,7 @@ expenses only. The books load the Kitchen's history on demand.
 
 Develop Kitchen → Items → Menus. Service and Order workflows are deferred.
 The [Menu family map](../../../docs/concepts/family-menu.md#catalogue-and-order-dependency-direction)
-records their future responsibilities. The plain published Menu remains
+records their future responsibilities. The published Menu remains
 independent of Services.
 
 ## Runtime retirement

@@ -71,8 +71,8 @@ is the designated-Kitchen comparison when that scope matters.
   management experience edits name and description. Existing Item amounts
   are recorded history. MenuItem owns its placement's selling price in Kitchen currency.
 - Menu is a Kitchen-scoped Entity and owns its ordered placements. An operator
-  can create a private draft and publish it at a guest URL. Saved edits update
-  the same Menu. See the [Menu map](../../../../../docs/concepts/family-menu.md)
+  edits an existing Menu in [Menu Studio](../../../../../packages/extensions/fireux-kitchens/entities/Menu/components/Studio.vue).
+  The preview includes local edits. Only saved edits reach a published guest URL. See the [Menu map](../../../../../docs/concepts/family-menu.md)
   for the offer, channel, and Order boundaries.
 - Kitchen owns the [shift books](../../../../extensions/fireux-kitchens/entities/Kitchen/records/Shift/).
   Reports derive from their entries. Team schedules confer no access.

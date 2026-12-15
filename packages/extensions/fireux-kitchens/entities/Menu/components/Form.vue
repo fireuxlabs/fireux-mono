@@ -1,55 +1,47 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Form.vue -->
 <template>
-  <UForm :state="fields" @submit="save">
-    <UPageBody>
-    <UFormField label="Menu name" name="name" required>
-      <UInput v-model="fields.name" :readonly="menu && isDefaultMenu(menu.id)" maxlength="80" :disabled="busy || saving" required />
+  <form class="identity" @submit.prevent="save">
+    <UFormField label="Menu name" :hint="locked ? 'Default Menu · locked' : undefined">
+      <UInput class="field" v-model="name" :readonly="locked" :disabled="busy" maxlength="80" required />
     </UFormField>
-    <UFormField label="Menu description" name="description">
-      <UTextarea v-model="fields.description" maxlength="500" :disabled="busy || saving" />
+    <UFormField label="Description">
+      <UTextarea class="field" v-model="description" maxlength="500" :disabled="busy" autoresize />
     </UFormField>
-    <UAlert v-if="error" color="error" :title="error" />
-    <UButton type="submit" :label="label" :loading="saving" :disabled="busy || !fields.name.trim()" />
-    </UPageBody>
-  </UForm>
+    <div>
+      <UButton type="submit" label="Save details" color="neutral" :disabled="busy || !name.trim() || !changed" />
+      <UButton label="Cancel" color="neutral" variant="ghost" :disabled="busy" @click="cancel" />
+    </div>
+  </form>
 </template>
 
 <script setup lang="ts">
 import { isDefaultMenu } from '../shared/defaults'
+import type { Menu, MenuChanges } from '../shared/menu.model'
 
 const props = defineProps<{
-  menu?: { id: string; name: string; description: string }
-  label: string
-  busy?: boolean
-  submit: (fields: { name: string; description: string }, signal: AbortSignal) => Promise<unknown>
+  menu: Menu & { id: string }
+  busy: boolean
+  save: (changes: MenuChanges) => Promise<boolean>
 }>()
+const emit = defineEmits<{ close: [] }>()
+const name = defineModel<string>('name', { required: true })
+const description = defineModel<string>('description', { required: true })
+const locked = isDefaultMenu(props.menu.id)
+const changed = computed(() => name.value !== props.menu.name || description.value !== props.menu.description)
 
-const fields = reactive({ name: props.menu?.name ?? '', description: props.menu?.description ?? '' })
-const toast = useToast()
-const saving = ref(false)
-const error = ref('')
-let request: AbortController | undefined
-
-onScopeDispose(() => request?.abort())
+function cancel() {
+  name.value = props.menu.name
+  description.value = props.menu.description
+  emit('close')
+}
 
 async function save() {
-  if (saving.value || props.busy) return
-  const controller = new AbortController()
-  request = controller
-  saving.value = true
-  error.value = ''
-  try {
-    await props.submit({ ...fields }, controller.signal)
-    if (!controller.signal.aborted) toast.add({ title: 'Changes saved', duration: 1800 })
-    if (!controller.signal.aborted && props.menu) {
-      fields.name = props.menu.name
-      fields.description = props.menu.description
-    }
-  } catch {
-    if (!controller.signal.aborted) error.value = 'Could not save the Menu.'
-  } finally {
-    request = undefined
-    saving.value = false
-  }
+  if (!changed.value || !name.value.trim()) return
+  if (await props.save({ action: 'edit', ...(!locked && { name: name.value }), description: description.value })) cancel()
 }
 </script>
+
+<style scoped>
+.identity { display: grid; gap: .85rem; }
+.field { width: 100%; }
+</style>

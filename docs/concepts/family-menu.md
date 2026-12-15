@@ -18,7 +18,7 @@ documents the operator and customer flows available in the native App.
 | Kitchen | Workspace Entity that owns reusable Items and the operating currency |
 | KitchenItem | Kitchen-owned Record with reusable Item identity and Kitchen context |
 | Menu | Kitchen-scoped Entity that organizes offerings and owns its publication state |
-| MenuPlacement | Embedded Menu data referencing a Kitchen Item with an optional selling price |
+| MenuItem | Embedded Menu data referencing a Kitchen Item with an optional selling price |
 | Service | Customer access and serving context for selected Menus |
 | Order | Customer commitment, with its own submission and fulfilment lifecycle |
 
@@ -38,7 +38,7 @@ daily maintenance and customer sharing before unrelated enrichment.
   and commercial composition. Default membership follows Item category.
   Custom Menus select Items independently across categories.
 - Each placement owns the Item reference, section association, selling price
-  and future named options with individual prices. A single price remains
+  and future named options (`ItemOption`) with individual prices. A single price remains
   sufficient. For example, a Feldschlösschen placement could offer 3 dl at 4
   and 5 dl at 6, with different sizes and prices on another Menu.
 - Future Order lines capture the selected offering and quantity. Fulfilment
@@ -59,7 +59,7 @@ including dormant ones. Preview and public reads omit empty headings and show un
 Removing a placement leaves the Item intact. The same Item can appear on
 multiple Menus at different prices.
 
-The native contract calls this embedded relationship `MenuPlacement`.
+The native contract calls this embedded relationship `MenuItem`.
 Its position in `Menu.items` determines stored order. It has no separate
 document or acquisition. The MenuItem documentation illustrates this relationship. See [Entity classification](entities.md#kitchen-owned-menu-identity).
 

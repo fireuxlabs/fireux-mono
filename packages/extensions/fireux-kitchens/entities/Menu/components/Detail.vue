@@ -1,105 +1,41 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Detail.vue -->
 <template>
-  <UPage class="menu-detail-page">
-    <UBreadcrumb :items="breadcrumb" class="menu-detail-breadcrumb" />
-    <UAlert v-if="error || kitchenError" color="error" title="Could not load Kitchen Menu" />
-    <div v-else-if="menu && kitchenId" class="menu-detail-spread">
-      <aside>
-        <UPageCard :title="menu.name" :description="menu.description || undefined" icon="i-lucide-book-open" variant="soft">
-          <template #footer>
-            <KitchenMenuPublishing
-              :key="scopeKey"
-              :menu="menu"
-              :catalogue="catalogue"
-              :busy="saving"
-              :update="update"
-            />
-          </template>
-        </UPageCard>
-        <UNavigationMenu
-          v-if="menu.sections?.length"
-          aria-label="Menu contents"
-          orientation="vertical"
-          :items="contents"
-        />
-      </aside>
-      <div class="menu-detail-index">
-        <UCollapsible>
-          <UButton label="Edit Menu details" variant="outline" icon="i-lucide-pencil" />
-          <template #content>
-            <KitchenMenuForm :key="`identity-${scopeKey}`" :menu="menu" :busy="saving" label="Save Menu" :submit="saveIdentity" />
-          </template>
-        </UCollapsible>
-        <KitchenMenuItems
-          :key="`placements-${scopeKey}`"
-          :automatic="!!menu.catalogue"
-          :placements="menu.items"
-          :sections="menu.sections"
-          :catalogue="catalogue"
-          :catalogue-failed="!!catalogueError"
-          :busy="saving"
-          :update="update"
-        />
-      </div>
-    </div>
-    <UProgress v-else />
-  </UPage>
+  <div class="menu-detail">
+    <UBreadcrumb :items="[{ label: 'Menus', to: '/workspace/menus' }, { label: 'Menu Studio' }]" />
+    <UAlert v-if="kitchenError" color="error" title="Could not open this Kitchen." />
+    <UAlert v-else-if="error || catalogueError" color="error" :title="error ? 'Could not load this Menu.' : 'Could not load the Item catalogue.'">
+      <template #actions>
+        <UButton label="Try again" color="neutral" @click="error ? refresh() : refreshItems()" />
+      </template>
+    </UAlert>
+    <KitchenMenuStudio
+      v-else-if="menu && catalogue && kitchenId"
+      :key="scopeKey"
+      :menu="menu"
+      :catalogue="catalogue"
+      :saving="saving"
+      :update="update"
+    />
+    <UProgress v-else aria-label="Loading Menu" />
+  </div>
 </template>
 
 <script setup lang="ts">
 const props = defineProps<{ menuId?: string }>()
 const { kitchenId, error: kitchenError } = useKitchenWorkspace()
-const { data: menu, error, scopeKey, saving, update } = useKitchenMenu(kitchenId).detail(() => props.menuId)
-const { data: choices, error: catalogueError } = useKitchenItem(() =>
+const { data: menu, error, refresh, scopeKey, saving, update } = useKitchenMenu(kitchenId).detail(() => props.menuId)
+const { data: choices, error: catalogueError, refresh: refreshItems } = useKitchenItem(() =>
   menu.value && !menu.value.catalogue ? kitchenId.value : undefined,
 ).collection()
 const catalogue = computed(() => menu.value?.catalogue ?? choices.value)
-const menus = { label: 'Menus', to: '/workspace/menus' }
-const contents = computed(() => [
-  ...(menu.value?.sections ?? []).map(section => ({ label: section.name, to: '#section-' + section.id })),
-  { label: 'Unassigned', to: '#section-unassigned' },
-])
-const breadcrumb = computed(() => menu.value ? [menus, { label: menu.value.name }] : [menus])
-function saveIdentity(fields: { name: string; description: string }, signal: AbortSignal) {
-  return update({ action: 'edit', ...fields }, signal)
-}
 </script>
 
 <style scoped>
-.menu-detail-page {
-  container-type: inline-size;
-  max-inline-size: 70rem;
-}
-
-.menu-detail-breadcrumb {
-  margin-block-end: 1.5rem;
-  padding-block-end: 1.5rem;
-  border-block-end: 1px solid var(--ui-border);
-}
-
-.menu-detail-spread {
+.menu-detail {
+  container: studio / inline-size;
+  max-width: 80rem;
   display: grid;
-  gap: 1.5rem;
-}
-
-.menu-detail-index :deep(h3) {
-  color: var(--ui-text-highlighted);
-  font-size: 1.75rem;
-}
-
-.menu-detail-index :deep(p) {
-  margin-block-start: .125rem;
-  color: var(--ui-text-toned);
-  font-size: .9375rem;
-  line-height: 1.5;
-}
-
-@container (min-width: 48rem) {
-  .menu-detail-breadcrumb { margin-block-end: 2.75rem; }
-
-  .menu-detail-spread {
-    grid-template-columns: minmax(0, 39fr) minmax(0, 58fr);
-    gap: 2.5rem;
-  }
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.35rem;
 }
 </style>

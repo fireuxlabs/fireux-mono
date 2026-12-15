@@ -1,139 +1,161 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Items.vue -->
 <template>
-  <section class="menu-detail-section">
-    <UPageBody>
-      <h3 class="title">Sections</h3>
-      <UFieldGroup>
-        <UInput v-model="name" placeholder="Section name" aria-label="Section name" :maxlength="80" :disabled="busy" @keyup.enter="createSection" />
-        <UButton label="Add section" icon="i-lucide-plus" :disabled="busy || !name.trim()" @click="createSection" />
-      </UFieldGroup>
-      <UButton to="/workspace/items" label="Item catalogue" variant="link" trailing-icon="i-lucide-arrow-up-right" />
-      <p v-if="automatic">Items appear here automatically by category.</p>
-      <KitchenMenuItemPicker
-        v-else
-        :catalogue="catalogue"
-        :failed="catalogueFailed"
-        :placements="placements"
-        :busy="busy"
-        :save="save"
-      />
-      <UAlert v-if="error" color="error" :title="error" />
-      <p v-if="!placements.length">No Items on this Menu yet.</p>
-      <UButton
-        v-if="catalogue && kitchen && !kitchen.currency"
-        to="/workspace/identity"
-        variant="link"
-        label="Set Kitchen currency to price Items"
-      />
-      <UCard
-        v-for="({ section, items }, position) in groups"
-        :id="'section-' + (section?.id ?? 'unassigned')"
-        :key="section?.id ?? ''"
-      >
-        <template #header>
-          <UPageHeader :as="{ title: 'h4' }" :title="section?.name ?? 'Unassigned'" :headline="items.length === 1 ? '1 Item' : items.length + ' Items'">
-            <template v-if="section" #links>
-              <UFieldGroup>
-                <UButton icon="i-lucide-arrow-up" aria-label="Move section up" variant="soft" :disabled="busy || !position" @click="save({ action: 'moveSection', sectionId: section.id, direction: 'up' })" />
-                <UButton icon="i-lucide-arrow-down" aria-label="Move section down" variant="soft" :disabled="busy || position === groups.length - 2" @click="save({ action: 'moveSection', sectionId: section.id, direction: 'down' })" />
-                <UButton icon="i-lucide-pencil" label="Edit section" variant="outline" :disabled="busy" @click="editing = { ...section }" />
-              </UFieldGroup>
-            </template>
-          </UPageHeader>
-          <template v-if="editing && editing.id === section?.id">
-            <UFieldGroup>
-              <UInput v-model="editing.name" aria-label="Rename section" :maxlength="80" :disabled="busy" />
-              <UButton label="Rename" :disabled="busy || !editing.name.trim()" @click="editSection('renameSection')" />
-              <UButton aria-label="Cancel" icon="i-lucide-x" color="neutral" :disabled="busy" @click="editing = undefined" />
-            </UFieldGroup>
-            <p>Removing this section moves its Items to Unassigned and keeps their prices.</p>
-            <UButton label="Remove section" color="error" variant="ghost" :disabled="busy" @click="editSection('removeSection')" />
-          </template>
-        </template>
-        <p v-if="!items.length">{{ section ? 'Choose this section from an Item’s list.' : 'New Items appear here.' }}</p>
-        <UPageList v-else divide>
-          <KitchenMenuPlacement
-            v-for="(placement, index) in items"
-            :key="placement.item_id"
-            :choices="choices"
-            :item="catalogueById.get(placement.item_id)"
-            :placement="placement"
-            :automatic="automatic"
-            :first="index === 0"
-            :last="index === items.length - 1"
-            :currency="kitchen?.currency"
-            :busy="busy"
-            :save="save"
-          />
-        </UPageList>
-      </UCard>
-    </UPageBody>
-  </section>
+  <nav aria-label="Menu sections">
+    <USelect
+      v-if="groups.length > 1" aria-label="Jump to section" icon="i-lucide-list" :items="destinations"
+      :model-value="index" :disabled="busy || !!editing"
+      @update:model-value="select($event)"
+    />
+    <span v-else>Sections</span>
+    <UFieldGroup v-if="groups.length > 1">
+      <UButton icon="i-lucide-chevron-left" aria-label="Previous section" color="neutral" variant="outline"
+        :disabled="busy || !!editing || index === 0" @click="select(index - 1)" />
+      <UButton icon="i-lucide-chevron-right" aria-label="Next section" color="neutral" variant="outline"
+        :disabled="busy || !!editing || index === groups.length - 1" @click="select(index + 1)" />
+    </UFieldGroup>
+    <UButton label="Section" aria-label="Add section" icon="i-lucide-plus" variant="soft" color="neutral" :disabled="busy || !!editing" @click="begin('createSection')" />
+  </nav>
+
+  <form v-if="editing" class="section-form" @submit.prevent="submit">
+    <UFormField :label="editing === 'createSection' ? 'New section' : 'Section name'">
+      <UInput v-model="name" aria-label="Section name" required maxlength="80" :disabled="busy" autofocus />
+    </UFormField>
+    <div class="actions">
+      <UButton type="submit" :label="editing === 'createSection' ? 'Create section' : 'Rename'" color="neutral" :disabled="busy || !name.trim()" />
+      <UButton label="Cancel" variant="ghost" color="neutral" :disabled="busy" @click="finish" />
+    </div>
+    <template v-if="editing === 'renameSection' && section">
+      <div class="actions">
+        <UFieldGroup>
+          <UButton icon="i-lucide-arrow-up" aria-label="Move section up" color="neutral" variant="outline" :disabled="busy || !index"
+            @click="save({ action: 'moveSection', sectionId: section.id, direction: 'up' })" />
+          <UButton icon="i-lucide-arrow-down" aria-label="Move section down" color="neutral" variant="outline" :disabled="busy || index === groups.length - 2"
+            @click="save({ action: 'moveSection', sectionId: section.id, direction: 'down' })" />
+        </UFieldGroup>
+        <UButton label="Remove section" color="error" variant="ghost" :disabled="busy" @click="remove" />
+      </div>
+      <p>Removing the section returns its Items to Unassigned with their prices intact.</p>
+    </template>
+  </form>
+
+  <div v-if="section || menu.items.length || menu.sections?.length" class="section-title">
+    <h3>{{ section?.name ?? 'Unassigned' }}</h3>
+    <UButton v-if="section" aria-label="Edit section" icon="i-lucide-pencil" size="sm" variant="ghost" color="neutral" :disabled="busy || !!editing" @click="begin('renameSection')" />
+    <small v-if="currency && group.items.length">Price · {{ currency }}</small>
+  </div>
+  <div v-if="!group.items.length" class="empty">
+    <UIcon name="i-lucide-utensils" />
+    <strong>{{ emptyTitle }}</strong>
+    <p v-if="section && menu.items.length">Use ••• beside an Item to move it here.</p>
+    <p v-else-if="automatic">Choose {{ automatic.name }} when editing a Kitchen Item to include it here automatically.</p>
+    <p v-else>Select an Item from your Kitchen catalogue below.</p>
+  </div>
+  <KitchenMenuItem
+    v-for="(row, position) in group.items" :key="row.item_id"
+    v-model="prices[row.item_id]"
+    :row="row" :item="catalogue.get(row.item_id)" :choices="destinations" :section-index="index"
+    :automatic="!!automatic" :first="position === 0" :last="position === group.items.length - 1"
+    :currency="currency" :busy="busy" :save="save"
+  />
+  <div v-if="!automatic" class="actions">
+    <KitchenMenuItemPicker :catalogue="catalogue" :items="menu.items" :busy="busy" :save="save" @added="active = ''" />
+  </div>
+  <footer>
+    <UButton to="/workspace/items" label="Item catalogue" color="neutral" variant="link" trailing-icon="i-lucide-arrow-up-right" />
+    <UButton v-if="!currency" to="/workspace/identity" variant="link" label="Set Kitchen currency to price Items" />
+  </footer>
 </template>
 
 <script setup lang="ts">
 import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
+import type { Menu, MenuChanges } from '../shared/menu.model'
+import { defaultMenus } from '../shared/defaults'
 import { menuGroups } from '../shared/sections'
-import type { MenuChanges, MenuPlacement, MenuSection } from '../shared/menu.model'
+import type { PriceDraft } from './Item.vue'
 
 const props = defineProps<{
-  automatic: boolean
-  catalogue?: KitchenItem[]
-  catalogueFailed: boolean
-  placements: MenuPlacement[]
-  sections?: MenuSection[]
+  menu: Menu & { id: string }
+  catalogue: Map<string, KitchenItem>
+  currency?: string
   busy: boolean
-  update: (changes: MenuChanges, signal: AbortSignal) => Promise<void>
+  save: (changes: MenuChanges) => Promise<boolean>
 }>()
-
-const { kitchenDetail: { data: kitchen } } = useKitchenWorkspace()
-const toast = useToast()
-const error = ref('')
-const catalogueById = computed(() => new Map(props.catalogue?.map(item => [item.id, item])))
-const groups = computed(() => menuGroups({ sections: props.sections, items: props.placements }))
-const choices = computed(() => groups.value.map(({ section }) => ({
-  label: section?.name ?? 'Unassigned', value: section?.id ?? 'unassigned',
+const prices = defineModel<Record<string, PriceDraft | undefined>>('prices', { required: true })
+const active = defineModel<string>('active', { required: true })
+const editing = defineModel<'createSection' | 'renameSection'>('editing')
+const name = defineModel<string>('sectionName', { required: true })
+const automatic = defaultMenus.find(row => row.id === props.menu.id)
+const groups = computed(() => menuGroups(props.menu))
+const index = computed(() => Math.max(0, groups.value.findIndex(g => (g.section?.id ?? '') === active.value)))
+const group = computed(() => groups.value[index.value]!)
+const section = computed(() => group.value.section)
+const emptyTitle = computed(() => section.value ? 'No Items in this section' : props.menu.items.length ? 'All Items assigned' : 'No Items yet')
+const destinations = computed(() => groups.value.map(({ section, items }, value) => ({
+  label: (section?.name ?? 'Unassigned') + ' · ' + items.length + (items.some(item => prices.value[item.item_id]) ? ' •' : ''),
+  id: section?.id,
+  value,
 })))
-const name = ref('')
-const editing = ref<MenuSection>()
 
-async function createSection() {
-  if (name.value.trim() && await save({ action: 'createSection', name: name.value })) name.value = ''
+function select(position: number) {
+  active.value = groups.value[position]?.section?.id ?? ''
 }
 
-async function editSection(action: 'renameSection' | 'removeSection') {
-  if (!editing.value) return
-  const { id: sectionId, name } = editing.value
-  if (await save(action === 'renameSection' ? { action, sectionId, name } : { action, sectionId })) {
-    editing.value = undefined
+function begin(action: 'createSection' | 'renameSection') {
+  name.value = action === 'renameSection' ? section.value!.name : ''
+  editing.value = action
+}
+
+function finish() {
+  editing.value = undefined
+  name.value = ''
+}
+
+async function submit() {
+  if (!editing.value || !name.value.trim()) return
+  const creating = editing.value === 'createSection'
+  if (await props.save(creating
+    ? { action: 'createSection', name: name.value }
+    : { action: 'renameSection', sectionId: active.value, name: name.value })) {
+    if (creating) active.value = props.menu.sections!.at(-1)!.id
+    finish()
   }
 }
 
-let request: AbortController | undefined
-
-onScopeDispose(() => request?.abort())
-
-async function save(changes: MenuChanges) {
-  if (props.busy || request) return false
-  const controller = new AbortController()
-  request = controller
-  error.value = ''
-  try {
-    await props.update(changes, controller.signal)
-    if (!controller.signal.aborted)
-      toast.add({ id: 'menu-saved', title: 'Menu saved', duration: 1800 })
-    return !controller.signal.aborted
-  } catch (cause) {
-    if (!controller.signal.aborted) {
-      const response = cause as { statusCode?: number; statusMessage?: string }
-      error.value =
-        ([400, 409].includes(response.statusCode ?? 0) &&
-          response.statusMessage) ||
-        'Could not save the Menu.'
-    }
-    return false
-  } finally {
-    request = undefined
+async function remove() {
+  if (await props.save({ action: 'removeSection', sectionId: active.value })) {
+    active.value = ''
+    finish()
   }
 }
 </script>
+
+<style scoped>
+nav, .actions, footer, .section-title {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+nav { position: sticky; top: 0; z-index: 1; background: var(--ui-bg); padding: .55rem 0; }
+nav > :first-child { flex: 1; min-width: 0; }
+.actions, footer { flex-wrap: wrap; margin-top: 1rem; }
+.section-title { margin: .85rem 0 .65rem; }
+h3 { font-size: 1.5rem; font-weight: 600; letter-spacing: -.035em; overflow-wrap: anywhere; }
+small { margin-left: auto; white-space: nowrap; }
+.section-form, .empty {
+  margin-top: .65rem;
+  padding: 1.1rem;
+  background: var(--ui-bg-muted);
+  border-radius: var(--ui-radius);
+}
+p, small { color: var(--ui-text-toned); font-size: .875rem; }
+p { margin-top: .45rem; }
+.empty { padding: 2rem 1.25rem; }
+.empty > span { display: block; font-size: 1.5rem; margin-bottom: 1rem; }
+@container studio (max-width: 52rem) {
+  nav { top: 4.45rem; }
+}
+@container studio (max-width: 32rem) {
+  nav { gap: .3rem; }
+  nav button, nav [role=combobox] { min-height: 2.6rem; }
+}
+</style>

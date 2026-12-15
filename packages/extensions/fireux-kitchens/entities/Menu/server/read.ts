@@ -4,7 +4,7 @@ import { isItemPrice } from 'fireux-core/item'
 import { projectItem } from '../../Kitchen/records/Item/shared/item.model'
 import { defaultMenus, menuOrder } from '../shared/defaults'
 import { createError } from 'h3'
-import type { Menu, MenuPlacement, MenuSection } from '../shared/menu.model'
+import type { Menu, MenuItem, MenuSection, MenuSummary } from '../shared/menu.model'
 
 export function projectMenu(id: string, fields: Record<string, unknown> | undefined): (Menu & { id: string }) | null {
   if (!fields || typeof fields.name !== 'string' || !fields.name.trim() ||
@@ -20,7 +20,7 @@ export function projectMenu(id: string, fields: Record<string, unknown> | undefi
     sections.push({ id: section.id, name: section.name })
   }
 
-  const items: MenuPlacement[] = []
+  const items: MenuItem[] = []
   for (const placement of fields.items) {
     if (!placement || typeof placement !== 'object' || !isFirestoreDocumentId(placement.item_id)) return null
     items.push({
@@ -43,7 +43,7 @@ export async function readDefaultItems(kitchen: DocumentReference, id: string, t
   return new Map(docs.map(doc => [doc.id, doc]))
 }
 
-export function effectivePlacements(stored: MenuPlacement[], matches: Map<string, QueryDocumentSnapshot>) {
+export function effectivePlacements(stored: MenuItem[], matches: Map<string, QueryDocumentSnapshot>) {
   const remaining = new Set(matches.keys())
   const ordered = stored.filter(row => remaining.delete(row.item_id))
   for (const item_id of remaining) ordered.push({ item_id })
@@ -58,7 +58,7 @@ export function menuDetail(menu: Menu & { id: string }, matches: Map<string, Que
   }
 }
 
-export async function readMenuCollection(kitchen: DocumentReference) {
+export async function readMenuCollection(kitchen: DocumentReference): Promise<MenuSummary[]> {
   const { docs } = await kitchen.collection('menus').get()
   const menus = docs.flatMap(doc => projectMenu(doc.id, doc.data()) ?? [])
   const defaults = defaultMenus.filter(row => menus.some(menu => menu.id === row.id))

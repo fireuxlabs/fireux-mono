@@ -2,7 +2,7 @@
 import { randomUUID } from 'node:crypto'
 import type { DocumentSnapshot } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import type { MenuPlacement, MenuSection } from '../../shared/menu.model'
+import type { MenuItem, MenuSection } from '../../shared/menu.model'
 
 export function sectionChanges(snapshot: DocumentSnapshot, input: Record<string, unknown>) {
   const { action, sectionId, direction } = input
@@ -14,7 +14,7 @@ export function sectionChanges(snapshot: DocumentSnapshot, input: Record<string,
   if (action === 'removeSection') {
     sections.splice(index, 1)
     // Clear dormant placements too, without touching prices or other metadata.
-    const items: MenuPlacement[] = snapshot.get('items')
+    const items: MenuItem[] = snapshot.get('items')
     for (const row of items) {
       if (row.section_id === sectionId) delete row.section_id
     }

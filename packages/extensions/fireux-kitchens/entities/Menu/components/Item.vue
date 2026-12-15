@@ -1,0 +1,136 @@
+<!-- packages/extensions/fireux-kitchens/entities/Menu/components/Item.vue -->
+<template>
+  <article :class="{ changed: draft }">
+    <ULink v-if="item" class="dish" :to="'/workspace/items/' + encodeURIComponent(item.id)">
+      <div class="photo-frame photo-frame--card"><FirePhoto :src="item.image" /></div>
+      <span>{{ item.name }}</span>
+    </ULink>
+    <strong v-else>Unavailable Item</strong>
+    <div v-if="currency || row.price !== undefined" class="amount">
+      <input
+        type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"
+        :aria-label="'Price for ' + name" :aria-invalid="invalid"
+        :value="draft?.text ?? row.price?.toFixed(2)" placeholder="—" :disabled="busy"
+        @focus="($event.target as HTMLInputElement).select()"
+        @input="edit(($event.target as HTMLInputElement).value)"
+        @keydown.enter.prevent="submit" @keydown.esc="draft = undefined"
+      >
+    </div>
+    <UButton
+      icon="i-lucide-ellipsis" variant="ghost" color="neutral" :aria-label="'Organise ' + name"
+      :aria-expanded="organising" :disabled="busy" @click="organising = !organising"
+    />
+    <div v-if="draft" class="actions">
+      <small v-if="invalid" role="alert">Enter a positive price or zero, with up to two decimals.</small>
+      <UButton label="Cancel" color="neutral" variant="ghost" :disabled="busy" @click="draft = undefined" />
+      <UButton :label="draft.price === null ? 'Clear price' : 'Save price'" color="neutral" :disabled="busy || invalid" @click="submit" />
+    </div>
+    <div v-if="organising" class="actions organise">
+      <USelect
+        v-if="choices.length > 1"
+        :aria-label="'Section for ' + name" :items="choices" :model-value="sectionIndex"
+        :disabled="busy" @update:model-value="save({ action: 'assign', itemId: row.item_id, sectionId: choices[$event]!.id ?? null })"
+      />
+      <UFieldGroup>
+        <UButton icon="i-lucide-arrow-up" aria-label="Move up" color="neutral" variant="outline" :disabled="busy || first"
+          @click="save({ action: 'move', itemId: row.item_id, direction: 'up' })" />
+        <UButton icon="i-lucide-arrow-down" aria-label="Move down" color="neutral" variant="outline" :disabled="busy || last"
+          @click="save({ action: 'move', itemId: row.item_id, direction: 'down' })" />
+      </UFieldGroup>
+      <UButton v-if="row.price !== undefined && !draft" label="Clear price" variant="ghost" color="neutral" :disabled="busy" @click="edit(''); organising = false" />
+      <UButton v-if="!automatic" label="Remove from Menu" color="error" variant="ghost" :disabled="busy" @click="save({ action: 'remove', itemId: row.item_id })" />
+    </div>
+  </article>
+</template>
+
+<script setup lang="ts">
+import { isItemPrice } from 'fireux-core/item'
+import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
+import type { MenuChanges, MenuItem } from '../shared/menu.model'
+
+export type PriceDraft = { text: string; price: number | null }
+
+const props = defineProps<{
+  automatic: boolean
+  row: MenuItem
+  item?: KitchenItem
+  choices: { label: string; value: number; id?: string }[]
+  sectionIndex: number
+  first: boolean
+  last: boolean
+  currency?: string
+  busy: boolean
+  save: (changes: MenuChanges) => Promise<boolean>
+}>()
+const draft = defineModel<PriceDraft>()
+const organising = ref(false)
+const name = computed(() => props.item?.name ?? props.row.item_id)
+const invalid = computed(() => draft.value && draft.value.price !== null && (!props.currency || !isItemPrice(draft.value.price)))
+
+function edit(text: string) {
+  const value = text.trim().replace(',', '.')
+  const price = !value ? null : /^(?:\d+\.?\d{0,2}|\.\d{1,2})$/.test(value) ? Number(value) : NaN
+  draft.value = text === (props.row.price?.toFixed(2) ?? '') ? undefined : { text, price }
+}
+
+async function submit() {
+  if (!draft.value || invalid.value || props.busy) return
+  if (await props.save({ action: 'price', itemId: props.row.item_id, price: draft.value.price })) draft.value = undefined
+}
+
+</script>
+
+<style scoped>
+article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: .45rem;
+  padding: .68rem 0;
+  border-top: 1px solid var(--ui-border);
+}
+.dish {
+  display: grid;
+  align-items: center;
+  grid-template-columns: clamp(3.3rem, 7.2cqi, 5.2rem) 1fr;
+  gap: clamp(.55rem, 1.2cqi, 1rem);
+  color: var(--ui-text-highlighted);
+  font-weight: 550;
+  line-height: 1.32;
+  overflow-wrap: anywhere;
+}
+.photo-frame { aspect-ratio: 1.29; border-radius: calc(1.5 * var(--ui-radius)); }
+.dish:hover span { text-decoration: underline; }
+.amount input {
+  width: 5.3rem;
+  padding: .55rem .6rem;
+  border-radius: var(--ui-radius);
+  background: var(--ui-bg-muted);
+  border: 1px solid transparent;
+  text-align: right;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-text-highlighted);
+}
+.changed input { border-color: var(--ui-text-toned); }
+.amount input:hover { border-color: var(--ui-border-accented); }
+.amount input:focus-visible { outline: 2px solid var(--ui-text-highlighted); }
+.amount input[aria-invalid=true] { border-color: var(--ui-error); }
+.actions {
+  display: flex;
+  grid-column: 1/-1;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+.actions small { color: var(--ui-error); }
+.organise > [role=combobox] { flex: 1 1 11rem; }
+.organise { padding: .75rem 0; justify-content: flex-start; }
+@container studio (max-width: 28rem) {
+  article { gap: .25rem; }
+  .dish { font-size: .9rem; }
+  .amount input { width: 4.45rem; }
+  button, [role=combobox] { min-height: 2.65rem; }
+}
+</style>

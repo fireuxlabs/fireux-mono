@@ -64,11 +64,15 @@ edits the Collection's search, category, sort and layout models.
 
 [Menu Detail](../../../packages/extensions/fireux-kitchens/entities/Menu/components/Detail.vue)
 reuses the default Menu catalogue or acquires one Item Collection for a custom
-Menu. Publishing and placement editing share it. Use the contents list to jump
-to a section. Assign Items using the section picker and move them within that
-group. Removing a section returns its Items to Unassigned with prices intact. Preview shows saved values. The picker
-owns the pending selection and each placement owns its price draft. Failed
-saves retain the draft for correction or retry.
+Menu. [Menu Studio](../../../packages/extensions/fireux-kitchens/entities/Menu/components/Studio.vue)
+uses a section selector and previous/next controls. Open the row actions to
+assign or move an Item. Removing a section returns its Items to Unassigned
+with prices intact. Save an inline price with Enter or the save action.
+Erase the amount and confirm to clear it. Escape cancels a price edit.
+Unsaved edits are local to Studio and appear in the preview. Failed saves
+retain edits for retry. Preview and the public page share the
+[customer renderer](../../../packages/extensions/fireux-kitchens/entities/Menu/components/Customer.vue).
+Only saved data can reach the public page.
 
 A signed-in operator can publish a populated Menu, open or copy
 `/menu/<kitchenId>/<menuId>`, and withdraw it. Kitchen visibility is separate.

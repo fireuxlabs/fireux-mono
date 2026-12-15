@@ -12,12 +12,19 @@
         <KitchenMenuCard
           v-for="menu in menus"
           :key="menu.id"
-          :name="menu.name"
-          :menu-id="menu.id"
-          :item-count="menu.itemCount"
-          :published="menu.published"
+          :menu="menu"
           :to="`/workspace/menus/${encodeURIComponent(menu.id)}`"
         />
+        <div v-for="offer in opportunities" :key="offer.id" :class="['opportunity', offer.id]">
+          <div>
+            <UIcon :name="offer.icon" aria-hidden="true" />
+            <h3>{{ offer.label }}</h3>
+            <span><UIcon name="i-lucide-lock-keyhole" aria-hidden="true" /> Paid feature</span>
+          </div>
+        </div>
+        <button class="opportunity create" disabled>
+          <span><UIcon name="i-lucide-plus" aria-hidden="true" /> Create Menu</span>
+        </button>
       </div>
     </UPageBody>
     <UProgress v-else />
@@ -27,6 +34,13 @@
 <script setup lang="ts">
 const { kitchenId, kitchenDetail: { data: kitchen }, error: kitchenError } = useKitchenWorkspace()
 const { data: menus, error } = useKitchenMenu(kitchenId).collection()
+// Opportunities have no Menu record, route or editing authority.
+const opportunities = computed(() => [
+  { id: 'christmas', label: 'Christmas', icon: 'i-lucide-snowflake' },
+  { id: 'specials', label: 'Specials', icon: 'i-lucide-sparkles' },
+].filter(offer => !menus.value?.some(menu =>
+  menu.id === offer.id || menu.name.trim().toLowerCase() === offer.id,
+)))
 const countLabel = computed(() => {
   const count = menus.value?.length ?? 0
   return `${count} ${count === 1 ? 'Menu' : 'Menus'}`
@@ -55,6 +69,43 @@ const countLabel = computed(() => {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(.875rem, 2cqi, 1.5rem);
+}
+
+.opportunity {
+  container-type: inline-size;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--ui-radius);
+  background: color-mix(in srgb, currentColor 9%, var(--ui-bg));
+}
+
+.christmas { color: light-dark(#275744, #a6d8bd); }
+.specials { color: light-dark(#70415e, #edb9d7); }
+
+.opportunity > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 9% 8%;
+}
+
+.opportunity > div > span:first-child { font-size: 10cqi; }
+.opportunity h3 { font-size: 12cqi; letter-spacing: -.045em; font-weight: 600; }
+.opportunity span:last-child {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: clamp(.8rem, 4.4cqi, 1rem);
+  font-weight: 500;
+}
+
+.create {
+  display: grid;
+  place-items: center;
+  color: var(--ui-text-muted);
+  border: 1px dashed var(--ui-border-accented);
+  background: transparent;
+  cursor: not-allowed;
 }
 
 @container (max-width: 43rem) {

@@ -1,33 +1,31 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Customer.vue -->
 <template>
-  <UContainer>
-    <UPageHeader
-      :headline="menu.kitchen"
-      :title="menu.name"
-      :description="menu.description || undefined"
-    />
-    <p v-if="!menu.items.length">There are no Items on this Menu right now.</p>
-    <UPageList v-else divide>
+  <div class="paper">
+    <article class="edition">
+      <header>
+        <p>{{ menu.kitchen }}</p>
+        <h1>{{ menu.name }}</h1>
+        <div v-if="menu.description">{{ menu.description }}</div>
+      </header>
+      <p v-if="!menu.items.length" class="empty">There are no Items on this Menu right now.</p>
       <template v-for="(item, index) in menu.items" :key="index">
-        <USeparator v-if="item.heading"><h2><strong>{{ item.heading }}</strong></h2></USeparator>
-        <UPageCard
-          variant="ghost"
-          :title="item.name"
-          :description="item.description || undefined"
-        >
-          <template v-if="item.price !== undefined" #footer>
-            <strong>{{ formatPrice(item.price, menu.currency) }}</strong>
-          </template>
-        </UPageCard>
+        <h2 v-if="item.heading">{{ item.heading }}</h2>
+        <div class="dish">
+          <strong>{{ item.name }}</strong>
+          <span v-if="item.price !== undefined">{{ formatPrice(item.price, menu.currency, 'de-CH') }}</span>
+          <p v-if="item.description">{{ item.description }}</p>
+        </div>
       </template>
-    </UPageList>
-  </UContainer>
+    </article>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { formatPrice } from 'fireux-core/format-price'
+import { menuTheme } from '../shared/theme'
 
-defineProps<{
+const props = defineProps<{
+  menuId: string
   menu: {
     kitchen: string
     name: string
@@ -36,4 +34,59 @@ defineProps<{
     items: { heading?: string; name: string; description: string; price?: number }[]
   }
 }>()
+const theme = computed(() => menuTheme(props.menuId))
 </script>
+
+<style scoped>
+.paper {
+  container-type: inline-size;
+  min-height: 100%;
+  background: v-bind('theme.background');
+  color: v-bind('theme.foreground');
+  font-family: v-bind('theme.bodyFont');
+  overflow-wrap: anywhere;
+}
+.edition {
+  max-width: 46rem;
+  margin: auto;
+  padding: clamp(1.85rem, 8cqi, 5rem) 8%;
+}
+header, h2, .empty { text-align: center; }
+header p {
+  text-transform: uppercase;
+  letter-spacing: .19em;
+  font-size: .75rem;
+  font-weight: 600;
+}
+h1, h2 {
+  font-family: v-bind('theme.headingFont');
+  line-height: 1.08;
+  text-wrap: balance;
+  font-weight: 600;
+}
+h1 {
+  margin: .8rem 0;
+  letter-spacing: -.055em;
+  font-size: clamp(2rem, 10cqi, 4.5rem);
+}
+h2 {
+  margin: 2rem 0 1.35rem;
+  padding: .9rem 0;
+  font-size: clamp(1.2rem, 4.5cqi, 1.75rem);
+  letter-spacing: -.025em;
+  border-block: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+}
+.dish {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: .75rem;
+  align-items: baseline;
+  font-size: clamp(1rem, 3.3cqi, 1.125rem);
+  margin-top: 1.2rem;
+}
+.dish strong { font-weight: 600; }
+.dish span { white-space: nowrap; font-size: .9em; font-variant-numeric: tabular-nums; }
+.dish p { grid-column: 1; font-size: .88em; margin-top: .2rem; line-height: 1.45; }
+.dish strong + p { grid-column: 1/-1; }
+.empty { margin-top: 2.5rem; }
+</style>

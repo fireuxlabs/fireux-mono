@@ -7,11 +7,14 @@ Role: current work and decisions
 
 ## Current checkpoint
 
-**Phase 53 architectural alignment is complete.** Commercial Menu enrichment
-continues with 54B, isolated La Tap Berne recovery before live approval.
+**Menu Studio is the Misebox Menu editor.** La Tap Berne's recovered Food Menu
+was verified in the authenticated Workspace with eight sections, 35 Items
+and 32 prices. [Menu Studio](../../projects/misebox/misebox-app/README.md#menu-management-and-publication)
+shares its customer renderer with the public page. Local previews include
+unsaved changes. Published links serve saved content only.
 An isolated Misebox journey verified Kitchen provisioning, Item creation and
 editing, default membership, custom placement changes, prices, reload,
-publication and withdrawal. Commercial enrichment remains separate.
+publication and withdrawal.
 
 Kitchen is the operational Entity reference for live
 Detail acquisition and atomic provisioning. Its explicit Nuxt source
@@ -45,7 +48,7 @@ retired. Production access and release remain separate gates.
 
 The reference pipeline runs through Core, Workspace entry and Kitchen
 to Items and Menus. The [Misebox Workspace](../../projects/misebox/misebox-app/README.md)
-now includes saved Menu preview, publication, sharing and withdrawal, seven
+now includes interactive Menu preview, publication, sharing and withdrawal, seven
 operational books and Reports. Shared Overview lists AppUser references. Verification used isolated Firebase
 emulators and browser viewports. Owner authority, production Rules and IAM,
 hosted verification and release remain open.
@@ -110,7 +113,8 @@ is available.
 | 53K | Architectural checkpoint and commercial preparation | Complete |
 | 54 | Resume the Misebox commercial Menu journey | In progress |
 | 54A | Menu sections and Workspace design | Complete |
-| 54B | La Tap Berne Menu recovery | In rehearsal |
+| 54B–54B.7 | La Tap Berne recovery, Menu Collection and Menu Studio | Complete |
+| 54B.8 | Menu Studio commercial refinement | Next |
 
 Prove each bounded pipeline through authorised reference use. Track consumer
 alignment separately. Kitchen and Project share the [provisioning lifecycle](../concepts/workspace.md#workspace-creation).

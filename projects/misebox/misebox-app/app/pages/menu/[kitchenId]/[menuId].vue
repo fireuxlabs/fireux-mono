@@ -1,7 +1,7 @@
 <!-- projects/misebox/misebox-app/app/pages/menu/[kitchenId]/[menuId].vue -->
 <template>
   <UMain>
-    <KitchenMenuCustomer v-if="menu && !error" :menu="menu" />
+    <KitchenMenuCustomer v-if="menu && !error" :menu="menu" :menu-id="String(route.params.menuId)" />
     <UEmpty v-else title="Menu unavailable" description="Please ask the venue for its current Menu." />
   </UMain>
 </template>
