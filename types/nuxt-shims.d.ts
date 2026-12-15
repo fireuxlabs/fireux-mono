@@ -1,7 +1,6 @@
 // types/nuxt-shims.d.ts
 // Standalone package declarations for Nuxt-generated imports.
 // Applications use their generated declarations and must exclude this bridge.
-import type {} from '../packages/core/fireux-core/src/types/runtime-config'
 import type {} from '@nuxt/nitro-server/augments'
 
 // Standalone package bridge for the generated Nuxt imports module.

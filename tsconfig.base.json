@@ -28,9 +28,6 @@
       "fireux-ecosystem/runtime/*": [
         "./packages/extensions/fireux-ecosystem/src/runtime/*"
       ],
-      "fireux-core": ["./packages/core/fireux-core/src/module.ts"],
-      "fireux-core/*": ["./packages/core/fireux-core/src/*"],
-      "fireux-core/runtime/*": ["./packages/core/fireux-core/src/runtime/*"],
       "fireux-docs/*": ["./packages/extensions/fireux-docs/src/*"],
       "fireux-docs/runtime/*": [
         "./packages/extensions/fireux-docs/src/runtime/*"
@@ -63,9 +60,6 @@
       "fireux-jobs/*": ["./packages/extensions/fireux-jobs/src/*"],
       "fireux-jobs/runtime/*": [
         "./packages/extensions/fireux-jobs/src/runtime/*"
-      ],
-      "fireux-kitchens": [
-        "./packages/extensions/fireux-kitchens/src/module.ts"
       ],
       "fireux-kitchens/*": ["./packages/extensions/fireux-kitchens/src/*"],
       "fireux-kitchens/runtime/*": [
