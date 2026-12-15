@@ -144,6 +144,12 @@ acceptance before starting the next slice.
 
 ## Release and verification gates
 
+- **Guest registration with Google (55B).** Emulator checks cover identity
+  and Workspace continuity. Real provider acceptance remains open for Misebox
+  and Platform. With approved disposable accounts, verify the Google chooser,
+  cancellation, unused credentials, existing-account conflicts and explicit
+  switching, mobile popups, and return on another browser or device. Confirm
+  the original UID and work survive linking before approving release.
 - **Hosted Firebase verification.** Confirm authorized writes on
   the configured target before hosted verification. Reverify browser
   access and named-database portal SSR. Review the Admin named-database SDK

@@ -5,7 +5,10 @@ Misebox composes native FireUX Core App admission, Auth and AppUser
 experiences. It adds `fireux-kitchens/layer` for [Kitchen](../../../packages/extensions/fireux-kitchens/README.md).
 The [Workspace entrance](app/pages/workspace/index.vue) at `/` and `/workspace`
 restores Firebase Auth or offers Google sign-in and an explicit guest session.
-Guest work belongs to that UID. Signing into a separate account does not transfer it.
+Guests can save their Kitchen from Account by linking Google to the same UID.
+Registration enables publication. If Google already belongs to another account,
+stay as guest or try another account. Confirming a switch can permanently lose
+access to guest work. It does not transfer the Kitchen.
 Core acquires AppUser. When `myWorkspaces` is empty, the Kitchen provider
 requests creation of a private Kitchen and its server-controlled reference
 together, then refreshes AppUser. This also works on direct capability entry. The first Kitchen reference

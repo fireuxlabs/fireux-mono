@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { test } from 'node:test'
 import { initializeApp, deleteApp } from 'firebase/app'
-import { connectAuthEmulator, createUserWithEmailAndPassword, getAuth, signInAnonymously, signOut } from 'firebase/auth'
+import { connectAuthEmulator, getAuth, GoogleAuthProvider, linkWithCredential, signInAnonymously, signInWithCredential, signOut } from 'firebase/auth'
 import { initializeApp as adminApp, deleteApp as deleteAdmin } from 'firebase-admin/app'
 import { getFirestore } from 'firebase-admin/firestore'
 
@@ -56,6 +56,11 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
 
   const provision = () => api('kitchen/workspace/provision', 'POST')
   await api('app-user', 'GET', undefined, 401)
+  const google = sub => GoogleAuthProvider.credential(JSON.stringify({
+    sub, email: sub + '@example.test', email_verified: true,
+  }))
+  const existing = google('existing')
+  const registration = google('operator')
   const guestUser = (await signInAnonymously(auth)).user
   const guest = guestUser.uid
   const guestToken = await guestUser.getIdToken()
@@ -63,10 +68,11 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   await api('app-user', 'POST')
   await provision()
   await api('kitchen/' + guest + '/menus/food', 'PATCH', { action: 'publish' }, 403)
+  await linkWithCredential(guestUser, existing)
   await signOut(auth)
   await api('app-user', 'GET', undefined, 401)
 
-  const { user } = await createUserWithEmailAndPassword(auth, crypto.randomUUID() + '@example.test', crypto.randomUUID())
+  const { user } = await signInAnonymously(auth)
   const uid = user.uid
   assert.notEqual(uid, guest)
   const kitchen = 'kitchen/' + uid
@@ -88,7 +94,7 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   assert.equal((await provision()).created, false)
   assert.deepEqual((await api('app-user', 'POST')).myWorkspaces, [...refs, { type: 'project', id: 'existing' }])
 
-  await api(menu, 'PATCH', { action: 'publish' }, 409)
+  await api(menu, 'PATCH', { action: 'publish' }, 403)
   await api(kitchen + '/items', 'POST', { name: 'Invalid', category: 'food', price: 3 }, 400)
   const [item, second] = await Promise.all([
     api(kitchen + '/items', 'POST', { name: 'Soup', category: 'food' }, 201),
@@ -134,6 +140,20 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   const placements = [{ item_id: bread.id }, { item_id: item.id, price: 12.5, section_id: main.id }]
   assert.deepEqual((await api(menu)).items, placements)
 
+  const before = await Promise.all([api('app-user'), api(kitchen), api(menu), api(itemPath)])
+  await api(menu, 'PATCH', { action: 'publish' }, 403)
+  await assert.rejects(linkWithCredential(user, existing), { code: 'auth/credential-already-in-use' })
+  assert.equal(auth.currentUser.uid, uid)
+  assert.equal(auth.currentUser.isAnonymous, true)
+  await api('kitchen/' + guest, 'GET', undefined, 404)
+  await linkWithCredential(user, registration)
+  assert.equal(auth.currentUser.uid, uid)
+  assert.equal(auth.currentUser.isAnonymous, false)
+  await user.getIdToken(true)
+  assert.equal((await provision()).created, false)
+  assert.deepEqual(await Promise.all([api('app-user'), api(kitchen), api(menu), api(itemPath)]), before)
+  await api(kitchen + '/menus/drinks', 'PATCH', { action: 'publish' }, 409)
+
   await membership.update({ myWorkspaces: [] })
   await api(itemPath, 'PATCH', { name: 'Denied' }, 404)
   await api(menu, 'PATCH', { action: 'publish' }, 404)
@@ -170,4 +190,10 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   assert.deepEqual((await api(menu)).items, placements)
   await signOut(auth)
   await api(itemPath, 'GET', undefined, 401)
+  assert.equal((await signInWithCredential(auth, existing)).user.uid, guest)
+  await api(itemPath, 'GET', undefined, 404)
+  assert.equal((await api('app-user')).myWorkspaces[0].id, guest)
+  await signOut(auth)
+  assert.equal((await signInWithCredential(auth, registration)).user.uid, uid)
+  assert.deepEqual((await api(menu)).items, placements)
 })

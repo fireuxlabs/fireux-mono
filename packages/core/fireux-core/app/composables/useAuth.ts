@@ -1,5 +1,6 @@
 // packages/core/fireux-core/app/composables/useAuth.ts
-import { signInAnonymously as firebaseSignInAnonymously } from 'firebase/auth'
+import { triggerRef } from 'vue'
+import { linkWithPopup, reload, signInAnonymously as firebaseSignInAnonymously, type AuthProvider } from 'firebase/auth'
 import {
   useCurrentUser,
   useFirebaseAuth,
@@ -23,5 +24,30 @@ export function useAuth() {
     if (!auth.currentUser) return firebaseSignInAnonymously(auth)
   }
 
-  return { user, ready, uid, signInAnonymously }
+  async function linkGuest(provider: AuthProvider) {
+    const guest = auth?.currentUser
+    if (!auth || !guest?.isAnonymous || guest.uid !== uid.value) {
+      throw new Error('Guest session unavailable')
+    }
+
+    try {
+      await linkWithPopup(guest, provider)
+    } catch (cause) {
+      const code = (cause as { code?: string }).code
+      if (auth.currentUser !== guest || (code !== 'auth/network-request-failed' && code !== 'auth/provider-already-linked')) {
+        throw cause
+      }
+      // Firebase may have committed the link before the response was lost.
+      await reload(guest)
+      if (!guest.providerData.some(entry => entry.providerId === provider.providerId)) throw cause
+    }
+
+    if (auth.currentUser !== guest || guest.isAnonymous) throw new Error('Account changed')
+    // Linking mutates the existing Firebase User. VueFire can retain the same ref value.
+    triggerRef(user)
+    await guest.getIdToken(true)
+    if (auth.currentUser !== guest) throw new Error('Account changed')
+  }
+
+  return { user, ready, uid, signInAnonymously, linkGuest }
 }

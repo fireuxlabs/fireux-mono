@@ -7,7 +7,7 @@
     <UPageBody>
       <AuthDetail sign-in-label="Sign in with Google" :provider="provider" />
       <UButton variant="outline" label="Try a guest Kitchen" :loading="busy" @click="startGuest" />
-      <p>Guest work stays in this browser session. Sign in first to publish Menus.</p>
+      <p>Guest access depends on this browser. Save your Kitchen with Google from Account before clearing browser data or publishing a Menu.</p>
       <UAlert v-if="failed" color="error" title="Could not start your Workspace session." />
     </UPageBody>
   </div>

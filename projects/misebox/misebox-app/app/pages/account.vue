@@ -2,7 +2,13 @@
 <template>
   <UContainer class="workspace-home">
     <UPageHeader title="Account" />
-    <AuthDetail sign-in-label="Sign in with Google" :provider="googleProvider" />
+    <AuthDetail
+      sign-in-label="Sign in with Google"
+      guest-label="Save my Kitchen with Google"
+      guest-description="Keep your Kitchen, Items, Menus and prices. Connect Google to publish and return from another device."
+      linked-message="Your Kitchen is saved to your Google account."
+      :provider="googleProvider"
+    />
     <nav aria-label="Workspace">
       <UButton to="/workspace" label="Open Kitchen" color="neutral" variant="outline" />
       <UButton v-if="showLibrary" to="/docs/components" label="Components" color="neutral" variant="outline" />

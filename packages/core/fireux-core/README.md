@@ -154,7 +154,11 @@ name declared in `app/app.config.ts`.
 Firebase Auth establishes the UID. VueFire supplies reactive session readiness
 and identity. [Core Auth](app/composables/useAuth.ts) exposes
 `signInAnonymously()` to experiences that need a session when none exists.
-The consuming App chooses how to present sign-in.
+The App supplies the provider and product wording. Account calls
+`linkGuest(provider)` for anonymous users, refreshes VueFire after an in-place
+identity change and requests a fresh token. A credential conflict leaves the
+guest active. Switching requires a separate warning and confirmation and
+does not transfer ownership.
 
 [`useAppUser()`](entities/AppUser/composables/useAppUser.ts) establishes the
 configured App and reactive Auth scope without reading membership. During

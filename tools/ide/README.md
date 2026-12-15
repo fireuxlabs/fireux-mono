@@ -62,6 +62,7 @@ The [emulator configuration](../../firebase.test.json) uses loopback ports
 28191–28196. The test starts its own Nitro process, uses Auth and the named
 `misebox` database in `demo-fireux-misebox`, and checks the local Rules
 candidate. The CLI discards the synthetic accounts and documents on exit.
-The test exercises SDK account changes, trusted API operations and direct
+The test uses synthetic Google credentials to check conflict handling, UID
+continuity and Workspace persistence alongside trusted API operations and direct
 Firestore access. Browser reactivity, hosted policy and release approval
 remain separate checks.

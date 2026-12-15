@@ -4,6 +4,8 @@ FireUX is the developer-facing reference App. It uses `fireux-core/layer`
 and Nuxt UI for App admission, Auth and AppUser. It adds
 `fireux-projects/layer` for the [Project](../../../packages/extensions/fireux-projects/README.md)
 domain. Start a guest Project at `/workspace` or sign in through `/account`.
+Guests can link Google there to retain the same UID and Project ownership.
+Switching to a separate account does not transfer the Project.
 Explicit creation at `/projects` opens the new Detail without switching
 the selected Workspace.
 FireUX is platform-first. The public Landing and individual Project details
