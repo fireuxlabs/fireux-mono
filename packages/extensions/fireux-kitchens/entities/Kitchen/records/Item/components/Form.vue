@@ -19,7 +19,7 @@
         </UButton>
       </div>
     </fieldset>
-    <p v-if="fields.category && fields.category !== item?.category">
+    <p v-if="fields.category && fields.category !== initial.category">
       Saving updates matching default Menus immediately, including published Menus.
     </p>
     <UAlert v-if="error" color="error" :title="error" />
@@ -31,21 +31,27 @@
 </template>
 
 <script setup lang="ts">
-import { itemCategories, type KitchenItemFields } from '../shared/item.model'
+import { itemCategories, type KitchenItemChanges, type KitchenItemFields } from '../shared/item.model'
 
-const props = defineProps<{
-  item?: KitchenItemFields
-  label: string
-  submit: (fields: KitchenItemFields, signal: AbortSignal) => Promise<unknown>
-}>()
+const props = defineProps<{ label: string } & (
+  | { item?: never; submit: (fields: KitchenItemFields, signal: AbortSignal) => Promise<unknown> }
+  | { item: KitchenItemFields; submit: (changes: KitchenItemChanges, signal: AbortSignal) => Promise<unknown> }
+)>()
 
 const emit = defineEmits<{ close: [] }>()
-const fields = reactive<KitchenItemFields>({
+const initial = {
   name: props.item?.name ?? '',
   description: props.item?.description ?? '',
   category: props.item?.category,
-})
-const canSave = computed(() => !!fields.name.trim() && (!!props.item || !!fields.category))
+}
+const fields = reactive({ ...initial })
+const changes = computed<KitchenItemChanges>(() => ({
+  ...(fields.name.trim() !== initial.name.trim() && { name: fields.name.trim() }),
+  ...(fields.description.trim() !== initial.description.trim() && { description: fields.description.trim() }),
+  ...(fields.category !== initial.category && { category: fields.category }),
+}))
+const canSave = computed(() => !!fields.name.trim() &&
+  (props.item ? Object.keys(changes.value).length > 0 : !!fields.category))
 const toast = useToast()
 const saving = ref(false)
 const error = ref('')
@@ -60,7 +66,8 @@ async function save() {
   saving.value = true
   error.value = ''
   try {
-    await props.submit({ ...fields }, controller.signal)
+    if (props.item) await props.submit(changes.value, controller.signal)
+    else await props.submit({ ...fields }, controller.signal)
     if (!controller.signal.aborted) {
       toast.add({ title: 'Changes saved', duration: 1800 })
       emit('close')

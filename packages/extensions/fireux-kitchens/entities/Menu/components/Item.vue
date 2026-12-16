@@ -10,10 +10,11 @@
       <input
         type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"
         :aria-label="'Price for ' + name" :aria-invalid="invalid"
-        :value="draft?.text ?? row.price?.toFixed(2)" placeholder="—" :disabled="busy"
+        :value="equivalentText ?? draft?.text ?? row.price?.toFixed(2)" placeholder="—" :disabled="busy"
         @focus="($event.target as HTMLInputElement).select()"
         @input="edit(($event.target as HTMLInputElement).value)"
-        @keydown.enter.prevent="submit" @keydown.esc="draft = undefined"
+        @blur="equivalentText = undefined"
+        @keydown.enter.prevent="submit" @keydown.esc="equivalentText = undefined; draft = undefined"
       >
     </div>
     <UButton
@@ -28,8 +29,8 @@
     <div v-if="organising" class="actions organise">
       <USelect
         v-if="choices.length > 1"
-        :aria-label="'Section for ' + name" :items="choices" :model-value="sectionIndex"
-        :disabled="busy" @update:model-value="save({ action: 'assign', itemId: row.item_id, sectionId: choices[$event]!.id ?? null })"
+        :aria-label="'Section for ' + name" :items="choices" :model-value="row.section_id ?? null"
+        :disabled="busy" @update:model-value="save({ action: 'assign', itemId: row.item_id, sectionId: $event })"
       />
       <UFieldGroup>
         <UButton icon="i-lucide-arrow-up" :aria-label="'Move ' + name + ' up'" color="neutral" variant="outline" :disabled="busy || first"
@@ -54,8 +55,7 @@ const props = defineProps<{
   automatic: boolean
   row: MenuItem
   item?: KitchenItem
-  choices: { label: string; value: number; id?: string }[]
-  sectionIndex: number
+  choices: { label: string; value: string | null }[]
   first: boolean
   last: boolean
   currency?: string
@@ -63,6 +63,7 @@ const props = defineProps<{
   save: (command: MenuCommand) => Promise<boolean>
 }>()
 const draft = defineModel<PriceDraft>()
+const equivalentText = ref<string>()
 const organising = ref(false)
 const name = computed(() => props.item?.name ?? props.row.item_id)
 const invalid = computed(() => draft.value && draft.value.price !== null && (!props.currency || !isItemPrice(draft.value.price)))
@@ -70,7 +71,9 @@ const invalid = computed(() => draft.value && draft.value.price !== null && (!pr
 function edit(text: string) {
   const value = text.trim().replace(',', '.')
   const price = !value ? null : /^(?:\d+\.?\d{0,2}|\.\d{1,2})$/.test(value) ? Number(value) : NaN
-  draft.value = text === (props.row.price?.toFixed(2) ?? '') ? undefined : { text, price }
+  const unchanged = price === null ? props.row.price === undefined : isItemPrice(price) && price === props.row.price
+  equivalentText.value = unchanged ? text : undefined
+  draft.value = unchanged ? undefined : { text, price }
 }
 
 async function submit() {

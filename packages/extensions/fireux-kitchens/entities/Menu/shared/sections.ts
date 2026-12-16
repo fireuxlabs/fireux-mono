@@ -17,7 +17,7 @@ export function customerRows(
   menu: Menu,
   itemFor: (id: string) => Pick<KitchenItem, 'name' | 'description'> | undefined,
   currency?: string,
-  sectionId?: string,
+  sectionId?: string | null,
 ) {
   const rows = []
   for (const { section, items } of menuGroups(menu)) {
@@ -26,7 +26,7 @@ export function customerRows(
       const { price } = placement
       // Validate the entire Menu even when Studio previews a single section.
       if (!item?.name.trim() || (price !== undefined && !currency)) return null
-      if (sectionId !== undefined && (section?.id ?? '') !== sectionId) continue
+      if (sectionId !== undefined && (section?.id ?? null) !== sectionId) continue
       rows.push({
         name: item.name,
         description: item.description,

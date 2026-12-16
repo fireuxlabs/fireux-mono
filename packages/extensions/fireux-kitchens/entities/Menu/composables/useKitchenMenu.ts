@@ -2,12 +2,12 @@
 import type { MaybeRefOrGetter } from 'vue'
 import type { MenuCommand } from '../shared/menu.model'
 
-export function useKitchenMenu(kitchenId: MaybeRefOrGetter<string | undefined>) {
+export function useKitchenMenu(kitchenIdSource: MaybeRefOrGetter<string | undefined>) {
   const { uid } = useAuth()
   const { $firebaseFetch } = useNuxtApp()
-  const kitchen = computed(() => toValue(kitchenId))
-  const enabled = computed(() => !!uid.value && !!kitchen.value && kitchen.value !== '.' && kitchen.value !== '..')
-  const path = computed(() => `/api/kitchen/${encodeURIComponent(kitchen.value ?? '')}/menus` as const)
+  const kitchenId = computed(() => toValue(kitchenIdSource))
+  const enabled = computed(() => !!uid.value && !!kitchenId.value && kitchenId.value !== '.' && kitchenId.value !== '..')
+  const path = computed(() => `/api/kitchen/${encodeURIComponent(kitchenId.value ?? '')}/menus` as const)
 
   const saving = ref(false)
 
@@ -65,7 +65,7 @@ export function useKitchenMenu(kitchenId: MaybeRefOrGetter<string | undefined>) 
     )
 
     async function update(command: MenuCommand, signal: AbortSignal) {
-      if (!current.value || saving.value) throw new Error('Kitchen Menu editing is unavailable.')
+      if (!current.value) throw new Error('Kitchen Menu editing is unavailable.')
       const scope = scopeKey.value
       const menu = await patch(current.value.id, command, signal)
       if (!signal.aborted && scope === scopeKey.value && current.value) {

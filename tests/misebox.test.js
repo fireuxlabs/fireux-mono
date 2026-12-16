@@ -139,6 +139,11 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   // A category change hides the placement without discarding stored details.
   await stored.update({ items: [rows[0], { ...rows[1], note: 'private' }] })
   await api(itemPath, 'PATCH', { category: 'drink' })
+  // A description-only edit from an earlier view must preserve the new category.
+  const revised = await api(itemPath, 'PATCH', { description: 'Fresh' })
+  assert.equal(revised.category, 'drink')
+  assert.equal(revised.description, 'Fresh')
+  await api(itemPath, 'PATCH', { description: 'Seasonal' })
   assert.deepEqual((await api(menu)).items.map(row => row.item_id), [bread.id])
   assert.deepEqual((await api(itemPath)).appearsOn, [{ id: 'drinks', name: 'Drinks' }])
   await editMenu({ action: 'removeSection', sectionId: starter.id })
@@ -149,6 +154,9 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   await api(menu, 'PATCH', price, 404)
   await api(itemPath, 'PATCH', { category: 'food' })
   await api(menu, 'PATCH', { action: 'assign', itemId: item.id, sectionId: starter.id }, 409)
+  await editMenu({ action: 'assign', itemId: item.id, sectionId: main.id })
+  await editMenu({ action: 'assign', itemId: item.id, sectionId: null })
+  assert.deepEqual((await api(menu)).items.find(row => row.item_id === item.id), { item_id: item.id, price: 12.5 })
   await editMenu({ action: 'assign', itemId: item.id, sectionId: main.id })
   const placements = [{ item_id: bread.id }, { item_id: item.id, price: 12.5, section_id: main.id }]
   assert.deepEqual((await api(menu)).items, placements)
@@ -260,6 +268,9 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   assert.deepEqual((await api(menu)).theme, theme)
   assert.deepEqual((await stored.get()).get('theme'), historical)
   await api(custom, 'PATCH', { action: 'edit', name: 'Food' })
+  const renamed = await api(custom, 'PATCH', { action: 'edit', description: 'Lunch specials' })
+  assert.equal(renamed.name, 'Food')
+  assert.equal(renamed.description, 'Lunch specials')
   await api(custom, 'PATCH', { action: 'add', itemId: item.id })
   assert.deepEqual((await api(itemPath)).appearsOn, [
     { id: 'food', name: 'Comida Casera', price: 12.5 },

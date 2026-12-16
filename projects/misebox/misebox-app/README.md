@@ -77,7 +77,9 @@ shows a section index on wide screens and a selector with previous/next
 controls in compact layouts. Open the row actions to
 assign or move an Item. Removing a section returns its Items to Unassigned
 with prices intact. Save an inline price with Enter or the save action.
-Erase the amount and confirm to clear it. Escape cancels a price edit.
+Equivalent amounts such as 4 and 4.00 need no save. Erase the amount and
+confirm to clear it. Escape cancels a price edit. A failed save leaves the
+draft available for retry until the Menu confirms the Item has left.
 Unsaved edits are local to Studio and appear in the preview. Save or discard
 them before registering. If an Item leaves the Menu, Studio clears its price
 draft and preserves edits to other Items. Preview and the public page share the

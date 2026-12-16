@@ -5,9 +5,9 @@
       <div class="index">
         <span class="workspace-label">Sections</span>
         <button
-          v-for="entry in destinations" :key="entry.id ?? ''"
-          type="button" :aria-pressed="entry.value === index" :aria-label="entry.label"
-          :disabled="busy || !!editing" @click="select(entry.value)"
+          v-for="entry in destinations" :key="entry.value ?? ''"
+          type="button" :aria-pressed="entry.value === active" :aria-label="entry.label"
+          :disabled="busy || !!editing" @click="active = entry.value"
         >
           {{ entry.name }}
           <small>{{ entry.count }}{{ entry.dirty ? ' •' : '' }}</small>
@@ -16,8 +16,7 @@
       <div class="jump">
         <USelect
           v-if="groups.length > 1" aria-label="Jump to section" :items="destinations"
-          :model-value="index" :disabled="busy || !!editing" size="xl"
-          @update:model-value="select($event)"
+          v-model="active" :disabled="busy || !!editing" size="xl"
         />
         <span v-else>Sections</span>
         <UFieldGroup v-if="groups.length > 1">
@@ -69,12 +68,12 @@
       <KitchenMenuItem
         v-for="(row, position) in group.items" :key="row.item_id"
         v-model="prices[row.item_id]"
-        :row="row" :item="catalogue.get(row.item_id)" :choices="destinations" :section-index="index"
+        :row="row" :item="catalogue.get(row.item_id)" :choices="destinations"
         :automatic="!!automatic" :first="position === 0" :last="position === group.items.length - 1"
         :currency="currency" :busy="busy" :save="save"
       />
       <div v-if="!automatic" class="actions">
-        <KitchenMenuItemPicker :catalogue="catalogue" :items="menu.items" :busy="busy || !!editing" :save="save" @added="active = ''" />
+        <KitchenMenuItemPicker :catalogue="catalogue" :items="menu.items" :busy="busy || !!editing" :save="save" @added="active = null" />
       </div>
       <footer>
         <UButton to="/workspace/items" label="Item catalogue" color="neutral" variant="link" trailing-icon="i-lucide-arrow-up-right" />
@@ -99,26 +98,26 @@ const props = defineProps<{
   save: (command: MenuCommand) => Promise<boolean>
 }>()
 const prices = defineModel<Record<string, PriceDraft | undefined>>('prices', { required: true })
-const active = defineModel<string>('active', { required: true })
+const active = defineModel<string | null>('active', { required: true })
 const editing = defineModel<'createSection' | 'renameSection'>('editing')
 const name = defineModel<string>('sectionName', { required: true })
 const automatic = defaultMenus.find(row => row.id === props.menu.id)
 const groups = computed(() => menuGroups(props.menu))
-const index = computed(() => Math.max(0, groups.value.findIndex(g => (g.section?.id ?? '') === active.value)))
+const index = computed(() => Math.max(0, groups.value.findIndex(g => (g.section?.id ?? null) === active.value)))
 const group = computed(() => groups.value[index.value]!)
 const section = computed(() => group.value.section)
 const emptyTitle = computed(() => section.value ? 'No Items in this section' : props.menu.items.length ? 'All Items assigned' : 'No Items yet')
-const destinations = computed(() => groups.value.map(({ section, items }, value) => {
+const destinations = computed(() => groups.value.map(({ section, items }) => {
   const name = section?.name ?? 'Unassigned'
   const dirty = items.some(item => prices.value[item.item_id])
   return {
-    id: section?.id, name, value, count: items.length, dirty,
+    value: section?.id ?? null, name, count: items.length, dirty,
     label: name + ' · ' + items.length + (dirty ? ' · Unsaved' : ''),
   }
 }))
 
 function select(position: number) {
-  active.value = groups.value[position]?.section?.id ?? ''
+  active.value = groups.value[position]?.section?.id ?? null
 }
 
 function begin(action: 'createSection' | 'renameSection') {
@@ -133,18 +132,19 @@ function finish() {
 
 async function submit() {
   if (!editing.value || !name.value.trim()) return
-  const creating = editing.value === 'createSection'
-  if (await props.save(creating
-    ? { action: 'createSection', name: name.value }
-    : { action: 'renameSection', sectionId: active.value, name: name.value })) {
-    if (creating) active.value = props.menu.sections!.at(-1)!.id
+  if (editing.value === 'createSection') {
+    if (await props.save({ action: 'createSection', name: name.value })) {
+      active.value = props.menu.sections!.at(-1)!.id
+      finish()
+    }
+  } else if (section.value && await props.save({ action: 'renameSection', sectionId: section.value.id, name: name.value })) {
     finish()
   }
 }
 
 async function remove() {
-  if (await props.save({ action: 'removeSection', sectionId: active.value })) {
-    active.value = ''
+  if (section.value && await props.save({ action: 'removeSection', sectionId: section.value.id })) {
+    active.value = null
     finish()
   }
 }

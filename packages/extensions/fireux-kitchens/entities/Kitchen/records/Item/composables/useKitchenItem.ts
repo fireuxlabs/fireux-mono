@@ -2,12 +2,12 @@
 import type { MaybeRefOrGetter } from 'vue'
 import type { KitchenItemChanges, KitchenItemFields } from '../shared/item.model'
 
-export function useKitchenItem(kitchenId: MaybeRefOrGetter<string | undefined>) {
+export function useKitchenItem(kitchenIdSource: MaybeRefOrGetter<string | undefined>) {
   const { uid } = useAuth()
   const { $firebaseFetch } = useNuxtApp()
-  const kitchen = computed(() => toValue(kitchenId))
-  const enabled = computed(() => !!uid.value && !!kitchen.value && kitchen.value !== '.' && kitchen.value !== '..')
-  const path = computed(() => `/api/kitchen/${encodeURIComponent(kitchen.value ?? '')}/items` as const)
+  const kitchenId = computed(() => toValue(kitchenIdSource))
+  const enabled = computed(() => !!uid.value && !!kitchenId.value && kitchenId.value !== '.' && kitchenId.value !== '..')
+  const path = computed(() => `/api/kitchen/${encodeURIComponent(kitchenId.value ?? '')}/items` as const)
 
   function collection() {
     const scopeKey = computed(() => `kitchen:item-collection:${uid.value ?? ''}:${path.value}`)

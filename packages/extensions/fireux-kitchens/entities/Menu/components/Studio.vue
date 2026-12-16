@@ -36,7 +36,7 @@
       <div v-show="!expanded" class="editor">
         <KitchenMenuForm
           v-if="details" v-model:name="name" v-model:description="description"
-          :menu="menu" :busy="saving" :save="save" @close="details = false"
+          :menu="menu" :changes="identity" :busy="saving" :save="save" @close="details = false"
         />
         <KitchenMenuItems
           v-model:prices="prices" v-model:active="active"
@@ -89,18 +89,22 @@ const appearance = ref<MenuTheme>()
 const byId = computed(() => new Map(props.catalogue.map(item => [item.id, item])))
 const expanded = ref(false)
 const details = ref(false)
-const name = ref(props.menu.name)
-const description = ref(props.menu.description)
+const name = ref<string>()
+const description = ref<string>()
+const identity = computed(() => ({
+  ...(name.value !== undefined && name.value.trim() !== props.menu.name.trim() && { name: name.value.trim() }),
+  ...(description.value !== undefined && description.value.trim() !== props.menu.description.trim() && { description: description.value.trim() }),
+}))
 const itemId = useRoute().query.itemId
 const placement = props.menu.items.find(row => row.item_id === itemId)
-const active = ref(placement ? placement.section_id ?? '' : props.menu.sections?.[0]?.id ?? '')
+const active = ref(placement ? placement.section_id ?? null : props.menu.sections?.[0]?.id ?? null)
 onMounted(() => {
   if (placement) document.getElementById('item-' + placement.item_id)?.focus()
 })
 const editing = ref<'createSection' | 'renameSection'>()
 const sectionName = ref('')
 const prices = ref<Record<string, PriceDraft | undefined>>(Object.create(null))
-const dirty = computed(() => !!appearance.value || name.value !== props.menu.name || description.value !== props.menu.description ||
+const dirty = computed(() => !!appearance.value || Object.keys(identity.value).length > 0 ||
   (editing.value === 'createSection' && !!sectionName.value.trim()) ||
   (editing.value === 'renameSection' && sectionName.value !== props.menu.sections?.find(s => s.id === active.value)?.name) ||
   Object.values(prices.value).some(Boolean))
@@ -130,8 +134,8 @@ const preview = computed(() => {
   if (!rows) return
   return {
     theme: appearance.value ?? menu.theme,
-    name: name.value.trim() || menu.name,
-    description: description.value.trim(),
+    name: identity.value.name || menu.name,
+    description: identity.value.description ?? menu.description,
     kitchen: kitchen.value.name,
     currency,
     items: rows,
@@ -144,8 +148,8 @@ const request = new AbortController()
 onScopeDispose(() => request.abort())
 
 function discard() {
-  name.value = props.menu.name
-  description.value = props.menu.description
+  name.value = undefined
+  description.value = undefined
   details.value = false
   editing.value = undefined
   sectionName.value = ''
@@ -174,8 +178,7 @@ async function save(command: MenuCommand) {
     if (!request.signal.aborted) {
       const response = cause as { statusCode?: number; statusMessage?: string }
       if (command.action === 'price' && response.statusCode === 404) {
-        delete prices.value[command.itemId]
-        error.value = 'This Item is no longer available. Its price draft was cleared. Reload to see the current Menu.'
+        error.value = 'Could not save this price. Check the Menu and try again.'
         return false
       }
       error.value = ([400, 409].includes(response.statusCode ?? 0) && response.statusMessage)

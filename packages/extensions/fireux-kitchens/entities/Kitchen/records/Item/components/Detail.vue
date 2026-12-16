@@ -2,10 +2,11 @@
 <template>
   <div class="workspace-page">
     <UBreadcrumb :items="[{ label: 'Items', to: '/workspace/items', icon: 'i-lucide-arrow-left' }, { label: 'Item Detail' }]" />
-    <UAlert v-if="error" color="error" title="Could not load Item">
+    <UAlert v-if="kitchenError" color="error" title="Could not open this Kitchen." />
+    <UAlert v-else-if="error" color="error" title="Could not load Item">
       <template #actions><UButton label="Try again" color="neutral" @click="refresh()" /></template>
     </UAlert>
-    <KitchenItemProfile v-else-if="item" :key="scopeKey" :item="item" :editing="editing">
+    <KitchenItemProfile v-else-if="item && kitchen" :key="scopeKey" :item="item" :editing="editing">
       <KitchenItemForm v-if="editing" :item="item" label="Save Item" :submit="update" @close="editing = false" />
       <template v-else>
         <UButton label="Edit Item" icon="i-lucide-pencil" color="neutral" size="xl" @click="editing = true" />
@@ -16,7 +17,7 @@
             :to="{ path: '/workspace/menus/' + encodeURIComponent(menu.id), query: { itemId: item.id } }"
           >
             <strong>{{ menu.name }}</strong>
-            <span>{{ formatPrice(menu.price, kitchen?.currency, 'de-CH') ?? 'Unpriced' }}</span>
+            <span>{{ formatPrice(menu.price, kitchen.currency, 'de-CH') ?? 'Unpriced' }}</span>
             <span class="studio"><UIcon name="i-lucide-book-open" /> Menu Studio <UIcon name="i-lucide-arrow-up-right" /></span>
           </ULink>
         </section>
@@ -30,7 +31,7 @@
 import { formatPrice } from 'fireux-core/format-price'
 
 const props = defineProps<{ itemId?: string }>()
-const { kitchenId, kitchenDetail: { data: kitchen } } = useKitchenWorkspace()
+const { kitchenId, kitchenDetail: { data: kitchen }, error: kitchenError } = useKitchenWorkspace()
 const { data: item, error, refresh, scopeKey, update } = useKitchenItem(kitchenId).detail(() => props.itemId)
 const editing = ref(false)
 watch(scopeKey, () => { editing.value = false })
