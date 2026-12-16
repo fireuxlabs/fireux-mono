@@ -1,15 +1,15 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Form.vue -->
 <template>
-  <form class="identity" @submit.prevent="save" @keydown.esc="!busy && cancel()">
+  <form class="workspace-form" @submit.prevent="save" @keydown.esc="!busy && cancel()">
     <UFormField label="Menu name" :hint="locked ? 'Default Menu · locked' : undefined">
-      <UInput class="field" v-model="name" :readonly="locked" :disabled="busy" maxlength="80" required />
+      <UInput class="field" size="xl" v-model="name" :readonly="locked" :disabled="busy" maxlength="80" required />
     </UFormField>
     <UFormField label="Description">
-      <UTextarea class="field" v-model="description" maxlength="500" :disabled="busy" autoresize />
+      <UTextarea class="field" size="xl" v-model="description" maxlength="500" :disabled="busy" autoresize />
     </UFormField>
-    <div>
-      <UButton type="submit" label="Save details" color="neutral" :disabled="busy || !name.trim() || !changed" />
-      <UButton label="Cancel" color="neutral" variant="ghost" :disabled="busy" @click="cancel" />
+    <div class="workspace-actions">
+      <UButton size="xl" type="submit" label="Save details" color="neutral" :disabled="busy || !name.trim() || !changed" />
+      <UButton size="xl" label="Cancel" color="neutral" variant="ghost" :disabled="busy" @click="cancel" />
     </div>
   </form>
 </template>
@@ -40,8 +40,3 @@ async function save() {
   if (await props.save({ action: 'edit', ...(!locked && { name: name.value }), description: description.value })) cancel()
 }
 </script>
-
-<style scoped>
-.identity { display: grid; gap: .85rem; }
-.field { width: 100%; }
-</style>

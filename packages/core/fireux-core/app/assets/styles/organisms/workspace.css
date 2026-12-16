@@ -1,0 +1,58 @@
+/* packages/core/fireux-core/app/assets/styles/organisms/workspace.css */
+.workspace-page {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: 80rem;
+  gap: 1.5rem;
+}
+
+.workspace-heading, .workspace-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.workspace-heading {
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.workspace-label {
+  display: block;
+  color: var(--ui-text-toned);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.workspace-heading .title {
+  margin-top: .4rem;
+  font-size: clamp(2.25rem, 4.5cqi, 4rem);
+  letter-spacing: -.055em;
+  color: var(--ui-text-highlighted);
+}
+
+.workspace-heading sup {
+  top: -.85em;
+  margin-inline-start: .65rem;
+  font: 500 .95rem var(--font-sans);
+  color: var(--ui-text-toned);
+  letter-spacing: normal;
+}
+
+.workspace-form {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+}
+
+.workspace-form .field { width: 100%; }
+
+@container (max-width: 47.5rem) {
+  .workspace-heading .title { font-size: 2.25rem; }
+  .workspace-heading sup { top: -.65em; font-size: .85rem; }
+}

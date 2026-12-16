@@ -1,6 +1,6 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Item.vue -->
 <template>
-  <article :class="{ changed: draft }" @keydown.esc="organising = false">
+  <article tabindex="-1" :id="'item-' + row.item_id" :class="{ changed: draft }" @keydown.esc="organising = false">
     <ULink v-if="item" class="dish" :to="'/workspace/items/' + encodeURIComponent(item.id)">
       <div class="photo-frame photo-frame--card"><FirePhoto :src="item.image" /></div>
       <span>{{ item.name }}</span>
@@ -93,14 +93,15 @@ article {
 .dish {
   display: grid;
   align-items: center;
-  grid-template-columns: clamp(3.3rem, 7.2cqi, 5.2rem) 1fr;
+  grid-template-columns: 4rem minmax(0, 1fr);
   gap: clamp(.55rem, 1.2cqi, 1rem);
   color: var(--ui-text-highlighted);
   font-weight: 550;
   line-height: 1.32;
   overflow-wrap: anywhere;
 }
-.photo-frame { aspect-ratio: 1.29; border-radius: calc(1.5 * var(--ui-radius)); }
+.photo-frame { aspect-ratio: 1.2; border-radius: calc(2 * var(--ui-radius)); }
+article:focus { background: var(--ui-bg-elevated); }
 .dish:hover span { text-decoration: underline; }
 .amount input {
   width: 5.3rem;
@@ -128,9 +129,10 @@ article {
 .actions small { color: var(--ui-error); }
 .organise > [role=combobox] { flex: 1 1 11rem; }
 .organise { padding: .75rem 0; justify-content: flex-start; }
-@container studio (max-width: 28rem) {
+@container (max-width: 28rem) {
   article { gap: .25rem; }
-  .dish { font-size: .9rem; }
+  .dish { font-size: .9rem; grid-template-columns: 3rem minmax(0, 1fr); }
+  .photo-frame { aspect-ratio: 1; }
   .amount input { width: 4.45rem; }
   button, [role=combobox] { min-height: 2.65rem; }
 }

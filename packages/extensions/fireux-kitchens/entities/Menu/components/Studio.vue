@@ -1,23 +1,27 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Studio.vue -->
 <template>
   <div class="studio" :class="{ expanded }">
-    <header>
-      <div class="facts">
-        <span>{{ kitchen?.name }}</span>
-        <span>{{ menu.items.length }} {{ menu.items.length === 1 ? 'Item' : 'Items' }}</span>
-        <span :class="{ live: menu.public_menu_enabled }">{{ menu.public_menu_enabled ? 'Published · saved changes are live' : 'Private draft' }}</span>
+    <header class="workspace-heading">
+      <div>
+        <span class="workspace-label">{{ kitchen?.name }}</span>
+        <h1 class="title">{{ menu.name }}</h1>
+        <p>
+          <template v-if="menu.description">{{ menu.description }} · </template>
+          {{ menu.items.length }} {{ menu.items.length === 1 ? 'Item' : 'Items' }}
+          <span v-if="menu.public_menu_enabled" class="live"> · Saved changes are live</span>
+        </p>
       </div>
-      <h2>{{ menu.name }}</h2>
-      <p v-if="menu.description">{{ menu.description }}</p>
     </header>
 
-    <div class="toolbar">
+    <div class="workspace-actions toolbar">
       <UButton
-        :label="expanded ? 'Edit Menu' : 'Preview'" :icon="expanded ? 'i-lucide-arrow-left' : 'i-lucide-eye'"
+        class="preview-toggle" size="xl" :aria-label="expanded ? 'Edit Menu' : 'Preview'" :icon="expanded ? 'i-lucide-arrow-left' : 'i-lucide-eye'"
         variant="outline" color="neutral" @click="expanded = !expanded"
-      />
+      >
+        <span class="preview-caption">{{ expanded ? 'Edit Menu' : 'Preview' }}</span>
+      </UButton>
       <UButton
-        v-if="!expanded" aria-label="Edit Menu details" title="Edit Menu details" icon="i-lucide-pencil"
+        v-if="!expanded" size="xl" aria-label="Edit Menu details" title="Edit Menu details" icon="i-lucide-pencil"
         color="neutral" variant="outline" :aria-expanded="details" @click="details = !details"
       />
       <KitchenMenuAppearance v-model="appearance" :menu="menu" :busy="saving" :save="save" />
@@ -87,7 +91,12 @@ const expanded = ref(false)
 const details = ref(false)
 const name = ref(props.menu.name)
 const description = ref(props.menu.description)
-const active = ref(props.menu.sections?.[0]?.id ?? '')
+const itemId = useRoute().query.itemId
+const placement = props.menu.items.find(row => row.item_id === itemId)
+const active = ref(placement ? placement.section_id ?? '' : props.menu.sections?.[0]?.id ?? '')
+onMounted(() => {
+  if (placement) document.getElementById('item-' + placement.item_id)?.focus()
+})
 const editing = ref<'createSection' | 'renameSection'>()
 const sectionName = ref('')
 const prices = ref<Record<string, PriceDraft | undefined>>(Object.create(null))
@@ -177,42 +186,30 @@ async function save(changes: MenuChanges) {
   display: grid;
   align-items: center;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1.6rem 1rem;
+  gap: 1.5rem 1rem;
   color: var(--ui-text-highlighted);
 }
-.facts, .toolbar, .preview-title, .drafts {
-  display: flex;
-  align-items: center;
-  gap: .55rem;
-}
-.facts, .preview-title { color: var(--ui-text-toned); font-size: .83rem; }
-.facts { flex-wrap: wrap; gap: .2rem .65rem; }
-.facts span + span::before { content: '·'; margin-right: .65rem; }
+header p { margin-top: .5rem; color: var(--ui-text-toned); overflow-wrap: anywhere; }
 .live { color: var(--ui-success); }
-h2 {
-  margin: .32rem 0;
-  font-size: clamp(2rem, 4.25cqi, 3.5rem);
-  line-height: 1.08;
-  font-weight: 650;
-  letter-spacing: -.055em;
-  overflow-wrap: anywhere;
-}
-header p { color: var(--ui-text-toned); overflow-wrap: anywhere; }
+.toolbar { flex-wrap: nowrap; }
 .workspace {
   grid-column: 1/-1;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 3.5cqi, 3.25rem);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   align-items: start;
-  border-top: 1px solid var(--ui-border);
-  padding-top: 1rem;
+  gap: 2.5cqi;
 }
-aside { position: sticky; top: 0; min-width: 0; }
-.preview-title { justify-content: space-between; margin: .7rem 0 1rem; }
+aside { position: sticky; top: 0; }
+.preview-title, .drafts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.preview-title { padding-block: .75rem; color: var(--ui-text-toned); font-size: .85rem; }
 .page { border-radius: calc(2 * var(--ui-radius)); overflow: auto; max-height: calc(100dvh - 10rem); }
 .no-section { padding: 2rem; background: var(--ui-bg-muted); color: var(--ui-text-toned); }
 .expanded .workspace { display: block; }
-.expanded .toolbar { position: sticky; top: 0; z-index: 2; background: var(--ui-bg); padding-block: .85rem; }
 .expanded aside { max-width: 46rem; margin: auto; }
 .expanded .page { max-height: none; }
 .feedback { grid-column: 1/-1; position: sticky; bottom: 0; z-index: 1; }
@@ -226,18 +223,23 @@ aside { position: sticky; top: 0; min-width: 0; }
 }
 .feedback:empty { display: none; }
 .feedback > span { display: inline-block; padding: .65rem; background: var(--ui-bg-elevated); font-size: .85rem; border-radius: var(--ui-radius); }
-@container studio (max-width: 52rem) {
+@container (max-width: 65rem) {
+  .workspace { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
   .studio { display: block; }
-  .toolbar { position: sticky; top: 0; background: var(--ui-bg); z-index: 2; padding: .9rem 0; }
-  .toolbar > :last-child { margin-left: auto; min-height: 2.65rem; }
-  .workspace { display: block; padding-top: .5rem; }
-  .studio:not(.expanded) aside { display: none; }
-  .editor { max-width: 40rem; margin: auto; }
-  .page { max-height: none; }
-  .toolbar button { min-height: 2.65rem; }
+  .toolbar { padding-block: .75rem; background: var(--ui-bg); }
 }
-@container studio (max-width: 28rem) {
-  .toolbar { gap: .35rem; }
-  .toolbar button { min-width: 2.55rem; justify-content: center; }
+@container (max-width: 47.5rem) {
+  .toolbar { position: sticky; top: 0; z-index: 2; }
+  .toolbar > :last-child { margin-left: auto; }
+  .workspace { display: block; }
+  .studio:not(.expanded) aside { display: none; }
+  .page { max-height: none; }
+}
+@container (max-width: 32rem) {
+  .toolbar { gap: .375rem; }
+}
+@container (max-width: 22rem) {
+  .preview-toggle { width: 2.5rem; justify-content: center; }
+  .preview-caption { display: none; }
 }
 </style>

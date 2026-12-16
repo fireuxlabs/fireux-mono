@@ -7,7 +7,7 @@
     >
       {{ published ? 'Published' : 'Draft' }} <UIcon name="i-lucide-chevron-down" aria-hidden="true" />
     </button>
-    <UButton v-else color="neutral" :label="published ? 'Live Menu' : 'Publish'" trailing-icon="i-lucide-chevron-down" />
+    <UButton v-else size="xl" color="neutral" :label="published ? 'Live Menu' : 'Publish'" trailing-icon="i-lucide-chevron-down" />
     <template #content>
       <div class="publishing">
         <template v-if="published">

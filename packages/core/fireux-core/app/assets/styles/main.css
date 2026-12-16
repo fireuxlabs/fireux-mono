@@ -5,3 +5,4 @@
 @import './atoms/photography.css' layer(components);
 @import './molecules/pill.css' layer(components);
 @import './organisms/detail.css' layer(components);
+@import './organisms/workspace.css' layer(components);

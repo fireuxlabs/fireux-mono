@@ -56,17 +56,22 @@ The [Menus page](app/pages/workspace/menus/index.vue) renders KitchenMenuCollect
 The cover opens Studio. The status button manages publication independently.
 Both Collections consume Kitchen scope directly.
 Item Collection reads and creates. Item Detail reads and edits. Choose Food, Drinks or Merchandise
-when creating an Item. The Items category filter combines with search and
-alphabetical sorting in List and Grid. Uncategorised appears only for
+when creating an Item. List and Grid use alphabetical order. Search matches
+names and descriptions within any selected category. Uncategorised appears only for
 catalogues with missing classifications. Those Items remain editable without
 selecting a category. Menus own ordered placements and optional prices. Removing
 a placement preserves the Item. The [Toolbar](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Toolbar.vue)
-edits the Collection's search, category, sort and layout models.
+controls search, categories and layout. Wide lists preview the selected Item.
+Returning to the catalogue restores the view within the same account and Kitchen.
+The [Profile](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Profile.vue)
+links to its category's default Menu. Studio focuses the matching placement
+from the acquired Menu.
 
 [Menu Detail](../../../packages/extensions/fireux-kitchens/entities/Menu/components/Detail.vue)
 reuses the default Menu catalogue or acquires one Item Collection for a custom
 Menu. [Menu Studio](../../../packages/extensions/fireux-kitchens/entities/Menu/components/Studio.vue)
-uses a section selector and previous/next controls. Open the row actions to
+shows a section index on wide screens and a selector with previous/next
+controls in compact layouts. Open the row actions to
 assign or move an Item. Removing a section returns its Items to Unassigned
 with prices intact. Save an inline price with Enter or the save action.
 Erase the amount and confirm to clear it. Escape cancels a price edit.

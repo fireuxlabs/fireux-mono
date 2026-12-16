@@ -129,6 +129,24 @@ selected Entity is available. The Shell passes its named `entity` slot to
 the Sidebar's default slot above Account. Misebox also places Kitchen
 Settings above its pill. The wordmark returns to the Workspace entrance.
 
+### Working experiences
+
+Collection and Detail describe what an owner acquires. The operator's task
+determines how to present it. Misebox demonstrates four UX families.
+
+| Experience | Task | Reference |
+| --- | --- | --- |
+| Gallery | Recognise and open one of a few subjects | Menu Collection |
+| Catalogue | Search, filter and compare many subjects | Item Collection |
+| Profile | Inspect and edit one subject | Item Detail |
+| Studio | Compose a result and evaluate its preview | Menu Detail |
+
+An owner can use several families. They require no persisted classification.
+Core supplies [shared styling](../../packages/core/fireux-core/README.md#shared-styling).
+The App applies its visual identity to the Workspace. Domain components own
+the vocabulary, specialist controls and content. Customer previews use the
+same renderer and appearance as the public Menu.
+
 ## Layout ownership
 
 Core owns the native [Default layout](../../packages/core/fireux-core/app/layouts/default.vue)

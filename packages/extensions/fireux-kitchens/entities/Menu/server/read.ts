@@ -81,7 +81,7 @@ export async function readMenuCollection(kitchen: DocumentReference): Promise<Me
     const category = defaults.find(row => row.id === menu.id)?.category
     const itemCount = category ? counts.get(category) ?? 0 : menu.items.length
     return {
-      id: menu.id, name: menu.name, description: menu.description, itemCount,
+      id: menu.id, name: menu.name, description: menu.description, itemCount, sectionCount: menu.sections?.length ?? 0,
       ...(menu.theme && { theme: menu.theme }),
       published: menu.public_menu_enabled,
     }

@@ -1,6 +1,6 @@
 <!-- packages/extensions/fireux-workspace/app/components/Workspace/Sidebar.vue -->
 <template>
-  <UDashboardSidebar>
+  <UDashboardSidebar class="workspace-sidebar">
     <template #header>
       <NuxtLink to="/workspace">
         <AppWordmark />

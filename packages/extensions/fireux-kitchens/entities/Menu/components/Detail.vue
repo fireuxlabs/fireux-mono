@@ -1,7 +1,7 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Detail.vue -->
 <template>
-  <div class="menu-detail">
-    <UBreadcrumb :items="[{ label: 'Menus', to: '/workspace/menus' }, { label: 'Menu Studio' }]" />
+  <div class="workspace-page">
+    <UBreadcrumb :items="[{ label: 'Menus', to: '/workspace/menus', icon: 'i-lucide-arrow-left' }, { label: 'Menu Studio' }]" />
     <UAlert v-if="kitchenError" color="error" title="Could not open this Kitchen." />
     <UAlert v-else-if="error || catalogueError" color="error" :title="error ? 'Could not load this Menu.' : 'Could not load the Item catalogue.'">
       <template #actions>
@@ -29,13 +29,3 @@ const { data: choices, error: catalogueError, refresh: refreshItems } = useKitch
 ).collection()
 const catalogue = computed(() => menu.value?.catalogue ?? choices.value)
 </script>
-
-<style scoped>
-.menu-detail {
-  container: studio / inline-size;
-  max-width: 80rem;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.35rem;
-}
-</style>

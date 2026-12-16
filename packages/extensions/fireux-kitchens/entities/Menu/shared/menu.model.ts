@@ -21,6 +21,7 @@ export type Menu = {
 export type MenuSummary = Pick<Menu, 'name' | 'description' | 'theme'> & {
   id: string
   itemCount: number
+  sectionCount: number
   published: boolean
 }
 

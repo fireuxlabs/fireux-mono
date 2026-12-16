@@ -1,7 +1,7 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Appearance.vue -->
 <template>
   <UPopover v-model:open="open">
-    <UButton aria-label="Appearance" title="Appearance" icon="i-lucide-palette" color="neutral" variant="outline">
+    <UButton class="appearance-trigger" size="xl" aria-label="Appearance" title="Appearance" icon="i-lucide-palette" color="neutral" variant="outline">
       <span class="caption">Appearance{{ draft ? ' ·' : '' }}</span>
     </UButton>
     <template #content>
@@ -71,7 +71,8 @@ async function submit() {
 .swatches button { border-radius: 50%; width: 2.75rem; height: 2.75rem; cursor: pointer; }
 .swatches button[aria-pressed=true] { outline: 2px solid var(--ui-text-highlighted); outline-offset: 2px; }
 label > * { width: 65%; }
-@container studio (max-width: 28rem) {
+@container (max-width: 32rem) {
+  .appearance-trigger { width: 2.5rem; justify-content: center; }
   .caption { display: none; }
 }
 </style>

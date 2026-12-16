@@ -1,28 +1,32 @@
 <!-- packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Form.vue -->
 <template>
-  <UForm :state="fields" @submit="save">
-    <UPageBody>
-      <UFormField label="Name" name="name" required>
-        <UInput v-model="fields.name" :disabled="saving" required />
-      </UFormField>
-      <UFormField label="Category" name="category" :required="!item">
-        <USelect
-          v-model="fields.category"
-          :items="[...itemCategories]"
-          :content="{ position: 'item-aligned' }"
-          :placeholder="item ? 'Uncategorised' : 'Choose category'"
-          :disabled="saving"
-        />
-      </UFormField>
-      <p v-if="fields.category && fields.category !== item?.category">
-        Saving updates matching default Menus immediately, including published Menus.
-      </p>
-      <UFormField label="Description" name="description">
-        <UTextarea v-model="fields.description" :disabled="saving" />
-      </UFormField>
-      <UAlert v-if="error" color="error" :title="error" />
-      <UButton type="submit" :label="label" :loading="saving" :disabled="!canSave" />
-    </UPageBody>
+  <UForm class="workspace-form" :state="fields" @submit="save" @keydown.esc="item && !saving && emit('close')">
+    <UFormField label="Name" name="name" required>
+      <UInput v-model="fields.name" class="field" size="xl" :disabled="saving" required autofocus />
+    </UFormField>
+    <UFormField label="Description" name="description">
+      <UTextarea v-model="fields.description" class="field" size="xl" :disabled="saving" autoresize />
+    </UFormField>
+    <fieldset :disabled="saving">
+      <legend>Category</legend>
+      <div class="workspace-actions">
+        <UButton
+          v-for="{ value } in itemCategories" :key="value" type="button" size="xl" color="neutral"
+          :variant="fields.category === value ? 'soft' : 'outline'" :aria-pressed="fields.category === value"
+          @click="fields.category = value"
+        >
+          <KitchenItemCategory :category="value" :checked="fields.category === value" />
+        </UButton>
+      </div>
+    </fieldset>
+    <p v-if="fields.category && fields.category !== item?.category">
+      Saving updates matching default Menus immediately, including published Menus.
+    </p>
+    <UAlert v-if="error" color="error" :title="error" />
+    <div class="workspace-actions">
+      <UButton type="submit" size="xl" color="neutral" :label="label" :loading="saving" :disabled="!canSave" />
+      <UButton v-if="item" size="xl" label="Cancel" variant="outline" color="neutral" :disabled="saving" @click="emit('close')" />
+    </div>
   </UForm>
 </template>
 
@@ -35,6 +39,7 @@ const props = defineProps<{
   submit: (fields: KitchenItemFields, signal: AbortSignal) => Promise<unknown>
 }>()
 
+const emit = defineEmits<{ close: [] }>()
 const fields = reactive<KitchenItemFields>({
   name: props.item?.name ?? '',
   description: props.item?.description ?? '',
@@ -56,7 +61,10 @@ async function save() {
   error.value = ''
   try {
     await props.submit({ ...fields }, controller.signal)
-    if (!controller.signal.aborted) toast.add({ title: 'Changes saved', duration: 1800 })
+    if (!controller.signal.aborted) {
+      toast.add({ title: 'Changes saved', duration: 1800 })
+      emit('close')
+    }
   } catch {
     if (!controller.signal.aborted) error.value = 'Could not save the Item.'
   } finally {
@@ -65,3 +73,9 @@ async function save() {
   }
 }
 </script>
+
+<style scoped>
+fieldset button { min-height: 2.5rem; }
+legend, p { font-size: .875rem; color: var(--ui-text-toned); }
+legend { margin-bottom: .4rem; font-weight: 500; }
+</style>

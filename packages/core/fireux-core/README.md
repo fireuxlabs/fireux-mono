@@ -113,8 +113,12 @@ Use Nuxt UI theme tokens and primitives for their existing responsibilities.
 [`FirePhoto`](app/components/FirePhoto.vue) displays an existing image with the
 shared photography styles. Missing and failed images use the same placeholder.
 The photography atom also has opt-in portrait and landscape frames for tighter
-presentation crops. The editorial title modifier supplies the serif treatment
-used by Kitchen Item Detail.
+presentation crops.
+
+The opt-in [Workspace styles](app/assets/styles/organisms/workspace.css)
+set the content measure, heading hierarchy and spacing for actions and forms.
+The dashboard panel supplies the page padding. Components adapt to the width
+remaining beside the sidebar and use native Nuxt UI controls.
 
 ## Current capabilities
 
