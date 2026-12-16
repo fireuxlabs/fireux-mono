@@ -1,7 +1,7 @@
 <!-- docs/roadmaps/fireux-priorities.md -->
 # FireUX priorities
 
-Updated: 2026-12-15
+Updated: 2026-12-16
 
 Role: current work and decisions
 
@@ -19,8 +19,8 @@ An isolated Misebox journey verified Kitchen provisioning, Item creation and
 editing, default membership, custom placement changes, prices, reload,
 publication and withdrawal.
 
-Kitchen is the operational Entity reference for live
-Detail acquisition and atomic provisioning. Its explicit Nuxt source
+Kitchen shares a Nitro Detail projection across the Workspace and provisions
+its initial records atomically. Its explicit Nuxt source
 directory produces identical client diagnostics in clean and development
 checkouts. Project remains the simpler reference for independent acquisitions.
 Isolated browser checks in Misebox and FireUX Platform
@@ -35,7 +35,7 @@ for verification and open issues, and the [Workspace convention](../concepts/wor
 for implementation guidance. Each App composes one shared context and one
 Entity provider. Both use the same Shell, Sidebar and AppUser Overview.
 Kitchen and Project provision on empty membership for guests and registered
-accounts. Kitchen uses VueFire for live data. The Ecosystems link
+accounts. The Ecosystems link
 remains an empty destination following retirement of the Core Ecosystem Entity.
 App admission still checks the configured Ecosystem ID against the App record.
 

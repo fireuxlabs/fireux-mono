@@ -1,7 +1,6 @@
 # Firestore Entity map
 
-Updated: 2026-10-25
-Ref: ce2861c77
+Updated: 2026-12-16
 Role: map, not canon
 
 ## Purpose and authority
@@ -61,11 +60,10 @@ for current examples and exceptions.
 
 ## Reads, writes and security
 
-Mutable on-screen collections and records use the owning live reader. A
-reactive parameter around a one-shot read or periodic polling is not a live
-binding. Shared transport and read-state behavior belong in Core; authorization
-and projections remain with the domain. See [server API](server-api.md) for
-read and transport contracts.
+The owner chooses the read contract. Kitchen and Project use protected
+Nitro projections. Reserve live readers for workflows that require remote
+changes while open. See [server API](server-api.md#api-reads-and-refresh)
+for read and refresh responsibilities.
 
 Protected writes use named domain commands with an exact target and validated
 actor authority. Client SDK access is separately governed by Firestore Security

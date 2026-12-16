@@ -1,7 +1,7 @@
 <!-- packages/extensions/fireux-kitchens/README.md -->
 # FireUX Kitchens
 
-Updated: 2026-12-15
+Updated: 2026-12-16
 Role: package landing map, not canon
 
 `fireux-kitchens` owns reusable Kitchen domain contracts, Workspace surfaces,
@@ -80,19 +80,20 @@ runtime config. The server read boundaries restrict collection and detail to
 that document. The verified caller’s Misebox AppUser at
 `apps/misebox-app/users/{uid}` must contain the exact `{ type: 'kitchen', id }`
 in `myWorkspaces` for Collection, Detail and updates. The server owns the
-array and rechecks the reference in write transactions. The authored
-Firestore Rules use the same relationship for direct reads. Kitchen root
-writes go through trusted Nitro operations.
+array and rechecks the reference in write transactions.
+
 [`useKitchen()`](entities/Kitchen/composables/useKitchen.ts) establishes scope without a read.
-`.collection()` uses GET `/api/kitchen` for the directory. `.detail(id)` uses
-GET `/api/kitchen/:id` for access and PATCH on the same resource for edits.
-Its `kitchenDetail` contract exposes `data`, `status`, `error`, `refresh` and `update`.
-The browser binds VueFire on mount. The document source stays empty until
-Nitro authorizes the selected Kitchen. This keeps the client subscription's
-prefetch hook out of setup while Vue generates the Workspace hydration IDs.
+`.collection()` and `.detail(id)` independently acquire the authorised
+[projection](entities/Kitchen/server/read.ts) through GET `/api/kitchen`
+and GET `/api/kitchen/:id`. Detail exposes `data`, `status`, `error`, `refresh`
+and `update`. A successful PATCH merges the saved fields into the same
+account and Kitchen. A denied Kitchen edit clears that Detail.
+Other operators’ edits appear on refresh or reacquisition. No browser
+Firestore read or listener is required.
+
 [`provideKitchenWorkspace()`](entities/Kitchen/composables/useKitchenWorkspace.ts)
 uses the first Kitchen reference in AppUser `myWorkspaces`. The Misebox
-layout acquires one live Kitchen for the sidebar and editor.
+layout shares one Detail with the sidebar and editors.
 The provider follows [Workspace creation](../../../docs/concepts/workspace.md#workspace-creation)
 through POST `/api/kitchen/workspace/provision` in the owned Misebox App.
 [Creation](entities/Kitchen/server/create.ts) reuses Core App admission and
