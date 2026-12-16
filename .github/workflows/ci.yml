@@ -83,8 +83,39 @@ jobs:
         run: pnpm --dir projects/misebox/misebox-app exec nuxt typecheck
 
       - name: Build Misebox
+        id: build_misebox
         if: ${{ !cancelled() && steps.prepare_misebox.outcome == 'success' }}
         run: pnpm --dir projects/misebox/misebox-app build
+
+      - name: Set up Java for Firestore emulator
+        id: java
+        if: ${{ !cancelled() && steps.build_misebox.outcome == 'success' }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Install Firebase CLI
+        id: firebase_cli
+        if: ${{ !cancelled() && steps.java.outcome == 'success' }}
+        run: npm install --global firebase-tools@14.7.0
+
+      - name: Test Misebox with Auth and Firestore emulators
+        if: ${{ !cancelled() && steps.firebase_cli.outcome == 'success' }}
+        run: pnpm test:misebox
+
+      - name: Prepare Bären Native
+        id: prepare_baeren
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm --dir projects/misebox/baeren-ringgenberg/native exec nuxt prepare
+
+      - name: Typecheck Bären Native
+        if: ${{ !cancelled() && steps.prepare_baeren.outcome == 'success' }}
+        run: pnpm --dir projects/misebox/baeren-ringgenberg/native exec nuxt typecheck
+
+      - name: Build Bären Native
+        if: ${{ !cancelled() && steps.prepare_baeren.outcome == 'success' }}
+        run: pnpm --dir projects/misebox/baeren-ringgenberg/native build
 
       - name: ESLint
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
