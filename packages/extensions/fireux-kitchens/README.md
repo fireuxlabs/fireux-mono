@@ -91,15 +91,12 @@ account and Kitchen. A denied Kitchen edit clears that Detail.
 Other operators’ edits appear on refresh or reacquisition. No browser
 Firestore read or listener is required.
 
-[`provideKitchenWorkspace()`](entities/Kitchen/composables/useKitchenWorkspace.ts)
-uses the first Kitchen reference in AppUser `myWorkspaces`. The Misebox
-layout shares one Detail with the sidebar and editors.
-The provider follows [Workspace creation](../../../docs/concepts/workspace.md#workspace-creation)
-through POST `/api/kitchen/workspace/provision` in the owned Misebox App.
-[Creation](entities/Kitchen/server/create.ts) reuses Core App admission and
-exact membership validation in the transaction. It checks the UID-named
-Kitchen for collisions before writing the Kitchen, reference and default Menus.
-Descendants use `useKitchenWorkspace()`.
+[`useKitchenWorkspace()`](entities/Kitchen/composables/useKitchenWorkspace.ts)
+selects the first Kitchen reference. The Footer and editors consume keyed
+Detail. The [Workspace entrance](../../../docs/concepts/workspace.md#workspace-creation)
+offers explicit creation through POST `/api/kitchen/workspace/provision`.
+[Creation](entities/Kitchen/server/create.ts) checks the empty reference list
+inside the transaction and uses a generated Kitchen ID. Existing IDs remain valid.
 
 The Kitchen Item catalogue stores name, description and category under
 `kitchens/{id}/items/{itemId}`. New Items require one [Item category](entities/Kitchen/records/Item/shared/item.model.ts)

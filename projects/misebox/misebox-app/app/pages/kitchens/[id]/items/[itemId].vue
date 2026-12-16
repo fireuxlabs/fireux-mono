@@ -2,3 +2,7 @@
 <template>
   <UAlert title="Open Items in the Workspace." />
 </template>
+
+<script setup lang="ts">
+definePageMeta({ layout: 'workspace' })
+</script>

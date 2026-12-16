@@ -8,8 +8,7 @@ export async function createKitchenWorkspace(event: H3Event) {
   const scope = await requireAppUserScope(event)
   const { membership } = scope
   const db = membership.firestore
-  const uid = membership.id
-  const kitchen = db.collection('kitchens').doc(uid)
+  const kitchen = db.collection('kitchens').doc()
 
   return db.runTransaction(async (transaction) => {
     const member = await readAppUser(scope, transaction)
@@ -18,13 +17,9 @@ export async function createKitchenWorkspace(event: H3Event) {
     }
     if (member.myWorkspaces.length) return { created: false }
 
-    if ((await transaction.get(kitchen)).exists) {
-      throw createError({ statusCode: 409, statusMessage: 'The initial Kitchen Workspace is unavailable.' })
-    }
-
     const workspace = { type: 'kitchen', id: kitchen.id }
     const document: Kitchen = {
-      name: `My Workspace ${uid.slice(0, 5)}`,
+      name: 'My Kitchen',
       description: '',
       visible: false,
     }

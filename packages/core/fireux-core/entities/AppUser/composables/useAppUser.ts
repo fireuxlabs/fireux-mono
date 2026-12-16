@@ -7,21 +7,8 @@ export function useAppUser() {
   const key = computed(() => `app-user:detail:${appId ?? ''}:${uid.value ?? ''}`)
 
   function detail() {
-    const { data, status, error, refresh } = useAsyncData(key, async (_app, { signal }) => {
-      const account = uid.value
-      try {
-        return await $firebaseFetch('/api/app-user', { signal })
-      } catch (cause) {
-        const failure = cause as { statusCode?: number; data?: { data?: { code?: string } } } | undefined
-        if (failure?.statusCode !== 404 || failure.data?.data?.code !== 'APP_MEMBERSHIP_NOT_FOUND') {
-          throw cause
-        }
-
-        signal.throwIfAborted()
-        if (!account || uid.value !== account) throw new DOMException('Account changed', 'AbortError')
-        return $firebaseFetch('/api/app-user', { method: 'POST', signal })
-      }
-    }, {
+    const { data, status, error, refresh } = useAsyncData(key, (_app, { signal }) =>
+      $firebaseFetch('/api/app-user', { signal }), {
       server: false,
       serialize: false,
       enabled: () => !!uid.value && !!appId,
@@ -37,9 +24,18 @@ export function useAppUser() {
       }),
       status: computed(() => uid.value ? status.value : 'idle'),
       error: computed(() => uid.value ? error.value : undefined),
+      missing: computed(() => {
+        const failure = error.value as { statusCode?: number, data?: { data?: { code?: string } } } | undefined
+        return !!uid.value && status.value === 'error' && failure?.statusCode === 404 &&
+          failure.data?.data?.code === 'APP_MEMBERSHIP_NOT_FOUND'
+      }),
       refresh,
     }
   }
 
-  return { detail }
+  function create(signal: AbortSignal) {
+    return $firebaseFetch('/api/app-user', { method: 'POST', signal })
+  }
+
+  return { detail, create }
 }

@@ -11,9 +11,9 @@ independently during setup following the [client acquisition convention](../../.
   expose only the document ID, name and description.
 - [Project Workspace](entities/Project/composables/useProjectWorkspace.ts)
   follows the [Workspace creation convention](../../../docs/concepts/workspace.md#workspace-creation).
-  POST `/api/project/workspace/provision` establishes **My Project** with an
+  An explicit POST `/api/project/workspace/provision` establishes **My Project** with an
   empty description. The first Project reference selects one shared Detail
-  for the sidebar and entrance. The reference alone grants no read access.
+  for the footer and entrance. The reference alone grants no read access.
 - Collection uses POST `/api/project` for explicit creation. Both routes share
   [one operation](entities/Project/server/create.ts). Core checks the active
   FireUX App and membership inside the transaction. The verified UID supplies

@@ -32,9 +32,8 @@ fireux-kitchens/entities/Menu/
 ```
 
 Use `composables/use<Owner>.ts` for the principal contract. Include the
-scope in names such as `useKitchenItem` and `useKitchenMenu`. Keep
-`provide<Entity>Workspace` and `use<Entity>Workspace` together in
-`composables/use<Entity>Workspace.ts` where a provider is needed.
+scope in names such as `useKitchenItem` and `useKitchenMenu`. Place selection in
+`composables/use<Entity>Workspace.ts` when the Entity has a Workspace.
 
 Keep system-wide assets in `app/assets/`. An Entity can keep assets it owns
 in `entities/<Entity>/assets/` when needed.
@@ -150,7 +149,7 @@ signatures are at different stages of [alignment](../roadmaps/fireux-priorities.
   See [classification](entities.md#kitchen-owned-menu-identity).
 
 [Workspace](workspace.md) is a management environment, independent of
-domain ownership. Its structural layout lives in the Workspace layer.
+domain ownership. The shared layout resolves the App’s `WorkspaceLayout` component.
 Entity selection, record readers and commands stay with their domain owners.
 
 The Service/Offering boundary remains open. An App may organize

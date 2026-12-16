@@ -4,31 +4,41 @@
   <UEmpty v-else-if="!uid" title="Open your Project">
     <template #actions>
       <UButton to="/account" label="Sign in" />
-      <UButton label="Try a guest Project" variant="outline" :loading="busy" @click="startGuest" />
+      <UButton label="Try a guest Project" variant="outline" :loading="signingIn" @click="startGuest" />
+    </template>
+    <UAlert v-if="signInFailed" color="error" title="Could not start a guest session." />
+  </UEmpty>
+  <UAlert v-else-if="failed || (error && !missing)" color="error" title="Could not load your Project.">
+    <template #actions><UButton label="Retry" @click="retry" /></template>
+  </UAlert>
+  <UProgress v-else-if="!membership" />
+  <UEmpty v-else-if="!membership.myWorkspaces.length" title="Create your first Project">
+    <template #actions>
+      <UButton label="Create Project" :loading="busy" @click="createWorkspace" />
     </template>
   </UEmpty>
-  <UAlert v-else-if="error" color="error" title="Could not load your Project." />
-  <UProgress v-else-if="!membership?.myWorkspaces.length" />
   <UEmpty v-else-if="!projectId" title="No Project selected" />
-  <ProjectDetail v-else :project-detail="projectDetail" />
-  <UAlert v-if="failed && !uid" color="error" title="Could not start a guest session." />
+  <ProjectDetail v-else :project-detail="workspace.projectDetail" />
 </template>
 
 <script setup lang="ts">
-const { auth: { ready, uid, signInAnonymously }, appUserDetail: { data: membership }, projectId, projectDetail, error } = useProjectWorkspace()
+definePageMeta({ layout: 'workspace' })
+const workspace = useProjectWorkspace()
+const { auth: { uid, ready, signInAnonymously }, appUserDetail: { data: membership, missing }, projectId, error } = workspace
+const { busy, failed, createWorkspace, retry } = useWorkspaceEntrance(workspace)
 const mounted = ref(false)
 onMounted(() => { mounted.value = true })
-const busy = ref(false)
-const failed = ref(false)
+const signingIn = ref(false)
+const signInFailed = ref(false)
 async function startGuest() {
-  busy.value = true
-  failed.value = false
+  signingIn.value = true
+  signInFailed.value = false
   try {
     await signInAnonymously()
   } catch {
-    failed.value = true
+    signInFailed.value = true
   } finally {
-    busy.value = false
+    signingIn.value = false
   }
 }
 </script>

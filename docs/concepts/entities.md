@@ -55,12 +55,12 @@ READMEs to verify storage and authority for a concrete feature.
 ## Entity and Workspace patterns
 
 Use the [principal acquisition contract](fireux.md#client-acquisition) and
-[Workspace provider convention](workspace.md#context-and-capabilities).
+[Workspace composition convention](workspace.md#context-and-capabilities).
 A relationship view can combine facts without becoming a persistence owner.
 
 ## Identity plus membership
 
-Auth supplies the verified identity and session. AppUser owns App-specific
+Firebase Auth owns identity and anonymous status. AppUser owns App-specific
 Workspace references. Membership does not substitute for a domain-specific access
 grant. Domain commands enforce resource authority independently of what the
 Workspace shows.

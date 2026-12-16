@@ -22,7 +22,7 @@ App's generated Nuxt declarations when discovery changes.
 Use the owning App or package’s component and layout guidance. Core’s
 [native layer and App component entry points](../../packages/core/fireux-core/README.md)
 are documented at the package root.
-For Workspace ownership, follow the [provider convention](../concepts/workspace.md#context-and-capabilities)
+For Workspace ownership, follow the [composition convention](../concepts/workspace.md#context-and-capabilities)
 and [capability conventions](../concepts/workspace.md#capability-conventions).
 For routes across App experiences, see the
 [native page and layout convention](../concepts/workspace.md#app-experiences-and-page-structure).

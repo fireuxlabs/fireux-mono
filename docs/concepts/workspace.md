@@ -6,33 +6,19 @@ performed within it. The App composes both.**
 
 ## Context and capabilities
 
-The owning Nuxt layout calls [`provideWorkspace()`](../../packages/extensions/fireux-workspace/app/composables/useWorkspace.ts)
-once. It exposes Core Auth and the shared AppUser Detail acquisition to descendants through `useWorkspace()`.
-An App with an Entity Workspace passes the returned context directly to
-its Entity provider in the same layout. Both providers use Vue `provide`
-and `inject` with typed `InjectionKey` values. Use native Nuxt discovery for
-components and composables. The App layout replaces the layer fallback,
-so only one layout establishes context.
+[useWorkspace()](../../packages/extensions/fireux-workspace/app/composables/useWorkspace.ts)
+supplies Auth, keyed AppUser Detail and the explicit membership command.
+Each domain selects its first matching reference from AppUser and passes
+that reactive ID to its own Detail operation. Consumers share keyed data.
+Each call still establishes local reactive effects.
 
-- **Shared Workspace capabilities** operate on shared context. Both Apps route
-  `/workspace/overview` to [WorkspaceOverview](../../packages/extensions/fireux-workspace/app/components/Workspace/Overview.vue).
-  Sidebar and Overview render neutral loading indicators through hydration
-  and until Auth resolves. Sidebar presents signed-out and anonymous visitors
-  as Guest. Overview invites signed-out visitors to sign in. For any UID,
-  including an anonymous one, it waits for the shared `appUserDetail` result
-  and displays an error, an empty list message or each reference’s type and ID.
-  No selection, Entity read or successful Entity acquisition is required.
-- **Entity Workspace capabilities** use the selected Entity's scope. The
-  provider selects the first matching reference in Core's server-controlled
-  `AppUser.myWorkspaces`, passes its reactive ID to the Entity composable
-  once and supplies capability navigation. Descendants inject the established
-  context with `useKitchenWorkspace()` or `useProjectWorkspace()`. They reuse
-  that acquisition across route changes. Data operations and authorization
-  stay with the owning Entity.
-- **Apps** declare routes and compose the shared and Entity providers in
-  their layouts. Keep pages declarative. The [Misebox layout](../../projects/misebox/misebox-app/app/layouts/workspace.vue)
-  and [FireUX Platform layout](../../projects/fireux/fireux-app/app/layouts/workspace.vue)
-  demonstrate this composition.
+- [Overview](../../packages/extensions/fireux-workspace/app/components/Workspace/Overview.vue)
+  needs only membership. It displays the reference types and IDs.
+- Capability pages acquire their own data. Misebox keys editing surfaces by
+  UID and Kitchen ID to discard drafts when the participant or Kitchen changes.
+- [Explicit Kitchen inspection](../../projects/misebox/misebox-app/app/pages/kitchens/%5Bid%5D/index.vue)
+  leaves the selected reference unchanged. Bären uses only the requested ID
+  within its server-configured designation.
 
 ## Capability conventions
 
@@ -68,7 +54,7 @@ inform scope decisions. Examples and discovery candidates are optional.
 
 Use the [component vocabulary](runtime-filesystem.md#domain-component-surfaces)
 and [acquisition contract](fireux.md#client-acquisition). A Workspace view
-consumes the selected Detail from its provider. Share capability-specific
+consumes the selected Detail through its domain composable. Share capability-specific
 reads and write coordination at the nearest common consumer.
 Let a child own a local draft when its lifetime matches the interaction.
 [Menu Studio](../../packages/extensions/fireux-kitchens/entities/Menu/components/Studio.vue)
@@ -91,18 +77,10 @@ determines the experience at `/`. A management App can open its Workspace
 before an Entity ID is available. FireUX opens its platform Landing, and
 Misebox opens Workspace. Each App composes its own entry experience.
 
-The same conventions apply across App roles and entry experiences. Each page
-declares its named layout through `definePageMeta`. Route hierarchy defines URLs
-and nested content. The App root renders `NuxtLayout` around `NuxtPage`, and the
-selected layout owns the surrounding environment.
-
-The App's `/workspace` parent renders its native capability pages through
-an unconditional `NuxtPage`. When access or loading state gates the child,
-render that state inside the page slot so Nuxt can track the nested route.
-The index page owns the Workspace entrance. FireUX opens its
-public Landing at `/`. Misebox aliases `/` to its Workspace index so the
-alias applies only to the entrance. Explicit Entity URLs remain independently
-addressable.
+The App root renders `NuxtLayout` around `NuxtPage`. Each Workspace page
+declares `definePageMeta({ layout: 'workspace' })`. The index page owns
+the entrance. Misebox aliases only its index to `/`. FireUX keeps a public
+landing at `/`. Explicit Entity URLs remain independently addressable.
 
 Use the shortest route that preserves the necessary context. Navigation
 nesting supports discovery and need not mirror URL nesting. Misebox shows
@@ -113,21 +91,15 @@ such as `/menus` are reserved for public-facing experiences.
 
 ## Workspace presentation
 
-[WorkspaceShell](../../packages/extensions/fireux-workspace/app/components/Workspace/Shell.vue)
-uses the native Nuxt UI `UDashboardGroup`, `UDashboardPanel` and
-`UDashboardNavbar`. Its default slot places page content in the panel body.
-The panel supplies responsive padding. Align management content to its
-leading edge. A capability can limit its width while retaining that edge.
-Avoid a second container or horizontal padding around the entire page.
-[WorkspaceSidebar](../../packages/extensions/fireux-workspace/app/components/Workspace/Sidebar.vue)
-uses `UDashboardSidebar` for desktop and mobile. It owns the wordmark,
-shared Overview link and Auth account pill. It combines Overview with the
-Entity navigation supplied through the Shell's `items` prop.
-
-The App supplies a reactive `UUser` pill linking to `/workspace` when the
-selected Entity is available. The Shell passes its named `entity` slot to
-the Sidebar's default slot above Account. Misebox also places Kitchen
-Settings above its pill. The wordmark returns to the Workspace entrance.
+The [shared Workspace layout](../../packages/extensions/fireux-workspace/app/layouts/workspace.vue)
+renders the consuming App's `WorkspaceLayout` through Nuxt component discovery.
+Both layers are scriptless. The [Misebox](../../projects/misebox/misebox-app/app/components/WorkspaceLayout.vue)
+and [Platform](../../projects/fireux/fireux-app/app/components/WorkspaceLayout.vue)
+components arrange a domain Sidebar, a scrolling panel with the page slot,
+and a domain Footer. Nuxt UI supplies the responsive Sidebar and Navbar.
+Navigation is independent of document acquisition. The Footer reads the
+selected name and account and links to Account. Bären supplies its own
+directory and Account links. Preserve the App's visual identity.
 
 ### Working experiences
 
@@ -152,8 +124,7 @@ same renderer and appearance as the public Menu.
 Core owns the native [Default layout](../../packages/core/fireux-core/app/layouts/default.vue)
 for the shared header, main content and footer. FireUX Workspace owns the native
 [Workspace layout](../../packages/extensions/fireux-workspace/app/layouts/workspace.vue)
-as a fallback for Apps without their own Workspace layout. It provides
-shared context and renders the same Shell without Entity-specific content.
+for management pages. Each App owns the arrangement of its regions.
 
 Tenant operator experiences use Workspace. A Tenant's branded public chrome
 belongs in its own `landing` layout. Standalone and Ecosystem Apps use Default
@@ -169,17 +140,14 @@ its exact `{ type, id }` reference atomically. Preserve existing references
 and unrelated membership fields. References provide discovery. The Entity
 determines whether a reference also grants access.
 
-Kitchen and Project providers call [`useWorkspaceProvisioning(workspace, provision)`](../../packages/extensions/fireux-workspace/app/composables/useWorkspaceProvisioning.ts).
-It observes the existing AppUser Detail, invokes the Entity command only for
-an acquired empty `myWorkspaces`, and refreshes membership after success.
-It returns a reactive error and cancels pending commands on account change
-or disposal. The Entity rechecks emptiness inside its transaction so concurrent
-requests and reloads cannot create additional Entities.
-Explicit additional creation is separate and preserves the existing selection.
-
-Each Entity Workspace provider exposes one reactive `error` for provisioning,
-AppUser acquisition or Entity Detail failure. It preserves the original error.
-Consumers show the failure before checking for pending or empty membership.
+The [entrance](../../packages/extensions/fireux-workspace/app/composables/useWorkspaceEntrance.ts)
+establishes membership only when the read reports `APP_MEMBERSHIP_NOT_FOUND`.
+An authenticated AppUser may keep an empty list. Only an explicit operator
+action requests the first Entity. The transaction checks emptiness again,
+creates an independently identified document and updates the membership.
+On success the entrance refreshes AppUser. Account changes and disposal
+cancel pending client work. Direct capability reads never provision.
+Additional Project creation remains a separate operation.
 
 ## Kitchen and Project references
 
@@ -188,23 +156,22 @@ Entities await owner-level alignment.
 
 ### Misebox
 
-[`provideKitchenWorkspace(workspace)`](../../packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
+[`useKitchenWorkspace()`](../../packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
 shares one [`useKitchen().detail(kitchenId)`](../../packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchen.ts)
-acquisition with the sidebar and editor. Nitro returns the authorised
+projection with the footer and editor. Nitro returns the authorised
 Kitchen projection. Kitchen supplies Identity & Brand, Team, Settings and its other capability
 links. Items and Menus are parallel Kitchen branches. Their Collection and
 Detail operations consume the selected Kitchen ID directly.
 
-Direct capability entry uses the same provisioning lifecycle independently
-of the Kitchen editor.
+Direct capability entry offers the entrance when selection is unavailable.
 
 ### FireUX Platform
 
-[`provideProjectWorkspace(workspace)`](../../packages/extensions/fireux-projects/entities/Project/composables/useProjectWorkspace.ts)
+[`useProjectWorkspace()`](../../packages/extensions/fireux-projects/entities/Project/composables/useProjectWorkspace.ts)
 shares the protected [`useProject().detail(projectId)`](../../packages/extensions/fireux-projects/entities/Project/composables/useProject.ts)
-Detail read between the sidebar and Project Detail. Nuxt `useFetch` keys the
+Detail read between the footer and Project Detail. Nuxt `useFetch` keys the
 request by UID and Project ID. A nonempty list without a Project leaves it
-unselected. See [Project creation](../../packages/extensions/fireux-projects/README.md). The provider supplies the
+unselected. See [Project creation](../../packages/extensions/fireux-projects/README.md). The Sidebar supplies the
 Ecosystems link to the existing empty destination.
 
 ## Routing and access

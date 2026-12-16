@@ -52,11 +52,9 @@ is the designated-Kitchen comparison when that scope matters.
 
 - The [Misebox Workspace entrance](../../../../../projects/misebox/misebox-app/README.md)
   restores Auth or offers Google and guest entry. Core acquires AppUser.
-  The layout passes the result of `provideWorkspace()` to
-  `provideKitchenWorkspace(workspace)`. Kitchen supplies Identity & Brand, Team,
-  its other capability links and the Settings link above the Kitchen pill.
-  The Kitchen provider handles creation and membership refresh for an empty
-  array, including on direct capability entry.
+  The entrance establishes missing membership and offers explicit first Kitchen
+  creation. Direct capability entry does not provision. Pages select the shared
+  layout and the App supplies [WorkspaceLayout](../../../../../projects/misebox/misebox-app/app/components/WorkspaceLayout.vue).
   An existing reference goes straight to acquisition.
   [Kitchen Workspace](../../../../extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
   supplies the reactive Kitchen ID directly to the Item and Menu pages,
@@ -77,8 +75,8 @@ is the designated-Kitchen comparison when that scope matters.
   for the offer, channel, and Order boundaries.
 - Kitchen owns the [shift books](../../../../extensions/fireux-kitchens/entities/Kitchen/records/Shift/).
   Reports derive from their entries. Team schedules confer no access.
-  The shared Overview reads only AppUser `myWorkspaces`. The layout and editor
-  share the Kitchen acquired by `provideKitchenWorkspace` for the selected reference.
+  The shared Overview reads only AppUser `myWorkspaces`. The Footer and editor
+  share the Kitchen acquired by `useKitchenWorkspace()` for the selected reference.
 - Keep selection scoped to the verified account. Preserve account and Kitchen
   isolation in acquisition, command completion, and navigation. Workspace
   navigation grants no access to a Kitchen.

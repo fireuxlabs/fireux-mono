@@ -164,18 +164,15 @@ identity change and requests a fresh token. A credential conflict leaves the
 guest active. Switching requires a separate warning and confirmation and
 does not transfer ownership.
 
-[`useAppUser()`](entities/AppUser/composables/useAppUser.ts) establishes the
-configured App and reactive Auth scope without reading membership. During
-setup, the Workspace provider calls `useAppUser().detail()` once and shares
-`data`, `status`, `error` and `refresh`. Only `APP_MEMBERSHIP_NOT_FOUND`
-triggers creation. The [transaction](entities/AppUser/server/create.ts) checks
-the App’s active deployment binding and creates one ordinary membership with
-an empty `myWorkspaces` array. Existing memberships are reused. Account and
-App IDs scope the request and its published result.
-
-Each `myWorkspaces` entry contains exactly `type` and `id`. The Misebox Kitchen provider requests initial Kitchen creation
-when the acquired array is empty. Domain operations enforce resource authorization
-independently. Existing User profiles and consent records remain stored.
+[`useAppUser()`](entities/AppUser/composables/useAppUser.ts) separates
+`detail()` from `create(signal)`. Auth owns the UID and anonymous status.
+The verified caller’s membership lives at `apps/{appId}/users/{uid}`.
+The [transaction](entities/AppUser/server/create.ts) verifies App admission,
+reuses any existing membership and persists only `{ myWorkspaces: [] }`
+for a new participant. An empty array is valid. Each reference contains
+exactly `type` and `id`. Runtime Detail adds the App ID and UID from the
+path and filters results by current account. Domain operations enforce
+resource authority. See [Workspace creation](../../../docs/concepts/workspace.md#workspace-creation).
 
 Unexpected token verification failures log the Firebase operation and SDK
 code without tokens or account data. Unexpected exceptions reach Nitro's

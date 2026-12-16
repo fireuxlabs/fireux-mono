@@ -1,13 +1,10 @@
 <!-- projects/misebox/baeren-ringgenberg/native/app/pages/kitchens/[id].vue -->
 <template>
-  <div>
-    <nav aria-label="Workspace navigation">
-      <UButton to="/kitchens" label="My kitchens" color="neutral" variant="outline" />
-    </nav>
-    <NuxtPage />
-  </div>
+  <KitchenDetail :id="id" :key="id" />
 </template>
 
 <script setup lang="ts">
 definePageMeta({ layout: 'workspace' })
+const route = useRoute()
+const id = computed(() => String(route.params.id))
 </script>

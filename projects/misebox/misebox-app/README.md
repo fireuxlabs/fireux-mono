@@ -9,9 +9,9 @@ Guests can save their Kitchen from Account by linking Google to the same UID.
 Registration enables publication. If Google already belongs to another account,
 stay as guest or try another account. Confirming a switch can permanently lose
 access to guest work. It does not transfer the Kitchen.
-Core acquires AppUser. When `myWorkspaces` is empty, the Kitchen provider
-requests creation of a private Kitchen and its server-controlled reference
-together, then refreshes AppUser. This also works on direct capability entry. The first Kitchen reference
+The entrance establishes missing AppUser membership. An empty list offers
+Create Kitchen. Direct capability entry never provisions and links back to
+the entrance when needed. The first Kitchen reference
 supplies reactive scope through `useKitchenWorkspace()`. Personal account
 content lives at `/account`. The `/kitchens` directory lists authorised Kitchens. Its selected
 Detail reuses the Workspace acquisition when the IDs match. The old scoped
@@ -25,8 +25,8 @@ either field or set the Kitchen currency. Text saves on blur. Currency
 requires one-time confirmation.
 [Settings](app/pages/workspace/settings.vue)
 is a placeholder. [Overview](app/pages/workspace/overview.vue)
-lists the types and IDs in AppUser `myWorkspaces`. The logo and Kitchen
-pill open `/workspace`. Settings sits above the Kitchen and Account pills.
+lists the types and IDs in AppUser `myWorkspaces`. The logo opens
+`/workspace`. Settings is in the Sidebar. The Footer shows the Kitchen and account.
 Reports summarise an inclusive date range using the same [Kitchen records](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Shift/)
 as the dated, searchable books. Dates and times use the operator's local clock.
 

@@ -67,7 +67,9 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   await api('kitchen/workspace/provision', 'POST', undefined, 403)
   await api('app-user', 'POST')
   await provision()
-  await api('kitchen/' + guest + '/menus/food', 'PATCH', { action: 'publish' }, 403)
+  const guestKitchen = (await api('app-user')).myWorkspaces[0].id
+  assert.notEqual(guestKitchen, guest)
+  await api('kitchen/' + guestKitchen + '/menus/food', 'PATCH', { action: 'publish' }, 403)
   await linkWithCredential(guestUser, existing)
   await signOut(auth)
   await api('app-user', 'GET', undefined, 401)
@@ -75,19 +77,24 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   const { user } = await signInAnonymously(auth)
   const uid = user.uid
   assert.notEqual(uid, guest)
-  const kitchen = 'kitchen/' + uid
-  const menu = kitchen + '/menus/food'
-  const publicMenu = 'public-menu/' + uid + '/food'
   const membership = db.doc('apps/misebox-app/users/' + uid)
+  await api('app-user', 'GET', undefined, 404)
+  assert.equal((await membership.get()).exists, false)
   const member = await api('app-user', 'POST')
+  assert.deepEqual((await membership.get()).data(), { myWorkspaces: [] })
   assert.equal(member.uid, uid)
   assert.deepEqual(member.myWorkspaces, [])
-  await api('kitchen/' + guest, 'GET', undefined, 404)
-  await api('kitchen/' + guest + '/items', 'POST', { name: 'Other', category: 'food' }, 404)
+  await api('kitchen/' + guestKitchen, 'GET', undefined, 404)
+  await api('kitchen/' + guestKitchen + '/items', 'POST', { name: 'Other', category: 'food' }, 404)
 
   const results = await Promise.all([provision(), provision()])
   assert.deepEqual(results.map(r => r.created).sort(), [false, true])
-  const refs = [{ type: 'kitchen', id: uid }]
+  const kitchenId = (await api('app-user')).myWorkspaces[0].id
+  assert.notEqual(kitchenId, uid)
+  const kitchen = 'kitchen/' + kitchenId
+  const menu = kitchen + '/menus/food'
+  const publicMenu = 'public-menu/' + kitchenId + '/food'
+  const refs = [{ type: 'kitchen', id: kitchenId }]
   assert.deepEqual((await api('app-user')).myWorkspaces, refs)
   const defaults = await api(kitchen + '/menus')
   assert.deepEqual(defaults.map(m => m.id), ['food', 'drinks', 'merchandise'])
@@ -139,7 +146,7 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   const breadRow = automatic(bread.id)
   await editMenu(configure(breadRow.id, {}, starter.id))
   await editMenu({ action: 'move', menuItemId: breadRow.id, sectionId: starter.id, direction: 'up' })
-  const stored = db.doc('kitchens/' + uid + '/menus/food')
+  const stored = db.doc('kitchens/' + kitchenId + '/menus/food')
   const rows = (await stored.get()).get('items')
   assert.deepEqual(rows, [soup, breadRow])
   assert.deepEqual((await stored.get()).get('sections')[1].menuItemIds, [breadRow.id, soupId])
@@ -171,7 +178,7 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   await assert.rejects(linkWithCredential(user, existing), { code: 'auth/credential-already-in-use' })
   assert.equal(auth.currentUser.uid, uid)
   assert.equal(auth.currentUser.isAnonymous, true)
-  await api('kitchen/' + guest, 'GET', undefined, 404)
+  await api('kitchen/' + guestKitchen, 'GET', undefined, 404)
   await linkWithCredential(user, registration)
   assert.equal(auth.currentUser.uid, uid)
   assert.equal(auth.currentUser.isAnonymous, false)
@@ -206,7 +213,7 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   assert.deepEqual(Object.keys(published).sort(), ['currency', 'description', 'items', 'kitchen', 'name'])
 
   const document = 'http://' + FIRESTORE_EMULATOR_HOST + '/v1/projects/' + projectId +
-    '/databases/' + databaseId + '/documents/kitchens/' + uid + '/menus/food'
+    '/databases/' + databaseId + '/documents/kitchens/' + kitchenId + '/menus/food'
   const headers = { Authorization: 'Bearer ' + token }
   assert.equal((await fetch(document, { headers })).status, 200)
   assert.equal((await fetch(document)).status, 403)
@@ -225,7 +232,7 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   assert.deepEqual((await api(menu)).items, placements)
   // Custom Menus retain mixed membership and use the same appearance and publication operations.
   const custom = kitchen + '/menus/lunch'
-  const lunch = db.doc('kitchens/' + uid + '/menus/lunch')
+  const lunch = db.doc('kitchens/' + kitchenId + '/menus/lunch')
   const theme = { accent: '#cfa85a', background: '#171717', foreground: '#f7f1e6', headingFont: 'Georgia', bodyFont: 'Sans' }
   await lunch.create({ name: 'Lunch', description: '', items: [] })
   await api(custom, 'PATCH', { action: 'add', itemId: second.id })
@@ -249,7 +256,7 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   assert.equal((await api(menu)).theme, undefined)
   assert.deepEqual(await api(custom, 'PATCH', { action: 'publish' }), { id: 'lunch', public_menu_enabled: true })
   assert.equal((await summary()).published, true)
-  const url = 'http://127.0.0.1:28193/api/public-menu/' + uid + '/lunch'
+  const url = 'http://127.0.0.1:28193/api/public-menu/' + kitchenId + '/lunch'
   const publicLunch = await (await fetch(url)).json()
   assert.deepEqual(publicLunch.theme, theme)
   assert.deepEqual(publicLunch.items, [
@@ -287,7 +294,7 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   await api(custom, 'PATCH', { action: 'add', itemId: drink.id })
   assert.deepEqual((await summary()).categories, ['food', 'drink', 'merchandise'])
   // Historical Items stay visible and editable before classification.
-  const legacy = db.doc('kitchens/' + uid + '/items/legacy')
+  const legacy = db.doc('kitchens/' + kitchenId + '/items/legacy')
   const legacyPath = kitchen + '/items/legacy'
   await legacy.create({ name: 'Salad', description: '', image: 'https://user@example.org/photo' })
   const salad = { id: 'legacy', name: 'Salad', description: '' }
@@ -303,13 +310,13 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   assert.deepEqual((await api(kitchen + '/menus/drinks')).catalogue.find(row => row.id === legacy.id), classified)
   assert.deepEqual(await api(legacyPath), { ...classified, appearsOn: [{ id: 'drinks', name: 'Drinks', menuItemId: 'item:legacy' }] })
 
-  await db.doc('kitchens/' + uid + '/menus/drinks').delete()
+  await db.doc('kitchens/' + kitchenId + '/menus/drinks').delete()
   assert.deepEqual((await summary()).categories, ['food', 'drink', 'merchandise'])
   await signOut(auth)
   await api(itemPath, 'GET', undefined, 401)
   assert.equal((await signInWithCredential(auth, existing)).user.uid, guest)
   await api(itemPath, 'GET', undefined, 404)
-  assert.equal((await api('app-user')).myWorkspaces[0].id, guest)
+  assert.equal((await api('app-user')).myWorkspaces[0].id, guestKitchen)
   await signOut(auth)
   assert.equal((await signInWithCredential(auth, registration)).user.uid, uid)
   assert.deepEqual((await api(menu)).items, placements)
@@ -346,7 +353,7 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
     }
     assert.throws(() => reconcile({ ...previous, items: [previous.items[0], previous.items[0]] }))
     assert.throws(() => reconcile({ ...previous, sections: [] }))
-    const target = db.doc('kitchens/' + uid + '/menus/rehearsal')
+    const target = db.doc('kitchens/' + kitchenId + '/menus/rehearsal')
     await target.create(previous)
     const original = await target.get()
     const after = reconcile(original.data())
@@ -355,7 +362,7 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
     assert.deepEqual(after.sections[0].menuItemIds, [soupId, breadRow.id])
     const write = await target.update({ sections: after.sections, items: after.items }, { lastUpdateTime: original.updateTime })
     assert.deepEqual((await target.get()).data(), after)
-    const projected = await (await fetch('http://127.0.0.1:28193/api/public-menu/' + uid + '/rehearsal')).json()
+    const projected = await (await fetch('http://127.0.0.1:28193/api/public-menu/' + kitchenId + '/rehearsal')).json()
     assert.deepEqual(projected.items, [
       { heading: 'Tapas', name: 'Soup', description: 'Seasonal', price: 0 },
       { name: 'Bread', description: '' }, { name: 'Water', description: '', price: 4 },

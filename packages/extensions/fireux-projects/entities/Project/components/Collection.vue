@@ -16,7 +16,8 @@
         />
       </li>
     </ul>
-    <UAlert v-if="membershipError" color="error" title="Could not load your membership." />
+    <UButton v-if="missing" to="/workspace" label="Open Workspace" />
+    <UAlert v-else-if="membershipError" color="error" title="Could not load your membership." />
     <ProjectCreate
       v-if="membership"
       :key="user.uid"
@@ -33,7 +34,7 @@
 <script setup lang="ts">
 defineProps<{ projectTo: (id: string) => string }>()
 const { user, ready } = useAuth()
-const { data: membership, error: membershipError } = useAppUser().detail()
+const { data: membership, error: membershipError, missing } = useAppUser().detail()
 const projectCollection = useProject().collection()
 const { data, error, create, creating } = projectCollection
 const projects = computed(() =>

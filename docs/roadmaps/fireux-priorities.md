@@ -32,10 +32,11 @@ direction from runtime alignment. The earlier Workspace MVP remains the
 verified reference for Misebox and FireUX Platform.
 See the [13 December checkpoint](../handoffs/2026-12-13-workspace-architecture-checkpoint.md)
 for verification and open issues, and the [Workspace convention](../concepts/workspace.md#context-and-capabilities)
-for implementation guidance. Each App composes one shared context and one
-Entity provider. Both use the same Shell, Sidebar and AppUser Overview.
-Kitchen and Project provision on empty membership for guests and registered
-accounts. The Ecosystems link
+for implementation guidance. The shared layout resolves each App's
+WorkspaceLayout. Entrances establish missing membership and offer explicit
+initial creation. **Before hosted adoption**, Daniel and G1 must decide
+how to recover an independently identified Kitchen if its sole AppUser
+reference is lost. No historical ID migration is planned. The Ecosystems link
 remains an empty destination following retirement of the Core Ecosystem Entity.
 App admission still checks the configured Ecosystem ID against the App record.
 

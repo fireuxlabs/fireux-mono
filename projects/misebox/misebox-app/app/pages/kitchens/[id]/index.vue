@@ -8,7 +8,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ key: route => route.path })
+definePageMeta({ layout: 'workspace', key: route => route.path })
 const { auth, appUserDetail, kitchenId, kitchenDetail: { data: kitchen }, error } = useKitchenWorkspace()
 const param = useRoute().params.id
 const id = typeof param === 'string' ? param : undefined

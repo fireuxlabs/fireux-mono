@@ -10,18 +10,19 @@ Explicit creation at `/projects` opens the new Detail without switching
 the selected Workspace.
 FireUX is platform-first. The public Landing and individual Project details
 use Core's Default layout. Personal account content lives at `/account`.
-The App-owned [Workspace layout](app/layouts/workspace.vue) renders the shared Shell with
-account identity in the sidebar. Project Workspace supplies the Ecosystems link
-and acquires the first Project in AppUser `myWorkspaces`. The layout shows
-its name above Account and the entrance page renders the same ProjectDetail as the standalone route in
-the main panel. The [Core AppUser model](../../../packages/core/fireux-core/entities/AppUser/server/app-user.model.ts)
+The [Workspace entrance](app/pages/workspace/index.vue) establishes missing
+membership and offers first Project creation for an empty list. The
+[App layout component](app/components/WorkspaceLayout.vue) arranges Project
+navigation, the page and a Footer with Account access. The first matching
+reference supplies Project Detail to the entrance and Footer.
+The [Core AppUser model](../../../packages/core/fireux-core/entities/AppUser/server/app-user.model.ts)
 owns the reference list on the existing membership document.
 See the [shared page convention](../../../docs/concepts/workspace.md#app-experiences-and-page-structure).
 
 | Route | Composition |
 | --- | --- |
 | `/` | Public landing with FireUX App identity |
-| `/workspace` | Shared Workspace shell |
+| `/workspace` | Project Workspace entrance |
 | `/workspace/overview` | Shared AppUser Workspace references |
 | `/workspace/ecosystems` | Project navigation destination, currently empty |
 | `/account` | Sign-in |

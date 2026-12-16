@@ -12,13 +12,14 @@ registration and private database. Use the
 [Core hosted read policy](../../../../packages/core/fireux-core/README.md#native-app-configuration)
 for authorized inspection.
 The landing page shows the Bären App and shared account
-experience. The Kitchen collection links to the shared Workspace with the
-Kitchen greeting. The configured designation still applies to Kitchen reads.
+experience. The Kitchen directory opens the shared Workspace for the
+explicit Kitchen. The [page](app/pages/kitchens/%5Bid%5D.vue) reads the explicit ID without provisioning. The configured designation still applies to Kitchen reads.
 
 The trusted App ID is `baeren-ringgenberg`. The designated Kitchen is
 `ChIJE-GP3-Kjj0cRzAv0WviwcsY`, recorded in the
 [historical Kitchen audit](../../../../docs/audits/2026-11-23-kitchen-data-dump.md).
-The native reader also requires that the verified User owns the Kitchen.
+The native reader also requires the exact Kitchen reference in the verified
+user’s Misebox AppUser membership.
 The designation grants no access by itself, and Kitchen creation is unavailable.
 A live cutover requires independently verified Firebase bindings, an approved
 way to represent existing staff access in the native experience, and parity for the historical customer routes.
