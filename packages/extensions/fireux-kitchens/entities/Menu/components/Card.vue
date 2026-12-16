@@ -7,15 +7,18 @@
         <slot />
       </div>
       <div class="identity">
-        <UIcon :name="icon" aria-hidden="true" />
+        <div v-if="menu.categories.length" class="categories">
+          <KitchenItemCategory v-for="category in menu.categories" :key="category" :category="category" />
+        </div>
         <h2 class="menu-title">{{ menu.name }}</h2>
         <span>{{ menu.sectionCount ? menu.sectionCount + (menu.sectionCount === 1 ? ' section' : ' sections') : 'No sections yet' }}</span>
       </div>
       <ULink
         raw class="menu-open" :to="'/workspace/menus/' + encodeURIComponent(menu.id)"
-        :aria-label="'Open ' + menu.name" :aria-describedby="factsId"
+        :aria-label="'Open ' + menu.name + ' in Menu Studio'" :aria-describedby="factsId"
       >
-        Open Studio <UIcon name="i-lucide-arrow-up-right" aria-hidden="true" />
+        <span><UIcon name="i-lucide-book-open" aria-hidden="true" /> Menu Studio</span>
+        <UIcon name="i-lucide-arrow-up-right" aria-hidden="true" />
       </ULink>
     </div>
   </article>
@@ -28,14 +31,6 @@ import { fonts, menuTheme } from '../shared/theme'
 const props = defineProps<{ menu: MenuSummary }>()
 const theme = computed(() => menuTheme(props.menu.id, props.menu.theme))
 const factsId = useId()
-const icon = computed(() => {
-  switch (props.menu.id) {
-    case 'food': return 'i-lucide-utensils-crossed'
-    case 'drinks': return 'i-lucide-wine'
-    case 'merchandise': return 'i-lucide-shopping-bag'
-    default: return 'i-lucide-book-open'
-  }
-})
 </script>
 
 <style scoped>
@@ -70,7 +65,7 @@ const icon = computed(() => {
 }
 
 .identity { display: grid; gap: 3cqi; }
-.identity > span:first-child { font-size: 10cqi; margin-bottom: 4cqi; }
+.categories { display: flex; flex-wrap: wrap; gap: .35rem .8rem; }
 .menu-title {
   font-family: v-bind('fonts[theme.headingFont]');
   font-size: 12cqi;
@@ -82,12 +77,15 @@ const icon = computed(() => {
 }
 
 .menu-open {
-  border-block-start: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  border-block-start: 1px solid v-bind('theme.accent');
   padding-block-start: 6%;
 }
 
-.menu-open > span {
-  font-size: 1.35em;
+.menu-open > span:first-child { display: inline-flex; align-items: center; gap: .45em; }
+.menu-open > span:last-child, .menu-open > span > span { font-size: 1.2em; }
+@container (max-width: 13rem) {
+  .menu-open { font-size: .75rem; }
+  .menu-open > span:last-child { display: none; }
 }
 
 a.menu-open::after {

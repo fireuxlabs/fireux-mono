@@ -7,16 +7,55 @@
     </UAlert>
     <KitchenItemProfile v-else-if="item" :key="scopeKey" :item="item" :editing="editing">
       <KitchenItemForm v-if="editing" :item="item" label="Save Item" :submit="update" @close="editing = false" />
-      <UButton v-else label="Edit Item" icon="i-lucide-pencil" color="neutral" size="xl" @click="editing = true" />
+      <template v-else>
+        <UButton label="Edit Item" icon="i-lucide-pencil" color="neutral" size="xl" @click="editing = true" />
+        <section v-if="item.appearsOn.length" aria-labelledby="appears-on">
+          <h2 id="appears-on" class="workspace-label">Appears on</h2>
+          <ULink
+            v-for="menu in item.appearsOn" :key="menu.id" raw
+            :to="{ path: '/workspace/menus/' + encodeURIComponent(menu.id), query: { itemId: item.id } }"
+          >
+            <strong>{{ menu.name }}</strong>
+            <span>{{ formatPrice(menu.price, kitchen?.currency, 'de-CH') ?? 'Unpriced' }}</span>
+            <span class="studio"><UIcon name="i-lucide-book-open" /> Menu Studio <UIcon name="i-lucide-arrow-up-right" /></span>
+          </ULink>
+        </section>
+      </template>
     </KitchenItemProfile>
     <UProgress v-else aria-label="Loading Item" />
   </div>
 </template>
 
 <script setup lang="ts">
+import { formatPrice } from 'fireux-core/format-price'
+
 const props = defineProps<{ itemId?: string }>()
-const { kitchenId } = useKitchenWorkspace()
+const { kitchenId, kitchenDetail: { data: kitchen } } = useKitchenWorkspace()
 const { data: item, error, refresh, scopeKey, update } = useKitchenItem(kitchenId).detail(() => props.itemId)
 const editing = ref(false)
 watch(scopeKey, () => { editing.value = false })
 </script>
+
+<style scoped>
+section { margin-top: 1.5rem; }
+h2 { margin-bottom: .5rem; }
+a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .4rem 1rem;
+  padding-block: .875rem;
+  border-top: 1px solid var(--ui-border);
+  font-variant-numeric: tabular-nums;
+}
+strong { overflow-wrap: anywhere; }
+.studio {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--ui-text-toned);
+  font-size: .875rem;
+  font-weight: 550;
+}
+a:hover .studio { text-decoration: underline; }
+</style>

@@ -46,14 +46,14 @@
 </template>
 
 <script setup lang="ts">
-import type { KitchenItemCategory, KitchenItemFields } from '../shared/item.model'
+import type { ItemCategory, KitchenItemFields } from '../shared/item.model'
 
 const { kitchenId, kitchenDetail: { data: kitchen }, error: kitchenError } = useKitchenWorkspace()
 const { data: items, error, create, refresh, scopeKey } = useKitchenItem(kitchenId).collection()
 const catalogueView = useState('kitchenItemCatalogue', () => ({
   scope: scopeKey.value,
   search: '',
-  categories: [] as (KitchenItemCategory | undefined)[],
+  categories: [] as (ItemCategory | undefined)[],
   grid: false,
   selectedId: '',
 }))

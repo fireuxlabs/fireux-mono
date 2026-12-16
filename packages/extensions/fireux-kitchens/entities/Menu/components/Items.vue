@@ -86,7 +86,7 @@
 
 <script setup lang="ts">
 import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
-import type { Menu, MenuChanges } from '../shared/menu.model'
+import type { Menu, MenuCommand } from '../shared/menu.model'
 import { defaultMenus } from '../shared/defaults'
 import { menuGroups } from '../shared/sections'
 import type { PriceDraft } from './Item.vue'
@@ -96,7 +96,7 @@ const props = defineProps<{
   catalogue: Map<string, KitchenItem>
   currency?: string
   busy: boolean
-  save: (changes: MenuChanges) => Promise<boolean>
+  save: (command: MenuCommand) => Promise<boolean>
 }>()
 const prices = defineModel<Record<string, PriceDraft | undefined>>('prices', { required: true })
 const active = defineModel<string>('active', { required: true })

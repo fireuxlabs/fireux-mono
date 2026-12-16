@@ -71,6 +71,7 @@ h1 {
   font-size: clamp(2rem, 10cqi, 4.5rem);
 }
 h2 {
+  color: v-bind('theme.accent');
   margin: 2rem 0 1.35rem;
   padding: .9rem 0;
   font-size: clamp(1.2rem, 4.5cqi, 1.75rem);

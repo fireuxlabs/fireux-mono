@@ -73,7 +73,7 @@
 <script setup lang="ts">
 import { isItemPrice } from 'fireux-core/item'
 import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
-import type { Menu, MenuChanges } from '../shared/menu.model'
+import type { Menu, MenuCommand } from '../shared/menu.model'
 import type { MenuTheme } from '../shared/theme'
 import { customerRows } from '../shared/sections'
 import type { PriceDraft } from './Item.vue'
@@ -82,7 +82,7 @@ const props = defineProps<{
   menu: Menu & { id: string }
   catalogue: KitchenItem[]
   saving: boolean
-  update: (changes: MenuChanges, signal: AbortSignal) => Promise<void>
+  update: (command: MenuCommand, signal: AbortSignal) => Promise<void>
 }>()
 const { kitchenDetail: { data: kitchen } } = useKitchenWorkspace()
 const appearance = ref<MenuTheme>()
@@ -114,22 +114,27 @@ const preview = computed(() => {
   const { currency } = kitchen.value
   const menu = props.menu
   const items = menu.items.map(row => {
-    const item = byId.value.get(row.item_id)
     const draft = prices.value[row.item_id]
     const price = draft?.price === null ? undefined : isItemPrice(draft?.price) ? draft.price : row.price
-    return { name: item?.name ?? '', description: item?.description ?? '', price }
+    return { ...row, price }
   })
-  if (items.some(item => !item.name.trim() || (item.price !== undefined && !currency))) return
   const sections = menu.sections?.map(section => editing.value === 'renameSection' && section.id === active.value
     ? { ...section, name: sectionName.value.trim() || section.name }
     : section)
+  const rows = customerRows(
+    { ...menu, sections, items },
+    id => byId.value.get(id),
+    currency,
+    expanded.value ? undefined : active.value,
+  )
+  if (!rows) return
   return {
     theme: appearance.value ?? menu.theme,
     name: name.value.trim() || menu.name,
     description: description.value.trim(),
     kitchen: kitchen.value.name,
     currency,
-    items: customerRows({ ...menu, sections }, items, expanded.value ? undefined : active.value),
+    items: rows,
   }
 })
 
@@ -157,19 +162,19 @@ watch(() => props.menu.items, (items) => {
   toast.add({ title: 'Unsaved prices cleared for Items no longer on this Menu.', color: 'warning' })
 })
 
-async function save(changes: MenuChanges) {
+async function save(command: MenuCommand) {
   if (props.saving) return false
   error.value = ''
   try {
-    await props.update(changes, request.signal)
+    await props.update(command, request.signal)
     if (request.signal.aborted) return false
     toast.add({ id: 'menu-saved', title: 'Changes saved', duration: 1800 })
     return true
   } catch (cause) {
     if (!request.signal.aborted) {
       const response = cause as { statusCode?: number; statusMessage?: string }
-      if (changes.action === 'price' && response.statusCode === 404) {
-        delete prices.value[changes.itemId]
+      if (command.action === 'price' && response.statusCode === 404) {
+        delete prices.value[command.itemId]
         error.value = 'This Item is no longer available. Its price draft was cleared. Reload to see the current Menu.'
         return false
       }

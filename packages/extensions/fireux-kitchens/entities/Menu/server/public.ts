@@ -8,6 +8,7 @@ import type {
   Transaction,
 } from 'firebase-admin/firestore'
 import { createError } from 'h3'
+import { projectItem } from '../../Kitchen/records/Item/server/read'
 import { projectKitchen } from '../../Kitchen/server/read'
 import { projectMenu, readDefaultItems, effectivePlacements } from './read'
 
@@ -48,7 +49,7 @@ export async function readPublicMenu(
         name: menu.name,
         description: menu.description,
         ...(menu.theme && { theme: menu.theme }),
-        items: customerRows(menu, items),
+        items,
       }
     },
     { readOnly: true }
@@ -62,26 +63,13 @@ export async function readCustomerItems(
   currency?: string,
   matches?: Map<string, QueryDocumentSnapshot>
 ) {
-  const snapshots = matches
-    ? menu.items.map(row => matches.get(row.item_id)!)
-    : await transaction.getAll(...menu.items.map(row => kitchen.collection('items').doc(row.item_id)))
-  const items = []
-  for (const [index, snapshot] of snapshots.entries()) {
-    const item = snapshot.data()
-    const price = menu.items[index]!.price
-    if (
-      !item ||
-      typeof item.name !== 'string' ||
-      !item.name.trim() ||
-      (item.kitchen_id != null && item.kitchen_id !== kitchen.id) ||
-      (price !== undefined && !currency)
-    )
-      return null
-    items.push({
-      name: item.name,
-      description: typeof item.description === 'string' ? item.description : '',
-      price,
-    })
-  }
-  return items
+  const sources = matches ?? new Map(
+    (await transaction.getAll(...menu.items.map(row => kitchen.collection('items').doc(row.item_id))))
+      .map(snapshot => [snapshot.id, snapshot]),
+  )
+  return customerRows(menu, id => {
+    const item = sources.get(id)?.data()
+    if (!item || (item.kitchen_id != null && item.kitchen_id !== kitchen.id)) return
+    return projectItem(id, item)
+  }, currency)
 }

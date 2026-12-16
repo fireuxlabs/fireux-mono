@@ -5,7 +5,7 @@ export const defaultMenus = [
   { id: 'merchandise', name: 'Merchandise', category: 'merchandise' },
 ] as const
 
-export function isDefaultMenu(id: string) {
+export function isDefaultMenu(id: string): id is (typeof defaultMenus)[number]['id'] {
   return defaultMenus.some(menu => menu.id === id)
 }
 

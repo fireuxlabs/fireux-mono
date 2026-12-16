@@ -1,4 +1,5 @@
 // packages/extensions/fireux-kitchens/entities/Menu/shared/sections.ts
+import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
 import type { Menu, MenuItem } from './menu.model'
 
 export function menuGroups({ sections = [], items }: Pick<Menu, 'sections' | 'items'>) {
@@ -12,13 +13,27 @@ export function menuGroups({ sections = [], items }: Pick<Menu, 'sections' | 'it
   return [...groups, { section: undefined, items: unassigned }]
 }
 
-// Only the first dish carries a heading. Empty sections and internal IDs stay private.
-export function customerRows(menu: Menu, items: { name: string; description: string; price?: number }[], sectionId?: string) {
-  const rows = new Map(menu.items.map((row, index) => [row, items[index]!]))
-  return menuGroups(menu).flatMap(({ section, items }) =>
-    sectionId !== undefined && (section?.id ?? '') !== sectionId ? [] : items.map((row, index) => ({
-      ...rows.get(row)!,
-      ...(section && index === 0 && { heading: section.name }),
-    })),
-  )
+export function customerRows(
+  menu: Menu,
+  itemFor: (id: string) => Pick<KitchenItem, 'name' | 'description'> | undefined,
+  currency?: string,
+  sectionId?: string,
+) {
+  const rows = []
+  for (const { section, items } of menuGroups(menu)) {
+    for (const [index, placement] of items.entries()) {
+      const item = itemFor(placement.item_id)
+      const { price } = placement
+      // Validate the entire Menu even when Studio previews a single section.
+      if (!item?.name.trim() || (price !== undefined && !currency)) return null
+      if (sectionId !== undefined && (section?.id ?? '') !== sectionId) continue
+      rows.push({
+        name: item.name,
+        description: item.description,
+        ...(price !== undefined && { price }),
+        ...(section && index === 0 && { heading: section.name }),
+      })
+    }
+  }
+  return rows
 }

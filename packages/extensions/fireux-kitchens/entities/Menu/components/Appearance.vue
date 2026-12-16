@@ -9,7 +9,7 @@
         <strong>Menu appearance</strong>
         <div class="sample" :style="{ background: theme.background, color: theme.foreground }">
           <span :style="{ fontFamily: fonts[theme.headingFont] }">{{ menu.name }}</span>
-          <small :style="{ fontFamily: fonts[theme.bodyFont] }">{{ palette }} · {{ theme.headingFont }} / {{ theme.bodyFont }}</small>
+          <small :style="{ fontFamily: fonts[theme.bodyFont], color: theme.accent }">{{ palette }} · {{ theme.headingFont }} / {{ theme.bodyFont }}</small>
         </div>
         <div class="swatches" role="group" aria-label="Colour palette">
           <button
@@ -18,6 +18,10 @@
             @click="change(pair)"
           >Aa</button>
         </div>
+        <label>Accent
+          <USelect aria-label="Accent colour" :items="accents" :model-value="theme.accent" :disabled="busy"
+            @update:model-value="change({ accent: $event })" />
+        </label>
         <label>Headings <USelect aria-label="Heading font" :items="typefaces" :model-value="theme.headingFont" :disabled="busy" @update:model-value="change({ headingFont: $event })" /></label>
         <label>Body <USelect aria-label="Body font" :items="typefaces" :model-value="theme.bodyFont" :disabled="busy" @update:model-value="change({ bodyFont: $event })" /></label>
         <div>
@@ -30,13 +34,13 @@
 </template>
 
 <script setup lang="ts">
-import type { Menu, MenuChanges } from '../shared/menu.model'
-import { fonts, menuTheme, palettes, type MenuTheme } from '../shared/theme'
+import type { Menu, MenuCommand } from '../shared/menu.model'
+import { accentChoices, fonts, menuTheme, palettes, type MenuTheme } from '../shared/theme'
 
 const props = defineProps<{
   menu: Menu & { id: string }
   busy: boolean
-  save: (changes: MenuChanges) => Promise<boolean>
+  save: (command: MenuCommand) => Promise<boolean>
 }>()
 const draft = defineModel<MenuTheme>()
 const open = ref(false)
@@ -44,11 +48,14 @@ const typefaces = Object.keys(fonts) as (keyof typeof fonts)[]
 const saved = computed(() => menuTheme(props.menu.id, props.menu.theme))
 const theme = computed(() => draft.value ?? saved.value)
 const palette = computed(() => Object.entries(palettes).find(([, pair]) => pair.background === theme.value.background)?.[0])
+const accents = computed(() => Object.entries(accentChoices(theme.value.background))
+  .map(([label, value]) => ({ label, value })))
 
 function change(fields: Partial<MenuTheme>) {
   const next = { ...theme.value, ...fields }
   const original = saved.value
-  draft.value = next.background === original.background && next.headingFont === original.headingFont &&
+  draft.value = next.background === original.background && next.accent === original.accent &&
+    next.headingFont === original.headingFont &&
     next.bodyFont === original.bodyFont ? undefined : next
 }
 

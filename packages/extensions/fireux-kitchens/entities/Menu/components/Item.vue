@@ -46,7 +46,7 @@
 <script setup lang="ts">
 import { isItemPrice } from 'fireux-core/item'
 import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
-import type { MenuChanges, MenuItem } from '../shared/menu.model'
+import type { MenuCommand, MenuItem } from '../shared/menu.model'
 
 export type PriceDraft = { text: string; price: number | null }
 
@@ -60,7 +60,7 @@ const props = defineProps<{
   last: boolean
   currency?: string
   busy: boolean
-  save: (changes: MenuChanges) => Promise<boolean>
+  save: (command: MenuCommand) => Promise<boolean>
 }>()
 const draft = defineModel<PriceDraft>()
 const organising = ref(false)

@@ -53,7 +53,9 @@ export function useKitchenItem(kitchenId: MaybeRefOrGetter<string | undefined>) 
       if (!current.value) throw new Error('Kitchen Item editing is unavailable.')
       const scope = scopeKey.value
       const item = await $firebaseFetch(itemPath.value, { method: 'PATCH', body: changes, signal })
-      if (!signal.aborted && scope === scopeKey.value) data.value = item
+      if (signal.aborted || scope !== scopeKey.value || !current.value) return
+      if (item.category !== current.value.category) await refresh()
+      else data.value = { ...current.value, ...item }
     }
 
     return { data: current, status, error, refresh, scopeKey, update }

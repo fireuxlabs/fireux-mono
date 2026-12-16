@@ -1,7 +1,7 @@
 <!-- docs/concepts/family-menu.md -->
 # Menu family
 
-Updated: 2026-12-15
+Updated: 2026-12-16
 Role: map, not canon
 
 ## Purpose
@@ -55,7 +55,10 @@ and ordered placements. Optional ordered `sections` contain an ID and name each.
 A placement carries its Kitchen Item ID, optional `section_id` and optional
 selling price. Within each section the placement array determines order.
 Unassigned follows named sections. Removing a section clears its references,
-including dormant ones. Preview and public reads omit empty headings and show unassigned Items without a heading. The Item remains the source of its identity.
+including dormant ones. Preview and public reads omit empty headings and
+show unassigned Items without a heading. Both resolve Item content by the
+placement's Item ID, keeping prices and section headings with their placements.
+Internal IDs stay out of customer responses.
 Removing a placement leaves the Item intact. The same Item can appear on
 multiple Menus at different prices.
 
@@ -80,10 +83,17 @@ the Kitchen scope. The
 checks Kitchen authority in its transaction and resolves added Items from
 that Kitchen. Existing stored metadata is preserved. The same transaction boundary covers publication.
 
+The [Menu reader](../../packages/extensions/fireux-kitchens/entities/Menu/server/read.ts)
+derives Item Detail's **Appears on** list from the acquired Item and one
+Kitchen-scoped Menu query. Automatic membership follows category and manual
+membership follows placement. The Gallery reuses category results for its
+labels. Empty Menus have none.
+
 ## Appearance and access
 
-An optional Menu-owned `theme` pairs background and foreground with heading and
-body typefaces. Covers, Studio previews and public pages resolve the same
+An optional Menu-owned `theme` sets background, foreground, accent and two
+typefaces. Themes without an accent resolve the palette's default. The accent
+highlights section headings and cover details. Covers, Studio previews and public pages resolve the same
 [Menu defaults](../../packages/extensions/fireux-kitchens/entities/Menu/shared/theme.ts).
 Kitchen appearance is independent. The server validates supported choices and
 projects display fields only.

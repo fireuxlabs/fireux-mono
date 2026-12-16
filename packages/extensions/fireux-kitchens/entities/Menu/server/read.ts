@@ -1,9 +1,10 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/read.ts
 import type { DocumentReference, QueryDocumentSnapshot, Transaction } from 'firebase-admin/firestore'
 import { isItemPrice } from 'fireux-core/item'
-import { projectItem } from '../../Kitchen/records/Item/shared/item.model'
+import { projectItem } from '../../Kitchen/records/Item/server/read'
+import { itemCategories, isItemCategory, type ItemCategory, type KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
 import { readMenuTheme } from '../shared/theme'
-import { defaultMenus, menuOrder } from '../shared/defaults'
+import { defaultMenus, isDefaultMenu, menuOrder } from '../shared/defaults'
 import { createError } from 'h3'
 import type { Menu, MenuItem, MenuSection, MenuSummary } from '../shared/menu.model'
 
@@ -64,28 +65,63 @@ export function menuDetail(menu: Menu & { id: string }, matches: Map<string, Que
   }
 }
 
-export async function readMenuCollection(kitchen: DocumentReference): Promise<MenuSummary[]> {
+async function readMenus(kitchen: DocumentReference) {
   const { docs } = await kitchen.collection('menus').get()
-  const menus = docs.flatMap(doc => projectMenu(doc.id, doc.data()) ?? [])
+  return docs.flatMap(doc => projectMenu(doc.id, doc.data()) ?? [])
+    .sort((a, b) => menuOrder(a.id) - menuOrder(b.id))
+}
+
+export async function readItemMenus(kitchen: DocumentReference, item: KitchenItem) {
+  const menus = await readMenus(kitchen)
+  return menus.flatMap(menu => {
+    const automatic = defaultMenus.find(row => row.id === menu.id)
+    const placement = menu.items.find(row => row.item_id === item.id)
+    if (automatic ? automatic.category !== item.category : !placement) return []
+    return [{ id: menu.id, name: menu.name, price: placement?.price }]
+  })
+}
+
+export async function readMenuCollection(kitchen: DocumentReference): Promise<MenuSummary[]> {
+  const menus = await readMenus(kitchen)
   const defaults = defaultMenus.filter(row => menus.some(menu => menu.id === row.id))
-  const counts = new Map<string, number>()
+  const categories = new Map<string, ItemCategory>()
+  const counts = new Map<ItemCategory, number>()
+  const items = kitchen.collection('items')
   if (defaults.length) {
-    const categories = defaults.map(row => row.category)
-    const items = await kitchen.collection('items').where('category', 'in', categories).select('category').get()
-    for (const doc of items.docs) {
+    const matches = await items.where('category', 'in', defaults.map(row => row.category)).select('category').get()
+    for (const doc of matches.docs) {
       const category = doc.get('category')
+      categories.set(doc.id, category)
       counts.set(category, (counts.get(category) ?? 0) + 1)
     }
   }
+
+  // Custom placements can include categories without an automatic Menu in this Kitchen.
+  if (defaults.length < itemCategories.length) {
+    const ids = new Set(menus.filter(menu => !isDefaultMenu(menu.id))
+      .flatMap(menu => menu.items.map(row => row.item_id)).filter(id => !categories.has(id)))
+    if (ids.size) {
+      const docs = await kitchen.firestore.getAll(...Array.from(ids, id => items.doc(id)), { fieldMask: ['category'] })
+      for (const doc of docs) {
+        const category = doc.get('category')
+        if (isItemCategory(category)) categories.set(doc.id, category)
+      }
+    }
+  }
+
   return menus.map(menu => {
     const category = defaults.find(row => row.id === menu.id)?.category
     const itemCount = category ? counts.get(category) ?? 0 : menu.items.length
+    const contents = category
+      ? (itemCount ? [category] : [])
+      : itemCategories.map(row => row.value).filter(value => menu.items.some(row => categories.get(row.item_id) === value))
     return {
-      id: menu.id, name: menu.name, description: menu.description, itemCount, sectionCount: menu.sections?.length ?? 0,
+      id: menu.id, name: menu.name, itemCount, categories: contents,
+      sectionCount: menu.sections?.length ?? 0,
       ...(menu.theme && { theme: menu.theme }),
       published: menu.public_menu_enabled,
     }
-  }).sort((a, b) => menuOrder(a.id) - menuOrder(b.id))
+  })
 }
 
 export async function readMenuDetail(kitchen: DocumentReference, id: string) {

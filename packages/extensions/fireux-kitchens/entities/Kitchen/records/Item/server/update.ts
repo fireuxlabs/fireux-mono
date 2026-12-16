@@ -3,7 +3,7 @@ import type { DocumentReference } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 import { projectKitchen, readKitchen } from '../../../server/read'
 import { readItemInput } from './input'
-import { projectItem } from '../shared/item.model'
+import { projectItem } from './read'
 
 export async function updateItem(
   reference: DocumentReference,

@@ -1,6 +1,6 @@
 // packages/extensions/fireux-kitchens/entities/Menu/composables/useKitchenMenu.ts
 import type { MaybeRefOrGetter } from 'vue'
-import type { MenuChanges } from '../shared/menu.model'
+import type { MenuCommand } from '../shared/menu.model'
 
 export function useKitchenMenu(kitchenId: MaybeRefOrGetter<string | undefined>) {
   const { uid } = useAuth()
@@ -11,11 +11,11 @@ export function useKitchenMenu(kitchenId: MaybeRefOrGetter<string | undefined>) 
 
   const saving = ref(false)
 
-  async function patch(id: string, changes: MenuChanges, signal: AbortSignal) {
+  async function patch(id: string, command: MenuCommand, signal: AbortSignal) {
     if (saving.value || !enabled.value || signal.aborted) throw new Error('Menu editing is unavailable.')
     saving.value = true
     try {
-      return await $firebaseFetch(`${path.value}/${encodeURIComponent(id)}` as const, { method: 'PATCH', body: changes, signal })
+      return await $firebaseFetch(`${path.value}/${encodeURIComponent(id)}` as const, { method: 'PATCH', body: command, signal })
     } finally {
       saving.value = false
     }
@@ -64,10 +64,10 @@ export function useKitchenMenu(kitchenId: MaybeRefOrGetter<string | undefined>) 
       enabled.value && status.value === 'success' && data.value?.id === id.value ? data.value : undefined,
     )
 
-    async function update(changes: MenuChanges, signal: AbortSignal) {
+    async function update(command: MenuCommand, signal: AbortSignal) {
       if (!current.value || saving.value) throw new Error('Kitchen Menu editing is unavailable.')
       const scope = scopeKey.value
-      const menu = await patch(current.value.id, changes, signal)
+      const menu = await patch(current.value.id, command, signal)
       if (!signal.aborted && scope === scopeKey.value && current.value) {
         data.value = { ...current.value, ...menu }
       }

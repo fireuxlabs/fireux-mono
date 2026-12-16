@@ -1,6 +1,6 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/server/input.ts
 import { createError } from 'h3'
-import { isKitchenItemCategory, type KitchenItemChanges } from '../shared/item.model'
+import { isItemCategory, type KitchenItemChanges } from '../shared/item.model'
 
 export function readItemInput(input: unknown): KitchenItemChanges {
   if (!input || typeof input !== 'object' || Array.isArray(input)) {
@@ -26,7 +26,7 @@ export function readItemInput(input: unknown): KitchenItemChanges {
     changes.description = description.trim()
   }
   if (fields.includes('category')) {
-    if (!isKitchenItemCategory(category)) {
+    if (!isItemCategory(category)) {
       throw createError({ statusCode: 400, statusMessage: 'Choose a valid Item category.' })
     }
     changes.category = category

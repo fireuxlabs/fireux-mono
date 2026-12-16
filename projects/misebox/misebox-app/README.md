@@ -53,7 +53,8 @@ manual removal. There is no standalone creation route. Existing Kitchens receive
 The [Items page](app/pages/workspace/items/index.vue) renders
 [KitchenItemCollection](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Collection.vue).
 The [Menus page](app/pages/workspace/menus/index.vue) renders KitchenMenuCollection.
-The cover opens Studio. The status button manages publication independently.
+Each cover opens Menu Studio. Category labels reflect the Items on that Menu.
+The status button manages publication independently.
 Both Collections consume Kitchen scope directly.
 Item Collection reads and creates. Item Detail reads and edits. Choose Food, Drinks or Merchandise
 when creating an Item. List and Grid use alphabetical order. Search matches
@@ -61,11 +62,13 @@ names and descriptions within any selected category. Uncategorised appears only 
 catalogues with missing classifications. Those Items remain editable without
 selecting a category. Menus own ordered placements and optional prices. Removing
 a placement preserves the Item. The [Toolbar](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Toolbar.vue)
-controls search, categories and layout. Wide lists preview the selected Item.
+controls search, categories and layout. Compact toolbars expand search on
+demand. Escape clears the query. Wide lists preview the selected Item.
 Returning to the catalogue restores the view within the same account and Kitchen.
-The [Profile](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Profile.vue)
-links to its category's default Menu. Studio focuses the matching placement
-from the acquired Menu.
+[Item Detail](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Detail.vue)
+shows each applicable Menu and its price under **Appears on**. Each link opens
+the matching placement in Menu Studio. Use **Save Item** to confirm changes.
+Editing identity or category can immediately change published Menus.
 
 [Menu Detail](../../../packages/extensions/fireux-kitchens/entities/Menu/components/Detail.vue)
 reuses the default Menu catalogue or acquires one Item Collection for a custom

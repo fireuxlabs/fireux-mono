@@ -11,22 +11,14 @@
         <p v-if="item.description" class="description">{{ item.description }}</p>
       </template>
       <slot />
-      <ULink v-if="menu && !editing" raw class="on-menu" :to="{
-        path: '/workspace/menus/' + menu.id, query: { itemId: item.id },
-      }">
-        <UIcon name="i-lucide-book-open" />View in Menu Studio
-        <UIcon name="i-lucide-arrow-right" />
-      </ULink>
     </div>
   </article>
 </template>
 
 <script setup lang="ts">
 import type { KitchenItem } from '../shared/item.model'
-import { defaultMenus } from '../../../../Menu/shared/defaults'
 
-const props = defineProps<{ item: KitchenItem; preview?: boolean; editing?: boolean }>()
-const menu = computed(() => defaultMenus.find(menu => menu.category === props.item.category))
+defineProps<{ item: KitchenItem; preview?: boolean; editing?: boolean }>()
 </script>
 
 <style scoped>
@@ -41,17 +33,6 @@ const menu = computed(() => defaultMenus.find(menu => menu.category === props.it
 .identity { padding: clamp(1.5rem, 4cqi, 4rem); align-self: center; }
 .title { font-size: clamp(2.5rem, 4.5cqi, 4rem); letter-spacing: -.055em; margin-block: 1rem; }
 .description { margin-bottom: 1.5rem; color: var(--ui-text-toned); }
-.on-menu {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  border-top: 1px solid var(--ui-border);
-  margin-top: 1.5rem;
-  padding-top: 1.25rem;
-  font-weight: 550;
-}
-.on-menu :last-child { margin-left: auto; }
-.on-menu:hover { text-decoration: underline; }
 .preview { display: block; }
 .preview .photo-frame { aspect-ratio: 1.55; height: auto; }
 .preview .identity { padding: clamp(1.125rem, 2cqi, 2rem); }

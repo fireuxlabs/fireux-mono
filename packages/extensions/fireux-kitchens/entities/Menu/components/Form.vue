@@ -16,12 +16,12 @@
 
 <script setup lang="ts">
 import { isDefaultMenu } from '../shared/defaults'
-import type { Menu, MenuChanges } from '../shared/menu.model'
+import type { Menu, MenuCommand } from '../shared/menu.model'
 
 const props = defineProps<{
   menu: Menu & { id: string }
   busy: boolean
-  save: (changes: MenuChanges) => Promise<boolean>
+  save: (command: MenuCommand) => Promise<boolean>
 }>()
 const emit = defineEmits<{ close: [] }>()
 const name = defineModel<string>('name', { required: true })

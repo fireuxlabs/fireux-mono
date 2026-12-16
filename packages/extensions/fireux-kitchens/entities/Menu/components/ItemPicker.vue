@@ -15,13 +15,13 @@
 
 <script setup lang="ts">
 import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
-import type { MenuChanges, MenuItem } from '../shared/menu.model'
+import type { MenuCommand, MenuItem } from '../shared/menu.model'
 
 const props = defineProps<{
   catalogue: Map<string, KitchenItem>
   items: MenuItem[]
   busy: boolean
-  save: (changes: MenuChanges) => Promise<boolean>
+  save: (command: MenuCommand) => Promise<boolean>
 }>()
 
 const emit = defineEmits<{ added: [] }>()
