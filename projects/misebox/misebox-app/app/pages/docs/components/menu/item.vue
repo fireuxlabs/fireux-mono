@@ -3,7 +3,7 @@
   <UPage>
     <UPageHeader
       title="MenuItem"
-      description="Both Menus reference the same Kitchen Item. Each placement can set its own selling price."
+      description="Both Menus reference the same Kitchen Item. Each offering sets its own selling price."
     >
       <template #links>
         <UButton to="/docs/components/menu" label="Menu" color="neutral" variant="outline" />
@@ -14,7 +14,7 @@
     <UPageBody>
       <UPageGrid>
         <UPageCard v-for="menu in menuPriceStudy" :key="menu.id" as="section" :aria-label="menu.name" :title="menu.name">
-          <template v-for="placement in menu.items" :key="placement.item_id">
+          <template v-for="placement in menu.items" :key="placement.id">
             <div v-if="placement.item_id === item.id">
               <h3>{{ item.name }}</h3>
               <p>{{ formatPrice(placement.price, menuStudyCurrency) }}</p>

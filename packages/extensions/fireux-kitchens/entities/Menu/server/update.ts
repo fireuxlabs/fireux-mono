@@ -2,10 +2,10 @@
 import type { DocumentReference } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 import { projectKitchen, readKitchen } from '../../Kitchen/server/read'
-import { menuDetail, projectMenu, readDefaultItems, effectivePlacements } from './read'
+import { menuDetail, projectMenu, readDefaultItems, effectiveOfferings } from './read'
 import { sectionChanges } from './update/section'
 import { identityChanges } from './update/identity'
-import { placementChanges } from './update/placement'
+import { offeringChanges } from './update/offering'
 import { publicationChanges } from './update/publication'
 
 export async function updateMenu(kitchen: DocumentReference, uid: string, id: string, input: unknown, signInProvider?: string) {
@@ -30,7 +30,7 @@ export async function updateMenu(kitchen: DocumentReference, uid: string, id: st
     }
 
     const matches = change.action === 'withdraw' ? undefined : await readDefaultItems(kitchen, id, transaction)
-    if (matches) menu.items = effectivePlacements(menu.items, matches)
+    if (matches) menu.items = effectiveOfferings(menu.items, matches.keys())
 
     if (publication) {
       const changes = await publicationChanges(transaction, kitchenSnapshot, menu, change, signInProvider, matches)
@@ -42,11 +42,13 @@ export async function updateMenu(kitchen: DocumentReference, uid: string, id: st
     if (typeof change.action === 'string' && ['createSection', 'renameSection', 'moveSection', 'removeSection'].includes(change.action)) {
       changes = sectionChanges(snapshot, change)
     } else {
-      changes = await placementChanges(transaction, kitchenSnapshot, menu, snapshot, change)
+      changes = await offeringChanges(transaction, kitchenSnapshot, menu, snapshot, change)
       if (!changes) return menuDetail(menu, matches)
     }
 
+    const updated = projectMenu(id, { ...snapshot.data(), ...changes })
+    if (!updated) throw createError({ statusCode: 409, statusMessage: 'Check the Menu offerings and sections.' })
     transaction.update(reference, changes)
-    return menuDetail(projectMenu(id, { ...menu, ...changes })!, matches)
+    return menuDetail(updated, matches)
   })
 }

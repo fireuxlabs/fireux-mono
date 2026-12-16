@@ -68,9 +68,10 @@ is the designated-Kitchen comparison when that scope matters.
 - Develop Kitchen → Items → Menus. Kitchen Services and dependent Collection
   and Order routes are retired. Revisit Services after the Menu foundation.
 - KitchenItem exists independently of Menus, Recipes, and Services. Its native
-  management experience edits name and description. Existing Item amounts
-  are recorded history. MenuItem owns its placement's selling price in Kitchen currency.
-- Menu is a Kitchen-scoped Entity and owns its ordered placements. An operator
+  management experience edits name, description and category. MenuItem owns
+  commercial identity, pricing, explicit option totals and incremental extras.
+- Menu is a Kitchen-scoped Entity. Its sections order references to offerings.
+  One preparation can supply multiple offerings. An operator
   edits an existing Menu in [Menu Studio](../../../../../packages/extensions/fireux-kitchens/entities/Menu/components/Studio.vue).
   The preview includes local edits. Only saved edits reach a published guest URL. See the [Menu map](../../../../../docs/concepts/family-menu.md)
   for the offer, channel, and Order boundaries.

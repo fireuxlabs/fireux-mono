@@ -20,12 +20,12 @@ export const menuPriceStudy = [
     id: 'lunch',
     name: 'Lunch Menu',
     description: 'Lunch service',
-    items: [{ item_id: tortillaStudy.item.id, price: 12 }],
+    items: [{ id: 'lunch-tortilla', item_id: tortillaStudy.item.id, price: 12 }],
   },
   {
     id: 'evening',
     name: 'Evening Menu',
     description: 'Evening service',
-    items: [{ item_id: tortillaStudy.item.id, price: 16 }],
+    items: [{ id: 'evening-tortilla', item_id: tortillaStudy.item.id, price: 16 }],
   },
 ]

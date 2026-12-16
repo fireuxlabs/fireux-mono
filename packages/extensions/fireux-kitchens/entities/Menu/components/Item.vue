@@ -1,12 +1,19 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Item.vue -->
 <template>
-  <article tabindex="-1" :id="'item-' + row.item_id" :class="{ changed: draft }" @keydown.esc="organising = false">
-    <ULink v-if="item" class="dish" :to="'/workspace/items/' + encodeURIComponent(item.id)">
+  <article tabindex="-1" :id="'item-' + row.id" :class="{ changed: draft }" @keydown.esc="organising = false">
+    <ULink v-if="item" class="dish" :title="item.name" :to="'/workspace/items/' + encodeURIComponent(item.id)">
       <div class="photo-frame photo-frame--card"><FirePhoto :src="item.image" /></div>
-      <span>{{ item.name }}</span>
+      <span>
+        {{ name }}
+        <small v-if="row.extras"> · {{ row.extras.length }} {{ row.extras.length === 1 ? 'extra' : 'extras' }}</small>
+      </span>
     </ULink>
     <strong v-else>Unavailable Item</strong>
-    <div v-if="currency || row.price !== undefined" class="amount">
+    <UButton
+      v-if="row.options" variant="soft" color="neutral" :disabled="busy"
+      :label="optionLabel" :aria-label="'Edit ' + optionLabel + ' for ' + name" @click="open(false)"
+    />
+    <div v-else-if="currency || row.price !== undefined" class="amount">
       <input
         type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"
         :aria-label="'Price for ' + name" :aria-invalid="invalid"
@@ -27,50 +34,57 @@
       <UButton :label="draft.price === null ? 'Clear price' : 'Save price'" color="neutral" :disabled="busy || invalid" @click="submit" />
     </div>
     <div v-if="organising" class="actions organise">
-      <USelect
-        v-if="choices.length > 1"
-        :aria-label="'Section for ' + name" :items="choices" :model-value="row.section_id ?? null"
-        :disabled="busy" @update:model-value="save({ action: 'assign', itemId: row.item_id, sectionId: $event })"
-      />
+      <UButton label="Edit offering" icon="i-lucide-pencil" color="neutral" variant="outline" :disabled="busy || !!draft" @click="open(false)" />
+      <UButton label="Another offering" icon="i-lucide-plus" color="neutral" variant="ghost" :disabled="busy || !!draft" @click="open(true)" />
       <UFieldGroup>
         <UButton icon="i-lucide-arrow-up" :aria-label="'Move ' + name + ' up'" color="neutral" variant="outline" :disabled="busy || first"
-          @click="save({ action: 'move', itemId: row.item_id, direction: 'up' })" />
+          @click="save({ action: 'move', menuItemId: row.id, sectionId, direction: 'up' })" />
         <UButton icon="i-lucide-arrow-down" :aria-label="'Move ' + name + ' down'" color="neutral" variant="outline" :disabled="busy || last"
-          @click="save({ action: 'move', itemId: row.item_id, direction: 'down' })" />
+          @click="save({ action: 'move', menuItemId: row.id, sectionId, direction: 'down' })" />
       </UFieldGroup>
       <UButton v-if="row.price !== undefined && !draft" label="Clear price" variant="ghost" color="neutral" :disabled="busy" @click="edit(''); organising = false" />
-      <UButton v-if="!automatic" label="Remove from Menu" color="error" variant="ghost" :disabled="busy" @click="save({ action: 'remove', itemId: row.item_id })" />
+      <UButton v-if="removable" label="Remove offering" color="error" variant="ghost" :disabled="busy" @click="save({ action: 'remove', menuItemId: row.id })" />
     </div>
   </article>
 </template>
 
 <script setup lang="ts">
 import { isItemPrice } from 'fireux-core/item'
+import { parsePrice } from '../shared/price'
 import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
 import type { MenuCommand, MenuItem } from '../shared/menu.model'
 
 export type PriceDraft = { text: string; price: number | null }
 
 const props = defineProps<{
-  automatic: boolean
+  removable: boolean
   row: MenuItem
   item?: KitchenItem
-  choices: { label: string; value: string | null }[]
+  sectionId: string | null
   first: boolean
   last: boolean
   currency?: string
   busy: boolean
   save: (command: MenuCommand) => Promise<boolean>
 }>()
+const emit = defineEmits<{ edit: [create: boolean] }>()
 const draft = defineModel<PriceDraft>()
 const equivalentText = ref<string>()
 const organising = ref(false)
-const name = computed(() => props.item?.name ?? props.row.item_id)
+const name = computed(() => props.row.name ?? props.item?.name ?? props.row.item_id)
+const optionLabel = computed(() => {
+  const count = props.row.options?.length ?? 0
+  return count === 1 ? '1 option' : count + ' options'
+})
 const invalid = computed(() => draft.value && draft.value.price !== null && (!props.currency || !isItemPrice(draft.value.price)))
 
+function open(create: boolean) {
+  organising.value = false
+  emit('edit', create)
+}
+
 function edit(text: string) {
-  const value = text.trim().replace(',', '.')
-  const price = !value ? null : /^(?:\d+\.?\d{0,2}|\.\d{1,2})$/.test(value) ? Number(value) : NaN
+  const price = parsePrice(text)
   const unchanged = price === null ? props.row.price === undefined : isItemPrice(price) && price === props.row.price
   equivalentText.value = unchanged ? text : undefined
   draft.value = unchanged ? undefined : { text, price }
@@ -78,9 +92,8 @@ function edit(text: string) {
 
 async function submit() {
   if (!draft.value || invalid.value || props.busy) return
-  if (await props.save({ action: 'price', itemId: props.row.item_id, price: draft.value.price })) draft.value = undefined
+  if (await props.save({ action: 'price', menuItemId: props.row.id, price: draft.value.price })) draft.value = undefined
 }
-
 </script>
 
 <style scoped>
@@ -130,7 +143,6 @@ article:focus { background: var(--ui-bg-elevated); }
   flex-wrap: wrap;
 }
 .actions small { color: var(--ui-error); }
-.organise > [role=combobox] { flex: 1 1 11rem; }
 .organise { padding: .75rem 0; justify-content: flex-start; }
 @container (max-width: 28rem) {
   article { gap: .25rem; }

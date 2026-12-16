@@ -7,7 +7,7 @@
         <h1 class="title">{{ menu.name }}</h1>
         <p>
           <template v-if="menu.description">{{ menu.description }} · </template>
-          {{ menu.items.length }} {{ menu.items.length === 1 ? 'Item' : 'Items' }}
+          {{ menu.items.length }} {{ menu.items.length === 1 ? 'offering' : 'offerings' }}
           <span v-if="menu.public_menu_enabled" class="live"> · Saved changes are live</span>
         </p>
       </div>
@@ -40,8 +40,8 @@
         />
         <KitchenMenuItems
           v-model:prices="prices" v-model:active="active"
-          v-model:editing="editing" v-model:section-name="sectionName"
-          :menu="menu" :catalogue="byId" :currency="kitchen?.currency"
+          v-model:editing="editing" v-model:section-name="sectionName" v-model:section-description="sectionDescription"
+          :menu="menu" :catalogue="byId" :currency="kitchen?.currency" :error="error"
           :busy="saving" :save="save"
         />
       </div>
@@ -50,7 +50,7 @@
           <span>{{ expanded ? 'Full customer preview' : 'Section preview' }}</span>
           <span v-if="dirty">Unsaved · preview only</span>
           <span v-else-if="saving">Saving…</span>
-          <span v-else-if="preview">{{ preview.items.length }} {{ preview.items.length === 1 ? 'Item' : 'Items' }}</span>
+          <span v-else-if="preview">{{ preview.items.length }} {{ preview.items.length === 1 ? 'line' : 'lines' }}</span>
         </div>
         <div ref="paper" class="page" tabindex="0" aria-label="Menu preview">
           <p v-if="preview && !preview.items.length && menu.items.length" class="no-section">This group has no Items. Empty headings stay off the customer Menu.</p>
@@ -95,18 +95,23 @@ const identity = computed(() => ({
   ...(name.value !== undefined && name.value.trim() !== props.menu.name.trim() && { name: name.value.trim() }),
   ...(description.value !== undefined && description.value.trim() !== props.menu.description.trim() && { description: description.value.trim() }),
 }))
-const itemId = useRoute().query.itemId
-const placement = props.menu.items.find(row => row.item_id === itemId)
-const active = ref(placement ? placement.section_id ?? null : props.menu.sections?.[0]?.id ?? null)
+const menuItemId = useRoute().query.menuItemId
+const offering = props.menu.items.find(row => row.id === menuItemId)
+const active = ref(offering
+  ? props.menu.sections?.find(section => section.menuItemIds.includes(offering.id))?.id ?? null
+  : props.menu.sections?.[0]?.id ?? null)
 onMounted(() => {
-  if (placement) document.getElementById('item-' + placement.item_id)?.focus()
+  if (offering) document.getElementById('item-' + offering.id)?.focus()
 })
 const editing = ref<'createSection' | 'renameSection'>()
 const sectionName = ref('')
+const sectionDescription = ref('')
+const selectedSection = computed(() => props.menu.sections?.find(section => section.id === active.value))
 const prices = ref<Record<string, PriceDraft | undefined>>(Object.create(null))
 const dirty = computed(() => !!appearance.value || Object.keys(identity.value).length > 0 ||
-  (editing.value === 'createSection' && !!sectionName.value.trim()) ||
-  (editing.value === 'renameSection' && sectionName.value !== props.menu.sections?.find(s => s.id === active.value)?.name) ||
+  (editing.value === 'createSection' && !!(sectionName.value.trim() || sectionDescription.value.trim())) ||
+  (editing.value === 'renameSection' && (sectionName.value !== selectedSection.value?.name ||
+    sectionDescription.value !== (selectedSection.value?.description ?? ''))) ||
   Object.values(prices.value).some(Boolean))
 onBeforeRouteLeave(() => !dirty.value || window.confirm('Discard your unsaved Menu changes and leave Studio?'))
 
@@ -118,12 +123,12 @@ const preview = computed(() => {
   const { currency } = kitchen.value
   const menu = props.menu
   const items = menu.items.map(row => {
-    const draft = prices.value[row.item_id]
+    const draft = prices.value[row.id]
     const price = draft?.price === null ? undefined : isItemPrice(draft?.price) ? draft.price : row.price
     return { ...row, price }
   })
   const sections = menu.sections?.map(section => editing.value === 'renameSection' && section.id === active.value
-    ? { ...section, name: sectionName.value.trim() || section.name }
+    ? { ...section, name: sectionName.value.trim() || section.name, description: sectionDescription.value.trim() }
     : section)
   const rows = customerRows(
     { ...menu, sections, items },
@@ -153,17 +158,18 @@ function discard() {
   details.value = false
   editing.value = undefined
   sectionName.value = ''
+  sectionDescription.value = ''
   prices.value = Object.create(null)
   appearance.value = undefined
   error.value = ''
 }
 
 watch(() => props.menu.items, (items) => {
-  const ids = new Set(items.map(row => row.item_id))
+  const ids = new Set(items.filter(row => !row.options).map(row => row.id))
   const missing = Object.keys(prices.value).filter(id => prices.value[id] && !ids.has(id))
   if (!missing.length) return
   for (const id of missing) delete prices.value[id]
-  toast.add({ title: 'Unsaved prices cleared for Items no longer on this Menu.', color: 'warning' })
+  toast.add({ title: 'Unsaved prices cleared for removed offerings or those now priced by option.', color: 'warning' })
 })
 
 async function save(command: MenuCommand) {

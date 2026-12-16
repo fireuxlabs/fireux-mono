@@ -13,11 +13,17 @@
         <section v-if="item.appearsOn.length" aria-labelledby="appears-on">
           <h2 id="appears-on" class="workspace-label">Appears on</h2>
           <ULink
-            v-for="menu in item.appearsOn" :key="menu.id" raw
-            :to="{ path: '/workspace/menus/' + encodeURIComponent(menu.id), query: { itemId: item.id } }"
+            v-for="menu in item.appearsOn" :key="menu.id + '/' + menu.menuItemId" raw
+            :to="{ path: '/workspace/menus/' + encodeURIComponent(menu.id), query: { menuItemId: menu.menuItemId } }"
           >
-            <strong>{{ menu.name }}</strong>
-            <span>{{ formatPrice(menu.price, kitchen.currency, 'de-CH') ?? 'Unpriced' }}</span>
+            <strong>{{ menu.name }}<template v-if="menu.offering"> · {{ menu.offering }}</template></strong>
+            <span v-if="!menu.options">{{ formatPrice(menu.price, kitchen.currency, 'de-CH') ?? 'Unpriced' }}</span>
+            <span v-for="option in menu.options" :key="option.id" class="studio">
+              {{ option.name }} · {{ formatPrice(option.price, kitchen.currency, 'de-CH') }}
+            </span>
+            <span v-for="extra in menu.extras" :key="extra.id" class="studio">
+              {{ extra.name }} + {{ formatPrice(extra.price, kitchen.currency, 'de-CH') }}
+            </span>
             <span class="studio"><UIcon name="i-lucide-book-open" /> Menu Studio <UIcon name="i-lucide-arrow-up-right" /></span>
           </ULink>
         </section>

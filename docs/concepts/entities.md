@@ -74,10 +74,10 @@ changing it.
 ## Kitchen-owned Menu identity
 
 Kitchen supplies Menu scope, access and initial provisioning. Menu owns
-commercial composition, placement behaviour, ordering and publication.
+offerings, section ordering, presentation and publication.
 That operational lifecycle warrants its own Entity root. Kitchen owns the
 Item catalogue and each Item owns its identity and classification. See the
-[Menu placement contract](family-menu.md#native-menu-contract).
+[Menu offering contract](family-menu.md#native-menu-contract).
 
 ## Parent-owned records
 

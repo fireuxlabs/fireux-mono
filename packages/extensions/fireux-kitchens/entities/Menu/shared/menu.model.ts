@@ -14,12 +14,30 @@ export type Menu = {
 export type MenuSection = {
   id: string
   name: string
+  description?: string
+  menuItemIds: string[]
 }
 
 export type MenuItem = {
+  id: string
   item_id: string
-  section_id?: string
+  name?: string
   price?: number
+  options?: ItemOption[]
+  extras?: ItemExtra[]
+}
+
+export type ItemOption = {
+  id: string
+  name: string
+  description?: string
+  price: number
+}
+
+export type ItemExtra = {
+  id: string
+  name: string
+  price: number
 }
 
 export type MenuSummary = Pick<Menu, 'name' | 'theme'> & {
@@ -31,15 +49,17 @@ export type MenuSummary = Pick<Menu, 'name' | 'theme'> & {
 }
 
 export type MenuIdentityChanges = Partial<Pick<Menu, 'name' | 'description' | 'theme'>>
+export type OfferingFields = Omit<MenuItem, 'id' | 'item_id'>
 
 export type MenuCommand =
-  | { action: 'createSection'; name: string }
-  | { action: 'renameSection'; sectionId: string; name: string }
+  | { action: 'createSection'; name: string; description?: string }
+  | { action: 'renameSection'; sectionId: string; name: string; description?: string }
   | { action: 'moveSection'; sectionId: string; direction: 'up' | 'down' }
   | { action: 'removeSection'; sectionId: string }
-  | { action: 'assign'; itemId: string; sectionId: string | null }
   | { action: 'publish' | 'withdraw' }
   | ({ action: 'edit' } & MenuIdentityChanges)
-  | { action: 'add' | 'remove'; itemId: string }
-  | { action: 'move'; itemId: string; direction: 'up' | 'down' }
-  | { action: 'price'; itemId: string; price: number | null }
+  | { action: 'add'; itemId: string }
+  | { action: 'addOffering' | 'editOffering'; menuItemId: string; fields: OfferingFields; sectionIds: string[] }
+  | { action: 'remove'; menuItemId: string }
+  | { action: 'move'; menuItemId: string; sectionId: string | null; direction: 'up' | 'down' }
+  | { action: 'price'; menuItemId: string; price: number | null }

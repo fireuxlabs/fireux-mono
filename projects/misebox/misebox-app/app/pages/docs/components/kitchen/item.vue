@@ -7,7 +7,7 @@
     >
       <template #links>
         <UButton to="/docs/components/kitchen" label="Kitchen" color="neutral" variant="outline" />
-        <UButton to="/docs/components/menu/item" label="MenuItem placements" color="neutral" variant="outline" />
+        <UButton to="/docs/components/menu/item" label="Menu offerings" color="neutral" variant="outline" />
       </template>
     </UPageHeader>
     <UPageBody>

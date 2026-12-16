@@ -1,6 +1,6 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/read.ts
 import type { DocumentReference, QueryDocumentSnapshot, Transaction } from 'firebase-admin/firestore'
-import { isItemPrice } from 'fireux-core/item'
+import { offeringFields } from './input'
 import { projectItem } from '../../Kitchen/records/Item/server/read'
 import { itemCategories, isItemCategory, type ItemCategory, type KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
 import { readMenuTheme } from '../shared/theme'
@@ -12,23 +12,30 @@ export function projectMenu(id: string, fields: Record<string, unknown> | undefi
   if (!fields || typeof fields.name !== 'string' || !fields.name.trim() ||
     typeof fields.description !== 'string' || !Array.isArray(fields.items)) return null
 
+  const items: MenuItem[] = []
+  const offeringIds = new Set<string>()
+  for (const row of fields.items) {
+    if (!isFirestoreDocumentId(row?.id) || offeringIds.has(row.id) ||
+      !isFirestoreDocumentId(row.item_id) || 'section_id' in row) return null
+    const commercial = offeringFields(row)
+    if (!commercial) return null
+    offeringIds.add(row.id)
+    items.push({ id: row.id, item_id: row.item_id, ...commercial })
+  }
+
   const sections: MenuSection[] = []
   const ids = new Set<string>()
   if (fields.sections !== undefined && !Array.isArray(fields.sections)) return null
   for (const section of fields.sections ?? []) {
     if (!isFirestoreDocumentId(section?.id) || ids.has(section.id) ||
-      typeof section.name !== 'string' || !section.name.trim()) return null
+      typeof section.name !== 'string' || !section.name.trim() ||
+      (section.description !== undefined && typeof section.description !== 'string') ||
+      !Array.isArray(section.menuItemIds) || new Set(section.menuItemIds).size !== section.menuItemIds.length ||
+      section.menuItemIds.some((id: unknown) => typeof id !== 'string' || !offeringIds.has(id))) return null
     ids.add(section.id)
-    sections.push({ id: section.id, name: section.name })
-  }
-
-  const items: MenuItem[] = []
-  for (const placement of fields.items) {
-    if (!placement || typeof placement !== 'object' || !isFirestoreDocumentId(placement.item_id)) return null
-    items.push({
-      item_id: placement.item_id,
-      ...(ids.has(placement.section_id) && { section_id: placement.section_id }),
-      ...(isItemPrice(placement.price) && { price: placement.price }),
+    sections.push({
+      id: section.id, name: section.name, menuItemIds: section.menuItemIds,
+      ...(section.description && { description: section.description }),
     })
   }
 
@@ -46,21 +53,23 @@ export async function readDefaultItems(kitchen: DocumentReference, id: string, t
 
   const query = kitchen.collection('items').where('category', '==', definition.category)
   const { docs } = await (transaction ? transaction.get(query) : query.get())
-  // Firestore returns matches in document ID order. Stored placements take precedence.
+  // Firestore returns matches in document ID order. Stored offerings take precedence.
   return new Map(docs.map(doc => [doc.id, doc]))
 }
 
-export function effectivePlacements(stored: MenuItem[], matches: Map<string, QueryDocumentSnapshot>) {
-  const remaining = new Set(matches.keys())
-  const ordered = stored.filter(row => remaining.delete(row.item_id))
-  for (const item_id of remaining) ordered.push({ item_id })
-  return ordered
+export function effectiveOfferings(stored: MenuItem[], eligible: Iterable<string>) {
+  const ids = new Set(eligible)
+  const active = stored.filter(row => ids.has(row.item_id))
+  for (const row of active) ids.delete(row.item_id)
+  // Stable until configured. Additional offerings have their own generated IDs.
+  for (const item_id of ids) active.push({ id: 'item:' + item_id, item_id })
+  return active
 }
 
 export function menuDetail(menu: Menu & { id: string }, matches: Map<string, QueryDocumentSnapshot> | undefined) {
   return {
     ...menu,
-    items: matches ? effectivePlacements(menu.items, matches) : menu.items,
+    items: matches ? effectiveOfferings(menu.items, matches.keys()) : menu.items,
     catalogue: matches && Array.from(matches.values(), doc => projectItem(doc.id, doc.data())),
   }
 }
@@ -75,9 +84,12 @@ export async function readItemMenus(kitchen: DocumentReference, item: KitchenIte
   const menus = await readMenus(kitchen)
   return menus.flatMap(menu => {
     const automatic = defaultMenus.find(row => row.id === menu.id)
-    const placement = menu.items.find(row => row.item_id === item.id)
-    if (automatic ? automatic.category !== item.category : !placement) return []
-    return [{ id: menu.id, name: menu.name, price: placement?.price }]
+    if (automatic && automatic.category !== item.category) return []
+    const rows = automatic ? effectiveOfferings(menu.items, [item.id]) : menu.items.filter(row => row.item_id === item.id)
+    return rows.map(row => ({
+      id: menu.id, name: menu.name, menuItemId: row.id, offering: row.name,
+      price: row.price, options: row.options, extras: row.extras,
+    }))
   })
 }
 
@@ -85,18 +97,15 @@ export async function readMenuCollection(kitchen: DocumentReference): Promise<Me
   const menus = await readMenus(kitchen)
   const defaults = defaultMenus.filter(row => menus.some(menu => menu.id === row.id))
   const categories = new Map<string, ItemCategory>()
-  const counts = new Map<ItemCategory, number>()
   const items = kitchen.collection('items')
   if (defaults.length) {
     const matches = await items.where('category', 'in', defaults.map(row => row.category)).select('category').get()
     for (const doc of matches.docs) {
-      const category = doc.get('category')
-      categories.set(doc.id, category)
-      counts.set(category, (counts.get(category) ?? 0) + 1)
+      categories.set(doc.id, doc.get('category'))
     }
   }
 
-  // Custom placements can include categories without an automatic Menu in this Kitchen.
+  // Custom offerings can include categories without an automatic Menu in this Kitchen.
   if (defaults.length < itemCategories.length) {
     const ids = new Set(menus.filter(menu => !isDefaultMenu(menu.id))
       .flatMap(menu => menu.items.map(row => row.item_id)).filter(id => !categories.has(id)))
@@ -111,7 +120,9 @@ export async function readMenuCollection(kitchen: DocumentReference): Promise<Me
 
   return menus.map(menu => {
     const category = defaults.find(row => row.id === menu.id)?.category
-    const itemCount = category ? counts.get(category) ?? 0 : menu.items.length
+    const itemCount = category
+      ? effectiveOfferings(menu.items, [...categories].filter(([, value]) => value === category).map(([id]) => id)).length
+      : menu.items.length
     const contents = category
       ? (itemCount ? [category] : [])
       : itemCategories.map(row => row.value).filter(value => menu.items.some(row => categories.get(row.item_id) === value))

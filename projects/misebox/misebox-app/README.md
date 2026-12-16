@@ -53,33 +53,38 @@ manual removal. There is no standalone creation route. Existing Kitchens receive
 The [Items page](app/pages/workspace/items/index.vue) renders
 [KitchenItemCollection](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Collection.vue).
 The [Menus page](app/pages/workspace/menus/index.vue) renders KitchenMenuCollection.
-Each cover opens Menu Studio. Category labels reflect the Items on that Menu.
+Each cover opens Menu Studio. Counts represent distinct active offerings, including unassigned ones. Category labels reflect the underlying Items.
 The status button manages publication independently.
 Both Collections consume Kitchen scope directly.
 Item Collection reads and creates. Item Detail reads and edits. Choose Food, Drinks or Merchandise
 when creating an Item. List and Grid use alphabetical order. Search matches
 names and descriptions within any selected category. Uncategorised appears only for
 catalogues with missing classifications. Those Items remain editable without
-selecting a category. Menus own ordered placements and optional prices. Removing
-a placement preserves the Item. The [Toolbar](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Toolbar.vue)
+selecting a category. Menus own offerings and pricing. Removing an offering preserves the Item. The [Toolbar](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Toolbar.vue)
 controls search, categories and layout. Compact toolbars expand search on
 demand. Escape clears the query. Wide lists preview the selected Item.
 Returning to the catalogue restores the view within the same account and Kitchen.
 [Item Detail](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Detail.vue)
-shows each applicable Menu and its price under **Appears on**. Each link opens
-the matching placement in Menu Studio. Use **Save Item** to confirm changes.
+lists each offering with its prices under **Appears on**. Each link opens
+the matching offering in Menu Studio. Use **Save Item** to confirm changes.
 Editing identity or category can immediately change published Menus.
 
 [Menu Detail](../../../packages/extensions/fireux-kitchens/entities/Menu/components/Detail.vue)
 reuses the default Menu catalogue or acquires one Item Collection for a custom
 Menu. [Menu Studio](../../../packages/extensions/fireux-kitchens/entities/Menu/components/Studio.vue)
 shows a section index on wide screens and a selector with previous/next
-controls in compact layouts. Open the row actions to
-assign or move an Item. Removing a section returns its Items to Unassigned
-with prices intact. Save an inline price with Enter or the save action.
+controls in compact layouts. Choose **Edit offering** under the row actions
+to change its name, sections, pricing and extras. Select multiple sections to
+share the same offering. Choose **Another offering** for an independent sale
+of the same preparation. Removing a section moves only its otherwise unlinked
+offerings to Unassigned. Prices survive.
+
+Save a single price inline with Enter or the save action. Named options
+each require a full selling price. Extras add to that amount. Save the
+offering to apply these changes together.
 Equivalent amounts such as 4 and 4.00 need no save. Erase the amount and
 confirm to clear it. Escape cancels a price edit. A failed save leaves the
-draft available for retry until the Menu confirms the Item has left.
+draft available for retry until the Menu confirms the offering has left or switched to options.
 Unsaved edits are local to Studio and appear in the preview. Save or discard
 them before registering. If an Item leaves the Menu, Studio clears its price
 draft and preserves edits to other Items. Preview and the public page share the
@@ -107,7 +112,7 @@ example content. The App supplies all fixtures.
 The [KitchenItem study](app/pages/docs/components/kitchen/item.vue) shows the
 current model and the shared Tortilla de Patata example. The
 [MenuItem study](app/pages/docs/components/menu/item.vue) references that
-Item by ID. Its Lunch and Evening placements supply CHF 12 and CHF 16
+Item by ID. Its Lunch and Evening offerings supply CHF 12 and CHF 16
 respectively in both the listing and the selected Detail.
 
 ## Local Firebase connection

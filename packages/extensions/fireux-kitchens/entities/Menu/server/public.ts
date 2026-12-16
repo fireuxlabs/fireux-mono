@@ -10,7 +10,7 @@ import type {
 import { createError } from 'h3'
 import { projectItem } from '../../Kitchen/records/Item/server/read'
 import { projectKitchen } from '../../Kitchen/server/read'
-import { projectMenu, readDefaultItems, effectivePlacements } from './read'
+import { projectMenu, readDefaultItems, effectiveOfferings } from './read'
 
 export async function readPublicMenu(
   db: Firestore,
@@ -32,7 +32,7 @@ export async function readPublicMenu(
         throw unavailable()
 
       const matches = await readDefaultItems(kitchen, menuId, transaction)
-      if (matches) menu.items = effectivePlacements(menu.items, matches)
+      if (matches) menu.items = effectiveOfferings(menu.items, matches.keys())
       else if (!menu.items.length) throw unavailable()
 
       const items = await readCustomerItems(
@@ -63,13 +63,15 @@ export async function readCustomerItems(
   currency?: string,
   matches?: Map<string, QueryDocumentSnapshot>
 ) {
-  const sources = matches ?? new Map(
-    (await transaction.getAll(...menu.items.map(row => kitchen.collection('items').doc(row.item_id))))
-      .map(snapshot => [snapshot.id, snapshot]),
+  const sources = new Map<string, ReturnType<typeof projectItem>>()
+  const ids = new Set(menu.items.map(row => row.item_id))
+  const docs = matches?.values() ?? await transaction.getAll(
+    ...Array.from(ids, id => kitchen.collection('items').doc(id)),
   )
-  return customerRows(menu, id => {
-    const item = sources.get(id)?.data()
-    if (!item || (item.kitchen_id != null && item.kitchen_id !== kitchen.id)) return
-    return projectItem(id, item)
-  }, currency)
+  for (const doc of docs) {
+    const data = doc.data()
+    if (!data || (data.kitchen_id != null && data.kitchen_id !== kitchen.id)) return null
+    sources.set(doc.id, projectItem(doc.id, data))
+  }
+  return customerRows(menu, id => sources.get(id), currency)
 }

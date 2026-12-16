@@ -3,7 +3,7 @@
   <article class="menu-card">
     <div class="menu-cover">
       <div :id="factsId" class="menu-facts">
-        <span>{{ menu.itemCount }} {{ menu.itemCount === 1 ? 'Item' : 'Items' }}</span>
+        <span>{{ menu.itemCount }} {{ menu.itemCount === 1 ? 'offering' : 'offerings' }}</span>
         <slot />
       </div>
       <div class="identity">

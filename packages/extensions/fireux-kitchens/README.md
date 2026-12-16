@@ -33,13 +33,13 @@ New Kitchens receive Food (`food`), Drinks (`drinks`) and Merchandise
 membership reference and three Menu documents are created in one transaction.
 The document ID alone determines default identity and order. The Workspace
 protects the stored name and offers no Menu deletion operation.
-Descriptions, placement order and prices remain editable. Existing Kitchens receive no backfill.
+Descriptions, offering order and prices remain editable. Existing Kitchens receive no backfill.
 
 [Menu](entities/Menu/shared/menu.model.ts) is a Kitchen-scoped Entity.
-Its ordered placements reference existing Kitchen Items and carry an optional
-selling price in Kitchen currency. The Menu owns its name, description and
-ordered sections and placements. Creation and updates recheck the Kitchen reference in their
-transactions. Removing a placement leaves the Item intact. The
+Each MenuItem references one Kitchen Item. Sections order offerings by ID.
+An offering owns its single price or named option totals and optional extras.
+Removing a section keeps its offerings. Removing an offering keeps the Item.
+Creation and updates recheck the Kitchen reference in their transactions. The
 [customer projection](entities/Menu/server/public.ts) reads only explicitly
 published Menus and resolves Items within that Kitchen.
 

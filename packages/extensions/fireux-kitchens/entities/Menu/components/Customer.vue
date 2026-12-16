@@ -10,10 +10,21 @@
       <p v-if="!menu.items.length" class="empty">There are no Items on this Menu right now.</p>
       <template v-for="(item, index) in menu.items" :key="index">
         <h2 v-if="item.heading">{{ item.heading }}</h2>
+        <p v-if="item.sectionDescription">{{ item.sectionDescription }}</p>
         <div class="dish">
           <strong>{{ item.name }}</strong>
           <span v-if="item.price !== undefined">{{ formatPrice(item.price, menu.currency, 'de-CH') }}</span>
           <p v-if="item.description">{{ item.description }}</p>
+        </div>
+        <div v-if="item.options || item.extras" class="dish">
+          <template v-for="(option, i) in item.options" :key="'option-' + i">
+            <div>{{ option.name }}<p v-if="option.description">{{ option.description }}</p></div>
+            <span>{{ formatPrice(option.price, menu.currency, 'de-CH') }}</span>
+          </template>
+          <template v-for="(extra, i) in item.extras" :key="'extra-' + i">
+            <div>{{ extra.name }}</div>
+            <span>+ {{ formatPrice(extra.price, menu.currency, 'de-CH') }}</span>
+          </template>
         </div>
       </template>
     </article>
@@ -21,6 +32,7 @@
 </template>
 
 <script setup lang="ts">
+import type { CustomerRow } from '../shared/sections'
 import { formatPrice } from 'fireux-core/format-price'
 import { menuTheme, fonts, type MenuTheme } from '../shared/theme'
 
@@ -32,7 +44,7 @@ const props = defineProps<{
     name: string
     description: string
     currency?: string
-    items: { heading?: string; name: string; description: string; price?: number }[]
+    items: CustomerRow[]
   }
 }>()
 const theme = computed(() => menuTheme(props.menuId, props.menu.theme))

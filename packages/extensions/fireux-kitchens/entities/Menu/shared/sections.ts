@@ -3,14 +3,20 @@ import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
 import type { Menu, MenuItem } from './menu.model'
 
 export function menuGroups({ sections = [], items }: Pick<Menu, 'sections' | 'items'>) {
-  const groups = sections.map(section => ({ section, items: [] as MenuItem[] }))
-  const byId = new Map(groups.map(group => [group.section.id, group.items]))
-  const unassigned: MenuItem[] = []
-  for (const item of items) {
-    const rows = item.section_id ? byId.get(item.section_id) ?? unassigned : unassigned
-    rows.push(item)
-  }
-  return [...groups, { section: undefined, items: unassigned }]
+  const active = new Map(items.map(row => [row.id, row]))
+  const assigned = new Set<string>()
+  const groups = sections.map(section => {
+    const rows: MenuItem[] = []
+    for (const id of section.menuItemIds) {
+      const row = active.get(id)
+      if (row) {
+        assigned.add(id)
+        rows.push(row)
+      }
+    }
+    return { section, items: rows }
+  })
+  return [...groups, { section: undefined, items: items.filter(row => !assigned.has(row.id)) }]
 }
 
 export function customerRows(
@@ -21,19 +27,27 @@ export function customerRows(
 ) {
   const rows = []
   for (const { section, items } of menuGroups(menu)) {
-    for (const [index, placement] of items.entries()) {
-      const item = itemFor(placement.item_id)
-      const { price } = placement
+    for (const [index, row] of items.entries()) {
+      const item = itemFor(row.item_id)
+      const { price, options, extras } = row
       // Validate the entire Menu even when Studio previews a single section.
-      if (!item?.name.trim() || (price !== undefined && !currency)) return null
+      if (!item?.name.trim() || (!currency && (price !== undefined || options || extras))) return null
       if (sectionId !== undefined && (section?.id ?? null) !== sectionId) continue
       rows.push({
-        name: item.name,
+        name: row.name ?? item.name,
         description: item.description,
         ...(price !== undefined && { price }),
-        ...(section && index === 0 && { heading: section.name }),
+        ...(options && { options: options.map(({ name, description, price }) =>
+          ({ name, price, ...(description && { description }) })) }),
+        ...(extras && { extras: extras.map(({ name, price }) => ({ name, price })) }),
+        ...(section && index === 0 && {
+          heading: section.name,
+          ...(section.description && { sectionDescription: section.description }),
+        }),
       })
     }
   }
   return rows
 }
+
+export type CustomerRow = NonNullable<ReturnType<typeof customerRows>>[number]

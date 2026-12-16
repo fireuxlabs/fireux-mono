@@ -30,13 +30,16 @@
         <span class="add">Section</span>
       </UButton>
     </nav>
-    <div class="placements">
+    <div>
       <form v-if="editing" class="workspace-form section-form" @submit.prevent="submit" @keydown.esc="!busy && finish()">
         <UFormField :label="editing === 'createSection' ? 'New section' : 'Section name'">
           <UInput v-model="name" class="field" size="xl" aria-label="Section name" required maxlength="80" :disabled="busy" autofocus />
         </UFormField>
+        <UFormField label="Description" hint="Optional">
+          <UTextarea v-model="description" class="field" size="xl" aria-label="Section description" maxlength="500" autoresize :disabled="busy" />
+        </UFormField>
         <div class="workspace-actions">
-          <UButton size="xl" type="submit" :label="editing === 'createSection' ? 'Create section' : 'Rename'" color="neutral" :disabled="busy || !name.trim()" />
+          <UButton size="xl" type="submit" :label="editing === 'createSection' ? 'Create section' : 'Save section'" color="neutral" :disabled="busy || !name.trim()" />
           <UButton size="xl" label="Cancel" variant="ghost" color="neutral" :disabled="busy" @click="finish" />
         </div>
         <template v-if="editing === 'renameSection' && section">
@@ -49,7 +52,7 @@
             </UFieldGroup>
             <UButton label="Remove section" color="error" variant="ghost" :disabled="busy" @click="remove" />
           </div>
-          <p>Removing the section returns its Items to Unassigned with their prices intact.</p>
+          <p>Prices stay intact. Only offerings with no other section move to Unassigned.</p>
         </template>
       </form>
 
@@ -58,19 +61,29 @@
         <UButton v-if="section" aria-label="Edit section" icon="i-lucide-pencil" size="sm" variant="ghost" color="neutral" :disabled="busy || !!editing" @click="begin('renameSection')" />
         <small v-if="currency && group.items.length">{{ currency }}</small>
       </div>
+      <p v-if="section?.description">{{ section.description }}</p>
       <div v-if="!group.items.length" class="empty">
         <UIcon name="i-lucide-utensils" />
         <strong>{{ emptyTitle }}</strong>
-        <p v-if="menu.items.length">Choose ••• beside an Item to move it {{ section ? 'here' : 'back to Unassigned' }}.</p>
+        <p v-if="menu.items.length">Choose Edit offering under ••• to change sections.</p>
         <p v-else-if="automatic">Items in the {{ automatic.name }} category appear here automatically.</p>
         <p v-else>Select an Item from your Kitchen catalogue below.</p>
       </div>
       <KitchenMenuItem
-        v-for="(row, position) in group.items" :key="row.item_id"
-        v-model="prices[row.item_id]"
-        :row="row" :item="catalogue.get(row.item_id)" :choices="destinations"
-        :automatic="!!automatic" :first="position === 0" :last="position === group.items.length - 1"
+        v-for="(row, position) in group.items" :key="row.id"
+        v-model="prices[row.id]"
+        :row="row" :item="catalogue.get(row.item_id)" :section-id="active"
+        :removable="!automatic || repeated.has(row.item_id)"
+        :first="position === 0" :last="position === group.items.length - 1"
+        :currency="currency" :busy="busy || !!editing" :save="save"
+        @edit="editor = { id: row.id, create: $event }"
+      />
+      <KitchenMenuOffering
+        v-if="editor && selected"
+        :row="selected" :item-name="catalogue.get(selected.item_id)?.name"
+        :create="editor.create" :sections="menu.sections ?? []" :active="active" :error="error"
         :currency="currency" :busy="busy" :save="save"
+        @close="editor = undefined" @saved="showOffering"
       />
       <div v-if="!automatic" class="actions">
         <KitchenMenuItemPicker :catalogue="catalogue" :items="menu.items" :busy="busy || !!editing" :save="save" @added="active = null" />
@@ -94,12 +107,25 @@ const props = defineProps<{
   menu: Menu & { id: string }
   catalogue: Map<string, KitchenItem>
   currency?: string
+  error: string
   busy: boolean
   save: (command: MenuCommand) => Promise<boolean>
 }>()
 const prices = defineModel<Record<string, PriceDraft | undefined>>('prices', { required: true })
 const active = defineModel<string | null>('active', { required: true })
 const editing = defineModel<'createSection' | 'renameSection'>('editing')
+const description = defineModel<string>('sectionDescription', { required: true })
+const editor = ref<{ id: string; create: boolean }>()
+const selected = computed(() => props.menu.items.find(row => row.id === editor.value?.id))
+const repeated = computed(() => {
+  const seen = new Set<string>()
+  const duplicates = new Set<string>()
+  for (const row of props.menu.items) {
+    if (seen.has(row.item_id)) duplicates.add(row.item_id)
+    seen.add(row.item_id)
+  }
+  return duplicates
+})
 const name = defineModel<string>('sectionName', { required: true })
 const automatic = defaultMenus.find(row => row.id === props.menu.id)
 const groups = computed(() => menuGroups(props.menu))
@@ -109,12 +135,17 @@ const section = computed(() => group.value.section)
 const emptyTitle = computed(() => section.value ? 'No Items in this section' : props.menu.items.length ? 'All Items assigned' : 'No Items yet')
 const destinations = computed(() => groups.value.map(({ section, items }) => {
   const name = section?.name ?? 'Unassigned'
-  const dirty = items.some(item => prices.value[item.item_id])
+  const dirty = items.some(item => prices.value[item.id])
   return {
     value: section?.id ?? null, name, count: items.length, dirty,
     label: name + ' · ' + items.length + (dirty ? ' · Unsaved' : ''),
   }
 }))
+
+function showOffering(targets: string[]) {
+  editor.value = undefined
+  if (!active.value || !targets.includes(active.value)) active.value = targets[0] ?? null
+}
 
 function select(position: number) {
   active.value = groups.value[position]?.section?.id ?? null
@@ -122,22 +153,24 @@ function select(position: number) {
 
 function begin(action: 'createSection' | 'renameSection') {
   name.value = action === 'renameSection' ? section.value!.name : ''
+  description.value = action === 'renameSection' ? section.value?.description ?? '' : ''
   editing.value = action
 }
 
 function finish() {
   editing.value = undefined
   name.value = ''
+  description.value = ''
 }
 
 async function submit() {
   if (!editing.value || !name.value.trim()) return
   if (editing.value === 'createSection') {
-    if (await props.save({ action: 'createSection', name: name.value })) {
+    if (await props.save({ action: 'createSection', name: name.value, description: description.value })) {
       active.value = props.menu.sections!.at(-1)!.id
       finish()
     }
-  } else if (section.value && await props.save({ action: 'renameSection', sectionId: section.value.id, name: name.value })) {
+  } else if (section.value && await props.save({ action: 'renameSection', sectionId: section.value.id, name: name.value, description: description.value })) {
     finish()
   }
 }
