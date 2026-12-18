@@ -143,12 +143,10 @@ authorization and specialized terms. Currency belongs to the commercial context.
 
 ### App admission
 
-The App ID comes from `runtimeConfig.public.fireux.appId`. AppUser verifies
-the caller and uses the [App admission check](entities/App/server/read.ts)
-to validate the configured App record's status, role and Ecosystem binding.
-App admission runs on the server. The [AppUser reader](entities/AppUser/server/read.ts)
-reads the configured App and verified caller’s membership together. Creation
-uses the same read and validation inside the write transaction.
+[`requireActiveApp(event, transaction?)`](entities/App/server/read.ts) reads
+the App selected by `runtimeConfig.public.fireux.appId`, checks its active
+status, role and Ecosystem binding, and returns the admitted document
+reference. Server callers can supply an existing Firestore transaction.
 
 [AppWordmark](app/components/App/Wordmark.vue) uses bundled artwork and the
 name declared in `app/app.config.ts`.
@@ -164,22 +162,31 @@ identity change and requests a fresh token. A credential conflict leaves the
 guest active. Switching requires a separate warning and confirmation and
 does not transfer ownership.
 
-[`useAppUser()`](entities/AppUser/composables/useAppUser.ts) separates
-`detail()` from `create(signal)`. Auth owns the UID and anonymous status.
-The verified caller’s membership lives at `apps/{appId}/users/{uid}`.
-The [transaction](entities/AppUser/server/create.ts) verifies App admission,
-reuses any existing membership and persists only `{ myWorkspaces: [] }`
-for a new participant. An empty array is valid. Each reference contains
-exactly `type` and `id`. Runtime Detail adds the App ID and UID from the
-path and filters results by current account. Domain operations enforce
-resource authority. See [Workspace creation](../../../docs/concepts/workspace.md#workspace-creation).
+The [UserMenu](app/components/User/Menu.client.vue) uses Firebase identity
+and native colour mode. It links to the App's `/account` page for sign-in
+and guest recovery. Only registered users can sign out from the menu.
+
+[`AppUser`](entities/AppUser/shared/app-user.model.ts) is Core’s shared
+identity for participation in an App. A trusted document at
+`apps/{appId}/users/{uid}` establishes participation in an admitted App.
+Both model fields, `appId` and `uid`, come from the document path. Core
+does not duplicate them in Firestore.
+
+The [server reader](entities/AppUser/server/read.ts) returns the snapshot
+or `undefined`. Keep snapshots server-side. Extensions own their fields.
+Workspace owns the meaning and validation of `myWorkspaces`.
+
+[`useAppUser().create(signal?)`](entities/AppUser/composables/useAppUser.ts)
+explicitly calls [`POST /api/app-user`](server/api/app-user/index.post.ts).
+For anonymous and registered users, the [creation operation](entities/AppUser/server/create.ts)
+verifies the Firebase UID, then checks App admission and membership in one
+transaction. It creates `{}` only if the document is absent and preserves
+all existing fields. The private, uncached response contains only
+`{ appId, uid }`. Core no longer exposes reactive AppUser Detail or
+`GET /api/app-user`.
 
 Unexpected token verification failures log the Firebase operation and SDK
 code without tokens or account data. Unexpected exceptions reach Nitro's
 native error logger.
-
-The [resource handlers](server/api/app-user/) share `/api/app-user`.
-GET reads membership and POST creates it if absent. Both use the verified
-Firebase UID, including an anonymous UID, and the deployment’s App ID.
 
 [Development checkpoint](../../../docs/handoffs/2026-11-26-native-core-checkpoint.md)

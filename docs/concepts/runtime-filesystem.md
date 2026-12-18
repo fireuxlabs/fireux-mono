@@ -57,7 +57,7 @@ and native discovery from a clean checkout.
 
 Use a PascalCase domain type and kebab-case `<name>.model.ts` within its
 Entity or Record. Place server-only persistence models in `server/` (for
-example `app-user.model.ts`) and contracts genuinely consumed on both sides
+example `project.model.ts`) and contracts genuinely consumed on both sides
 in `shared/` (for example `item.model.ts`). Keep one declaration per shape.
 Do not move models for symmetry. Firestore paths supply document IDs.
 
@@ -74,7 +74,9 @@ Existing models can still use fields such as `owner_id` and `created_at`.
 Follow the deployed contract until its migration. Preserve audit authorship
 and domain lifecycle distinctions when migrating stored fields.
 
-[AppUser](../../packages/core/fireux-core/entities/AppUser/server/app-user.model.ts),
+[AppUser](../../packages/core/fireux-core/entities/AppUser/shared/app-user.model.ts)
+defines the shared participation identity derived from the document path.
+
 [Project](../../packages/extensions/fireux-projects/entities/Project/server/project.model.ts),
 [Property](../../packages/extensions/fireux-properties/entities/Property/server/property.model.ts),
 [Portfolio](../../packages/extensions/fireux-properties/entities/Portfolio/server/portfolio.model.ts),
@@ -170,5 +172,5 @@ Use the discovery prefix plus a responsibility filename, such as
 | `Create.vue`, `Edit.vue` | Independent creation or editing workflows where justified |
 
 Keep specialised components for distinct work, such as Menu publishing.
-An App's `WorkspaceDetail.vue` can compose an already selected Entity.
+An Entity's `WorkspaceIndex.vue` can present the selected Entity and offer first creation.
 Extract for a coherent interaction and avoid forwarding-only components.

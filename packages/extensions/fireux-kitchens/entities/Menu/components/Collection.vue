@@ -38,8 +38,8 @@
 </template>
 
 <script setup lang="ts">
-const { kitchenId, kitchenDetail: { data: kitchen }, error: kitchenError } = useKitchenWorkspace()
-const { data: menus, error, refresh, scopeKey, saving, publish } = useKitchenMenu(kitchenId).collection()
+const { menus: kitchenMenus, kitchenDetail: { data: kitchen }, error: kitchenError } = useKitchenWorkspace()
+const { data: menus, error, refresh, scopeKey, saving, publish } = kitchenMenus.collection()
 // Opportunities have no Menu record, route or editing authority.
 const opportunities = computed(() => [
   { id: 'christmas', label: 'Christmas', icon: 'i-lucide-snowflake' },

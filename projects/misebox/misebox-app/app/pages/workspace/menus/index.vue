@@ -1,10 +1,8 @@
 <!-- projects/misebox/misebox-app/app/pages/workspace/menus/index.vue -->
 <template>
-  <KitchenMenuCollection v-if="scopeKey" :key="scopeKey" />
-  <KitchenWorkspaceRecovery v-else />
+  <KitchenMenuCollection />
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'workspace' })
-const { scopeKey } = useKitchenWorkspace()
+definePageMeta({ layout: 'workspace', requiresKitchen: true })
 </script>

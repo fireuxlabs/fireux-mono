@@ -31,10 +31,18 @@ persisted data and existing access controls.
 
 **Zero wombling.** Establish the pipeline, prove it, align consumers, and
 address additional requirements when they become relevant. Migrate affected
-data with approval. Downstream consumers may be temporarily unaligned while
-a pipeline is developed. Record them as outstanding alignment work and
-keep their verification and release status explicit. Consumer repairs and
-compatibility machinery are outside the pipeline slice.
+data with approval.
+
+**Consumer alignment during architectural changes.** Define the owner's
+responsibilities independently. Trace affected consumers and align them
+in the same change wherever practical. Keep active Apps navigable. If a
+feature needs further work, isolate the failing import or invocation and
+show an honest unavailable state. Deny access when authority cannot be
+established. Never fabricate authentication, membership or permissions.
+Record each temporary measure, its owner, verification status and removal
+condition. Resolve it during alignment. Bring architectural questions and
+requests for historical compatibility to the developer. Verify affected
+routes in the running Apps before reporting a working transition.
 
 - **Historical wombling** forces development to accommodate deliberately superseded implementations.
 - **Current wombling** makes existing consumers a prerequisite for proving a pipeline under development.

@@ -23,7 +23,7 @@ Currency can be absent until pricing Menu Items or recording expenses.
 Firestore supplies the ID through the document path. Workspace
 creation writes an empty description and `visible: false` with the typed
 Misebox AppUser reference in one transaction. Workspace access comes from
-that reference. Publication slugs, branding, Place links, assignments and
+that reference. Publication slugs, Place links, assignments and
 audit metadata sit outside the active Kitchen contract. Existing stored
 fields are preserved.
 
@@ -53,31 +53,29 @@ their existing data.
 
 ## Kitchen identity
 
-Kitchen displays the common Identity capability as **Identity & Brand**.
-The accepted MVP covers Name, Description and Currency.
-
-The [current editor](entities/Kitchen/components/Identity.vue) saves name and
-description independently on blur. The landing only displays those fields.
+The landing displays the saved Kitchen name and description. Misebox has
+deferred [Identity & Brand editing](entities/Kitchen/components/Identity.vue).
+[Currency](entities/Kitchen/components/Currency.vue) remains available in Menu Studio.
 Currency requires explicit confirmation. The [Kitchen update](entities/Kitchen/server/update.ts)
 prevents changing a configured currency. Visibility editing is deferred
 until a product decision defines what `visible` controls and for whom.
 [Menu publication](entities/Menu/server/public.ts) has its own flag.
 
 Keep Settings at `/workspace/settings` above the Kitchen pill until a concrete
-configuration need justifies controls. Defer logo, cover image and additional
-branding until functional MVP coverage is complete.
+configuration need justifies controls. The [Kitchen Pill](entities/Kitchen/components/Pill.vue)
+uses the existing optional `logo_image` from the authorised Kitchen read.
+The projection accepts HTTPS Firebase Storage URLs. No Place read is required.
+Missing or unavailable logos use the Kitchen icon. Logo editing, cover images
+and other branding controls remain deferred.
 
 ## Native Kitchen layer
 
 The [native Kitchen layer](nuxt.config.ts) is consumed as `fireux-kitchens/layer`
-by [Misebox](../../../projects/misebox/misebox-app/README.md) and the
-[Bären Tenant preview](../../../projects/misebox/baeren-ringgenberg/native/README.md).
-Its server routes provide authenticated collection and Detail for
-authorized Kitchens.
-Misebox uses the default `runtimeConfig.kitchen` scope of `owned`. A deployment
-with `scope: 'designated'` must set a valid Kitchen document `id` in its private
-runtime config. The server read boundaries restrict collection and detail to
-that document. The verified caller’s Misebox AppUser at
+by [Misebox](../../../projects/misebox/misebox-app/README.md).
+The [server guard](entities/Kitchen/server/read-scope.ts) accepts only
+`misebox-app` with `runtimeConfig.kitchen.scope` set to `owned` and an empty
+Kitchen ID. A previous tenant designation denies access.
+The verified caller’s Misebox AppUser at
 `apps/misebox-app/users/{uid}` must contain the exact `{ type: 'kitchen', id }`
 in `myWorkspaces` for Collection, Detail and updates. The server owns the
 array and rechecks the reference in write transactions.
@@ -118,6 +116,9 @@ Locked opportunities in the Collection create no records.
 See [publication](../../../docs/concepts/family-menu.md#publication-and-customer-access).
 
 ## Kitchen shift records
+
+Misebox retains the Shift components and endpoints. Its book and report routes
+currently show headings without acquiring entries.
 
 [Shift entries](entities/Kitchen/records/Shift/shared/shift.model.ts) live at
 `kitchens/{id}/shift-entries/{entryId}`. Seven operational books share

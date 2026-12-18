@@ -1,8 +1,6 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchen.ts
 import type { MaybeRefOrGetter } from 'vue'
-import type { Kitchen } from '../shared/kitchen.model'
-
-type KitchenChanges = Partial<Kitchen>
+import type { KitchenChanges } from '../shared/kitchen.model'
 
 export function useKitchen() {
   const { uid } = useAuth()

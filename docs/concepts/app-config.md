@@ -21,8 +21,8 @@ to check the App record’s deployment binding during admission. See
 
 ## Tenant and standalone Apps
 
-Tenant Apps may bind to a designated domain record. Apply the owning
-layer's exact scope and authority. See the
-[Bären native preview](../../projects/misebox/baeren-ringgenberg/native/README.md).
+Tenant bindings are deferred. The
+[Bären native preview](../../projects/misebox/baeren-ringgenberg/native/README.md)
+loads no Firebase configuration or Workspace layers.
 Hosting, Auth registration, and database release remain explicit App
 responsibilities.

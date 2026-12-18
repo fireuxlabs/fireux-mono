@@ -1,10 +1,8 @@
 <!-- projects/misebox/misebox-app/app/pages/workspace/equipment.vue -->
 <template>
-  <KitchenShiftBook book="equipment" v-if="scopeKey" :key="scopeKey" />
-  <KitchenWorkspaceRecovery v-else />
+  <UPageHeader title="Equipment" />
 </template>
 
 <script setup lang="ts">
 definePageMeta({ layout: 'workspace' })
-const { scopeKey } = useKitchenWorkspace()
 </script>

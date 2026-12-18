@@ -48,8 +48,8 @@
 <script setup lang="ts">
 import type { ItemCategory, KitchenItemFields } from '../shared/item.model'
 
-const { kitchenId, kitchenDetail: { data: kitchen }, error: kitchenError } = useKitchenWorkspace()
-const { data: items, error, create, refresh, scopeKey } = useKitchenItem(kitchenId).collection()
+const { items: kitchenItems, kitchenDetail: { data: kitchen }, error: kitchenError } = useKitchenWorkspace()
+const { data: items, error, create, refresh, scopeKey } = kitchenItems.collection()
 const catalogueView = useState('kitchenItemCatalogue', () => ({
   scope: scopeKey.value,
   search: '',

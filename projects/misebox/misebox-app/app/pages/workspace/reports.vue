@@ -1,10 +1,8 @@
 <!-- projects/misebox/misebox-app/app/pages/workspace/reports.vue -->
 <template>
-  <KitchenShiftSummary reports v-if="scopeKey" :key="scopeKey" />
-  <KitchenWorkspaceRecovery v-else />
+  <UPageHeader title="Reports" />
 </template>
 
 <script setup lang="ts">
 definePageMeta({ layout: 'workspace' })
-const { scopeKey } = useKitchenWorkspace()
 </script>

@@ -14,9 +14,9 @@ See the [architecture map](docs/concepts/fireux-mono.md),
 ## Core
 
 The native Core reset is active in Blank, Holzworm, Misebox, FireUX and the
-[Michel catalogue](projects/fireux/tenant/README.md). A separate
-[Bären Tenant preview](projects/misebox/baeren-ringgenberg/native/README.md)
-uses the native Kitchen and Workspace layers. Core provides
+[Michel catalogue](projects/fireux/tenant/README.md). Misebox and FireUX are
+the reference Workspaces. [Bären Native](projects/misebox/baeren-ringgenberg/native/README.md)
+is deferred. Core provides
 Firebase connectivity, App admission and protected AppUser operations. Start with the [FireUX Canon](docs/concepts/fireux.md) and the
 [current checkpoint](docs/roadmaps/fireux-priorities.md#current-checkpoint)
 for rebuild work. The package and App listings include historical consumers.

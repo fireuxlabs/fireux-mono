@@ -60,8 +60,9 @@ A relationship view can combine facts without becoming a persistence owner.
 
 ## Identity plus membership
 
-Firebase Auth owns identity and anonymous status. AppUser owns App-specific
-Workspace references. Membership does not substitute for a domain-specific access
+Firebase Auth owns identity and anonymous status. AppUser owns App participation.
+[Workspace](workspace.md#context-and-capabilities) owns the references stored
+on that membership. Membership does not substitute for a domain-specific access
 grant. Domain commands enforce resource authority independently of what the
 Workspace shows.
 

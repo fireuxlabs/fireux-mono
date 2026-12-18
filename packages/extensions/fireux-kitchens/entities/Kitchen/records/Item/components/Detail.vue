@@ -37,8 +37,8 @@
 import { formatPrice } from 'fireux-core/format-price'
 
 const props = defineProps<{ itemId?: string }>()
-const { kitchenId, kitchenDetail: { data: kitchen }, error: kitchenError } = useKitchenWorkspace()
-const { data: item, error, refresh, scopeKey, update } = useKitchenItem(kitchenId).detail(() => props.itemId)
+const { items, kitchenDetail: { data: kitchen }, error: kitchenError } = useKitchenWorkspace()
+const { data: item, error, refresh, scopeKey, update } = items.detail(() => props.itemId)
 const editing = ref(false)
 watch(scopeKey, () => { editing.value = false })
 </script>

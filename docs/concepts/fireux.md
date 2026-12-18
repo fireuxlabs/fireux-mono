@@ -20,8 +20,8 @@ Prove the replacement through the reference pipeline, then align affected
 consumers and retire superseded implementations in scope. Historical code
 and existing consumers provide evidence for alignment. Existing deployments
 are development previews.
-Downstream consumers may remain temporarily unaligned. Record their actual
-status for a later alignment slice. Preserve authorization and persisted data.
+Follow the [consumer alignment rule](../../AGENTS.md#rebuild-core-outward)
+to keep active Apps operational. Preserve authorization and persisted data.
 
 ## Organisation and identity
 
@@ -96,13 +96,10 @@ App ID and Firebase target. A deployment with an Ecosystem scope requires a
 matching record. An Ecosystem-free deployment can admit an active standalone
 App with absent membership.
 
-AppUser uses the verified caller and configured App. The same active App,
-role and deployment scope checks apply to membership acquisition and
-creation. The verified UID identifies the caller.
-
-AppUser describes its stored document in a server-owned model.
-Document paths establish identity. Operations own runtime validation and
-project API responses. Nitro infers response types.
+[AppUser](../../packages/core/fireux-core/README.md#auth-and-appuser)
+identifies participation by the admitted App and verified UID. The shared
+model derives both from the document path. Trusted operations validate and
+project their own fields. Nitro infers response types.
 
 Choose browser or Nitro access per operation. Direct browser reads require
 an authorized Rules boundary and approval for the full stored document.
@@ -181,11 +178,9 @@ during setup. Neither acquires the other.
 
 Name the owner contract after its domain and append `Collection` or `Detail`
 to the acquisition. Use `.data` for the acquired records. Compose directly
-when only one acquisition is needed, as Core does for the current membership.
-
-```ts
-const appUserDetail = useAppUser().detail()
-```
+when only one acquisition is needed. Workspace acquires references with
+`useWorkspace()`. Core provides explicit participation creation through
+`useAppUser().create()`.
 
 Project, Kitchen, Kitchen Item and Menu implement independent acquisitions:
 

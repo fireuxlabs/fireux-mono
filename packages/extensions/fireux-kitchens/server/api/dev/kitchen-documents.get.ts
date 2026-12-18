@@ -3,7 +3,6 @@ import { DocumentReference } from 'firebase-admin/firestore'
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
 import { readKitchenCollection } from '../../../entities/Kitchen/server/read'
 import { requireKitchenAccount } from '../../../entities/Kitchen/server/require-read'
-import { getDesignatedKitchenId } from '../../../entities/Kitchen/server/read-scope'
 
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
@@ -13,7 +12,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const { db, uid } = await requireKitchenAccount(event)
-  const snapshots = await readKitchenCollection(db, uid, getDesignatedKitchenId(event))
+  const snapshots = await readKitchenCollection(db, uid)
   const documents = snapshots.flatMap((snapshot) => {
     const data = snapshot.data()
     return data ? [{ documentId: snapshot.id, data }] : []

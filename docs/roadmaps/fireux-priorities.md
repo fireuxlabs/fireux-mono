@@ -1,7 +1,7 @@
 <!-- docs/roadmaps/fireux-priorities.md -->
 # FireUX priorities
 
-Updated: 2026-12-16
+Updated: 2026-12-18
 
 Role: current work and decisions
 
@@ -25,8 +25,9 @@ directory produces identical client diagnostics in clean and development
 checkouts. Project remains the simpler reference for independent acquisitions.
 Isolated browser checks in Misebox and FireUX Platform
 confirmed stable Sidebar and Overview hydration. Anonymous visitors appear
-as Guest and retain their acquired Workspace references. Both Apps reuse
-Core’s shared AppUser Detail acquisition.
+as Guest and retain their acquired Workspace references. Both Apps now use
+[`GET /api/workspace`](../../packages/extensions/fireux-workspace/server/api/workspace/index.get.ts)
+for references and explicit Core participation creation when needed.
 The [working sequence](#working-sequence) separates approved
 direction from runtime alignment. The earlier Workspace MVP remains the
 verified reference for Misebox and FireUX Platform.
@@ -68,11 +69,11 @@ reads the full collection. An isolated check returned 52 Items.
 ## Kitchen capability sequence
 
 Follow the [capability conventions](../concepts/workspace.md#capability-conventions).
-[Kitchen Identity & Brand](../../packages/extensions/fireux-kitchens/README.md#kitchen-identity)
-supports Name, Description and one-time Currency selection. Menu pricing and
-expense prompts lead there. Define the audience and effect of Kitchen
-Visibility before adding its editor. Keep Settings in place pending
-demonstrated configuration needs.
+Focus on Kitchen selection, Items, Menus and customer preview. Menu Studio
+retains one-time [currency setup](../../packages/extensions/fireux-kitchens/README.md#kitchen-identity).
+Keep [deferred destinations](../../projects/misebox/misebox-app/README.md#deferred-destinations)
+navigable without mounting their editors. Define the audience and effect of
+Kitchen visibility before adding its editor.
 
 Logo and cover image management are future enrichment. The historical
 editor read these images from Place. Decide whether Place or Kitchen should
@@ -176,14 +177,19 @@ acceptance before starting the next slice.
 
 ## AppUser reference validation
 
-Core requires exactly `type` and `id` per Workspace reference. Kitchen retains
-its independent access check. The Bären Native membership inspected during
-53D.1 lacks `myWorkspaces` and already fails the required array contract.
-Review that record separately before any data change.
+[Workspace](../../packages/extensions/fireux-workspace/server/read.ts) validates
+each reference's `type` and `id`. An absent field on an existing membership
+resolves to an empty list and grants no Kitchen access.
+
+## Deferred tenant consumers
+
+Establish the Misebox Kitchen and FireUX Project Workspaces before revisiting
+tenant access. The [Bären register](../../projects/misebox/baeren-ringgenberg/native/README.md)
+records the parked consumers, restoration checks and current CI scope.
 
 ## Outstanding Firebase configuration alignment
 
-Misebox, FireUX Platform, and Bären Native follow the
+Misebox and FireUX Platform follow the
 [Core configuration convention](../../packages/core/fireux-core/README.md#native-app-configuration).
 Blank, Holzworm, and the Michel catalogue use native Nuxt with inline
 server-only Firebase placeholders supplied by environment overrides. Move

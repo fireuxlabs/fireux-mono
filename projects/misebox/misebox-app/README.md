@@ -3,30 +3,36 @@
 
 Misebox composes native FireUX Core App admission, Auth and AppUser
 experiences. It adds `fireux-kitchens/layer` for [Kitchen](../../../packages/extensions/fireux-kitchens/README.md).
-The [Workspace entrance](app/pages/workspace/index.vue) at `/` and `/workspace`
-restores Firebase Auth or offers Google sign-in and an explicit guest session.
+The [homepage](app/pages/index.vue) and [Workspace page](app/pages/workspace/index.vue)
+both show the Kitchen, or offer Account sign-in and an explicit guest session.
 Guests can save their Kitchen from Account by linking Google to the same UID.
 Registration enables publication. If Google already belongs to another account,
 stay as guest or try another account. Confirming a switch can permanently lose
 access to guest work. It does not transfer the Kitchen.
-The entrance establishes missing AppUser membership. An empty list offers
-Create Kitchen. Direct capability entry never provisions and links back to
-the entrance when needed. The first Kitchen reference
+Create Kitchen establishes missing membership before requesting the first
+Kitchen. Direct capability entry never provisions and links back to
+the Workspace when needed. The first Kitchen reference
 supplies reactive scope through `useKitchenWorkspace()`. Personal account
-content lives at `/account`. The `/kitchens` directory lists authorised Kitchens. Its selected
-Detail reuses the Workspace acquisition when the IDs match. The old scoped
-Item and Menu pages direct operators to the Workspace.
+content lives at `/account`. The old scoped Item and Menu pages direct operators
+to the Workspace.
 
 ## Kitchen operations
 
-The Kitchen landing shows the saved name and description. Open
-[Identity & Brand](app/pages/workspace/identity.vue) from the sidebar to edit
-either field or set the Kitchen currency. Text saves on blur. Currency
-requires one-time confirmation.
-[Settings](app/pages/workspace/settings.vue)
-is a placeholder. [Overview](app/pages/workspace/overview.vue)
-lists the types and IDs in AppUser `myWorkspaces`. The logo opens
-`/workspace`. Settings is in the Sidebar. The Footer shows the Kitchen and account.
+The landing displays the saved Kitchen name and description. The Sidebar
+shows the Kitchen and account. [Overview](app/pages/workspace/overview.vue)
+lists Workspace references. Items and Menus retain their scoped Collection
+and Detail pages. Menu Studio supports one-time currency setup.
+
+### Deferred destinations
+
+The Kitchen directory, explicit Kitchen inspection, Identity & Brand, Settings,
+Team, Bookings, Prep & Production, Stock & Purchasing, Food Safety, Equipment,
+Finance and Reports render headings only. The original editors and Shift
+components remain available in the Kitchen package. Before restoring a page,
+verify its account and Kitchen isolation and its recovery path.
+
+### Preserved Shift behaviour
+
 Reports summarise an inclusive date range using the same [Kitchen records](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Shift/)
 as the dated, searchable books. Dates and times use the operator's local clock.
 

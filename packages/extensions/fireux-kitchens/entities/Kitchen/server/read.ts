@@ -33,20 +33,23 @@ export function projectKitchen(snapshot: DocumentSnapshot) {
   if (!kitchen || typeof kitchen.name !== 'string' || !kitchen.name.trim() ||
     typeof kitchen.description !== 'string') return null
 
+  const logo = typeof kitchen.logo_image === 'string' ? URL.parse(kitchen.logo_image) : null
+  const logoImage = logo?.protocol === 'https:' && logo.host === 'firebasestorage.googleapis.com'
+    && !logo.username && !logo.password ? logo.href : undefined
   return {
     id: snapshot.id,
     name: kitchen.name,
     description: kitchen.description,
+    ...(logoImage && { logo_image: logoImage }),
     ...(isCurrency(kitchen.currency) && { currency: kitchen.currency }),
     visible: kitchen.visible === true,
   }
 }
 
-export async function readKitchenCollection(db: Firestore, uid: string, designatedId: string | null) {
+export async function readKitchenCollection(db: Firestore, uid: string) {
   const ids = await readKitchenIds(db, uid)
-  const kitchenIds = designatedId === null ? ids : ids.filter(id => id === designatedId)
-  if (!kitchenIds.length) return []
+  if (!ids.length) return []
 
   const kitchens = db.collection('kitchens')
-  return db.getAll(...kitchenIds.map(id => kitchens.doc(id)))
+  return db.getAll(...ids.map(id => kitchens.doc(id)))
 }

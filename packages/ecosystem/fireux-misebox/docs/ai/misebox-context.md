@@ -1,6 +1,6 @@
 # Misebox GPT context
 
-Updated: 2026-12-09
+Updated: 2026-12-18
 Role: living context
 Scope: Misebox ecosystem and Apps
 
@@ -57,12 +57,10 @@ is the designated-Kitchen comparison when that scope matters.
   layout and the App supplies [WorkspaceLayout](../../../../../projects/misebox/misebox-app/app/components/WorkspaceLayout.vue).
   An existing reference goes straight to acquisition.
   [Kitchen Workspace](../../../../extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
-  supplies the reactive Kitchen ID directly to the Item and Menu pages,
-  which pass it to their Collection and Detail composables.
-- Follow the [Kitchen Identity & Brand scope](../../../../extensions/fireux-kitchens/README.md#kitchen-identity).
-  Keep the [App route](../../../../../projects/misebox/misebox-app/app/pages/workspace/identity.vue)
-  declarative. Kitchen owns the editor. Keep the landing read-only and
-  Settings separate.
+  offers Menu and Item operations. The layout keys content by UID and Kitchen ID.
+- Keep the [deferred routes](../../../../../projects/misebox/misebox-app/README.md#deferred-destinations)
+  free of capability acquisition. The Kitchen landing is read-only for existing
+  Kitchens. Menu Studio retains [currency setup](../../../../extensions/fireux-kitchens/README.md#kitchen-identity).
 - Develop Kitchen → Items → Menus. Kitchen Services and dependent Collection
   and Order routes are retired. Revisit Services after the Menu foundation.
 - KitchenItem exists independently of Menus, Recipes, and Services. Its native
@@ -75,7 +73,7 @@ is the designated-Kitchen comparison when that scope matters.
   for the offer, channel, and Order boundaries.
 - Kitchen owns the [shift books](../../../../extensions/fireux-kitchens/entities/Kitchen/records/Shift/).
   Reports derive from their entries. Team schedules confer no access.
-  The shared Overview reads only AppUser `myWorkspaces`. The Footer and editor
+  The shared Overview reads only AppUser `myWorkspaces`. The Footer and Menu Studio
   share the Kitchen acquired by `useKitchenWorkspace()` for the selected reference.
 - Keep selection scoped to the verified account. Preserve account and Kitchen
   isolation in acquisition, command completion, and navigation. Workspace

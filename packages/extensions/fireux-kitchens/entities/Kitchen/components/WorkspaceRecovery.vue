@@ -1,7 +1,7 @@
 <!-- packages/extensions/fireux-kitchens/entities/Kitchen/components/WorkspaceRecovery.vue -->
 <template>
   <ClientOnly>
-    <UProgress v-if="!ready || (uid && !membership && !error)" />
+    <UProgress v-if="!ready || (uid && !myWorkspaces && !error)" />
     <UAlert v-else-if="error && !missing" color="error" title="Could not load your Kitchen." />
     <UEmpty v-else title="Open your Kitchen first">
       <template #actions><UButton to="/workspace" label="Open Kitchen" /></template>
@@ -10,5 +10,5 @@
 </template>
 
 <script setup lang="ts">
-const { auth: { uid, ready }, appUserDetail: { data: membership, error, missing } } = useWorkspace()
+const { auth: { uid, ready }, myWorkspaces, error, missing } = useWorkspace()
 </script>

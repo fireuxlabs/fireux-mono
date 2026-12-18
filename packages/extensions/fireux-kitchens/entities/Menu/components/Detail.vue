@@ -26,8 +26,8 @@
 
 <script setup lang="ts">
 const props = defineProps<{ menuId?: string }>()
-const { kitchenId, error: kitchenError } = useKitchenWorkspace()
-const { data: menu, error, refresh, scopeKey, saving, update } = useKitchenMenu(kitchenId).detail(() => props.menuId)
+const { kitchenId, menus, error: kitchenError } = useKitchenWorkspace()
+const { data: menu, error, refresh, scopeKey, saving, update } = menus.detail(() => props.menuId)
 const { data: choices, error: catalogueError, refresh: refreshItems } = useKitchenItem(() =>
   menu.value && !menu.value.catalogue ? kitchenId.value : undefined,
 ).collection()

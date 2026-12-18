@@ -6,12 +6,13 @@ optional native layer is `fireux-workspace/layer`. Add it beside Core and the
 entity layer in the consuming App's Nuxt configuration.
 
 Pages declare the [shared layout](app/layouts/workspace.vue). Nuxt discovers
-each App's scriptless `WorkspaceLayout`. [useWorkspace](app/composables/useWorkspace.ts)
-supplies keyed membership and Auth. Only the [entrance](app/composables/useWorkspaceEntrance.ts)
-establishes missing membership and coordinates explicit first Entity creation.
+each App's `WorkspaceLayout`. [useWorkspace](app/composables/useWorkspace.ts)
+supplies Auth and reads [`GET /api/workspace`](server/api/workspace/index.get.ts)
+by App and UID. [Reference validation](server/read.ts) is shared with
+transactional Entity creation. Reads never create membership or Entities.
 
-Misebox and Platform include [Overview](app/components/Workspace/Overview.vue).
-Bären supplies its directory link and acquires its designated Kitchen explicitly.
+Misebox and Platform use the [shared Sidebar](app/components/Workspace/Sidebar.vue)
+with [Overview](app/components/Workspace/Overview.vue), domain navigation and a domain Footer.
 See [Workspace composition](../../../docs/concepts/workspace.md#context-and-capabilities).
 
 ## Historical runtime

@@ -1,11 +1,12 @@
 // packages/extensions/fireux-projects/entities/Project/composables/useProjectWorkspace.ts
 export function useProjectWorkspace() {
   const workspace = useWorkspace()
-  const { appUserDetail } = workspace
-  const projectId = computed(() =>
-    appUserDetail.data.value?.myWorkspaces.find(ref => ref.type === 'project')?.id,
-  )
   const project = useProject()
+
+  const projectId = computed(() =>
+    workspace.myWorkspaces.value?.find(ref => ref.type === 'project')?.id,
+  )
+
   const projectDetail = project.detail(projectId)
 
   return {
@@ -13,6 +14,8 @@ export function useProjectWorkspace() {
     projectId,
     projectDetail,
     provision: project.provision,
-    error: computed(() => appUserDetail.error.value ?? projectDetail.error.value),
+    error: computed(() => workspace.error.value ?? projectDetail.error.value),
+
+    // Project-specific capabilities
   }
 }

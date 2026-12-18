@@ -7,18 +7,19 @@ performed within it. The App composes both.**
 ## Context and capabilities
 
 [useWorkspace()](../../packages/extensions/fireux-workspace/app/composables/useWorkspace.ts)
-supplies Auth, keyed AppUser Detail and the explicit membership command.
-Each domain selects its first matching reference from AppUser and passes
+supplies Auth and acquires [Workspace references](../../packages/extensions/fireux-workspace/server/api/workspace/index.get.ts)
+through native `useFetch` keyed by App and UID. The server verifies the
+caller and App, then reads membership once. It returns only the identity
+and validated references. Each domain selects its first matching reference and passes
 that reactive ID to its own Detail operation. Consumers share keyed data.
 Each call still establishes local reactive effects.
 
 - [Overview](../../packages/extensions/fireux-workspace/app/components/Workspace/Overview.vue)
-  needs only membership. It displays the reference types and IDs.
+  displays the reference types and IDs without requesting Entity data.
 - Capability pages acquire their own data. Misebox keys editing surfaces by
   UID and Kitchen ID to discard drafts when the participant or Kitchen changes.
 - [Explicit Kitchen inspection](../../projects/misebox/misebox-app/app/pages/kitchens/%5Bid%5D/index.vue)
-  leaves the selected reference unchanged. Bären uses only the requested ID
-  within its server-configured designation.
+  and the Kitchen directory are deferred. Their pages display headings only.
 
 ## Capability conventions
 
@@ -64,10 +65,9 @@ and customer preview. Drafts survive section changes and reordering. A successfu
 save, cancellation, removal or change of scope discards the affected draft.
 Use native component models for controls shared with a Collection.
 
-For example, the [Misebox Identity & Brand page](../../projects/misebox/misebox-app/app/pages/workspace/identity.vue)
-renders [KitchenIdentity](../../packages/extensions/fireux-kitchens/entities/Kitchen/components/Identity.vue).
-`KitchenIdentityForm` saves text on blur and `KitchenCurrency` asks for explicit
-confirmation. Entity composables own acquisition and operations. Server
+In Misebox, Menu Studio composes
+[KitchenCurrency](../../packages/extensions/fireux-kitchens/entities/Kitchen/components/Currency.vue)
+for explicit confirmation when currency is missing. Entity composables own acquisition and operations. Server
 operations own persistence and authoritative validation.
 
 ## App experiences and page structure
@@ -78,8 +78,8 @@ before an Entity ID is available. FireUX opens its platform Landing, and
 Misebox opens Workspace. Each App composes its own entry experience.
 
 The App root renders `NuxtLayout` around `NuxtPage`. Each Workspace page
-declares `definePageMeta({ layout: 'workspace' })`. The index page owns
-the entrance. Misebox aliases only its index to `/`. FireUX keeps a public
+declares `definePageMeta({ layout: 'workspace' })`. Separate Misebox pages at
+`/` and `/workspace` render `KitchenWorkspaceIndex`. FireUX keeps a public
 landing at `/`. Explicit Entity URLs remain independently addressable.
 
 Use the shortest route that preserves the necessary context. Navigation
@@ -93,13 +93,16 @@ such as `/menus` are reserved for public-facing experiences.
 
 The [shared Workspace layout](../../packages/extensions/fireux-workspace/app/layouts/workspace.vue)
 renders the consuming App's `WorkspaceLayout` through Nuxt component discovery.
-Both layers are scriptless. The [Misebox](../../projects/misebox/misebox-app/app/components/WorkspaceLayout.vue)
+The [Misebox](../../projects/misebox/misebox-app/app/components/WorkspaceLayout.vue)
 and [Platform](../../projects/fireux/fireux-app/app/components/WorkspaceLayout.vue)
-components arrange a domain Sidebar, a scrolling panel with the page slot,
-and a domain Footer. Nuxt UI supplies the responsive Sidebar and Navbar.
-Navigation is independent of document acquisition. The Footer reads the
-selected name and account and links to Account. Bären supplies its own
-directory and Account links. Preserve the App's visual identity.
+components arrange a domain Sidebar and a scrolling panel with the page slot.
+Misebox sets its Workspace body class in its App layout.
+The [shared Sidebar](../../packages/extensions/fireux-workspace/app/components/Workspace/Sidebar.vue)
+provides the wordmark link, Overview and native Nuxt UI navigation.
+Each domain supplies its destinations and its Footer inside the Sidebar.
+Navigation is independent of document acquisition. The Footer links the
+selected Entity name to `/workspace` and composes Core's
+[UserMenu](../../packages/core/fireux-core/app/components/User/Menu.client.vue).
 
 ### Working experiences
 
@@ -126,8 +129,8 @@ for the shared header, main content and footer. FireUX Workspace owns the native
 [Workspace layout](../../packages/extensions/fireux-workspace/app/layouts/workspace.vue)
 for management pages. Each App owns the arrangement of its regions.
 
-Tenant operator experiences use Workspace. A Tenant's branded public chrome
-belongs in its own `landing` layout. Standalone and Ecosystem Apps use Default
+Tenant Workspace composition is [deferred](../../projects/misebox/baeren-ringgenberg/native/README.md).
+Standalone and Ecosystem Apps use Default
 for standard public pages and may provide specialist layouts when needed.
 FireUX Docs owns the shared native [`docs` layout](../../packages/extensions/fireux-docs/app/layouts/docs.vue).
 
@@ -140,12 +143,15 @@ its exact `{ type, id }` reference atomically. Preserve existing references
 and unrelated membership fields. References provide discovery. The Entity
 determines whether a reference also grants access.
 
-The [entrance](../../packages/extensions/fireux-workspace/app/composables/useWorkspaceEntrance.ts)
-establishes membership only when the read reports `APP_MEMBERSHIP_NOT_FOUND`.
-An authenticated AppUser may keep an empty list. Only an explicit operator
-action requests the first Entity. The transaction checks emptiness again,
+The [Kitchen](../../packages/extensions/fireux-kitchens/entities/Kitchen/components/WorkspaceIndex.vue)
+and [Project](../../packages/extensions/fireux-projects/entities/Project/components/WorkspaceIndex.vue)
+landing components offer explicit first creation. On that action, they call
+`useAppUser().create()` only for `APP_MEMBERSHIP_NOT_FOUND`. For an existing
+membership, absent and empty `myWorkspaces` both resolve to an empty list.
+[Malformed references](../../packages/extensions/fireux-workspace/server/read.ts)
+fail with HTTP 409 and block creation. The transaction checks emptiness again,
 creates an independently identified document and updates the membership.
-On success the entrance refreshes AppUser. Account changes and disposal
+On success the component refreshes the Workspace. Account changes and disposal
 cancel pending client work. Direct capability reads never provision.
 Additional Project creation remains a separate operation.
 
@@ -158,12 +164,12 @@ Entities await owner-level alignment.
 
 [`useKitchenWorkspace()`](../../packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
 shares one [`useKitchen().detail(kitchenId)`](../../packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchen.ts)
-projection with the footer and editor. Nitro returns the authorised
-Kitchen projection. Kitchen supplies Identity & Brand, Team, Settings and its other capability
-links. Items and Menus are parallel Kitchen branches. Their Collection and
+projection with the Footer and active capabilities. The Sidebar retains
+[deferred destinations](../../projects/misebox/misebox-app/README.md#deferred-destinations).
+Items and Menus are parallel Kitchen branches. Their Collection and
 Detail operations consume the selected Kitchen ID directly.
 
-Direct capability entry offers the entrance when selection is unavailable.
+Item and Menu pages link to the Workspace when selection is unavailable.
 
 ### FireUX Platform
 

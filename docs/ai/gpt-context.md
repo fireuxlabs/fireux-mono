@@ -1,6 +1,6 @@
 # FireUX task guidance
 
-Updated: 2026-12-15
+Updated: 2026-12-18
 Role: living context
 Scope: repository-wide
 
@@ -51,9 +51,9 @@ Use the [Entity operation vocabulary](../concepts/entities.md#entity-and-workspa
 and the [pre-release operating agreement](../../AGENTS.md) when aligning a consumer.
 The owning source defines current behavior. Historical handovers supply evidence.
 Verify the current responsibility and its immediate correctness and access
-boundaries in the authorised reference experience. Record temporarily
-unaligned consumers as outstanding work and report their verification and
-release status separately.
+boundaries in the authorised reference experience. Follow the
+[consumer alignment rule](../../AGENTS.md#rebuild-core-outward) for running
+App checks and tracking any temporarily unavailable functionality.
 
 - Use the [native commands](../../tools/ide/README.md) for App verification.
   Follow the [authority and Git rules](../../AGENTS.md#authority-and-git)

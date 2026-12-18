@@ -1,17 +1,21 @@
 // packages/core/fireux-core/entities/AppUser/server/create.ts
 import type { H3Event } from 'h3'
-import type { AppUser } from './app-user.model'
-import { readAppUser, requireAppUserScope } from './read'
+import { requireFirebaseUser, useFirestoreServer } from '../../../server/utils/firebase'
+import { requireActiveApp } from '../../App/server/read'
+import type { AppUser } from '../shared/app-user.model'
+import { readAppUser } from './read'
 
-export async function createAppUser(event: H3Event) {
-  const scope = await requireAppUserScope(event)
-  const { app, membership } = scope
-  return app.firestore.runTransaction(async (transaction) => {
-    const existing = await readAppUser(scope, transaction)
-    if (existing) return existing
+export async function createAppUser(
+  event: H3Event,
+): Promise<AppUser> {
+  const { uid } = await requireFirebaseUser(event)
+  const db = useFirestoreServer(event)
 
-    const appUser: AppUser = { myWorkspaces: [] }
-    transaction.create(membership, appUser)
-    return { appId: app.id, uid: membership.id, ...appUser }
+  return db.runTransaction(async (transaction) => {
+    const app = await requireActiveApp(event, transaction)
+    const existing = await readAppUser(app, uid, transaction)
+    if (!existing) transaction.create(app.collection('users').doc(uid), {})
+
+    return { appId: app.id, uid }
   })
 }

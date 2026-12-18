@@ -19,7 +19,7 @@
     <UButton v-if="missing" to="/workspace" label="Open Workspace" />
     <UAlert v-else-if="membershipError" color="error" title="Could not load your membership." />
     <ProjectCreate
-      v-if="membership"
+      v-if="myWorkspaces"
       :key="user.uid"
       :create-project="create"
       @created="navigateTo(projectTo($event))"
@@ -33,8 +33,7 @@
 
 <script setup lang="ts">
 defineProps<{ projectTo: (id: string) => string }>()
-const { user, ready } = useAuth()
-const { data: membership, error: membershipError, missing } = useAppUser().detail()
+const { auth: { user, ready }, myWorkspaces, error: membershipError, missing } = useWorkspace()
 const projectCollection = useProject().collection()
 const { data, error, create, creating } = projectCollection
 const projects = computed(() =>

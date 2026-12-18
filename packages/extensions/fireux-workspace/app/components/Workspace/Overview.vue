@@ -9,10 +9,10 @@
         <template #actions><UButton to="/workspace" label="Open Workspace" /></template>
       </UEmpty>
       <UAlert v-else-if="error" color="error" title="Could not load your Workspaces." />
-      <UEmpty v-else-if="!membership?.myWorkspaces.length" title="No Workspaces yet" />
+      <UEmpty v-else-if="!myWorkspaces?.length" title="No Workspaces yet" />
       <UPageList v-else divide>
         <UPageCard
-          v-for="reference in membership.myWorkspaces"
+          v-for="reference in myWorkspaces"
           :key="`${reference.type}:${reference.id}`"
           :title="reference.type"
           :description="reference.id"
@@ -24,9 +24,8 @@
 </template>
 
 <script setup lang="ts">
-const { auth: { ready, uid }, appUserDetail } = useWorkspace()
-const { data: membership, error, missing } = appUserDetail
+const { auth: { ready, uid }, myWorkspaces, error, missing } = useWorkspace()
 const mounted = ref(false)
 onMounted(() => { mounted.value = true })
-const loading = computed(() => !mounted.value || !ready.value || (!!uid.value && !membership.value && !error.value))
+const loading = computed(() => !mounted.value || !ready.value || (!!uid.value && !myWorkspaces.value && !error.value))
 </script>

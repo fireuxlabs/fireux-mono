@@ -1,8 +1,7 @@
 <!-- docs/ai/firestore-mutations-context.md -->
 # Firestore mutation GPT context
 
-Updated: 2026-12-06
-Ref: f1f569535
+Updated: 2026-12-18
 Role: living context
 Scope: Firestore writes, Storage effects, data migrations, and Rules releases
 
@@ -59,12 +58,13 @@ a client-write target. Canonical Project is in `fireux/projects`.
 The owning App or ecosystem determines the named database for its domain.
 Separate bindings retain their own lifecycle and Rules authority.
 
-Firebase Auth owns session identity. The
+Firebase Auth establishes identity. For an admitted App, a trusted document
+at `apps/{appId}/users/{uid}` establishes participation. The
 [AppUser transaction](../../packages/core/fireux-core/entities/AppUser/server/create.ts)
-uses the verified UID and configured App to establish membership with an
-empty `myWorkspaces` array. Workspace references support acquisition.
-Membership and resource access require their own authority. Existing profile and consent
-records are retained.
+checks App admission and membership before creating `{}` on explicit request.
+Preserve all existing fields, including profile, consent and extension data.
+Workspace owns `myWorkspaces`. Enforce resource access separately.
+See [Core Auth and AppUser](../../packages/core/fireux-core/README.md#auth-and-appuser).
 
 App's `ecosystem_id` owns its Ecosystem relationship. Reuse trusted App and
 Project creation when relationships must be established together. A
@@ -73,7 +73,7 @@ inside an ordinary record update.
 
 For the Kitchen Workspace MVP, the verified user’s Misebox AppUser
 `myWorkspaces` entry of type `kitchen` and exact document ID grants read and edit
-access. Trusted creation writes the Kitchen and its reference atomically.
+access. Create the Kitchen and its reference atomically.
 Nitro rechecks the current reference in write transactions. Authored Rules
 check the same relationship for direct Kitchen reads and deny client AppUser
 writes. Stored assignments, grant indexes and timestamps confer no Kitchen

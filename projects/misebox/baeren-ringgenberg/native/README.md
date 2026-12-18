@@ -1,29 +1,24 @@
-# Bären native Tenant preview
+# Bären Native deferred consumer register
 
-This local preview composes Core, Kitchen and Workspace using the same native
-layers as [Misebox](../../misebox-app/README.md). The parent App still owns its
-historical public site, menu and venue routes. This preview has its own Nuxt
-root and does not participate in the parent site's release commands.
+Tenant work is deferred until the Misebox Kitchen and FireUX Project Workspaces
+are established and Daniel approves resuming it. [Nuxt](nuxt.config.ts) serves
+the [unavailable page](preview/pages/index.vue) at `/`, `/kitchens` and
+`/workspace`. No Firebase binding or business API is mounted. Run
+`pnpm --filter baeren-ringgenberg-native dev` on `127.0.0.1:3027`.
+CI still prepares, typechecks and builds this preview. Those checks cover
+the placeholder only. The historical parent site has a separate release path.
 
-Run `pnpm --filter baeren-ringgenberg-native dev` at the repository root.
-The preview listens on `127.0.0.1:3027`. Its
-[`firebase.config.ts`](firebase.config.ts) declares the hosted Misebox
-registration and private database. Use the
-[Core hosted read policy](../../../../packages/core/fireux-core/README.md#native-app-configuration)
-for authorized inspection.
-The landing page shows the Bären App and shared account
-experience. The Kitchen directory opens the shared Workspace for the
-explicit Kitchen. The [page](app/pages/kitchens/%5Bid%5D.vue) reads the explicit ID without provisioning. The configured designation still applies to Kitchen reads.
+| Preserved consumer | Previous responsibility | Required before restoration |
+| --- | --- | --- |
+| [Firebase config](firebase.config.ts) and native layers | Bind App `baeren-ringgenberg` to Misebox | Verify the Firebase target, App admission and approved staff access |
+| [Home](app/pages/index.vue) | Google sign-in and Kitchen directory entry | Verify account restoration, switching and denial without membership |
+| [Directory](app/pages/kitchens/index.vue) | List authorised Kitchens without creation | Prove the result cannot exceed the approved venue and membership scope |
+| [Detail](app/pages/kitchens/%5Bid%5D.vue) | Acquire an explicit Kitchen without provisioning | Reject other IDs and unauthorised requests on the server, including direct API calls |
+| [Workspace layout](app/components/WorkspaceLayout.vue) | Directory navigation and Account link | Verify navigation, reload and account isolation with the restored pages |
 
-The trusted App ID is `baeren-ringgenberg`. The designated Kitchen is
-`ChIJE-GP3-Kjj0cRzAv0WviwcsY`, recorded in the
-[historical Kitchen audit](../../../../docs/audits/2026-11-23-kitchen-data-dump.md).
-The native reader also requires the exact Kitchen reference in the verified
-user’s Misebox AppUser membership.
-The designation grants no access by itself, and Kitchen creation is unavailable.
-A live cutover requires independently verified Firebase bindings, an approved
-way to represent existing staff access in the native experience, and parity for the historical customer routes.
-The historical root's Nuxt prepare currently fails because the App builder
-imports the retired `fireux-core/config/app/firebase` export. The retained
-public Menu and venue routes also need migration before the roots can merge. The historical record uses App-bound
-management. Confirm the existing access grant before using the preview with hosted data.
+The [former wiring](https://github.com/fireuxlabs/fireux-mono/blob/40f272441e5abed35c7652bd7762c402113166d2/projects/misebox/baeren-ringgenberg/native/nuxt.config.ts)
+restricted reads to Kitchen `ChIJE-GP3-Kjj0cRzAv0WviwcsY` and required the
+verified user's matching Misebox AppUser reference. The active Kitchen layer
+rejects designated scope. Restoring the old config alone cannot enable access.
+Reverify the full consumer in CI before reopening it. Public Menu and venue
+parity and the historical builder's retired Core import remain separate work.
