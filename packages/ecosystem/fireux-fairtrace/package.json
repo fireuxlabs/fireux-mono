@@ -1,0 +1,16 @@
+{
+  "name": "fireux-fairtrace",
+  "version": "0.1.0",
+  "description": "Local Firebase binding for FairTrace",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./config/*": "./src/config/*",
+    "./package.json": "./package.json"
+  },
+  "files": ["src/config"],
+  "engines": {
+    "node": ">=22.23 <23",
+    "pnpm": "11.9.0"
+  }
+}

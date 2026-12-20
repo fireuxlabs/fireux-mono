@@ -1,3 +1,8 @@
+<!-- projects/granite/granite-app/app/app.vue -->
 <template>
-  <FireuxApp />
+  <UApp>
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
+  </UApp>
 </template>

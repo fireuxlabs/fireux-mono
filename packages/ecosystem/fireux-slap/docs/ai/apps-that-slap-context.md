@@ -161,7 +161,6 @@ changes; keep candidate lists and migration plans out of living context.
 
 - Run the `fireux-slap` package build or type check after contract changes.
 - Inspect affected module/layer registration and run relevant source-owned tests.
-- Run `git diff --check` before handoff; the former guard suite is removed.
 - If an App changes ecosystem, separately verify its manifest, Nuxt config,
   Firebase/database authority, dependencies, brand assets, and affected routes.
   Check that its deployment command still has an implementation before use;
@@ -171,8 +170,4 @@ changes; keep candidate lists and migration plans out of living context.
   Presentation consumption alone requires none of those ownership changes.
 
 ## Living-context maintenance
-
-Keep this file source-directed and free of chat history, temporary task state,
-candidate inventories, visual drafts, and speculative migrations. Update the
-repo-wide context only when a rule also becomes repo-wide; point to current
-source and available tests instead of copying implementation details here.
+Refresh this context when family admission, binding or presentation contracts change.

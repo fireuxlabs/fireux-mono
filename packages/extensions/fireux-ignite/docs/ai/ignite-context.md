@@ -13,7 +13,8 @@ Inherit [AGENTS.md](../../../../../AGENTS.md) and [global context](../../../../.
 
 The package owns the brief/assembly/evidence contracts, structural reconciliation and reusable working method. It exports compiled JavaScript for execution and authored TypeScript contracts for typing and Nuxt development; it has no Nuxt registration hooks because it owns no automatically registered runtime surfaces. Apps own reference cases, concrete industry decisions, credentials, intake, transport, persistence and deployment. Existing domain packages retain models, authority and commands. Research uses the existing FireUX AI method rather than duplicating it.
 
-The FireUX App consumer is `projects/fireux/fireux-app/app/pages/workspace/project/ignition-reconciliation.vue`; its reference case is `app/ignition/misebox-reference.ts`. Existing Ignition requests remain App-owned Conversation intake and delivery tracking. They do not establish a generated product.
+Historical App requests and reconciliation examples are evidence of intent.
+Verify current consumers before claiming an operational integration.
 
 A product service is a configured business outcome composed from capabilities and exposed through surfaces. Service-layer execution coordinates the supported operations. Neither owns every domain record it consumes; an ordering channel is not automatically a complete product service.
 
@@ -31,23 +32,10 @@ may retain their intake policies while converging on these shared mechanics.
 Creation delivers an agreed working starting App. Post-creation development
 extends that App through its existing owners. A repair repeatedly needed after
 creation belongs back with the shared creation step or foundation that owns it.
-The FireUX App owns a bounded Ecosystem/main-App source recipe, consumed by its
-website and operator CLI through the same preparation function. It prepares a
-global main App with Core FireuxApp, a Free/Pro/Business plan presentation, and
-blank provider environment values. Core initialization creates the canonical
-Ecosystem record for this main-App shape through its guarded identity mutation;
-it does not provision Firebase or Stripe resources or reconcile paid
-subscriptions. This supported foundation is not a claim of general industry
-generation or a completed paid-billing journey. See its [intake
-context](../../../../../projects/fireux/fireux-app/docs/ai/ignition-intake-context.md).
-The recipe also prepares a development-task handoff named from the generated
-App's manifest identity and source path. Accepted FireUX App requests and the
-Codex operator enter the same App-owned Conversation delivery queue. The App's
-admin-guarded command owns approval, canonical project build identity, worker
-claims and its immutable task link. Automated local Codex task creation is retired.
-Reconcile uncertain delivery outcomes before retrying. The website never connects to a personal
-Codex daemon. Prepared source/task handoff, operational product readiness and
-visibility in a particular desktop project remain distinct evidence.
+Earlier App recipes, delivery queues and generated examples confer no authority
+to provision infrastructure, issue credentials, reconcile subscriptions or
+launch tasks. Preserve approval and identity checks and reconcile uncertain
+delivery outcomes before retrying. Never connect a website to a personal Codex daemon.
 Prove each supported path through its actual commands and preview before
 claiming it is shared. The [priority list](../../../../../docs/roadmaps/fireux-priorities.md)
 records which outcomes are selected and which still need a decision.
@@ -60,14 +48,12 @@ The working hypothesis is that industry SaaS products share a strong architectur
 
 Classify a real delta as configuration of a supported mechanism, composition of existing owners, or behaviour the current library cannot fully provide. Record source availability separately as existing source, partial reuse candidate or implementation needed. A different domain name is not evidence for a new framework. Conversely, a shared name must not hide a different invariant, authority boundary or lifecycle. Preserve justified exceptions such as FireUX’s Workspace-first arrival and incomplete adoption such as an absent branded tenant App.
 
-The App-owned first comparison is Misebox versus the proposed dog-grooming ecosystem. Granite, BuenoHost and FireUX Project are additional source-reviewed cases. These are the first four maintained Workspace reference Apps, not an exhaustive implementation audit of all repository Apps. Grooming has no implemented App. BuenoHost’s single-Property night allocation informs resource scheduling, but it does not prove simultaneous groomer/tub reservation. Source paths and declared comparisons are separate from independent generated-sibling acceptance.
-
 ## Building decisions and research integration
 
 The ordered working loop is owned by [ignition-method.ts](../../src/runtime/utils/ignition-method.ts); this context explains its boundaries rather than maintaining a second lifecycle. Start with business outcomes and operator roles, investigate demand, then map owned Entities, Workspaces, capabilities, Tools, product services and surfaces. Refine capabilities recursively when the evidence requires it. Do not start with a compulsory page list, storage schema or a copy of the reference app.
 
-**Delivery order follows demonstrated prerequisites.** Start with an
-independently usable Entity Core and Workspace. Identify which slices are
+**Delivery order follows demonstrated prerequisites.** Start with Core and adopt
+Workspace where the operator manages an Entity. Identify which slices are
 buildable from actual dependencies, then let the operator choose among them.
 Navigation and folder order describe how someone finds a capability. The
 [dependency-ordered Ignite proposal](../../../../../docs/handoffs/2026-11-20-entity-core-dependency-ordered-ignite.md)
@@ -81,16 +67,11 @@ Select capabilities using evidence breadth, operational frequency and consequenc
 
 Sandbox comparisons may evaluate page grouping, meaningful index configuration, substantial child pages and plan affordances against a hypothetical industry. Keep these expectations separate from source readiness, stored schemas and shipped Tools. Applying the method does not require creating the hypothetical App or authorizing its deployment. Shared responsibility does not require identical group counts or domain fields.
 
-A FireUX App assembled through Ignition uses the actual framework: `defineFireuxApp` or `defineFireuxEcosystem` for a Main App, its owning native runtime layers, and Core `FireuxApp`, with Workspace pages selecting native `layout: 'workspace'`. Prototype scope limits delivered domain journeys; it does not replace FireUX with standalone Nuxt. A brief, assembly type or unused package dependency alone is not runtime integration. Verify registered owners and the running shell before describing the result as built on FireUX. The baseline includes visible shared platform attribution and legal/account entrances, Core SEO metadata with coherent canonical/robots/sitemap policy, and the Core manifest populated from App identity and assets. A branded layout composes these owners; it does not silently omit them. A noindex preview can still prove the complete technical SEO contract. See Core `layouts/shared/PlatformFooter.vue`, `composables/fireux/seo/useSeo.ts`, and `server/manifest.webmanifest.get.ts` beneath `src/runtime`.
-
-Use the native Apps index routes and the optional
-[Workspace layout](../../../../../docs/concepts/workspace.md#app-experiences-and-page-structure)
-as composition references. Public collections use native page structure and
-shared feedback. Workspace supplies the persistent operational frame. The
-domain owns its reads and commands. These references establish source
-structure, not independent generated-App acceptance.
-
-Build and reconcile bounded journeys. The method’s build and verify steps apply the global mandatory composition checks: named responsibilities, readable parent composition, explicit state/lifecycle ownership, reused controls and commands, and no duplicate reads or authority. Composition is required from the first implementation; shorter files alone do not prove it. Record where a reusable mechanism was sufficient, where a domain decision was needed, and which service revealed a missing capability. Put the correction with its lowest owning package. A reference implementation is evidence for a decision, not a universal industry blueprint. Publication and release remain explicit App-owned work with their own accepted authority and checks.
+Check the [App registration](../../../../../docs/concepts/app-config.md) and
+running experience before claiming integration. Use the
+[Workspace family](../../../../../docs/concepts/entities.md#workspace-entity-family)
+for relevant comparisons. A reference implementation does not prescribe a
+product or builder. Publication and release require separate authority.
 
 The [FireUX App intake context](../../../../../projects/fireux/fireux-app/docs/ai/ignition-intake-context.md) owns concrete requests and delivery tracking. Request acceptance does not itself create an App, an assembly or a proved product.
 
@@ -103,9 +84,7 @@ The [FireUX App intake context](../../../../../projects/fireux/fireux-app/docs/a
 - `src/runtime/utils/review-search-plan.ts`: declared origin, page/journey and indexing-policy review.
 - `src/runtime/utils/ignition-method.ts`: reusable evidence-led build/reconciliation loop.
 - Its `development-task` step requires the owning task after local creation,
-  with source, scope, consumers and acceptance in the handoff. The App recipe
-  and local operator adapter provide the implementation; this method does not
-  open desktop connections itself.
+  with source, scope, consumers and acceptance in the handoff. The method does not open desktop connections.
 - `src/runtime/utils/reconcile-ignition.ts`: declared coverage and dependency validation.
 - [App intake context](../../../../../projects/fireux/fireux-app/docs/ai/ignition-intake-context.md): concrete FireUX App request and delivery owner.
 
@@ -122,7 +101,7 @@ proof, and must not be bypassed to manufacture it.
 
 Read the source, the consuming App case and its referenced owners before changing a case. Recheck paths and observations after migrations. Supply an independent assembly proposal before reporting proposal gaps. Classify semantic differences through review as missing knowledge, missing building blocks, incorrect composition or justified domain choices; the structural comparator does not make those judgments automatically.
 
-Run the package typecheck, and the consuming App check when contracts change. For the FireUX source recipe, also materialize a disposable generated App and typecheck it; this catches missing native layers or workspace dependencies. External consumer proofs install versioned artifacts in an independent directory without monorepo aliases or workspace links. Local tarball acceptance is distinct from public publication, authenticated domain behaviour and release. Keep source-reviewed, checks-passed and journey-proved evidence separate. General industry generation, paid subscription reconciliation, independent sibling acceptance and release remain separate unfinished responsibilities; no live AI calls or deployment are needed to check this foundation.
+Run the package typecheck, and the consuming App check when contracts change. Verify generated Apps separately when generation is in scope. External consumer proofs install versioned artifacts in an independent directory without monorepo aliases or workspace links. Local tarball acceptance is distinct from public publication, authenticated domain behaviour and release. Keep source-reviewed, checks-passed and journey-proved evidence separate. General industry generation, paid subscription reconciliation, independent sibling acceptance and release remain separate unfinished responsibilities; no live AI calls or deployment are needed to check this foundation.
 
 ## Infrastructure knowledge at creation
 
@@ -135,10 +114,7 @@ edition from the resource rather than guessing from a name, SDK or reference App
 Consult recorded facts before asking an operator for technical metadata; refresh
 them when a binding changes. Missing access remains an explicit verification gap.
 
-The FireUX App's existing source recipe generates Ecosystem
-`docs/infrastructure.md` with unverified values and includes its exact path in
-the shared website/CLI development handoff. Its provider setup instructions
-require metadata discovery and readback after authorized database creation.
+Verify metadata by readback after authorised database creation.
 Source preparation does not inspect or provision Firebase automatically. Provider
 authority and credentials remain with their existing owners; these notes contain
 no secrets and establish no new runtime configuration or metadata registry.
@@ -147,15 +123,12 @@ no secrets and establish no new runtime configuration or metadata registry.
 
 The brief/build/verify steps in `src/runtime/utils/ignition-method.ts` require
 preparing one operator-reviewed App context string and carrying it through the
-existing owning command. Configured Apps declare `context` in their App bundle config;
-Core routes it through server-only `runtimeConfig.fireux.initialAppContext` and
-uses it only for first creation. FireUX ecosystem Project App creation accepts
-`context` with the form input. Reinitialization preserves subsequent operator edits.
+owning command. Preserve subsequent operator edits on reinitialisation.
 This package guides preparation and verification; it does not own persistence,
 run an automatic model call or create a separate context registry. Context is
 background, distinct from public description, instructions and approved settings.
 Verify Core admission and Project relationship authority in the consuming App.
 
 ## Living maintenance
-
-Update this context with stable scope, ownership or verification changes in the same patch. Keep concrete reference learnings with their App; promote only proved reusable method or implementation into this package. Replace disproved assumptions rather than preserving a reference app’s incidental structure as universal architecture.
+Refresh stable scope, ownership and checks here. Keep examples with the App
+until a reusable method has been demonstrated.

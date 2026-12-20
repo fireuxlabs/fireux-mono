@@ -20,10 +20,10 @@ export function useKitchenItem(kitchenIdSource: MaybeRefOrGetter<string | undefi
       dedupe: 'defer',
     })
 
-    async function create(fields: KitchenItemFields, signal: AbortSignal) {
+    async function create(fields: KitchenItemFields, signal: AbortSignal, menuId?: string) {
       if (!enabled.value) throw new Error('Kitchen Item creation is unavailable.')
       const scope = scopeKey.value
-      const item = await $firebaseFetch(path.value, { method: 'POST', body: fields, signal })
+      const item = await $firebaseFetch(path.value, { method: 'POST', body: { ...fields, menuId }, signal })
       if (!signal.aborted && scope === scopeKey.value) return item
     }
 
@@ -54,8 +54,7 @@ export function useKitchenItem(kitchenIdSource: MaybeRefOrGetter<string | undefi
       const scope = scopeKey.value
       const item = await $firebaseFetch(itemPath.value, { method: 'PATCH', body: changes, signal })
       if (signal.aborted || scope !== scopeKey.value || !current.value) return
-      if (item.category !== current.value.category) await refresh()
-      else data.value = { ...current.value, ...item }
+      data.value = { ...current.value, ...item }
     }
 
     return { data: current, status, error, refresh, scopeKey, update }

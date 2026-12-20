@@ -10,9 +10,9 @@ Explicit creation at `/projects` opens the new Detail without switching
 the selected Workspace.
 FireUX is platform-first. The public Landing and individual Project details
 use Core's Default layout. Personal account content lives at `/account`.
-The [Workspace page](app/pages/workspace/index.vue) offers first Project
-creation and establishes missing membership on that action. The
-[App layout component](app/components/WorkspaceLayout.vue) arranges Project
+The [Workspace page](app/pages/workspace/index.vue) restores the first Project or
+automatically creates it and establishes missing participation. The
+[App layout component](app/components/Workspace/Layout.vue) arranges Project
 navigation, the page and a Footer with Account access. The first matching
 reference supplies Project Detail to the page and Footer.
 [Core AppUser](../../../packages/core/fireux-core/entities/AppUser/shared/app-user.model.ts)

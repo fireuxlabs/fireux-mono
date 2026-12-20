@@ -1,7 +1,7 @@
 {
   "name": "fireux-properties",
   "version": "0.1.0",
-  "description": "Property and portfolio domain extension for FireUX apps",
+  "description": "Native Property Workspace for BuenoHost",
   "private": true,
   "main": "./src/module.ts",
   "types": "./src/module.ts",
@@ -9,21 +9,22 @@
     ".": "./src/module.ts",
     "./package.json": "./package.json",
     "./layer": "./nuxt.config.ts",
+    "./legacy-layer": "./legacy/nuxt.config.ts",
     "./entities/*": {
-      "types": "./entities/*.ts",
-      "default": "./entities/*.ts"
+      "types": "./legacy/entities/*.ts",
+      "default": "./legacy/entities/*.ts"
     }
   },
   "typesVersions": {
     "*": {
       "entities/*": [
-        "entities/*.ts"
+        "legacy/entities/*.ts"
       ]
     }
   },
   "files": [
     "nuxt.config.ts",
-    "app",
+    "legacy",
     "entities",
     "server",
     "src/**/*"

@@ -16,10 +16,10 @@
         />
       </li>
     </ul>
-    <UButton v-if="missing" to="/workspace" label="Open Workspace" />
+    <UButton v-if="current?.participating === false" to="/workspace" label="Open Workspace" />
     <UAlert v-else-if="membershipError" color="error" title="Could not load your membership." />
     <ProjectCreate
-      v-if="myWorkspaces"
+      v-if="current?.participating"
       :key="user.uid"
       :create-project="create"
       @created="navigateTo(projectTo($event))"
@@ -33,7 +33,8 @@
 
 <script setup lang="ts">
 defineProps<{ projectTo: (id: string) => string }>()
-const { auth: { user, ready }, myWorkspaces, error: membershipError, missing } = useWorkspace()
+const { user, ready } = useAuth()
+const { current, error: membershipError } = useWorkspace()
 const projectCollection = useProject().collection()
 const { data, error, create, creating } = projectCollection
 const projects = computed(() =>

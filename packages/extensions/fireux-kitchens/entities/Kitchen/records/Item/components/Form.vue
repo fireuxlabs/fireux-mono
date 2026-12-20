@@ -19,9 +19,6 @@
         </UButton>
       </div>
     </fieldset>
-    <p v-if="fields.category && fields.category !== initial.category">
-      Saving updates matching default Menus immediately, including published Menus.
-    </p>
     <UAlert v-if="error" color="error" :title="error" />
     <div class="workspace-actions">
       <UButton type="submit" size="xl" color="neutral" :label="label" :loading="saving" :disabled="!canSave" />
@@ -72,8 +69,11 @@ async function save() {
       toast.add({ title: 'Changes saved', duration: 1800 })
       emit('close')
     }
-  } catch {
-    if (!controller.signal.aborted) error.value = 'Could not save the Item.'
+  } catch (cause) {
+    const response = cause as { statusCode?: number; statusMessage?: string }
+    if (!controller.signal.aborted) {
+      error.value = response.statusCode === 409 && response.statusMessage || 'Could not save the Item.'
+    }
   } finally {
     request = undefined
     saving.value = false

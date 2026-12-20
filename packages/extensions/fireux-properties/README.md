@@ -1,9 +1,30 @@
 # FireUX Properties
 
-Properties owns property identity and the registered management capability.
+The [native layer](nuxt.config.ts) owns [Property](entities/Property/) for
+[BuenoHost](../../../projects/buenohost/buenohost-app/nuxt.config.ts).
+The [model](entities/Property/server/property.model.ts) holds a name and
+description. Firestore supplies the ID.
 
-[Property](entities/Property/) and [Portfolio](entities/Portfolio/) each own
-their components, composables, server operations and shared contracts. Pages and API handlers live under `app/pages/` and `server/api/`.
-The [layer config](nuxt.config.ts) registers both Entities.
+[Core](../../core/fireux-core/README.md) owns authentication, App admission
+and AppUser participation. [Workspace](../fireux-workspace/README.md) owns
+reference validation and [selection](../fireux-workspace/app/composables/useWorkspace.ts).
+[Property acquisition](entities/Property/composables/useProperty.ts) supplies
+Collection and Detail. [usePropertyWorkspace](entities/Property/composables/usePropertyWorkspace.ts)
+binds Detail to the selected reference. The [handlers](server/api/property/)
+use the verified BuenoHost AppUser’s exact `property` reference for private
+reads in `properties`. On entry, [POST /api/property](server/api/property/index.post.ts)
+creates the first Property, its reference and missing participation together. Reads leave records alone.
 
-Start at the [Nitro API entry points](server/api/) and check the consuming App for enabled behavior.
+After building BuenoHost, run the [isolated test](../../../tests/property.test.js)
+from the repository root with the Auth and Firestore emulators.
+
+```sh
+firebase emulators:exec --config firebase.test.json --only auth,firestore --project demo-fireux-buenohost 'node --test tests/property.test.js'
+```
+
+## Historical consumers
+
+The [historical layer](legacy/nuxt.config.ts) and historical Entity exports
+remain isolated for deferred consumers. The global App does not load them.
+Existing relationships require separate review. Native Portfolio belongs to
+`fireux-portfolios`. See the [Workspace family](../../../docs/concepts/entities.md#workspace-entity-family).

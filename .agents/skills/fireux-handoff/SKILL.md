@@ -32,10 +32,10 @@ cannot be established safely.
    task ownership make that choice explicit and safe.
 5. Stabilize only the current bounded slice. Do not expand the product task
    merely to make the handoff look complete.
-6. Run `pnpm guard`. Fix only failures owned by this task; otherwise report the
-   blocker.
+6. Follow [verification by scope](../../../AGENTS.md#verify-and-report).
+   Fix only in-scope failures and report other blockers.
 7. Save and push through `pnpm gitsave "<accurate checkpoint message>"`.
-   Never bypass its upstream, hook, guard, scope, or worktree-stability gates.
+   Never bypass its upstream, hook, scope, or worktree-stability gates.
 8. Verify that the worktree is clean, the branch tracks `origin`, and local
    `HEAD` equals the pushed remote branch.
 9. Return a continuation capsule containing:

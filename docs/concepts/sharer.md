@@ -12,8 +12,7 @@ product boundary.
 ## Links
 
 - Parent: `fireux-mono.md`
-- Family registry: `spine.md`
-- Scoped context: `../ai/sharer-context.md`
+- [Scoped context](../../packages/ecosystem/fireux-sharer/docs/ai/sharer-context.md)
 - Runtime package: `runtime-package.md`
 - App configuration: `app-config.md`
 - Tool provider: `tool-provider.md`
@@ -87,7 +86,6 @@ rendering. Neither side copies the other's data authority.
 
 ## Verification and maintenance
 
-Build/type-check the ecosystem package, run ecosystem and project guards,
-smoke both root routes, then run `pnpm guard`. Update this map when Share
+Build or type-check changed package contracts and smoke-test affected root routes. Update this map when Share
 Profile authority, the free/premium boundary, or QR dependency direction
 changes. Keep profile content and temporary launch state out of this map.

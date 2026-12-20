@@ -50,16 +50,18 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
     const response = await fetch('http://127.0.0.1:28193/api/' + path, {
       method, headers, body: JSON.stringify(body), redirect: 'error',
     })
-    assert.equal(response.status, status, method + ' ' + path + ' returned ' + response.status)
-    if (path === 'workspace' || path === 'app-user') {
+    const allowed = Array.isArray(status) ? status : [status]
+    assert.ok(allowed.includes(response.status), `${method} ${path} returned ${response.status}`)
+    if (response.status === 204) return
+    if (path === 'workspace') {
       // Nitro replaces Cache-Control on 404 error responses.
       assert.equal(response.headers.get('cache-control'), status === 404 ? 'no-cache' : 'private, no-store')
     }
     return response.json()
   }
 
-  const provision = () => api('kitchen/workspace/provision', 'POST')
-  await api('app-user', 'POST', undefined, 401)
+  const createKitchen = () => api('kitchen', 'POST', undefined, [201, 204])
+  await api('kitchen', 'POST', undefined, 401)
   await api('workspace', 'GET', undefined, 401)
   const google = sub => GoogleAuthProvider.credential(JSON.stringify({
     sub, email: sub + '@example.test', email_verified: true,
@@ -69,12 +71,38 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   const guestUser = (await signInAnonymously(auth)).user
   const guest = guestUser.uid
   const guestToken = await guestUser.getIdToken()
-  await api('kitchen/workspace/provision', 'POST', undefined, 403)
-  await api('app-user', 'POST')
-  await provision()
+  await api('kitchen', 'POST', { name: 'Denied' }, 400)
+  assert.equal((await api('workspace')).participating, false)
+  await api('kitchen', 'POST', undefined, 201)
   const guestKitchen = (await api('workspace')).myWorkspaces[0].id
   assert.notEqual(guestKitchen, guest)
-  await api('kitchen/' + guestKitchen + '/menus/food', 'PATCH', { action: 'publish' }, 403)
+  const guestMenus = 'kitchen/' + guestKitchen + '/menus'
+  const defaults = () => api(guestMenus, 'POST')
+  assert.deepEqual(await api(guestMenus), [])
+  const attempts = await Promise.all([defaults(), defaults()])
+  assert.deepEqual(attempts.map(result => result.created).sort(), [false, true])
+  const cards = await api(guestMenus)
+  assert.equal(cards.length, 3)
+  const colours = {
+    Food: { background: '#962f21', foreground: '#ffebc8', accent: '#ffd891' },
+    Drinks: { background: '#163d4a', foreground: '#bde0d9', accent: '#abe2dc' },
+    Merchandise: { background: '#f7f1e6', foreground: '#171717', accent: '#20554e' },
+  }
+  assert.deepEqual(cards.map(card => card.name).sort(), Object.keys(colours).sort())
+  for (const { id, name } of cards) {
+    assert.match(id, /^[a-zA-Z0-9]{20}$/)
+    const stored = await db.doc('kitchens/' + guestKitchen + '/menus/' + id).get()
+    assert.deepEqual(stored.data(), {
+      name, description: '', items: [], published: false,
+      theme: { colours: colours[name], fonts: { heading: 'Sans', body: 'Sans' } },
+    })
+  }
+  const guestMenu = guestMenus + '/' + cards.find(card => card.name === 'Food').id
+  await api(guestMenu, 'PATCH', { action: 'edit', name: 'Lunch' })
+  assert.deepEqual(await defaults(), { created: false })
+  assert.equal((await api(guestMenu)).name, 'Lunch')
+  assert.equal((await api(guestMenus)).length, 3)
+  await api(guestMenu, 'PATCH', { action: 'publish' }, 403)
   await linkWithCredential(guestUser, existing)
   await signOut(auth)
   await api('workspace', 'GET', undefined, 401)
@@ -83,44 +111,70 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   const uid = user.uid
   assert.notEqual(uid, guest)
   const membership = db.doc('apps/misebox-app/users/' + uid)
-  const missing = await api('workspace', 'GET', undefined, 404)
-  assert.equal(missing.data.code, 'APP_MEMBERSHIP_NOT_FOUND')
-  assert.equal((await membership.get()).exists, false)
-  const member = await api('app-user', 'POST')
-  assert.deepEqual((await membership.get()).data(), {})
-  assert.deepEqual(member, { appId: 'misebox-app', uid })
+  const member = { appId: 'misebox-app', uid, participating: true }
   const empty = { ...member, myWorkspaces: [] }
+  assert.deepEqual(await api('workspace'), { ...empty, participating: false })
+  assert.equal((await membership.get()).exists, false)
+  await membership.create({})
   assert.deepEqual(await api('workspace'), empty)
   for (const malformed of [null, {}, [{ type: 'kitchen', id: 'bad/id' }], [{ type: 'kitchen', id: 'k', extra: 1 }]]) {
     await membership.update({ myWorkspaces: malformed })
     await api('workspace', 'GET', undefined, 409)
-    await api('kitchen/workspace/provision', 'POST', undefined, 409)
+    await api('kitchen', 'POST', undefined, 409)
     assert.deepEqual((await membership.get()).get('myWorkspaces'), malformed)
   }
   await membership.update({ myWorkspaces: [], internal: 'private' })
   assert.deepEqual(await api('workspace'), empty)
   await api('kitchen/' + guestKitchen, 'GET', undefined, 404)
+  await api(guestMenus, 'POST', undefined, 404)
   await api('kitchen/' + guestKitchen + '/items', 'POST', { name: 'Other', category: 'food' }, 404)
 
-  const results = await Promise.all([provision(), provision()])
-  assert.deepEqual(results.map(r => r.created).sort(), [false, true])
+  const results = await Promise.all([createKitchen(), createKitchen()])
+  assert.equal(results.filter(Boolean).length, 1)
   const kitchenId = (await api('workspace')).myWorkspaces[0].id
   assert.notEqual(kitchenId, uid)
   const kitchen = 'kitchen/' + kitchenId
-  const menu = kitchen + '/menus/food'
-  const publicMenu = 'public-menu/' + kitchenId + '/food'
   const refs = [{ type: 'kitchen', id: kitchenId }]
   assert.deepEqual((await api('workspace')).myWorkspaces, refs)
-  const defaults = await api(kitchen + '/menus')
-  assert.deepEqual(defaults.map(m => m.id), ['food', 'drinks', 'merchandise'])
-  assert.ok(defaults.every(m => m.itemCount === 0 && m.published === false && !('description' in m)))
+  const kitchenRef = db.doc('kitchens/' + kitchenId)
+  await membership.update({ myWorkspaces: [{ type: 'project', id: kitchenId }] })
+  assert.deepEqual(await api('kitchen'), [])
+  await api(kitchen, 'GET', undefined, 404)
+  await api(kitchen, 'PATCH', { name: 'Denied' }, 404)
+  await membership.update({ myWorkspaces: refs })
+  const app = db.doc('apps/misebox-app')
+  await app.update({ status: 'inactive' })
+  await api('kitchen', 'GET', undefined, 404)
+  await api(kitchen, 'GET', undefined, 404)
+  await api(kitchen, 'PATCH', { name: 'Denied' }, 404)
+  await api(kitchen + '/items', 'POST', { name: 'Denied', category: 'food' }, 404)
+  assert.equal((await kitchenRef.get()).get('name'), 'My Kitchen')
+  assert.equal((await kitchenRef.collection('items').get()).empty, true)
+  await app.update({ status: 'active' })
+  const menus = kitchenRef.collection('menus')
+  const preference = { hello: 'menus', translation: false }
+  assert.deepEqual((await kitchenRef.get()).data(), { name: 'My Kitchen', description: '' })
+  await membership.update({ myWorkspaces: [...refs, { type: 'kitchen', id: 'invalid/path' }] })
+  await api(kitchen, 'GET', undefined, 409)
+  await api(kitchen + '/items', 'POST', { name: 'Invalid scope', category: 'food' }, 409)
+  await membership.update({ myWorkspaces: [...refs, ...refs] })
+  const safeKitchen = await api(kitchen)
+  await kitchenRef.update({ internal: 'private', 'identity.internal': 'private', 'menus.internal': 'private' })
+  assert.deepEqual(await api(kitchen), safeKitchen)
+  assert.deepEqual(await api('kitchen'), [safeKitchen])
+  await membership.update({ myWorkspaces: refs })
+  assert.equal((await menus.get()).empty, true)
+  assert.deepEqual((await api(kitchen)).menus, preference)
+  await kitchenRef.update({ 'menus.translation': true })
+  assert.equal((await api(kitchen)).menus.translation, true)
+  await kitchenRef.update({ 'menus.translation': 'true' })
+  assert.deepEqual((await api(kitchen)).menus, preference)
+  await kitchenRef.update({ menus: preference })
   await membership.update({ myWorkspaces: [...refs, { type: 'project', id: 'existing' }] })
-  assert.equal((await provision()).created, false)
-  assert.deepEqual(await api('app-user', 'POST'), member)
+  assert.equal(await createKitchen(), undefined)
   assert.deepEqual(await api('workspace'), { ...member, myWorkspaces: [...refs, { type: 'project', id: 'existing' }] })
   assert.equal((await membership.get()).get('internal'), 'private')
 
-  await api(menu, 'PATCH', { action: 'publish' }, 403)
   await api(kitchen + '/items', 'POST', { name: 'Invalid', category: 'food', price: 3 }, 400)
   await api(kitchen + '/items', 'POST', { name: 'Missing category' }, 400)
   const [item, second] = await Promise.all([
@@ -129,57 +183,124 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   ])
   assert.notEqual(item.id, second.id)
   assert.equal('image' in item, false)
-  const automatic = id => ({ id: 'item:' + id, item_id: id })
-  assert.deepEqual((await api(kitchen + '/menus/merchandise')).items, [automatic(second.id)])
   const itemPath = kitchen + '/items/' + item.id
-  const soupId = automatic(item.id).id
+  assert.deepEqual(await api(kitchen + '/menus'), [])
+  assert.deepEqual((await api(itemPath)).appearsOn, [])
+
+  const specials = await menus.add({ name: 'Specials', status: 'published' })
+  assert.deepEqual(await api(kitchen + '/menus'), [])
+  assert.deepEqual(await api(kitchen + '/menus', 'POST'), { created: false })
+  assert.equal((await menus.get()).size, 1)
+  await specials.delete()
+
+  const incomplete = await kitchenRef.collection('items').add({ name: 'Incomplete', internal: 'private' })
+  const incompletePath = kitchen + '/items/' + incomplete.id
+  assert.equal((await api(kitchen + '/items')).some(row => row.id === incomplete.id), false)
+  await api(incompletePath, 'GET', undefined, 404)
+  await api(incompletePath, 'PATCH', { name: 'Still incomplete' }, 409)
+  assert.equal((await incomplete.get()).get('name'), 'Incomplete')
+  await incomplete.delete()
+
+  // A card needs array lengths, while Detail and publication require valid contents.
+  const malformed = await menus.add({
+    name: 'Card', description: '', status: 'published', visible: true, internal: 'private',
+    items: [{ id: 'row', item_id: item.id, price: -1 }], sections: [{ id: 'broken' }],
+  })
+  assert.deepEqual(await api(kitchen + '/menus'), [{
+    id: malformed.id, name: 'Card', description: '', published: false, itemCount: 1, sectionCount: 1,
+  }])
+  await api(kitchen + '/menus/' + malformed.id, 'GET', undefined, 404)
+  assert.deepEqual((await api(itemPath)).appearsOn, [])
+  await malformed.delete()
+
+  // Existing Menus are independent documents. Catalogue creation leaves them alone.
+  const stored = await menus.add({ name: 'Food', description: '', items: [], published: false })
+  const foodId = stored.id
+  const { id: drinksId } = await menus.add({ name: 'Drinks', description: '', items: [], published: false })
+  const menu = kitchen + '/menus/' + foodId
+  const drinks = kitchen + '/menus/' + drinksId
+  const publicMenu = 'public-menu/' + kitchenId + '/' + foodId
+  assert.deepEqual((await api(menu)).items, [])
+  await api(menu, 'PATCH', { action: 'add', itemId: item.id })
+  const [assigned] = (await stored.get()).get('items')
+  assert.equal(assigned.item_id, item.id)
+  const soupId = assigned.id
+  assert.ok(soupId)
+  await api(menu, 'PATCH', { action: 'publish' }, 403)
+  await api(menu, 'PATCH', { action: 'edit', name: 'Lunch' })
+  assert.equal((await api(menu)).name, 'Lunch')
+  const added = await api(menu, 'PATCH', { action: 'add', itemId: second.id })
+  const repeated = await api(menu, 'PATCH', { action: 'add', itemId: second.id })
+  assert.deepEqual(repeated.items, added.items)
+  assert.deepEqual(added.items.map(row => row.item_id), [item.id, second.id])
+  await api(menu, 'PATCH', { action: 'remove', menuItemId: added.items[1].id })
+  assert.deepEqual((await api(menu)).items, [assigned])
+  await api(menu, 'PATCH', { action: 'edit', name: 'Food' })
+
+  // Creating in Menu Detail targets only the open Menu, regardless of category.
+  const fromMenu = await api(kitchen + '/items', 'POST', { name: 'Tea', category: 'drink', menuId: foodId }, 201)
+  assert.equal((await db.doc('kitchens/' + kitchenId + '/items/' + fromMenu.id).get()).get('menuId'), undefined)
+  const tea = (await api(menu)).items[1]
+  assert.equal(tea.item_id, fromMenu.id)
+  assert.deepEqual((await api(drinks)).items, [])
+  await api(menu, 'PATCH', { action: 'remove', menuItemId: tea.id })
+  assert.deepEqual((await api(kitchen + '/items/' + fromMenu.id)).appearsOn, [])
+  const catalogue = await api(kitchen + '/items')
+  for (const [menuId, status] of [['../invalid', 400], ['missing', 404], [null, 400]]) {
+    await api(kitchen + '/items', 'POST', { name: 'Invalid', category: 'food', menuId }, status)
+  }
+  assert.deepEqual(await api(kitchen + '/items'), catalogue)
+
   const price = { action: 'price', menuItemId: soupId, price: 12.5 }
   await api(menu, 'PATCH', price, 409)
   await api(kitchen, 'PATCH', { currency: 'CHF' })
   await api(menu, 'PATCH', price)
   await api(menu, 'PATCH', { ...price, price: -1 }, 400)
-  await api(menu, 'PATCH', { action: 'remove', menuItemId: soupId }, 409)
   await api(itemPath, 'PATCH', { description: 'Seasonal' })
-  const soup = { ...automatic(item.id), price: 12.5 }
+  const soup = { ...assigned, price: 12.5 }
   assert.deepEqual((await api(menu)).items, [soup])
-  assert.deepEqual((await api(kitchen + '/menus/drinks')).items, [])
+  assert.deepEqual((await api(drinks)).items, [])
 
   const editMenu = body => api(menu, 'PATCH', body)
-  const configure = (menuItemId, fields, ...sectionIds) => ({ action: 'editOffering', menuItemId, fields, sectionIds })
+  const configure = (menuItemId, fields, ...sectionIds) => ({ action: 'editMenuItem', menuItemId, fields, sectionIds })
   const { sections: [starter] } = await editMenu({ action: 'createSection', name: 'Starters' })
   const { sections: [, main] } = await editMenu({ action: 'createSection', name: 'Main' })
-  const gallery = await api(kitchen + '/menus')
-  assert.equal(gallery.find(entry => entry.id === 'food').sectionCount, 2)
-  assert.equal(gallery.find(entry => entry.id === 'drinks').sectionCount, 0)
-  assert.deepEqual(gallery.find(entry => entry.id === 'drinks').categories, [])
-  assert.deepEqual(gallery.find(entry => entry.id === 'food').categories, ['food'])
+  assert.deepEqual((await api(kitchen + '/menus')).find(card => card.id === foodId), {
+    id: foodId, name: 'Food', description: '', published: false, itemCount: 1, sectionCount: 2,
+  })
+  assert.deepEqual((await api(menu)).sections, [starter, main])
   const reordered = await editMenu({ action: 'moveSection', sectionId: main.id, direction: 'up' })
   assert.deepEqual(reordered.sections, [main, starter])
   await editMenu({ action: 'renameSection', sectionId: starter.id, name: 'Small plates' })
   assert.equal((await api(menu)).sections[1].name, 'Small plates')
   const assignSoup = configure(soupId, { price: 12.5 }, starter.id)
   await editMenu(assignSoup)
-  const bread = await api(kitchen + '/items', 'POST', { name: 'Bread', category: 'food' }, 201)
-  const breadRow = automatic(bread.id)
+  const bread = await api(kitchen + '/items', 'POST', { name: 'Bread', category: 'food', menuId: foodId }, 201)
+  const breadRow = (await api(menu)).items.find(row => row.item_id === bread.id)
   await editMenu(configure(breadRow.id, {}, starter.id))
   await editMenu({ action: 'move', menuItemId: breadRow.id, sectionId: starter.id, direction: 'up' })
-  const stored = db.doc('kitchens/' + kitchenId + '/menus/food')
-  const rows = (await stored.get()).get('items')
+  const { items: rows, sections: savedSections } = (await stored.get()).data()
   assert.deepEqual(rows, [soup, breadRow])
-  assert.deepEqual((await stored.get()).get('sections')[1].menuItemIds, [breadRow.id, soupId])
-  // A category change hides the offering without discarding its configuration.
-  await stored.update({ items: [{ ...rows[0], note: 'private' }, rows[1]] })
+  assert.deepEqual(savedSections[1].menuItemIds, [breadRow.id, soupId])
+  // Editing the catalogue never moves or hides an existing MenuItem.
+  await stored.update({
+    internal: 'private',
+    sections: savedSections.map(section => ({ ...section, note: 'private' })),
+    items: [{ ...rows[0], note: 'private' }, rows[1]],
+  })
+  assert.equal(JSON.stringify(await api(menu)).includes('private'), false)
   await api(itemPath, 'PATCH', { category: 'drink' })
   const revised = await api(itemPath, 'PATCH', { description: 'Fresh' })
   assert.equal(revised.category, 'drink')
   assert.equal(revised.description, 'Fresh')
   await api(itemPath, 'PATCH', { description: 'Seasonal' })
-  assert.deepEqual((await api(menu)).items, [breadRow])
-  assert.deepEqual((await api(itemPath)).appearsOn, [{ id: 'drinks', name: 'Drinks', menuItemId: soupId }])
+  assert.deepEqual((await api(menu)).items, [soup, breadRow])
+  assert.deepEqual((await api(drinks)).items, [])
+  assert.deepEqual((await api(itemPath)).appearsOn, [{ id: foodId, name: 'Food', menuItemId: soupId, price: 12.5 }])
   await editMenu({ action: 'removeSection', sectionId: starter.id })
   assert.deepEqual((await stored.get()).get('items'), [{ ...soup, note: 'private' }, breadRow])
-  await api(menu, 'PATCH', assignSoup, 404)
-  await api(menu, 'PATCH', price, 404)
+  await api(menu, 'PATCH', assignSoup, 409)
+  await editMenu(price)
   await api(itemPath, 'PATCH', { category: 'food' })
   await api(menu, 'PATCH', assignSoup, 409)
   await editMenu(configure(soupId, { price: 12.5 }, main.id))
@@ -200,9 +321,9 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   assert.equal(auth.currentUser.uid, uid)
   assert.equal(auth.currentUser.isAnonymous, false)
   await user.getIdToken(true)
-  assert.equal((await provision()).created, false)
+  assert.equal(await createKitchen(), undefined)
   assert.deepEqual(await Promise.all([api('workspace'), api(kitchen), api(menu), api(itemPath)]), before)
-  await api(kitchen + '/menus/drinks', 'PATCH', { action: 'publish' }, 409)
+  await api(drinks, 'PATCH', { action: 'publish' }, 409)
 
   await membership.update({ myWorkspaces: [] })
   await api(itemPath, 'PATCH', { name: 'Denied' }, 404)
@@ -219,6 +340,11 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
     assert.match(response.headers.get('cache-control'), status === 200 ? /no-store/ : /no-cache|no-store/)
     return response.json()
   }
+  await stored.update({ status: 'published', visible: true, public_menu_enabled: true })
+  assert.equal((await api(menu)).published, false)
+  await anonymousGet(404)
+  await stored.update({ published: 'true' })
+  assert.equal((await api(menu)).published, false)
   await anonymousGet(404)
   await api(menu, 'PATCH', { action: 'publish' })
   const published = await anonymousGet(200)
@@ -230,7 +356,7 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   assert.deepEqual(Object.keys(published).sort(), ['currency', 'description', 'items', 'kitchen', 'name'])
 
   const document = 'http://' + FIRESTORE_EMULATOR_HOST + '/v1/projects/' + projectId +
-    '/databases/' + databaseId + '/documents/kitchens/' + kitchenId + '/menus/food'
+    '/databases/' + databaseId + '/documents/kitchens/' + kitchenId + '/menus/' + foodId
   const headers = { Authorization: 'Bearer ' + token }
   assert.equal((await fetch(document, { headers })).status, 200)
   assert.equal((await fetch(document)).status, 403)
@@ -239,10 +365,10 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   // A published Menu serves the saved price, including zero, on the next read.
   await editMenu({ ...price, price: 0 })
   assert.equal((await anonymousGet(200)).items[0].price, 0)
-  assert.deepEqual((await api(itemPath)).appearsOn, [{ id: 'food', name: 'Food', menuItemId: soupId, price: 0 }])
+  assert.deepEqual((await api(itemPath)).appearsOn, [{ id: foodId, name: 'Food', menuItemId: soupId, price: 0 }])
   await editMenu({ ...price, price: null })
   assert.equal('price' in (await anonymousGet(200)).items[0], false)
-  assert.deepEqual((await api(itemPath)).appearsOn, [{ id: 'food', name: 'Food', menuItemId: soupId }])
+  assert.deepEqual((await api(itemPath)).appearsOn, [{ id: foodId, name: 'Food', menuItemId: soupId }])
   await editMenu(price)
   await api(menu, 'PATCH', { action: 'withdraw' })
   await anonymousGet(404)
@@ -250,8 +376,14 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   // Custom Menus retain mixed membership and use the same appearance and publication operations.
   const custom = kitchen + '/menus/lunch'
   const lunch = db.doc('kitchens/' + kitchenId + '/menus/lunch')
-  const theme = { accent: '#cfa85a', background: '#171717', foreground: '#f7f1e6', headingFont: 'Georgia', bodyFont: 'Sans' }
-  await lunch.create({ name: 'Lunch', description: '', items: [] })
+  const theme = {
+    colours: { accent: '#cfa85a', background: '#171717', foreground: '#f7f1e6' },
+    fonts: { heading: 'Georgia', body: 'Sans' },
+  }
+  await lunch.create({ name: 'Lunch', description: '', items: [], public_menu_enabled: true })
+  assert.equal((await api(custom)).published, true)
+  await api(custom, 'PATCH', { action: 'withdraw' })
+  assert.equal((await api(custom)).published, false)
   await api(custom, 'PATCH', { action: 'add', itemId: second.id })
   const { items: [mug, lunchSoup] } = await api(custom, 'PATCH', { action: 'add', itemId: item.id })
   assert.equal(lunchSoup.item_id, item.id)
@@ -261,18 +393,21 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   await api(custom, 'PATCH', { ...price, menuItemId: lunchSoup.id })
   assert.deepEqual((await api(custom)).items, items)
   const summary = async () => (await api(kitchen + '/menus')).find(row => row.id === 'lunch')
-  await api(custom, 'PATCH', { action: 'edit', theme: { ...theme, headingFont: 'Unknown' } }, 400)
-  await api(custom, 'PATCH', { action: 'edit', theme: { ...theme, foreground: theme.background } }, 400)
-  assert.deepEqual((await summary()).categories, ['food', 'merchandise'])
-  await api(custom, 'PATCH', { action: 'edit', theme: { ...theme, accent: '#171717' } }, 400)
-  await api(custom, 'PATCH', { action: 'edit', theme: { ...theme, accent: '#abe2dc' } })
-  assert.equal((await summary()).theme.accent, '#abe2dc')
+  await api(custom, 'PATCH', { action: 'edit', theme: { ...theme, fonts: { ...theme.fonts, heading: 'Unknown' } } }, 400)
+  await api(custom, 'PATCH', { action: 'edit', theme: { ...theme, colours: { ...theme.colours, foreground: theme.colours.background } } }, 400)
+  const lunchCard = { id: 'lunch', name: 'Lunch', description: '', published: false, itemCount: 2, sectionCount: 0 }
+  assert.deepEqual(await summary(), lunchCard)
+  await api(custom, 'PATCH', { action: 'edit', theme: { ...theme, colours: { ...theme.colours, accent: '#171717' } } }, 400)
+  await api(custom, 'PATCH', { action: 'edit', theme: { ...theme, colours: { ...theme.colours, accent: '#abe2dc' } } })
+  assert.equal((await summary()).theme.colours.accent, '#abe2dc')
   await api(custom, 'PATCH', { action: 'edit', theme })
   assert.deepEqual((await summary()).theme, theme)
   assert.deepEqual((await api(custom)).theme, theme)
   assert.equal((await api(menu)).theme, undefined)
-  assert.deepEqual(await api(custom, 'PATCH', { action: 'publish' }), { id: 'lunch', public_menu_enabled: true })
-  assert.equal((await summary()).published, true)
+  assert.deepEqual(await api(custom, 'PATCH', { action: 'publish' }), { id: 'lunch', published: true })
+  assert.deepEqual(await summary(), { ...lunchCard, theme, published: true })
+  assert.equal((await api(custom)).published, true)
+  assert.equal((await lunch.get()).get('published'), true)
   const url = 'http://127.0.0.1:28193/api/public-menu/' + kitchenId + '/lunch'
   const publicLunch = await (await fetch(url)).json()
   assert.deepEqual(publicLunch.theme, theme)
@@ -287,29 +422,34 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   await lunch.update({ items })
   await api(custom, 'PATCH', { action: 'withdraw' })
   assert.equal((await fetch(url)).status, 404)
-  assert.equal((await summary()).published, false)
-  assert.deepEqual((await lunch.get()).data(), { name: 'Lunch', description: '', items, theme, public_menu_enabled: false })
+  assert.equal((await api(custom)).published, false)
+  assert.deepEqual((await lunch.get()).data(), { name: 'Lunch', description: '', items, theme, published: false, public_menu_enabled: true })
   await api(custom, 'PATCH', { action: 'remove', menuItemId: lunchSoup.id })
   assert.deepEqual((await api(custom)).items, [mug])
   assert.deepEqual((await api(menu)).items, placements)
-  assert.deepEqual((await summary()).categories, ['merchandise'])
-  const { background, foreground, headingFont, bodyFont } = theme
-  const historical = { background, foreground, headingFont, bodyFont }
+  const { background, foreground } = theme.colours
+  const historical = { background, foreground, headingFont: theme.fonts.heading, bodyFont: theme.fonts.body }
+  await api(menu, 'PATCH', { action: 'edit', theme: historical }, 400)
   await stored.update({ name: 'Comida Casera', theme: historical })
   assert.deepEqual((await api(menu)).theme, theme)
   assert.deepEqual((await stored.get()).get('theme'), historical)
+  const changed = { ...theme, fonts: { heading: 'Palatino', body: 'Sans' } }
+  await api(menu, 'PATCH', { action: 'edit', theme: changed })
+  assert.deepEqual((await api(menu)).theme, changed)
+  assert.deepEqual((await stored.get()).get('theme'), { ...historical, ...changed })
   await api(custom, 'PATCH', { action: 'edit', name: 'Food' })
   const renamed = await api(custom, 'PATCH', { action: 'edit', description: 'Lunch specials' })
   assert.equal(renamed.name, 'Food')
   assert.equal(renamed.description, 'Lunch specials')
   const restored = await api(custom, 'PATCH', { action: 'add', itemId: item.id })
-  assert.deepEqual((await api(itemPath)).appearsOn, [
-    { id: 'food', name: 'Comida Casera', price: 12.5, menuItemId: soupId },
+  assert.deepEqual(new Set((await api(itemPath)).appearsOn), new Set([
+    { id: foodId, name: 'Comida Casera', price: 12.5, menuItemId: soupId },
     { id: 'lunch', name: 'Food', menuItemId: restored.items[1].id },
-  ])
+  ]))
   const drink = await api(kitchen + '/items', 'POST', { name: 'Water', category: 'drink' }, 201)
+  assert.deepEqual((await api(drinks)).items, [])
   await api(custom, 'PATCH', { action: 'add', itemId: drink.id })
-  assert.deepEqual((await summary()).categories, ['food', 'drink', 'merchandise'])
+  assert.deepEqual((await api(custom)).items.map(row => row.item_id), [second.id, item.id, drink.id])
   // Historical Items stay visible and editable before classification.
   const legacy = db.doc('kitchens/' + kitchenId + '/items/legacy')
   const legacyPath = kitchen + '/items/legacy'
@@ -324,11 +464,12 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   await api(legacyPath, 'PATCH', { category: 'other' }, 400)
   await api(legacyPath, 'PATCH', { category: 'drink' })
   const classified = { ...salad, description: 'Fresh', category: 'drink', image }
-  assert.deepEqual((await api(kitchen + '/menus/drinks')).catalogue.find(row => row.id === legacy.id), classified)
-  assert.deepEqual(await api(legacyPath), { ...classified, appearsOn: [{ id: 'drinks', name: 'Drinks', menuItemId: 'item:legacy' }] })
+  assert.deepEqual(await api(legacyPath), { ...classified, appearsOn: [] })
+  assert.deepEqual((await api(drinks)).items, [])
 
-  await db.doc('kitchens/' + kitchenId + '/menus/drinks').delete()
-  assert.deepEqual((await summary()).categories, ['food', 'drink', 'merchandise'])
+  await menus.doc(drinksId).delete()
+  await api(kitchen + '/items', 'POST', { name: 'Deleted target', category: 'drink', menuId: drinksId }, 404)
+  assert.deepEqual(await summary(), { ...lunchCard, name: 'Food', description: 'Lunch specials', itemCount: 3, theme })
   await signOut(auth)
   await api(itemPath, 'GET', undefined, 401)
   assert.equal((await signInWithCredential(auth, existing)).user.uid, guest)
@@ -340,7 +481,7 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
 
   await t.test('placement transition rehearsal and versioned rollback', async () => {
     const previous = {
-      name: 'Plate study', description: 'Menu', theme, public_menu_enabled: true,
+      name: 'Plate study', description: 'Menu', theme, published: true,
       sections: [{ id: 'small', name: 'Tapas' }, { id: 'off', name: 'Empty' }],
       items: [
         { item_id: item.id, section_id: 'small', price: 0, note: 'retain' },
@@ -359,7 +500,7 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
       const items = document.items.map(({ section_id, ...row }) => {
         assert.ok(row.item_id && !('id' in row) && !seen.has(row.item_id))
         seen.add(row.item_id)
-        const id = automatic(row.item_id).id
+        const id = 'item:' + row.item_id
         if (section_id !== undefined) {
           assert.ok(headings.has(section_id))
           headings.get(section_id).push(id)
@@ -376,7 +517,7 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
     const after = reconcile(original.data())
     assert.deepEqual(reconcile(previous), after)
     assert.strictEqual(reconcile(after), after)
-    assert.deepEqual(after.sections[0].menuItemIds, [soupId, breadRow.id])
+    assert.deepEqual(after.sections[0].menuItemIds, ['item:' + item.id, 'item:' + bread.id])
     const write = await target.update({ sections: after.sections, items: after.items }, { lastUpdateTime: original.updateTime })
     assert.deepEqual((await target.get()).data(), after)
     const projected = await (await fetch('http://127.0.0.1:28193/api/public-menu/' + kitchenId + '/rehearsal')).json()
@@ -390,15 +531,16 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
     await target.delete()
   })
 
-  await t.test('commercial offerings, cross-listing, pricing and restoration', async () => {
-    const add = name => api(kitchen + '/items', 'POST', { name, category: 'food' }, 201)
+  await t.test('MenuItems, cross-listing, pricing and category independence', async () => {
+    const add = name => api(kitchen + '/items', 'POST', { name, category: 'food', menuId: foodId }, 201)
     const patatas = await add('Patatas')
     const tortilla = await add('Tortilla de Patata')
     const zorza = await add('Zorza')
     const steak = await add('Steak')
-    const newRows = (await api(menu)).items.filter(row => row.item_id === patatas.id)
-    assert.deepEqual(newRows, [automatic(patatas.id)])
-    const tapa = newRows[0].id
+    const menuItems = (await api(menu)).items
+    const menuItemId = source => menuItems.find(row => row.item_id === source.id).id
+    const tapa = menuItemId(patatas)
+    assert.equal(menuItems.filter(row => row.item_id === patatas.id).length, 1)
     const taps = (await editMenu({ action: 'createSection', name: 'Tapas', description: 'Para compartir' })).sections.at(-1)
     const special = (await editMenu({ action: 'createSection', name: 'Specials' })).sections.at(-1)
     const fields = {
@@ -407,29 +549,28 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
       extras: [{ id: 's', name: 'Extra sauce', price: 2.5 }],
     }
     await editMenu(configure(tapa, fields, taps.id, special.id))
-    const addSide = { ...configure(tapa, { name: 'Patatas · side', price: 13 }, special.id), action: 'addOffering' }
+    const addSide = { ...configure(tapa, { name: 'Patatas · side', price: 13 }, special.id), action: 'addMenuItem' }
     const result = await editMenu(addSide)
     const side = result.items.find(row => row.name === 'Patatas · side')
     assert.equal(side.item_id, patatas.id)
     assert.notEqual(side.id, tapa)
     const sizes = [{ id: 's', name: 'Small', price: 6 }, { id: 'm', name: 'Medium', price: 9 }, { id: 'l', name: 'Large', price: 14 }]
-    await editMenu(configure(automatic(tortilla.id).id, { options: sizes }, taps.id, special.id))
-    await editMenu(configure(automatic(zorza.id).id, { options: [
+    await editMenu(configure(menuItemId(tortilla), { options: sizes }, taps.id, special.id))
+    await editMenu(configure(menuItemId(zorza), { options: [
       { id: 'z1', name: 'Mild', price: 15 }, { id: 'z2', name: 'Hot', price: 15 },
     ] }))
-    await editMenu(configure(automatic(steak.id).id, { options: [
+    await editMenu(configure(menuItemId(steak), { options: [
       { id: 'n', name: 'Without Pommes', price: 18 }, { id: 'y', name: 'With Pommes', price: 22 },
     ], extras: [{ id: 'free', name: 'Mustard', price: 0 }] }))
-    await editMenu({ action: 'move', menuItemId: automatic(tortilla.id).id, sectionId: taps.id, direction: 'up' })
+    await editMenu({ action: 'move', menuItemId: menuItemId(tortilla), sectionId: taps.id, direction: 'up' })
     const food = await api(menu)
-    assert.deepEqual(food.sections.at(-2).menuItemIds, [automatic(tortilla.id).id, tapa])
-    assert.deepEqual(food.sections.at(-1).menuItemIds, [tapa, side.id, automatic(tortilla.id).id])
+    assert.deepEqual(food.sections.at(-2).menuItemIds, [menuItemId(tortilla), tapa])
+    assert.deepEqual(food.sections.at(-1).menuItemIds, [tapa, side.id, menuItemId(tortilla)])
     assert.equal(food.items.length, 7)
-    const foodSummary = async () => (await api(kitchen + '/menus')).find(m => m.id === 'food')
-    assert.equal((await foodSummary()).itemCount, 7)
     const path = kitchen + '/items/' + patatas.id
     const relationships = (await api(path)).appearsOn
     assert.deepEqual(relationships.map(row => row.menuItemId), [tapa, side.id])
+    assert.deepEqual(relationships.map(row => row.menuItemName), [fields.name, side.name])
     assert.deepEqual(relationships[0].options, fields.options)
 
     const intact = (await stored.get()).data()
@@ -460,8 +601,8 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
     assert.deepEqual(customer.find(line => line.name === tortilla.name).options.map(row => row.price), [6, 9, 14])
     assert.doesNotMatch(JSON.stringify(customer), /"(id|item_id|menuItemIds|note)":/)
     await api(path, 'PATCH', { category: 'merchandise' })
-    assert.equal((await foodSummary()).itemCount, 5)
-    assert.equal((await anonymousGet(200)).items.some(row => row.name.startsWith('Patatas')), false)
+    assert.equal((await api(menu)).items.length, 7)
+    assert.deepEqual((await anonymousGet(200)).items, customer)
     await api(path, 'PATCH', { category: 'food' })
     assert.deepEqual((await anonymousGet(200)).items, customer)
     await editMenu({ action: 'removeSection', sectionId: special.id })
@@ -469,11 +610,11 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
     assert.equal(detached.items.filter(row => row.name === fields.name).length, 1)
     assert.equal(detached.items.find(row => row.name === side.name).price, 13)
     await editMenu({ action: 'remove', menuItemId: side.id })
-    assert.equal((await foodSummary()).itemCount, 6)
+    assert.equal((await api(menu)).items.length, 6)
     assert.equal((await api(path)).appearsOn.length, 1)
     await editMenu(configure(tapa, { price: 0 }, taps.id))
     const now = (await api(menu)).items.find(row => row.id === tapa)
-    assert.deepEqual(now, { ...automatic(patatas.id), price: 0 })
+    assert.deepEqual(now, { id: tapa, item_id: patatas.id, price: 0 })
     await editMenu({ action: 'withdraw' })
     await anonymousGet(404)
   })

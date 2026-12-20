@@ -4,7 +4,7 @@ Updated: 2026-12-13
 Ref: 199b66512f
 Role: map, not canon
 
-## Product hierarchy
+## Management vocabulary
 
 | Term | Responsibility |
 | --- | --- |
@@ -32,16 +32,10 @@ does not mandate a page, navigation entry or shared implementation.
 
 ## Responsibility, persistence and server orchestration
 
-The Entity owns its operations. The Workspace consumes their contract and
-composes capabilities. The App owns routing and layout. A trusted server
-command owns domain validation, authority and persistence. Read acquisition
-and command completion stay scoped to the same account and resource.
-
-- [Kitchen](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer)
-  demonstrates a lazy capability for Kitchen-owned Items.
-- [Menu](family-menu.md#native-menu-contract) is a Kitchen-scoped Entity
-  that owns its placements. Kitchen Workspace consumes the Menu Entity
-  contract.
+Use the [Canon](fireux.md#organisation-and-identity) for shared mechanics
+and [acquisition](fireux.md#client-acquisition). Apps own routing and layout.
+Commands enforce domain policy and keep completion scoped to the verified
+account and resource.
 
 See [Workspace](workspace.md), [Entity classification](entities.md), and
 [Tool provider ownership](tool-provider.md). Follow real consumers before

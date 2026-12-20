@@ -156,6 +156,8 @@ name declared in `app/app.config.ts`.
 Firebase Auth establishes the UID. VueFire supplies reactive session readiness
 and identity. [Core Auth](app/composables/useAuth.ts) exposes
 `signInAnonymously()` to experiences that need a session when none exists.
+It waits for restoration and uses Web Locks where available to coordinate
+simultaneous guest sign-ins across tabs sharing Firebase persistence.
 The App supplies the provider and product wording. Account calls
 `linkGuest(provider)` for anonymous users, refreshes VueFire after an in-place
 identity change and requests a fresh token. A credential conflict leaves the
@@ -165,6 +167,7 @@ does not transfer ownership.
 The [UserMenu](app/components/User/Menu.client.vue) uses Firebase identity
 and native colour mode. It links to the App's `/account` page for sign-in
 and guest recovery. Only registered users can sign out from the menu.
+The menu navigates to Account first and rechecks the session before sign-out.
 
 [`AppUser`](entities/AppUser/shared/app-user.model.ts) is Core’s shared
 identity for participation in an App. A trusted document at
@@ -176,17 +179,15 @@ The [server reader](entities/AppUser/server/read.ts) returns the snapshot
 or `undefined`. Keep snapshots server-side. Extensions own their fields.
 Workspace owns the meaning and validation of `myWorkspaces`.
 
-[`useAppUser().create(signal?)`](entities/AppUser/composables/useAppUser.ts)
-explicitly calls [`POST /api/app-user`](server/api/app-user/index.post.ts).
-For anonymous and registered users, the [creation operation](entities/AppUser/server/create.ts)
-verifies the Firebase UID, then checks App admission and membership in one
-transaction. It creates `{}` only if the document is absent and preserves
-all existing fields. The private, uncached response contains only
-`{ appId, uid }`. Core no longer exposes reactive AppUser Detail or
-`GET /api/app-user`.
+The [creation operation](entities/AppUser/server/create.ts) takes an authorised
+transaction, its admitted App, a verified UID and trusted initial fields.
+[Workspace](../../extensions/fireux-workspace/server/create.ts) reads membership
+in that transaction and calls Core for a missing participant during automatic
+first creation. Existing participants retain all independently owned fields.
+Authentication and reads never establish participation.
 
 Unexpected token verification failures log the Firebase operation and SDK
 code without tokens or account data. Unexpected exceptions reach Nitro's
 native error logger.
 
-[Development checkpoint](../../../docs/handoffs/2026-11-26-native-core-checkpoint.md)
+[Development checkpoint](../../../docs/roadmaps/fireux-priorities.md#current-checkpoint)

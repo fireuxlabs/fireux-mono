@@ -1,59 +1,22 @@
 # Tenant and global App family
 
-Updated: 2026-11-09
-Ref: ac88daacf
-Role: map, not canon
-
-## Purpose
-
-Map the recurring runtime difference between ecosystem/global Apps and tenant
-Apps without forking the package-owned domain system.
-
-## Links
-
-- Parents: `app-config.md`, `workspace.md`
-- Horizontal: `workspace.md`, `family-menu.md`,
-  `tool-provider.md`, `../../packages/core/fireux-core/src/runtime/pages/README.md`
-- Runtime sources: `FireUXConfig.ts`, `useWorkspace.ts`, and each App's
-  `nuxt.config.ts`
+See the [Canon](fireux.md#organisation-and-identity) for App roles. A Tenant
+can adapt branding, routes and target configuration while retaining the
+domain owner's access checks. Check the consuming App's actual registration.
+Workspace is optional.
 
 ## Shared spine
 
-Main Apps use `defineFireuxEcosystem` from `fireux-ecosystem/config`. Tenant
-and standalone Apps use `defineFireuxApp` from `fireux-app/config`. Core is a
-shared lower dependency and does not select either bundle.
-
-Global and tenant Apps must:
-
-- Declare App role once through FireUX config.
-- Read App role through `useFireUXConfig` and Workspace behavior through
-  `useWorkspace`; domains do not recreate role detection.
-- Operate the same package-owned entity, Workspace, operation, and mutation
-  contracts.
 - Resolve a bounded target set before selecting or reading scoped data.
 - Derive storage/authority scope from the selected target and fixed runtime,
   never from a caller-provided collection path or host guess.
 - Keep directory route scope separate from data ownership scope.
-- Treat target pinning as configuration, not as an ownership transfer.
+- Pinning a target does not transfer ownership.
 - Reject cross-App target conflicts instead of silently copying, reclaiming, or
   merging data.
 
-## Runtime behavior matrix
-
-| Concern               | Global App                                 | Tenant App                                 | Why the delta exists                                                                                        |
-| --------------------- | ------------------------------------------ | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| Example               | Misebox                                    | La Tap Berne                               | Product composition                                                                                         |
-| App role              | `global`                                   | `tenant`                                   | Explicit runtime identity                                                                                   |
-| Target source         | Valid App membership + domain access grant | Valid App membership + domain access grant | Grants are membership-bound; Team roster labels do not grant access; domain attachment policy still applies |
-| Selection             | User chooses among authorized targets      | One persisted target may auto-select       | Tenant removes redundant choice, not authority checks                                                       |
-| Create default        | Allowed unless family config disables it   | Disabled unless family config enables it   | Tenant Apps usually manage an existing bounded target                                                       |
-| Directory routes      | Often explicit entity/directory scope      | May omit the persisted target segment      | Authorized target selection supplies the bounded scope                                                      |
-| Domain implementation | Owning package                             | Same owning package                        | App role is composition, not a domain fork                                                                  |
-
-`standalone` is a third FireUX-owned App role. It shares explicit config and
-package contracts; it must not become an implicit fallback for unknown roles.
-An Ecosystem Main App can host tenant Apps, standalone Apps, or both. Its own
-`global` role does not require a particular child-App role.
+Reject unknown roles. Role alone grants neither access nor creation rights.
+A Team roster entry does not establish authority.
 
 ## Entity management vocabulary
 
@@ -72,16 +35,6 @@ Former
 `parent_app`, `tenant_app`, `root_only`, and `dedicated_app` support-scope values
 are migration input only and receive no new writes.
 
-## Accepted deltas
-
-| Delta                                                                           | State      | Reason                                                                                    |
-| ------------------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------- |
-| Tenant auto-selects one persisted target                                        | `accepted` | The authorized target is already bounded; the shared Index still owns selection validity  |
-| Global App shows a user-specific target chooser                                 | `accepted` | A global ecosystem can expose several authorized targets                                  |
-| Tenant may disable target creation                                              | `accepted` | A branded tenant commonly operates an existing business instead of onboarding competitors |
-| Tenant Menu detail is `/<menuId>` while directory detail includes Kitchen scope | `accepted` | Route scope is implicit in tenant config but explicit in a multi-Kitchen directory        |
-| Tenant apps own app-local brand and presentation components                     | `accepted` | Reusable domain truth stays package-owned while the tenant remains visually bespoke       |
-
 ## Ownership and transfer
 
 - Creating an App record does not transfer a root from another host.
@@ -96,40 +49,18 @@ are migration input only and receive no new writes.
 - The fixed safe phase order is inspect authority → retained preimage → update
   management → verify old and new access → retire obsolete membership support.
 
-The shared transfer planner is currently dry-run only. It is evidence for the
-required sequence, not permission to perform a live migration.
+A dry run grants no permission to migrate. Follow the
+[migration and retirement safeguards](../ai/firestore-mutations-context.md#release-and-migration).
 
-## Menu route delta
+## Tenant Menu access
 
-- The Menu family requires exactly one configured tenant Kitchen today.
-  Missing, multiple, or nonexistent targets are configuration errors; there is
-  no fallback to global data.
-- Tenant root routes omit the Kitchen slug. Directory routes carry it
-  explicitly, but a client slug cannot alter ownership.
-- `/menus` redirects temporarily to `/<menuId>` only when a bounded server
-  result proves exactly one published menu and no next page.
-- Zero menus render an empty index; multiple menus render the tenant list.
-- Tenant Menu details remain `/<menuId>` if more menus are added later.
-- Provider preview URLs are not Menu ownership or routing authority.
-
-## Tenant page composition
-
-La Tap Berne is the current proving sibling, not a universal template yet.
-
-Its useful composition is:
-
-1. App-local Page frame.
-2. Shared app-local Backdrop.
-3. App-local Hero with a page content slot.
-4. Package-owned domain content.
-
-The Page stays boring, Backdrop owns imagery/wash, Hero owns title and intro,
-and route files read as a short composition recipe. Tenant-specific naming is
-accepted while only one mature tenant proves the shape.
+For a single-Kitchen tenant, fail closed on missing, ambiguous or nonexistent
+targets. Never fall back to global data. A slug or preview URL grants no
+authority. Expose only published content within the authorised target.
 
 ## App directory source boundaries
 
-Native [App acquisition](../../packages/core/fireux-core/README.md#app-entity-reference)
+Native [App acquisition](../../packages/core/fireux-core/README.md#app-admission)
 uses the configured identity and authorized projection. The consuming App
 chooses its public entries and Tenant scope. Locate retained directory
 routes in the registered App or Ecosystem layer before assuming they run.

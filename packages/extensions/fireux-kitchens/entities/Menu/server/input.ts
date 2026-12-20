@@ -1,6 +1,6 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/input.ts
 import { isItemPrice } from 'fireux-core/item'
-import type { ItemOption, OfferingFields } from '../shared/menu.model'
+import type { ItemOption, MenuItemFields } from '../shared/menu.model'
 
 function choices(value: unknown, options: boolean) {
   if (!Array.isArray(value) || !value.length) return null
@@ -19,10 +19,10 @@ function choices(value: unknown, options: boolean) {
 }
 
 // Reads and writes share the same three pricing states. Extras never supply a base price.
-export function offeringFields(value: unknown): OfferingFields | null {
+export function readMenuItemFields(value: unknown): MenuItemFields | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null
   const { name, price, options, extras } = value as Record<string, unknown>
-  const fields: OfferingFields = {}
+  const fields: MenuItemFields = {}
   if (name !== undefined) {
     if (typeof name !== 'string' || !name.trim() || name.trim().length > 80) return null
     fields.name = name.trim()

@@ -97,11 +97,5 @@ introduces no provider call, registry or new write authority. Saved context rema
 background rather than instructions, measured evidence or approved settings.
 
 ## Living-context maintenance
-
-Update the runtime method and relevant context together when stable research
-ownership or procedure changes. Keep this guide as a source router and explain
-consumption boundaries; do not copy the runtime instruction into it. Improve the
-method when new industries expose missing distinctions, weak evidence or
-unnecessary ceremony. Keep temporary task progress and speculative plans out
-of this file. Update global context only for changes that also affect repo-wide
-rules, and keep the package README as the entrance to local guidance.
+Update the runtime method and this guide together when research ownership or
+procedure changes. Keep the method with its source and refine it against new evidence.

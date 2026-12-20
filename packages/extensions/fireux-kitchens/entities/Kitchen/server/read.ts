@@ -1,55 +1,49 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/server/read.ts
-import type { DocumentReference, DocumentSnapshot, Firestore, Transaction } from 'firebase-admin/firestore'
-import { isCurrency } from 'fireux-core/currency'
-import { createError } from 'h3'
+import type { DocumentSnapshot, Transaction } from 'firebase-admin/firestore'
+import {
+  readWorkspaceEntityCollection, readWorkspaceEntityDetail,
+  requireWorkspaceEntity, type WorkspaceEntityScope,
+} from 'fireux-workspace/server/read'
+import { createError, getRouterParam, type H3Event } from 'h3'
+import { readKitchenMenus } from '../../Menu/server/read'
 import type { Kitchen } from '../shared/kitchen.model'
+import { readKitchenIdentity } from './identity'
 
-async function readKitchenIds(db: Firestore, uid: string, transaction?: Transaction) {
-  const reference = db.doc(`apps/misebox-app/users/${uid}`)
-  const membership = await (transaction ? transaction.get(reference) : reference.get())
-  const workspaces: unknown = membership.get('myWorkspaces')
-  if (!Array.isArray(workspaces)) return []
+export const kitchenWorkspace = { appId: 'misebox-app', type: 'kitchen', collection: 'kitchens' } as const
 
-  const ids = workspaces.flatMap((workspace) => {
-    if (!workspace || typeof workspace !== 'object' || Object.keys(workspace).length !== 2) return []
-    return workspace.type === 'kitchen' && isFirestoreDocumentId(workspace.id) ? [workspace.id] : []
-  })
-  return [...new Set(ids)]
+export function hasKitchenScope(event: H3Event) {
+  const { kitchen } = useRuntimeConfig(event)
+  return kitchen.scope === 'owned' && kitchen.id === ''
 }
 
-export async function readKitchen(reference: DocumentReference, uid: string, transaction?: Transaction) {
-  const ids = await readKitchenIds(reference.firestore, uid, transaction)
-  if (!ids.includes(reference.id)) {
-    throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
-  }
-
-  const snapshot = await (transaction ? transaction.get(reference) : reference.get())
-  if (!snapshot.exists) throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
-  return snapshot
+export function requireKitchenWorkspace(event: H3Event) {
+  if (!hasKitchenScope(event)) throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
+  return requireWorkspaceEntity(event, kitchenWorkspace)
 }
 
 export function projectKitchen(snapshot: DocumentSnapshot) {
-  const kitchen = snapshot.data() as Partial<Kitchen> | undefined
-  if (!kitchen || typeof kitchen.name !== 'string' || !kitchen.name.trim() ||
-    typeof kitchen.description !== 'string') return null
+  const kitchen = snapshot.data()
+  if (!kitchen) return null
+  const { name, description, menus } = kitchen
+  if (typeof name !== 'string' || !name.trim() || typeof description !== 'string') return null
 
-  const logo = typeof kitchen.logo_image === 'string' ? URL.parse(kitchen.logo_image) : null
-  const logoImage = logo?.protocol === 'https:' && logo.host === 'firebasestorage.googleapis.com'
-    && !logo.username && !logo.password ? logo.href : undefined
   return {
-    id: snapshot.id,
-    name: kitchen.name,
-    description: kitchen.description,
-    ...(logoImage && { logo_image: logoImage }),
-    ...(isCurrency(kitchen.currency) && { currency: kitchen.currency }),
-    visible: kitchen.visible === true,
-  }
+    id: snapshot.id, name, description,
+    identity: readKitchenIdentity(kitchen),
+    menus: readKitchenMenus(menus),
+  } satisfies Kitchen & { id: string }
 }
 
-export async function readKitchenCollection(db: Firestore, uid: string) {
-  const ids = await readKitchenIds(db, uid)
-  if (!ids.length) return []
+export async function readKitchenCollection(event: H3Event) {
+  const scope = await requireKitchenWorkspace(event)
+  const docs = await readWorkspaceEntityCollection(scope)
+  return docs.flatMap(doc => projectKitchen(doc) ?? [])
+}
 
-  const kitchens = db.collection('kitchens')
-  return db.getAll(...ids.map(id => kitchens.doc(id)))
+export async function readKitchenDetail(scope: WorkspaceEntityScope, transaction?: Transaction) {
+  const id = getRouterParam(scope.event, 'id', { decode: true })
+  const snapshot = await readWorkspaceEntityDetail(scope, id, transaction)
+  const kitchen = projectKitchen(snapshot)
+  if (!kitchen) throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
+  return { reference: snapshot.ref, kitchen }
 }

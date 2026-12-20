@@ -1,5 +1,7 @@
 # Task 3 — Identity acquisition and consumer alignment
 
+> Historical brief. The instructions and approvals below applied to the original task only. See the [Canon](concepts/fireux.md) for current conventions.
+
 Status: agreed direction, 10 December 2026. Follow Task 2.4 (docs/task-2.4-appuser-workspace-consolidation.md) and its review; do not assume the remote checkpoint matches the local working tree.
 
 ## Agreed mechanics

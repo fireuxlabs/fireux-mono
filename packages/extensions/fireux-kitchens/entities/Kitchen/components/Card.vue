@@ -6,10 +6,10 @@
     </template>
     <p v-if="kitchen.description">{{ kitchen.description }}</p>
     <dl>
-      <dt v-if="kitchen.currency">Currency</dt>
-      <dd v-if="kitchen.currency">{{ kitchen.currency }}</dd>
+      <dt v-if="kitchen.identity?.currency">Currency</dt>
+      <dd v-if="kitchen.identity?.currency">{{ kitchen.identity?.currency }}</dd>
       <dt>Visibility</dt>
-      <dd>{{ kitchen.visible ? 'Visible' : 'Hidden' }}</dd>
+      <dd>{{ kitchen.identity?.visible ? 'Visible' : 'Hidden' }}</dd>
     </dl>
   </UCard>
 </template>
@@ -17,5 +17,5 @@
 <script setup lang="ts">
 import type { Kitchen } from '../shared/kitchen.model'
 
-defineProps<{ kitchen: Kitchen }>()
+defineProps<{ kitchen: Pick<Kitchen, 'name' | 'description' | 'identity'> }>()
 </script>

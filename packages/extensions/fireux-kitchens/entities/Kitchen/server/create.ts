@@ -1,33 +1,19 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/server/create.ts
-import { requireActiveApp } from 'fireux-core/server/app'
-import { readAppUser } from 'fireux-core/server/app-user'
-import { readWorkspaceRefs } from 'fireux-workspace/server/read'
-import { createError, type H3Event } from 'h3'
-import { createDefaultMenus } from '../../Menu/server/create'
+import { createWorkspaceEntity } from 'fireux-workspace/server/create'
+import { createError, readRawBody, sendNoContent, setResponseStatus, type H3Event } from 'h3'
 import type { Kitchen } from '../shared/kitchen.model'
-import { requireKitchenAccount } from './require-read'
+import { requireKitchenWorkspace } from './read'
 
-export async function createKitchenWorkspace(event: H3Event) {
-  const { db, uid } = await requireKitchenAccount(event)
-  const kitchen = db.collection('kitchens').doc()
+export async function createKitchen(event: H3Event) {
+  const scope = await requireKitchenWorkspace(event)
+  if (await readRawBody(event)) {
+    throw createError({ statusCode: 400, statusMessage: 'Kitchen creation does not accept fields.' })
+  }
 
-  return db.runTransaction(async (transaction) => {
-    const app = await requireActiveApp(event, transaction)
-    const member = await readAppUser(app, uid, transaction)
-    if (!member) {
-      throw createError({ statusCode: 403, statusMessage: 'Misebox membership is required.' })
-    }
-    if (readWorkspaceRefs(member.get('myWorkspaces')).length) return { created: false }
+  const document: Kitchen = { name: 'My Kitchen', description: '' }
+  const id = await createWorkspaceEntity(scope, document)
+  if (!id) return sendNoContent(event, 204)
 
-    const workspace = { type: 'kitchen', id: kitchen.id }
-    const document: Kitchen = {
-      name: 'My Kitchen',
-      description: '',
-      visible: false,
-    }
-    transaction.create(kitchen, document)
-    createDefaultMenus(transaction, kitchen)
-    transaction.update(member.ref, { myWorkspaces: [workspace] })
-    return { created: true }
-  })
+  setResponseStatus(event, 201)
+  return { id, ...document }
 }

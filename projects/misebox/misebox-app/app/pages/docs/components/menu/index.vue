@@ -1,7 +1,7 @@
 <!-- projects/misebox/misebox-app/app/pages/docs/components/menu/index.vue -->
 <template>
   <UPage>
-    <UPageHeader title="Menu" description="A Menu organises its offerings into sections. Each MenuItem can appear in several sections.">
+    <UPageHeader title="Menu" description="A Menu organises its MenuItems into sections. Each MenuItem can appear in several sections.">
       <template #links>
         <UButton to="/docs/components/menu/item" label="MenuItem" color="neutral" variant="outline" />
       </template>

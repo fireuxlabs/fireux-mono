@@ -12,6 +12,7 @@
     "dev:find-my-seo": "pnpm --dir projects/fireux/find-my-seo-app dev",
     "dev:sproochli": "pnpm --dir projects/fireux/sproochli dev",
     "dev:granite": "pnpm --dir projects/granite/granite-app dev",
+    "dev:fairtrace": "pnpm --dir projects/fairtrace/fairtrace-app dev",
     "dev:la-tap-berne": "pnpm --dir projects/misebox/la-tap-berne dev",
     "dev:baeren-ringgenberg": "pnpm --dir projects/misebox/baeren-ringgenberg dev",
     "dev:bangin-coffee": "pnpm --dir projects/misebox/bangin-coffee dev",

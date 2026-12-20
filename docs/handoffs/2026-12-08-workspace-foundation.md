@@ -12,7 +12,7 @@ records evidence and follow-up work.
 
 ## Agreed foundation
 
-- [Core Auth, Firebase and Firestore](../../packages/core/fireux-core/README.md#auth-user-and-appuser)
+- [Core Auth, Firebase and Firestore](https://github.com/fireuxlabs/fireux-mono/blob/a38acc0e4f95fd0ed669e4796ab6e4e3f8f923e6/packages/core/fireux-core/README.md#auth-user-and-appuser)
   owns connectivity and exposes `{ user, ready, uid, anonymous }` through `useAuth()`.
   Anonymous sign-in waits for Firebase session restoration and is explicitly
   invoked by a consuming experience. Apps configure their deployment targets.

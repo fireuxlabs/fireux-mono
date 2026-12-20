@@ -13,7 +13,7 @@
     <UPageBody>
       <UPageList :key="JSON.stringify([uid, kitchen.id])" divide>
         <KitchenIdentityForm :name="kitchen.name" :description="kitchen.description" />
-        <KitchenCurrency :currency="kitchen.currency" />
+        <KitchenCurrency :currency="kitchen.identity.currency" />
       </UPageList>
     </UPageBody>
   </template>
@@ -22,5 +22,6 @@
 </template>
 
 <script setup lang="ts">
-const { auth: { uid }, kitchenDetail: { data: kitchen }, error } = useKitchenWorkspace()
+const { uid } = useAuth()
+const { kitchenDetail: { data: kitchen }, error } = useKitchenWorkspace()
 </script>

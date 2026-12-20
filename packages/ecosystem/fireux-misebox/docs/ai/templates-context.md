@@ -33,8 +33,7 @@ injected owner data.
   Workspace presentation. They are presentation levels, not template records.
   Template One is the only current template. Do not publish a nominal Template
   Two with no product purpose. A real Template Two may begin as a separately
-  named, structurally aligned proving sibling, then deliberately differentiate
-  under the lifecycle in `docs/concepts/spine.md`.
+  named, structurally aligned proving sibling, then differentiate as its product requires.
 - Template eligibility belongs to the fulfilled Kitchen, not to its management
   tier or the existence of a canonical App. An App is one valid provider and
   proof of the effective assets and theme values, but is not itself a
@@ -147,9 +146,7 @@ When adding anatomy, a progression specimen, an injection field, or a catalogue 
 current proving App and nearest public catalogue/detail route, change the
 narrowest owner, verify affected contracts through source review and relevant
 source-owned tests, and visually verify every injection at desktop and phone
-widths. Run the owning App production build and `git diff --check` before
-handoff. The former landing-template guard and
-repository guard suite are removed.
+widths. Run the owning App production build for integration.
 
 Update this file only when the stable scope, authority, or ownership boundary
 changes. Keep temporary asset requests, campaign drafts, and task status out.

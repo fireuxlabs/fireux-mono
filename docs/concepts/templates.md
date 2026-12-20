@@ -29,8 +29,7 @@ industry-independent Nuxt UI experience using sample data, then integrate
 FireUX capabilities and specialise the consuming App. Keep the generic
 reference suitable for potential upstream contribution. Misebox's future
 public Kitchen directory is the first intended Directory consumer.
-See the [Nuxt UI catalogue review](../audits/2026-12-02-nuxt-ui-template-catalogue.md)
-for the source comparison and the proposed first Directory slice.
+The first Directory slice remains a proposal.
 
 The older Misebox landing templates below are reusable presentation structures
 consumed by Apps. They have their own scope and catalogue rules.

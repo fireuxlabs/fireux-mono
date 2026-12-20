@@ -32,17 +32,34 @@ operational identity. An Entity can depend on another for existence and
 access while owning a meaningful lifecycle. Keep canonical facts with their
 owners and treat read projections as Shapes.
 
+## Workspace Entity family
+
+The native siblings share [Workspace mechanics](fireux.md#organisation-and-identity).
+Each Entity owns its properties, embedded capability configuration and domain
+behaviour. Its operations remain independent of the management interface.
+
+| Product | Workspace Entity |
+| --- | --- |
+| FireUX | [Project](../../packages/extensions/fireux-projects/README.md) |
+| Misebox | [Kitchen](../../packages/extensions/fireux-kitchens/README.md) |
+| BuenoHost | [Property](../../packages/extensions/fireux-properties/entities/Property/) |
+| Granite | [Portfolio](../../packages/extensions/fireux-portfolios/entities/Portfolio/) |
+| FairTrace (local preview) | [Agency](../../packages/extensions/fireux-agencies/entities/Agency/) |
+
+The [Property layer](../../packages/extensions/fireux-properties/nuxt.config.ts)
+and [Portfolio layer](../../packages/extensions/fireux-portfolios/nuxt.config.ts)
+register independent domains. The [historical Portfolio](../../packages/extensions/fireux-properties/legacy/entities/Portfolio/)
+remains outside native discovery.
+
 ## Classification map
 
 | Concept | Role and ownership |
 | --- | --- |
 | App | Core admission using the configured App ID and Ecosystem scope |
 | Auth, AppUser | Core exposes Firebase identity and owns App-scoped membership |
-| Project | Workspace Entity owned by Projects |
-| Kitchen | Workspace Entity owned by Kitchens |
 | Menu | Kitchen-scoped Entity, with its own acquisition, commands, and publication |
 | Place, Business | Independent venue/location and organization Entities |
-| Supplier, Portfolio, Property | Domain-owned Workspace Entities |
+| Supplier | Workspace Entity for supplier operations |
 | MarketplaceStore | Commerce Entity that owns its offers and operational records |
 | Product | Commercial Entity, with owned price Records |
 | Ingredient | Canonical culinary Entity |
@@ -74,7 +91,7 @@ changing it.
 
 ## Kitchen-owned Menu identity
 
-Kitchen supplies Menu scope, access and initial provisioning. Menu owns
+Kitchen supplies Menu scope and access. Menu owns
 offerings, section ordering, presentation and publication.
 That operational lifecycle warrants its own Entity root. Kitchen owns the
 Item catalogue and each Item owns its identity and classification. See the

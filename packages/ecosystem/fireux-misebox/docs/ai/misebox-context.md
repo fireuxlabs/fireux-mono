@@ -1,21 +1,8 @@
 # Misebox GPT context
 
-Updated: 2026-12-18
-Role: living context
-Scope: Misebox ecosystem and Apps
-
-## Purpose
-
-Route Misebox product and engineering work to its owner, current source, and
-verification. This context inherits [AGENTS.md](../../../../../AGENTS.md) and
-[FireUX task guidance](../../../../../docs/ai/gpt-context.md). The
-[roadmap](../../../../../docs/roadmaps/fireux-priorities.md) owns sequencing and
-open decisions.
-
-Misebox serves businesses and professionals who produce, supply, prepare, sell,
-deliver, or serve food and beverages. The native Kitchen Workspace is the
-operator reference. Component-library fixtures show intended presentation.
-Check the owning App before treating a study as a shipped workflow.
+Inherit [AGENTS.md](../../../../../AGENTS.md) and [global guidance](../../../../../docs/ai/gpt-context.md).
+Use this context for hospitality product work. The [roadmap](../../../../../docs/roadmaps/fireux-priorities.md)
+holds priorities. Component studies illustrate intent. Verify behaviour in the App.
 
 ## Ownership
 
@@ -36,9 +23,7 @@ the shared Detail with those records and their owner-specific presentation.
 
 Product packages a capability for use. Workspace is the connected management
 environment. App subscription, resource access, and the ability to use a
-particular product or capability are separate decisions. The
-[Workspace product direction](../../../../../docs/audits/2026-11-30-misebox-workspace-direction.md#product-decisions)
-records the agreed hierarchy.
+particular product or capability are separate decisions.
 
 ## Native reset Workspace
 
@@ -50,44 +35,16 @@ the Workspace entrance, direct Kitchen routes, and public
 Menu route. The [Bären native Tenant preview](../../../../../projects/misebox/baeren-ringgenberg/native/README.md)
 is the designated-Kitchen comparison when that scope matters.
 
-- The [Misebox Workspace entrance](../../../../../projects/misebox/misebox-app/README.md)
-  restores Auth or offers Google and guest entry. Core acquires AppUser.
-  The entrance establishes missing membership and offers explicit first Kitchen
-  creation. Direct capability entry does not provision. Pages select the shared
-  layout and the App supplies [WorkspaceLayout](../../../../../projects/misebox/misebox-app/app/components/WorkspaceLayout.vue).
-  An existing reference goes straight to acquisition.
-  [Kitchen Workspace](../../../../extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
-  offers Menu and Item operations. The layout keys content by UID and Kitchen ID.
-- Keep the [deferred routes](../../../../../projects/misebox/misebox-app/README.md#deferred-destinations)
-  free of capability acquisition. The Kitchen landing is read-only for existing
-  Kitchens. Menu Studio retains [currency setup](../../../../extensions/fireux-kitchens/README.md#kitchen-identity).
-- Develop Kitchen → Items → Menus. Kitchen Services and dependent Collection
-  and Order routes are retired. Revisit Services after the Menu foundation.
-- KitchenItem exists independently of Menus, Recipes, and Services. Its native
-  management experience edits name, description and category. MenuItem owns
-  commercial identity, pricing, explicit option totals and incremental extras.
-- Menu is a Kitchen-scoped Entity. Its sections order references to offerings.
-  One preparation can supply multiple offerings. An operator
-  edits an existing Menu in [Menu Studio](../../../../../packages/extensions/fireux-kitchens/entities/Menu/components/Studio.vue).
-  The preview includes local edits. Only saved edits reach a published guest URL. See the [Menu map](../../../../../docs/concepts/family-menu.md)
-  for the offer, channel, and Order boundaries.
-- Kitchen owns the [shift books](../../../../extensions/fireux-kitchens/entities/Kitchen/records/Shift/).
-  Reports derive from their entries. Team schedules confer no access.
-  The shared Overview reads only AppUser `myWorkspaces`. The Footer and Menu Studio
-  share the Kitchen acquired by `useKitchenWorkspace()` for the selected reference.
-- Keep selection scoped to the verified account. Preserve account and Kitchen
-  isolation in acquisition, command completion, and navigation. Workspace
-  navigation grants no access to a Kitchen.
+[Kitchen Workspace](../../../../extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
+uses the Kitchen selected by [Workspace](../../../../extensions/fireux-workspace/README.md)
+and exposes Items and Menus. Preserve UID and Kitchen
+isolation in navigation, acquisition and command completion. Direct capability
+routes never provision. Keep deferred destinations free of acquisition.
 
-The [runtime map](../../../../../docs/concepts/runtime-filesystem.md#native-references)
-shows Entity and Record placement. Read the actual consuming App's registration
-before changing a shared layer or assuming a retained runtime is loaded.
-
-### Kitchen onboarding
-
-Follow the [Misebox Workspace entrance](../../../../../projects/misebox/misebox-app/README.md)
-and [shared Workspace convention](../../../../../docs/concepts/workspace.md#app-experiences-and-page-structure).
-AppUser membership stays independent of Kitchen ownership.
+Use the [Menu map](../../../../../docs/concepts/family-menu.md) for commercial
+composition and the [Kitchen glossary](../../../../extensions/fireux-kitchens/docs/menu-service-glossary.md)
+for product language. Shift books belong to Kitchen. Reports derive from their
+entries. Team schedules grant no access.
 
 ## Authority and data
 
@@ -109,17 +66,8 @@ authority.
 
 ## Refresh and verification
 
-Start with Git status, the owning App or package README, and the source used by
-the affected route. Follow links only as the task needs them. Consult
-[Template One context](templates-context.md) for storefront work and the
-[Kitchens glossary](../../../../extensions/fireux-kitchens/docs/menu-service-glossary.md)
-for product language.
-
-Use Firefox Developer Edition for development and browser verification.
-Use disposable data for authorized write verification and proportionate source-owned checks.
-Verify the real interaction, exact target and account isolation when those
-boundaries change. Local evidence applies to the exercised target and scope.
-
-Update this context when a stable Misebox responsibility or working
-convention changes. Keep feature detail next to its source, deliberate open
-decisions in the roadmap, and dated evidence in reviews or Git history.
+Check the affected route and layer registration. Use [Template One](templates-context.md)
+for storefront work and Firefox Developer Edition for browser verification.
+Verify the real interaction, exact target and account isolation with disposable
+data for authorised writes. Refresh this context when stable ownership or
+working conventions change.

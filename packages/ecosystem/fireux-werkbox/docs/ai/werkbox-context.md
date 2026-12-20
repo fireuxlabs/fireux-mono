@@ -108,12 +108,6 @@ remembered implementations are not authority.
 
 ## Living context
 
-Re-check this file whenever Werkbox package ownership, app boundaries, shared
-work-domain authority, Firebase binding, or the relevant concept maps change.
-Update it in the same repository change when those durable boundaries change;
-update `docs/ai/gpt-context.md` only for repo-wide rules. Keep temporary task
-state, speculative product plans, deployment status, and data-migration notes
-out of this file.
-
-When discussing canon, spine, alignment, family, or drift, state what must
-match, what may differ, the nearest working sibling, and the affected files.
+Refresh this context when Werkbox ownership, App boundaries, shared authority
+or Firebase bindings change. For alignment, identify the shared contract,
+allowed differences, nearest working sibling and affected files.

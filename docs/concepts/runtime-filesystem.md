@@ -24,16 +24,15 @@ Within an owning layer, use these roots for the reference domains.
 
 ```text
 fireux-core/entities/AppUser/
+fireux-agencies/entities/Agency/
 fireux-projects/entities/Project/
+fireux-properties/entities/Property/
+fireux-portfolios/entities/Portfolio/
 fireux-kitchens/entities/Kitchen/
 fireux-kitchens/entities/Kitchen/records/Item/
 fireux-kitchens/entities/Kitchen/records/Shift/
 fireux-kitchens/entities/Menu/
 ```
-
-Use `composables/use<Owner>.ts` for the principal contract. Include the
-scope in names such as `useKitchenItem` and `useKitchenMenu`. Place selection in
-`composables/use<Entity>Workspace.ts` when the Entity has a Workspace.
 
 Keep system-wide assets in `app/assets/`. An Entity can keep assets it owns
 in `entities/<Entity>/assets/` when needed.
@@ -61,8 +60,8 @@ example `project.model.ts`) and contracts genuinely consumed on both sides
 in `shared/` (for example `item.model.ts`). Keep one declaration per shape.
 Do not move models for symmetry. Firestore paths supply document IDs.
 
-Only flat `name` and `description` fields are required on a Workspace Entity.
-Relationships and domain-specific properties are optional. Follow the
+Workspace Entities keep `name` and `description` at root. Each capability,
+including `identity`, owns its optional configuration and defaults. First creation omits capability maps. Follow the
 [repository naming convention](fireux.md#naming) for new fields. Where
 applicable, use `shortName`, `slug`, `logoImage`, `imageUrl`, `tagline` and
 `context`. Use `ownerId`, `managerId` and `operatorIds` for roles. Name
@@ -77,18 +76,22 @@ and domain lifecycle distinctions when migrating stored fields.
 [AppUser](../../packages/core/fireux-core/entities/AppUser/shared/app-user.model.ts)
 defines the shared participation identity derived from the document path.
 
+[Agency](../../packages/extensions/fireux-agencies/entities/Agency/server/agency.model.ts),
 [Project](../../packages/extensions/fireux-projects/entities/Project/server/project.model.ts),
 [Property](../../packages/extensions/fireux-properties/entities/Property/server/property.model.ts),
-[Portfolio](../../packages/extensions/fireux-properties/entities/Portfolio/server/portfolio.model.ts),
+[Portfolio](../../packages/extensions/fireux-portfolios/entities/Portfolio/server/portfolio.model.ts),
 [Supplier](../../packages/extensions/fireux-suppliers/entities/Supplier/server/supplier.model.ts)
 and [Business](../../packages/extensions/fireux-businesses/entities/Business/server/business.model.ts)
 define their persisted fields in their Entity's `server/` directory.
 [Kitchen](../../packages/extensions/fireux-kitchens/entities/Kitchen/shared/kitchen.model.ts)
-shares its four-field contract between trusted operations and the client.
+shares its model between trusted operations and the client.
 
-Follow the [native source conventions](fireux.md#native-source-conventions)
-for server operations and input validation. Reuse owner-scoped guards.
-Keep storage projection and legacy interpretation out of route handlers.
+Follow the [Canon](fireux.md#model-driven-file-organisation) when splitting
+operations or contracts. For example, a split update lives under the owner's
+`server/update/`. A separate mutation contract used by both client and server
+belongs in `shared/<name>.command.ts`. Keep server-only types in `server/`.
+
+See [server acquisition](fireux.md#server-acquisition) for reader conventions.
 
 ## Resource routes
 
@@ -108,8 +111,7 @@ server/api/kitchen/[id]/
 ```
 
 For example, GET and POST share `/api/kitchen/:id/items`. GET and PATCH
-share `/api/kitchen/:id/items/:itemId`. Kitchen provisioning creates default
-Menus internally. No ordinary Menu POST is implied.
+share `/api/kitchen/:id/items/:itemId`.
 
 ## Native references
 
@@ -120,15 +122,15 @@ signatures are at different stages of [alignment](../roadmaps/fireux-priorities.
   under `entities/App/server/`. The [AppWordmark](../../packages/core/fireux-core/app/components/App/Wordmark.vue)
   is native App infrastructure. [AppUser](../../packages/core/fireux-core/entities/AppUser/)
   owns its domain code under `entities/`.
-- [Project](../../packages/extensions/fireux-projects/entities/Project/)
+- [Project](../../packages/extensions/fireux-projects/entities/Project/),
+  [Property](../../packages/extensions/fireux-properties/entities/Property/),
+  [Portfolio](../../packages/extensions/fireux-portfolios/entities/Portfolio/)
   and [Kitchen](../../packages/extensions/fireux-kitchens/entities/Kitchen/)
   colocate presentation, acquisition, models and trusted operations under
   their Entity owners.
   [Product](../../packages/extensions/fireux-products/app/Product/) uses
   owner-first placement in its native layer.
-- [Property](../../packages/extensions/fireux-properties/entities/Property/),
-  [Portfolio](../../packages/extensions/fireux-properties/entities/Portfolio/),
-  [Supplier](../../packages/extensions/fireux-suppliers/entities/Supplier/), and
+- [Supplier](../../packages/extensions/fireux-suppliers/entities/Supplier/) and
   [Business](../../packages/extensions/fireux-businesses/entities/Business/)
   register Entity components and composables through their native layer configs.
   Pages and API entry points live in `app/pages/` and `server/api/`. Their Entity
@@ -141,18 +143,17 @@ signatures are at different stages of [alignment](../roadmaps/fireux-priorities.
   is the reference for [server operations](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/server/)
   and [validation shared by Create and Update](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/server/input.ts).
   Its [shared model](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/shared/item.model.ts)
-  describes the native record. [`useKitchenItem(kitchenId)`](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/composables/useKitchenItem.ts)
-  exposes independent Collection and Detail acquisitions.
+  describes the native record.
 - [Shift](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Shift/)
   is another Record under `entities/Kitchen/records/`.
 - [Menu](../../packages/extensions/fireux-kitchens/entities/Menu/) stays at
-  `entities/Menu/` with the `KitchenMenu` discovery prefix. Its [Collection page](../../projects/misebox/misebox-app/app/pages/workspace/menus/index.vue)
-  renders the owner’s Collection. Both Menu views use [useKitchenMenu](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useKitchenMenu.ts).
+  `entities/Menu/` with the `KitchenMenu` discovery prefix.
   See [classification](entities.md#kitchen-owned-menu-identity).
 
 [Workspace](workspace.md) is a management environment, independent of
 domain ownership. The shared layout resolves the App’s `WorkspaceLayout` component.
-Entity selection, record readers and commands stay with their domain owners.
+Workspace selects the Entity and enforces reference access. Record readers
+and domain commands stay with their owners.
 
 The Service/Offering boundary remains open. An App may organize
 its own feature components under an entity while keeping reusable domain
@@ -172,5 +173,7 @@ Use the discovery prefix plus a responsibility filename, such as
 | `Create.vue`, `Edit.vue` | Independent creation or editing workflows where justified |
 
 Keep specialised components for distinct work, such as Menu publishing.
-An Entity's `WorkspaceIndex.vue` can present the selected Entity and offer first creation.
+Group Entity Workspace components under `components/Workspace/`. Nuxt resolves
+`Kitchen/components/Workspace/Footer.vue` as `KitchenWorkspaceFooter`. Add Sidebar only where needed.
+The App owns `app/components/Workspace/Layout.vue` (`WorkspaceLayout`).
 Extract for a coherent interaction and avoid forwarding-only components.

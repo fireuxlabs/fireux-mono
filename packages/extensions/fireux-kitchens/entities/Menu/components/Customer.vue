@@ -32,31 +32,21 @@
 </template>
 
 <script setup lang="ts">
-import type { CustomerRow } from '../shared/sections'
+import type { CustomerMenu } from '../shared/sections'
 import { formatPrice } from 'fireux-core/format-price'
-import { menuTheme, fonts, type MenuTheme } from '../shared/theme'
+import { menuTheme, fonts } from '../shared/theme'
 
-const props = defineProps<{
-  menuId: string
-  menu: {
-    theme?: MenuTheme
-    kitchen: string
-    name: string
-    description: string
-    currency?: string
-    items: CustomerRow[]
-  }
-}>()
-const theme = computed(() => menuTheme(props.menuId, props.menu.theme))
+const props = defineProps<{ menu: CustomerMenu }>()
+const theme = computed(() => menuTheme(props.menu.theme))
 </script>
 
 <style scoped>
 .paper {
   container-type: inline-size;
   min-height: 100%;
-  background: v-bind('theme.background');
-  color: v-bind('theme.foreground');
-  font-family: v-bind('fonts[theme.bodyFont]');
+  background: v-bind('theme.colours.background');
+  color: v-bind('theme.colours.foreground');
+  font-family: v-bind('fonts[theme.fonts.body]');
   overflow-wrap: anywhere;
 }
 .edition {
@@ -72,7 +62,7 @@ header p {
   font-weight: 600;
 }
 h1, h2 {
-  font-family: v-bind('fonts[theme.headingFont]');
+  font-family: v-bind('fonts[theme.fonts.heading]');
   line-height: 1.08;
   text-wrap: balance;
   font-weight: 600;
@@ -83,7 +73,7 @@ h1 {
   font-size: clamp(2rem, 10cqi, 4.5rem);
 }
 h2 {
-  color: v-bind('theme.accent');
+  color: v-bind('theme.colours.accent');
   margin: 2rem 0 1.35rem;
   padding: .9rem 0;
   font-size: clamp(1.2rem, 4.5cqi, 1.75rem);

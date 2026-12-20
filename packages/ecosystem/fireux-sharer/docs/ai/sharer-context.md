@@ -97,7 +97,6 @@ out of living context.
 - Build or type-check `fireux-sharer` after package contract changes.
 - Inspect affected module/layer registration and run relevant source-owned tests.
 - Run focused smoke checks for the Sharer and Kjordi root routes.
-- Run `git diff --check` before handoff; the former guard suite is removed.
 - Verify remote Firebase Auth before enabling a private management or member
   capability. Both Apps bind to the declared `sharer-ecosystem` Firebase
   project; Kjordi does not own a second Auth backend. An Identity Toolkit
@@ -117,8 +116,4 @@ out of living context.
   be written into runtime manifests, public configuration, or generated output.
 
 ## Living-context maintenance
-
-Keep this file source-directed and durable. Update repo-wide context only when
-a Sharer decision becomes a FireUX-wide rule. Point to current source, available
-tests, and `docs/concepts/sharer.md` instead of copying implementation details or task
-history here.
+Refresh stable sharing boundaries with the [Sharer map](../../../../../docs/concepts/sharer.md).

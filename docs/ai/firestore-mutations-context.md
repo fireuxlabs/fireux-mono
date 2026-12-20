@@ -60,8 +60,10 @@ Separate bindings retain their own lifecycle and Rules authority.
 
 Firebase Auth establishes identity. For an admitted App, a trusted document
 at `apps/{appId}/users/{uid}` establishes participation. The
-[AppUser transaction](../../packages/core/fireux-core/entities/AppUser/server/create.ts)
-checks App admission and membership before creating `{}` on explicit request.
+[Workspace creation transaction](../../packages/extensions/fireux-workspace/server/create.ts)
+checks admission and membership. Automatic first creation at Workspace entry can establish missing
+[Core participation](../../packages/core/fireux-core/entities/AppUser/server/create.ts)
+with trusted initial fields in the same commit as the Entity and reference.
 Preserve all existing fields, including profile, consent and extension data.
 Workspace owns `myWorkspaces`. Enforce resource access separately.
 See [Core Auth and AppUser](../../packages/core/fireux-core/README.md#auth-and-appuser).
@@ -71,10 +73,11 @@ Project creation when relationships must be established together. A
 relationship move is a separately authorized operation. Do not hide it
 inside an ordinary record update.
 
-For the Kitchen Workspace MVP, the verified user’s Misebox AppUser
-`myWorkspaces` entry of type `kitchen` and exact document ID grants read and edit
-access. Create the Kitchen and its reference atomically.
-Nitro rechecks the current reference in write transactions. Authored Rules
+For private Workspace Entity operations, [Workspace](../../packages/extensions/fireux-workspace/README.md)
+requires the verified AppUser's exact type and document ID in `myWorkspaces`.
+Create the Entity and its reference atomically. Recheck App admission and the
+reference inside write transactions. Preserve the [Project ownership safeguard](../../packages/extensions/fireux-projects/README.md)
+pending reconciliation. For Misebox Kitchens, authored Rules
 check the same relationship for direct Kitchen reads and deny client AppUser
 writes. Stored assignments, grant indexes and timestamps confer no Kitchen
 Workspace access. See the [Kitchen acquisition source](../../packages/extensions/fireux-kitchens/entities/Kitchen/server/read.ts)
@@ -100,10 +103,6 @@ and its [Kitchen access contract](../../packages/extensions/fireux-kitchens/READ
   risk real records or access. Live repairs, migrations and deployments require
   separate authorization. Source tests, authored Rules, deployed Rules, stored
   data and production access are separate evidence. Report what was exercised.
-
-The [Core foundation verification record](../reviews/2026-12-05-core-firestore-phase-2-source-review.md)
-captures the native emulator and named-target checks. Use the owner's current
-source and tests when verifying a specific writer.
 
 ## Explicit open development Rules
 

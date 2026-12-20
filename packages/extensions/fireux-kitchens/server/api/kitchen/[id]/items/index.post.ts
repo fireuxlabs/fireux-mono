@@ -1,15 +1,11 @@
 // packages/extensions/fireux-kitchens/server/api/kitchen/[id]/items/index.post.ts
-import { createError, defineEventHandler, readBody, setResponseStatus } from 'h3'
+import { defineEventHandler, readBody, setResponseStatus } from 'h3'
 import { createItem } from '../../../../../entities/Kitchen/records/Item/server/create'
-import { hasMiseboxKitchenWorkspace } from '../../../../../entities/Kitchen/server/read-scope'
-import { requireKitchenTarget } from '../../../../../entities/Kitchen/server/require-read'
+import { requireKitchenWorkspace } from '../../../../../entities/Kitchen/server/read'
 
 export default defineEventHandler(async (event) => {
-  if (!hasMiseboxKitchenWorkspace(event)) {
-    throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
-  }
-  const { reference, uid } = await requireKitchenTarget(event)
-  const item = await createItem(reference, uid, () => readBody(event))
+  const scope = await requireKitchenWorkspace(event)
+  const item = await createItem(scope, () => readBody(event))
   setResponseStatus(event, 201)
   return item
 })

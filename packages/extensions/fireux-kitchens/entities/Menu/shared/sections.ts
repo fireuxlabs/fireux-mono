@@ -23,16 +23,13 @@ export function customerRows(
   menu: Menu,
   itemFor: (id: string) => Pick<KitchenItem, 'name' | 'description'> | undefined,
   currency?: string,
-  sectionId?: string | null,
 ) {
   const rows = []
   for (const { section, items } of menuGroups(menu)) {
     for (const [index, row] of items.entries()) {
       const item = itemFor(row.item_id)
       const { price, options, extras } = row
-      // Validate the entire Menu even when Studio previews a single section.
       if (!item?.name.trim() || (!currency && (price !== undefined || options || extras))) return null
-      if (sectionId !== undefined && (section?.id ?? null) !== sectionId) continue
       rows.push({
         name: row.name ?? item.name,
         description: item.description,
@@ -50,4 +47,8 @@ export function customerRows(
   return rows
 }
 
-export type CustomerRow = NonNullable<ReturnType<typeof customerRows>>[number]
+export type CustomerMenu = Pick<Menu, 'name' | 'description' | 'theme'> & {
+  kitchen: string
+  currency?: string
+  items: NonNullable<ReturnType<typeof customerRows>>
+}

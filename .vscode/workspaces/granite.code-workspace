@@ -10,6 +10,7 @@
     "files.exclude": {
       "projects/bringli": true,
       "projects/buenohost": true,
+      "projects/fairtrace": true,
       "projects/fireux": true,
       "projects/misebox": true,
       "projects/sharer": true,

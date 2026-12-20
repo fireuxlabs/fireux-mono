@@ -1,6 +1,8 @@
 <!-- docs/task-5-workspace-manifestation.md -->
 # Task 5 — Workspace manifestation
 
+> Historical brief. The instructions and approvals below applied to the original task only. See the [Canon](concepts/fireux.md) for current conventions.
+
 Status: developer-authorised Misebox slice under the
 [Alpha 6 handover](handoffs/2026-12-11-alpha-6-zero-wombling.md).
 

@@ -15,8 +15,8 @@ independent of subscription tier. A Business can use Free.
 `fireux-businesses` owns the independent `businesses` root, profile commands,
 optional Place links, membership-bound Business access and the organisational
 Team roster. Place owns locations. App owns branding, deployment and membership.
-Bookings owns its reusable lifecycle, provider operations and optional Business-scoped availability/booking tools. The optional Bookings native layer adds `/workspace/business/bookings`; Business does not depend on Bookings. Core owns the
-Workspace shell, selection, membership lifetime checks and shared Team controls.
+Bookings owns its reusable lifecycle, provider operations and optional Business-scoped availability/booking tools. The optional Bookings native layer adds `/workspace/business/bookings`; Business does not depend on Bookings.
+The [Business reader](../../entities/Business/server/workspace.ts) checks membership and Business access.
 Roster membership alone never grants account access. The existing Place-based directory contribution used by Jobs and Supplier selection creates a root-managed Business identity only, without Team or access grants. An employee recording an employer does not become its operator. Managed Workspace creation is the separate root/Team/access transaction. It honors the App's explicit Workspace creation policy and `business` capacity. The shared creation control counts retained membership grants, including missing roots. Team capacity is separately configured as `business.team`. Current protected commands
 require current App membership and its exact Business access grant, and validate
 management scope. Business profile fields do not confer a Business subscription.
@@ -31,10 +31,7 @@ management scope. Business profile fields do not confer a Business subscription.
   creation, profile updates and shared input validation.
 - `entities/Business/server/team/`: authority and roster commands.
 - `entities/Business/server/mutation-targets.ts`: root, Team and access targets.
-- `entities/Business/composables/useBusinessWorkspace.ts`: selected authorised
-  collection and captured browser command intent.
-- `entities/Business/components/`: Business presentation.
-- `app/pages/workspace/business`: Core-framed Workspace entrance.
+- [Business Collection](../../entities/Business/composables/useBusinessCollection.ts) owns directory acquisition.
 
 ## Migration boundary
 
@@ -58,7 +55,4 @@ real membership or live Calendar integration. No live migration or deployment is
 implied by source changes.
 
 ## Living maintenance
-
-Update this context with stable owner, source or verification changes in the same
-patch. Keep transient task state and chat history out. Global context changes
-only for repo-wide rules. The package README introduces local guidance.
+Update this context when ownership, verification or source entrypoints change.

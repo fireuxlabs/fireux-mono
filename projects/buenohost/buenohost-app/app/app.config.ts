@@ -1,10 +1,7 @@
-import { defineAppConfig } from '#imports'
-
 export default defineAppConfig({
+  app: { name: 'BuenoHost' },
   ui: {
-    colors: {
-      primary: 'sky',
-      neutral: 'slate',
-    },
+    colors: { primary: 'sky', neutral: 'slate' },
+    header: { slots: { toggle: 'hidden' } },
   },
 })

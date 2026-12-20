@@ -1,7 +1,5 @@
 # BuenoHost GPT Context
 
-Updated: 2026-11-12
-Ref: 864d6c09b
 Role: living context
 Scope: BuenoHost ecosystem and its property-hosting apps
 
@@ -17,21 +15,29 @@ global ecosystem app. Tenant apps such as
 `projects/buenohost/ausfinn-apartments` belong to the same ecosystem and
 select their own bounded property targets.
 
-Apps with Property Workspace select `fireux-buenohost/property-layer`, which
-composes Properties, Reservations and BuenoHost in their existing precedence.
-The ecosystem declares selected domain modules through native module dependencies;
-App identity, policy and optional capabilities remain App-owned.
+The global App uses native Nuxt UI and `fireux-core/layer` for its entrance
+and Account. It composes `fireux-workspace/layer` and `fireux-properties/layer`
+for the Property Workspace. Its App ID is `buenohost`. The App's `firebase.config.ts` reads
+the ecosystem's `src/config/firebase/ecosystem.config.ts` directly. The Workspace
+entrance at `/` and `/workspace` restores the selected Property. Only a successful
+acquisition with no references triggers automatic first creation. One transaction
+establishes missing AppUser participation, the Property and its reference.
+Ordinary reads never provision.
+The historical `fireux-buenohost/property-layer` composition remains separate
+for deferred tenants through `fireux-properties/legacy-layer`.
 
 ## Ownership boundaries
 
 - BuenoHost owns ecosystem Firebase configuration and shared brand assets.
   The App owns identity, routes, deployment, and property-specific copy.
-- Properties owns canonical Property identity, Workspace and venue links.
-  Place supplies independently owned venue facts. Preserve protected
-  management, Team, and valuation fields when exposing a public summary.
+- [Property](../../../../extensions/fireux-properties/README.md) owns its model,
+  acquisition and presentation. [Workspace](../../../../../docs/concepts/workspace.md)
+  selects the first `property` reference. Trusted reads require the exact type
+  and document ID on the admitted AppUser. Historical relationships grant no
+  native access.
 - Reservations owns Property-scoped reservation and calendar facts. Authored
   stay or contact copy does not create a reservation or grant access.
-- Workspace uses the active App's scoped Property association. AppUser
+- Respect the active App's authorised Property scope. AppUser
   membership and Team roster do not substitute for the domain's authority.
   Protected reservation management requires its authenticated server runtime.
 - Inspect the App config and package registration before changing either
@@ -61,11 +67,13 @@ Use current source and available tests above this document:
   `rules/reservation-authority.rules` is retained inactive policy, not deployed
   privacy protection.
 - Relevant maps: `docs/concepts/app-config.md`,
-  `docs/concepts/runtime-package.md`, and `packages/core/fireux-core/src/runtime/layouts/README.md`
+  `docs/concepts/runtime-filesystem.md` and `packages/core/fireux-core/README.md`
 
 ## Industry research
 
-The global App owns `projects/buenohost/buenohost-app/app/search-demand.ts`.
+The global App retains commercial copy and industry research under
+`projects/buenohost/buenohost-app/legacy/` outside Nuxt discovery.
+The historical research entrypoint is `legacy/search-demand.ts`.
 It consumes FireUX AI's research contract for sourced operator jobs, ranked proposals,
 Tool hypotheses and independent need/readiness assessments. Research does not
 change Property or Reservation authority, Workspace navigation or tenant-App
@@ -77,6 +85,10 @@ inputs change. Verify shared rendering and evidence references separately from o
 When the ecosystem binding, Firebase project/database, global/tenant roles,
 shared media, brand projections, Property ownership, Reservation authority,
 or availability locking changes, refresh this file against current source.
+For the global App verify prepare, typecheck, build and navigation between
+`/`, `/account`, `/workspace` and `/workspace/overview` on port 3012. Use
+[isolated records](../../../../../tests/property.test.js) for provisioning,
+restoration, account switching and denied access. Check desktop and mobile.
 Verify direct App dependencies, module/layer registration, brand assets,
 Reservation command authority and availability locking through source review
 and relevant tests, plus affected App preparation/build and route checks.
@@ -90,8 +102,5 @@ Follow `docs/ai/firestore-mutations-context.md` for the shared development polic
 and replace it with verified product permissions before shipping.
 
 ## Living-context maintenance
-
-Keep stable BuenoHost ownership and working conventions here. Do not add
-temporary task state, apartment listings, deployment history, chat notes, or
-speculative booking plans. Update repo-wide context only when the change also
-alters the repository-wide contract.
+Refresh this context when BuenoHost ownership or working conventions change.
+Keep apartment listings and booking plans outside it.

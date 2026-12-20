@@ -1,22 +1,22 @@
 # fireux-projects
 
 The [FireUX App](../../../projects/fireux/fireux-app/README.md) uses
-`fireux-projects/layer`. [useProject()](entities/Project/composables/useProject.ts)
-establishes scope without reading. Invoke `.collection()` or `.detail(projectId)`
-independently during setup following the [client acquisition convention](../../../docs/concepts/fireux.md#client-acquisition).
+`fireux-projects/layer`. See the [Canon](../../../docs/concepts/fireux.md#client-acquisition)
+for acquisition and [useProject](entities/Project/composables/useProject.ts) for implementation.
 
-- GET `/api/project` lists owned Projects. GET `/api/project/:projectId` reads
-  one. Both require Firebase authentication and match `owner_id`
-  against the verified UID. [Read operations](entities/Project/server/read.ts)
-  expose only the document ID, name and description.
+- GET `/api/project` and GET `/api/project/:projectId` require a matching
+  Project reference through [Workspace](../fireux-workspace/server/read.ts).
+  Until existing ownership is reconciled, a missing or conflicting `owner_id`
+  also denies access. [Read operations](entities/Project/server/read.ts)
+  expose only ID, name and description.
 - [Project Workspace](entities/Project/composables/useProjectWorkspace.ts)
   follows the [Workspace creation convention](../../../docs/concepts/workspace.md#workspace-creation).
-  An explicit POST `/api/project/workspace/provision` establishes **My Project** with an
+  A bodyless POST `/api/project` establishes **My Project** with an
   empty description. The first Project reference selects one shared Detail
-  for the footer and entrance. The reference alone grants no read access.
-- Collection uses POST `/api/project` for explicit creation. Both routes share
-  [one operation](entities/Project/server/create.ts). Core checks the active
-  FireUX App and membership inside the transaction. The verified UID supplies
+  for the footer and entrance.
+- Collection sends named input to POST `/api/project` for existing participants.
+  [Creation](entities/Project/server/create.ts) checks App admission and participation
+  in the transaction. Only default creation can establish missing participation. The verified UID supplies
   `owner_id`. Firestore generates each Project ID.
 
 The standalone page supplies its own Detail acquisition to the same

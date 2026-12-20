@@ -1,0 +1,12 @@
+{
+  "firestore": [
+    { "database": "fairtrace", "rules": "firestore.rules" }
+  ],
+  "emulators": {
+    "auth": { "host": "127.0.0.1", "port": 28891 },
+    "firestore": { "host": "127.0.0.1", "port": 28892, "websocketPort": 28894 },
+    "hub": { "host": "127.0.0.1", "port": 28895 },
+    "logging": { "host": "127.0.0.1", "port": 28896 },
+    "ui": { "enabled": false }
+  }
+}

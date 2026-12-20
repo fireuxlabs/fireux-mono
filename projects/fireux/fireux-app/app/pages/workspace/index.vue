@@ -1,8 +1,11 @@
-<!-- projects/fireux/fireux-app/app/pages/workspace/index.vue -->
 <template>
-  <ProjectWorkspaceIndex />
+  <ClientOnly>
+    <ProjectDetail :project-detail="projectDetail" />
+  </ClientOnly>
 </template>
 
 <script setup lang="ts">
 definePageMeta({ layout: 'workspace' })
+
+const { projectDetail } = useProjectWorkspace('enter')
 </script>

@@ -26,6 +26,7 @@ const { user, ready } = useAuth()
 const auth = useFirebaseAuth()
 const colorMode = useColorMode()
 const toast = useToast()
+const router = useRouter()
 const name = computed(() => user.value?.isAnonymous ? 'Guest' : user.value?.displayName?.trim() || 'Signed in')
 
 const modes = [
@@ -58,6 +59,8 @@ const items = computed<DropdownMenuItem[][]>(() => {
       async onSelect() {
         if (!auth || auth.currentUser !== account) return
         try {
+          await router.replace('/account')
+          if (router.currentRoute.value.path !== '/account' || auth.currentUser !== account) return
           await signOut(auth)
         } catch {
           toast.add({ title: 'Could not sign out.', color: 'error' })

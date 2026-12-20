@@ -11,13 +11,12 @@ its complete shared venue identity:
 `name`, story, location, `image_url`, `cover_image`, `gallery_images`,
 `logo_image`, `wordmark_image`, and its identity colour. Kitchen is the food
 operation. The [native Kitchen model](../../packages/extensions/fireux-kitchens/entities/Kitchen/shared/kitchen.model.ts)
-owns its presentation, including its name and optional short name, logo and
-profile image. An optional `place_id` references a Place. Place can supply
-initial identity values, and Kitchen presentation reads the Kitchen record.
+owns its name and identity. The [Kitchen Pill](../../packages/extensions/fireux-kitchens/entities/Kitchen/components/Pill.vue)
+uses the authorised Kitchen identity without a Place lookup.
 The document path remains the Kitchen identifier. Place retains its own venue
 profile and `default_currency_code`; Kitchen retains its operating currency.
 
-Historical Kitchen roots used a same-ID Place for venue presentation. That
+**Historical Kitchen composition.** Earlier roots used a same-ID Place for venue presentation. That
 relationship is evidence for the data migration. Existing read paths still
 need to be aligned after migration.
 

@@ -1,6 +1,8 @@
 <!-- docs/task-4-live-kitchen-data-pilot.md -->
 # Task 4 — Live Kitchen data pilot
 
+> Historical brief. The instructions and approvals below applied to the original task only. See the [Canon](concepts/fireux.md) for current conventions.
+
 Status: native La Tap Berne name acquisition, autosave and delivery across
 two open browser pages verified under the [Alpha 6 handover](handoffs/2026-12-11-alpha-6-zero-wombling.md).
 The deployed Rules correction remains separate.
@@ -37,7 +39,7 @@ Verify only authorised ordinary use on the configured target. Any direct live re
 
 ## Reference verification
 
-The existing [Kitchen Detail endpoint](<../packages/extensions/fireux-kitchens/server/api/kitchen/[id]/detail.get.ts>)
+The existing [Kitchen Detail endpoint](https://github.com/fireuxlabs/fireux-mono/blob/9a46d58fc85f9365015d7592893b6dc1a28b9958/packages/extensions/fireux-kitchens/server/api/kitchen/%5Bid%5D/detail.get.ts)
 checks the current App and Kitchen scope. The canonical editor uses the
 authorized ID to bind the document in the configured named database with
 VueFire. The existing authorised PATCH persists edits.

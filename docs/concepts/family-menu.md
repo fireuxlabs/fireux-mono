@@ -17,9 +17,9 @@ documents the operator and customer flows available in the native App.
 | --- | --- |
 | Kitchen | Workspace Entity that owns reusable Items and the operating currency |
 | KitchenItem | Kitchen-owned Record with reusable Item identity and Kitchen context |
-| Menu | Kitchen-scoped Entity that organizes offerings and owns its publication state |
-| MenuItem | One commercial offering referencing a Kitchen Item |
-| MenuSection | Heading with an ordered list of offering IDs |
+| Menu | Kitchen-scoped Entity that organizes MenuItems and owns its publication state |
+| MenuItem | One sale configuration referencing a Kitchen Item |
+| MenuSection | Heading with an ordered list of MenuItem IDs |
 | ItemOption | Named alternative with its complete selling price |
 | ItemExtra | Optional addition with its incremental amount |
 | Service | Customer access and serving context for selected Menus |
@@ -38,9 +38,9 @@ daily maintenance and customer sharing before unrelated enrichment.
   `merchandise`), photography and future availability. It carries no Menu
   memberships, serving sizes, selling options or standard selling prices.
 - Menu owns identity, presentation, publication, sections and commercial
-  composition. Several offerings may use the same preparation, such as a
+  composition. Several MenuItems may use the same preparation, such as a
   tapa and a side. Each has its own name override, pricing and extras.
-- Future Order lines capture the selected offering and quantity. Fulfilment
+- Future Order lines capture the selected MenuItem and quantity. Fulfilment
   coordinates delivery of that selection.
 
 ## Native Menu contract
@@ -49,22 +49,18 @@ daily maintenance and customer sharing before unrelated enrichment.
 lives at `kitchens/{kitchenId}/menus/{menuId}`. Its embedded `items` have stable
 Menu-local IDs. Each `item_id` references a preparation in the same Kitchen.
 A section owns its name, optional description and ordered `menuItemIds`.
-An offering can appear once in each of several sections. Editing that offering
+A MenuItem can appear once in each of several sections. Editing that MenuItem
 changes every appearance. Reordering one section changes only its list.
 
-Unassigned is derived from active offerings with no section reference, in
-Menu order. Removing a section keeps all offerings and other references.
-Studio and the guest page use the same groups. They omit empty headings,
+Unassigned is derived from active MenuItems with no section reference, in
+Menu order. Removing a section keeps all MenuItems and other references.
+Preview and the guest page use the same groups. They omit empty headings,
 show Unassigned without a heading and exclude internal IDs from customer rows.
 
-Food, Drinks and Merchandise select Items by `food`, `drink` and
-`merchandise` respectively. Configured offerings come first. Each remaining
-eligible Item contributes one implicit Unassigned offering in document ID order.
-Its stable ID survives the first edit. An additional offering gets a new ID.
-Moving implicit rows pins only the required prefix. A category change leaves
-ineligible configurations and their section positions dormant until the Item
-returns. A default retains at least one offering per qualifying Item.
-Custom Menus select their own Items across categories.
+The Kitchen's `menus` subcollection determines which Menus exist.
+Catalogue creation saves only the Item. Creation in a Menu saves the Item
+and its MenuItem atomically. Every Menu accepts mixed categories.
+Renaming a Menu or reclassifying an Item leaves membership intact.
 
 Before using the new shape against existing placements, rehearse the transition
 in [the emulator](../../tests/misebox.test.js). Retain the preimage and document
@@ -73,37 +69,33 @@ corresponding ordered list. Review duplicate sources, dangling links and mixed
 formats separately. Compare public output and verify rollback with a version
 precondition. Hosted cutover requires separate approval.
 
-Kitchen creation supplies the defaults. Collection and Detail independently
-acquire Menus and share publication through the same update operation.
-Collection needs no Detail request to publish or withdraw. Workspace supplies
-the Kitchen scope. The
-[update operation](../../packages/extensions/fireux-kitchens/entities/Menu/server/update.ts)
+The Collection projects `MenuCard` fields and counts the stored arrays directly.
+Detail validates the selected Menu's contents and owns publication controls.
+Workspace supplies the Kitchen scope. The [Menu commands](../../packages/extensions/fireux-kitchens/entities/Menu/shared/menu.command.ts)
+cover edits, publication, sections and MenuItems. The
+[update operation](../../packages/extensions/fireux-kitchens/entities/Menu/server/update/index.ts)
 checks Kitchen authority in its transaction and resolves added Items from
 that Kitchen. Existing stored metadata is preserved. The same transaction boundary covers publication.
 
 The [Menu reader](../../packages/extensions/fireux-kitchens/entities/Menu/server/read.ts)
 derives Item Detail's **Appears on** list from the acquired Item and one
-Kitchen-scoped Menu query. Automatic membership follows category and manual
-membership follows stored offerings. Profile links target an offering ID.
-The Gallery counts each active offering once across all sections and reuses
-category results for its labels. Empty Menus have none.
+Kitchen-scoped query of stored MenuItems. Item links target a MenuItem ID.
 
 ## Appearance and access
 
 An optional Menu-owned `theme` sets background, foreground, accent and two
 typefaces. Themes without an accent resolve the palette's default. The accent
-highlights section headings and cover details. Covers, Studio previews and public pages resolve the same
+highlights section headings. Covers, previews and public pages resolve the same
 [Menu defaults](../../packages/extensions/fireux-kitchens/entities/Menu/shared/theme.ts).
 Kitchen appearance is independent. The server validates supported choices and
 projects display fields only.
 
 Kitchen operators can edit appearance through the authorised Menu transaction.
-Default names remain protected. Publication eligibility applies independently
-to every existing native Menu.
+Each Menu can be renamed and published independently.
 
 ## Item offer denomination
 
-Kitchen supplies one operating currency. An offering is unpriced, has one
+Kitchen supplies one operating currency. A MenuItem is unpriced, has one
 selling price or has named options with explicit total prices. These states
 are mutually exclusive. Equal totals are valid. Extras carry additional
 amounts. Zero is explicit. An absent price never supplies an option price.
@@ -113,17 +105,17 @@ The Menu update operation validates denomination against the Kitchen. Changing a
 configured Kitchen currency is unavailable in the current native command.
 Currency transitions and advanced pricing remain later product work. The
 [Kitchen update command](../../packages/extensions/fireux-kitchens/entities/Kitchen/server/update.ts)
-owns configuration validation. The Menu command validates offering amounts.
+owns configuration validation. The Menu command validates MenuItem amounts.
 
 ## Publication and customer access
 
-A Menu starts private. Publish and Withdraw change `public_menu_enabled` on that
-record. Only an explicit true enables the public route. Publishing requires
+A Menu starts private. Publish and Withdraw write `published`. Only an explicit
+`true` enables the public route. The reader checks `public_menu_enabled` only
+when `published` is absent on an unmigrated document. Publishing requires
 a non-anonymous Kitchen operator, a populated Menu, resolvable Items and
-currency for any prices. Withdraw a custom Menu before removing its last offering.
-A published default stays available at its URL even when reclassification
-empties it. Saving an Item changes the public result on the next request. The [guest projection](../../packages/extensions/fireux-kitchens/entities/Menu/server/public.ts)
-returns only display fields and current offering amounts for a published
+currency for any prices. Withdraw a Menu before removing its last MenuItem.
+The [guest projection](../../packages/extensions/fireux-kitchens/entities/Menu/server/public.ts)
+returns only display fields and current MenuItem amounts for a published
 native Menu. A private or unpublished Menu is unavailable at its guest link.
 The guest link uses the Kitchen and Menu IDs and remains the same across
 publication changes. Authenticated Kitchen management remains separate from that link.
@@ -143,7 +135,7 @@ Orders map](menu-ordering.md) and [fulfilment map](order-processing-kitchen-fulf
 route work on existing Order consumers.
 
 The parked availability decision is KitchenItem `available` across all its
-offerings. Selling out preserves Menu membership and configuration.
+MenuItems. Selling out preserves Menu membership and configuration.
 Submission must check current availability once ordering is in scope. The
 [roadmap](../roadmaps/fireux-priorities.md#current-checkpoint) tracks what is
 scheduled.
@@ -157,10 +149,16 @@ such as Collection or Delivery. The
 records the product language. Browsing a published Menu is independent of
 Services.
 
+## Outstanding historical retirement
+
+Reconcile the historical Menu payload used by Template One and Friiites and the
+navigation helpers used by Bären and La Tap Berne before retiring the old
+`fireux-kitchens/src/runtime/menu/` implementation.
+
 ## Verification
 
 Read the owning route and Menu command before changing record shape or
 authority. Verify on disposable data that private Menus stay private,
 authorized edits apply to the exact Kitchen and Menu, and the guest view
-reflects saved offering prices and unpublishing. Verify retained consumers
+reflects saved MenuItem prices and unpublishing. Verify retained consumers
 only when their registration, contracts, or source change.

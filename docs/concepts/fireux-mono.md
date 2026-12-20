@@ -10,11 +10,11 @@ Map the repository's package lanes and the shortest path from an App entrypoint
 to its owning package. For the platform stack, start at
 [FireUX Canon](fireux.md). The native reset uses the
 [Core README](../../packages/core/fireux-core/README.md) and
-[development checkpoint](../handoffs/2026-11-26-native-core-checkpoint.md)
+[development checkpoint](../roadmaps/fireux-priorities.md#current-checkpoint)
 for its active source and consumers. The wider workspace includes historical
 composition and imports awaiting migration.
 
-- [Repository ownership](lasagne.md)
+- [App composition](fireux.md#active-spine)
 - [Runtime filesystem](runtime-filesystem.md)
 - [Package contracts](runtime-package.md)
 - [Workspace commands](../../tools/ide/README.md)
@@ -47,6 +47,9 @@ separate inventories. The no-FireUX embed harness is a static project
 exception, not a reusable library.
 
 ## Dependency direction
+
+Apps own routes and compose named layouts around page content. Introduce a
+provider only for a demonstrated responsibility with actual consumers.
 
 Implementation remains with the lowest layer that owns its complete meaning
 and authority:

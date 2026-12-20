@@ -1,0 +1,26 @@
+{
+  "name": "fireux-agencies",
+  "version": "0.1.0",
+  "description": "Native Agency Workspace for FairTrace",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./layer": "./nuxt.config.ts",
+    "./package.json": "./package.json"
+  },
+  "files": ["nuxt.config.ts", "entities", "server"],
+  "engines": {
+    "node": ">=22.23 <23",
+    "pnpm": "11.9.0"
+  },
+  "dependencies": {
+    "fireux-core": "workspace:*",
+    "fireux-workspace": "workspace:*"
+  },
+  "peerDependencies": {
+    "firebase-admin": "^12.7.0",
+    "h3": "^1.15.4",
+    "nuxt": "^4.6.1",
+    "vue": "^3.5.43"
+  }
+}

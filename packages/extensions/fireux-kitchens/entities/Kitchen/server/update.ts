@@ -1,9 +1,9 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/server/update.ts
-import type { DocumentReference } from 'firebase-admin/firestore'
+import type { WorkspaceEntityScope } from 'fireux-workspace/server/read'
 import { isCurrency } from 'fireux-core/currency'
 import { createError } from 'h3'
 import type { KitchenChanges } from '../shared/kitchen.model'
-import { projectKitchen, readKitchen } from './read'
+import { readKitchenDetail } from './read'
 
 function readChanges(input: unknown): KitchenChanges {
   if (!input || typeof input !== 'object' || Array.isArray(input)) {
@@ -37,18 +37,21 @@ function readChanges(input: unknown): KitchenChanges {
   }
 }
 
-export async function updateKitchen(reference: DocumentReference, uid: string, readInput: () => Promise<unknown>) {
-  return reference.firestore.runTransaction(async (transaction) => {
-    const existing = await readKitchen(reference, uid, transaction)
-    const kitchen = projectKitchen(existing)
-    if (!kitchen) throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
+export async function updateKitchen(scope: WorkspaceEntityScope, readInput: () => Promise<unknown>) {
+  return scope.collection.firestore.runTransaction(async (transaction) => {
+    const { reference, kitchen } = await readKitchenDetail(scope, transaction)
 
-    const changes = readChanges(await readInput())
-    if (changes.currency && kitchen.currency && changes.currency !== kitchen.currency) {
+    const { currency, visible, ...fields } = readChanges(await readInput())
+    if (currency && kitchen.identity.currency && currency !== kitchen.identity.currency) {
       throw createError({ statusCode: 409, statusMessage: 'Changing a configured Kitchen currency is unavailable.' })
     }
 
-    transaction.update(reference, changes)
+    const identity = {
+      ...(currency && { currency }),
+      ...(visible !== undefined && { visible }),
+    }
+    const changes = { ...fields, ...(Object.keys(identity).length && { identity }) }
+    transaction.set(reference, changes, { merge: true })
     return changes
   })
 }

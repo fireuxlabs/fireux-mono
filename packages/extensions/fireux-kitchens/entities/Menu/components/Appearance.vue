@@ -7,23 +7,23 @@
     <template #content>
       <div class="appearance">
         <strong>Menu appearance</strong>
-        <div class="sample" :style="{ background: theme.background, color: theme.foreground }">
-          <span :style="{ fontFamily: fonts[theme.headingFont] }">{{ menu.name }}</span>
-          <small :style="{ fontFamily: fonts[theme.bodyFont], color: theme.accent }">{{ palette }} · {{ theme.headingFont }} / {{ theme.bodyFont }}</small>
+        <div class="sample" :style="{ background: theme.colours.background, color: theme.colours.foreground }">
+          <span :style="{ fontFamily: fonts[theme.fonts.heading] }">{{ menu.name }}</span>
+          <small :style="{ fontFamily: fonts[theme.fonts.body], color: theme.colours.accent }">{{ palette }} · {{ theme.fonts.heading }} / {{ theme.fonts.body }}</small>
         </div>
         <div class="swatches" role="group" aria-label="Colour palette">
           <button
             v-for="(pair, label) in palettes" :key="label" :aria-label="label" :title="label"
             :aria-pressed="label === palette" :disabled="busy" :style="{ background: pair.background, color: pair.foreground }"
-            @click="change(pair)"
+            @click="change({ colours: pair })"
           >Aa</button>
         </div>
         <label>Accent
-          <USelect aria-label="Accent colour" :items="accents" :model-value="theme.accent" :disabled="busy"
-            @update:model-value="change({ accent: $event })" />
+          <USelect aria-label="Accent colour" :items="accents" :model-value="theme.colours.accent" :disabled="busy"
+            @update:model-value="change({ colours: { ...theme.colours, accent: $event } })" />
         </label>
-        <label>Headings <USelect aria-label="Heading font" :items="typefaces" :model-value="theme.headingFont" :disabled="busy" @update:model-value="change({ headingFont: $event })" /></label>
-        <label>Body <USelect aria-label="Body font" :items="typefaces" :model-value="theme.bodyFont" :disabled="busy" @update:model-value="change({ bodyFont: $event })" /></label>
+        <label>Headings <USelect aria-label="Heading font" :items="typefaces" :model-value="theme.fonts.heading" :disabled="busy" @update:model-value="change({ fonts: { ...theme.fonts, heading: $event } })" /></label>
+        <label>Body <USelect aria-label="Body font" :items="typefaces" :model-value="theme.fonts.body" :disabled="busy" @update:model-value="change({ fonts: { ...theme.fonts, body: $event } })" /></label>
         <div>
           <UButton label="Save appearance" color="neutral" :disabled="busy || !draft" @click="submit" />
           <UButton label="Cancel" color="neutral" variant="ghost" :disabled="busy" @click="cancel" />
@@ -34,29 +34,30 @@
 </template>
 
 <script setup lang="ts">
-import type { Menu, MenuCommand } from '../shared/menu.model'
+import type { MenuCommand } from '../shared/menu.command'
+import type { Menu } from '../shared/menu.model'
 import { accentChoices, fonts, menuTheme, palettes, type MenuTheme } from '../shared/theme'
 
 const props = defineProps<{
-  menu: Menu & { id: string }
+  menu: Menu
   busy: boolean
   save: (command: MenuCommand) => Promise<boolean>
 }>()
 const draft = defineModel<MenuTheme>()
 const open = ref(false)
 const typefaces = Object.keys(fonts) as (keyof typeof fonts)[]
-const saved = computed(() => menuTheme(props.menu.id, props.menu.theme))
+const saved = computed(() => menuTheme(props.menu.theme))
 const theme = computed(() => draft.value ?? saved.value)
-const palette = computed(() => Object.entries(palettes).find(([, pair]) => pair.background === theme.value.background)?.[0])
-const accents = computed(() => Object.entries(accentChoices(theme.value.background))
+const palette = computed(() => Object.entries(palettes).find(([, pair]) => pair.background === theme.value.colours.background)?.[0])
+const accents = computed(() => Object.entries(accentChoices(theme.value.colours.background))
   .map(([label, value]) => ({ label, value })))
 
 function change(fields: Partial<MenuTheme>) {
   const next = { ...theme.value, ...fields }
   const original = saved.value
-  draft.value = next.background === original.background && next.accent === original.accent &&
-    next.headingFont === original.headingFont &&
-    next.bodyFont === original.bodyFont ? undefined : next
+  draft.value = next.colours.background === original.colours.background && next.colours.accent === original.colours.accent &&
+    next.fonts.heading === original.fonts.heading &&
+    next.fonts.body === original.fonts.body ? undefined : next
 }
 
 function cancel() {

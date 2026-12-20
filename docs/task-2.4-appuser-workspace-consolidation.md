@@ -1,5 +1,7 @@
 # Task 2.4 — AppUser and Workspace consolidation
 
+> Historical brief. The instructions and approvals below applied to the original task only. See the [Canon](concepts/fireux.md) for current conventions.
+
 **Status:** Agreed architectural direction, 10 December 2026. Implementation pending. This handover supersedes the previous proposal to retain application-specific AppUser routes.
 
 ## Agreed architecture

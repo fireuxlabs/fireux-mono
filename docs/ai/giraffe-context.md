@@ -11,12 +11,9 @@ forward under the new name. Historical handoffs retain the Giraffe name.
 ## Purpose and ownership
 
 Inherit [AGENTS.md](../../AGENTS.md) and [repository working guidance](gpt-context.md).
-Use the primary FireUX Mono checkout on `main`. The dedicated Shape Codex
-chat owns the methodology and its analysis. Product decisions remain with
-the user. FireUX Main owns architecture, canon, implementation, and
-integration. Trace owns industry research and requirement discovery. Ignite
-turns approved decisions into application plans. These responsibilities share
-the same repository, branch, and worktree.
+Shape owns the method and analysis. Trace owns industry research and
+requirement discovery. Ignite turns approved decisions into application plans.
+Daniel determines product direction and architecture.
 
 When commissioned to complete a design cycle, Shape owns the progression
 from the available handoff through alignment, presentation, and evaluation.
@@ -30,8 +27,7 @@ and its boundaries, public or operator evidence, and the preceding discovery
 output where relevant. Keep existing software, source, navigation, and prior
 product proposals out of discovery. Freeze the industry-derived handoff before
 product alignment. Misebox is the first practice case for this boundary.
-See the [Giraffe handoff and findings](../audits/Giraffe.md),
-[FireUX canon](../concepts/fireux.md), and [Workspace concept](../concepts/workspace.md).
+See the [FireUX canon](../concepts/fireux.md), and [Workspace concept](../concepts/workspace.md).
 
 ## Method
 

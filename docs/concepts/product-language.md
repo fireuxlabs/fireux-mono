@@ -11,7 +11,7 @@ Role: map, not canon
 | FireUX | Shared platform for composing Apps and their domain capabilities. |
 | Ecosystem | Organization of related Apps, identities, and shared composition. |
 | App | An experience and authority boundary with its own routes and product responsibilities. |
-| Workspace | The management experience for a selected Entity. |
+| Workspace | An optional operator environment usable before and after Entity selection. |
 | Capability | A coherent domain responsibility the Workspace can expose. |
 | Tool | A bounded operation or experience with a useful outcome. |
 | Product | An offer a customer can adopt or buy. It can expose existing capabilities or Tools. |
@@ -20,6 +20,17 @@ The [Entity map](entities.md#working-vocabulary) owns technical
 classification. The [Workspace capability map](family-workspace-capability-tool.md)
 owns management vocabulary. The owning App determines its public language.
 
+## Product descriptions
+
+These descriptions can overlap. They do not determine App roles, permissions
+or package structure. Core is common to all Apps. Adopt Workspace where useful.
+
+- **Workspace-driven SaaS** centres on managing an [Entity](entities.md#workspace-entity-family).
+- **Standalone tools and capability providers** offer a focused operation directly or to another App, as Go QR and Sproochli do.
+- **Discovery and sharing products** help people find or share content, as in Sharer.
+- **Branded digital experiences** present a distinct customer experience, as in Apps That Slap.
+- **Tenant applications** adapt an existing product to a particular operator or brand, as Book with Nats does for BuenoHost.
+
 ## Misebox example
 
 Misebox applies shared FireUX concepts to hospitality. The
@@ -27,8 +38,7 @@ Misebox applies shared FireUX concepts to hospitality. The
 MenuItem, Menu, Service, and Order. The
 [Kitchens glossary](../../packages/extensions/fireux-kitchens/docs/menu-service-glossary.md)
 defines channel, fulfilment, interaction, and serving terms. Menu Hosting
-and assisted Menu Express remain distinct offers under the
-[approved Misebox product hierarchy](../audits/2026-11-30-misebox-workspace-direction.md#product-decisions).
+and assisted Menu Express remain distinct [commercial offers](../roadmaps/fireux-priorities.md#decisions-to-confirm-before-scheduling).
 
 ## Tense and release state
 

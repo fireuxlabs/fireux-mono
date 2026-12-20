@@ -76,6 +76,11 @@ const presentation = {
     icon: '$(database)',
     commandId: 'fireuxToolbar.startGranite',
   },
+  fairtrace: {
+    name: 'FairTrace',
+    icon: '$(search)',
+    commandId: 'fireuxToolbar.startFairTrace',
+  },
   slap: {
     name: 'Slap',
     icon: '$(sparkle)',

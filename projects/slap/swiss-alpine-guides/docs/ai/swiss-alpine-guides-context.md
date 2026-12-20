@@ -63,8 +63,5 @@ cleanup. A successful build does not prove live email delivery or booking.
 Verify the preview target, artifact and Rules independently before any authorised deployment.
 
 ## Living-context maintenance
-
-Update this file with stable ownership, flow or verification changes in the
-same edit. Point at current source rather than duplicating implementation.
-Keep progress, temporary blockers, chat history and release snapshots in the
-README or task report. Change global context only for a repo-wide rule change.
+Refresh stable ownership, flow and verification changes here. Report temporary
+blockers and release status with the task.

@@ -44,7 +44,11 @@ export function useKitchen() {
       try {
         const saved = await $firebaseFetch(path.value, { method: 'PATCH', body: changes, signal })
         if (signal?.aborted || scope !== scopeKey.value || !current.value) return
-        data.value = { ...current.value, ...saved }
+        data.value = {
+          ...current.value,
+          ...saved,
+          identity: { ...current.value.identity, ...saved.identity },
+        }
         return saved
       } catch (cause) {
         const code = (cause as { statusCode?: number })?.statusCode
@@ -60,9 +64,5 @@ export function useKitchen() {
     return { data: current, status, error, refresh, update }
   }
 
-  function provision(signal: AbortSignal) {
-    return $firebaseFetch('/api/kitchen/workspace/provision', { method: 'POST', signal })
-  }
-
-  return { collection, detail, provision }
+  return { collection, detail }
 }

@@ -1,5 +1,3 @@
-import type { FireuxEcosystemConfig } from 'fireux-core/types/ecosystem'
-
 export const ecosystemConfig = {
   id: 'fireux-buenohost',
   name: 'buenohost',
@@ -17,4 +15,4 @@ export const ecosystemConfig = {
   ssr: {
     region: 'europe-west6',
   },
-} as const satisfies FireuxEcosystemConfig
+} as const

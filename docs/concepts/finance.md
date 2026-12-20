@@ -199,7 +199,7 @@ reports into one generic Finance workspace.
 - Confirm the current Firestore database edition and composed Rules ownership
   before changing storage or access.
 - Run Finance and Kitchen focused typechecks/builds, Rules rendering drift
-  checks, Misebox Rules compile/security tests, the repository guard, and
+  checks, Misebox Rules compile/security tests and
   `git diff --check` in proportion to the change.
 - Update this map in the same change when fact ownership, storage, authority,
   producer semantics, or the reporting boundary changes. Keep rollout state,

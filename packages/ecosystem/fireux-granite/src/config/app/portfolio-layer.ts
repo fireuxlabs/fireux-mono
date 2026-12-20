@@ -1,9 +1,9 @@
 import type { NuxtConfig } from '@nuxt/schema'
 
-/** Native composition for the declared portfolio Workspace. */
+/** Historical composition for the declared portfolio Workspace. */
 export default {
   extends: [
-    'fireux-properties/layer',
+    'fireux-properties/legacy-layer',
     'fireux-compliance/layer',
     'fireux-documents/layer',
     'fireux-tasks/layer',

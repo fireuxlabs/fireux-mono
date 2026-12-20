@@ -1,21 +1,18 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/records/Shift/server/update.ts
-import type { DocumentReference } from 'firebase-admin/firestore'
+import type { WorkspaceEntityScope } from 'fireux-workspace/server/read'
 import { createError } from 'h3'
-import { projectKitchen, readKitchen } from '../../../server/read'
+import { readKitchenDetail } from '../../../server/read'
 import { readShiftInput } from './input'
 
 export async function saveShiftEntry(
-  kitchen: DocumentReference,
-  uid: string,
+  scope: WorkspaceEntityScope,
   input: unknown
 ) {
   const entry = readShiftInput(input)
-  const ref = kitchen.collection('shift-entries').doc(entry.id)
-  return kitchen.firestore.runTransaction(async (transaction) => {
-    const venue = projectKitchen(await readKitchen(kitchen, uid, transaction))
-    if (!venue)
-      throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
-    if (entry.book === 'finance' && !venue.currency) {
+  return scope.collection.firestore.runTransaction(async (transaction) => {
+    const { reference: kitchen, kitchen: venue } = await readKitchenDetail(scope, transaction)
+    const ref = kitchen.collection('shift-entries').doc(entry.id)
+    if (entry.book === 'finance' && !venue.identity.currency) {
       throw createError({
         statusCode: 409,
         statusMessage: 'Set the Kitchen currency in Settings first.',

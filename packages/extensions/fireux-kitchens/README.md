@@ -18,27 +18,25 @@ The [Kitchen instructions](AGENTS.md) define the Entity and capability
 boundaries for the native Workspace.
 
 The [Kitchen MVP contract](entities/Kitchen/shared/kitchen.model.ts) requires a
-name, description and visibility. Missing visibility reads as `false`.
+name and description. Missing identity configuration reads as private (`visible: false`).
 Currency can be absent until pricing Menu Items or recording expenses.
 Firestore supplies the ID through the document path. Workspace
-creation writes an empty description and `visible: false` with the typed
+creation writes only `My Kitchen` and an empty description alongside the typed
 Misebox AppUser reference in one transaction. Workspace access comes from
 that reference. Publication slugs, Place links, assignments and
 audit metadata sit outside the active Kitchen contract. Existing stored
 fields are preserved.
 
 
-New Kitchens receive Food (`food`), Drinks (`drinks`) and Merchandise
-(`merchandise`) in that order. Each starts empty and unpublished. The Kitchen,
-membership reference and three Menu documents are created in one transaction.
-The document ID alone determines default identity and order. The Workspace
-protects the stored name and offers no Menu deletion operation.
-Descriptions, offering order and prices remain editable. Existing Kitchens receive no backfill.
+First creation establishes missing App participation and starts with no Menus.
+From an empty Collection, the operator can [create the three default Menus](entities/Menu/server/create.ts)
+in one transaction. Each has a generated ID and can be edited independently.
+The Kitchen-wide `menus.translation` preference defaults to `false`.
 
 [Menu](entities/Menu/shared/menu.model.ts) is a Kitchen-scoped Entity.
-Each MenuItem references one Kitchen Item. Sections order offerings by ID.
-An offering owns its single price or named option totals and optional extras.
-Removing a section keeps its offerings. Removing an offering keeps the Item.
+Each MenuItem references one Kitchen Item. Sections order MenuItems by ID.
+A MenuItem owns its single price or named option totals and optional extras.
+Removing a section keeps its MenuItems. Removing a MenuItem keeps the Item.
 Creation and updates recheck the Kitchen reference in their transactions. The
 [customer projection](entities/Menu/server/public.ts) reads only explicitly
 published Menus and resolves Items within that Kitchen.
@@ -46,7 +44,7 @@ published Menus and resolves Items within that Kitchen.
 The native layer follows the [entity-first placement convention](../../../docs/concepts/runtime-filesystem.md).
 Kitchen and Menu have separate source roots within each runtime that owns code.
 
-Future branches use `offerings`, `orders`, `ingredients`, `recipes`, `prep`,
+Future branches use `orders`, `ingredients`, `recipes`, `prep`,
 `stations`, `team` and `integrations` when their capabilities are implemented.
 The native preparation branch is `prep`. Stored historical branches retain
 their existing data.
@@ -55,7 +53,7 @@ their existing data.
 
 The landing displays the saved Kitchen name and description. Misebox has
 deferred [Identity & Brand editing](entities/Kitchen/components/Identity.vue).
-[Currency](entities/Kitchen/components/Currency.vue) remains available in Menu Studio.
+[Currency](entities/Kitchen/components/Currency.vue) remains available in Menu Detail.
 Currency requires explicit confirmation. The [Kitchen update](entities/Kitchen/server/update.ts)
 prevents changing a configured currency. Visibility editing is deferred
 until a product decision defines what `visible` controls and for whom.
@@ -63,16 +61,14 @@ until a product decision defines what `visible` controls and for whom.
 
 Keep Settings at `/workspace/settings` above the Kitchen pill until a concrete
 configuration need justifies controls. The [Kitchen Pill](entities/Kitchen/components/Pill.vue)
-uses the existing optional `logo_image` from the authorised Kitchen read.
-The projection accepts HTTPS Firebase Storage URLs. No Place read is required.
-Missing or unavailable logos use the Kitchen icon. Logo editing, cover images
-and other branding controls remain deferred.
+uses `kitchen.identity.logo` from the authorised read with a Kitchen icon fallback.
+Logo editing, cover images and other branding controls remain deferred.
 
 ## Native Kitchen layer
 
 The [native Kitchen layer](nuxt.config.ts) is consumed as `fireux-kitchens/layer`
 by [Misebox](../../../projects/misebox/misebox-app/README.md).
-The [server guard](entities/Kitchen/server/read-scope.ts) accepts only
+The [server guard](entities/Kitchen/server/read.ts) accepts only
 `misebox-app` with `runtimeConfig.kitchen.scope` set to `owned` and an empty
 Kitchen ID. A previous tenant designation denies access.
 The verified caller’s Misebox AppUser at
@@ -80,20 +76,16 @@ The verified caller’s Misebox AppUser at
 in `myWorkspaces` for Collection, Detail and updates. The server owns the
 array and rechecks the reference in write transactions.
 
-[`useKitchen()`](entities/Kitchen/composables/useKitchen.ts) establishes scope without a read.
-`.collection()` and `.detail(id)` independently acquire the authorised
-[projection](entities/Kitchen/server/read.ts) through GET `/api/kitchen`
-and GET `/api/kitchen/:id`. Detail exposes `data`, `status`, `error`, `refresh`
-and `update`. A successful PATCH merges the saved fields into the same
-account and Kitchen. A denied Kitchen edit clears that Detail.
-Other operators’ edits appear on refresh or reacquisition. No browser
-Firestore read or listener is required.
+See [Kitchen reads](entities/Kitchen/server/read.ts) and the
+[acquisition convention](../../../docs/concepts/fireux.md#server-acquisition).
+Keep [edits](entities/Kitchen/composables/useKitchen.ts) scoped to the same
+account and Kitchen. A denied edit clears that Detail.
 
 [`useKitchenWorkspace()`](entities/Kitchen/composables/useKitchenWorkspace.ts)
-selects the first Kitchen reference. The Footer and editors consume keyed
+uses the first Kitchen selected by Workspace. The Footer and editors consume keyed
 Detail. The [Workspace entrance](../../../docs/concepts/workspace.md#workspace-creation)
-offers explicit creation through POST `/api/kitchen/workspace/provision`.
-[Creation](entities/Kitchen/server/create.ts) checks the empty reference list
+automatically establishes a missing first Kitchen through a bodyless POST `/api/kitchen`.
+[Workspace creation](../fireux-workspace/server/create.ts) checks the empty reference list
 inside the transaction and uses a generated Kitchen ID. Existing IDs remain valid.
 
 The Kitchen Item catalogue stores name, description and category under
@@ -105,14 +97,13 @@ can list, acquire, create and update native Items. Creation and updates
 recheck the Kitchen reference in their transactions. Updates patch the
 submitted fields and preserve stored data outside the catalogue contract.
 
-Default Menus automatically include Items matching their category. Existing
-custom Menus retain explicit mixed membership. [Menu Studio](entities/Menu/components/Studio.vue)
+Catalogue creation saves only the Item. Creation in Menu Detail also saves
+a MenuItem in the selected Menu in the same transaction.
+[Menu Detail](entities/Menu/components/Detail.vue)
 edits sections and embedded MenuItems. Covers, previews and guest pages resolve
 one [Menu appearance](entities/Menu/shared/theme.ts) independently of Kitchen.
-The same authorised Menu update transaction validates appearance choices,
-edits custom names and protects default names. The Collection status button
-controls publication without opening Studio.
-Locked opportunities in the Collection create no records.
+The authorised Menu update transaction validates appearance choices and
+edits Menu names.
 See [publication](../../../docs/concepts/family-menu.md#publication-and-customer-access).
 
 ## Kitchen shift records

@@ -16,12 +16,20 @@ export function useAuth() {
   const ready = auth ? useIsCurrentUserLoaded() : ref(false)
   const uid = computed(() => user.value?.uid)
 
-  async function signInAnonymously() {
+  async function signInAnonymously(signal?: AbortSignal) {
     if (!auth) return
 
     await auth.authStateReady()
 
-    if (!auth.currentUser) return firebaseSignInAnonymously(auth)
+    const start = async () => {
+      if (!signal?.aborted && !auth.currentUser) await firebaseSignInAnonymously(auth)
+    }
+
+    // Linked tabs receive the winning session through Firebase persistence.
+    if (!navigator.locks) return start()
+    await navigator.locks.request(`firebase:guest:${auth.app.options.appId}`, { ifAvailable: true }, async (lock) => {
+      if (lock) await start()
+    })
   }
 
   async function linkGuest(provider: AuthProvider) {

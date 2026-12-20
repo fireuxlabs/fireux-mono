@@ -270,6 +270,24 @@
       }
     },
     {
+      "label": "pnpm dev:fairtrace",
+      "type": "process",
+      "command": "pnpm",
+      "args": [
+        "--dir",
+        "projects/fairtrace/fairtrace-app",
+        "dev"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
       "label": "pnpm dev:misebox",
       "type": "process",
       "command": "pnpm",

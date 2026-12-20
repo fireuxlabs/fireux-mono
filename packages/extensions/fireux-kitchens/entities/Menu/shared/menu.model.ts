@@ -1,14 +1,18 @@
 // packages/extensions/fireux-kitchens/entities/Menu/shared/menu.model.ts
-import type { ItemCategory } from '../../Kitchen/records/Item/shared/item.model'
 import type { MenuTheme } from './theme'
 
 export type Menu = {
   name: string
   description: string
-  public_menu_enabled: boolean
+  published: boolean
   theme?: MenuTheme
   sections?: MenuSection[]
   items: MenuItem[]
+}
+
+export type KitchenMenus = {
+  hello: string
+  translation: boolean
 }
 
 export type MenuSection = {
@@ -40,26 +44,13 @@ export type ItemExtra = {
   price: number
 }
 
-export type MenuSummary = Pick<Menu, 'name' | 'theme'> & {
+export type MenuCard = Pick<
+  Menu,
+  'name' | 'description' | 'theme' | 'published'
+> & {
   id: string
-  categories: ItemCategory[]
   itemCount: number
   sectionCount: number
-  published: boolean
 }
 
-export type MenuIdentityChanges = Partial<Pick<Menu, 'name' | 'description' | 'theme'>>
-export type OfferingFields = Omit<MenuItem, 'id' | 'item_id'>
-
-export type MenuCommand =
-  | { action: 'createSection'; name: string; description?: string }
-  | { action: 'renameSection'; sectionId: string; name: string; description?: string }
-  | { action: 'moveSection'; sectionId: string; direction: 'up' | 'down' }
-  | { action: 'removeSection'; sectionId: string }
-  | { action: 'publish' | 'withdraw' }
-  | ({ action: 'edit' } & MenuIdentityChanges)
-  | { action: 'add'; itemId: string }
-  | { action: 'addOffering' | 'editOffering'; menuItemId: string; fields: OfferingFields; sectionIds: string[] }
-  | { action: 'remove'; menuItemId: string }
-  | { action: 'move'; menuItemId: string; sectionId: string | null; direction: 'up' | 'down' }
-  | { action: 'price'; menuItemId: string; price: number | null }
+export type MenuItemFields = Pick<MenuItem, 'name' | 'price' | 'options' | 'extras'>

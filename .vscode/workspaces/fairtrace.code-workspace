@@ -1,0 +1,22 @@
+{
+  "folders": [
+    {
+      "name": "fairtrace — FireUX Mono",
+      "path": "../.."
+    }
+  ],
+  "settings": {
+    "window.title": "fairtrace — ${activeEditorShort} — ${rootPath}",
+    "files.exclude": {
+      "projects/bringli": true,
+      "projects/buenohost": true,
+      "projects/fireux": true,
+      "projects/granite": true,
+      "projects/misebox": true,
+      "projects/sharer": true,
+      "projects/slap": true,
+      "projects/templates": true,
+      "projects/werkbox": true
+    }
+  }
+}

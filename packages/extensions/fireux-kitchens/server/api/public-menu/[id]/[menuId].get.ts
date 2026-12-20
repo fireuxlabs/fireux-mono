@@ -1,11 +1,11 @@
 // packages/extensions/fireux-kitchens/server/api/public-menu/[id]/[menuId].get.ts
 import { getRouterParam, createError, defineEventHandler, setResponseHeader } from 'h3'
-import { hasMiseboxKitchenWorkspace } from '../../../../entities/Kitchen/server/read-scope'
+import { hasKitchenScope, kitchenWorkspace } from '../../../../entities/Kitchen/server/read'
 import { readPublicMenu } from '../../../../entities/Menu/server/public'
 
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Cache-Control', 'no-store')
-  if (!hasMiseboxKitchenWorkspace(event)) {
+  if (useRuntimeConfig(event).public.fireux?.appId !== kitchenWorkspace.appId || !hasKitchenScope(event)) {
     throw createError({ statusCode: 404, statusMessage: 'Menu unavailable' })
   }
   const kitchen = getRouterParam(event, 'id', { decode: true })

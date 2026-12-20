@@ -1,99 +1,43 @@
 # FireUX task guidance
 
-Updated: 2026-12-18
-Role: living context
-Scope: repository-wide
-
-[AGENTS.md](../../AGENTS.md) holds the operating requirements. Follow the
-[README spine](../../README.md) to the owner and consult the sections below
-when their subject applies.
+Use [AGENTS.md](../../AGENTS.md) for authority, workflow and verification.
+Consult only the relevant owner and topic below.
 
 ## Native source placement
 
-Use the [Canon](../concepts/fireux.md#native-source-conventions) for approved
-contracts, [Entities](../concepts/entities.md) for classification and the
-[runtime map](../concepts/runtime-filesystem.md) for file and component names.
-Check [alignment status](../roadmaps/fireux-priorities.md#working-sequence)
-before copying an example. Verify discovery against the layer and consuming
-App's generated Nuxt declarations when discovery changes.
+The [Canon](../concepts/fireux.md#native-source-conventions) defines conventions,
+[Entities](../concepts/entities.md) classifies responsibilities and the
+[runtime map](../concepts/runtime-filesystem.md) explains placement. Verify
+discovery changes against the layer and consuming App’s Nuxt declarations.
 
 ## UI implementation references
 
-Use the owning App or package’s component and layout guidance. Core’s
-[native layer and App component entry points](../../packages/core/fireux-core/README.md)
-are documented at the package root.
-For Workspace ownership, follow the [composition convention](../concepts/workspace.md#context-and-capabilities)
-and [capability conventions](../concepts/workspace.md#capability-conventions).
-For routes across App experiences, see the
-[native page and layout convention](../concepts/workspace.md#app-experiences-and-page-structure).
+Check [presentation](../concepts/fireux.md#presentation), the consuming App’s
+pages and layouts and, where relevant, [Workspace](../concepts/workspace.md).
 
 ## Data and mutations
 
-Identity, membership, subscription and resource access are separate facts.
-Public projections omit protected data. Named server commands verify the
-actor and exact target independently of client Firestore Security Rules.
-Use the [Core Firestore foundation](../../packages/core/fireux-core/README.md#firestore-foundation)
-for native SDK bindings and VueFire for authorized reactive acquisition.
-Use the [mutation context](firestore-mutations-context.md) and the owning App's
-release policy for Firestore work. Open development Rules apply only to their
-approved scope. Stored data, authored Rules and deployed Rules require separate
-evidence. Check deployed policy through authorized readback when verifying
-a hosted access boundary or release.
+Distinguish identity, membership, subscription and resource access. Trusted
+commands verify actor and target independently of browser Rules. Consult
+[Core SDK bindings](../../packages/core/fireux-core/README.md#firestore-foundation)
+and [mutation guidance](firestore-mutations-context.md). Verify deployed policy
+by authorised readback for hosted access or release. Authored Rules, deployed
+Rules and stored data require separate evidence.
 
 ## Working and verification rules
 
-Use La Tap Berne for real-world Kitchen presentation, acquisition and
-compatibility. Use isolated, purpose-specific fixtures or emulators for
-mutation safety, authorisation, failures or reproducibility. Avoid repeating
-equivalent checks across environments.
-
-Use the [Entity operation vocabulary](../concepts/entities.md#entity-and-workspace-patterns)
-and the [pre-release operating agreement](../../AGENTS.md) when aligning a consumer.
-The owning source defines current behavior. Historical handovers supply evidence.
-Verify the current responsibility and its immediate correctness and access
-boundaries in the authorised reference experience. Follow the
-[consumer alignment rule](../../AGENTS.md#rebuild-core-outward) for running
-App checks and tracking any temporarily unavailable functionality.
-
-- Use the [native commands](../../tools/ide/README.md) for App verification.
-  Follow the [authority and Git rules](../../AGENTS.md#authority-and-git)
-  for synchronization and checkpoints.
+Choose [native checks](../../tools/ide/README.md) for the affected consumer.
+Claim family-wide alignment only after comparing all maintained members.
 
 ## Coordination and handoffs
 
-Reconcile active handoff decisions and checkpoints with current source.
-
-In walking mode, discuss architecture and product direction with the developer.
-In working mode, implement and verify agreed work and carry forward outstanding
-actions. The main Codex chat owns integration, verification and reporting. For
-cross-owner work, identify the responsible owner and affected consumers. Ask
-for authority, verification or documentation
-input when the scope calls for it.
-
-After a meaningful checkpoint, update the relevant handoff or add a short one
-if the work needs a shared record. Include what changed, what was verified,
-what remains open and the next bounded action. Link the checkpoint when its
-commit is available. Include relevant handoff updates in the routine checkpoint.
-For cross-machine ownership transfers, use the
-[FireUX handoff skill](../../.agents/skills/fireux-handoff/SKILL.md).
-
-## Evidence claims
-
-Name the verified scope. A typecheck proves compilation, an executable check
-proves its exercised behavior, and a local result needs separate evidence for
-live deployment. Reserve family or repository alignment claims for a comparison
-across all maintained members in that scope.
-
-## Authority and rule review
-
-Human decisions set product intent. Current source and executable checks show
-implemented behavior. Review a rule when source, consumers or verification
-expose a concrete conflict. Before weakening an authority or safety boundary,
-account for the affected consumers, consequences, transition and verification.
+In walking mode discuss direction. In working mode the assigned owner verifies
+and reports agreed work. For a transfer, record verified scope, open decisions
+and the next action. Use the [handoff skill](../../.agents/skills/fireux-handoff/SKILL.md)
+for cross-machine transfers. Consult historical evidence for a specific question.
 
 ## Living-context maintenance
 
-Update the owning context when a durable rule changes. Keep task status in
-handoffs or reviews, and put current implementation explanations beside their
-source. The [documentation map](../concepts/documentation.md) explains document
-roles and maintenance.
+Keep scoped guidance focused on stable ownership, source, authority and checks.
+Refresh it with the owner when those change. Update global guidance only for
+repository-wide changes. See [documentation roles](../concepts/documentation.md).

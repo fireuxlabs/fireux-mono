@@ -16,5 +16,5 @@ actions from the owning reader or controller. Navigation uses a link, actions
 use buttons, and a passive card remains noninteractive. Cards own presentation
 and do not silently fetch, join or write records.
 
-Use [Lasagne](lasagne.md) for component extraction and shared library admission.
+See the [Canon](fireux.md#presentation) for composition.
 Test further Kitchen Item presentation against actual operator needs.

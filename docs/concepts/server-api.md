@@ -16,9 +16,8 @@ Nuxt. FireUX's domain owner chooses the exact input, scope, authority and result
 - Enforce current authority at the actual read or write. Admin SDK bypasses
   Firestore Rules, so browser visibility or an authenticated session alone
   cannot authorize a server operation.
-- Project an explicit allowlist with truthful outcomes and HTTP status.
-  Preserve upstream failure as failure. Raw Admin errors, secrets and
-  private records stay off public surfaces.
+- Return only authorised fields with truthful HTTP status. Preserve upstream
+  failures and keep raw Admin errors, secrets and private records off public surfaces.
 - Named domain commands own validation and atomic writes or explicit
   recovery. Keep locale, role, defaults and associations with their domain.
   Use the [mutation context](../ai/firestore-mutations-context.md) for exact
@@ -26,8 +25,6 @@ Nuxt. FireUX's domain owner chooses the exact input, scope, authority and result
 
 ## API reads and refresh
 
-Use the owning reader for mutable projections. Use native Nuxt acquisition
-with the [Core authenticated transport](../../packages/core/fireux-core/README.md#auth-user-and-appuser)
-for protected data.
-The domain owns joins, publication, and response fields. Keep loading,
-absence, errors and scope changes distinguishable.
+Follow the [Canon](fireux.md#server-acquisition) and use the
+[Core authenticated transport](../../packages/core/fireux-core/README.md#auth-and-appuser)
+for protected data. Keep loading, absence, errors and scope changes distinguishable.

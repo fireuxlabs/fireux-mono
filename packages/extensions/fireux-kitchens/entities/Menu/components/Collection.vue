@@ -1,103 +1,48 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Collection.vue -->
 <template>
-  <section class="workspace-page" aria-labelledby="menus-title">
-    <header class="workspace-heading">
-      <div>
-        <span class="workspace-label">{{ kitchen?.name }}</span>
-        <h1 id="menus-title" class="title">Menus<sup v-if="menus"> {{ menus.length }}</sup></h1>
-      </div>
-    </header>
-    <UAlert v-if="error || kitchenError" color="error" title="Could not load Menus">
-      <template v-if="error" #actions><UButton label="Try again" color="neutral" @click="refresh()" /></template>
-    </UAlert>
-    <UProgress v-else-if="!menus" aria-label="Loading Menus" />
-    <UEmpty v-else-if="!menus.length" title="No Menus yet" />
-    <div v-else class="menu-collection-grid">
-      <KitchenMenuCard
-        v-for="menu in menus"
-        :key="`${scopeKey}:${menu.id}`"
-        :menu="menu"
-      >
-        <KitchenMenuPublishing
-          cover :menu-id="menu.id" :name="menu.name" :published="menu.published"
-          :count="menu.itemCount" :busy="saving" :change="(action, signal) => publish(menu.id, action, signal)"
-        />
-      </KitchenMenuCard>
-      <div v-for="offer in opportunities" :key="offer.id" :class="['opportunity', offer.id]">
-        <div>
-          <UIcon :name="offer.icon" aria-hidden="true" />
-          <h3>{{ offer.label }}</h3>
-          <span><UIcon name="i-lucide-lock-keyhole" aria-hidden="true" /> Paid feature</span>
-        </div>
-      </div>
-      <button class="opportunity create" disabled>
-        <span><UIcon name="i-lucide-plus" aria-hidden="true" /> Create Menu</span>
-      </button>
-    </div>
-  </section>
+  <pre>{{ kitchen.menus }}</pre>
+
+  <UButton v-if="menus?.length === 0" label="Create default menus" loading-auto @click="createDefaults" />
+  <UPageGrid v-else>
+    <ULink
+      v-for="menu in menus"
+      :key="menu.id"
+      :to="'/workspace/menus/' + encodeURIComponent(menu.id)"
+      raw
+      class="menu-link"
+    >
+      <KitchenMenuCard :menu="menu" />
+    </ULink>
+  </UPageGrid>
 </template>
 
 <script setup lang="ts">
-const { menus: kitchenMenus, kitchenDetail: { data: kitchen }, error: kitchenError } = useKitchenWorkspace()
-const { data: menus, error, refresh, scopeKey, saving, publish } = kitchenMenus.collection()
-// Opportunities have no Menu record, route or editing authority.
-const opportunities = computed(() => [
-  { id: 'christmas', label: 'Christmas', icon: 'i-lucide-snowflake' },
-  { id: 'specials', label: 'Specials', icon: 'i-lucide-sparkles' },
-].filter(offer => !menus.value?.some(menu =>
-  menu.id === offer.id || menu.name.trim().toLowerCase() === offer.id,
-)))
+const { kitchen } = useKitchenWorkspace()
+const { data: menus, refresh } = kitchen.value.menus.collection()
+const toast = useToast()
+
+async function createDefaults() {
+  try {
+    if (await kitchen.value.menus.createDefaults()) await refresh()
+  } catch {
+    toast.add({ title: 'Could not create default menus.', color: 'error' })
+  }
+}
 </script>
 
 <style scoped>
-.menu-collection-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(.875rem, 2cqi, 1.5rem);
+.menu-link {
+  align-self: start;
+  border-radius: var(--ui-radius);
 }
 
-.opportunity {
-  container-type: inline-size;
-  aspect-ratio: 4 / 5;
-  border-radius: .2rem calc(2 * var(--ui-radius)) calc(2 * var(--ui-radius)) .2rem;
-  background: color-mix(in srgb, currentColor 9%, var(--ui-bg));
+.menu-link:focus-visible {
+  outline: 3px solid var(--ui-text-highlighted);
+  outline-offset: 5px;
 }
 
-.christmas { color: light-dark(#275744, #a6d8bd); }
-.specials { color: light-dark(#70415e, #edb9d7); }
-
-.opportunity > div {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
-  padding: 9% 8%;
-}
-
-.opportunity > div > span:first-child { font-size: 10cqi; }
-.opportunity h3 { font-size: 12cqi; letter-spacing: -.045em; font-weight: 600; }
-.opportunity span:last-child {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  font-size: clamp(.8rem, 4.4cqi, 1rem);
-  font-weight: 500;
-}
-
-.create {
-  display: grid;
-  place-items: center;
-  color: var(--ui-text-muted);
-  border: 1px dashed var(--ui-border-accented);
-  background: transparent;
-  cursor: not-allowed;
-}
-
-@container (max-width: 47.5rem) {
-  .menu-collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@container (max-width: 20rem) {
-  .menu-collection-grid { grid-template-columns: 1fr; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .menu-link { transition: translate .2s ease; }
+  .menu-link:hover { translate: 0 -.25rem; }
 }
 </style>

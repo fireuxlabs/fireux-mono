@@ -1,5 +1,3 @@
-import type { FireuxEcosystemConfig } from 'fireux-core/types/ecosystem'
-
 export const ecosystemConfig = {
   id: 'fireux-granite',
   name: 'granite',
@@ -15,4 +13,4 @@ export const ecosystemConfig = {
   ssr: {
     region: 'europe-west1',
   },
-} as const satisfies FireuxEcosystemConfig
+} as const

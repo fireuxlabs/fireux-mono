@@ -1,7 +1,9 @@
 <!-- packages/extensions/fireux-projects/entities/Project/components/Detail.vue -->
 <template>
-  <UProgress v-if="!mounted || status === 'pending'" />
-  <UAlert v-else-if="error" color="error" title="Could not load this project." />
+  <UProgress v-if="!mounted || status === 'pending' || status === 'idle'" />
+  <UAlert v-else-if="error" color="error" title="Could not load this project.">
+    <template #actions><UButton label="Retry" @click="refresh()" /></template>
+  </UAlert>
   <UCard v-else-if="project">
     <template #header>
       <h2>{{ project.name }}</h2>
@@ -15,7 +17,7 @@
 const { projectDetail } = defineProps<{
   projectDetail: ReturnType<ReturnType<typeof useProject>['detail']>
 }>()
-const { data: project, status, error } = projectDetail
+const { data: project, status, error, refresh } = projectDetail
 const mounted = ref(false)
 onMounted(() => { mounted.value = true })
 </script>

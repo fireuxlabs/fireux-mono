@@ -1,6 +1,8 @@
 # FireUX development
 
-Open [the workspace](../../fireux-mono.code-workspace) or the checkout in VS Code.
+Open [fireux-mono.code-workspace](../../fireux-mono.code-workspace) for everyday
+development. It shows all Apps. The optional [focused views](../../.vscode/workspaces/)
+filter Explorer in the same checkout.
 Use Vue Official and the App's generated Nuxt declarations. Maintain shared
 [development tasks](../../.vscode/tasks.json) and [debug configurations](../../.vscode/launch.json)
 directly. Stop the task or its terminal when finished.
@@ -35,14 +37,14 @@ A local build does not establish release readiness. Follow the
 
 ## Native verification ownership
 
-Run the consuming App's full Nuxt typecheck for its generated imports,
+For integration, run the consuming App's full Nuxt typecheck for its generated imports,
 Vue components, Nitro handlers, shared types and configuration. Run builds
 separately. Platform covers Project, Misebox covers Kitchen, Item and Menu,
 and both consume Core and Workspace. Blank exercises Core alone. Holzworm
 and Michel consume the Products layer. The Bären native preview has its
 own App root and requires a separate check.
 
-Keep both recursive package commands mandatory. They run all selected
+Both recursive package commands remain mandatory in CI. They run all selected
 packages and return failure if any fail. A package using the root TypeScript
 declarations alone cannot certify its entire source. Ignite exports compiled
 JavaScript and needs its own build. Review historical module consumers

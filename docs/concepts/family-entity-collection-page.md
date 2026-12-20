@@ -1,64 +1,12 @@
 # Entity Collection Page family
 
-Updated: 2026-12-15
-Role: map, not canon
+Use the [Canon](fireux.md#presentation) for composition and the
+[domain owner](entities.md#entity-and-workspace-patterns) for record scope.
+Search, layout and selection grant no access.
 
-An Entity Collection Page presents an owned collection, such as Places, Jobs,
-or Menus. [Lasagne](lasagne.md) guides composition,
-[Entity ownership](entities.md) identifies the data owner, and
-[Workspace](workspace.md) defines selection and access for operator surfaces.
-
-## Required responsibilities
-
-- **Route and page.** Follow the [page convention](workspace.md#app-experiences-and-page-structure)
-  and [owner acquisition contract](fireux.md#client-acquisition).
-- **Reads and authority.** Entity readers own data scope, access, publication
-  eligibility, errors and authoritative read outcomes. Root reads return the
-  canonical Entity. A server reader can supply a bounded directory projection
-  when joins, server credentials, cross-database authority or SSR status
-  require it. A live client reader works where Rules expose the intended
-  records and the screen needs reactivity. Scoped records keep their parent
-  owner. Search, layout and selection grant no additional access.
-- **Search and filtering.** Use domain-owned fields and distinguish local
-  filters over acquired rows from server filters over the complete scope.
-  App search, for example, uses name, short name, tagline, description and
-  Ecosystem ID. Counts and empty results should reflect the filters and
-  disclose when pages remain unloaded. Keep controls available when changing
-  a filter can recover an empty result.
-- **Pagination.** The reader owns cursors, loading more and the validity of
-  retained rows after a failed next-page request. A page can show those rows
-  and a retry when the reader still considers them valid. A later read failure
-  or a scope change retains its own outcome. Show pagination only when the
-  reader supplies it.
-- **States and actions.** Make loading, empty, unavailable and error states
-  meaningful for the screen. Preserve retry, refresh and HTTP status where
-  the route already provides them. Keep the current-Entity or create action
-  when it serves a real workflow. Trusted domain commands own mutations.
-
-## Presentation choices
-
-Nuxt UI owns presentation. Render the records directly with the list, grid,
-card, table or other native components that suit the task. Headings, media,
-record-derived badges, named children and grid/list toggles are choices for
-each surface. Keep layout responsive, controls accessible and content truthful
-when a field is absent. App-branded experiences such as Yellow Velo Product
-and Interlaken Marketplace own their framing and presentation.
-
-FireUX owns data access, selection and domain behavior. A collection page has
-no required component chain or component family. Existing Card, Cell, Pill,
-Preview and Profile components may continue serving their consumers. Collection
-Manager and the FireCollectionPage shell are retired patterns for this family.
-A presented row can use its Entity record or a bounded projection it actually
-needs. Extract shared presentation only when real consumers share a
-responsibility.
-
-## Source examples
-
-- The [Kitchen Collection route](../../packages/extensions/fireux-kitchens/server/api/kitchen/index.get.ts)
-  projects authorized Kitchens for the Misebox directory via `useKitchen().collection()`.
-- [Menus](../../projects/misebox/misebox-app/app/pages/workspace/menus/index.vue)
-  renders [KitchenMenuCollection](../../packages/extensions/fireux-kitchens/entities/Menu/components/Collection.vue).
-  The Collection uses `useKitchenMenu(kitchenId).collection()` and the live Workspace Kitchen name.
+If filtering or pagination is present, distinguish loaded results from the
+complete scope. Keep empty results, unavailable data and errors distinguishable.
+Preserve accessible controls and truthful status when a request fails.
 
 ## Naming and verification
 
@@ -70,7 +18,4 @@ as `Cache-Control: public` retain their meaning. Existing registered names
 change with their consumers. See the
 [runtime convention](runtime-filesystem.md#domain-component-surfaces).
 
-When a collection page changes, verify its actual consumers, including shared
-landing surfaces where applicable. Check access, scope changes, meaningful
-states, filters, counts, real pagination and SEO as relevant. Judge layout
-and interaction in the rendered App.
+Check the affected interaction in the consuming App.

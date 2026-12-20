@@ -1,7 +1,6 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/ItemPicker.vue -->
 <template>
-  <UButton v-if="!catalogue.size" :disabled="busy" to="/workspace/items" label="Create your first Item" />
-  <UFormField v-else label="Item">
+  <UFormField label="Item">
     <USelectMenu
       v-model="selectedId"
       :items="choices"
@@ -10,12 +9,13 @@
       :disabled="busy || !choices.length"
     />
   </UFormField>
-  <UButton v-if="catalogue.size" label="Add Item" :disabled="busy || !selectedId" @click="addItem" />
+  <UButton label="Add Item" :disabled="busy || !selectedId" @click="addItem" />
 </template>
 
 <script setup lang="ts">
 import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
-import type { MenuCommand, MenuItem } from '../shared/menu.model'
+import type { MenuCommand } from '../shared/menu.command'
+import type { MenuItem } from '../shared/menu.model'
 
 const props = defineProps<{
   catalogue: Map<string, KitchenItem>

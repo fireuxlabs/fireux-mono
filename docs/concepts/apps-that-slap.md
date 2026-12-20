@@ -12,7 +12,6 @@ the FireUX Core ownership bucket while preserving genuine domain ownership.
 ## Links
 
 - Parent: `fireux-mono.md`
-- Family registry: `spine.md`
 - Scoped context: `../../packages/ecosystem/fireux-slap/docs/ai/apps-that-slap-context.md`
 - Runtime package: `runtime-package.md`
 - App configuration: `app-config.md`

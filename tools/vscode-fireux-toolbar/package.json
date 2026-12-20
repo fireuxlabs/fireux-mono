@@ -107,6 +107,11 @@
         "icon": "$(database)"
       },
       {
+        "command": "fireuxToolbar.startFairTrace",
+        "title": "Dev: FairTrace",
+        "icon": "$(search)"
+      },
+      {
         "command": "fireuxToolbar.startBuenoHost",
         "title": "Dev: BuenoHost",
         "icon": "$(key)"
@@ -157,6 +162,11 @@
           "icon": "media/granite.svg"
         },
         {
+          "id": "fireux-fairtrace",
+          "title": "FairTrace",
+          "icon": "media/fairtrace.svg"
+        },
+        {
           "id": "fireux-slap",
           "title": "Slap",
           "icon": "media/slap.svg"
@@ -198,6 +208,12 @@
         {
           "id": "fireuxToolbar.graniteServersView",
           "name": "Granite Apps"
+        }
+      ],
+      "fireux-fairtrace": [
+        {
+          "id": "fireuxToolbar.fairtraceServersView",
+          "name": "FairTrace Apps"
         }
       ],
       "fireux-slap": [

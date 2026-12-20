@@ -77,5 +77,5 @@ Inspect the form, parser, handlers, administrator authority and real UI together
 No authority to mutate records, deploy or contact a requester follows from reading this context. Follow current user authorization and existing command boundaries.
 
 ## Living maintenance
-
-Update this file when the App's stable intake, authority, storage or consumer boundary changes. Update the package context only when a reusable build rule changes. Do not duplicate the package's lifecycle, retain chat transcripts or turn temporary delivery status into working guidance. Recheck source pointers after ownership migrations.
+Refresh intake, storage, authority and consumer boundaries here. Recheck links
+after migrations. Keep reusable build rules with the package.

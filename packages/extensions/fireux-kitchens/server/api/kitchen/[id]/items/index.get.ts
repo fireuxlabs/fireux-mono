@@ -1,13 +1,10 @@
 // packages/extensions/fireux-kitchens/server/api/kitchen/[id]/items/index.get.ts
-import { createError, defineEventHandler } from 'h3'
+import { defineEventHandler } from 'h3'
 import { readItemCollection } from '../../../../../entities/Kitchen/records/Item/server/read'
-import { hasMiseboxKitchenWorkspace } from '../../../../../entities/Kitchen/server/read-scope'
-import { requireKitchenRead } from '../../../../../entities/Kitchen/server/require-read'
+import { readKitchenDetail, requireKitchenWorkspace } from '../../../../../entities/Kitchen/server/read'
 
 export default defineEventHandler(async (event) => {
-  if (!hasMiseboxKitchenWorkspace(event)) {
-    throw createError({ statusCode: 503, statusMessage: 'Kitchen Items are unavailable for this App' })
-  }
-  const { reference } = await requireKitchenRead(event)
+  const scope = await requireKitchenWorkspace(event)
+  const { reference } = await readKitchenDetail(scope)
   return readItemCollection(reference)
 })

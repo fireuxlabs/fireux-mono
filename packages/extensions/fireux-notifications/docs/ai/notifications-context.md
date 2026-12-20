@@ -33,8 +33,5 @@ and failure states; live sending additionally requires configured credentials
 and explicit destination authority. Never infer delivery from a preview.
 
 ## Living maintenance
-
-Update this context when supported channels, persistence, authority or consumers
-change. Keep credentials, personal recipients, temporary task state and future
-plans out of durable documentation. Route repo-wide changes through global
-context only when they actually affect all packages.
+Refresh channel, persistence, authority and consumer changes here. Keep credentials
+and personal recipients out of documentation.

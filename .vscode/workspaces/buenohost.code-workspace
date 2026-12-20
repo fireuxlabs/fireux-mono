@@ -9,6 +9,7 @@
     "window.title": "buenohost — ${activeEditorShort} — ${rootPath}",
     "files.exclude": {
       "projects/bringli": true,
+      "projects/fairtrace": true,
       "projects/fireux": true,
       "projects/granite": true,
       "projects/misebox": true,

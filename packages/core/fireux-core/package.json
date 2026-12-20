@@ -6,6 +6,7 @@
   "exports": {
     "./server/app": "./entities/App/server/read.ts",
     "./server/app-user": "./entities/AppUser/server/read.ts",
+    "./server/app-user/create": "./entities/AppUser/server/create.ts",
     "./currency": "./shared/utils/is-currency.ts",
     "./format-price": "./shared/utils/format-price.ts",
     "./item": "./entities/Item/shared/item.ts",

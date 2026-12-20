@@ -132,11 +132,6 @@ status, and speculative integration plans out of this file.
 - Verify registration and the route-to-command path for any future UI/API
   consumer; the package build alone does not prove a booking workflow or live
   Calendar connection.
-- Run `git diff --check` before handoff.
 
 ## Living-context maintenance
-
-Keep this file pointed at current source and checks. Update it when stable
-package ownership or integration contracts change, and update the repository
-context only when the same boundary becomes repo-wide. Do not copy implementation
-details, maintain a second package inventory, or record temporary task state.
+Refresh this context when package ownership or integration contracts change.

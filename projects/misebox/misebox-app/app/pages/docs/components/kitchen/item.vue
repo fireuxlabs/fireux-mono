@@ -3,11 +3,11 @@
   <UPage>
     <UPageHeader
       title="KitchenItem"
-      description="A Kitchen-owned Record. Its category determines its default Menu."
+      description="A Kitchen-owned Record that can appear on multiple Menus."
     >
       <template #links>
         <UButton to="/docs/components/kitchen" label="Kitchen" color="neutral" variant="outline" />
-        <UButton to="/docs/components/menu/item" label="Menu offerings" color="neutral" variant="outline" />
+        <UButton to="/docs/components/menu/item" label="MenuItems" color="neutral" variant="outline" />
       </template>
     </UPageHeader>
     <UPageBody>

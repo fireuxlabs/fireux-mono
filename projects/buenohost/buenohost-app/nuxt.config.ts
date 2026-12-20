@@ -1,28 +1,22 @@
-import { defineFireuxEcosystem } from 'fireux-ecosystem/config'
+import { firebase, firebaseClient } from './firebase.config'
 
-export default defineFireuxEcosystem({
-  ecosystem: 'buenohost',
-  projectId: 'fireux',
-  ecosystemId: 'buenohost',
-  id: 'buenohost',
-  context:
-    'BuenoHost combines public accommodation discovery with Property management. Published property information and recorded reservations do not by themselves guarantee availability.',
-  name: 'BuenoHost',
-  shortName: 'BuenoHost',
-  role: 'global',
-  homePath: '/home',
-  seo: {
-    staticPaths: ['/home'],
-    noindexPaths: ['/'],
-    siteUrl: 'https://buenohost-app.web.app',
+export default defineNuxtConfig({
+  app: {
+    head: {
+      title: 'BuenoHost',
+      link: [{ rel: 'icon', href: '/img/app/favicon.ico' }],
+    },
   },
-  extends: [
-    'fireux-core/layer',
-    'fireux-buenohost/property-layer',
-  ],
-  subscriptionCapacity: {
-    property: { free: 1, pro: 1, business: null },
-    'property.team': { free: 3, pro: 7, business: null },
+  extends: ['fireux-core/layer', 'fireux-properties/layer', 'fireux-workspace/layer'],
+  modules: ['@nuxt/ui'],
+  ui: { fonts: false },
+  css: ['~/assets/css/main.css'],
+  runtimeConfig: {
+    firebase,
+    fireux: { ecosystemId: 'buenohost' },
+    public: {
+      fireux: { appId: 'buenohost' },
+      firebaseClient,
+    },
   },
-  domains: ['properties'],
 })

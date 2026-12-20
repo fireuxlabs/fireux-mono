@@ -17,5 +17,9 @@ definePageMeta({ layout: 'docs' })
 
 useHead({ title: 'Kitchen · Misebox Components' })
 
-const kitchen = { name: 'Example Kitchen', description: '', currency: 'CHF', visible: false }
+const kitchen = {
+  name: 'Example Kitchen',
+  description: '',
+  identity: { currency: 'CHF', visible: false },
+}
 </script>

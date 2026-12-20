@@ -1,18 +1,16 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/server/update.ts
-import type { DocumentReference } from 'firebase-admin/firestore'
+import type { WorkspaceEntityScope } from 'fireux-workspace/server/read'
 import { createError } from 'h3'
-import { projectKitchen, readKitchen } from '../../../server/read'
+import { readKitchenDetail } from '../../../server/read'
 import { readItemInput } from './input'
 import { projectItem } from './read'
 
 export async function updateItem(
-  reference: DocumentReference,
-  uid: string,
+  scope: WorkspaceEntityScope,
   readInput: () => Promise<{ id: string; input: unknown }>,
 ) {
-  return reference.firestore.runTransaction(async (transaction) => {
-    const kitchen = await readKitchen(reference, uid, transaction)
-    if (!projectKitchen(kitchen)) throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
+  return scope.collection.firestore.runTransaction(async (transaction) => {
+    const { reference } = await readKitchenDetail(scope, transaction)
 
     const { id, input } = await readInput()
     const changes = readItemInput(input)
@@ -23,7 +21,9 @@ export async function updateItem(
       throw createError({ statusCode: 409, statusMessage: 'The stored Item belongs to another Kitchen.' })
     }
 
+    const updated = projectItem(id, { ...stored, ...changes })
+    if (!updated) throw createError({ statusCode: 409, statusMessage: 'Check the Item name and description.' })
     transaction.update(item, changes)
-    return projectItem(id, { ...stored, ...changes })
+    return updated
   })
 }

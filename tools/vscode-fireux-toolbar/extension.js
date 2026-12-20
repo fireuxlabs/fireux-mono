@@ -198,6 +198,7 @@ async function activate(context) {
     werkbox: 'fireuxToolbar.werkboxServersView',
     bringli: 'fireuxToolbar.bringliServersView',
     granite: 'fireuxToolbar.graniteServersView',
+    fairtrace: 'fireuxToolbar.fairtraceServersView',
     slap: 'fireuxToolbar.slapServersView',
   }
 

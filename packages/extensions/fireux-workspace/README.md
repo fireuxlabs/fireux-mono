@@ -7,11 +7,19 @@ entity layer in the consuming App's Nuxt configuration.
 
 Pages declare the [shared layout](app/layouts/workspace.vue). Nuxt discovers
 each App's `WorkspaceLayout`. [useWorkspace](app/composables/useWorkspace.ts)
-supplies Auth and reads [`GET /api/workspace`](server/api/workspace/index.get.ts)
-by App and UID. [Reference validation](server/read.ts) is shared with
-transactional Entity creation. Reads never create membership or Entities.
+uses Core Auth and reads [`GET /api/workspace`](server/api/workspace/index.get.ts)
+by App and UID. A supplied type selects the first matching reference.
+[Shared reads](server/read.ts) check admission and membership, batch referenced
+documents and check the exact target again inside write transactions. Only the
+owning server supplies the App, type and collection. Entities shape their responses.
+[Transactional creation](server/create.ts) writes the Entity, reference and any
+missing Core participation atomically. Default creation requires an empty
+reference list. GET reports `participating` and never writes. Only the Workspace
+entrance passes `'enter'` for automatic guest sign-in and first creation after
+successful acquisition. Other consumers select and read without provisioning.
+Consume Auth directly from Core.
 
-Misebox and Platform use the [shared Sidebar](app/components/Workspace/Sidebar.vue)
+The [Workspace Apps](../../../docs/concepts/entities.md#workspace-entity-family) use the [shared Sidebar](app/components/Workspace/Sidebar.vue)
 with [Overview](app/components/Workspace/Overview.vue), domain navigation and a domain Footer.
 See [Workspace composition](../../../docs/concepts/workspace.md#context-and-capabilities).
 

@@ -31,7 +31,7 @@ export function useProject() {
       creation.value = request
       try {
         const project = await $firebaseFetch('/api/project', { method: 'POST', body: input, signal: request.signal })
-        if (!request.signal.aborted) return project
+        if (!request.signal.aborted && project) return project
       } finally {
         if (creation.value === request) creation.value = undefined
       }
@@ -63,9 +63,5 @@ export function useProject() {
     }
   }
 
-  function provision(signal: AbortSignal) {
-    return $firebaseFetch('/api/project/workspace/provision', { method: 'POST', signal })
-  }
-
-  return { collection, detail, provision }
+  return { collection, detail }
 }

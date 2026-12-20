@@ -1,6 +1,7 @@
 # BuenoHost ecosystem
 
-BuenoHost owns the Firebase binding, ecosystem identity, and shared brand
-runtime for property-hosting apps such as Book with Nats.
+BuenoHost serves accommodation hosts and their guests. Its management domain
+is [Property](../../extensions/fireux-properties/README.md). The ecosystem owns
+the Firebase binding and shared brand assets.
 
 See the [BuenoHost context](docs/ai/buenohost-context.md) for ecosystem and App ownership.

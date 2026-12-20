@@ -3,7 +3,7 @@
   <UUser
     :to="to"
     :name="kitchen.name"
-    :avatar="{ src: kitchen.logo_image, alt: '', icon: 'i-lucide-chef-hat' }"
+    :avatar="{ src: kitchen.identity?.logo, alt: '', icon: 'i-lucide-chef-hat' }"
     size="sm"
   />
 </template>

@@ -3,7 +3,7 @@
   <UPage>
     <UPageHeader
       title="MenuItem"
-      description="Both Menus reference the same Kitchen Item. Each offering sets its own selling price."
+      description="Both Menus reference the same Kitchen Item. Each MenuItem sets its own selling price."
     >
       <template #links>
         <UButton to="/docs/components/menu" label="Menu" color="neutral" variant="outline" />

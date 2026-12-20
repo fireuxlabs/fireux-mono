@@ -1,12 +1,15 @@
 // packages/extensions/fireux-kitchens/entities/Menu/shared/theme.ts
-import { isDefaultMenu } from './defaults'
 
 export type MenuTheme = {
-  background: string
-  foreground: string
-  accent: string
-  headingFont: keyof typeof fonts
-  bodyFont: keyof typeof fonts
+  colours: {
+    background: string
+    foreground: string
+    accent: string
+  }
+  fonts: {
+    heading: keyof typeof fonts
+    body: keyof typeof fonts
+  }
 }
 
 export const palettes = {
@@ -32,28 +35,28 @@ export const fonts = {
   Palatino: '"Palatino Linotype", Palatino, serif',
 }
 
-// Only project known, contrasting colour pairs and supported typefaces.
-export function readMenuTheme(value: unknown): MenuTheme | undefined {
-  if (!value || typeof value !== 'object') return
-  const { background, foreground, headingFont, bodyFont } = value as MenuTheme
-  const palette = Object.values(palettes).find(pair => pair.background === background && pair.foreground === foreground)
-  if (palette && typeof headingFont === 'string' && typeof bodyFont === 'string' &&
-    Object.hasOwn(fonts, headingFont) && Object.hasOwn(fonts, bodyFont)) {
-    const { accent = palette.accent } = value as MenuTheme
-    if (Object.values(accentChoices(background)).includes(accent)) {
-      return { ...palette, accent, headingFont, bodyFont }
-    }
-  }
+function isFont(value: unknown): value is keyof typeof fonts {
+  return typeof value === 'string' && Object.hasOwn(fonts, value)
 }
 
-const defaultPalettes = {
-  food: palettes.Terracotta,
-  drinks: palettes.Ocean,
-  merchandise: palettes.Mustard,
+export function readMenuTheme(value: unknown, source: 'stored' | 'input'): MenuTheme | undefined {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return
+  // Only unmigrated stored themes may use the flat fields and implicit accent.
+  const flat = source === 'stored' && !('colours' in value) && !('fonts' in value)
+  const theme = value as Partial<MenuTheme> & Record<string, unknown>
+  const colours = flat ? theme : theme.colours
+  const heading = flat ? theme.headingFont : theme.fonts?.heading
+  const body = flat ? theme.bodyFont : theme.fonts?.body
+  if (!colours || !isFont(heading) || !isFont(body)) return
+  const palette = Object.values(palettes).find(pair =>
+    pair.background === colours.background && pair.foreground === colours.foreground)
+  if (!palette) return
+
+  const accent = flat && colours.accent === undefined ? palette.accent : colours.accent
+  if (typeof accent !== 'string' || !Object.values(accentChoices(palette.background)).includes(accent)) return
+  return { colours: { ...palette, accent }, fonts: { heading, body } }
 }
 
-export function menuTheme(id: string, theme?: MenuTheme): MenuTheme {
-  if (theme) return theme
-  const palette = isDefaultMenu(id) ? defaultPalettes[id] : palettes.Linen
-  return { ...palette, headingFont: 'Sans', bodyFont: 'Sans' }
+export function menuTheme(theme?: MenuTheme): MenuTheme {
+  return theme ?? { colours: palettes.Linen, fonts: { heading: 'Sans', body: 'Sans' } }
 }

@@ -1,16 +1,15 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/public.ts
-import { customerRows } from '../shared/sections'
+import { customerRows, type CustomerMenu } from '../shared/sections'
 import type { Menu } from '../shared/menu.model'
 import type {
   DocumentReference,
-  QueryDocumentSnapshot,
   Firestore,
   Transaction,
 } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import { projectItem } from '../../Kitchen/records/Item/server/read'
+import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
 import { projectKitchen } from '../../Kitchen/server/read'
-import { projectMenu, readDefaultItems, effectiveOfferings } from './read'
+import { projectMenu } from './read'
 
 export async function readPublicMenu(
   db: Firestore,
@@ -28,29 +27,23 @@ export async function readPublicMenu(
       if (!root || !document) throw unavailable()
       const venue = projectKitchen(root)
       const menu = projectMenu(menuId, document.data())
-      if (!venue || !menu?.public_menu_enabled)
-        throw unavailable()
-
-      const matches = await readDefaultItems(kitchen, menuId, transaction)
-      if (matches) menu.items = effectiveOfferings(menu.items, matches.keys())
-      else if (!menu.items.length) throw unavailable()
+      if (!venue || !menu?.published || !menu.items.length) throw unavailable()
 
       const items = await readCustomerItems(
         transaction,
         kitchen,
         menu,
-        venue.currency,
-        matches
+        venue.identity.currency
       )
       if (!items) throw unavailable()
       return {
         kitchen: venue.name,
-        currency: venue.currency,
+        currency: venue.identity.currency,
         name: menu.name,
         description: menu.description,
         ...(menu.theme && { theme: menu.theme }),
         items,
-      }
+      } satisfies CustomerMenu
     },
     { readOnly: true }
   )
@@ -61,17 +54,18 @@ export async function readCustomerItems(
   kitchen: DocumentReference,
   menu: Menu,
   currency?: string,
-  matches?: Map<string, QueryDocumentSnapshot>
 ) {
-  const sources = new Map<string, ReturnType<typeof projectItem>>()
+  const sources = new Map<string, Pick<KitchenItem, 'name' | 'description'>>()
   const ids = new Set(menu.items.map(row => row.item_id))
-  const docs = matches?.values() ?? await transaction.getAll(
+  const docs = await transaction.getAll(
     ...Array.from(ids, id => kitchen.collection('items').doc(id)),
+    { fieldMask: ['name', 'description', 'kitchen_id'] },
   )
   for (const doc of docs) {
-    const data = doc.data()
-    if (!data || (data.kitchen_id != null && data.kitchen_id !== kitchen.id)) return null
-    sources.set(doc.id, projectItem(doc.id, data))
+    const { name, description, kitchen_id } = doc.data() ?? {}
+    if (kitchen_id != null && kitchen_id !== kitchen.id) return null
+    if (typeof name !== 'string' || typeof description !== 'string') return null
+    sources.set(doc.id, { name, description })
   }
   return customerRows(menu, id => sources.get(id), currency)
 }

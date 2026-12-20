@@ -11,10 +11,10 @@ the exact actor, parent, and data target.
 
 | Reference | Current contract |
 | --- | --- |
-| [Project](../../packages/extensions/fireux-projects/README.md#project-workspace-reference) | The Entity owns protected creation and acquisition. |
+| [Project](../../packages/extensions/fireux-projects/README.md) | The Entity owns protected creation and acquisition. |
 | [Kitchen and Items](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer) | Kitchen owns its create operation and its lazy Items capability. |
 | [Menu](family-menu.md#native-menu-contract) | Menu creates a private draft under an exact Kitchen. |
-| [Core identity](../../packages/core/fireux-core/README.md#auth-user-and-appuser) | User provisioning and App membership keep distinct commands and authority. |
+| [Core identity](../../packages/core/fireux-core/README.md#auth-and-appuser) | Auth establishes identity. AppUser owns explicit participation in the admitted App. |
 
 Use the actual workspace owner and route layout. Preserve captured intent
 and scope when a request is pending. Clear or reconcile state only for the

@@ -34,8 +34,8 @@
       <UButton :label="draft.price === null ? 'Clear price' : 'Save price'" color="neutral" :disabled="busy || invalid" @click="submit" />
     </div>
     <div v-if="organising" class="actions organise">
-      <UButton label="Edit offering" icon="i-lucide-pencil" color="neutral" variant="outline" :disabled="busy || !!draft" @click="open(false)" />
-      <UButton label="Another offering" icon="i-lucide-plus" color="neutral" variant="ghost" :disabled="busy || !!draft" @click="open(true)" />
+      <UButton label="Edit MenuItem" icon="i-lucide-pencil" color="neutral" variant="outline" :disabled="busy || !!draft" @click="open(false)" />
+      <UButton label="Another MenuItem" icon="i-lucide-plus" color="neutral" variant="ghost" :disabled="busy || !!draft" @click="open(true)" />
       <UFieldGroup>
         <UButton icon="i-lucide-arrow-up" :aria-label="'Move ' + name + ' up'" color="neutral" variant="outline" :disabled="busy || first"
           @click="save({ action: 'move', menuItemId: row.id, sectionId, direction: 'up' })" />
@@ -43,7 +43,7 @@
           @click="save({ action: 'move', menuItemId: row.id, sectionId, direction: 'down' })" />
       </UFieldGroup>
       <UButton v-if="row.price !== undefined && !draft" label="Clear price" variant="ghost" color="neutral" :disabled="busy" @click="edit(''); organising = false" />
-      <UButton v-if="removable" label="Remove offering" color="error" variant="ghost" :disabled="busy" @click="save({ action: 'remove', menuItemId: row.id })" />
+      <UButton label="Remove MenuItem" color="error" variant="ghost" :disabled="busy" @click="save({ action: 'remove', menuItemId: row.id })" />
     </div>
   </article>
 </template>
@@ -52,12 +52,12 @@
 import { isItemPrice } from 'fireux-core/item'
 import { parsePrice } from '../shared/price'
 import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
-import type { MenuCommand, MenuItem } from '../shared/menu.model'
+import type { MenuCommand } from '../shared/menu.command'
+import type { MenuItem } from '../shared/menu.model'
 
 export type PriceDraft = { text: string; price: number | null }
 
 const props = defineProps<{
-  removable: boolean
   row: MenuItem
   item?: KitchenItem
   sectionId: string | null

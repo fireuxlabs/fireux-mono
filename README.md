@@ -6,16 +6,20 @@ Nuxt runtime and discovery conventions with FireUX entities. Develop Core
 outward through extensions, ecosystems and Apps. Deployed Apps serve as
 development previews.
 
-For repository work, start with the [contributor instructions](AGENTS.md).
+For everyday development, open [FireUX Mono](fireux-mono.code-workspace) in VS Code.
+Start with the [contributor instructions](AGENTS.md).
 See the [architecture map](docs/concepts/fireux-mono.md),
 [current priorities](docs/roadmaps/fireux-priorities.md), and
 [App developer guide](https://fireux.app/getting-started) as needed.
 
 ## Core
 
-The native Core reset is active in Blank, Holzworm, Misebox, FireUX and the
-[Michel catalogue](projects/fireux/tenant/README.md). Misebox and FireUX are
-the reference Workspaces. [Bären Native](projects/misebox/baeren-ringgenberg/native/README.md)
+The native Core reset is active in Blank, Holzworm, Misebox, FireUX, the
+[Michel catalogue](projects/fireux/tenant/README.md), [BuenoHost](projects/buenohost/buenohost-app/),
+[Granite](projects/granite/granite-app/) and the local
+[FairTrace](projects/fairtrace/fairtrace-app/README.md) preview.
+See the [Workspace Entity family](docs/concepts/entities.md#workspace-entity-family).
+Core is common to all Apps. Workspace is optional. [Bären Native](projects/misebox/baeren-ringgenberg/native/README.md)
 is deferred. Core provides
 Firebase connectivity, App admission and protected AppUser operations. Start with the [FireUX Canon](docs/concepts/fireux.md) and the
 [current checkpoint](docs/roadmaps/fireux-priorities.md#current-checkpoint)
@@ -32,6 +36,7 @@ Extensions add reusable domains, integrations, and App capabilities.
 
 | Name                   | Purpose                                                      | Documentation                                                |
 | ---------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `fireux-agencies`       | Native Agency Workspace for FairTrace.                      | [README](packages/extensions/fireux-agencies/README.md)       |
 | `fireux-ai`            | Shared AI providers, execution, and presentation.            | [README](packages/extensions/fireux-ai/README.md)            |
 | `fireux-app`           | Standard App assembly and shared public surfaces.            | [README](packages/extensions/fireux-app/README.md)           |
 | `fireux-blogs`         | Blog authoring and publishing.                               | [README](packages/extensions/fireux-blogs/README.md)         |
@@ -49,9 +54,10 @@ Extensions add reusable domains, integrations, and App capabilities.
 | `fireux-marketplace`   | Multi-vendor catalogues and offline order requests.          | [README](packages/extensions/fireux-marketplace/README.md)   |
 | `fireux-notifications` | Reusable email delivery and SMTP integration.                | [README](packages/extensions/fireux-notifications/README.md) |
 | `fireux-places`        | Place records and venue discovery.                           | [README](packages/extensions/fireux-places/README.md)        |
+| `fireux-portfolios`    | Native Portfolio Workspace for Granite.                      | [README](packages/extensions/fireux-portfolios/README.md)    |
 | `fireux-products`      | Native Product catalogue. Historical commerce remains separate.   | [README](packages/extensions/fireux-products/README.md)      |
 | `fireux-projects`      | Project identity, access, and Workspace capabilities.        | [README](packages/extensions/fireux-projects/README.md)      |
-| `fireux-properties`    | Property and portfolio management.                           | [README](packages/extensions/fireux-properties/README.md)    |
+| `fireux-properties`    | Native Property Workspace for BuenoHost.                     | [README](packages/extensions/fireux-properties/README.md)    |
 | `fireux-reservations`  | Property availability and reservations.                      | [README](packages/extensions/fireux-reservations/README.md)  |
 | `fireux-sproochli`     | Reviewed multilingual copy and translation.                  | [README](packages/extensions/fireux-sproochli/README.md)     |
 | `fireux-suppliers`     | Supplier identity, catalogue, and Workspace operations.      | [README](packages/extensions/fireux-suppliers/README.md)     |
@@ -66,6 +72,7 @@ Ecosystem packages compose Extensions for an App family and supply shared infras
 | ------------------ | ------------------------------------------------------ | ------------------------------------------------------- |
 | `fireux-bringli`   | Local producer and delivery marketplace composition.   | [README](packages/ecosystem/fireux-bringli/README.md)   |
 | `fireux-buenohost` | Shared composition for property-hosting Apps.          | [README](packages/ecosystem/fireux-buenohost/README.md) |
+| `fireux-fairtrace`   | Local Firebase binding for FairTrace.                  | [README](packages/ecosystem/fireux-fairtrace/README.md) |
 | `fireux-fireux`    | FireUX platform bindings and composition.              | [README](packages/ecosystem/fireux-fireux/README.md)    |
 | `fireux-granite`   | Property portfolio and landlord App composition.       | [README](packages/ecosystem/fireux-granite/README.md)   |
 | `fireux-misebox`   | Shared composition for Misebox and venue Apps.         | [README](packages/ecosystem/fireux-misebox/README.md)   |
@@ -84,7 +91,8 @@ Concrete Apps, the reusable starter, and local test harnesses.
 | `bangin-coffee`           | Mobile coffee bar and event enquiries.                             | [Directory](projects/misebox/bangin-coffee/)            |
 | `book-with-nats`          | Private Swiss Alps apartment and guest information.                | [Directory](projects/buenohost/book-with-nats/)         |
 | `bringli-app`             | Bringli marketplace for local producers.                           | [Directory](projects/bringli/bringli-app/)              |
-| `buenohost-app`           | Digital guest guides for accommodation hosts.                      | [Directory](projects/buenohost/buenohost-app/)          |
+| `buenohost-app`           | Native Property Workspace and Account for accommodation hosts.     | [Directory](projects/buenohost/buenohost-app/)          |
+| `fairtrace-app`           | Local Agency Workspace for independent tracing agencies.           | [README](projects/fairtrace/fairtrace-app/README.md)     |
 | `find-my-seo-app`         | Directory of SEO professionals and agencies.                       | [Directory](projects/fireux/find-my-seo-app/)           |
 | `fireux-blank`            | Native Nuxt, Nuxt UI and Firebase reference App.                             | [Directory](projects/fireux/fireux-blank/)              |
 | `fireux-platform-app`     | FireUX platform site, developer reference, and Project management. | [README](projects/fireux/fireux-app/README.md)                |
@@ -92,7 +100,7 @@ Concrete Apps, the reusable starter, and local test harnesses.
 | `fireux-tenant`           | Michel AG Metallbau company site.                                  | [Directory](projects/fireux/tenant/)                    |
 | `friiites`                | Friiites brand, locations, and Menu.                               | [Directory](projects/misebox/friiites/)                 |
 | `go-qr-app`               | Shareable QR pages for documents and URLs.                         | [Directory](projects/fireux/go-qr/)                     |
-| `granite-app`             | Property portfolio operations for landlords.                       | [Directory](projects/granite/granite-app/)              |
+| `granite-app`             | Native Portfolio Workspace and Account for property investors.      | [Directory](projects/granite/granite-app/)              |
 | `holzworm-app`            | Bern laser engraving and wooden products.                          | [README](projects/fireux/holzworm/README.md)                  |
 | `ignition-menu-demo`      | Menu browsing App for the assisted Ignition demo.                  | [Directory](projects/fireux/ignition-menu-demo/)        |
 | `interlaken-bike-tours`   | Private guided bike tours around Interlaken.                       | [README](projects/slap/interlaken-bike-tours/README.md) |

@@ -1,23 +1,27 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts
-export function useKitchenWorkspace() {
-  const workspace = useWorkspace()
-  const kitchen = useKitchen()
+export function useKitchenWorkspace(mode?: 'enter') {
+  const workspace = useWorkspace('kitchen', mode)
+  const kitchenId = workspace.entityId
+  const kitchenDetail = useKitchen().detail(kitchenId)
 
-  const kitchenId = computed(() =>
-    workspace.myWorkspaces.value?.find(ref => ref.type === 'kitchen')?.id,
-  )
+  const menus = useKitchenMenu(kitchenId)
+  const items = useKitchenItem(kitchenId)
 
-  const kitchenDetail = kitchen.detail(kitchenId)
+  const kitchen = computed(() => {
+    const data = kitchenDetail.data.value
+
+    return {
+      ...data,
+      menus: { ...data?.menus, ...menus },
+      items,
+    }
+  })
 
   return {
-    ...workspace,
+    workspace,
     kitchenId,
     kitchenDetail,
-    provision: kitchen.provision,
+    kitchen,
     error: computed(() => workspace.error.value ?? kitchenDetail.error.value),
-
-    // Kitchen-specific capabilities
-    menus: useKitchenMenu(kitchenId),
-    items: useKitchenItem(kitchenId),
   }
 }

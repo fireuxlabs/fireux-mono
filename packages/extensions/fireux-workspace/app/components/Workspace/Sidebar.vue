@@ -6,7 +6,12 @@
     </template>
     <UNavigationMenu :items="[overview, ...items]" orientation="vertical" aria-label="Workspace" />
     <slot />
-    <template #footer><slot name="footer" /></template>
+    <template #footer>
+      <footer>
+        <slot name="footer" />
+        <UserMenu />
+      </footer>
+    </template>
   </UDashboardSidebar>
 </template>
 
