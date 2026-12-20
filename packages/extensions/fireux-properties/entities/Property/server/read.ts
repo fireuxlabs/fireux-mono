@@ -6,7 +6,7 @@ import { createError, getRouterParam, type H3Event } from 'h3'
 import type { Property } from './property.model'
 
 export function requirePropertyWorkspace(event: H3Event) {
-  return requireWorkspaceEntity(event, { appId: 'buenohost', type: 'property', collection: 'properties' })
+  return requireWorkspaceEntity(event, { appId: 'buenohost-app', type: 'property', collection: 'properties' })
 }
 
 function projectProperty(snapshot: DocumentSnapshot): (Property & { id: string }) | undefined {

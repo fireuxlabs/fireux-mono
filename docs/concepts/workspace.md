@@ -12,18 +12,21 @@ Follow the [Canon](fireux.md#native-source-conventions). Acquire capability reco
 ## App experiences and page structure
 The [shared layout](../../packages/extensions/fireux-workspace/app/layouts/workspace.vue) renders the App’s `WorkspaceLayout` with one page slot.
 Each [App entrance](../../projects/buenohost/buenohost-app/app/pages/workspace/index.vue)
-calls its Entity Workspace with `'enter'` and displays Detail inside `ClientOnly`.
+calls `useXWorkspace()` and displays Detail inside `ClientOnly`.
 Industry Apps alias this page to `/`. FireUX keeps its public homepage.
-Layouts, footers, Overview and capability pages read without starting a session
-or creating an Entity. Account can link a guest to a provider without changing UID.
+Any mounted Entity Workspace consumer can establish the Workspace, including
+footers on Overview and direct capability routes. Standalone `useWorkspace()`
+reads references only. Account can link a guest to a provider without changing UID.
 The [Sidebar](../../packages/extensions/fireux-workspace/app/components/Workspace/Sidebar.vue)
 renders the Entity footer slot and the shared Account menu.
 ## Workspace creation
 [Workspace acquisition](../../packages/extensions/fireux-workspace/server/api/workspace/index.get.ts)
-reports participation and references without writing. On entrance,
+reports participation and references without writing. Given an Entity type,
 [useWorkspace](../../packages/extensions/fireux-workspace/app/composables/useWorkspace.ts)
 waits for Firebase restoration, starts anonymous Auth if needed and restores the
-selected Entity. Only a successful, account-matched read with an empty reference
+selected Entity. Concurrent consumers share initialisation. A change of account
+cancels stale work, and sign-out does not immediately start a new guest session.
+Only a successful, account-matched read with an empty reference
 list permits automatic first creation
 through a bodyless Entity POST. [The transaction](../../packages/extensions/fireux-workspace/server/create.ts)
 rechecks admission and references and commits missing participation, the Entity

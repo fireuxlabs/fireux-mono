@@ -1,4 +1,3 @@
-<!-- projects/misebox/misebox-app/app/app.vue -->
 <template>
   <UApp>
     <NuxtLayout>

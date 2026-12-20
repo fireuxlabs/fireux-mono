@@ -7,5 +7,5 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'workspace', alias: '/' })
 
-const { portfolioDetail } = usePortfolioWorkspace('enter')
+const { portfolioDetail } = usePortfolioWorkspace()
 </script>

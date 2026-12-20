@@ -1,14 +1,11 @@
 <template>
   <UDashboardGroup unit="rem">
-    <WorkspaceSidebar :items="[]">
+    <WorkspaceSidebar>
       <template #footer><AgencyWorkspaceFooter /></template>
     </WorkspaceSidebar>
     <UDashboardPanel>
       <template #header><UDashboardNavbar title="Workspace" /></template>
-      <template #body>
-        <main><slot /></main>
-        <footer><UBadge color="neutral" variant="subtle" label="Local preview · Fictional data only" /></footer>
-      </template>
+      <template #body><main><slot /></main></template>
     </UDashboardPanel>
   </UDashboardGroup>
 </template>

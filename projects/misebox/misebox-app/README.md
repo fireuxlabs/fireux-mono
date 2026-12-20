@@ -10,9 +10,12 @@ Registration enables publication. If Google already belongs to another account,
 stay as guest or try another account. Confirming a switch can permanently lose
 access to guest work. It does not transfer the Kitchen.
 Automatic first creation establishes missing participation, the Kitchen and
-its reference in one transaction. Direct capability entry never provisions.
-Editors mount only for the authorised account and Kitchen. The first Kitchen reference
-supplies reactive scope through `useKitchenWorkspace()`. Personal account
+its reference in one transaction. Direct Workspace capability routes and
+the Sidebar footer can also establish the first Kitchen.
+The first Kitchen reference supplies reactive scope through `useKitchenWorkspace()`.
+The Layout renders the page slot directly. Server operations enforce Kitchen authority.
+[Editor lifecycle isolation](../../../docs/roadmaps/fireux-priorities.md#release-and-verification-gates)
+remains a release requirement. Personal account
 content lives at `/account`. The old scoped Item and Menu pages direct operators
 to the Workspace.
 
@@ -115,6 +118,6 @@ and private Firestore target for `misebox-78f9c / misebox`. Core installs Auth
 and VueFire once. Run `pnpm --filter misebox-app dev` and open
 [port 3001](http://127.0.0.1:3001). Nitro uses Application Default Credentials.
 
-Local development normally targets the configured database. Use isolated
-Firebase emulators for mutation tests. The Kitchen API checks the exact
+Local development normally targets the configured database. Defer mutation tests
+while emulators are prohibited. The Kitchen API checks the exact
 Workspace reference. It does not independently verify an owner field.

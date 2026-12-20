@@ -17,14 +17,19 @@ select their own bounded property targets.
 
 The global App uses native Nuxt UI and `fireux-core/layer` for its entrance
 and Account. It composes `fireux-workspace/layer` and `fireux-properties/layer`
-for the Property Workspace. Its App ID is `buenohost`. The App's `firebase.config.ts` reads
-the ecosystem's `src/config/firebase/ecosystem.config.ts` directly. The Workspace
+for the Property Workspace. Its App ID is `buenohost-app`. The App's `firebase.config.ts` reads
+the [ecosystem binding](../../src/config/firebase/ecosystem.config.ts) through
+`fireux-buenohost/ecosystem` and adds the App's Web registration. The Workspace
 entrance at `/` and `/workspace` restores the selected Property. Only a successful
 acquisition with no references triggers automatic first creation. One transaction
 establishes missing AppUser participation, the Property and its reference.
-Ordinary reads never provision.
-The historical `fireux-buenohost/property-layer` composition remains separate
-for deferred tenants through `fireux-properties/legacy-layer`.
+The footer on `/workspace/overview` can also establish the first Property.
+For a read-only participation check use authenticated `GET /api/workspace`.
+Check the active `apps/buenohost-app` admission and
+the operator's `users/{uid}` membership in the named `buenohost` database.
+The deferred tenant [Property layer](../../src/config/app/property-layer.ts)
+references the retired `fireux-properties/legacy-layer` export. Review tenant
+scope and authority before migrating those Apps to the native layer.
 
 ## Ownership boundaries
 
@@ -61,11 +66,11 @@ Use current source and available tests above this document:
 - Reservation package: `packages/extensions/fireux-reservations`
 - Reservation command boundary:
   `packages/extensions/fireux-reservations/src/runtime/property/server/reservations`
-- BuenoHost development Rules target:
-  `packages/ecosystem/fireux-buenohost/src/config/firebase/firestore.template.rules`
-  selects the shared Core open-development fragment. The adjacent
-  `rules/reservation-authority.rules` is retained inactive policy, not deployed
-  privacy protection.
+- The [Firebase CLI configuration](../../src/config/firebase/firebase.json)
+  targets the named `buenohost` database. Its [Rules](../../src/config/firebase/firestore.rules)
+  deny direct client reads and writes for all Apps, including tenants.
+  Use trusted Nitro handlers and verify the deployed release against source.
+  The adjacent `rules/reservation-authority.rules` remains inactive.
 - Relevant maps: `docs/concepts/app-config.md`,
   `docs/concepts/runtime-filesystem.md` and `packages/core/fireux-core/README.md`
 

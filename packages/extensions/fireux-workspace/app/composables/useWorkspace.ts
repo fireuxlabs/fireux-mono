@@ -1,4 +1,4 @@
-export function useWorkspace(type?: string, mode?: 'enter') {
+export function useWorkspace(type?: string) {
   const { uid, ready, signInAnonymously } = useAuth()
   const appId = useRuntimeConfig().public.fireux?.appId
   const { $firebaseFetch } = useNuxtApp()
@@ -19,14 +19,30 @@ export function useWorkspace(type?: string, mode?: 'enter') {
   })
   const entityId = computed(() => current.value?.myWorkspaces.find(ref => ref.type === type)?.id)
 
-  // Only the entrance starts a session. Layouts, footers and capabilities just read.
-  if (type && appId && mode === 'enter') {
+  if (type && appId) {
     onMounted(() => {
+      // The page, Footer and editors share one acquisition until the last consumer leaves.
+      const active = useState<{
+        account: string | undefined
+        controller: AbortController
+        consumers: number
+      } | undefined>(`workspace:${appId}:${type}`)
+
       watch([ready, uid], async ([loaded, account], previous, onCleanup) => {
         if (!loaded) return
-        const controller = new AbortController()
-        const { signal } = controller
-        onCleanup(() => controller.abort())
+        if (!active.value || active.value.account !== account) {
+          active.value?.controller.abort()
+          active.value = { account, controller: new AbortController(), consumers: 0 }
+        }
+        const session = active.value
+        onCleanup(() => {
+          if (--session.consumers) return
+          session.controller.abort()
+          if (active.value === session) active.value = undefined
+        })
+        if (++session.consumers > 1) return
+
+        const { signal } = session.controller
         try {
           if (!account) {
             if (!previous?.[1]) await signInAnonymously(signal)

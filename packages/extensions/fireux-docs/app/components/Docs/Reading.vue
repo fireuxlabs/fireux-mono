@@ -7,7 +7,7 @@
     </details>
     <UPage>
       <template #left>
-        <UNavigationMenu :items="navigation" orientation="vertical" aria-label="Documentation" />
+        <UNavigationMenu class="docs-desktop-navigation" :items="navigation" orientation="vertical" aria-label="Documentation" />
       </template>
       <main>
         <slot />
@@ -29,6 +29,12 @@ defineProps<{ navigation: NavigationMenuItem[] }>()
 
 .docs-mobile-navigation summary {
   cursor: pointer;
+}
+
+@media (width < 64rem) {
+  :deep(.docs-desktop-navigation) {
+    display: none;
+  }
 }
 
 @media (min-width: 64rem) {

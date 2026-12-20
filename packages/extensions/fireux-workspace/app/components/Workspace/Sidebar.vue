@@ -1,4 +1,3 @@
-<!-- packages/extensions/fireux-workspace/app/components/Workspace/Sidebar.vue -->
 <template>
   <UDashboardSidebar>
     <template #header>
@@ -18,6 +17,6 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
 
-defineProps<{ items: NavigationMenuItem[] }>()
+const { items = [] } = defineProps<{ items?: NavigationMenuItem[] }>()
 const overview = { label: 'Overview', icon: 'i-lucide-layout-dashboard', to: '/workspace/overview' }
 </script>

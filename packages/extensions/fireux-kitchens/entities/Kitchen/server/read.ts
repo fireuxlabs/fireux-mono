@@ -11,13 +11,7 @@ import { readKitchenIdentity } from './identity'
 
 export const kitchenWorkspace = { appId: 'misebox-app', type: 'kitchen', collection: 'kitchens' } as const
 
-export function hasKitchenScope(event: H3Event) {
-  const { kitchen } = useRuntimeConfig(event)
-  return kitchen.scope === 'owned' && kitchen.id === ''
-}
-
 export function requireKitchenWorkspace(event: H3Event) {
-  if (!hasKitchenScope(event)) throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
   return requireWorkspaceEntity(event, kitchenWorkspace)
 }
 

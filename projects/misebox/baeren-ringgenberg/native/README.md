@@ -19,6 +19,7 @@ the placeholder only. The historical parent site has a separate release path.
 The [former wiring](https://github.com/fireuxlabs/fireux-mono/blob/40f272441e5abed35c7652bd7762c402113166d2/projects/misebox/baeren-ringgenberg/native/nuxt.config.ts)
 restricted reads to Kitchen `ChIJE-GP3-Kjj0cRzAv0WviwcsY` and required the
 verified user's matching Misebox AppUser reference. The active Kitchen layer
-rejects designated scope. Restoring the old config alone cannot enable access.
+requires the `misebox-app` identity. The former deployment settings no longer
+restrict reads to a venue. Restoring the old config alone cannot enable access.
 Reverify the full consumer in CI before reopening it. Public Menu and venue
 parity and the historical builder's retired Core import remain separate work.

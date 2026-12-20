@@ -1,11 +1,11 @@
 {
   "name": "fireux-fairtrace",
   "version": "0.1.0",
-  "description": "Local Firebase binding for FairTrace",
+  "description": "FairTrace ecosystem identity and Firebase configuration",
   "private": true,
   "type": "module",
   "exports": {
-    "./config/*": "./src/config/*",
+    "./ecosystem": "./src/config/firebase/ecosystem.config.ts",
     "./package.json": "./package.json"
   },
   "files": ["src/config"],

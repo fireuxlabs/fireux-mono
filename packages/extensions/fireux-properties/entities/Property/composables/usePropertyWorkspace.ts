@@ -1,5 +1,5 @@
-export function usePropertyWorkspace(mode?: 'enter') {
-  const workspace = useWorkspace('property', mode)
+export function usePropertyWorkspace() {
+  const workspace = useWorkspace('property')
   const propertyId = workspace.entityId
   const propertyDetail = useProperty().detail(propertyId)
 

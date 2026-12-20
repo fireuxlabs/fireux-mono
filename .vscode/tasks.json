@@ -274,9 +274,7 @@
       "type": "process",
       "command": "pnpm",
       "args": [
-        "--dir",
-        "projects/fairtrace/fairtrace-app",
-        "dev"
+        "dev:fairtrace"
       ],
       "options": {
         "cwd": "${workspaceFolder}"

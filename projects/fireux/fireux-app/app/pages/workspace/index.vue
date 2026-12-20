@@ -7,5 +7,5 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'workspace' })
 
-const { projectDetail } = useProjectWorkspace('enter')
+const { projectDetail } = useProjectWorkspace()
 </script>

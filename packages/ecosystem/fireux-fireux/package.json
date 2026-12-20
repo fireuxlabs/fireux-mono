@@ -8,6 +8,7 @@
   "types": "./src/module.ts",
   "exports": {
     ".": "./src/module.ts",
+    "./ecosystem": "./src/config/firebase/ecosystem.config.ts",
     "./layer": "./src/runtime/nuxt.config.ts",
     "./runtime/*.vue": {
       "types": "./src/runtime/*.vue",

@@ -14,9 +14,10 @@ documents and check the exact target again inside write transactions. Only the
 owning server supplies the App, type and collection. Entities shape their responses.
 [Transactional creation](server/create.ts) writes the Entity, reference and any
 missing Core participation atomically. Default creation requires an empty
-reference list. GET reports `participating` and never writes. Only the Workspace
-entrance passes `'enter'` for automatic guest sign-in and first creation after
-successful acquisition. Other consumers select and read without provisioning.
+reference list. GET reports `participating` and never writes. A mounted
+`useWorkspace(type)` restores the session and establishes a guest and first
+Entity when needed. Pages, footers and editors share this work. A standalone
+`useWorkspace()` reads references only. Overview also mounts a typed footer.
 Consume Auth directly from Core.
 
 The [Workspace Apps](../../../docs/concepts/entities.md#workspace-entity-family) use the [shared Sidebar](app/components/Workspace/Sidebar.vue)

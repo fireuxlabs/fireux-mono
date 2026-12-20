@@ -33,13 +33,15 @@ and [Kitchen layer README](../../../../extensions/fireux-kitchens/README.md).
 Misebox assembles the native Core, Kitchen, and Workspace layers. The App owns
 the Workspace entrance, direct Kitchen routes, and public
 Menu route. The [Bären native Tenant preview](../../../../../projects/misebox/baeren-ringgenberg/native/README.md)
-is the designated-Kitchen comparison when that scope matters.
+is deferred. Its former single-venue restriction is historical. The preview
+loads no Kitchen layer or Firebase configuration.
 
 [Kitchen Workspace](../../../../extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
 uses the Kitchen selected by [Workspace](../../../../extensions/fireux-workspace/README.md)
 and exposes Items and Menus. Preserve UID and Kitchen
 isolation in navigation, acquisition and command completion. Direct capability
-routes never provision. Keep deferred destinations free of acquisition.
+routes and the Workspace footer can establish the first Kitchen. Deferred
+pages must not acquire their own capability records.
 
 Use the [Menu map](../../../../../docs/concepts/family-menu.md) for commercial
 composition and the [Kitchen glossary](../../../../extensions/fireux-kitchens/docs/menu-service-glossary.md)

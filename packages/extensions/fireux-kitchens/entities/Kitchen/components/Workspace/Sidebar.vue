@@ -1,4 +1,3 @@
-<!-- packages/extensions/fireux-kitchens/entities/Kitchen/components/Workspace/Sidebar.vue -->
 <template>
   <WorkspaceSidebar class="workspace-sidebar" :items="navigation">
     <UNavigationMenu :items="settings" orientation="vertical" aria-label="Settings" />

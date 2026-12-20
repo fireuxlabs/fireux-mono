@@ -7,5 +7,5 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'workspace', alias: '/' })
 
-const { kitchenDetail } = useKitchenWorkspace('enter')
+const { kitchenDetail } = useKitchenWorkspace()
 </script>

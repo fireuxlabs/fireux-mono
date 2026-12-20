@@ -40,14 +40,14 @@ export default defineNuxtConfig({
 })
 ```
 
-Apps using Firebase declare connection settings in `firebase.config.ts` and
-wire them into native `defineNuxtConfig()`. The file exports `firebase` for
-private Admin runtime settings and, when the App uses the browser SDK,
-`firebaseClient` for public runtime settings. Build `firebaseClient` from
-the SDK's `firebaseOptions` and the explicitly selected Firestore
-`databaseId`. See [Misebox](../../../projects/misebox/misebox-app/firebase.config.ts),
-[FireUX Platform](../../../projects/fireux/fireux-app/firebase.config.ts), and
-[Bären Native](../../../projects/misebox/baeren-ringgenberg/native/firebase.config.ts).
+The five Workspace Apps import `ecosystemConfig` from their owning package's
+`./ecosystem` export in `firebase.config.ts`. The Ecosystem owns its admission
+ID, project, named database, browser API key and Auth domain. The App passes
+`ecosystemId` and the private `firebase` target to Nuxt. It explicitly selects
+the public `firebaseClient` settings and adds its own Web App registration
+from `NUXT_FIREBASE_APP_ID` when available at configuration time. A missing
+project disables the browser client. See [Misebox](../../../projects/misebox/misebox-app/firebase.config.ts)
+and [FireUX Platform](../../../projects/fireux/fireux-app/firebase.config.ts).
 
 The current Auth and Firestore bindings work without Firebase's web
 `appId`. FireUX's `runtimeConfig.public.fireux.appId` identifies the running

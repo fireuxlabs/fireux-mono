@@ -24,7 +24,8 @@ firebase emulators:exec --config firebase.test.json --only auth,firestore --proj
 
 ## Historical consumers
 
-The [historical layer](legacy/nuxt.config.ts) and historical Entity exports
-remain isolated for deferred consumers. The global App does not load them.
+The [package](package.json) exports only `fireux-properties/layer`.
+The [historical layer](legacy/nuxt.config.ts) and its Entity sources remain
+outside native discovery. Deferred consumers of those exports require migration.
 Existing relationships require separate review. Native Portfolio belongs to
 `fireux-portfolios`. See the [Workspace family](../../../docs/concepts/entities.md#workspace-entity-family).

@@ -1,4 +1,3 @@
-<!-- projects/misebox/misebox-app/app/pages/workspace/menus/index.vue -->
 <template>
   <UPageHeader title="Menus" />
 
@@ -8,5 +7,5 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'workspace', requiresKitchen: true })
+definePageMeta({ layout: 'workspace' })
 </script>

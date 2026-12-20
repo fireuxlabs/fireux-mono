@@ -1,10 +1,9 @@
 export const ecosystemConfig = {
-  id: 'fireux-fairtrace',
-  name: 'fairtrace',
+  ecosystemId: 'fairtrace',
   firebase: {
-    projectId: 'demo-fireux-fairtrace',
+    projectId: 'fairtrace-ecosystem',
     databaseId: 'fairtrace',
-    apiKey: 'demo-fireux-fairtrace',
-    authDomain: '127.0.0.1',
+    apiKey: 'AIzaSyDzUQKYRGfEIX1nj7h1VoaR-HCWVMWb3Nw',
+    authDomain: 'fairtrace-ecosystem.firebaseapp.com',
   },
 } as const

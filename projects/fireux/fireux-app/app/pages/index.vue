@@ -1,4 +1,3 @@
-<!-- projects/fireux/fireux-app/app/pages/index.vue -->
 <template>
   <UContainer class="landing">
     <nav aria-label="FireUX">

@@ -7,5 +7,5 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'workspace', alias: '/' })
 
-const { propertyDetail } = usePropertyWorkspace('enter')
+const { propertyDetail } = usePropertyWorkspace()
 </script>

@@ -1,4 +1,3 @@
-<!-- packages/extensions/fireux-projects/entities/Project/components/Workspace/Footer.vue -->
 <template>
   <UButton
     v-if="project"

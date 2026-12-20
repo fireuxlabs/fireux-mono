@@ -14,7 +14,7 @@ Commercial enforcement and hosted publication migration remain separate decision
 The [five native Apps](../concepts/entities.md#workspace-entity-family) share
 [Workspace](../concepts/workspace.md) selection and automatic first creation.
 FireUX keeps its public homepage and opens Workspace at `/workspace`. Misebox,
-BuenoHost, Granite and the isolated FairTrace preview also serve that entrance at `/`.
+BuenoHost, Granite and FairTrace also serve that entrance at `/`.
 Supplier and Business remain outside this alignment pass.
 
 **Before hosted adoption**, Daniel and G1 must decide how to recover a Kitchen
@@ -48,6 +48,12 @@ boundaries independently when affected. Keep wider package checks enabled and
 track outstanding retired Core imports and declaration portability separately.
 
 ## Release and verification gates
+
+- **Misebox editor lifecycle isolation (deferred).** Before release, verify that
+  signing out, switching accounts or changing Kitchens clears prior Menu and
+  Item drafts, selections and pending results. Check direct entry and failed
+  acquisition. The Workspace Layout no longer remounts editors by UID and
+  Kitchen ID. Server checks remain mandatory for every protected read and write.
 
 - **Guest registration with Google (55B).** Emulator checks cover identity
   and Workspace continuity. Real provider acceptance remains open for Misebox

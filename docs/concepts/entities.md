@@ -44,7 +44,7 @@ behaviour. Its operations remain independent of the management interface.
 | Misebox | [Kitchen](../../packages/extensions/fireux-kitchens/README.md) |
 | BuenoHost | [Property](../../packages/extensions/fireux-properties/entities/Property/) |
 | Granite | [Portfolio](../../packages/extensions/fireux-portfolios/entities/Portfolio/) |
-| FairTrace (local preview) | [Agency](../../packages/extensions/fireux-agencies/entities/Agency/) |
+| FairTrace | [Agency](../../packages/extensions/fireux-agencies/entities/Agency/) |
 
 The [Property layer](../../packages/extensions/fireux-properties/nuxt.config.ts)
 and [Portfolio layer](../../packages/extensions/fireux-portfolios/nuxt.config.ts)

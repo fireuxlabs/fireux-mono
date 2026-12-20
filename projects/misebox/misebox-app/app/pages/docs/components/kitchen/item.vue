@@ -18,9 +18,9 @@
         <UAlert color="warning" variant="subtle" title="Allergens" :description="tortillaStudy.allergens" />
       </ItemDetail>
 
-      <DocsSection title="Model">
+      <DocsSection title="Example record">
         <p>New Items require a name and category. Existing Items without a category remain editable.</p>
-        <DocsCode :code="model" />
+        <DocsCode :code="JSON.stringify(tortillaStudy.item, null, 2)" />
       </DocsSection>
     </UPageBody>
   </UPage>
@@ -29,7 +29,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'docs' })
 
-import model from 'fireux-kitchens/entities/Kitchen/records/Item/shared/item.model?raw'
 import { tortillaStudy } from '../../../../dev/itemStudy'
 
 useHead({ title: 'KitchenItem · Misebox Components' })

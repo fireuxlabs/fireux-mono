@@ -16,8 +16,8 @@ See the [architecture map](docs/concepts/fireux-mono.md),
 
 The native Core reset is active in Blank, Holzworm, Misebox, FireUX, the
 [Michel catalogue](projects/fireux/tenant/README.md), [BuenoHost](projects/buenohost/buenohost-app/),
-[Granite](projects/granite/granite-app/) and the local
-[FairTrace](projects/fairtrace/fairtrace-app/README.md) preview.
+[Granite](projects/granite/granite-app/) and
+[FairTrace](projects/fairtrace/fairtrace-app/README.md).
 See the [Workspace Entity family](docs/concepts/entities.md#workspace-entity-family).
 Core is common to all Apps. Workspace is optional. [Bären Native](projects/misebox/baeren-ringgenberg/native/README.md)
 is deferred. Core provides
@@ -72,7 +72,7 @@ Ecosystem packages compose Extensions for an App family and supply shared infras
 | ------------------ | ------------------------------------------------------ | ------------------------------------------------------- |
 | `fireux-bringli`   | Local producer and delivery marketplace composition.   | [README](packages/ecosystem/fireux-bringli/README.md)   |
 | `fireux-buenohost` | Shared composition for property-hosting Apps.          | [README](packages/ecosystem/fireux-buenohost/README.md) |
-| `fireux-fairtrace`   | Local Firebase binding for FairTrace.                  | [README](packages/ecosystem/fireux-fairtrace/README.md) |
+| `fireux-fairtrace`   | FairTrace identity and Firebase configuration.         | [README](packages/ecosystem/fireux-fairtrace/README.md) |
 | `fireux-fireux`    | FireUX platform bindings and composition.              | [README](packages/ecosystem/fireux-fireux/README.md)    |
 | `fireux-granite`   | Property portfolio and landlord App composition.       | [README](packages/ecosystem/fireux-granite/README.md)   |
 | `fireux-misebox`   | Shared composition for Misebox and venue Apps.         | [README](packages/ecosystem/fireux-misebox/README.md)   |
@@ -92,7 +92,7 @@ Concrete Apps, the reusable starter, and local test harnesses.
 | `book-with-nats`          | Private Swiss Alps apartment and guest information.                | [Directory](projects/buenohost/book-with-nats/)         |
 | `bringli-app`             | Bringli marketplace for local producers.                           | [Directory](projects/bringli/bringli-app/)              |
 | `buenohost-app`           | Native Property Workspace and Account for accommodation hosts.     | [Directory](projects/buenohost/buenohost-app/)          |
-| `fairtrace-app`           | Local Agency Workspace for independent tracing agencies.           | [README](projects/fairtrace/fairtrace-app/README.md)     |
+| `fairtrace-app`           | Native Agency Workspace for independent tracing agencies.          | [README](projects/fairtrace/fairtrace-app/README.md)     |
 | `find-my-seo-app`         | Directory of SEO professionals and agencies.                       | [Directory](projects/fireux/find-my-seo-app/)           |
 | `fireux-blank`            | Native Nuxt, Nuxt UI and Firebase reference App.                             | [Directory](projects/fireux/fireux-blank/)              |
 | `fireux-platform-app`     | FireUX platform site, developer reference, and Project management. | [README](projects/fireux/fireux-app/README.md)                |

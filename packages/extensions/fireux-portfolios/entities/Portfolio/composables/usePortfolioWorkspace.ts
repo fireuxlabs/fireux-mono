@@ -1,5 +1,5 @@
-export function usePortfolioWorkspace(mode?: 'enter') {
-  const workspace = useWorkspace('portfolio', mode)
+export function usePortfolioWorkspace() {
+  const workspace = useWorkspace('portfolio')
   const portfolioId = workspace.entityId
   const portfolioDetail = usePortfolio().detail(portfolioId)
 

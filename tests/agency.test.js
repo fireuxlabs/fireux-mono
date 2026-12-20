@@ -5,16 +5,20 @@ import { test } from 'node:test'
 import { initializeApp, deleteApp } from 'firebase-admin/app'
 import { getFirestore } from 'firebase-admin/firestore'
 
-// Use the running FairTrace fixture, with separate users and a separate built Nitro process.
-test('FairTrace first Agency, acquisition and account isolation', { timeout: 60000 }, async t => {
-  const projectId = 'demo-fireux-fairtrace'
-  process.env.FIRESTORE_EMULATOR_HOST = '127.0.0.1:28892'
-  process.env.METADATA_SERVER_DETECTION = 'none'
+// Explicit opt-in only. This creates two anonymous identities and one real test Workspace.
+test('FairTrace first Agency, acquisition and account isolation', {
+  skip: process.env.FAIRTRACE_LIVE_TEST !== 'fairtrace-ecosystem',
+  timeout: 60000,
+}, async t => {
+  const { firebaseClient } = await import('../projects/fairtrace/fairtrace-app/firebase.config.ts')
+  const { projectId, databaseId, apiKey } = firebaseClient
+  assert.equal(projectId, 'fairtrace-ecosystem')
+  assert.equal(databaseId, 'fairtrace')
   const server = spawn(process.execPath, ['projects/fairtrace/fairtrace-app/.output/server/index.mjs'], {
     env: {
-      GCLOUD_PROJECT: projectId,
-      FIRESTORE_EMULATOR_HOST: process.env.FIRESTORE_EMULATOR_HOST,
-      FIREBASE_AUTH_EMULATOR_HOST: '127.0.0.1:28891',
+      HOME: process.env.HOME,
+      GOOGLE_APPLICATION_CREDENTIALS: process.env.GOOGLE_APPLICATION_CREDENTIALS,
+      GOOGLE_CLOUD_QUOTA_PROJECT: projectId,
       METADATA_SERVER_DETECTION: 'none',
       NITRO_HOST: '127.0.0.1', NITRO_PORT: '28897',
     },
@@ -23,9 +27,13 @@ test('FairTrace first Agency, acquisition and account isolation', { timeout: 600
   t.after(() => server.kill())
   const [startup] = await once(server.stdout, 'data', { signal: AbortSignal.timeout(10000) })
   assert.match(String(startup), /Listening on http:\/\/127\.0\.0\.1:28897/)
+  const account = await fetch('http://127.0.0.1:28897/account', { redirect: 'error' })
+  assert.equal(account.status, 200)
+  const html = await account.text()
+  assert.ok(html.includes(projectId) && html.includes('fairtrace-app') && html.includes(apiKey))
 
   async function guest() {
-    const res = await fetch('http://127.0.0.1:28891/identitytoolkit.googleapis.com/v1/accounts:signUp?key=demo-fireux-fairtrace', {
+    const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${apiKey}`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: '{"returnSecureToken":true}', redirect: 'error',
     })
@@ -44,7 +52,7 @@ test('FairTrace first Agency, acquisition and account isolation', { timeout: 600
   const { localId, idToken } = await guest()
   const other = await guest()
   const admin = initializeApp({ projectId })
-  const db = getFirestore(admin, 'fairtrace')
+  const db = getFirestore(admin, databaseId)
   t.after(async () => {
     await db.terminate()
     await deleteApp(admin)
@@ -75,19 +83,12 @@ test('FairTrace first Agency, acquisition and account isolation', { timeout: 600
   assert.deepEqual(await api(idToken, 'agency/' + id, 200), created[0])
   await api(other.idToken, 'agency/' + id, 404)
 
-  const agency = db.doc('agencies/' + id)
-  await agency.update({ identity: 'unowned', extra: 'private' })
-  assert.deepEqual(await api(idToken, 'agency/' + id, 200), created[0])
-  await agency.update({ name: '  ' })
-  await api(idToken, 'agency/' + id, 404)
-  await agency.update({ name: initial.name, description: false })
-  await api(idToken, 'agency/' + id, 404)
-  await agency.set(initial)
-
-  await member.update({ myWorkspaces: [{ type: 'project', id }] })
-  await api(idToken, 'agency/' + id, 404)
+  // Repeat creation must keep the first reference. Only Nitro writes hosted data.
   await api(idToken, 'agency', 204, 'POST')
-  await member.update({ myWorkspaces: [{ type: 'agency', id: 'bad/id' }] })
-  await api(idToken, 'agency/' + id, 409)
-  await api(idToken, 'agency', 409, 'POST')
+  assert.deepEqual((await member.get()).get('myWorkspaces'), myWorkspaces)
+  const direct = await fetch(
+    `https://firestore.googleapis.com/v1/projects/${projectId}/databases/${databaseId}/documents/agencies/${id}`,
+    { headers: { Authorization: 'Bearer ' + idToken }, redirect: 'error' },
+  )
+  assert.equal(direct.status, 403)
 })

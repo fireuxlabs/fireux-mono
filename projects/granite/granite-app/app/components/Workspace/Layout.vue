@@ -1,6 +1,6 @@
 <template>
   <UDashboardGroup unit="rem">
-    <WorkspaceSidebar :items="[]">
+    <WorkspaceSidebar>
       <template #footer><PortfolioWorkspaceFooter /></template>
     </WorkspaceSidebar>
     <UDashboardPanel>

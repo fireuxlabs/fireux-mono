@@ -1,5 +1,5 @@
 // projects/misebox/misebox-app/app/dev/itemStudy.ts
-import type { KitchenItem } from 'fireux-kitchens/entities/Kitchen/records/Item/shared/item.model'
+import type { Item } from 'fireux-core/item'
 
 export const tortillaStudy = {
   item: {
@@ -8,7 +8,7 @@ export const tortillaStudy = {
     description: 'Golden Spanish omelette with tender sliced potatoes and slow-cooked onions.',
     image: '/img/item/tortilla-study.jpg',
     category: 'food',
-  } satisfies KitchenItem,
+  } satisfies Item,
   ingredients: 'Potatoes, eggs, onion, olive oil and sea salt.',
   allergens: 'Contains egg.',
 }

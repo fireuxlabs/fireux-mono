@@ -349,7 +349,7 @@
       "name": "Debug: fairtrace (3037)",
       "type": "node-terminal",
       "request": "launch",
-      "command": "pnpm --dir 'projects/fairtrace/fairtrace-app' dev",
+      "command": "pnpm dev:fairtrace",
       "cwd": "${workspaceFolder}",
       "serverReadyAction": {
         "pattern": "Nitro server built|Nuxt Nitro server built",

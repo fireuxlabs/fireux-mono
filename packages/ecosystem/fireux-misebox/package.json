@@ -14,7 +14,7 @@
       "default": "./app/Item/components/Detail.vue"
     },
     "./layer": "./src/runtime/nuxt.config.ts",
-    "./config/*": "./src/config/*",
+    "./ecosystem": "./src/config/firebase/ecosystem.config.ts",
     "./runtime/*.vue": {
       "types": "./src/runtime/*.vue",
       "default": "./src/runtime/*.vue"

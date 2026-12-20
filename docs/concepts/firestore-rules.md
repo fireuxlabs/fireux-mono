@@ -22,6 +22,10 @@ and database and read back deployed Rules before making a live-state claim.
   records the outstanding checks after preflight retirement.
 - Each opted-in Ecosystem owns its firestore.template.rules file and named
   policy fragments beside its Firebase configuration.
+- [BuenoHost](../../packages/ecosystem/fireux-buenohost/src/config/firebase/firebase.json)
+  and [FairTrace](../../packages/ecosystem/fireux-fairtrace/src/config/firebase/firebase.json)
+  each select a complete deny-all policy for their named database.
+  Their native Apps use authenticated Nitro handlers for protected data.
 - A template declares how Core fragments and the Ecosystem policy compose. The
   Ecosystem policy remains explicit; similar syntax does not make two policies
   interchangeable.

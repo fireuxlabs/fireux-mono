@@ -68,9 +68,10 @@ Logo editing, cover images and other branding controls remain deferred.
 
 The [native Kitchen layer](nuxt.config.ts) is consumed as `fireux-kitchens/layer`
 by [Misebox](../../../projects/misebox/misebox-app/README.md).
-The [server guard](entities/Kitchen/server/read.ts) accepts only
-`misebox-app` with `runtimeConfig.kitchen.scope` set to `owned` and an empty
-Kitchen ID. A previous tenant designation denies access.
+The [Kitchen server operations](entities/Kitchen/server/read.ts) and
+[public Menu endpoint](server/api/public-menu/%5Bid%5D/%5BmenuId%5D.get.ts)
+require the `misebox-app` identity. Public reads follow the
+[Menu publication policy](entities/Menu/server/public.ts).
 The verified caller’s Misebox AppUser at
 `apps/misebox-app/users/{uid}` must contain the exact `{ type: 'kitchen', id }`
 in `myWorkspaces` for Collection, Detail and updates. The server owns the
@@ -83,8 +84,8 @@ account and Kitchen. A denied edit clears that Detail.
 
 [`useKitchenWorkspace()`](entities/Kitchen/composables/useKitchenWorkspace.ts)
 uses the first Kitchen selected by Workspace. The Footer and editors consume keyed
-Detail. The [Workspace entrance](../../../docs/concepts/workspace.md#workspace-creation)
-automatically establishes a missing first Kitchen through a bodyless POST `/api/kitchen`.
+Detail. Any mounted [Kitchen Workspace consumer](../../../docs/concepts/workspace.md#workspace-creation)
+can establish a missing first Kitchen through a bodyless POST `/api/kitchen`.
 [Workspace creation](../fireux-workspace/server/create.ts) checks the empty reference list
 inside the transaction and uses a generated Kitchen ID. Existing IDs remain valid.
 

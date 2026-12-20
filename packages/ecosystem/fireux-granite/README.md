@@ -24,7 +24,8 @@ missing AppUser participation, the Portfolio and its reference. Reads never prov
 Access requires the exact `portfolio` reference on the admitted Granite AppUser.
 
 The historical module and [Portfolio layer](src/config/app/portfolio-layer.ts)
-compose Properties, Compliance, Documents and Tasks outside the native App.
+depend on retired Properties exports. Their Compliance, Documents and Tasks
+composition is outside the native App.
 The App retains commercial content and [industry research](../../../projects/granite/granite-app/legacy/search-demand.ts)
 under `legacy/` outside Nuxt discovery. Reassess those materials with the
 Portfolio owner before reusing them. See [Workspace](../../../docs/concepts/workspace.md)

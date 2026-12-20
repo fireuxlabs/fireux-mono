@@ -13,13 +13,15 @@ examples and guides remain.
 
 ## Native Library
 
-FireUX and Misebox opt into [the Library layer](library/nuxt.config.ts). It
-shares the development-only route policy. Each App owns its pages and
-examples. The existing developer guides retain their own layer.
+The five [Workspace Apps](../../../docs/concepts/entities.md#workspace-entity-family)
+extend [`fireux-docs/library`](library/nuxt.config.ts) for development only.
+Each App owns its component pages and examples. Apps without a component
+index link directly to the shared layout previews from `/docs`.
+The existing developer guides retain their own layer.
 
 The native [`docs` layout](app/layouts/docs.vue) composes the shared header,
-reading navigation and page content. Apps can supply their own navigation with
-`docsNavigation` in native App configuration. The system layout study at
+reading navigation and page content. Docs includes component links only for
+the study routes registered by the consuming App. The system layout study at
 `/docs/components/layouts` previews the shared Default, Workspace and Docs layouts.
 
 The native layer provides [DocsSection](app/components/Docs/Section.vue) for

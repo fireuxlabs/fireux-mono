@@ -1,4 +1,3 @@
-<!-- packages/extensions/fireux-docs/app/layouts/docs.vue -->
 <template>
   <div>
     <LayoutsDefaultHeader />
@@ -12,11 +11,33 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
 
-const navigation = (useAppConfig().docsNavigation as NavigationMenuItem[] | undefined) ?? [
+const router = useRouter()
+const navigation: NavigationMenuItem[] = [
   { label: 'Home', to: '/', exact: true },
   { label: 'Documentation', to: '/docs', exact: true },
-  { label: 'Components', to: '/docs/components', exact: true },
-  { label: 'Item', to: '/docs/components/item' },
-  { label: 'Layouts', to: '/docs/components/layouts' },
 ]
+
+if (router.hasRoute('docs-components')) {
+  navigation.push({ label: 'Components', to: '/docs/components', exact: true })
+}
+if (router.hasRoute('docs-components-item')) {
+  navigation.push({ label: 'Item', to: '/docs/components/item' })
+}
+if (router.hasRoute('docs-components-misebox-item')) {
+  navigation.push({ label: 'Misebox Item', to: '/docs/components/misebox-item' })
+}
+for (const label of ['Kitchen', 'Menu']) {
+  const name = label.toLowerCase()
+  if (!router.hasRoute(`docs-components-${name}`)) continue
+  const to = `/docs/components/${name}`
+  navigation.push({
+    label,
+    to,
+    defaultOpen: true,
+    children: router.hasRoute(`docs-components-${name}-item`)
+      ? [{ label: `${label}Item`, to: `${to}/item` }]
+      : undefined,
+  })
+}
+navigation.push({ label: 'Layouts', to: '/docs/components/layouts' })
 </script>

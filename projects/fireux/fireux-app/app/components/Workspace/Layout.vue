@@ -1,4 +1,3 @@
-<!-- projects/fireux/fireux-app/app/components/Workspace/Layout.vue -->
 <template>
   <UDashboardGroup unit="rem">
     <ProjectWorkspaceSidebar />

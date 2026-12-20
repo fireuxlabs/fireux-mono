@@ -1,4 +1,3 @@
-<!-- packages/extensions/fireux-projects/entities/Project/components/Workspace/Sidebar.vue -->
 <template>
   <WorkspaceSidebar :items="navigation">
     <template #footer><ProjectWorkspaceFooter /></template>

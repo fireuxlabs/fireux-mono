@@ -1,5 +1,5 @@
-export function useAgencyWorkspace(mode?: 'enter') {
-  const workspace = useWorkspace('agency', mode)
+export function useAgencyWorkspace() {
+  const workspace = useWorkspace('agency')
   const agencyId = workspace.entityId
   const agencyDetail = useAgency().detail(agencyId)
 

@@ -8,7 +8,7 @@
   "types": "./src/module.ts",
   "exports": {
     ".": "./src/module.ts",
-    "./config/*": "./src/config/*",
+    "./ecosystem": "./src/config/firebase/ecosystem.config.ts",
     "./runtime/*.vue": {
       "types": "./src/runtime/*.vue",
       "default": "./src/runtime/*.vue"

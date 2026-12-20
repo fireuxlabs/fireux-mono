@@ -1,14 +1,14 @@
-// projects/fireux/fireux-app/firebase.config.ts
 import type { FirebaseOptions } from 'firebase/app'
+import { ecosystemConfig } from 'fireux-fireux/ecosystem'
 
-const projectId = 'fireux-2005'
-const databaseId = 'fireux'
+const { projectId, databaseId, apiKey, authDomain } = ecosystemConfig.firebase
 
-const firebaseOptions = {
-  projectId,
-  apiKey: 'AIzaSyBXQzbWwcOCMyBEVn1plDVJAofmalenLM4',
-  authDomain: 'fireux-2005.firebaseapp.com',
-} satisfies FirebaseOptions
-
+export const { ecosystemId } = ecosystemConfig
 export const firebase = { projectId, databaseId }
-export const firebaseClient = { ...firebaseOptions, databaseId }
+export const firebaseClient = {
+  projectId,
+  databaseId,
+  apiKey,
+  authDomain,
+  appId: process.env.NUXT_FIREBASE_APP_ID,
+} satisfies FirebaseOptions & { databaseId: string }

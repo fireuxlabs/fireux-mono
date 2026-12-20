@@ -32,6 +32,8 @@
 </template>
 
 <script setup lang="ts">
+import { navigateTo } from '#app'
+
 defineProps<{ projectTo: (id: string) => string }>()
 const { user, ready } = useAuth()
 const { current, error: membershipError } = useWorkspace()

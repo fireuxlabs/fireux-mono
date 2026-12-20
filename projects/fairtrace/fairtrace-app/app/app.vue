@@ -1,4 +1,3 @@
-<!-- projects/fairtrace/fairtrace-app/app/app.vue -->
 <template>
   <UApp>
     <NuxtLayout>

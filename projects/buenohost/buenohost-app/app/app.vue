@@ -1,4 +1,3 @@
-<!-- projects/buenohost/buenohost-app/app/app.vue -->
 <template>
   <UApp>
     <NuxtLayout>

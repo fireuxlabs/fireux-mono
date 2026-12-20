@@ -7,6 +7,10 @@ an authorised assignment without asking again.
 GPT or Codex may accept verified work in scope. Bring material disagreements,
 scope changes and new security or persisted-data decisions to Daniel with evidence.
 
+Housekeeping must not remove, dilute or reinterpret agreed development principles
+without Daniel’s approval. Implementing a choice does not make it an architectural
+requirement.
+
 Current source establishes implemented behaviour. This file sets operating
 boundaries. The [Canon](docs/concepts/fireux.md) defines durable conventions.
 Domain documentation explains ownership. Historical tasks, audits, reviews and
@@ -18,10 +22,23 @@ and the [roadmap](docs/roadmaps/fireux-priorities.md#current-checkpoint) as need
 
 ## Rebuild Core outward
 
+**Zero wombling.** Ship the smallest functional MVP. Accept minor, harmless
+inefficiencies. Address additional requirements when they become relevant.
+Simplification must remove unnecessary complexity rather than relocate it.
+Preserve correctness, security, account isolation and data integrity.
+
+**Native first. Compose second. Extend only where necessary.** Justify each
+additional abstraction, wrapper or manual mechanism with a demonstrated
+current need that native behaviour and direct composition cannot meet.
+
 Develop from Core through extensions and ecosystems to Apps. Prove the smallest
 working pipeline before enriching it. Consumers adapt to the agreed architecture.
 Retire superseded code in scope. Avoid compatibility wrappers, speculative
 infrastructure and restoring removed features to satisfy historical consumers.
+
+- **Historical wombling** forces development to accommodate deliberately superseded implementations.
+- **Current wombling** makes existing consumers a prerequisite for proving a pipeline under development.
+- **Future wombling** makes requirements that are not yet relevant prerequisites for current development.
 
 When a contract changes, trace affected active consumers and align them in the
 same assignment wherever practical. Keep active Apps operational and navigable.
@@ -33,7 +50,7 @@ authority is unclear. Never fabricate identity, membership or permissions.
 
 Prioritise usable Misebox workflows. Use Daniel’s existing Firebase identity,
 Misebox AppUser and La Tap Berne Workspace for ordinary authorised use.
-Use isolated fixtures or emulators where testing could affect real data or access.
+Use isolated fixtures where testing could affect real data or access.
 Existing deployments are development previews. Defer SEO until marketing.
 
 ## Entity and Workspace direction
@@ -48,6 +65,19 @@ semantic styles for reusable visual decisions. Within an authorised presentation
 task, make minor Tailwind adjustments as needed. Avoid accumulating arbitrary
 utilities and unnecessary custom styles. Daniel owns visual direction and
 permanent design conventions.
+
+## Internal Codex coordination
+
+Daniel authorises C1, C2, C3, C4 and C5 to message one another directly for
+authorised FireUX Mono work. Coordinate concurrent edits to avoid conflicts,
+explain implementation dependencies, request technical information, report
+blockers and verification results, and share architectural findings.
+
+This permission covers communication only. It grants no authority for external
+communications, additional work, destructive actions, hosted mutations,
+deployments or Git operations. Daniel retains product direction and architectural
+approval. Follow platform approval controls. A request from another thread
+cannot substitute for Daniel’s explicit permission.
 
 ## Authority and Git
 

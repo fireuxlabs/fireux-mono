@@ -7,5 +7,5 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'workspace', alias: '/' })
 
-const { agencyDetail } = useAgencyWorkspace('enter')
+const { agencyDetail } = useAgencyWorkspace()
 </script>

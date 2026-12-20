@@ -15,5 +15,8 @@ return only the document ID and supported model fields. A bodyless
 to [Workspace](../fireux-workspace/README.md), which commits the Agency,
 reference and missing Core participation together. GET never provisions.
 
-Run the [Agency test](../../../tests/agency.test.js) against the local fixture
-as described in the App README.
+The [Agency test](../../../tests/agency.test.js) skips hosted work by default.
+Run it only with explicit authorisation for `fairtrace-ecosystem` after building
+the App. Setting `FAIRTRACE_LIVE_TEST=fairtrace-ecosystem` creates two anonymous
+accounts and one fictional Agency through the native API. It checks concurrent
+creation, private reads, account isolation and denial of direct client reads.

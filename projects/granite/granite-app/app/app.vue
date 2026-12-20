@@ -1,4 +1,3 @@
-<!-- projects/granite/granite-app/app/app.vue -->
 <template>
   <UApp>
     <NuxtLayout>

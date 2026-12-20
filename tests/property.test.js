@@ -30,7 +30,7 @@ test('BuenoHost Property Workspace', { timeout: 60000 }, async t => {
     await db.terminate()
     await deleteApp(admin)
   })
-  const app = db.doc('apps/buenohost')
+  const app = db.doc('apps/buenohost-app')
   const properties = db.collection('properties')
   const initial = { name: 'My Property', description: '' }
   const legacy = properties.doc()

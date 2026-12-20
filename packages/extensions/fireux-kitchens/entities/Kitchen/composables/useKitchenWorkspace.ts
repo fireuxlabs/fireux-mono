@@ -1,6 +1,6 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts
-export function useKitchenWorkspace(mode?: 'enter') {
-  const workspace = useWorkspace('kitchen', mode)
+export function useKitchenWorkspace() {
+  const workspace = useWorkspace('kitchen')
   const kitchenId = workspace.entityId
   const kitchenDetail = useKitchen().detail(kitchenId)
 

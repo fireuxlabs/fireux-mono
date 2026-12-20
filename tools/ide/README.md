@@ -8,6 +8,9 @@ Use Vue Official and the App's generated Nuxt declarations. Maintain shared
 directly. Stop the task or its terminal when finished.
 
 From the repository root run `pnpm dev:fireux` or `pnpm dev:misebox`.
+`pnpm dev:fairtrace` starts native Nuxt on port 3037. Its
+[Workspace entrance](../../projects/fairtrace/fairtrace-app/README.md) can create hosted data.
+Firebase emulators are prohibited during the current development phase.
 For focused checks use the consuming App directory.
 
 ```sh
@@ -51,6 +54,8 @@ JavaScript and needs its own build. Review historical module consumers
 before changing their build or declaration requirements.
 
 ## Misebox emulator regression
+
+This regression is suspended while Firebase emulators are prohibited.
 
 From the root, build the current source and run the [Node test](../../tests/misebox.test.js)
 with the Firebase CLI and a supported Java runtime on PATH.
