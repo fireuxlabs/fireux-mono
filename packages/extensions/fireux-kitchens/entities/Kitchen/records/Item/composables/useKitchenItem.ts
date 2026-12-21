@@ -11,13 +11,9 @@ export function useKitchenItem(kitchenIdSource: MaybeRefOrGetter<string | undefi
 
   function collection() {
     const scopeKey = computed(() => `kitchen:item-collection:${user.value?.uid ?? ''}:${path.value}`)
-    const { data, status, error, refresh } = useFetch(path, {
-      $fetch: $firebaseFetch,
+    const { data, status, error, refresh } = useFirebaseFetch(path, {
       key: scopeKey,
-      server: false,
-      serialize: false,
       enabled,
-      dedupe: 'defer',
     })
 
     async function create(fields: KitchenItemFields, signal: AbortSignal, menuId?: string) {
@@ -37,13 +33,9 @@ export function useKitchenItem(kitchenIdSource: MaybeRefOrGetter<string | undefi
     const id = computed(() => toValue(itemId))
     const itemPath = computed(() => `${path.value}/${encodeURIComponent(id.value ?? '')}` as const)
     const scopeKey = computed(() => `kitchen:item-detail:${user.value?.uid ?? ''}:${itemPath.value}`)
-    const { data, status, error, refresh } = useFetch(itemPath, {
-      $fetch: $firebaseFetch,
+    const { data, status, error, refresh } = useFirebaseFetch(itemPath, {
       key: scopeKey,
-      server: false,
-      serialize: false,
       enabled: () => enabled.value && !!id.value && id.value !== '.' && id.value !== '..',
-      dedupe: 'defer',
     })
     const current = computed(() =>
       enabled.value && status.value === 'success' && data.value?.id === id.value ? data.value : undefined,
@@ -52,9 +44,15 @@ export function useKitchenItem(kitchenIdSource: MaybeRefOrGetter<string | undefi
     async function update(changes: KitchenItemChanges, signal: AbortSignal) {
       if (!current.value) throw new Error('Kitchen Item editing is unavailable.')
       const scope = scopeKey.value
-      const item = await $firebaseFetch(itemPath.value, { method: 'PATCH', body: changes, signal })
-      if (signal.aborted || scope !== scopeKey.value || !current.value) return
-      data.value = { ...current.value, ...item }
+      try {
+        const item = await $firebaseFetch(itemPath.value, { method: 'PATCH', body: changes, signal })
+        if (signal.aborted || scope !== scopeKey.value || !current.value) return
+        data.value = { ...current.value, ...item }
+      } catch (cause) {
+        const code = (cause as { statusCode?: number })?.statusCode
+        if (code === 404 && !signal.aborted && scope === scopeKey.value) await refresh()
+        throw cause
+      }
     }
 
     return { data: current, status, error, refresh, scopeKey, update }

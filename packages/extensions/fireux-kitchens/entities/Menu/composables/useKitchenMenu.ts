@@ -19,13 +19,9 @@ export function useKitchenMenu(kitchenIdSource: MaybeRefOrGetter<string | undefi
 
   function collection() {
     const scopeKey = computed(() => `kitchen:menu-collection:${user.value?.uid ?? ''}:${path.value}`)
-    const { data, status, error, refresh } = useFetch(path, {
-      $fetch: $firebaseFetch,
+    const { data, status, error, refresh } = useFirebaseFetch(path, {
       key: scopeKey,
-      server: false,
-      serialize: false,
       enabled,
-      dedupe: 'defer',
     })
 
     return {
@@ -38,13 +34,9 @@ export function useKitchenMenu(kitchenIdSource: MaybeRefOrGetter<string | undefi
     const id = computed(() => toValue(menuId))
     const menuPath = computed(() => `${path.value}/${encodeURIComponent(id.value ?? '')}` as const)
     const scopeKey = computed(() => `kitchen:menu-detail:${user.value?.uid ?? ''}:${menuPath.value}`)
-    const { data, status, error, refresh } = useFetch(menuPath, {
-      $fetch: $firebaseFetch,
+    const { data, status, error, refresh } = useFirebaseFetch(menuPath, {
       key: scopeKey,
-      server: false,
-      serialize: false,
       enabled: () => enabled.value && !!id.value && id.value !== '.' && id.value !== '..',
-      dedupe: 'defer',
     })
     const current = computed(() =>
       enabled.value && status.value === 'success' && data.value?.id === id.value ? data.value : undefined,
@@ -60,6 +52,10 @@ export function useKitchenMenu(kitchenIdSource: MaybeRefOrGetter<string | undefi
         if (!signal.aborted && scope === scopeKey.value && current.value) {
           data.value = { ...current.value, ...menu }
         }
+      } catch (cause) {
+        const code = (cause as { statusCode?: number })?.statusCode
+        if (code === 404 && !signal.aborted && scope === scopeKey.value) await refresh()
+        throw cause
       } finally {
         saving.value = false
       }

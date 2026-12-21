@@ -9,13 +9,9 @@ export function useKitchen(source: MaybeRefOrGetter<string | undefined>) {
   const path = computed(() => `/api/kitchen/${encodeURIComponent(id.value ?? '')}` as const)
   const scopeKey = computed(() => `kitchen:detail:${user.value?.uid ?? ''}:${path.value}`)
 
-  const { data, status, error, refresh, clear } = useFetch(path, {
-    $fetch: $firebaseFetch,
+  const { data, status, error, refresh, clear } = useFirebaseFetch(path, {
     key: scopeKey,
-    server: false,
-    serialize: false,
     enabled: () => !!user.value && !!id.value && id.value !== '.' && id.value !== '..',
-    dedupe: 'defer',
   })
 
   const kitchen = computed(() =>
@@ -50,14 +46,9 @@ export function useKitchen(source: MaybeRefOrGetter<string | undefined>) {
 
 export function useKitchenCollection() {
   const { user } = useAuth()
-  const { $firebaseFetch } = useNuxtApp()
-  const { data, status, error, refresh } = useFetch('/api/kitchen', {
-    $fetch: $firebaseFetch,
+  const { data, status, error, refresh } = useFirebaseFetch('/api/kitchen', {
     key: () => `kitchen:collection:${user.value?.uid ?? ''}`,
-    server: false,
-    serialize: false,
     enabled: () => !!user.value,
-    dedupe: 'defer',
   })
 
   return {

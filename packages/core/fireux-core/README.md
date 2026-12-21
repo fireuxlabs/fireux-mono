@@ -63,8 +63,10 @@ browser SDK instance for the explicitly configured database. Use `(default)`
 explicitly when selecting it. The [Core client plugin](app/plugins/firebase.client.ts)
 installs VueFire and Auth on one Firebase App. Pass document and query
 references directly to VueFire where Security Rules authorize the operation
-and the full document. Protected Nitro requests use the plugin's authenticated
-fetch.
+and the full document. For authenticated Nitro reads, [useFirebaseFetch](app/composables/useFirebaseFetch.ts)
+uses the plugin's transport on the client, skips payload serialization and shares
+pending requests by default. Callers own reactive keys, eligibility and result checks.
+Use `$firebaseFetch` for explicit mutations and `useFetch` for public reads.
 
 [`useFirestoreServer(event)`](server/utils/firebase.ts) returns the
 Admin SDK instance for the private configured target. Protected routes verify

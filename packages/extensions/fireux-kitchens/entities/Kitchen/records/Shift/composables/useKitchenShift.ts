@@ -10,11 +10,9 @@ export function useKitchenShift(kitchenId: Ref<string | undefined>) {
     () =>
       `/api/kitchen/${encodeURIComponent(kitchenId.value ?? '')}/shift` as const
   )
-  const { data, status, error, refresh } = useFetch(url, {
+  const { data, status, error, refresh } = useFirebaseFetch(url, {
     key,
-    $fetch: $firebaseFetch,
-    server: false,
-    serialize: false,
+    dedupe: 'cancel',
     enabled: () => !!user.value && !!kitchenId.value,
   })
   const current = computed(() =>

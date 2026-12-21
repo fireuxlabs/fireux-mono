@@ -3,17 +3,12 @@ import type { MaybeRefOrGetter } from 'vue'
 
 export function useProject(source: MaybeRefOrGetter<string | undefined>) {
   const { user } = useAuth()
-  const { $firebaseFetch } = useNuxtApp()
   const id = toRef(source)
   const path = computed(() => `/api/project/${encodeURIComponent(id.value ?? '')}` as const)
 
-  const { data, status, error, refresh } = useFetch(path, {
-    $fetch: $firebaseFetch,
+  const { data, status, error, refresh } = useFirebaseFetch(path, {
     key: () => `project:detail:${user.value?.uid ?? ''}:${path.value}`,
-    server: false,
-    serialize: false,
     enabled: () => !!user.value && !!id.value && id.value !== '.' && id.value !== '..',
-    dedupe: 'defer',
   })
 
   const project = computed(() =>
@@ -28,13 +23,9 @@ export type ProjectCreationInput = { name: string; description?: string }
 export function useProjectCollection() {
   const { user } = useAuth()
   const { $firebaseFetch } = useNuxtApp()
-  const { data, status, error, refresh } = useFetch('/api/project', {
-    $fetch: $firebaseFetch,
+  const { data, status, error, refresh } = useFirebaseFetch('/api/project', {
     key: () => `project:collection:${user.value?.uid ?? ''}`,
-    server: false,
-    serialize: false,
     enabled: () => !!user.value,
-    dedupe: 'defer',
   })
 
   const creation = shallowRef<AbortController>()

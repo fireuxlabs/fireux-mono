@@ -3,14 +3,9 @@ export function useWorkspace() {
   const { user } = useAuth()
   const { workspace } = useAppConfig().app
   const appId = useRuntimeConfig().public.fireux?.appId
-  const { $firebaseFetch } = useNuxtApp()
-  const { data, status, error } = useFetch('/api/workspace', {
-    $fetch: $firebaseFetch,
+  const { data, status, error } = useFirebaseFetch('/api/workspace', {
     key: () => `workspace:${appId}:${user.value?.uid}`,
-    server: false,
-    serialize: false,
     enabled: () => !!user.value && !!appId,
-    dedupe: 'defer',
   })
 
   const current = computed(() => {

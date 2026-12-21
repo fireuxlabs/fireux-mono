@@ -8,7 +8,7 @@
         <UButton label="Try again" color="neutral" @click="error ? refresh() : refreshItems()" />
       </template>
     </UAlert>
-    <template v-else-if="menu && catalogue && kitchen?.identity" :key="scopeKey">
+    <template v-else-if="menu && catalogue && kitchen?.identity">
       <header class="workspace-heading">
         <div>
           <h1 class="title">{{ menu.name }}</h1>
@@ -34,6 +34,7 @@
         :menu="menu" :changes="identity" :busy="saving" :save="save" @close="details = false"
       />
       <KitchenMenuItems
+        :key="scopeKey"
         v-show="!previewing" v-model:prices="prices" v-model:section-draft="sectionDraft"
         :menu="menu" :catalogue="byId" :currency="kitchen.identity.currency" :error="failure"
         :busy="saving" :save="save" :create-item="dirty ? undefined : createItem"
