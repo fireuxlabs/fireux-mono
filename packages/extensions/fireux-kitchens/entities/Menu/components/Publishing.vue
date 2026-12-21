@@ -31,6 +31,7 @@ import type { MenuCommand } from '../shared/menu.command'
 import type { Menu } from '../shared/menu.model'
 
 const props = defineProps<{
+  kitchenId: string
   menu: Menu & { id: string }
   busy: boolean
   dirty: boolean
@@ -38,10 +39,9 @@ const props = defineProps<{
   save: (command: MenuCommand) => Promise<boolean>
 }>()
 const { user } = useAuth()
-const { kitchenId } = useKitchenWorkspace()
 const open = ref(false)
 const toast = useToast()
-const url = computed(() => `/menu/${encodeURIComponent(kitchenId.value ?? '')}/${encodeURIComponent(props.menu.id)}`)
+const url = computed(() => `/menu/${encodeURIComponent(props.kitchenId)}/${encodeURIComponent(props.menu.id)}`)
 
 async function publish(action: 'publish' | 'withdraw') {
   if (await props.save({ action })) open.value = false

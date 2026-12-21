@@ -1,6 +1,6 @@
 # Michel AG Metallbau
 
-Michel uses native Nuxt, Nuxt UI, `fireux-core/layer` and
+Michel uses native Nuxt, Nuxt UI, `fireux-core` and
 `fireux-products/layer`, following the [Holzworm reference](../holzworm/README.md).
 Its existing App ID is `fireux-tenant`. The native target is a Standalone
 catalogue. The App document supplies its role and application identity. The

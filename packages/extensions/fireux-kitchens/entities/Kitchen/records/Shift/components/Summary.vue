@@ -93,8 +93,8 @@ import { formatPrice } from 'fireux-core/format-price'
 import { shiftBooks, type ShiftBook } from '../shared/shift.model'
 
 const props = defineProps<{ reports?: boolean }>()
-const { kitchenId } = useKitchenWorkspace()
-const { data, error, refresh } = useKitchenShift(kitchenId)
+const { entityId } = useWorkspace()
+const { data, error, refresh } = useKitchenShift(entityId)
 const now = new Date()
 const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
   .toISOString()

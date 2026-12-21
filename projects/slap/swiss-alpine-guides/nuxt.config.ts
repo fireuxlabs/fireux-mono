@@ -4,7 +4,7 @@ import { activities } from './app/content/activities'
 import { informationPages } from './app/content/site-information'
 
 export default defineNuxtConfig({
-  extends: ['fireux-core/layer', 'fireux-slap/layer'],
+  extends: ['fireux-core', 'fireux-slap/layer'],
   modules: ['@nuxt/ui'],
   runtimeConfig: {
     fireux: { ecosystemId: 'slap' },

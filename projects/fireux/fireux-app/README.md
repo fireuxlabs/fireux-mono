@@ -1,20 +1,21 @@
+<!-- projects/fireux/fireux-app/README.md -->
 # FireUX App
 
-FireUX is the developer-facing reference App. It uses `fireux-core/layer`
+FireUX is the developer-facing reference App. It uses `fireux-core`
 and Nuxt UI for App admission, Auth and AppUser. It adds
-`fireux-projects/layer` for the [Project](../../../packages/extensions/fireux-projects/README.md)
-domain. Start a guest Project at `/workspace` or sign in through `/account`.
+`fireux-projects` for the [Project](../../../packages/extensions/fireux-projects/README.md)
+domain. [Core](../../../packages/core/fireux-core/README.md#auth-and-appuser)
+establishes Firebase identity even on the landing page. Open `/workspace`
+to view an existing Project or `/account` to manage sign-in.
 Guests can link Google there to retain the same UID and Project ownership.
 Switching to a separate account does not transfer the Project.
 Explicit creation at `/projects` opens the new Detail without switching
 the selected Workspace.
 FireUX is platform-first. The public Landing and individual Project details
 use Core's Default layout. Personal account content lives at `/account`.
-The [Workspace page](app/pages/workspace/index.vue) restores the first Project or
-automatically creates it and establishes missing participation. The
-[App layout component](app/components/Workspace/Layout.vue) arranges Project
-navigation, the page and a Footer with Account access. The first matching
-reference supplies Project Detail to the page and Footer.
+The [Workspace page](app/pages/workspace/index.vue) displays the selected Project.
+Without participation or references, Workspace stays empty. FireUX supplies
+Project navigation and its Footer within the shared dashboard.
 [Core AppUser](../../../packages/core/fireux-core/entities/AppUser/shared/app-user.model.ts)
 identifies the participant. [Workspace](../../../packages/extensions/fireux-workspace/server/read.ts)
 validates the references held on that membership document.

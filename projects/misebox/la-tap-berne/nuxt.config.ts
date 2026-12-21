@@ -21,7 +21,7 @@ export default defineFireuxApp({
   modules: ['fireux-places', 'fireux-go-qr'],
   extends: [
     'fireux-misebox/kitchen-layer',
-    'fireux-core/layer',
+    'fireux-core',
     'fireux-places/layer',
   ],
 })

@@ -8,7 +8,7 @@ export const DEFAULT_APP_MODULES = [
 ] as const
 export const DEFAULT_APP_LAYERS = [
   'fireux-app/layer',
-  'fireux-core/layer',
+  'fireux-core',
   'fireux-blogs/layer',
   'fireux-products/legacy-layer',
   'fireux-ai/layer',

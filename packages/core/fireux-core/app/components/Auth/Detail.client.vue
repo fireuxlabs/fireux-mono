@@ -3,9 +3,9 @@
   <UPageCard
     v-if="auth"
     as="section"
-    :description="user?.isAnonymous ? guestDescription : ready && !user ? 'Sign in to access your account.' : undefined"
+    :description="user?.isAnonymous ? guestDescription : user === null ? 'Sign in to access your account.' : undefined"
   >
-    <template #title><h2>{{ user?.isAnonymous ? 'Guest account' : user ? 'Your account' : 'Sign in' }}</h2></template>
+    <template #title><h2>{{ user?.isAnonymous ? 'Guest account' : user ? 'Your account' : user === null ? 'Sign in' : 'Account' }}</h2></template>
 
     <template v-if="user && !user.isAnonymous" #description>
       <UUser
@@ -16,7 +16,7 @@
       />
     </template>
 
-    <template v-if="error || !ready || conflict || linked" #header>
+    <template v-if="error || user === undefined || conflict || linked" #header>
       <UAlert
         v-if="conflict"
         color="warning"
@@ -27,10 +27,10 @@
       />
       <UAlert v-if="linked" color="success" variant="subtle" role="status" :title="linkedMessage" />
       <UAlert v-if="error" role="alert" color="error" variant="subtle" :title="error" />
-      <p v-if="!ready" role="status">Checking sign-in…</p>
+      <p v-if="user === undefined" role="status">Checking sign-in…</p>
     </template>
 
-    <template v-if="ready" #footer>
+    <template v-if="user !== undefined" #footer>
       <template v-if="conflict">
         <UButton label="Stay as guest" :disabled="busy" @click="reset" />
         <UButton v-if="!confirmSwitch" label="Try another account" variant="outline" :loading="busy" @click="changeSession('link')" />
@@ -42,10 +42,12 @@
       <UButton v-else :label="signInLabel" :loading="busy" @click="changeSession('sign-in')" />
     </template>
   </UPageCard>
+  <URadioGroup v-model="colorMode.preference" legend="Appearance" orientation="horizontal" :items="modes" />
 </template>
 
 <script setup lang="ts">
-import { signInWithPopup, signOut, type AuthProvider } from 'firebase/auth'
+import { linkWithPopup, reload, signInWithPopup, signOut, type AuthProvider } from 'firebase/auth'
+import { triggerRef } from 'vue'
 import { useFirebaseAuth } from 'vuefire'
 
 const props = withDefaults(defineProps<{
@@ -61,7 +63,13 @@ const props = withDefaults(defineProps<{
 })
 
 const auth = useRuntimeConfig().public.firebaseClient ? useFirebaseAuth() : null
-const { user, ready, uid, linkGuest } = useAuth()
+const { user } = useAuth()
+const colorMode = useColorMode()
+const modes = [
+  { label: 'Light', value: 'light' },
+  { label: 'Dark', value: 'dark' },
+  { label: 'System', value: 'system' },
+]
 const busy = ref(false)
 const error = ref('')
 
@@ -76,10 +84,10 @@ function reset() {
   confirmSwitch.value = false
 }
 
-watch(uid, reset, { flush: 'sync' })
+watch(() => user.value?.uid, reset, { flush: 'sync' })
 
 async function changeSession(action: 'sign-in' | 'link' | 'switch' | 'sign-out') {
-  if (!auth || !ready.value || busy.value) return
+  if (!auth || user.value === undefined || busy.value) return
   const account = auth.currentUser
   if (account !== toRaw(user.value)) return
   if (action === 'sign-in' && account) return
@@ -89,7 +97,24 @@ async function changeSession(action: 'sign-in' | 'link' | 'switch' | 'sign-out')
   reset()
   try {
     if (action === 'link') {
-      await linkGuest(props.provider)
+      if (!account?.isAnonymous) return
+      try {
+        await linkWithPopup(account, props.provider)
+      } catch (cause) {
+        const code = (cause as { code?: string }).code
+        if (auth.currentUser !== account || (code !== 'auth/network-request-failed' && code !== 'auth/provider-already-linked')) {
+          throw cause
+        }
+        // Firebase may have committed the link before the response was lost.
+        await reload(account)
+        if (!account.providerData.some(entry => entry.providerId === props.provider.providerId)) throw cause
+      }
+
+      if (auth.currentUser !== account || account.isAnonymous) throw new Error('Account changed')
+      // Linking mutates the same Firebase User in place.
+      triggerRef(user)
+      await account.getIdToken(true)
+      if (auth.currentUser !== account) return
       linked.value = true
     } else if (action === 'sign-out') {
       await signOut(auth)

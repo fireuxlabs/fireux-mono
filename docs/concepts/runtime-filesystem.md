@@ -8,8 +8,12 @@ FireUX colocates domain implementation in `entities/<Entity>/`. Nuxt owns
 application infrastructure under `app/`, generic shared infrastructure under
 `shared/`, and Nitro entry points and infrastructure under `server/`. Auth
 belongs to the native spine. Core and the Workspace Entities listed below
-use this layout at the root of their owning package. Each package exports its
-root `nuxt.config.ts` through `./layer` for Apps to extend.
+use this layout at the root of their owning package. Workspace Apps extend
+their chosen Entity layer followed by [Workspace](../../packages/extensions/fireux-workspace/nuxt.config.ts),
+which extends Core. Nuxt resolves these layers in descending priority.
+Apps without Workspace can extend Core directly. Each layer exposes
+`nuxt.config.ts` at its package root. Use `fireux-docs/library` for the
+separate development documentation layer.
 
 ## Native entrypoints and domain owners
 
@@ -40,8 +44,8 @@ in `entities/<Entity>/assets/` when needed.
 Create directories only for responsibilities the Entity has. Include colocated
 files in the applicable Nuxt TypeScript projects. Resolve Entity paths relative
 to the layer config. Register each component directory with its owner prefix
-and discover composables from Entity composable directories. Keep pages, layouts,
-middleware and routing with their native runtime and consuming App. Preserve
+and discover composables from Entity composable directories. Use native Nuxt
+discovery for pages, layouts and middleware in the owning layer or App. Preserve
 Vue, shared and Nitro import boundaries independently of filesystem placement.
 Database nesting, navigation and source ownership can differ.
 
@@ -151,7 +155,7 @@ signatures are at different stages of [alignment](../roadmaps/fireux-priorities.
   See [classification](entities.md#kitchen-owned-menu-identity).
 
 [Workspace](workspace.md) is a management environment, independent of
-domain ownership. The shared layout resolves the App’s `WorkspaceLayout` component.
+domain ownership. Its layer supplies the parent page, Overview and visual layout.
 Workspace selects the Entity and enforces reference access. Record readers
 and domain commands stay with their owners.
 
@@ -169,11 +173,12 @@ Use the discovery prefix plus a responsibility filename, such as
 | `Collection.vue` | Collection experience |
 | `Detail.vue` | Individual Entity or Record experience |
 | `Card.vue` | Compact representation of supplied data |
+| `Pill.vue` | Compact identity link, such as a selected Workspace Entity |
 | `Form.vue` | Reusable editable fields, draft and interaction |
 | `Create.vue`, `Edit.vue` | Independent creation or editing workflows where justified |
 
 Keep specialised components for distinct work, such as Menu publishing.
-Group Entity Workspace components under `components/Workspace/`. Nuxt resolves
-`Kitchen/components/Workspace/Footer.vue` as `KitchenWorkspaceFooter`. Add Sidebar only where needed.
-The App owns `app/components/Workspace/Layout.vue` (`WorkspaceLayout`).
+Each Workspace App selects its Entity type through `app.workspace` and supplies
+its Footer with the Entity’s Pill and Core UserPill. FireUX and Misebox override
+the shared Navigation for domain routes.
 Extract for a coherent interaction and avoid forwarding-only components.

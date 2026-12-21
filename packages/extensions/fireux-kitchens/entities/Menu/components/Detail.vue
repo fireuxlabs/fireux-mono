@@ -8,7 +8,7 @@
         <UButton label="Try again" color="neutral" @click="error ? refresh() : refreshItems()" />
       </template>
     </UAlert>
-    <template v-else-if="menu && catalogue && kitchen.identity" :key="scopeKey">
+    <template v-else-if="menu && catalogue && kitchen?.identity" :key="scopeKey">
       <header class="workspace-heading">
         <div>
           <h1 class="title">{{ menu.name }}</h1>
@@ -19,7 +19,7 @@
           <UButton :label="previewing ? 'Back to Menu' : 'Preview'" :icon="previewing ? 'i-lucide-arrow-left' : 'i-lucide-eye'"
             color="neutral" variant="outline" size="xl" :disabled="!preview && !previewing" @click="previewing = !previewing" />
           <KitchenMenuAppearance v-model="appearance" :menu="menu" :busy="saving" :save="save" />
-          <KitchenMenuPublishing :menu="menu" :busy="saving" :dirty="dirty" :blocked="!preview" :save="save" />
+          <KitchenMenuPublishing :kitchen-id="kitchen.id" :menu="menu" :busy="saving" :dirty="dirty" :blocked="!preview" :save="save" />
         </div>
       </header>
       <UAlert v-if="failure" :title="failure" color="error" close @update:open="failure = ''" />
@@ -39,7 +39,7 @@
         :busy="saving" :save="save" :create-item="dirty ? undefined : createItem"
       />
     </template>
-    <UProgress v-else aria-label="Loading Menu" />
+    <UProgress v-else-if="status === 'pending' || catalogueStatus === 'pending'" aria-label="Loading Menu" />
   </div>
 </template>
 
@@ -53,9 +53,9 @@ import type { PriceDraft } from './Item.vue'
 import type { SectionDraft } from './Items.vue'
 
 const props = defineProps<{ menuId?: string }>()
-const { kitchen, error: kitchenError } = useKitchenWorkspace()
-const { data: menu, error, refresh, scopeKey, saving, update } = kitchen.value.menus.detail(() => props.menuId)
-const { data: catalogue, error: catalogueError, refresh: refreshItems, create } = kitchen.value.items.collection()
+const { kitchen, error: kitchenError, menus, items } = useKitchenWorkspace()
+const { data: menu, status, error, refresh, scopeKey, saving, update } = menus.detail(() => props.menuId)
+const { data: catalogue, status: catalogueStatus, error: catalogueError, refresh: refreshItems, create } = items.collection()
 const byId = computed(() => new Map(catalogue.value?.map(item => [item.id, item])))
 const toast = useToast()
 const failure = ref('')
@@ -80,9 +80,9 @@ const dirty = computed(() => !!appearance.value || sectionChanged.value ||
   Object.keys(identity.value).length > 0 || Object.values(prices.value).some(Boolean))
 
 const preview = computed<CustomerMenu | undefined>(() => {
-  if (!menu.value || !kitchen.value.identity || !kitchen.value.name) return
+  if (!menu.value || !kitchen.value?.identity || !kitchen.value.name) return
   const { currency } = kitchen.value.identity
-  const items = menu.value.items.map(row => {
+  const menuItems = menu.value.items.map(row => {
     const price = prices.value[row.id]?.price
     return { ...row, price: price === null ? undefined : isItemPrice(price) ? price : row.price }
   })
@@ -90,7 +90,7 @@ const preview = computed<CustomerMenu | undefined>(() => {
   const sections = menu.value.sections?.map(section => draft?.action === 'renameSection' && draft.sectionId === section.id
     ? { ...section, name: draft.name.trim() || section.name, description: draft.description?.trim() }
     : section)
-  const rows = customerRows({ ...menu.value, items, sections }, id => byId.value.get(id), currency)
+  const rows = customerRows({ ...menu.value, items: menuItems, sections }, id => byId.value.get(id), currency)
   if (!rows) return
   return {
     theme: appearance.value ?? menu.value.theme,

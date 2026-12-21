@@ -1,7 +1,6 @@
+// packages/extensions/fireux-properties/entities/Property/composables/usePropertyWorkspace.ts
 export function usePropertyWorkspace() {
-  const workspace = useWorkspace('property')
-  const propertyId = workspace.entityId
-  const propertyDetail = useProperty().detail(propertyId)
+  const { entityId } = useWorkspace()
 
-  return { workspace, propertyId, propertyDetail, property: propertyDetail.data }
+  return useProperty(entityId)
 }

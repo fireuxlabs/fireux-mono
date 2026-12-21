@@ -22,7 +22,7 @@
 
 <script setup lang="ts">
 const props = defineProps<{ currency?: string; orientation?: 'horizontal' | 'vertical' }>()
-const { kitchenDetail: { update } } = useKitchenWorkspace()
+const { update } = useKitchenWorkspace()
 const toast = useToast()
 const selected = ref<string>()
 const saving = ref(false)

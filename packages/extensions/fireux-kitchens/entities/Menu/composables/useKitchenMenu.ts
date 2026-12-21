@@ -3,22 +3,22 @@ import type { MaybeRefOrGetter } from 'vue'
 import type { MenuCommand } from '../shared/menu.command'
 
 export function useKitchenMenu(kitchenIdSource: MaybeRefOrGetter<string | undefined>) {
-  const { uid } = useAuth()
+  const { user } = useAuth()
   const { $firebaseFetch } = useNuxtApp()
   const kitchenId = computed(() => toValue(kitchenIdSource))
-  const enabled = computed(() => !!uid.value && !!kitchenId.value && kitchenId.value !== '.' && kitchenId.value !== '..')
+  const enabled = computed(() => !!user.value && !!kitchenId.value && kitchenId.value !== '.' && kitchenId.value !== '..')
   const path = computed(() => `/api/kitchen/${encodeURIComponent(kitchenId.value ?? '')}/menus` as const)
 
   async function createDefaults() {
     if (!enabled.value) return
-    const owner = uid.value
+    const owner = user.value?.uid
     const target = path.value
     const result = await $firebaseFetch(target, { method: 'POST' })
-    if (uid.value === owner && path.value === target) return result
+    if (user.value?.uid === owner && path.value === target) return result
   }
 
   function collection() {
-    const scopeKey = computed(() => `kitchen:menu-collection:${uid.value ?? ''}:${path.value}`)
+    const scopeKey = computed(() => `kitchen:menu-collection:${user.value?.uid ?? ''}:${path.value}`)
     const { data, status, error, refresh } = useFetch(path, {
       $fetch: $firebaseFetch,
       key: scopeKey,
@@ -37,7 +37,7 @@ export function useKitchenMenu(kitchenIdSource: MaybeRefOrGetter<string | undefi
   function detail(menuId: MaybeRefOrGetter<string | undefined>) {
     const id = computed(() => toValue(menuId))
     const menuPath = computed(() => `${path.value}/${encodeURIComponent(id.value ?? '')}` as const)
-    const scopeKey = computed(() => `kitchen:menu-detail:${uid.value ?? ''}:${menuPath.value}`)
+    const scopeKey = computed(() => `kitchen:menu-detail:${user.value?.uid ?? ''}:${menuPath.value}`)
     const { data, status, error, refresh } = useFetch(menuPath, {
       $fetch: $firebaseFetch,
       key: scopeKey,

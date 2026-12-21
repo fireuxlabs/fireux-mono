@@ -1,6 +1,7 @@
+<!-- packages/extensions/fireux-agencies/README.md -->
 # FireUX Agencies
 
-[Agency](entities/Agency/server/agency.model.ts) is the proposed Workspace Entity
+[Agency](entities/Agency/server/agency.model.ts) is the Workspace Entity
 for [FairTrace](../../../projects/fairtrace/fairtrace-app/README.md).
 The [layer](nuxt.config.ts) registers its components and composables.
 [useAgency](entities/Agency/composables/useAgency.ts) acquires Detail through
@@ -13,7 +14,7 @@ first matching reference to Detail and the sidebar footer.
 return only the document ID and supported model fields. A bodyless
 [POST /api/agency](entities/Agency/server/create.ts) delegates first creation
 to [Workspace](../fireux-workspace/README.md), which commits the Agency,
-reference and missing Core participation together. GET never provisions.
+reference and missing Core participation together. Workspace entry never invokes this command.
 
 The [Agency test](../../../tests/agency.test.js) skips hosted work by default.
 Run it only with explicit authorisation for `fairtrace-ecosystem` after building

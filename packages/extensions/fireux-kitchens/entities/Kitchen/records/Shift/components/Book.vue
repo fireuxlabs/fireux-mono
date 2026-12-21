@@ -193,8 +193,8 @@ import {
 
 const props = defineProps<{ book: ShiftBook }>()
 const spec = computed(() => shiftBooks[props.book])
-const { kitchenId } = useKitchenWorkspace()
-const { data, error, refresh, save, key } = useKitchenShift(kitchenId)
+const { entityId } = useWorkspace()
+const { data, error, refresh, save, key } = useKitchenShift(entityId)
 const toast = useToast()
 const selectedDate = useRoute().query.date
 const date = ref(

@@ -3,14 +3,14 @@ import type { MaybeRefOrGetter } from 'vue'
 import type { KitchenItemChanges, KitchenItemFields } from '../shared/item.model'
 
 export function useKitchenItem(kitchenIdSource: MaybeRefOrGetter<string | undefined>) {
-  const { uid } = useAuth()
+  const { user } = useAuth()
   const { $firebaseFetch } = useNuxtApp()
   const kitchenId = computed(() => toValue(kitchenIdSource))
-  const enabled = computed(() => !!uid.value && !!kitchenId.value && kitchenId.value !== '.' && kitchenId.value !== '..')
+  const enabled = computed(() => !!user.value && !!kitchenId.value && kitchenId.value !== '.' && kitchenId.value !== '..')
   const path = computed(() => `/api/kitchen/${encodeURIComponent(kitchenId.value ?? '')}/items` as const)
 
   function collection() {
-    const scopeKey = computed(() => `kitchen:item-collection:${uid.value ?? ''}:${path.value}`)
+    const scopeKey = computed(() => `kitchen:item-collection:${user.value?.uid ?? ''}:${path.value}`)
     const { data, status, error, refresh } = useFetch(path, {
       $fetch: $firebaseFetch,
       key: scopeKey,
@@ -36,7 +36,7 @@ export function useKitchenItem(kitchenIdSource: MaybeRefOrGetter<string | undefi
   function detail(itemId: MaybeRefOrGetter<string | undefined>) {
     const id = computed(() => toValue(itemId))
     const itemPath = computed(() => `${path.value}/${encodeURIComponent(id.value ?? '')}` as const)
-    const scopeKey = computed(() => `kitchen:item-detail:${uid.value ?? ''}:${itemPath.value}`)
+    const scopeKey = computed(() => `kitchen:item-detail:${user.value?.uid ?? ''}:${itemPath.value}`)
     const { data, status, error, refresh } = useFetch(itemPath, {
       $fetch: $firebaseFetch,
       key: scopeKey,

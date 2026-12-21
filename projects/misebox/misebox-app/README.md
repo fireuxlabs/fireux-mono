@@ -2,18 +2,18 @@
 # Misebox App
 
 Misebox composes native FireUX Core App admission, Auth and AppUser
-experiences. It adds `fireux-kitchens/layer` for [Kitchen](../../../packages/extensions/fireux-kitchens/README.md).
+experiences. It adds `fireux-kitchens` for [Kitchen](../../../packages/extensions/fireux-kitchens/README.md).
 The [Workspace page](app/pages/workspace/index.vue) serves both `/` and `/workspace`.
-It restores the selected Kitchen or starts a guest session when signed out.
+[Core](../../../packages/core/fireux-core/README.md#auth-and-appuser) establishes
+Firebase identity on startup. Workspace restores the selected Kitchen.
 Guests can save their Kitchen from Account by linking Google to the same UID.
 Registration enables publication. If Google already belongs to another account,
 stay as guest or try another account. Confirming a switch can permanently lose
 access to guest work. It does not transfer the Kitchen.
-Automatic first creation establishes missing participation, the Kitchen and
-its reference in one transaction. Direct Workspace capability routes and
-the Sidebar footer can also establish the first Kitchen.
+Opening Workspace or a nested destination never creates a Kitchen.
+Without participation or references, Workspace stays empty.
 The first Kitchen reference supplies reactive scope through `useKitchenWorkspace()`.
-The Layout renders the page slot directly. Server operations enforce Kitchen authority.
+Server operations enforce Kitchen authority.
 [Editor lifecycle isolation](../../../docs/roadmaps/fireux-priorities.md#release-and-verification-gates)
 remains a release requirement. Personal account
 content lives at `/account`. The old scoped Item and Menu pages direct operators
@@ -22,7 +22,7 @@ to the Workspace.
 ## Kitchen operations
 
 The landing displays the saved Kitchen name and description. The Sidebar
-shows the Kitchen and account. [Overview](app/pages/workspace/overview.vue)
+shows the Kitchen and account. [Overview](../../../packages/extensions/fireux-workspace/app/pages/workspace/overview.vue)
 lists Workspace references. Items and Menus retain their scoped Collection
 and Detail pages. Menu Detail supports one-time currency setup.
 

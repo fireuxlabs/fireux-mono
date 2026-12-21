@@ -45,7 +45,7 @@
 
 <script setup lang="ts">
 const props = defineProps<{ name: string, description: string }>()
-const { kitchenDetail: { update } } = useKitchenWorkspace()
+const { update } = useKitchenWorkspace()
 const toast = useToast()
 const draft = reactive<{ name?: string, description?: string }>({})
 const errors = reactive({ name: '', description: '' })

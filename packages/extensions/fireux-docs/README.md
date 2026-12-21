@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-docs/README.md -->
 # FireUX Docs
 
 This Nuxt layer serves the public developer reference at `/docs` in FireUX App.
@@ -23,6 +24,7 @@ The native [`docs` layout](app/layouts/docs.vue) composes the shared header,
 reading navigation and page content. Docs includes component links only for
 the study routes registered by the consuming App. The system layout study at
 `/docs/components/layouts` previews the shared Default, Workspace and Docs layouts.
+Previewing Workspace never creates an AppUser, Entity or reference.
 
 The native layer provides [DocsSection](app/components/Docs/Section.vue) for
 headings and content, [DocsExample](app/components/Docs/Example.vue) for live

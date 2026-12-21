@@ -1,7 +1,6 @@
+// packages/extensions/fireux-portfolios/entities/Portfolio/composables/usePortfolioWorkspace.ts
 export function usePortfolioWorkspace() {
-  const workspace = useWorkspace('portfolio')
-  const portfolioId = workspace.entityId
-  const portfolioDetail = usePortfolio().detail(portfolioId)
+  const { entityId } = useWorkspace()
 
-  return { workspace, portfolioId, portfolioDetail, portfolio: portfolioDetail.data }
+  return usePortfolio(entityId)
 }

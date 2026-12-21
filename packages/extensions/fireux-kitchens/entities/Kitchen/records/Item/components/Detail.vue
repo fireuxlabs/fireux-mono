@@ -6,7 +6,7 @@
     <UAlert v-else-if="error" color="error" title="Could not load Item">
       <template #actions><UButton label="Try again" color="neutral" @click="refresh()" /></template>
     </UAlert>
-    <article v-else-if="item && kitchen.identity" :key="scopeKey" class="detail-overview">
+    <article v-else-if="item && kitchen?.identity" :key="scopeKey" class="detail-overview">
       <FirePhoto :src="item.image" :alt="item.name" />
       <KitchenItemForm v-if="editing" :item="item" label="Save Item" :submit="update" @close="editing = false" />
       <div v-else class="detail-identity">
@@ -32,7 +32,7 @@
         </section>
       </div>
     </article>
-    <UProgress v-else aria-label="Loading Item" />
+    <UProgress v-else-if="status === 'pending'" aria-label="Loading Item" />
   </div>
 </template>
 
@@ -40,8 +40,8 @@
 import { formatPrice } from 'fireux-core/format-price'
 
 const props = defineProps<{ itemId?: string }>()
-const { kitchen, error: kitchenError } = useKitchenWorkspace()
-const { data: item, error, refresh, scopeKey, update } = kitchen.value.items.detail(() => props.itemId)
+const { kitchen, error: kitchenError, items } = useKitchenWorkspace()
+const { data: item, status, error, refresh, scopeKey, update } = items.detail(() => props.itemId)
 const editing = ref(false)
 watch(scopeKey, () => { editing.value = false })
 </script>

@@ -2,7 +2,3 @@
 <template>
   <UPageHeader title="Stock & Purchasing" />
 </template>
-
-<script setup lang="ts">
-definePageMeta({ layout: 'workspace' })
-</script>

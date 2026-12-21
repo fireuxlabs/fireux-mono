@@ -1,12 +1,15 @@
+<!-- projects/misebox/misebox-app/app/components/Workspace/Navigation.vue -->
 <template>
-  <WorkspaceSidebar class="workspace-sidebar" :items="navigation">
-    <UNavigationMenu :items="settings" orientation="vertical" aria-label="Settings" />
-    <template #footer><KitchenWorkspaceFooter /></template>
-  </WorkspaceSidebar>
+  <UNavigationMenu :items="[overview, ...navigation]" orientation="vertical" aria-label="Workspace" />
+  <UNavigationMenu :items="settings" orientation="vertical" aria-label="Settings" />
 </template>
 
 <script setup lang="ts">
-import { WorkspaceSidebar } from '#components'
+import type { NavigationMenuItem } from '@nuxt/ui'
+
+defineProps<{ overview: NavigationMenuItem }>()
+
+useHead({ bodyAttrs: { class: 'misebox-workspace' } })
 
 const route = useRoute()
 const navigation = computed(() => [

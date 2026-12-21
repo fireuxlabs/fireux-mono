@@ -1,3 +1,4 @@
+<!-- projects/misebox/misebox-app/app/pages/workspace/menus/index.vue -->
 <template>
   <UPageHeader title="Menus" />
 
@@ -5,7 +6,3 @@
     <KitchenMenuCollection />
   </UPageBody>
 </template>
-
-<script setup lang="ts">
-definePageMeta({ layout: 'workspace' })
-</script>

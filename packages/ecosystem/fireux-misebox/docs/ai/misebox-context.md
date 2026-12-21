@@ -1,3 +1,4 @@
+<!-- packages/ecosystem/fireux-misebox/docs/ai/misebox-context.md -->
 # Misebox GPT context
 
 Inherit [AGENTS.md](../../../../../AGENTS.md) and [global guidance](../../../../../docs/ai/gpt-context.md).
@@ -30,8 +31,8 @@ particular product or capability are separate decisions.
 Start with the [Misebox App README](../../../../../projects/misebox/misebox-app/README.md),
 [App registration](../../../../../projects/misebox/misebox-app/nuxt.config.ts),
 and [Kitchen layer README](../../../../extensions/fireux-kitchens/README.md).
-Misebox assembles the native Core, Kitchen, and Workspace layers. The App owns
-the Workspace entrance, direct Kitchen routes, and public
+Misebox extends Kitchen and Workspace in that order. Workspace inherits Core. The App owns
+the Workspace homepage, direct Kitchen routes, and public
 Menu route. The [Bären native Tenant preview](../../../../../projects/misebox/baeren-ringgenberg/native/README.md)
 is deferred. Its former single-venue restriction is historical. The preview
 loads no Kitchen layer or Firebase configuration.
@@ -39,9 +40,8 @@ loads no Kitchen layer or Firebase configuration.
 [Kitchen Workspace](../../../../extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
 uses the Kitchen selected by [Workspace](../../../../extensions/fireux-workspace/README.md)
 and exposes Items and Menus. Preserve UID and Kitchen
-isolation in navigation, acquisition and command completion. Direct capability
-routes and the Workspace footer can establish the first Kitchen. Deferred
-pages must not acquire their own capability records.
+isolation in navigation, acquisition and command completion. Direct entry never
+creates a Kitchen. Deferred pages must not acquire their own capability records.
 
 Use the [Menu map](../../../../../docs/concepts/family-menu.md) for commercial
 composition and the [Kitchen glossary](../../../../extensions/fireux-kitchens/docs/menu-service-glossary.md)

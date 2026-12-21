@@ -1,7 +1,6 @@
+// packages/extensions/fireux-agencies/entities/Agency/composables/useAgencyWorkspace.ts
 export function useAgencyWorkspace() {
-  const workspace = useWorkspace('agency')
-  const agencyId = workspace.entityId
-  const agencyDetail = useAgency().detail(agencyId)
+  const { entityId } = useWorkspace()
 
-  return { workspace, agencyId, agencyDetail, agency: agencyDetail.data }
+  return useAgency(entityId)
 }

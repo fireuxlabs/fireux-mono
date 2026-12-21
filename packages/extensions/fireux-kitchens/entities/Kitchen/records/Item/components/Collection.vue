@@ -3,7 +3,7 @@
   <section class="workspace-page" aria-labelledby="items-title">
     <header class="workspace-heading">
       <h1 id="items-title" class="title">Items</h1>
-      <UModal v-if="items && !kitchenError" :key="scopeKey" title="Create Item">
+      <UModal v-if="catalogue" :key="scopeKey" title="Create Item">
         <UButton icon="i-lucide-plus" label="New Item" color="neutral" size="xl" />
         <template #body>
           <KitchenItemForm label="Create Item" :submit="createItem" />
@@ -11,12 +11,12 @@
       </UModal>
     </header>
 
-    <UAlert v-if="error || kitchenError" color="error" title="Could not load Items">
-      <template v-if="error" #actions><UButton label="Try again" color="neutral" @click="refresh()" /></template>
+    <UAlert v-if="error" color="error" title="Could not load Items">
+      <template #actions><UButton label="Try again" color="neutral" @click="refresh()" /></template>
     </UAlert>
-    <UProgress v-else-if="!items" aria-label="Loading Items" />
-    <UEmpty v-else-if="!items.length" title="Create your first Item" description="Choose New Item to start your catalogue." />
-    <template v-else>
+    <UProgress v-else-if="status === 'pending'" aria-label="Loading Items" />
+    <UEmpty v-else-if="catalogue?.length === 0" title="Create your first Item" description="Choose New Item to start your catalogue." />
+    <template v-else-if="catalogue">
       <UInput v-model="search" type="search" aria-label="Search Items" placeholder="Search Items" icon="i-lucide-search" size="xl" />
       <UEmpty v-if="!rows.length" title="No matching Items" />
       <ul v-else>
@@ -31,14 +31,14 @@
 <script setup lang="ts">
 import type { KitchenItemFields } from '../shared/item.model'
 
-const { kitchen, error: kitchenError } = useKitchenWorkspace()
-const { data: items, error, create, refresh, scopeKey } = kitchen.value.items.collection()
+const { items } = useKitchenWorkspace()
+const { data: catalogue, status, error, create, refresh, scopeKey } = items.collection()
 const search = ref('')
 watch(scopeKey, () => { search.value = '' })
 
 const rows = computed(() => {
   const query = search.value.trim().toLowerCase()
-  return (items.value ?? [])
+  return (catalogue.value ?? [])
     .filter(item => (item.name + ' ' + item.description).toLowerCase().includes(query))
     .sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id))
 })

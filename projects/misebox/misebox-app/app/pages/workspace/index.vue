@@ -1,11 +1,8 @@
+<!-- projects/misebox/misebox-app/app/pages/workspace/index.vue -->
 <template>
-  <ClientOnly>
-    <KitchenDetail :kitchen-detail="kitchenDetail" />
-  </ClientOnly>
+  <KitchenDetail workspace />
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'workspace', alias: '/' })
-
-const { kitchenDetail } = useKitchenWorkspace()
+definePageMeta({ alias: '/' })
 </script>

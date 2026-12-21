@@ -4,9 +4,7 @@
   "description": "FireUX Portfolio extension",
   "private": true,
   "type": "module",
-  "exports": {
-    "./layer": "./nuxt.config.ts"
-  },
+  "exports": "./nuxt.config.ts",
   "dependencies": {
     "fireux-core": "workspace:*",
     "fireux-workspace": "workspace:*"

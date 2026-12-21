@@ -1,36 +1,28 @@
+<!-- packages/extensions/fireux-docs/src/runtime/pages/docs/layouts.vue -->
 <template>
   <UPage>
     <UPageHeader
       title="Layouts"
-      description="Share navigation across App pages with FireuxApp and Workspace."
+      description="Share presentation across pages with native Nuxt layouts."
     />
 
     <UPageBody>
-      <UPageSection title="What FireuxApp provides">
+      <UPageSection title="Application composition">
         <p>
-          Core’s <code>FireuxApp</code> sets up Nuxt UI’s <code>UApp</code> and
-          supplies one page outlet to the selected native Nuxt layout. Workspace
-          routes select <code>layout: 'workspace'</code> and share a persistent
-          sidebar, page frame and error boundary. Each route supplies its own
-          content. Group entrances omit breadcrumbs; child pages retain useful
-          registered ancestry.
+          Each Workspace App renders <code>NuxtPage</code> inside
+          <code>NuxtLayout</code> and Nuxt UI’s <code>UApp</code>.
         </p>
       </UPageSection>
 
-      <UPageSection title="Choose a layout">
+      <UPageSection title="Workspace presentation">
         <p>
-          Core provides <code>default</code> for ordinary site pages,
-          <code>landing</code> for marketing pages, <code>dashboard</code> for
-          signed-in navigation, <code>auth</code> for sign-in and
-          <code>diagnostics</code> for inspection tools. The optional
-          <code>fireux-workspace/layer</code> supplies the shared
-          <code>LayoutsWorkspace</code> panel. The App owns its native
-          <code>workspace</code> layout. Layouts consume the page slot inside
-          one main landmark.
+          The shared <code>workspace</code> layout presents the dashboard.
+          Each App supplies its Footer. FireUX and Misebox override Navigation.
         </p>
         <p>
-          The <ULink to="/about">FireUX About page</ULink> uses Core’s
-          <code>landing</code> layout for its shared header and footer.
+          The Workspace parent page selects this layout and renders
+          <code>NuxtPage</code> inside <code>ClientOnly</code>. Entry creates
+          no AppUser, Entity or reference. Sign-in belongs to Account.
         </p>
         <UCard variant="subtle">
           <pre><code>{{ example }}</code></pre>
@@ -56,8 +48,8 @@
 definePageMeta({ layout: 'docs', title: 'Layouts' })
 useSeoMeta({
   title: 'Layouts · FireUX Docs',
-  description: 'How FireuxApp, Nuxt layouts and FireUX Core fit together.',
+  description: 'How the shared Workspace layout and nested pages fit together.',
 })
 
-const example = `definePageMeta({ layout: 'landing' })`
+const example = `definePageMeta({ layout: 'workspace' })`
 </script>

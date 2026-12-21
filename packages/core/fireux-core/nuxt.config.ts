@@ -1,22 +1,8 @@
-// packages/core/fireux-core/nuxt.config.ts
-import { fileURLToPath } from 'node:url'
-
-const entityPath = (path: string) => fileURLToPath(new URL(`./entities/${path}`, import.meta.url))
-
 export default defineNuxtConfig({
-  components: [
-    'components',
-    { path: entityPath('Item/components'), prefix: 'Item' },
-  ],
-  imports: {
-    dirs: [entityPath('*/composables')],
-  },
+  components: ['components', { path: '../entities/Item/components', prefix: 'Item' }],
   typescript: {
-    appTsConfig: {
-      include: [entityPath('*/components/**/*'), entityPath('*/composables/**/*')],
-    },
-    sharedTsConfig: { include: [entityPath('*/shared/**/*')] },
-    serverTsConfig: { include: [entityPath('*/server/**/*')] },
+    sharedTsConfig: { include: [import.meta.dirname + '/entities/*/shared/**/*'] },
+    serverTsConfig: { include: [import.meta.dirname + '/entities/*/server/**/*'] },
   },
-  css: [fileURLToPath(new URL('./app/assets/styles/main.css', import.meta.url))],
+  css: [import.meta.dirname + '/app/assets/styles/main.css'],
 })

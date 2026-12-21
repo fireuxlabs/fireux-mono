@@ -52,10 +52,12 @@ removed through Disable offline support. An open page may retain worker control
 until reloaded or closed. Update and reload explicitly applies a waiting worker;
 the install-status display describes the current window, not a device inventory.
 
-Public Google Maps embeds require an explicit load action. After authentication
-is explicitly requested, Firebase Auth keeps the sign-in across reloads and
-browser restarts until explicit sign-out or browser-data removal. Anonymous-
-order recovery values expire after no more than 24 hours.
+Public Google Maps embeds require an explicit load action.
+In configured native Apps, [Core](../../packages/core/fireux-core/README.md#auth-and-appuser)
+restores Firebase Auth or starts an anonymous session on browser startup,
+including public visits. Firebase can persist the session across reloads and
+browser restarts until sign-out or browser-data removal. Anonymous-order
+recovery values expire after no more than 24 hours.
 
 Chat contact details and message bodies remain in the current App database
 behind the trusted `/api/chat` boundary. The browser receives an unguessable

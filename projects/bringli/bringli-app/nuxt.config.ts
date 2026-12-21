@@ -13,7 +13,7 @@ export default defineFireuxEcosystem({
   homePath: '/home',
   seo: { staticPaths: ['/home'], noindexPaths: ['/'] },
   extends: [
-    'fireux-core/layer',
+    'fireux-core',
     'fireux-bringli/supplier-layer',
     'fireux-places/layer',
     'fireux-businesses/layer',

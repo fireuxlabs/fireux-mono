@@ -61,7 +61,8 @@ Separate bindings retain their own lifecycle and Rules authority.
 Firebase Auth establishes identity. For an admitted App, a trusted document
 at `apps/{appId}/users/{uid}` establishes participation. The
 [Workspace creation transaction](../../packages/extensions/fireux-workspace/server/create.ts)
-checks admission and membership. Automatic first creation at Workspace entry can establish missing
+checks admission and membership. Entry never provisions. Only a separate
+authorised initial creation operation can establish missing
 [Core participation](../../packages/core/fireux-core/entities/AppUser/server/create.ts)
 with trusted initial fields in the same commit as the Entity and reference.
 Preserve all existing fields, including profile, consent and extension data.

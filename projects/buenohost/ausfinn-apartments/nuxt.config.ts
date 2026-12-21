@@ -14,7 +14,7 @@ export default defineFireuxApp({
     siteUrl: 'https://ausfinn-apartments.web.app',
   },
   extends: [
-    'fireux-core/layer',
+    'fireux-core',
     'fireux-buenohost/property-layer',
   ],
   subscriptionCapacity: {

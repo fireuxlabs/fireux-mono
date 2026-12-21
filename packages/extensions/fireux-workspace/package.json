@@ -5,9 +5,9 @@
   "private": true,
   "type": "module",
   "exports": {
+    ".": "./nuxt.config.ts",
     "./server/create": "./server/create.ts",
     "./server/read": "./server/read.ts",
-    "./layer": "./nuxt.config.ts",
     "./runtime/*.vue": "./src/runtime/*.vue",
     "./runtime/*": "./src/runtime/*.ts",
     "./package.json": "./package.json"

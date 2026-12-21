@@ -12,7 +12,7 @@ Commercial enforcement and hosted publication migration remain separate decision
 ## Workspace MVP progress
 
 The [five native Apps](../concepts/entities.md#workspace-entity-family) share
-[Workspace](../concepts/workspace.md) selection and automatic first creation.
+[Workspace](../concepts/workspace.md) selection. Entry reads existing membership only.
 FireUX keeps its public homepage and opens Workspace at `/workspace`. Misebox,
 BuenoHost, Granite and FairTrace also serve that entrance at `/`.
 Supplier and Business remain outside this alignment pass.

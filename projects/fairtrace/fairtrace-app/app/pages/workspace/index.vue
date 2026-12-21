@@ -1,11 +1,8 @@
+<!-- projects/fairtrace/fairtrace-app/app/pages/workspace/index.vue -->
 <template>
-  <ClientOnly>
-    <AgencyDetail :agency-detail="agencyDetail" />
-  </ClientOnly>
+  <AgencyDetail />
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'workspace', alias: '/' })
-
-const { agencyDetail } = useAgencyWorkspace()
+definePageMeta({ alias: '/' })
 </script>

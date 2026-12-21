@@ -66,7 +66,7 @@ Logo editing, cover images and other branding controls remain deferred.
 
 ## Native Kitchen layer
 
-The [native Kitchen layer](nuxt.config.ts) is consumed as `fireux-kitchens/layer`
+The [native Kitchen layer](nuxt.config.ts) is consumed as `fireux-kitchens`
 by [Misebox](../../../projects/misebox/misebox-app/README.md).
 The [Kitchen server operations](entities/Kitchen/server/read.ts) and
 [public Menu endpoint](server/api/public-menu/%5Bid%5D/%5BmenuId%5D.get.ts)
@@ -83,9 +83,10 @@ Keep [edits](entities/Kitchen/composables/useKitchen.ts) scoped to the same
 account and Kitchen. A denied edit clears that Detail.
 
 [`useKitchenWorkspace()`](entities/Kitchen/composables/useKitchenWorkspace.ts)
-uses the first Kitchen selected by Workspace. The Footer and editors consume keyed
-Detail. Any mounted [Kitchen Workspace consumer](../../../docs/concepts/workspace.md#workspace-creation)
-can establish a missing first Kitchen through a bodyless POST `/api/kitchen`.
+uses the selected ID with `useKitchen(id)`. Both expose `kitchen` when acquired,
+alongside `status`, `error`, `refresh` and `update`. Workspace adds `menus` and `items`
+operations without changing embedded configuration. `useKitchenCollection()` reads the list.
+Entry never creates a Kitchen. The separate bodyless POST `/api/kitchen` retains its initial creation contract.
 [Workspace creation](../fireux-workspace/server/create.ts) checks the empty reference list
 inside the transaction and uses a generated Kitchen ID. Existing IDs remain valid.
 

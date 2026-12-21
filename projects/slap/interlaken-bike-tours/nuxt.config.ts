@@ -6,7 +6,7 @@ const bookings = new URL(import.meta.resolve('fireux-bookings/layer'))
 export default defineNuxtConfig({
   modules: ['@nuxt/ui'],
   extends: [
-    'fireux-core/layer',
+    'fireux-core',
     'fireux-slap/layer',
     'fireux-businesses/layer',
     'fireux-bookings/layer',

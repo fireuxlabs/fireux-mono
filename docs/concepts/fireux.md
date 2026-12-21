@@ -13,7 +13,8 @@ These conventions guide development. Check the owner’s source for current beha
 - [AppUser](../../packages/core/fireux-core/README.md#auth-and-appuser) owns participation
   in the admitted App for a verified UID.
 - [Workspace](workspace.md) owns reference validation, selection, access,
-  Collection and Detail acquisition, and atomic Workspace Entity provisioning.
+  shared Collection and Detail acquisition, and atomic Workspace Entity creation.
+  Entry reads existing membership only.
   Each Entity owns its document, response fields, capabilities and commands.
 - A Project is a domain Entity independent of Apps and Ecosystems.
   A Firebase project supplies infrastructure.
@@ -105,7 +106,7 @@ deployment context or verified Auth. Validate supplied IDs within that scope.
 Prefer native Nuxt and Nuxt UI composition. Prove the data pipeline first,
 then progressively enrich presentation and supporting interface states.
 
-- Page owns structure, header and body within the layout’s single content slot.
+- Pages own content. Layouts own shared presentation.
 - Collection acquires and iterates records.
 - Card presents one record. Card, Collection or Page may own navigation.
 - Detail presents the selected record.

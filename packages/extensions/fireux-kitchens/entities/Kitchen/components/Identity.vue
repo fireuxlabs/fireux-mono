@@ -11,17 +11,17 @@
       </template>
     </UPageHeader>
     <UPageBody>
-      <UPageList :key="JSON.stringify([uid, kitchen.id])" divide>
+      <UPageList :key="JSON.stringify([user?.uid, kitchen.id])" divide>
         <KitchenIdentityForm :name="kitchen.name" :description="kitchen.description" />
         <KitchenCurrency :currency="kitchen.identity.currency" />
       </UPageList>
     </UPageBody>
   </template>
   <UAlert v-else-if="error" color="error" title="Could not load the Kitchen." />
-  <UProgress v-else />
+  <UProgress v-else-if="status === 'pending'" />
 </template>
 
 <script setup lang="ts">
-const { uid } = useAuth()
-const { kitchenDetail: { data: kitchen }, error } = useKitchenWorkspace()
+const { user } = useAuth()
+const { kitchen, status, error } = useKitchenWorkspace()
 </script>

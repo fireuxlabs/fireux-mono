@@ -10,9 +10,8 @@ export default defineNuxtConfig({
 
   extends: [
     'fireux-docs/library',
-    'fireux-core/layer',
-    'fireux-properties/layer',
-    'fireux-workspace/layer',
+    'fireux-properties',
+    'fireux-workspace',
   ],
 
   modules: ['@nuxt/ui'],

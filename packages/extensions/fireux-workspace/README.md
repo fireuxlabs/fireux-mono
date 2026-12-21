@@ -1,28 +1,34 @@
+<!-- packages/extensions/fireux-workspace/README.md -->
 # fireux-workspace
 
 Workspace applies the [Nuxt UI Dashboard pattern](https://dashboard-template.nuxt.dev/)
 to the environment for managing an entity. The
-optional native layer is `fireux-workspace/layer`. Add it beside Core and the
-entity layer in the consuming App's Nuxt configuration.
+optional native layer is `fireux-workspace`. Add it after the App's chosen
+Entity layer. Workspace [extends Core](nuxt.config.ts), giving the Entity
+priority over Workspace and Workspace priority over Core.
 
-Pages declare the [shared layout](app/layouts/workspace.vue). Nuxt discovers
-each App's `WorkspaceLayout`. [useWorkspace](app/composables/useWorkspace.ts)
-uses Core Auth and reads [`GET /api/workspace`](server/api/workspace/index.get.ts)
-by App and UID. A supplied type selects the first matching reference.
+The [parent page](app/pages/workspace.vue) selects the Workspace layout and
+renders `NuxtPage` inside `ClientOnly` for the App’s Workspace homepage and
+nested destinations, including the shared [Overview](app/pages/workspace/overview.vue).
+The [layout](app/layouts/workspace.vue) presents the dashboard. Each App’s Footer
+shows its selected Entity Pill when available and the Core
+[UserPill](../../core/fireux-core/app/components/User/Pill.client.vue) linking to Account.
+Only FireUX and Misebox override [Navigation](app/components/Workspace/Navigation.vue).
+
+[useWorkspace()](app/composables/useWorkspace.ts) takes no arguments.
+It uses the Core identity to read
+[participation and references](server/api/workspace/index.get.ts) by App and UID.
+It selects the first reference matching the Entity type in `app.workspace`.
+Each domain's `useXWorkspace()` passes the reactive `entityId` to `useX(id)`,
+which exposes the named Entity with `status`, `error` and `refresh`. A missing ID
+leaves Detail idle. Collections are acquired explicitly with `useXCollection()` where needed.
 [Shared reads](server/read.ts) check admission and membership, batch referenced
 documents and check the exact target again inside write transactions. Only the
 owning server supplies the App, type and collection. Entities shape their responses.
-[Transactional creation](server/create.ts) writes the Entity, reference and any
-missing Core participation atomically. Default creation requires an empty
-reference list. GET reports `participating` and never writes. A mounted
-`useWorkspace(type)` restores the session and establishes a guest and first
-Entity when needed. Pages, footers and editors share this work. A standalone
-`useWorkspace()` reads references only. Overview also mounts a typed footer.
-Consume Auth directly from Core.
-
-The [Workspace Apps](../../../docs/concepts/entities.md#workspace-entity-family) use the [shared Sidebar](app/components/Workspace/Sidebar.vue)
-with [Overview](app/components/Workspace/Overview.vue), domain navigation and a domain Footer.
-See [Workspace composition](../../../docs/concepts/workspace.md#context-and-capabilities).
+Entry and presentation never create an AppUser, Entity or reference.
+[Transactional creation](server/create.ts) remains separate. Initial creation
+requires an empty reference list and writes the Entity, reference and any missing
+participation atomically. See [Workspace](../../../docs/concepts/workspace.md).
 
 ## Historical runtime
 

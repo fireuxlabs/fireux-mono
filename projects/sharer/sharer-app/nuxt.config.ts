@@ -2,7 +2,7 @@ import { defineFireuxEcosystem } from 'fireux-ecosystem/config'
 
 export default defineFireuxEcosystem({
   ecosystem: 'sharer',
-  extends: ['fireux-core/layer', 'fireux-sharer/layer'],
+  extends: ['fireux-core', 'fireux-sharer/layer'],
   projectId: 'sharer-ecosystem',
   ecosystemId: 'sharer',
   id: 'sharer-app',

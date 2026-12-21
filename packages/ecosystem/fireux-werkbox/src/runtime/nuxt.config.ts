@@ -1,7 +1,7 @@
 import type { NuxtConfig } from '@nuxt/schema'
 
 export default {
-  extends: ['fireux-core/layer'],
+  extends: ['fireux-core'],
   srcDir: '.',
   serverDir: './server',
   dir: { pages: 'pages', layouts: 'layouts', middleware: 'middleware' },

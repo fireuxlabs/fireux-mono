@@ -1,11 +1,8 @@
+<!-- projects/buenohost/buenohost-app/app/pages/workspace/index.vue -->
 <template>
-  <ClientOnly>
-    <PropertyDetail :property-detail="propertyDetail" />
-  </ClientOnly>
+  <PropertyDetail />
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'workspace', alias: '/' })
-
-const { propertyDetail } = usePropertyWorkspace()
+definePageMeta({ alias: '/' })
 </script>

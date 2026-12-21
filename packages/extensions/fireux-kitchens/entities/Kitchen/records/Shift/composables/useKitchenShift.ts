@@ -3,9 +3,9 @@ import type { Ref } from 'vue'
 import type { ShiftEntry } from '../shared/shift.model'
 
 export function useKitchenShift(kitchenId: Ref<string | undefined>) {
-  const { uid } = useAuth()
+  const { user } = useAuth()
   const { $firebaseFetch } = useNuxtApp()
-  const key = computed(() => `shift:${uid.value}:${kitchenId.value}`)
+  const key = computed(() => `shift:${user.value?.uid}:${kitchenId.value}`)
   const url = computed(
     () =>
       `/api/kitchen/${encodeURIComponent(kitchenId.value ?? '')}/shift` as const
@@ -15,10 +15,10 @@ export function useKitchenShift(kitchenId: Ref<string | undefined>) {
     $fetch: $firebaseFetch,
     server: false,
     serialize: false,
-    enabled: () => !!uid.value && !!kitchenId.value,
+    enabled: () => !!user.value && !!kitchenId.value,
   })
   const current = computed(() =>
-    uid.value && kitchenId.value && status.value === 'success'
+    user.value && kitchenId.value && status.value === 'success'
       ? data.value
       : undefined
   )

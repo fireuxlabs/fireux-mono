@@ -2,7 +2,7 @@ import { defineFireuxApp } from 'fireux-app/config'
 
 export default defineFireuxApp({
   ecosystem: 'fireux',
-  extends: ['fireux-core/layer', 'fireux-jobs/layer'],
+  extends: ['fireux-core', 'fireux-jobs/layer'],
   projectId: 'fireux',
   ecosystemId: 'fireux',
   id: 'find-my-seo-app',

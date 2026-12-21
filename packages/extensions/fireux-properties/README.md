@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-properties/README.md -->
 # FireUX Properties
 
 The [native layer](nuxt.config.ts) owns [Property](entities/Property/) for
@@ -8,11 +9,11 @@ description. Firestore supplies the ID.
 [Core](../../core/fireux-core/README.md) owns authentication, App admission
 and AppUser participation. [Workspace](../fireux-workspace/README.md) owns
 reference validation and [selection](../fireux-workspace/app/composables/useWorkspace.ts).
-[Property acquisition](entities/Property/composables/useProperty.ts) supplies
-Collection and Detail. [usePropertyWorkspace](entities/Property/composables/usePropertyWorkspace.ts)
+[useProperty(id)](entities/Property/composables/useProperty.ts) reads one Property.
+[usePropertyWorkspace](entities/Property/composables/usePropertyWorkspace.ts)
 binds Detail to the selected reference. The [handlers](server/api/property/)
 use the verified BuenoHost AppUser’s exact `property` reference for private
-reads in `properties`. On entry, [POST /api/property](server/api/property/index.post.ts)
+reads in `properties`. The separate [POST /api/property](server/api/property/index.post.ts)
 creates the first Property, its reference and missing participation together. Reads leave records alone.
 
 After building BuenoHost, run the [isolated test](../../../tests/property.test.js)
@@ -24,7 +25,7 @@ firebase emulators:exec --config firebase.test.json --only auth,firestore --proj
 
 ## Historical consumers
 
-The [package](package.json) exports only `fireux-properties/layer`.
+The [package](package.json) exports only `fireux-properties`.
 The [historical layer](legacy/nuxt.config.ts) and its Entity sources remain
 outside native discovery. Deferred consumers of those exports require migration.
 Existing relationships require separate review. Native Portfolio belongs to

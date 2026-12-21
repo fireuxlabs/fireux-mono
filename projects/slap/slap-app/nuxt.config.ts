@@ -2,7 +2,7 @@ import { defineFireuxEcosystem } from 'fireux-ecosystem/config'
 
 export default defineFireuxEcosystem({
   ecosystem: 'slap',
-  extends: ['fireux-core/layer', 'fireux-slap/layer'],
+  extends: ['fireux-core', 'fireux-slap/layer'],
   projectId: 'slap',
   ecosystemId: 'slap',
   id: 'slap-app',

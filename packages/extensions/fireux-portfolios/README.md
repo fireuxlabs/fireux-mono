@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-portfolios/README.md -->
 # FireUX Portfolios
 
 The [native layer](nuxt.config.ts) supplies Granite’s investment Portfolio.
@@ -9,14 +10,14 @@ and AppUser participation. [Workspace](../fireux-workspace/README.md) owns
 reference validation, selection and transactional creation. The [Portfolio
 handlers](server/api/portfolio/) bind those operations to `granite-app`,
 the `portfolio` reference type and the `portfolios` collection in Granite’s
-named database. On entry, [POST /api/portfolio](server/api/portfolio/index.post.ts)
+named database. The separate [POST /api/portfolio](server/api/portfolio/index.post.ts)
 creates the first Portfolio, its reference and missing participation together. Historical roles grant no access.
 
-[usePortfolio](entities/Portfolio/composables/usePortfolio.ts) acquires Collection
-and Detail. [usePortfolioWorkspace](entities/Portfolio/composables/usePortfolioWorkspace.ts)
+[usePortfolio(id)](entities/Portfolio/composables/usePortfolio.ts) reads one Portfolio.
+[usePortfolioWorkspace](entities/Portfolio/composables/usePortfolioWorkspace.ts)
 binds Detail to the first matching reference. [Granite](../../../projects/granite/granite-app/nuxt.config.ts)
 owns routes and branding. The [entrance](../../../projects/granite/granite-app/app/pages/workspace/index.vue)
-automatically restores or establishes the first Portfolio. The Sidebar supplies Account alongside the selected Portfolio.
+shows the selected Portfolio or an empty Workspace.
 
 After building Granite, run the [isolated test](../../../tests/portfolio.test.js)
 from the repository root with the Auth and Firestore emulators.

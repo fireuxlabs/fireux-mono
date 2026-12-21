@@ -24,14 +24,15 @@ to the App home.
 
 ## Native App configuration
 
-Extend the [package’s Nuxt layer](package.json) at `fireux-core/layer` and
-register `@nuxt/ui` in the consuming App. Declare the App ID in
+Workspace Apps inherit Core through [Workspace](../../extensions/fireux-workspace/nuxt.config.ts).
+Other Apps extend the [package’s Nuxt layer](package.json) at `fireux-core`
+directly, as in the Blank example below. Register `@nuxt/ui` in the App. Declare the App ID in
 `runtimeConfig.public.fireux.appId`. Set `runtimeConfig.fireux.ecosystemId`
 when the deployment requires a private Ecosystem scope.
 
 ```ts
 export default defineNuxtConfig({
-  extends: ['fireux-core/layer'],
+  extends: ['fireux-core'],
   modules: ['@nuxt/ui'],
   runtimeConfig: {
     fireux: { ecosystemId: 'fireux' },
@@ -89,7 +90,7 @@ owner name. Generic App components use native `app/components/` discovery.
 
 ## Package interface
 
-The [package manifest](package.json) exposes `fireux-core/layer` to consuming
+The [package manifest](package.json) exposes `fireux-core` to consuming
 Apps and shared currency, price and Item utilities to domain packages. Core owns its
 Firebase browser and Admin SDKs, VueFire, and H3. Consuming Apps provide Nuxt,
 Nuxt UI, and Vue as peers.
@@ -153,21 +154,26 @@ name declared in `app/app.config.ts`.
 
 ### Auth and AppUser
 
-Firebase Auth establishes the UID. VueFire supplies reactive session readiness
-and identity. [Core Auth](app/composables/useAuth.ts) exposes
-`signInAnonymously()` to experiences that need a session when none exists.
-It waits for restoration and uses Web Locks where available to coordinate
-simultaneous guest sign-ins across tabs sharing Firebase persistence.
-The App supplies the provider and product wording. Account calls
-`linkGuest(provider)` for anonymous users, refreshes VueFire after an in-place
-identity change and requests a fresh token. A credential conflict leaves the
+On each configured browser startup, the [Firebase client](app/plugins/firebase.client.ts)
+waits for Firebase Auth to restore its session. If no user exists, it signs in
+anonymously once, including on public pages and in Apps without Workspace.
+Signing out leaves the session signed out until another sign-in or a fresh startup.
+Identity alone creates no AppUser or Workspace Entity.
+
+[Core Auth](app/composables/useAuth.ts) exposes only VueFire’s reactive `user`.
+`undefined` means restoring or unavailable, `null` means signed out, and a
+Firebase User supplies the UID and anonymous status.
+
+The App supplies the provider and product wording. [Account](app/components/Auth/Detail.client.vue)
+links anonymous users, refreshes VueFire after an in-place identity change
+and requests a fresh token. A credential conflict leaves the
 guest active. Switching requires a separate warning and confirmation and
 does not transfer ownership.
 
-The [UserMenu](app/components/User/Menu.client.vue) uses Firebase identity
-and native colour mode. It links to the App's `/account` page for sign-in
-and guest recovery. Only registered users can sign out from the menu.
-The menu navigates to Account first and rechecks the session before sign-out.
+The [UserPill](app/components/User/Pill.client.vue) links directly to `/account`
+and displays the current identity or Sign in, independently of Workspace.
+Account owns authentication, registered sign-out and the native Light, Dark
+and System appearance preferences.
 
 [`AppUser`](entities/AppUser/shared/app-user.model.ts) is Core’s shared
 identity for participation in an App. A trusted document at
@@ -182,8 +188,8 @@ Workspace owns the meaning and validation of `myWorkspaces`.
 The [creation operation](entities/AppUser/server/create.ts) takes an authorised
 transaction, its admitted App, a verified UID and trusted initial fields.
 [Workspace](../../extensions/fireux-workspace/server/create.ts) reads membership
-in that transaction and calls Core for a missing participant during automatic
-first creation. Existing participants retain all independently owned fields.
+in that transaction and calls Core for a missing participant only when the
+creation command permits it. Existing participants retain all independently owned fields.
 Authentication and reads never establish participation.
 
 Unexpected token verification failures log the Firebase operation and SDK

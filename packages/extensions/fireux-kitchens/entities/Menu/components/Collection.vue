@@ -1,11 +1,9 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Collection.vue -->
 <template>
-  <pre>{{ kitchen.menus }}</pre>
-
-  <UButton v-if="menus?.length === 0" label="Create default menus" loading-auto @click="createDefaults" />
+  <UButton v-if="menuList?.length === 0" label="Create default menus" loading-auto @click="createDefaults" />
   <UPageGrid v-else>
     <ULink
-      v-for="menu in menus"
+      v-for="menu in menuList"
       :key="menu.id"
       :to="'/workspace/menus/' + encodeURIComponent(menu.id)"
       raw
@@ -17,13 +15,13 @@
 </template>
 
 <script setup lang="ts">
-const { kitchen } = useKitchenWorkspace()
-const { data: menus, refresh } = kitchen.value.menus.collection()
+const { menus } = useKitchenWorkspace()
+const { data: menuList, refresh } = menus.collection()
 const toast = useToast()
 
 async function createDefaults() {
   try {
-    if (await kitchen.value.menus.createDefaults()) await refresh()
+    if (await menus.createDefaults()) await refresh()
   } catch {
     toast.add({ title: 'Could not create default menus.', color: 'error' })
   }

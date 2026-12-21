@@ -2,7 +2,3 @@
 <template>
   <UPageHeader title="Prep & Production" />
 </template>
-
-<script setup lang="ts">
-definePageMeta({ layout: 'workspace' })
-</script>

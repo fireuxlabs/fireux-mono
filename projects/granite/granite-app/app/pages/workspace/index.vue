@@ -1,11 +1,8 @@
+<!-- projects/granite/granite-app/app/pages/workspace/index.vue -->
 <template>
-  <ClientOnly>
-    <PortfolioDetail :portfolio-detail="portfolioDetail" />
-  </ClientOnly>
+  <PortfolioDetail />
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'workspace', alias: '/' })
-
-const { portfolioDetail } = usePortfolioWorkspace()
+definePageMeta({ alias: '/' })
 </script>

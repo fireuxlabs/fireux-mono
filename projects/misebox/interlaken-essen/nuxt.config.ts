@@ -41,7 +41,7 @@ export default defineFireuxApp({
     noindexPaths: ['/mis', '/mis/**'],
   },
   extends: [
-    'fireux-core/layer',
+    'fireux-core',
     'fireux-places/layer',
     'fireux-businesses/layer',
     'fireux-jobs/layer',

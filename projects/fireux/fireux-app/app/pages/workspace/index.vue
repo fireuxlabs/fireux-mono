@@ -1,11 +1,4 @@
+<!-- projects/fireux/fireux-app/app/pages/workspace/index.vue -->
 <template>
-  <ClientOnly>
-    <ProjectDetail :project-detail="projectDetail" />
-  </ClientOnly>
+  <ProjectDetail workspace />
 </template>
-
-<script setup lang="ts">
-definePageMeta({ layout: 'workspace' })
-
-const { projectDetail } = useProjectWorkspace()
-</script>

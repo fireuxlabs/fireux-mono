@@ -1,7 +1,7 @@
 # FireUX Products
 
 The native Product layer supplies a read-only public catalogue. Holzworm
-extends `fireux-products/layer` alongside `fireux-core/layer`. Nitro discovers
+extends `fireux-products/layer` alongside `fireux-core`. Nitro discovers
 `GET /api/product/collection` and `GET /api/product/[id]/detail`. Both use the
 configured App's Firebase target and return only published Products with its
 exact `source_app_id`. Each Product's ID comes from `products/{productId}`.

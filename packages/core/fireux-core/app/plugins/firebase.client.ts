@@ -1,13 +1,13 @@
 // packages/core/fireux-core/app/plugins/firebase.client.ts
 import { initializeApp, type FirebaseOptions } from 'firebase/app'
-import { getAuth } from 'firebase/auth'
+import { getAuth, signInAnonymously } from 'firebase/auth'
 import { useCurrentUser, VueFire, VueFireAuth } from 'vuefire'
 
-export default defineNuxtPlugin(({ vueApp }) => {
+export default defineNuxtPlugin(async ({ vueApp }) => {
   const { firebaseClient: config } = useRuntimeConfig().public as {
     firebaseClient?: FirebaseOptions & { databaseId: string }
   }
-  if (!config) return
+  if (!config) return {}
 
   const { databaseId, ...options } = config
   if (typeof options.projectId !== 'string' || !options.projectId.trim() ||
@@ -20,6 +20,15 @@ export default defineNuxtPlugin(({ vueApp }) => {
   vueApp.use(VueFire, { firebaseApp: app, modules: [VueFireAuth()] })
   const auth = getAuth(app)
   const user = useCurrentUser(app.name)
+
+  await auth.authStateReady()
+  if (!auth.currentUser) {
+    try {
+      await signInAnonymously(auth)
+    } catch {
+      useToast().add({ title: 'Could not start a guest session. Reload to retry.', color: 'error' })
+    }
+  }
 
   const firebaseFetch = $fetch.create({
     retry: 0,

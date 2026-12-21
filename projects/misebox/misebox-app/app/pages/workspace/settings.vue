@@ -2,7 +2,3 @@
 <template>
   <UPageHeader title="Settings" />
 </template>
-
-<script setup lang="ts">
-definePageMeta({ layout: 'workspace' })
-</script>

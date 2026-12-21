@@ -1,8 +1,10 @@
+<!-- packages/ecosystem/fireux-granite/README.md -->
 # FireUX Granite
 
 Granite serves property investors and portfolio managers. The
 [native App](../../../projects/granite/granite-app/nuxt.config.ts) uses
-Nuxt UI, `fireux-core/layer`, `fireux-workspace/layer` and `fireux-portfolios/layer`.
+Nuxt UI and extends `fireux-portfolios` followed by `fireux-workspace`.
+Workspace inherits `fireux-core`.
 Its App ID is `granite-app` and its
 Ecosystem ID is `granite`. The [App Firebase settings](../../../projects/granite/granite-app/firebase.config.ts)
 use this package's [binding](src/config/firebase/ecosystem.config.ts)
@@ -18,9 +20,7 @@ accounts, selection and isolation on desktop and mobile. Use the
 
 The independent [Portfolio extension](../../extensions/fireux-portfolios/README.md)
 owns its model, acquisition and trusted operations. The Workspace entrance at
-`/` and `/workspace` restores the selected Portfolio. Only a successful acquisition
-with no references triggers automatic first creation. One transaction establishes
-missing AppUser participation, the Portfolio and its reference. Reads never provision.
+`/` and `/workspace` displays the selected Portfolio or an empty Workspace.
 Access requires the exact `portfolio` reference on the admitted Granite AppUser.
 
 The historical module and [Portfolio layer](src/config/app/portfolio-layer.ts)

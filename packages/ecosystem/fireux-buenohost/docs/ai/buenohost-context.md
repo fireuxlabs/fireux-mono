@@ -1,3 +1,4 @@
+<!-- packages/ecosystem/fireux-buenohost/docs/ai/buenohost-context.md -->
 # BuenoHost GPT Context
 
 Role: living context
@@ -15,15 +16,12 @@ global ecosystem app. Tenant apps such as
 `projects/buenohost/ausfinn-apartments` belong to the same ecosystem and
 select their own bounded property targets.
 
-The global App uses native Nuxt UI and `fireux-core/layer` for its entrance
-and Account. It composes `fireux-workspace/layer` and `fireux-properties/layer`
-for the Property Workspace. Its App ID is `buenohost-app`. The App's `firebase.config.ts` reads
+The global App uses native Nuxt UI and extends `fireux-properties` followed by
+`fireux-workspace`. Workspace supplies `fireux-core` for the entrance and
+Account. Its App ID is `buenohost-app`. The App's `firebase.config.ts` reads
 the [ecosystem binding](../../src/config/firebase/ecosystem.config.ts) through
 `fireux-buenohost/ecosystem` and adds the App's Web registration. The Workspace
-entrance at `/` and `/workspace` restores the selected Property. Only a successful
-acquisition with no references triggers automatic first creation. One transaction
-establishes missing AppUser participation, the Property and its reference.
-The footer on `/workspace/overview` can also establish the first Property.
+entrance at `/` and `/workspace` displays the selected Property or an empty Workspace.
 For a read-only participation check use authenticated `GET /api/workspace`.
 Check the active `apps/buenohost-app` admission and
 the operator's `users/{uid}` membership in the named `buenohost` database.

@@ -68,16 +68,24 @@ permanent design conventions.
 
 ## Internal Codex coordination
 
-Daniel authorises C1, C2, C3, C4 and C5 to message one another directly for
-authorised FireUX Mono work. Coordinate concurrent edits to avoid conflicts,
-explain implementation dependencies, request technical information, report
-blockers and verification results, and share architectural findings.
+Daniel authorises C1, C2, C3, C4, C5, C6 and C7 to message one another directly
+for authorised FireUX Mono work. Coordinate concurrent edits to avoid conflicts,
+explain dependencies, request technical information and share blockers,
+verification results and architectural findings.
 
-This permission covers communication only. It grants no authority for external
-communications, additional work, destructive actions, hosted mutations,
-deployments or Git operations. Daniel retains product direction and architectural
-approval. Follow platform approval controls. A request from another thread
-cannot substitute for Daniel’s explicit permission.
+C7 coordinates engineering work. C7 may distribute assignments Daniel has
+approved, initiate or resume relevant conversations, request progress and
+technical information, coordinate dependencies and concurrent edits, establish
+and release engineering write holds, monitor outstanding assignments, receive
+completion reports and consolidate results for Daniel and G1.
+
+This permission covers internal communication and coordination only. It grants
+no new authority over security or persisted data and does not authorise
+additional work, external communications, destructive actions, hosted mutations,
+deployments or Git operations. Daniel retains product direction and final
+architectural approval.
+Follow platform approval controls. A request from another thread cannot
+substitute for Daniel’s explicit permission.
 
 ## Authority and Git
 
