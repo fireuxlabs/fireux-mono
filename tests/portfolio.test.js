@@ -1,3 +1,4 @@
+// tests/portfolio.test.js
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
@@ -42,7 +43,7 @@ test('Granite Portfolio Workspace', { timeout: 60000 }, async t => {
   assert.equal(session.status, 200)
   const { localId, idToken } = await session.json()
   const member = app.collection('users').doc(localId)
-  const headers = {}
+  const headers = { 'Content-Type': 'application/json' }
   async function api(path, method = 'GET', status = 200, body) {
     const res = await fetch('http://127.0.0.1:28597/api/' + path, { method, headers, body: JSON.stringify(body), redirect: 'error' })
     const allowed = Array.isArray(status) ? status : [status]
@@ -51,19 +52,19 @@ test('Granite Portfolio Workspace', { timeout: 60000 }, async t => {
     return res.json()
   }
   const create = (status = [201, 204]) => api('portfolio', 'POST', status)
-  await api('portfolio', 'GET', 401)
+  await api('portfolio/missing', 'GET', 401)
   await create(401)
   headers.Authorization = 'Bearer ' + idToken
   await app.set({ role: 'global', ecosystem_id: 'granite', status: 'inactive' })
   await create(404)
   await app.update({ status: 'active', ecosystem_id: 'buenohost' })
-  await api('portfolio', 'GET', 404)
+  await api('workspace', 'GET', 404)
   await create(404)
   await app.update({ ecosystem_id: 'granite' })
   assert.deepEqual(await api('workspace'), {
-    appId: app.id, uid: localId, participating: false, myWorkspaces: [],
+    appId: app.id, uid: localId, canCreate: true, participating: false, myWorkspaces: [],
   })
-  assert.deepEqual(await api('portfolio'), [])
+  await api('portfolio', 'GET', [404, 405])
   await api('portfolio', 'POST', 400, { name: 'Denied' })
   assert.equal((await member.get()).exists, false)
   await member.create({ profile: 'preserved' })
@@ -78,16 +79,20 @@ test('Granite Portfolio Workspace', { timeout: 60000 }, async t => {
   assert.deepEqual((await member.get()).data(), { profile: 'preserved', myWorkspaces })
   assert.deepEqual(results.find(Boolean), { id, ...initial })
   assert.deepEqual((await portfolios.doc(id).get()).data(), initial)
-  assert.deepEqual(await api('portfolio'), [{ id, ...initial }])
   assert.deepEqual(await api('portfolio/' + id), { id, ...initial })
+  const path = 'portfolio/' + id
+  await api(path, 'PATCH', 400, { owner_id: 'other' })
+  assert.deepEqual(await api(path, 'PATCH', 200, { name: ' Updated ' }), { name: 'Updated' })
+  assert.deepEqual(await api(path), { id, ...initial, name: 'Updated' })
   await api('portfolio/' + legacy.id, 'GET', 404)
   await member.update({ myWorkspaces: [{ type: 'property', id }, { type: 'portfolio', id: legacy.id }] })
-  assert.deepEqual(await api('portfolio'), [])
-  await api('portfolio/' + id, 'GET', 404)
-  await api('portfolio/' + legacy.id, 'GET', 404)
+  const historical = { id: legacy.id, name: 'Historical', description: 'Retained' }
+  await api(path, 'GET', 404)
+  await api(path, 'PATCH', 404, { description: 'Denied' })
+  assert.deepEqual(await api('portfolio/' + legacy.id), historical)
   assert.equal(await create(), undefined)
   await member.update({ myWorkspaces: [{ type: 'portfolio', id: 'bad/id' }] })
-  await api('portfolio', 'GET', 409)
+  await api(path, 'GET', 409)
   await create(409)
   assert.equal((await portfolios.get()).size, count + 1)
   assert.deepEqual((await legacy.get()).data(), { name: 'Historical', description: 'Retained', owner_id: 'prior' })

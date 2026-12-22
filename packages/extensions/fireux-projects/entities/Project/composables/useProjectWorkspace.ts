@@ -4,3 +4,13 @@ export function useProjectWorkspace() {
 
   return useProject(entityId)
 }
+
+export function useWorkspaceIdentity() {
+  const { entityId } = useWorkspace()
+  const { project } = useProject(entityId)
+
+  return computed(() => project.value && {
+    name: project.value.name,
+    avatar: { icon: 'i-lucide-house' },
+  })
+}

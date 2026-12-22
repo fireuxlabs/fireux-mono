@@ -3,14 +3,7 @@ import type { DocumentData, DocumentReference } from 'firebase-admin/firestore'
 import { readMenuItemFields } from './input'
 import { readMenuTheme } from '../shared/theme'
 import { createError } from 'h3'
-import type { KitchenMenus, Menu, MenuCard, MenuItem, MenuSection } from '../shared/menu.model'
-
-export function readKitchenMenus(menus?: { translation?: unknown }): KitchenMenus {
-  return {
-    hello: 'menus',
-    translation: menus?.translation === true,
-  }
-}
+import type { Menu, MenuCard, MenuItem, MenuSection } from '../shared/menu.model'
 
 export function menuHeader(id: string, fields: DocumentData | undefined) {
   if (!fields) return null

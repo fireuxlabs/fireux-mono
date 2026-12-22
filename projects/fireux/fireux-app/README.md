@@ -7,15 +7,15 @@ and Nuxt UI for App admission, Auth and AppUser. It adds
 domain. [Core](../../../packages/core/fireux-core/README.md#auth-and-appuser)
 establishes Firebase identity even on the landing page. Open `/workspace`
 to view an existing Project or `/account` to manage sign-in.
-Guests can link Google there to retain the same UID and Project ownership.
+Guests can link Google there to retain the same UID and Project access.
 Switching to a separate account does not transfer the Project.
 Explicit creation at `/projects` opens the new Detail without switching
 the selected Workspace.
 FireUX is platform-first. The public Landing and individual Project details
 use Core's Default layout. Personal account content lives at `/account`.
 The [Workspace page](app/pages/workspace/index.vue) displays the selected Project.
-Without participation or references, Workspace stays empty. FireUX supplies
-Project navigation and its Footer within the shared dashboard.
+With no references, eligible users can create their first Project here. Workspace renders
+the Project identity and Core UserPill in the shared dashboard Footer.
 [Core AppUser](../../../packages/core/fireux-core/README.md#auth-and-appuser)
 identifies the participant. [Workspace](../../../packages/extensions/fireux-workspace/server/read.ts)
 validates the references held on that membership document.
@@ -29,8 +29,8 @@ See the [shared page convention](../../../docs/concepts/workspace.md#app-experie
 | `/workspace/ecosystems` | Project navigation destination, currently empty |
 | `/account` | Sign-in |
 | `/docs/components` | Components entrance |
-| `/projects` | Owned Projects and explicit creation |
-| `/projects/[id]` | Project detail with an owner-checked read |
+| `/projects` | Referenced Projects and explicit creation |
+| `/projects/[id]` | Project detail with an exact Workspace reference check |
 
 ## Components
 

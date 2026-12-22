@@ -11,7 +11,8 @@ Registration enables publication. If Google already belongs to another account,
 stay as guest or try another account. Confirming a switch can permanently lose
 access to guest work. It does not transfer the Kitchen.
 Opening Workspace or a nested destination never creates a Kitchen.
-Without participation or references, Workspace stays empty.
+Workspace home offers [Create Kitchen](../../../docs/concepts/workspace.md#workspace-creation)
+when initial creation is permitted.
 The first Kitchen reference supplies reactive scope through `useKitchenWorkspace()`.
 Server operations enforce Kitchen authority.
 [Editor lifecycle isolation](../../../docs/roadmaps/fireux-priorities.md#release-and-verification-gates)
@@ -21,17 +22,20 @@ to the Workspace.
 
 ## Kitchen operations
 
-The landing displays the saved Kitchen name and description. The Sidebar
-shows the Kitchen and account. [Overview](../../../packages/extensions/fireux-workspace/app/pages/workspace/overview.vue)
-lists Workspace references. Items and Menus retain their scoped Collection
-and Detail pages. Menu Detail supports one-time currency setup.
+Workspace home lets the operator edit the Kitchen name and description.
+The sidebar shows the Kitchen and account. Menus and Items appear alongside
+the other [shared navigation](../../../packages/extensions/fireux-workspace/README.md)
+links and remain active on their respective Detail pages. Misebox owns the
+[Workspace theme](app/assets/css/main.css) scoped to `.workspace-layout`.
+[Overview](../../../packages/extensions/fireux-workspace/app/pages/workspace/overview.vue)
+lists Workspace references. Menu Detail supports one-time currency setup.
 
 ### Deferred destinations
 
 The Kitchen directory, explicit Kitchen inspection, Identity & Brand, Settings,
 Team, Bookings, Prep & Production, Stock & Purchasing, Food Safety, Equipment,
-Finance and Reports render headings only. The original editors and Shift
-components remain available in the Kitchen package. Before restoring a page,
+Finance and Reports render headings only. Shift components remain available
+in the Kitchen package. Before restoring a page,
 verify its account and Kitchen isolation and its recovery path.
 
 ### Preserved Shift behaviour

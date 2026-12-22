@@ -4,3 +4,13 @@ export function usePortfolioWorkspace() {
 
   return usePortfolio(entityId)
 }
+
+export function useWorkspaceIdentity() {
+  const { entityId } = useWorkspace()
+  const { portfolio } = usePortfolio(entityId)
+
+  return computed(() => portfolio.value && {
+    name: portfolio.value.name,
+    avatar: { icon: 'i-lucide-house' },
+  })
+}

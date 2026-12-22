@@ -10,11 +10,6 @@ export type Menu = {
   items: MenuItem[]
 }
 
-export type KitchenMenus = {
-  hello: string
-  translation: boolean
-}
-
 export type MenuSection = {
   id: string
   name: string

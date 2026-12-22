@@ -18,7 +18,7 @@
     </ul>
     <UAlert v-if="membershipError" color="error" title="Could not load your membership." />
     <ProjectCreate
-      v-if="current?.participating"
+      v-if="current?.participating && current.canCreate"
       :key="user.uid"
       :create-project="create"
       @created="navigateTo(projectTo($event))"

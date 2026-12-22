@@ -4,6 +4,7 @@
 Use the [layer README](README.md) for runtime wiring. Keep reference validation
 shared between Workspace reads and transactional provisioning. Reject malformed
 references. Workspace entry and reads never create an AppUser, Entity or reference.
+Keep [initial creation](../../../docs/concepts/workspace.md#workspace-creation) user-initiated.
 Keep sign-in in Account. Respect deliberate sign-out and prevent duplicate
 persisted Entities.
 

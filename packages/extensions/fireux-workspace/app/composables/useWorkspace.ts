@@ -3,7 +3,7 @@ export function useWorkspace() {
   const { user } = useAuth()
   const { workspace } = useAppConfig().app
   const appId = useRuntimeConfig().public.fireux?.appId
-  const { data, status, error } = useFirebaseFetch('/api/workspace', {
+  const { data, status, error, refresh } = useFirebaseFetch('/api/workspace', {
     key: () => `workspace:${appId}:${user.value?.uid}`,
     enabled: () => !!user.value && !!appId,
   })
@@ -12,9 +12,9 @@ export function useWorkspace() {
     const value = data.value
     if (!user.value || status.value !== 'success') return
     if (value?.uid !== user.value.uid || value.appId !== appId) return
-    return { myWorkspaces: value.myWorkspaces, participating: value.participating }
+    return { canCreate: value.canCreate, myWorkspaces: value.myWorkspaces, participating: value.participating }
   })
   const entityId = computed(() => current.value?.myWorkspaces.find(ref => ref.type === workspace)?.id)
 
-  return { entityId, current, error }
+  return { entityId, current, status, error, refresh }
 }

@@ -32,7 +32,6 @@ fields are preserved.
 First creation establishes missing App participation and starts with no Menus.
 From an empty Collection, the operator can [create the three default Menus](entities/Menu/server/create.ts)
 in one transaction. Each has a generated ID and can be edited independently.
-The Kitchen-wide `menus.translation` preference defaults to `false`.
 
 [Menu](entities/Menu/shared/menu.model.ts) is a Kitchen-scoped Entity.
 Each MenuItem references one Kitchen Item. Sections order MenuItems by ID.
@@ -43,7 +42,7 @@ Creation and updates recheck the Kitchen reference in their transactions. The
 published Menus and resolves Items within that Kitchen.
 
 The native layer follows the [entity-first placement convention](../../../docs/concepts/runtime-filesystem.md).
-Kitchen-specific [Workspace styles](app/assets/styles/workspace.css) live in this layer.
+Kitchen-specific [page styles](app/assets/styles/workspace.css) live in this layer.
 Kitchen and Menu have separate source roots within each runtime that owns code.
 
 Future branches use `orders`, `ingredients`, `recipes`, `prep`,
@@ -53,17 +52,15 @@ their existing data.
 
 ## Kitchen identity
 
-The landing displays the saved Kitchen name and description. Misebox has
-deferred [Identity & Brand editing](entities/Kitchen/components/Identity.vue).
+Workspace home edits the saved Kitchen name and description.
+[Kitchen Card](entities/Kitchen/components/Card.vue) remains available.
 [Currency](entities/Kitchen/components/Currency.vue) remains available in Menu Detail.
 Currency requires explicit confirmation. The [Kitchen update](entities/Kitchen/server/update.ts)
 prevents changing a configured currency. Visibility editing is deferred
 until a product decision defines what `visible` controls and for whom.
 [Menu publication](entities/Menu/server/public.ts) has its own flag.
 
-Keep Settings at `/workspace/settings` above the Kitchen pill until a concrete
-configuration need justifies controls. The [Kitchen Pill](entities/Kitchen/components/Pill.vue)
-uses `kitchen.identity.logo` from the authorised read with a Kitchen icon fallback.
+Keep Settings at `/workspace/settings` until a concrete configuration need justifies controls.
 Logo editing, cover images and other branding controls remain deferred.
 
 ## Native Kitchen layer
@@ -73,7 +70,7 @@ by [Misebox](../../../projects/misebox/misebox-app/README.md).
 The [Kitchen domain](entities/Kitchen/server/read.ts) supplies `kitchen` and
 `kitchens` to [Workspace](../fireux-workspace/README.md). The verified caller’s
 AppUser at `apps/{appId}/users/{uid}` must contain the exact `{ type: 'kitchen', id }`
-in `myWorkspaces` for Collection, Detail and updates. The server owns the
+in `myWorkspaces` for private reads and updates. The server owns the
 array and rechecks the reference in write transactions.
 
 The [public Menu endpoint](server/api/public-menu/%5Bid%5D/%5BmenuId%5D.get.ts)
@@ -86,9 +83,14 @@ account and Kitchen. A denied edit clears that Detail.
 
 [`useKitchenWorkspace()`](entities/Kitchen/composables/useKitchenWorkspace.ts)
 uses the selected ID with `useKitchen(id)`. Both expose `kitchen` when acquired,
-alongside `status`, `error`, `refresh` and `update`. Workspace adds `menus` and `items`
-operations without changing embedded configuration. `useKitchenCollection()` reads the list.
-Entry never creates a Kitchen. The separate bodyless POST `/api/kitchen` retains its initial creation contract.
+alongside `status`, `error`, `refresh`, `create` and `update`. Item and Menu operations
+remain scoped to the selected Kitchen. The [identity reader](entities/Kitchen/server/identity.ts)
+still accepts historical root `logo_image`, `currency` and `visible` values.
+The Kitchen response omits `menus.hello`, `menus.translation` and the empty
+`items` placeholder. Existing stored fields remain intact.
+Entry never creates a Kitchen. [Workspace home](../../../docs/concepts/workspace.md#workspace-creation)
+offers explicit first creation through a bodyless POST `/api/kitchen` and edits
+the selected Kitchen’s name and description through the existing Kitchen update.
 [Workspace creation](../fireux-workspace/server/create.ts) checks the empty reference list
 inside the transaction and uses a generated Kitchen ID. Existing IDs remain valid.
 

@@ -5,9 +5,10 @@
       <template #header>
         <NuxtLink to="/workspace"><AppWordmark /></NuxtLink>
       </template>
-      <WorkspaceNavigation :overview="overview" />
+      <WorkspaceNavigation />
       <template #footer>
-        <WorkspaceFooter />
+        <UUser v-if="identity" to="/workspace" :name="identity.name" :avatar="{ ...identity.avatar, alt: '' }" size="sm" />
+        <UserPill />
       </template>
     </UDashboardSidebar>
     <UDashboardPanel>
@@ -18,5 +19,6 @@
 </template>
 
 <script setup lang="ts">
-const overview = { label: 'Overview', icon: 'i-lucide-layout-dashboard', to: '/workspace/overview' }
+const identity = useWorkspaceIdentity()
+useHead({ bodyAttrs: { class: 'workspace-layout' } })
 </script>

@@ -11,7 +11,7 @@
     "@nuxt/ui": "4.13.3",
     "firebase": "12.19.0",
     "firebase-admin": "13.10.0",
-    "fireux-agencies": "workspace:*",
+    "fireux-clients": "workspace:*",
     "fireux-core": "workspace:*",
     "fireux-docs": "workspace:*",
     "fireux-fairtrace": "workspace:*",

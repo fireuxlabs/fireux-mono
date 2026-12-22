@@ -6,6 +6,7 @@
   "type": "module",
   "exports": {
     ".": "./nuxt.config.ts",
+    "./entity": "./shared/entity.ts",
     "./server/create": "./server/create.ts",
     "./server/read": "./server/read.ts"
   },

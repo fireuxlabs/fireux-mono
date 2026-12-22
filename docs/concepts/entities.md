@@ -44,12 +44,12 @@ behaviour. Its operations remain independent of the management interface.
 | Misebox | [Kitchen](../../packages/extensions/fireux-kitchens/README.md) |
 | BuenoHost | [Property](../../packages/extensions/fireux-properties/entities/Property/) |
 | Granite | [Portfolio](../../packages/extensions/fireux-portfolios/entities/Portfolio/) |
-| FairTrace | [Agency](../../packages/extensions/fireux-agencies/entities/Agency/) |
+| FairTrace | [Client](../../packages/extensions/fireux-clients/entities/Client/) |
 
 The [Property layer](../../packages/extensions/fireux-properties/nuxt.config.ts)
 and [Portfolio layer](../../packages/extensions/fireux-portfolios/nuxt.config.ts)
-register independent domains. Historical access records grant neither
-Property nor Portfolio access in the native Apps.
+register independent domains. Historical relationships and document shape
+do not determine [Workspace access](workspace.md#context-and-capabilities).
 
 ## Classification map
 

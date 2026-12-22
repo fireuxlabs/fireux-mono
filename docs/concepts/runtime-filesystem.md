@@ -28,7 +28,7 @@ Within an owning layer, use these roots for the reference domains.
 
 ```text
 fireux-core/entities/AppUser/
-fireux-agencies/entities/Agency/
+fireux-clients/entities/Client/
 fireux-projects/entities/Project/
 fireux-properties/entities/Property/
 fireux-portfolios/entities/Portfolio/
@@ -58,9 +58,9 @@ and native discovery from a clean checkout.
 
 ## Persisted Entity models
 
-Use a PascalCase domain type and kebab-case `<name>.model.ts` within its
-Entity or Record. Place server-only persistence models in `server/` (for
-example `project.model.ts`) and contracts genuinely consumed on both sides
+For domain-specific models use a PascalCase type and kebab-case `<name>.model.ts`
+within the Entity or Record. Place server-only persistence models in `server/`
+and contracts genuinely consumed on both sides
 in `shared/` (for example `item.model.ts`). Keep one declaration per shape.
 Do not move models for symmetry. Firestore paths supply document IDs.
 
@@ -80,15 +80,13 @@ and domain lifecycle distinctions when migrating stored fields.
 [AppUser participation](../../packages/core/fireux-core/entities/AppUser/server/read.ts)
 is identified by the App ID and UID in the document path.
 
-[Agency](../../packages/extensions/fireux-agencies/entities/Agency/server/agency.model.ts),
-[Project](../../packages/extensions/fireux-projects/entities/Project/server/project.model.ts),
-[Property](../../packages/extensions/fireux-properties/entities/Property/server/property.model.ts),
-[Portfolio](../../packages/extensions/fireux-portfolios/entities/Portfolio/server/portfolio.model.ts),
+Client, Project, Property and Portfolio use [WorkspaceEntity](../../packages/extensions/fireux-workspace/shared/entity.ts)
+from `fireux-workspace/entity` for name and description.
 [Supplier](../../packages/extensions/fireux-suppliers/entities/Supplier/server/supplier.model.ts)
 and [Business](../../packages/extensions/fireux-businesses/entities/Business/server/business.model.ts)
 define their persisted fields in their Entity's `server/` directory.
 [Kitchen](../../packages/extensions/fireux-kitchens/entities/Kitchen/shared/kitchen.model.ts)
-shares its model between trusted operations and the client.
+extends `WorkspaceEntity` with its optional identity configuration.
 
 Follow the [Canon](fireux.md#model-driven-file-organisation) when splitting
 operations or contracts. For example, a split update lives under the owner's
@@ -169,12 +167,12 @@ Use the discovery prefix plus a responsibility filename, such as
 | `Collection.vue` | Collection experience |
 | `Detail.vue` | Individual Entity or Record experience |
 | `Card.vue` | Compact representation of supplied data |
-| `Pill.vue` | Compact identity link, such as a selected Workspace Entity |
 | `Form.vue` | Reusable editable fields, draft and interaction |
 | `Create.vue`, `Edit.vue` | Independent creation or editing workflows where justified |
 
 Keep specialised components for distinct work, such as Menu publishing.
-Each Workspace App selects its Entity type through `app.workspace` and supplies
-its Footer with the Entity’s Pill and Core UserPill. FireUX and Misebox override
-the shared Navigation for domain routes.
+Each Workspace App selects its Entity type through `app.workspace`.
+The shared layout reads identity from the domain’s `useXWorkspace.ts`.
+Pages opt into [shared Workspace navigation](../../packages/extensions/fireux-workspace/README.md)
+through route metadata.
 Extract for a coherent interaction and avoid forwarding-only components.

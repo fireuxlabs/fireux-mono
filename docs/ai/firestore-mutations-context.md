@@ -78,9 +78,14 @@ For private Entity operations, [Workspace](../../packages/extensions/fireux-work
 checks the App’s private domain binding. Initial and explicit Entity creation
 require creation permission. Access to an existing Entity requires the verified
 AppUser's exact type and document ID in `myWorkspaces` for that App.
-Create the Entity and its reference atomically. Recheck App admission and the
-reference inside write transactions. Preserve the [Project ownership safeguard](../../packages/extensions/fireux-projects/README.md)
-pending reconciliation. The Misebox Rules candidate checks the `misebox-app`
+Initial creation requires an empty reference list in the transaction. Create
+the Entity and its reference atomically. Recheck App admission and the exact
+reference inside write transactions, including PATCH for name and description.
+Preserve historical owner, identity and
+relationship data as evidence. Reconcile it capability by capability before
+reusing it. See [release considerations](../roadmaps/fireux-priorities.md#appuser-reference-validation).
+
+The Misebox Rules candidate checks the `misebox-app`
 relationship specifically for direct Kitchen reads and denies client AppUser
 writes. Stored assignments, grant indexes and timestamps confer no Kitchen
 Workspace access. See the [Kitchen acquisition source](../../packages/extensions/fireux-kitchens/entities/Kitchen/server/read.ts)

@@ -13,7 +13,7 @@ export default defineNuxtConfig({
 
   extends: [
     'fireux-docs/library',
-    'fireux-agencies',
+    'fireux-clients',
     'fireux-workspace',
   ],
 
@@ -24,7 +24,7 @@ export default defineNuxtConfig({
     firebase,
     fireux: {
       ecosystemId,
-      workspace: { appId, type: 'agency', canCreate: true },
+      workspace: { appId, type: 'client', canCreate: true },
     },
     public: {
       fireux: { appId },

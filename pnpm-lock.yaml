@@ -299,15 +299,6 @@ importers:
         specifier: ^6.0.1
         version: 6.0.1
 
-  packages/extensions/fireux-agencies:
-    dependencies:
-      fireux-core:
-        specifier: workspace:*
-        version: link:../../core/fireux-core
-      fireux-workspace:
-        specifier: workspace:*
-        version: link:../fireux-workspace
-
   packages/extensions/fireux-ai:
     dependencies:
       fireux-core:
@@ -402,6 +393,15 @@ importers:
       rimraf:
         specifier: ^6.0.1
         version: 6.0.1
+
+  packages/extensions/fireux-clients:
+    dependencies:
+      fireux-core:
+        specifier: workspace:*
+        version: link:../../core/fireux-core
+      fireux-workspace:
+        specifier: workspace:*
+        version: link:../fireux-workspace
 
   packages/extensions/fireux-compliance:
     dependencies:
@@ -935,9 +935,9 @@ importers:
       firebase-admin:
         specifier: 13.10.0
         version: 13.10.0
-      fireux-agencies:
+      fireux-clients:
         specifier: workspace:*
-        version: link:../../../packages/extensions/fireux-agencies
+        version: link:../../../packages/extensions/fireux-clients
       fireux-core:
         specifier: workspace:*
         version: link:../../../packages/core/fireux-core

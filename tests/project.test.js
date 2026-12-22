@@ -60,7 +60,7 @@ test('Project Workspace authority', { timeout: 60000 }, async t => {
   const member = app.collection('users').doc(first.localId)
   const create = () => api('project', 'POST', [201, 204])
   assert.deepEqual(await api('workspace'), {
-    appId: app.id, uid: first.localId, participating: false, myWorkspaces: [],
+    appId: app.id, uid: first.localId, canCreate: true, participating: false, myWorkspaces: [],
   })
   await api('project', 'POST', 403, { name: 'Denied' })
   await api('project', 'POST', 400, {})
@@ -77,19 +77,25 @@ test('Project Workspace authority', { timeout: 60000 }, async t => {
   const project = await api(path)
   assert.deepEqual(project, { id: ref.id, name: 'My Project', description: '' })
   assert.deepEqual((await db.doc('projects/' + ref.id).get()).data(), {
-    name: 'My Project', description: '', owner_id: first.localId,
+    name: 'My Project', description: '',
   })
   assert.deepEqual(await api('project'), [project])
   const second = await api('project', 'POST', 201, { name: 'Second', owner_id: 'other' })
+  assert.deepEqual((await db.doc('projects/' + second.id).get()).data(), { name: 'Second', description: '' })
   const refs = [ref, { type: 'project', id: second.id }]
   assert.deepEqual((await member.get()).data(), { internal: true, myWorkspaces: refs })
   assert.deepEqual(await api('project'), [project, second])
   assert.deepEqual(await api('project/' + second.id), second)
+  const extra = 'project/' + second.id
+  await api(extra, 'PATCH', 400, { owner_id: 'other' })
+  assert.deepEqual(await api(extra, 'PATCH', 200, { name: '  Updated  ' }), { name: 'Updated' })
+  assert.deepEqual(await api(extra), { ...second, name: 'Updated' })
 
   for (const myWorkspaces of [[], [{ type: 'kitchen', id: ref.id }], [{ type: 'project', id: 'missing' }]]) {
     await member.update({ myWorkspaces })
     assert.deepEqual(await api('project'), [])
     await api(path, 'GET', 404)
+    await api(extra, 'PATCH', 404, { name: 'Denied' })
   }
   await member.update({ myWorkspaces: [ref, { type: 'project', id: 'bad/id' }] })
   await api('project', 'GET', 409)
@@ -101,13 +107,19 @@ test('Project Workspace authority', { timeout: 60000 }, async t => {
   await app.update({ status: 'active' })
   assert.equal((await db.collection('projects').get()).size, 2)
 
+  const evidence = { owner_id: first.localId, creator_id: 'historic' }
+  await db.doc('projects/' + ref.id).update(evidence)
   const other = await guest()
   token = other.idToken
   await api(path, 'GET', 404)
   await app.collection('users').doc(other.localId).create({ myWorkspaces: [ref] })
-  assert.deepEqual(await api('project'), [])
-  await api(path, 'GET', 404)
+  assert.deepEqual(await api('project'), [project])
+  assert.deepEqual(await api(path), project)
   await app.collection('users').doc(other.localId).update({ myWorkspaces: [] })
+  await api(path, 'GET', 404)
+  assert.deepEqual((await db.doc('projects/' + ref.id).get()).data(), {
+    name: project.name, description: project.description, ...evidence,
+  })
   const named = await api('project', 'POST', 201, { name: 'First named' })
   assert.deepEqual((await api('workspace')).myWorkspaces, [{ type: 'project', id: named.id }])
   token = first.idToken

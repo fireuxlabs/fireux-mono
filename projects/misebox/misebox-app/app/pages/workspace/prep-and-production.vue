@@ -2,3 +2,9 @@
 <template>
   <UPageHeader title="Prep & Production" />
 </template>
+
+<script setup lang="ts">
+definePageMeta({
+  navigation: { label: 'Prep', icon: 'i-lucide-chef-hat', order: 60 },
+})
+</script>

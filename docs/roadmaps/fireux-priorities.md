@@ -12,7 +12,8 @@ Commercial enforcement and hosted publication migration remain separate decision
 ## Workspace MVP progress
 
 The [five native Apps](../concepts/entities.md#workspace-entity-family) share
-[Workspace](../concepts/workspace.md) selection. Entry reads existing membership only.
+[Workspace home](../concepts/workspace.md#workspace-creation) for restoration,
+explicit initial creation and editing name and description. Entry reads existing membership only.
 FireUX keeps its public homepage and opens Workspace at `/workspace`. Misebox,
 BuenoHost, Granite and FairTrace also serve that entrance at `/`.
 Supplier and Business remain outside this alignment pass.
@@ -81,6 +82,12 @@ track outstanding retired Core imports and declaration portability separately.
 [Workspace](../../packages/extensions/fireux-workspace/server/read.ts) validates
 each reference's `type` and `id`. An absent field on an existing membership
 resolves to an empty list and grants no Kitchen access.
+
+Hosted reference integrity and deployed Firestore Rules remain unverified across all five Apps.
+Before release, verify that only trusted operations can write `myWorkspaces`
+and that existing references point to the intended documents for each App
+and user. Review inconsistencies separately before any data changes.
+FairTrace’s old Agency references await [separate reconciliation](../../packages/ecosystem/fireux-fairtrace/README.md).
 
 ## Deferred tenant consumers
 

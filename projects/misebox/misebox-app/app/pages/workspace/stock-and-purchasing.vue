@@ -2,3 +2,9 @@
 <template>
   <UPageHeader title="Stock & Purchasing" />
 </template>
+
+<script setup lang="ts">
+definePageMeta({
+  navigation: { label: 'Purchasing', icon: 'i-lucide-package', order: 70 },
+})
+</script>

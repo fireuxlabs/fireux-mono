@@ -17,7 +17,9 @@
       <UPageSection title="Workspace presentation">
         <p>
           The shared <code>workspace</code> layout presents the dashboard.
-          Each App supplies its Footer. FireUX and Misebox override Navigation.
+          The Footer pairs the domain’s selected Entity with <code>UserPill</code>.
+          Workspace pages opt into the shared menu with <code>definePageMeta</code>
+          and a navigation label, icon and order.
         </p>
         <p>
           The Workspace parent page selects this layout and renders

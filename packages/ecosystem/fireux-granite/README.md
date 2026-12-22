@@ -19,8 +19,9 @@ accounts, selection and isolation on desktop and mobile. Use the
 ## Domain boundary
 
 The independent [Portfolio extension](../../extensions/fireux-portfolios/README.md)
-owns its model, acquisition and trusted operations. The Workspace entrance at
-`/` and `/workspace` displays the selected Portfolio or an empty Workspace.
+uses the shared Workspace model and owns acquisition and trusted operations.
+The Workspace entrance at
+`/` and `/workspace` supports initial Portfolio creation and editing the selected Portfolio.
 Access requires the exact `portfolio` reference on the admitted Granite AppUser.
 
 The deferred [Portfolio layer](src/config/app/portfolio-layer.ts) retains

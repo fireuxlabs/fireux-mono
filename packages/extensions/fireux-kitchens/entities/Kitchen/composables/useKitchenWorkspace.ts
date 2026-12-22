@@ -8,3 +8,13 @@ export function useKitchenWorkspace() {
     items: useKitchenItem(entityId),
   }
 }
+
+export function useWorkspaceIdentity() {
+  const { entityId } = useWorkspace()
+  const { kitchen } = useKitchen(entityId)
+
+  return computed(() => kitchen.value && {
+    name: kitchen.value.name,
+    avatar: { src: kitchen.value.identity?.logo, icon: 'i-lucide-chef-hat' },
+  })
+}

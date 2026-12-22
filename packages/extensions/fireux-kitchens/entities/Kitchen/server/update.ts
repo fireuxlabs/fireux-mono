@@ -1,4 +1,5 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/server/update.ts
+import { readWorkspaceChanges } from 'fireux-workspace/entity'
 import type { WorkspaceEntityScope } from 'fireux-workspace/server/read'
 import { isCurrency } from 'fireux-core/currency'
 import { createError } from 'h3'
@@ -6,32 +7,22 @@ import type { KitchenChanges } from '../shared/kitchen.model'
 import { readKitchenDetail } from './read'
 
 function readChanges(input: unknown): KitchenChanges {
-  if (!input || typeof input !== 'object' || Array.isArray(input)) {
+  if (!input || typeof input !== 'object' || Array.isArray(input) || !Object.keys(input).length) {
     throw createError({ statusCode: 400, statusMessage: 'Provide Kitchen changes.' })
   }
 
-  const fields = Object.entries(input)
-  if (!fields.length || fields.some(([field]) => !['name', 'description', 'currency', 'visible'].includes(field))) {
-    throw createError({ statusCode: 400, statusMessage: 'Provide supported Kitchen changes.' })
-  }
-
-  const { name, description, currency, visible } = input as Record<string, unknown>
-  if (name !== undefined && (typeof name !== 'string' || !name.trim() || name.trim().length > 80)) {
-    throw createError({ statusCode: 400, statusMessage: 'Enter a kitchen name of up to 80 characters.' })
-  }
-  if (description !== undefined && (typeof description !== 'string' || description.trim().length > 500)) {
-    throw createError({ statusCode: 400, statusMessage: 'Enter a description of up to 500 characters.' })
-  }
-  if (currency !== undefined && !isCurrency(currency)) {
+  const { currency, visible, ...fields } = input as Record<string, unknown>
+  if (Object.hasOwn(input, 'currency') && !isCurrency(currency)) {
     throw createError({ statusCode: 400, statusMessage: 'Enter a supported currency code such as CHF.' })
   }
-  if (visible !== undefined && typeof visible !== 'boolean') {
+  if (Object.hasOwn(input, 'visible') && typeof visible !== 'boolean') {
     throw createError({ statusCode: 400, statusMessage: 'Choose a visibility value.' })
   }
 
+  const result = Object.keys(fields).length ? readWorkspaceChanges(fields) : { changes: {} }
+  if ('error' in result) throw createError({ statusCode: 400, statusMessage: result.error })
   return {
-    ...(typeof name === 'string' && { name: name.trim() }),
-    ...(typeof description === 'string' && { description: description.trim() }),
+    ...result.changes,
     ...(typeof currency === 'string' && { currency }),
     ...(typeof visible === 'boolean' && { visible }),
   }

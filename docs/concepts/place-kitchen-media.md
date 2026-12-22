@@ -1,3 +1,4 @@
+<!-- docs/concepts/place-kitchen-media.md -->
 # Place and Kitchen media
 
 Updated: 2026-10-11
@@ -11,8 +12,8 @@ its complete shared venue identity:
 `name`, story, location, `image_url`, `cover_image`, `gallery_images`,
 `logo_image`, `wordmark_image`, and its identity colour. Kitchen is the food
 operation. The [native Kitchen model](../../packages/extensions/fireux-kitchens/entities/Kitchen/shared/kitchen.model.ts)
-owns its name and identity. The [Kitchen Pill](../../packages/extensions/fireux-kitchens/entities/Kitchen/components/Pill.vue)
-uses the authorised Kitchen identity without a Place lookup.
+owns its name and identity. The [Kitchen Workspace](../../packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
+supplies the authorised Kitchen identity without a Place lookup.
 The document path remains the Kitchen identifier. Place retains its own venue
 profile and `default_currency_code`; Kitchen retains its operating currency.
 

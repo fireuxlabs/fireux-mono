@@ -1,13 +1,16 @@
 // packages/extensions/fireux-projects/entities/Project/composables/useProject.ts
+import type { WorkspaceEntity } from 'fireux-workspace/entity'
 import type { MaybeRefOrGetter } from 'vue'
 
 export function useProject(source: MaybeRefOrGetter<string | undefined>) {
   const { user } = useAuth()
+  const { $firebaseFetch } = useNuxtApp()
   const id = toRef(source)
   const path = computed(() => `/api/project/${encodeURIComponent(id.value ?? '')}` as const)
+  const scopeKey = computed(() => `project:detail:${user.value?.uid ?? ''}:${path.value}`)
 
-  const { data, status, error, refresh } = useFirebaseFetch(path, {
-    key: () => `project:detail:${user.value?.uid ?? ''}:${path.value}`,
+  const { data, status, error, refresh, clear } = useFirebaseFetch(path, {
+    key: scopeKey,
     enabled: () => !!user.value && !!id.value && id.value !== '.' && id.value !== '..',
   })
 
@@ -15,7 +18,34 @@ export function useProject(source: MaybeRefOrGetter<string | undefined>) {
     user.value && status.value === 'success' && data.value?.id === id.value ? data.value : undefined,
   )
 
-  return { project, status, error, refresh }
+  async function create(signal: AbortSignal): Promise<boolean> {
+    const uid = user.value?.uid
+    if (!uid || id.value || signal.aborted) return false
+    await $firebaseFetch('/api/project', { method: 'POST', signal })
+    return !signal.aborted && user.value?.uid === uid
+  }
+
+  async function update(changes: Partial<WorkspaceEntity>, signal: AbortSignal) {
+    if (signal.aborted) return
+    if (!project.value) throw new Error('Project editing is unavailable.')
+    const scope = scopeKey.value
+    try {
+      const saved = await $firebaseFetch(path.value, { method: 'PATCH', body: changes, signal })
+      if (signal.aborted || scope !== scopeKey.value || !project.value) return
+      data.value = { ...project.value, ...saved }
+      return saved
+    } catch (cause) {
+      const code = (cause as { statusCode?: number })?.statusCode
+      if (!signal.aborted && scope === scopeKey.value && (code === 401 || code === 403 || code === 404)) {
+        clear()
+        error.value = createError({ statusCode: code })
+        status.value = 'error'
+      }
+      throw cause
+    }
+  }
+
+  return { project, status, error, refresh, create, update }
 }
 
 export type ProjectCreationInput = { name: string; description?: string }

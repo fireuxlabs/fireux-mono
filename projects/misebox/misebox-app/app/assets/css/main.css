@@ -16,7 +16,7 @@
   --color-theme-950: #3b402d;
 }
 
-.misebox-workspace {
+.workspace-layout {
   --ui-bg: light-dark(#fbfbf7, #141e1a);
   --ui-bg-muted: light-dark(#eff2eb, #203128);
   --ui-bg-elevated: light-dark(#e4ecd8, #354834);
@@ -34,7 +34,7 @@
   color: var(--ui-text);
 }
 
-.misebox-workspace .workspace-sidebar {
+.workspace-layout .workspace-sidebar {
   --ui-bg: #1d332b;
   --ui-bg-elevated: #354c40;
   --ui-text: #dce4d9;

@@ -18,12 +18,20 @@ export function useKitchen(source: MaybeRefOrGetter<string | undefined>) {
     user.value && status.value === 'success' && data.value?.id === id.value ? data.value : undefined,
   )
 
-  async function update(changes: KitchenChanges, signal?: AbortSignal) {
+  async function create(signal: AbortSignal): Promise<boolean> {
+    const uid = user.value?.uid
+    if (!uid || id.value || signal.aborted) return false
+    await $firebaseFetch('/api/kitchen', { method: 'POST', signal })
+    return !signal.aborted && user.value?.uid === uid
+  }
+
+  async function update(changes: KitchenChanges, signal: AbortSignal) {
+    if (signal.aborted) return
     if (!kitchen.value) throw new Error('Kitchen editing is unavailable.')
     const scope = scopeKey.value
     try {
       const saved = await $firebaseFetch(path.value, { method: 'PATCH', body: changes, signal })
-      if (signal?.aborted || scope !== scopeKey.value || !kitchen.value) return
+      if (signal.aborted || scope !== scopeKey.value || !kitchen.value) return
       data.value = {
         ...kitchen.value,
         ...saved,
@@ -32,7 +40,7 @@ export function useKitchen(source: MaybeRefOrGetter<string | undefined>) {
       return saved
     } catch (cause) {
       const code = (cause as { statusCode?: number })?.statusCode
-      if (!signal?.aborted && scope === scopeKey.value && (code === 401 || code === 403 || code === 404)) {
+      if (!signal.aborted && scope === scopeKey.value && (code === 401 || code === 403 || code === 404)) {
         clear()
         error.value = createError({ statusCode: code })
         status.value = 'error'
@@ -41,18 +49,5 @@ export function useKitchen(source: MaybeRefOrGetter<string | undefined>) {
     }
   }
 
-  return { kitchen, status, error, refresh, update }
-}
-
-export function useKitchenCollection() {
-  const { user } = useAuth()
-  const { data, status, error, refresh } = useFirebaseFetch('/api/kitchen', {
-    key: () => `kitchen:collection:${user.value?.uid ?? ''}`,
-    enabled: () => !!user.value,
-  })
-
-  return {
-    kitchens: computed(() => user.value && status.value === 'success' ? data.value : undefined),
-    status, error, refresh,
-  }
+  return { kitchen, status, error, refresh, create, update }
 }

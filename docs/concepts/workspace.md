@@ -5,7 +5,8 @@
 of the requested type. The server checks the App’s private binding for that
 domain. The admitted App's verified AppUser must have
 the exact type and ID for private access. Client selection alone grants no authority.
-See [Project](../../packages/extensions/fireux-projects/README.md) for the temporary ownership check.
+Anonymous and registered Firebase users have the same access to the basic
+Entity fields. Readers still validate the fields they return.
 Keep runtime operations separate from stored data.
 ## Capability conventions
 Follow the [Canon](fireux.md#native-source-conventions). Acquire capability records only when needed.
@@ -25,9 +26,16 @@ Account can link a guest to a provider without changing UID.
 Entry never creates an AppUser, Entity or reference. Failed reads and inaccessible
 references never authorise replacement. Discard stale results on account changes.
 
-Creation requires the App’s explicit Workspace creation permission.
+Across the [five Apps](entities.md#workspace-entity-family), Workspace home
+offers **Create X** only after a successful `GET /api/workspace` returns
+`canCreate: true` and an empty `myWorkspaces` list. X is the App’s Entity.
+Any reference blocks initial creation, even if its type does not match.
 The [transaction](../../packages/extensions/fireux-workspace/server/create.ts)
 rechecks admission and references and commits the Entity, reference and any permitted
-missing participation together. Firestore supplies the ID. Start with a name, empty
-description and required authority fields. Capabilities supply defaults when
-configuration is absent. Named Project creation requires existing participation.
+missing participation together. Firestore supplies the ID. Capabilities supply
+defaults when configuration is absent.
+
+Workspace home shows the selected Entity and lets the user edit its name
+and description. The PATCH transaction rechecks the same exact reference.
+Kitchen retains Items and Menus. Existing participants can still explicitly
+create additional named Projects when creation is enabled.

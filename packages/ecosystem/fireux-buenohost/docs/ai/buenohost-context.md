@@ -21,7 +21,7 @@ The global App uses native Nuxt UI and extends `fireux-properties` followed by
 Account. Its App ID is `buenohost-app`. The App's `firebase.config.ts` reads
 the [ecosystem binding](../../src/config/firebase/ecosystem.config.ts) through
 `fireux-buenohost/ecosystem` and adds the App's Web registration. The Workspace
-entrance at `/` and `/workspace` displays the selected Property or an empty Workspace.
+entrance at `/` and `/workspace` supports initial Property creation and editing the selected Property.
 For a read-only participation check use authenticated `GET /api/workspace`.
 Check the active `apps/buenohost-app` admission and
 the operator's `users/{uid}` membership in the named `buenohost` database.

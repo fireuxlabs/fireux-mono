@@ -40,7 +40,7 @@ Extensions add reusable domains, integrations, and App capabilities.
 
 | Name                   | Purpose                                                      | Documentation                                                |
 | ---------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| `fireux-agencies`       | Native Agency Workspace for FairTrace.                      | [README](packages/extensions/fireux-agencies/README.md)       |
+| `fireux-clients`        | Native Client Workspace for FairTrace.                      | [README](packages/extensions/fireux-clients/README.md)        |
 | `fireux-ai`            | Shared AI providers, execution, and presentation.            | [README](packages/extensions/fireux-ai/README.md)            |
 | `fireux-app`           | Standard App assembly and shared public surfaces.            | [README](packages/extensions/fireux-app/README.md)           |
 | `fireux-blogs`         | Blog authoring and publishing.                               | [README](packages/extensions/fireux-blogs/README.md)         |
@@ -96,7 +96,7 @@ Concrete Apps, the reusable starter, and local test harnesses.
 | `book-with-nats`          | Private Swiss Alps apartment and guest information.                | [Directory](projects/buenohost/book-with-nats/)         |
 | `bringli-app`             | Bringli marketplace for local producers.                           | [Directory](projects/bringli/bringli-app/)              |
 | `buenohost-app`           | Native Property Workspace and Account for accommodation hosts.     | [Directory](projects/buenohost/buenohost-app/)          |
-| `fairtrace-app`           | Native Agency Workspace for independent tracing agencies.          | [README](projects/fairtrace/fairtrace-app/README.md)     |
+| `fairtrace-app`           | Client Workspace for an individual investigator.                   | [README](projects/fairtrace/fairtrace-app/README.md)     |
 | `find-my-seo-app`         | Directory of SEO professionals and agencies.                       | [Directory](projects/fireux/find-my-seo-app/)           |
 | `fireux-blank`            | Native Nuxt, Nuxt UI and Firebase reference App.                             | [Directory](projects/fireux/fireux-blank/)              |
 | `fireux-platform-app`     | FireUX platform site, developer reference, and Project management. | [README](projects/fireux/fireux-app/README.md)                |

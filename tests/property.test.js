@@ -1,3 +1,4 @@
+// tests/property.test.js
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
@@ -42,7 +43,7 @@ test('BuenoHost Property Workspace', { timeout: 60000 }, async t => {
   assert.equal(session.status, 200)
   const { localId, idToken } = await session.json()
   const member = app.collection('users').doc(localId)
-  const headers = {}
+  const headers = { 'Content-Type': 'application/json' }
   async function api(path, method = 'GET', status = 200, body) {
     const res = await fetch('http://127.0.0.1:28497/api/' + path, { method, headers, body: JSON.stringify(body), redirect: 'error' })
     const allowed = Array.isArray(status) ? status : [status]
@@ -51,16 +52,16 @@ test('BuenoHost Property Workspace', { timeout: 60000 }, async t => {
     return res.json()
   }
   const create = (status = [201, 204]) => api('property', 'POST', status)
-  await api('property', 'GET', 401)
+  await api('property/missing', 'GET', 401)
   await create(401)
   headers.Authorization = 'Bearer ' + idToken
   await app.set({ role: 'global', ecosystem_id: 'buenohost', status: 'inactive' })
   await create(404)
   await app.update({ status: 'active' })
   assert.deepEqual(await api('workspace'), {
-    appId: app.id, uid: localId, participating: false, myWorkspaces: [],
+    appId: app.id, uid: localId, canCreate: true, participating: false, myWorkspaces: [],
   })
-  assert.deepEqual(await api('property'), [])
+  await api('property', 'GET', [404, 405])
   await api('property', 'POST', 400, { name: 'Denied' })
   assert.equal((await member.get()).exists, false)
 
@@ -75,16 +76,20 @@ test('BuenoHost Property Workspace', { timeout: 60000 }, async t => {
   assert.deepEqual((await member.get()).data(), { myWorkspaces })
   assert.deepEqual(results.find(Boolean), { id, ...initial })
   assert.deepEqual((await properties.doc(id).get()).data(), initial)
-  assert.deepEqual(await api('property'), [{ id, ...initial }])
   assert.deepEqual(await api('property/' + id), { id, ...initial })
+  const path = 'property/' + id
+  await api(path, 'PATCH', 400, { owner_id: 'other' })
+  assert.deepEqual(await api(path, 'PATCH', 200, { name: ' Updated ' }), { name: 'Updated' })
+  assert.deepEqual(await api(path), { id, ...initial, name: 'Updated' })
   await api('property/' + legacy.id, 'GET', 404)
   await member.update({ myWorkspaces: [{ type: 'project', id }, { type: 'property', id: legacy.id }] })
-  assert.deepEqual(await api('property'), [])
-  await api('property/' + id, 'GET', 404)
-  await api('property/' + legacy.id, 'GET', 404)
+  const historical = { id: legacy.id, name: 'Historical', description: 'Retained' }
+  await api(path, 'GET', 404)
+  await api(path, 'PATCH', 404, { description: 'Denied' })
+  assert.deepEqual(await api('property/' + legacy.id), historical)
   assert.equal(await create(), undefined)
   await member.update({ myWorkspaces: [{ type: 'property', id: 'bad/id' }] })
-  await api('property', 'GET', 409)
+  await api(path, 'GET', 409)
   await create(409)
   assert.equal((await properties.get()).size, count + 1)
   assert.deepEqual((await legacy.get()).data(), { name: 'Historical', description: 'Retained', owner_id: 'prior' })

@@ -9,14 +9,12 @@ export function readKitchenIdentity(kitchen: DocumentData): KitchenIdentity {
   const source = identity?.logo ?? kitchen.logo_image
   const currency = identity?.currency ?? kitchen.currency
   const visible = identity?.visible ?? kitchen.visible
-  const color = identity?.logoBackgroundColor
   const logo = typeof source === 'string' ? URL.parse(source) : null
   const logoImage = logo?.protocol === 'https:' && logo.host === 'firebasestorage.googleapis.com'
     && !logo.username && !logo.password ? logo.href : undefined
 
   return {
     ...(logoImage && { logo: logoImage }),
-    ...(typeof color === 'string' && { logoBackgroundColor: color }),
     ...(isCurrency(currency) && { currency }),
     visible: visible === true,
   }
