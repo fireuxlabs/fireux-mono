@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-docs/app/layouts/docs.vue -->
 <template>
   <div>
     <LayoutsDefaultHeader />
@@ -19,9 +20,6 @@ const navigation: NavigationMenuItem[] = [
 
 if (router.hasRoute('docs-components')) {
   navigation.push({ label: 'Components', to: '/docs/components', exact: true })
-}
-if (router.hasRoute('docs-components-item')) {
-  navigation.push({ label: 'Item', to: '/docs/components/item' })
 }
 if (router.hasRoute('docs-components-misebox-item')) {
   navigation.push({ label: 'Misebox Item', to: '/docs/components/misebox-item' })

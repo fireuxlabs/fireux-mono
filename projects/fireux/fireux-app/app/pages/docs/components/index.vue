@@ -1,3 +1,4 @@
+<!-- projects/fireux/fireux-app/app/pages/docs/components/index.vue -->
 <template>
   <UPage>
     <UPageHeader
@@ -5,11 +6,6 @@
       description="Inspect FireUX components with example data before composing them into Apps."
     />
     <UPageBody>
-      <UPageCard
-        title="Item"
-        description="Explore Item Pill, Card and Detail presentations."
-        to="/docs/components/item"
-      />
       <UPageCard title="System layouts" to="/docs/components/layouts" />
     </UPageBody>
   </UPage>

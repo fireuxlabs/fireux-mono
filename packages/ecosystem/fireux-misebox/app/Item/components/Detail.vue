@@ -1,6 +1,10 @@
 <!-- packages/ecosystem/fireux-misebox/app/Item/components/Detail.vue -->
 <template>
-  <ItemDetail :item="coreItem">
+  <UPageCard :title="item.name" :description="item.description">
+    <template v-if="item.image" #header>
+      <FirePhoto :src="item.image" />
+    </template>
+    <UBadge v-if="item.category" :label="item.category" color="neutral" variant="subtle" />
     <p v-if="item.culinarySource">{{ item.culinarySource }}</p>
 
     <section>
@@ -35,23 +39,14 @@
     </section>
 
     <slot />
-  </ItemDetail>
+  </UPageCard>
 </template>
 
 <script setup lang="ts">
-import { ItemDetail, UBadge } from '#components'
-import { computed } from 'vue'
+import { FirePhoto, UBadge, UPageCard } from '#components'
 import type { MiseboxItem } from '../../../shared/Item/item'
 
-const props = defineProps<{ item: MiseboxItem }>()
-
-const coreItem = computed(() => ({
-  id: props.item.id ?? '',
-  name: props.item.name,
-  image: props.item.image ?? '',
-  description: props.item.description,
-  category: props.item.category,
-}))
+defineProps<{ item: MiseboxItem }>()
 
 const allergenLabels = {
   contains: 'Contains',

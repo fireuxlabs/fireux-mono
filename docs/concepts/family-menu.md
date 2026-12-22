@@ -26,7 +26,7 @@ documents the operator and customer flows available in the native App.
 | Order | Customer commitment, with its own submission and fulfilment lifecycle |
 
 KitchenItem can exist with no Menu. A Menu can exist with no Service or Orders.
-Customer-facing presentation can reuse Core Item and the shared Misebox Detail.
+Customer-facing presentation can reuse the Misebox Item Detail.
 The owner of the underlying Record retains data acquisition and authority.
 
 ## Agreed ownership and delivery direction

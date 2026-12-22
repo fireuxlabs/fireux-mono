@@ -9,7 +9,7 @@ holds priorities. Component studies illustrate intent. Verify behaviour in the A
 
 | Owner | Responsibility |
 | --- | --- |
-| FireUX Core | App admission with Ecosystem scope, Auth, AppUser, generic Item, and shared runtime and presentation |
+| FireUX Core | App admission with Ecosystem scope, Auth, AppUser and shared runtime and presentation |
 | Domain extensions | Entities, owned Records, trusted operations, and reusable domain components |
 | `fireux-misebox` | Shared hospitality presentation and reusable ecosystem composition |
 | Consuming App | Routes, navigation composition, layouts, deployment, and App-specific composition |

@@ -1,3 +1,4 @@
+<!-- docs/concepts/family-entity-detail.md -->
 # Entity Detail
 
 Updated: 2026-12-15
@@ -12,7 +13,7 @@ below show the current readers and presentation.
 | --- | --- |
 | Kitchen Detail | [Kitchen composable](../../packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchen.ts) and [native layer](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-layer) |
 | Menu Detail | [Menu composable](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useKitchenMenu.ts) and [Menu contract](family-menu.md#native-menu-contract) |
-| Generic Item Detail | [Core Item Detail](../../packages/core/fireux-core/entities/Item/components/Detail.vue) and [shared hospitality presentation](../../packages/ecosystem/fireux-misebox/README.md#misebox-item) |
+| Hospitality Item Detail | [Misebox presentation](../../packages/ecosystem/fireux-misebox/README.md#misebox-item) |
 
 ## Shared spine
 

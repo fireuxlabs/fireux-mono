@@ -1,0 +1,99 @@
+/* packages/extensions/fireux-kitchens/app/assets/styles/workspace.css */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .workspace-page {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-inline-size: 80rem;
+    gap: 1.5rem;
+  }
+
+  .workspace-page .title {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 650;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+  }
+
+  .workspace-page .description {
+    color: var(--ui-text-muted);
+    max-inline-size: 42ch;
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    line-height: 1.6;
+  }
+
+  .workspace-heading, .workspace-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+
+  .workspace-heading {
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .workspace-label {
+    display: block;
+    color: var(--ui-text-toned);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  .workspace-heading .title {
+    margin-top: .4rem;
+    font-size: clamp(2.25rem, 4.5cqi, 4rem);
+    letter-spacing: -.055em;
+    color: var(--ui-text-highlighted);
+  }
+
+  .workspace-form {
+    display: grid;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .workspace-form .field { width: 100%; }
+
+  .detail-overview {
+    display: grid;
+    gap: clamp(1.25rem, 4vw, 3rem);
+    align-items: center;
+  }
+
+  .detail-identity {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+  }
+
+  @media (min-width: 48rem) {
+    .detail-overview {
+      grid-template-columns: min(55%, 36rem) minmax(0, 1fr);
+    }
+  }
+
+  .photo-frame {
+    overflow: hidden;
+  }
+
+  .photo-frame > .photo {
+    block-size: 100%;
+    max-inline-size: none;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+
+  .photo-frame--card > img {
+    display: block;
+    object-position: center 65%;
+    transform: scale(1.5625);
+  }
+}

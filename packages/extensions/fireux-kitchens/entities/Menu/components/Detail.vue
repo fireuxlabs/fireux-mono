@@ -45,7 +45,7 @@
 </template>
 
 <script setup lang="ts">
-import { isItemPrice } from 'fireux-core/item'
+import { isPrice } from '../../Kitchen/shared/price'
 import type { KitchenItemFields } from '../../Kitchen/records/Item/shared/item.model'
 import type { MenuCommand } from '../shared/menu.command'
 import { customerRows, type CustomerMenu } from '../shared/sections'
@@ -85,7 +85,7 @@ const preview = computed<CustomerMenu | undefined>(() => {
   const { currency } = kitchen.value.identity
   const menuItems = menu.value.items.map(row => {
     const price = prices.value[row.id]?.price
-    return { ...row, price: price === null ? undefined : isItemPrice(price) ? price : row.price }
+    return { ...row, price: price === null ? undefined : isPrice(price) ? price : row.price }
   })
   const draft = sectionDraft.value
   const sections = menu.value.sections?.map(section => draft?.action === 'renameSection' && draft.sectionId === section.id

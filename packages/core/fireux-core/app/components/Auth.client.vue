@@ -1,9 +1,9 @@
-<!-- packages/core/fireux-core/app/components/Auth/Detail.client.vue -->
+<!-- packages/core/fireux-core/app/components/Auth.client.vue -->
 <template>
   <UPageCard
     v-if="auth"
     as="section"
-    :description="user?.isAnonymous ? guestDescription : user === null ? 'Sign in to access your account.' : undefined"
+    :description="user?.isAnonymous ? 'Sign in with Google to keep access to your guest work on other devices.' : user === null ? 'Sign in to access your account.' : undefined"
   >
     <template #title><h2>{{ user?.isAnonymous ? 'Guest account' : user ? 'Your account' : user === null ? 'Sign in' : 'Account' }}</h2></template>
 
@@ -25,7 +25,7 @@
         title="That sign-in belongs to another account"
         description="Your guest work is still here. Switching accounts won’t move it, and you may lose access to it permanently."
       />
-      <UAlert v-if="linked" color="success" variant="subtle" role="status" :title="linkedMessage" />
+      <UAlert v-if="linked" color="success" variant="subtle" role="status" title="Your guest account is now linked to Google." />
       <UAlert v-if="error" role="alert" color="error" variant="subtle" :title="error" />
       <p v-if="user === undefined" role="status">Checking sign-in…</p>
     </template>
@@ -37,39 +37,21 @@
         <UButton v-if="!confirmSwitch" label="Switch accounts…" variant="ghost" :disabled="busy" @click="confirmSwitch = true" />
         <UButton v-else label="Leave guest work and switch accounts" color="warning" :loading="busy" @click="changeSession('switch')" />
       </template>
-      <UButton v-else-if="user?.isAnonymous" :label="guestLabel" :loading="busy" @click="changeSession('link')" />
+      <UButton v-else-if="user?.isAnonymous" label="Sign in" :loading="busy" @click="changeSession('link')" />
       <UButton v-else-if="user" label="Sign out" color="neutral" variant="outline" :loading="busy" @click="changeSession('sign-out')" />
-      <UButton v-else :label="signInLabel" :loading="busy" @click="changeSession('sign-in')" />
+      <UButton v-else label="Sign in with Google" :loading="busy" @click="changeSession('sign-in')" />
     </template>
   </UPageCard>
-  <URadioGroup v-model="colorMode.preference" legend="Appearance" orientation="horizontal" :items="modes" />
 </template>
 
 <script setup lang="ts">
-import { linkWithPopup, reload, signInWithPopup, signOut, type AuthProvider } from 'firebase/auth'
+import { GoogleAuthProvider, linkWithPopup, reload, signInWithPopup, signOut } from 'firebase/auth'
 import { triggerRef } from 'vue'
 import { useFirebaseAuth } from 'vuefire'
 
-const props = withDefaults(defineProps<{
-  signInLabel: string
-  provider: AuthProvider
-  guestLabel?: string
-  guestDescription?: string
-  linkedMessage?: string
-}>(), {
-  guestLabel: 'Save my guest work',
-  guestDescription: 'Connect an account to keep access to your work on other devices.',
-  linkedMessage: 'Your guest work is now saved to your account.',
-})
-
+const provider = new GoogleAuthProvider()
 const auth = useRuntimeConfig().public.firebaseClient ? useFirebaseAuth() : null
 const { user } = useAuth()
-const colorMode = useColorMode()
-const modes = [
-  { label: 'Light', value: 'light' },
-  { label: 'Dark', value: 'dark' },
-  { label: 'System', value: 'system' },
-]
 const busy = ref(false)
 const error = ref('')
 
@@ -99,7 +81,7 @@ async function changeSession(action: 'sign-in' | 'link' | 'switch' | 'sign-out')
     if (action === 'link') {
       if (!account?.isAnonymous) return
       try {
-        await linkWithPopup(account, props.provider)
+        await linkWithPopup(account, provider)
       } catch (cause) {
         const code = (cause as { code?: string }).code
         if (auth.currentUser !== account || (code !== 'auth/network-request-failed' && code !== 'auth/provider-already-linked')) {
@@ -107,7 +89,7 @@ async function changeSession(action: 'sign-in' | 'link' | 'switch' | 'sign-out')
         }
         // Firebase may have committed the link before the response was lost.
         await reload(account)
-        if (!account.providerData.some(entry => entry.providerId === props.provider.providerId)) throw cause
+        if (!account.providerData.some(entry => entry.providerId === provider.providerId)) throw cause
       }
 
       if (auth.currentUser !== account || account.isAnonymous) throw new Error('Account changed')
@@ -119,7 +101,7 @@ async function changeSession(action: 'sign-in' | 'link' | 'switch' | 'sign-out')
     } else if (action === 'sign-out') {
       await signOut(auth)
     } else {
-      await signInWithPopup(auth, props.provider)
+      await signInWithPopup(auth, provider)
     }
   } catch (cause) {
     if (account !== auth.currentUser) return

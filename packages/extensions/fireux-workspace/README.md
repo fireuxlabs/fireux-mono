@@ -30,10 +30,9 @@ Entry and presentation never create an AppUser, Entity or reference.
 requires an empty reference list and writes the Entity, reference and any missing
 participation atomically. See [Workspace](../../../docs/concepts/workspace.md).
 
-## Historical runtime
-
-The existing `./runtime/*` exports still point at the historical source.
-This includes the old [shell](src/runtime/workspace/components/Layout.vue),
-[team operations](src/runtime/workspace/server/team) and
-[onboarding authority](src/runtime/workspace/server/entity/onboarding-authority.ts).
-The native layer uses Nuxt discovery at the package root.
+Only historical consumers in Businesses, Suppliers, Marketplace and legacy
+Properties use the [Team members](src/runtime/workspace/server/team/members.ts),
+[roles](src/runtime/workspace/server/team/roles.ts),
+[onboarding authority](src/runtime/workspace/server/entity/onboarding-authority.ts)
+and [creation policy](src/runtime/workspace/utils/policy.ts) exports.
+These modules remain outside native discovery.

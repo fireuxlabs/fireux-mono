@@ -1,5 +1,5 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/input.ts
-import { isItemPrice } from 'fireux-core/item'
+import { isPrice } from '../../Kitchen/shared/price'
 import type { ItemOption, MenuItemFields } from '../shared/menu.model'
 
 function choices(value: unknown, options: boolean) {
@@ -7,7 +7,7 @@ function choices(value: unknown, options: boolean) {
   const ids = new Set<string>()
   const rows: ItemOption[] = []
   for (const row of value) {
-    if (!isFirestoreDocumentId(row?.id) || ids.has(row.id) || !isItemPrice(row.price)) return null
+    if (!isFirestoreDocumentId(row?.id) || ids.has(row.id) || !isPrice(row.price)) return null
     const name = typeof row.name === 'string' && row.name.trim()
     if (!name || name.length > 80) return null
     if (row.description !== undefined && (!options || typeof row.description !== 'string' || row.description.length > 500)) return null
@@ -28,7 +28,7 @@ export function readMenuItemFields(value: unknown): MenuItemFields | null {
     fields.name = name.trim()
   }
   if (price !== undefined) {
-    if (!isItemPrice(price) || options !== undefined) return null
+    if (!isPrice(price) || options !== undefined) return null
     fields.price = price
   }
   if (options !== undefined) {

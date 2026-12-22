@@ -70,7 +70,7 @@
 <script setup lang="ts">
 import type { MenuCommand } from '../shared/menu.command'
 import type { ItemOption, MenuItem, MenuSection } from '../shared/menu.model'
-import { parsePrice } from '../shared/price'
+import { parsePrice } from '../../Kitchen/shared/price'
 
 const props = defineProps<{
   row: MenuItem

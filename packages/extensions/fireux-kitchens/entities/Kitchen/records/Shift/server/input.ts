@@ -1,6 +1,6 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/records/Shift/server/input.ts
 import { createError } from 'h3'
-import { isItemPrice } from 'fireux-core/item'
+import { isPrice } from '../../../shared/price'
 import { shiftBooks, type ShiftEntry } from '../shared/shift.model'
 
 export function readShiftInput(input: unknown): ShiftEntry {
@@ -54,10 +54,7 @@ export function readShiftInput(input: unknown): ShiftEntry {
     throw invalid('Enter a positive amount.')
   if (book === 'bookings' && !Number.isSafeInteger(value))
     throw invalid('Enter a whole number of covers.')
-  if (
-    book === 'finance' &&
-    (!isItemPrice(value) || !Number.isSafeInteger(Math.round(value * 100)))
-  ) {
+  if (book === 'finance' && !isPrice(value)) {
     throw invalid('Use up to two decimal places.')
   }
   if (book === 'safety' && state === 'Resolved' && !row.notes.trim())

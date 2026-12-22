@@ -39,6 +39,11 @@ integration. Extensions own domain behaviour, ecosystems compose capabilities
 and Apps compose experiences. Use native auto-imports where Nuxt discovers
 components and composables, otherwise import explicitly.
 
+Core authentication is a shared implementation. Collection and Detail naming
+is a shared convention that domains can follow independently. Workspace is an
+optional reusable capability. Kitchen owns the domain-specific implementation
+of Item validation.
+
 ## Native source conventions
 
 Colocate [Entities and Records](entities.md#working-vocabulary) with their owners.

@@ -27,10 +27,12 @@
                   trailing-icon="i-lucide-arrow-up-right"
                 />
                 <template #body>
-                  <ItemDetail :item="{ ...item, price: placement.price }" :currency="menuStudyCurrency">
-                    <UAlert color="warning" variant="subtle" title="Allergens" :description="tortillaStudy.allergens" />
-                    <p>{{ tortillaStudy.ingredients }}</p>
-                  </ItemDetail>
+                  <FirePhoto :src="item.image" />
+                  <h3>{{ item.name }}</h3>
+                  <p>{{ item.description }}</p>
+                  <p>{{ formatPrice(placement.price, menuStudyCurrency) }}</p>
+                  <UAlert color="warning" variant="subtle" title="Allergens" :description="tortillaStudy.allergens" />
+                  <p>{{ tortillaStudy.ingredients }}</p>
                 </template>
               </UModal>
             </div>

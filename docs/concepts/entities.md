@@ -120,10 +120,9 @@ assemble safe fields for a particular audience while the original Entity
 retains its identity. A locator can help find a record. Access still comes
 from the canonical owner and its authorized reader.
 
-The generic Core Item and shared Misebox Item presentation are reusable
-contracts. KitchenItem and SupplierItem retain their distinct persistence and
-commands. Money values and IDs are primitives; a financial event that uses a
-money value can have its own owner and lifecycle.
+Misebox offers optional Item presentation. KitchenItem and SupplierItem retain
+their distinct persistence and commands. Money values and IDs are primitives.
+A financial event that uses a money value can have its own owner and lifecycle.
 
 ## Recipe ownership and Kitchen use
 

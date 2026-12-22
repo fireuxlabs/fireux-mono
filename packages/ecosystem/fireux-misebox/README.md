@@ -1,3 +1,4 @@
+<!-- packages/ecosystem/fireux-misebox/README.md -->
 # Misebox ecosystem
 
 This package owns shared Misebox App composition and ecosystem configuration.
@@ -9,9 +10,7 @@ Use the [Template One context](docs/ai/templates-context.md) for storefront work
 
 Import the [hospitality presentation contract](shared/Item/item.ts) from
 `fireux-misebox/item` and the [Detail component](app/Item/components/Detail.vue)
-from `fireux-misebox/item/Detail.vue`. Detail builds on the Core Item components
-provided by the consuming App. The explicit imports work independently of the
-historical ecosystem layer.
+from `fireux-misebox/item/Detail.vue`. These imports work independently of the historical ecosystem layer.
 
 A name is sufficient for the shared presentation. Owning records can supply an
 ID and culinary information as they become available. Allergen status applies
@@ -19,5 +18,5 @@ to a named allergen. Missing information remains unknown, and confirmed absence
 requires an explicit status. Supply a serving or quantity basis with nutrition.
 The consuming App can compose production or procurement through Detail's
 default slot. Record identity, storage and commands belong to their domain
-owners. The [Misebox study](../../../projects/misebox/misebox-app/README.md#item-presentation)
+owners. The [Misebox study](../../../projects/misebox/misebox-app/README.md#development-studies)
 supplies the examples for this contract.

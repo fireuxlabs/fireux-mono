@@ -7,11 +7,6 @@
     />
     <UPageBody>
       <UPageCard
-        title="Item"
-        description="Shared FireUX Item contract, Pill, Card and Detail."
-        to="/docs/components/item"
-      />
-      <UPageCard
         title="Misebox Item"
         description="Compare Kitchen and Supplier uses of the same hospitality presentation."
         to="/docs/components/misebox-item"

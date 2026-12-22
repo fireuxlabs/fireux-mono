@@ -29,8 +29,7 @@ Previewing Workspace never creates an AppUser, Entity or reference.
 The native layer provides [DocsSection](app/components/Docs/Section.vue) for
 headings and content, [DocsExample](app/components/Docs/Example.vue) for live
 examples with optional source, and [DocsCode](app/components/Docs/Code.vue) for
-source snippets. The [FireUX Item study](../../../projects/fireux/fireux-app/app/pages/docs/components/item.vue)
-uses them with native Nuxt UI page structure and API tables.
+source snippets.
 
 The package's historical `./layer` export uses a separate
 [`docs` layout](src/runtime/layouts/docs.vue). Its guides describe the

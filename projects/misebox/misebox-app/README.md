@@ -95,8 +95,6 @@ content. Withdrawal makes subsequent requests unavailable. See the
 
 ## Development studies
 
-The development-only [Item reference](app/pages/docs/components/item.vue)
-demonstrates the Core Item model and presentation with a Margherita fixture.
 The [Misebox Item study](app/pages/docs/components/misebox-item.vue) uses the
 [native ecosystem Detail and presentation contract](../../../packages/ecosystem/fireux-misebox/README.md#misebox-item).
 It compares two Margheritas from Kitchen and Supplier and a name-only

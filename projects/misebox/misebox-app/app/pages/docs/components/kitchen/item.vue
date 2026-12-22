@@ -11,16 +11,19 @@
       </template>
     </UPageHeader>
     <UPageBody>
-      <ItemDetail :item="tortillaStudy.item">
+      <UPageCard :title="item.name" :description="item.description">
+        <template #header>
+          <FirePhoto :src="item.image" />
+        </template>
         <p>No selling price</p>
         <h3>Ingredients</h3>
         <p>{{ tortillaStudy.ingredients }}</p>
         <UAlert color="warning" variant="subtle" title="Allergens" :description="tortillaStudy.allergens" />
-      </ItemDetail>
+      </UPageCard>
 
       <DocsSection title="Example record">
         <p>New Items require a name and category. Existing Items without a category remain editable.</p>
-        <DocsCode :code="JSON.stringify(tortillaStudy.item, null, 2)" />
+        <DocsCode :code="JSON.stringify(item, null, 2)" />
       </DocsSection>
     </UPageBody>
   </UPage>
@@ -32,4 +35,6 @@ definePageMeta({ layout: 'docs' })
 import { tortillaStudy } from '../../../../dev/itemStudy'
 
 useHead({ title: 'KitchenItem · Misebox Components' })
+
+const { item } = tortillaStudy
 </script>

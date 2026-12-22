@@ -16,7 +16,7 @@ use Core's Default layout. Personal account content lives at `/account`.
 The [Workspace page](app/pages/workspace/index.vue) displays the selected Project.
 Without participation or references, Workspace stays empty. FireUX supplies
 Project navigation and its Footer within the shared dashboard.
-[Core AppUser](../../../packages/core/fireux-core/entities/AppUser/shared/app-user.model.ts)
+[Core AppUser](../../../packages/core/fireux-core/README.md#auth-and-appuser)
 identifies the participant. [Workspace](../../../packages/extensions/fireux-workspace/server/read.ts)
 validates the references held on that membership document.
 See the [shared page convention](../../../docs/concepts/workspace.md#app-experiences-and-page-structure).
@@ -29,16 +29,12 @@ See the [shared page convention](../../../docs/concepts/workspace.md#app-experie
 | `/workspace/ecosystems` | Project navigation destination, currently empty |
 | `/account` | Sign-in |
 | `/docs/components` | Components entrance |
-| `/docs/components/item` | Universal Item contract and example data |
 | `/projects` | Owned Projects and explicit creation |
 | `/projects/[id]` | Project detail with an owner-checked read |
 
 ## Components
 
-The development-only Library uses the shared native Docs layout. FireUX owns
-its [Item study](app/pages/docs/components/item.vue), which demonstrates
-Pill, Card and Detail with generic Item data and shows how to extend Detail
-through its default slot.
+The development-only Library uses the shared native Docs layout.
 
 ## Local development
 

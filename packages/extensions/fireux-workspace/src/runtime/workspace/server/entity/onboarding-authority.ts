@@ -1,3 +1,4 @@
+// packages/extensions/fireux-workspace/src/runtime/workspace/server/entity/onboarding-authority.ts
 import { createError } from 'h3'
 import type { H3Event } from 'h3'
 import { useFireUXConfig } from 'fireux-core/runtime/app/composables/config/FireUXConfig'
@@ -6,12 +7,6 @@ import { resolveWorkspaceCanCreate } from '../../utils/policy'
 import { resolveFireuxEntityManagementForApp } from 'fireux-core/runtime/app/utils/entity-management'
 
 export type WorkspaceEntityMemberRole = 'admin' | 'user' | 'dev'
-
-export type WorkspaceEntitySupportAuthority = {
-  operatorIds: string[]
-  teamIds: string[]
-  joinRequests: string[]
-}
 
 export function resolveWorkspaceEntityOnboardingPolicy(
   event: H3Event,
@@ -63,63 +58,4 @@ export function requireWorkspaceEntityMemberRole(input: {
     )
   }
   return role
-}
-
-export function readBoundedWorkspaceEntityIds(
-  value: unknown,
-  max: number,
-  label: string
-) {
-  if (
-    !Array.isArray(value) ||
-    value.length > max ||
-    value.some((id) => typeof id !== 'string')
-  ) {
-    fail(409, `${label} has an invalid stored shape.`)
-  }
-  const ids = value.map((id) => id.trim())
-  if (
-    ids.some((id, index) => !id || id !== value[index]) ||
-    new Set(ids).size !== ids.length
-  ) {
-    fail(409, `${label} has invalid stored ids.`)
-  }
-  return ids
-}
-
-export function readWorkspaceEntitySupportAuthority(
-  value: Record<string, unknown> | null,
-  entityLabel: string
-): WorkspaceEntitySupportAuthority | null {
-  if (!value) return null
-  return {
-    operatorIds: readBoundedWorkspaceEntityIds(
-      value.operator_ids,
-      50,
-      `${entityLabel} operators`
-    ),
-    teamIds: readBoundedWorkspaceEntityIds(
-      value.team_ids,
-      100,
-      `${entityLabel} team`
-    ),
-    joinRequests: readBoundedWorkspaceEntityIds(
-      value.join_requests,
-      100,
-      `${entityLabel} join requests`
-    ),
-  }
-}
-
-export function assertWorkspaceEntitySupportCapacity(
-  support: WorkspaceEntitySupportAuthority,
-  uid: string,
-  entityLabel: string
-) {
-  if (!support.operatorIds.includes(uid) && support.operatorIds.length >= 50) {
-    fail(409, `The ${entityLabel} operator list is full.`)
-  }
-  if (!support.teamIds.includes(uid) && support.teamIds.length >= 100) {
-    fail(409, `The ${entityLabel} team list is full.`)
-  }
 }

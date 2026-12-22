@@ -49,8 +49,7 @@
 </template>
 
 <script setup lang="ts">
-import { isItemPrice } from 'fireux-core/item'
-import { parsePrice } from '../shared/price'
+import { isPrice, parsePrice } from '../../Kitchen/shared/price'
 import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
 import type { MenuCommand } from '../shared/menu.command'
 import type { MenuItem } from '../shared/menu.model'
@@ -76,7 +75,7 @@ const optionLabel = computed(() => {
   const count = props.row.options?.length ?? 0
   return count === 1 ? '1 option' : count + ' options'
 })
-const invalid = computed(() => draft.value && draft.value.price !== null && (!props.currency || !isItemPrice(draft.value.price)))
+const invalid = computed(() => draft.value && draft.value.price !== null && (!props.currency || !isPrice(draft.value.price)))
 
 function open(create: boolean) {
   organising.value = false
@@ -85,7 +84,7 @@ function open(create: boolean) {
 
 function edit(text: string) {
   const price = parsePrice(text)
-  const unchanged = price === null ? props.row.price === undefined : isItemPrice(price) && price === props.row.price
+  const unchanged = price === null ? props.row.price === undefined : isPrice(price) && price === props.row.price
   equivalentText.value = unchanged ? text : undefined
   draft.value = unchanged ? undefined : { text, price }
 }

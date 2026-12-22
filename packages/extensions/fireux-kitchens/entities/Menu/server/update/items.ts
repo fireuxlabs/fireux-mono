@@ -1,8 +1,8 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/update/items.ts
 import { randomUUID } from 'node:crypto'
 import type { DocumentReference, DocumentSnapshot, Transaction } from 'firebase-admin/firestore'
-import { isItemPrice } from 'fireux-core/item'
 import { createError } from 'h3'
+import { isPrice } from '../../../Kitchen/shared/price'
 import type { MenuItem, MenuSection } from '../../shared/menu.model'
 import { readMenuItemFields } from '../input'
 import { moveMenuItem, placeMenuItem } from './sections'
@@ -45,7 +45,7 @@ export async function menuItemChanges(
 
   if (action === 'price') {
     if (row.options) throw createError({ statusCode: 409, statusMessage: 'Edit the option prices for this MenuItem.' })
-    if (price !== null && !isItemPrice(price)) {
+    if (price !== null && !isPrice(price)) {
       throw createError({ statusCode: 400, statusMessage: 'Enter a non-negative price with up to two decimals.' })
     }
     if (price !== null && !currency) throw createError({ statusCode: 409, statusMessage: 'Set the Kitchen currency first.' })

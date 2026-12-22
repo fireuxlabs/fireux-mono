@@ -77,8 +77,8 @@ Existing models can still use fields such as `owner_id` and `created_at`.
 Follow the deployed contract until its migration. Preserve audit authorship
 and domain lifecycle distinctions when migrating stored fields.
 
-[AppUser](../../packages/core/fireux-core/entities/AppUser/shared/app-user.model.ts)
-defines the shared participation identity derived from the document path.
+[AppUser participation](../../packages/core/fireux-core/entities/AppUser/server/read.ts)
+is identified by the App ID and UID in the document path.
 
 [Agency](../../packages/extensions/fireux-agencies/entities/Agency/server/agency.model.ts),
 [Project](../../packages/extensions/fireux-projects/entities/Project/server/project.model.ts),
@@ -139,10 +139,6 @@ signatures are at different stages of [alignment](../roadmaps/fireux-priorities.
   register Entity components and composables through their native layer configs.
   Pages and API entry points live in `app/pages/` and `server/api/`. Their Entity
   directories own presentation, acquisition, shared contracts, and server operations.
-
-- [Core Item](../../packages/core/fireux-core/entities/Item/components/) keeps
-  Pill, Card and Detail together. The [shared Item contract](../../packages/core/fireux-core/entities/Item/shared/item.ts)
-  is available as `fireux-core/item`.
 - [KitchenItem](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/)
   is the reference for [server operations](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/server/)
   and [validation shared by Create and Update](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/server/input.ts).

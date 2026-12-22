@@ -1,8 +1,20 @@
 /* packages/core/fireux-core/app/assets/styles/main.css */
 @layer theme, base, components, utilities;
 
-@import './atoms/typography.css' layer(components);
-@import './atoms/photography.css' layer(components);
-@import './molecules/pill.css' layer(components);
-@import './organisms/detail.css' layer(components);
-@import './organisms/workspace.css' layer(components);
+@layer components {
+  .photo {
+    width: 100%;
+    max-width: 36rem;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center;
+    border-radius: calc(var(--ui-radius) * 2);
+  }
+
+  .photo-placeholder {
+    display: grid;
+    place-items: center;
+    background: var(--ui-bg-muted);
+    color: var(--ui-text-muted);
+  }
+}

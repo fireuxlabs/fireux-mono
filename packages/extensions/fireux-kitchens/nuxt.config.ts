@@ -1,5 +1,7 @@
+// packages/extensions/fireux-kitchens/nuxt.config.ts
 export default defineNuxtConfig({
   srcDir: 'app',
+  css: [import.meta.dirname + '/app/assets/styles/workspace.css'],
   components: [
     { path: '../entities/Kitchen/components', prefix: 'Kitchen' },
     { path: '../entities/Kitchen/records/Item/components', prefix: 'KitchenItem' },

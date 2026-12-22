@@ -20,6 +20,8 @@ boundaries for the native Workspace.
 The [Kitchen MVP contract](entities/Kitchen/shared/kitchen.model.ts) requires a
 name and description. Missing identity configuration reads as private (`visible: false`).
 Currency can be absent until pricing Menu Items or recording expenses.
+Kitchens owns price validation for Menu and Shift. Menu prices accept
+nonnegative amounts with up to two decimal places.
 Firestore supplies the ID through the document path. Workspace
 creation writes only `My Kitchen` and an empty description alongside the typed
 Misebox AppUser reference in one transaction. Workspace access comes from
@@ -42,6 +44,7 @@ Creation and updates recheck the Kitchen reference in their transactions. The
 published Menus and resolves Items within that Kitchen.
 
 The native layer follows the [entity-first placement convention](../../../docs/concepts/runtime-filesystem.md).
+Kitchen-specific [Workspace styles](app/assets/styles/workspace.css) live in this layer.
 Kitchen and Menu have separate source roots within each runtime that owns code.
 
 Future branches use `orders`, `ingredients`, `recipes`, `prep`,
