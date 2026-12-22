@@ -1,3 +1,4 @@
+// projects/buenohost/ausfinn-apartments/nuxt.config.ts
 import { defineFireuxApp } from 'fireux-app/config'
 
 export default defineFireuxApp({
@@ -19,7 +20,6 @@ export default defineFireuxApp({
   ],
   subscriptionCapacity: {
     property: { free: 1, pro: 1, business: null },
-    'property.team': { free: 3, pro: 7, business: null },
   },
   workspaceConfig: {
     property: {

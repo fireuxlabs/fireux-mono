@@ -1,3 +1,4 @@
+<!-- docs/concepts/marketplace.md -->
 # Marketplace
 
 Updated: 2026-08-20
@@ -36,6 +37,8 @@ current App-nested prototype is migration input, not a compatibility contract.
   stored account roles.
 - Current App Admin is an explicit override only for Stores managed by that
   App. Offers do not own another seller-membership system.
+- Store moderation remains available. Retiring the admin command for adding
+  and removing Store members leaves existing Store associations intact.
 - Directory browsers consume bounded canonical Store, Supplier, and Item
   records. All
   authoring, moderation and Order reads/writes use trusted fixed-runtime

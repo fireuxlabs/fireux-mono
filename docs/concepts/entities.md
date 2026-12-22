@@ -48,8 +48,8 @@ behaviour. Its operations remain independent of the management interface.
 
 The [Property layer](../../packages/extensions/fireux-properties/nuxt.config.ts)
 and [Portfolio layer](../../packages/extensions/fireux-portfolios/nuxt.config.ts)
-register independent domains. The [historical Portfolio](../../packages/extensions/fireux-properties/legacy/entities/Portfolio/)
-remains outside native discovery.
+register independent domains. Historical access records grant neither
+Property nor Portfolio access in the native Apps.
 
 ## Classification map
 

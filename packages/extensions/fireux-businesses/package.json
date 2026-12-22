@@ -1,7 +1,7 @@
 {
   "name": "fireux-businesses",
   "version": "2.0.0",
-  "description": "Reusable Business identity, Workspace, locations and Team tools",
+  "description": "Business identity, directory, locations and profile management",
   "private": true,
   "main": "./src/module.ts",
   "types": "./src/module.ts",
@@ -40,7 +40,6 @@
   },
   "dependencies": {
     "fireux-core": "workspace:*",
-    "fireux-workspace": "workspace:*",
     "fireux-places": "workspace:*"
   },
   "peerDependencies": {

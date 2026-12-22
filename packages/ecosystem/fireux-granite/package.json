@@ -61,7 +61,6 @@
   "dependencies": {
     "fireux-ai": "workspace:*",
     "fireux-core": "workspace:*",
-    "fireux-properties": "workspace:*",
     "fireux-compliance": "workspace:*",
     "fireux-documents": "workspace:*",
     "fireux-tasks": "workspace:*"

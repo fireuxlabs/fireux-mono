@@ -7,11 +7,7 @@
   "exports": {
     ".": "./nuxt.config.ts",
     "./server/create": "./server/create.ts",
-    "./server/read": "./server/read.ts",
-    "./runtime/workspace/server/entity/onboarding-authority": "./src/runtime/workspace/server/entity/onboarding-authority.ts",
-    "./runtime/workspace/server/team/members": "./src/runtime/workspace/server/team/members.ts",
-    "./runtime/workspace/server/team/roles": "./src/runtime/workspace/server/team/roles.ts",
-    "./runtime/workspace/utils/policy": "./src/runtime/workspace/utils/policy.ts"
+    "./server/read": "./server/read.ts"
   },
   "dependencies": {
     "fireux-core": "workspace:*"

@@ -29,10 +29,3 @@ Entry and presentation never create an AppUser, Entity or reference.
 [Transactional creation](server/create.ts) remains separate. Initial creation
 requires an empty reference list and writes the Entity, reference and any missing
 participation atomically. See [Workspace](../../../docs/concepts/workspace.md).
-
-Only historical consumers in Businesses, Suppliers, Marketplace and legacy
-Properties use the [Team members](src/runtime/workspace/server/team/members.ts),
-[roles](src/runtime/workspace/server/team/roles.ts),
-[onboarding authority](src/runtime/workspace/server/entity/onboarding-authority.ts)
-and [creation policy](src/runtime/workspace/utils/policy.ts) exports.
-These modules remain outside native discovery.

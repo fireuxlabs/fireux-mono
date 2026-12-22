@@ -1,3 +1,4 @@
+// packages/extensions/fireux-suppliers/entities/Supplier/shared/capability-agents.ts
 import {
   advisoryAgentCapabilities,
   defineFireuxOperationAgent,
@@ -8,12 +9,11 @@ import {
 import { supplierCapabilities } from './capabilities'
 
 type SupplierCapabilitySlug = (typeof supplierCapabilities)[number]['slug']
-type SupplierAgentCapabilitySlug = SupplierCapabilitySlug | 'identity' | 'team'
+type SupplierAgentCapabilitySlug = SupplierCapabilitySlug | 'identity'
 
 const supplierAgentCapabilitySlugs = [
   'identity',
   ...supplierCapabilities.map((operation) => operation.slug),
-  'team',
 ] as const satisfies readonly SupplierAgentCapabilitySlug[]
 
 const context = (
@@ -44,10 +44,6 @@ const definitions = {
   items: {
     name: 'SupplierItemsAI',
     contextProviders: [context('supplier.items', 'Supplier')],
-  },
-  team: {
-    name: 'SupplierTeamAI',
-    contextProviders: [context('supplier.team', 'Supplier')],
   },
 } as const satisfies Record<
   SupplierAgentCapabilitySlug,

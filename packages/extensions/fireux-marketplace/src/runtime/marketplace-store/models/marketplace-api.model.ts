@@ -1,3 +1,4 @@
+// packages/extensions/fireux-marketplace/src/runtime/marketplace-store/models/marketplace-api.model.ts
 import type { FinancialMoney } from 'fireux-finance/runtime/models/money.model'
 import type {
   MarketplaceFulfilmentMethod,
@@ -101,13 +102,6 @@ export type MarketplaceOrdersResponse = {
 
 export type MarketplaceStoreModerationIntent = {
   action: 'approve' | 'return' | 'pause' | 'resume'
-}
-
-export type MarketplaceStoreMemberIntent = {
-  uid: string
-  name: string
-  role_ids: string[]
-  action: 'add' | 'remove'
 }
 
 export type MarketplaceOfferTransitionIntent = {

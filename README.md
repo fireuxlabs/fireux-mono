@@ -1,3 +1,4 @@
+<!-- README.md -->
 # FireUX Mono
 
 FireUX is a pre-release, web-first framework built on Nuxt, Nuxt UI, Vue and
@@ -41,7 +42,7 @@ Extensions add reusable domains, integrations, and App capabilities.
 | `fireux-app`           | Standard App assembly and shared public surfaces.            | [README](packages/extensions/fireux-app/README.md)           |
 | `fireux-blogs`         | Blog authoring and publishing.                               | [README](packages/extensions/fireux-blogs/README.md)         |
 | `fireux-bookings`      | Server-side booking and calendar integrations.               | [README](packages/extensions/fireux-bookings/README.md)      |
-| `fireux-businesses`    | Business identity, locations, Workspace, and Team.           | [README](packages/extensions/fireux-businesses/README.md)    |
+| `fireux-businesses`    | Business identity, locations and Workspace access.          | [README](packages/extensions/fireux-businesses/README.md)    |
 | `fireux-compliance`    | Portfolio compliance records and expiry tracking.            | [README](packages/extensions/fireux-compliance/README.md)    |
 | `fireux-docs`          | Public FireUX developer reference.                           | [README](packages/extensions/fireux-docs/README.md)          |
 | `fireux-documents`     | Portfolio document storage and record links.                 | [README](packages/extensions/fireux-documents/README.md)     |

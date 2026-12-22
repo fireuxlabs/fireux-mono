@@ -28,7 +28,6 @@ export default defineNuxtConfig({
         workspaceConfig: { business: { canCreate: true } },
         subscriptionCapacity: {
           business: { free: 1, pro: 1, business: null },
-          'business.team': { free: 1, pro: 5, business: 50 },
         },
       },
     },

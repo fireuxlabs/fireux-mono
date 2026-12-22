@@ -1,3 +1,4 @@
+// packages/extensions/fireux-suppliers/entities/Supplier/server/mutation-targets.ts
 import {
   ALL_FIRESTORE_MUTATION_VERBS,
   assertFirestoreMutationSegment,
@@ -25,16 +26,5 @@ export const serverSupplierItemsTarget = (supplierId: string) => {
     verbs,
     database: { kind: 'runtime' },
     collectionPath: `suppliers/${supplier}/items`,
-  })
-}
-
-export const serverSupplierTeamMembersTarget = (supplierId: string) => {
-  const supplier = segment(supplierId, 'supplierId')
-  return defineFirestoreMutationTarget({
-    key: 'suppliers.team',
-    lane: 'server',
-    verbs,
-    database: { kind: 'runtime' },
-    collectionPath: `suppliers/${supplier}/team`,
   })
 }

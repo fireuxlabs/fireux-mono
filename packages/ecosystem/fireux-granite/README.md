@@ -23,9 +23,10 @@ owns its model, acquisition and trusted operations. The Workspace entrance at
 `/` and `/workspace` displays the selected Portfolio or an empty Workspace.
 Access requires the exact `portfolio` reference on the admitted Granite AppUser.
 
-The historical module and [Portfolio layer](src/config/app/portfolio-layer.ts)
-depend on retired Properties exports. Their Compliance, Documents and Tasks
-composition is outside the native App.
+The deferred [Portfolio layer](src/config/app/portfolio-layer.ts) retains
+Compliance, Documents and Tasks outside the native App. Their historical
+Portfolio scope and authority contracts have retired. Review access before
+enabling those operations.
 The App retains commercial content and [industry research](../../../projects/granite/granite-app/legacy/search-demand.ts)
 under `legacy/` outside Nuxt discovery. Reassess those materials with the
 Portfolio owner before reusing them. See [Workspace](../../../docs/concepts/workspace.md)

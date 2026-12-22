@@ -1,7 +1,7 @@
 {
   "name": "fireux-suppliers",
   "version": "0.1.0",
-  "description": "Canonical Supplier identity, onboarding, public directory, Workspace operations, and bounded consumer projections",
+  "description": "Supplier identity, public directory and procurement capabilities",
   "private": true,
   "main": "./src/module.ts",
   "types": "./src/module.ts",
@@ -42,7 +42,6 @@
     "fireux-ai": "workspace:*",
     "fireux-businesses": "workspace:*",
     "fireux-core": "workspace:*",
-    "fireux-workspace": "workspace:*",
     "fireux-places": "workspace:*",
     "fireux-products": "workspace:*"
   },

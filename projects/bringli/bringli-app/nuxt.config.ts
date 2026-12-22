@@ -1,3 +1,4 @@
+// projects/bringli/bringli-app/nuxt.config.ts
 import { defineFireuxEcosystem } from 'fireux-ecosystem/config'
 
 export default defineFireuxEcosystem({
@@ -20,7 +21,6 @@ export default defineFireuxEcosystem({
   ],
   subscriptionCapacity: {
     supplier: { free: 1, pro: 1, business: null },
-    'supplier.team': { free: 3, pro: 7, business: null },
   },
   domains: ['suppliers'],
   modules: ['fireux-places', 'fireux-businesses'],

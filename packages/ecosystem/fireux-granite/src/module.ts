@@ -1,11 +1,10 @@
+// packages/ecosystem/fireux-granite/src/module.ts
 import { createResolver, defineNuxtModule } from '@nuxt/kit'
 import type { Nuxt, NuxtModule } from '@nuxt/schema'
 import { configureFireuxEcosystemModule } from 'fireux-core/config/module/ecosystem-wiring'
 import { ecosystemConfig } from './config/firebase/ecosystem.config'
-import { configureComponents } from './config/module/components-config'
 
 const WORKSPACE_MODULES = [
-  'fireux-properties',
   'fireux-compliance',
   'fireux-documents',
   'fireux-tasks',
@@ -37,7 +36,6 @@ const module: NuxtModule<Record<string, never>> = defineNuxtModule({
 
     configureFireuxEcosystemModule(resolver, nuxt, {
       ecosystem: ecosystemConfig,
-      ...(workspaces.includes('portfolio') ? { configureComponents } : {}),
     })
   },
 })

@@ -1,9 +1,8 @@
+// packages/ecosystem/fireux-buenohost/src/config/app/property-layer.ts
 import type { NuxtConfig } from '@nuxt/schema'
 
-/** Historical composition for the declared property Workspace. */
 export default {
   extends: [
-    'fireux-properties/legacy-layer',
     'fireux-reservations/layer',
     '../../runtime/nuxt.config.ts',
   ],

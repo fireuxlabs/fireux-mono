@@ -169,9 +169,6 @@ importers:
       fireux-core:
         specifier: workspace:*
         version: link:../../core/fireux-core
-      fireux-properties:
-        specifier: workspace:*
-        version: link:../../extensions/fireux-properties
       fireux-reservations:
         specifier: workspace:*
         version: link:../../extensions/fireux-reservations
@@ -218,9 +215,6 @@ importers:
       fireux-documents:
         specifier: workspace:*
         version: link:../../extensions/fireux-documents
-      fireux-properties:
-        specifier: workspace:*
-        version: link:../../extensions/fireux-properties
       fireux-tasks:
         specifier: workspace:*
         version: link:../../extensions/fireux-tasks
@@ -401,9 +395,6 @@ importers:
       fireux-places:
         specifier: workspace:*
         version: link:../fireux-places
-      fireux-workspace:
-        specifier: workspace:*
-        version: link:../fireux-workspace
     devDependencies:
       '@nuxt/module-builder':
         specifier: ^1.0.2
@@ -579,9 +570,6 @@ importers:
       fireux-suppliers:
         specifier: workspace:*
         version: link:../fireux-suppliers
-      fireux-workspace:
-        specifier: workspace:*
-        version: link:../fireux-workspace
     devDependencies:
       '@nuxt/module-builder':
         specifier: ^1.0.2
@@ -711,9 +699,6 @@ importers:
       fireux-products:
         specifier: workspace:*
         version: link:../fireux-products
-      fireux-workspace:
-        specifier: workspace:*
-        version: link:../fireux-workspace
     devDependencies:
       '@nuxt/module-builder':
         specifier: ^1.0.2
@@ -822,9 +807,6 @@ importers:
       fireux-core:
         specifier: workspace:*
         version: link:../../../packages/core/fireux-core
-      fireux-properties:
-        specifier: workspace:*
-        version: link:../../../packages/extensions/fireux-properties
       fireux-reservations:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-reservations
@@ -874,9 +856,6 @@ importers:
       fireux-core:
         specifier: workspace:*
         version: link:../../../packages/core/fireux-core
-      fireux-properties:
-        specifier: workspace:*
-        version: link:../../../packages/extensions/fireux-properties
       fireux-reservations:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-reservations

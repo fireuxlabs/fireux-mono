@@ -1,20 +1,13 @@
-import { useFireUXConfig } from 'fireux-core/runtime/app/composables/config/FireUXConfig'
-import { readAppUserSubscription } from 'fireux-core/runtime/app/utils/membership/validation'
-import { hasAppSubscriptionCapacity } from 'fireux-core/runtime/app/utils/app-subscription-capacity'
+// packages/extensions/fireux-marketplace/src/runtime/marketplace-store/server/moderation/commands.ts
 import { FieldValue } from 'firebase-admin/firestore'
 import { createError, type H3Event } from 'h3'
 import { serverAuditStamp } from 'fireux-core/runtime/server/utils/records/stamps'
 import { runGuardedServerTransaction } from 'fireux-core/runtime/server/utils/firestore-mutations/server-transaction'
-import {
-  serverMarketplaceStoresTarget,
-  serverMarketplaceStoreTeamMembersTarget,
-} from '../mutation-targets'
-import { serverAppUsersTarget } from 'fireux-core/runtime/app/server/membership/mutation-targets'
+import { serverMarketplaceStoresTarget } from '../mutation-targets'
 import type { MarketplaceStore } from '../../models/marketplace.model.ts'
 import type {
   MarketplaceAdminStoresResponse,
   MarketplaceMutationResponse,
-  MarketplaceStoreMemberIntent,
   MarketplaceStoreModerationIntent,
 } from '../../models/marketplace-api.model.ts'
 import { marketplaceDocumentId } from '../core/validation'
@@ -28,12 +21,10 @@ import {
   requireMarketplaceAdmin,
   sortRecent,
   storeRef,
-  storeAppId,
   storesRef,
   text,
 } from '../core/authority'
 import { assertOfferMethods } from '../offers/commands'
-import { resolveTeamMemberInput } from 'fireux-workspace/runtime/workspace/server/team/members'
 
 export async function listAdminMarketplaceStores(
   event: H3Event
@@ -112,105 +103,6 @@ export async function moderateMarketplaceStore(
       ...(transition.to === 'published'
         ? { published_at: FieldValue.serverTimestamp() }
         : {}),
-      updated: serverAuditStamp({ by: current.uid }),
-    })
-  })
-  return { ok: true, item: canonicalStore(await ref.get()) }
-}
-
-export async function mutateMarketplaceStoreMember(
-  event: H3Event,
-  rawStoreId: unknown,
-  input: MarketplaceStoreMemberIntent
-): Promise<MarketplaceMutationResponse<MarketplaceStore>> {
-  const current = await requireMarketplaceAdmin(event)
-  const storeId = badRequest(() =>
-    marketplaceDocumentId(rawStoreId, 'Store id')
-  )
-  const uid = badRequest(() => marketplaceDocumentId(input?.uid, 'User id'))
-  const name = text(input?.name)
-  const roleIds = input?.role_ids
-  const action = input?.action
-  if (
-    !Array.isArray(roleIds) ||
-    roleIds.some((roleId) => typeof roleId !== 'string' || !roleId.trim()) ||
-    !['add', 'remove'].includes(action)
-  ) {
-    throw createError({
-      statusCode: 400,
-      statusMessage: 'Store member action is invalid.',
-    })
-  }
-  const config = useFireUXConfig(event)
-  const memberInput =
-    action === 'add'
-      ? await resolveTeamMemberInput({ name: name || uid, userId: uid })
-      : null
-  const ref = storeRef(current.db, current.appId, storeId)
-  const stores = serverMarketplaceStoresTarget
-  const team = serverMarketplaceStoreTeamMembersTarget(storeId)
-  const memberships = serverAppUsersTarget(current.appId)
-  await runGuardedServerTransaction({ kind: 'runtime' }, async (mutations) => {
-    const [
-      storeSnapshot,
-      membershipSnapshot,
-      memberSnapshot,
-      actorMembership,
-      teamMembers,
-    ] = await Promise.all([
-      mutations.read(stores, storeId),
-      mutations.read(memberships, uid),
-      mutations.read<Record<string, unknown>>(team, uid),
-      mutations.read(memberships, current.uid),
-      mutations.readAll<Record<string, unknown>>(team, 1000),
-    ])
-    const store = canonicalGuardedStore(storeId, storeSnapshot)
-    if (storeAppId(store) !== current.appId) {
-      throw createError({ statusCode: 404, statusMessage: 'Store not found.' })
-    }
-    if (
-      !['admin', 'user', 'dev'].includes(text(membershipSnapshot.data?.role))
-    ) {
-      throw createError({
-        statusCode: 400,
-        statusMessage: 'Store member must already belong to the current App.',
-      })
-    }
-    if (action === 'add' && !memberSnapshot.exists) {
-      const subscription = readAppUserSubscription(
-        actorMembership.data?.subscription
-      )
-      if (
-        !subscription ||
-        !hasAppSubscriptionCapacity(
-          config.subscriptionCapacity,
-          'marketplace-store.team',
-          subscription,
-          teamMembers.length
-        )
-      ) {
-        throw createError({
-          statusCode: 409,
-          statusMessage: 'Your subscription has reached its Team member limit.',
-        })
-      }
-    }
-    if (action === 'remove') {
-      if (memberSnapshot.exists) mutations.delete(team, uid)
-    } else if (memberSnapshot.exists) {
-      mutations.update(team, uid, {
-        name: memberInput!.name,
-        user_id: uid,
-        role_ids: [...new Set(roleIds.map(text))],
-      })
-    } else {
-      mutations.create(team, uid, {
-        name: memberInput!.name,
-        user_id: uid,
-        role_ids: [...new Set(roleIds.map(text))],
-      })
-    }
-    mutations.update(stores, storeId, {
       updated: serverAuditStamp({ by: current.uid }),
     })
   })

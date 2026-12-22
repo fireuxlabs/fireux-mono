@@ -1,3 +1,4 @@
+// projects/misebox/interlaken-essen/app/content/sproochli-copy-marketplace.ts
 import { defineInterlakenCopyEntries } from './sproochli-copy-entry.ts'
 
 export const interlakenMarketplaceCopyEntries =
@@ -256,21 +257,6 @@ export const interlakenMarketplaceCopyEntries =
       en: 'This is an administration preview. Customers cannot see or order from this store yet.',
       de: 'Dies ist eine Verwaltungsvorschau. Kunden können diesen Shop noch nicht sehen oder dort bestellen.',
       gsw: 'Das isch e Vorschau für d Verwaltig. Chunde gseh dä Lade no nid und chöi no nüt bstelle.',
-    },
-    market_admin_assign_user: {
-      en: 'Assign an existing App user',
-      de: 'Bestehenden App-Benutzer zuweisen',
-      gsw: 'Bestehende App-User zuewise',
-    },
-    market_admin_owner: {
-      en: 'Owner',
-      de: 'Inhaberin oder Inhaber',
-      gsw: 'Bsitzerin oder Bsitzer',
-    },
-    market_admin_editor: {
-      en: 'Editor',
-      de: 'Bearbeitung',
-      gsw: 'Bearbeitig',
     },
     market_admin_approve: {
       en: 'Approve store',

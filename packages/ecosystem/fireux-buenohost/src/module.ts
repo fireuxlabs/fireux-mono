@@ -1,9 +1,10 @@
+// packages/ecosystem/fireux-buenohost/src/module.ts
 import { createResolver, defineNuxtModule } from '@nuxt/kit'
 import type { Nuxt, NuxtModule } from '@nuxt/schema'
 import { configureFireuxEcosystemModule } from 'fireux-core/config/module/ecosystem-wiring'
 import { ecosystemConfig } from './config/firebase/ecosystem.config'
 
-const WORKSPACE_MODULES = ['fireux-properties', 'fireux-reservations'] as const
+const WORKSPACE_MODULES = ['fireux-reservations'] as const
 
 const module: NuxtModule<Record<string, never>> = defineNuxtModule({
   meta: {

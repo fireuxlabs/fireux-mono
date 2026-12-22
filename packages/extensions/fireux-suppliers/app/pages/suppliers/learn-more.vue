@@ -1,8 +1,9 @@
+<!-- packages/extensions/fireux-suppliers/app/pages/suppliers/learn-more.vue -->
 <template>
   <UPage>
     <UPageHeader
       title="Misebox for suppliers"
-      description="Keep one Supplier identity and work from the catalogue, item, ingredient and team records it owns."
+      description="Keep one Supplier identity and work from the catalogue, item and ingredient records it owns."
     />
 
     <UPageBody class="pagebody">
@@ -20,16 +21,11 @@
         <ul class="fx-list-stack">
           <li>Maintain one public Supplier identity.</li>
           <li>Work with Supplier items, catalogues and linked ingredients.</li>
-          <li>Control Supplier Workspace access for your team.</li>
           <li>
             Keep marketplace publication separate from Supplier ownership.
           </li>
         </ul>
       </div>
-
-      <UButton to="/suppliers/create" icon="i-lucide-arrow-right">
-        Create your Supplier Workspace
-      </UButton>
     </UPageBody>
   </UPage>
 </template>

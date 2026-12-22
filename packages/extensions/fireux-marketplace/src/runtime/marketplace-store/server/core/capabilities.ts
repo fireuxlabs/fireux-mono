@@ -1,3 +1,4 @@
+// packages/extensions/fireux-marketplace/src/runtime/marketplace-store/server/core/capabilities.ts
 export {
   getManagedMarketplaceStore,
   readMarketplaceStoreDetail,
@@ -22,5 +23,4 @@ export {
 export {
   listAdminMarketplaceStores,
   moderateMarketplaceStore,
-  mutateMarketplaceStoreMember,
 } from '../moderation/commands'

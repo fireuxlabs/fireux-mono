@@ -25,9 +25,10 @@ entrance at `/` and `/workspace` displays the selected Property or an empty Work
 For a read-only participation check use authenticated `GET /api/workspace`.
 Check the active `apps/buenohost-app` admission and
 the operator's `users/{uid}` membership in the named `buenohost` database.
-The deferred tenant [Property layer](../../src/config/app/property-layer.ts)
-references the retired `fireux-properties/legacy-layer` export. Review tenant
-scope and authority before migrating those Apps to the native layer.
+The deferred [tenant layer](../../src/config/app/property-layer.ts) retains
+Reservations and ecosystem presentation. Its historical Property integration
+has retired. Review tenant scope and reservation authority before enabling
+these operations. The global App's Property access does not extend to tenants.
 
 ## Ownership boundaries
 

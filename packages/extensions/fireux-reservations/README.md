@@ -1,12 +1,13 @@
+<!-- packages/extensions/fireux-reservations/README.md -->
 # FireUX Reservations
 
 Property-scoped reservation, availability, and channel-provenance operations
 for FireUX hospitality apps.
 
-The package composes with `fireux-properties`. Property remains the Workspace
-target and access authority; Reservation is a canonical private child of that
-Property. BuenoHost global and tenant apps therefore share stay truth instead
-of maintaining per-app reservation copies.
+Reservations are private children of a Property. The deferred integration
+depends on retired Property scope and authority contracts. The native
+BuenoHost App does not register it. Review tenant access before reactivation
+and preserve the server-side reservation checks.
 
 Start with `AGENTS.md`, `docs/ai/gpt-context.md`,
 `packages/ecosystem/fireux-buenohost/docs/ai/buenohost-context.md`, and `docs/concepts/workspace.md`.

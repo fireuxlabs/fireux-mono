@@ -114,12 +114,6 @@
       "fireux-products/runtime/*": [
         "../../../packages/extensions/fireux-products/src/runtime/*"
       ],
-      "fireux-properties": [
-        "../../../packages/extensions/fireux-properties/src/module.ts"
-      ],
-      "fireux-properties/*": [
-        "../../../packages/extensions/fireux-properties/src/*"
-      ],
       "fireux-properties/entities/*": [
         "../../../packages/extensions/fireux-properties/entities/*"
       ],

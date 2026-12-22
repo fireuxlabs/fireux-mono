@@ -1,3 +1,4 @@
+<!-- docs/concepts/suppliers.md -->
 # Suppliers
 
 Updated: 2026-11-09
@@ -13,12 +14,12 @@ server handlers, Firestore Rules, and executable guards remain authority.
 ## Product boundary
 
 - Bringli is the Supplier product and canonical supply-network host. Its App,
-  Firebase binding, membership, Supplier directory routes, Supplier Workspace and
-  trusted onboarding form one authority.
+  Firebase binding, membership, Supplier directory routes and Supplier
+  Workspace form one authority.
 - `fireux-suppliers` is the reusable domain package. Owner mode exposes that
   product authority; consumer mode exposes only shared Supplier presentation
   and projection seams. Consumer Apps never acquire Supplier routes, Workspace,
-  onboarding, sitemap, or direct storage authority.
+  sitemap, or direct storage authority.
 - Misebox is a consumer. Its Kitchen `Suppliers` capability owns Kitchen-side
   selection, preferences, procurement, delivery receipt and cost context while
   resolving Supplier identity and Items from Bringli.
@@ -26,12 +27,13 @@ server handlers, Firestore Rules, and executable guards remain authority.
   Bringli while bookmarks and DNS are migrated.
 - `Supplier` is the canonical Workspace Entity. The root owns small identity, catalogue and delivery configuration;
   growing Ingredient, Item and Catalogue records stay Supplier-scoped.
-- `suppliers/{supplierId}` owns Supplier identity, `team/{uid}`, Team requests,
-  Catalogue, Ingredient, and Item operations. No App-nested Supplier access
-  record participates in authority.
-- Supplier creation and attachment in Bringli use the authenticated fixed-runtime
-  onboarding endpoint. New Supplier document ids are normalized organization
-  slugs, and that id remains the directory route identity.
+- `suppliers/{supplierId}` owns Supplier identity, Catalogue, Ingredient and Item
+  records. Protected operations require current App membership and the matching
+  [Supplier access grant](../../packages/extensions/fireux-suppliers/entities/Supplier/shared/access.ts).
+  Stored Team relationships alone grant no access.
+- Bringli no longer offers Supplier creation, attachment or Team management.
+  Existing Supplier IDs remain directory route identities. Existing relationships
+  and access checks still apply.
 - Supplier operators work through Bringli `/workspace/supplier`; the directory
   and detail routes describe Supplier identity without granting
   mutation authority.
@@ -64,22 +66,11 @@ adapter.
 
 - [Supplier model](../../packages/extensions/fireux-suppliers/entities/Supplier/server/supplier.model.ts)
   and its [owned Record models](../../packages/extensions/fireux-suppliers/entities/Supplier/records/).
-- Atomic onboarding:
-  `packages/extensions/fireux-suppliers/entities/Supplier/server/index/onboarding.ts`
-- Workspace core:
-  `packages/extensions/fireux-suppliers/entities/Supplier/composables/workspace/useSupplierWorkspace.ts`
-- Workspace capability model:
-  `packages/extensions/fireux-suppliers/entities/Supplier/shared/capabilities.ts`
-- Retired Misebox doorway redirect:
-  `projects/misebox/misebox-app/app/middleware/misebox-suppliers-surface.global.ts`
-- Product host: `projects/bringli/bringli-app/nuxt.config.ts`
-- Live Supplier detail projection:
-  `supplier/composables/useSupplierDetail.ts` consumes the existing live
-  `/api/suppliers/[id]` projection for Supplier, Business and Place. It hides old
-  scope values and failed/missing data; no secondary raw browser listeners or
-  last-good identity cache participate. The route uses `SupplierDetailState`
-  for pending, missing and failed outcomes.
-- Public eligibility remains owned by `supplier/server/identity/read.ts`.
+- [Supplier access](../../packages/extensions/fireux-suppliers/entities/Supplier/composables/useSupplierAccess.ts)
+  and [Workspace capabilities](../../packages/extensions/fireux-suppliers/entities/Supplier/shared/capabilities.ts).
+- [Bringli](../../projects/bringli/bringli-app/nuxt.config.ts) hosts the product.
+- [Supplier detail](../../packages/extensions/fireux-suppliers/server/api/suppliers/%5Bid%5D.get.ts)
+  uses the [identity reader](../../packages/extensions/fireux-suppliers/entities/Supplier/server/identity/read.ts).
   Directory filtering and direct detail addressability are different current
   contracts; visibility is not inferred to be a detail permission here.
 
@@ -98,8 +89,7 @@ Ingredient, Item and Catalogue records retain their independent scoped identity;
 `normalize-supplier.ts` reader rejects retired flat fields, conflicting maps and
 malformed values. Failed granted roots suppress partial/stale collections and
 retain the selected Supplier; a settled invalid detail is an error, not endless
-loading. Onboarding creates the nested maps and validates an existing root before
-attachment. The retired mixed root-update endpoint and unconsumed generic editor
+loading. The retired mixed root-update endpoint and unconsumed generic editor
 have no compatibility path; the supported profile tool retains its named
 Business/Place command.
 
@@ -137,7 +127,7 @@ positive fractional unit prices.
 
 ## Verification
 
-Verify model shape, Detail, onboarding and Team as affected. Use the Bringli App typecheck and
+Verify model shape, Detail and access as affected. Use the Bringli App typecheck and
 route checks for runtime changes. The former guard suite is removed. Rules
 changes require separately authorized target-specific verification; browser
 projection tests do not prove deployed Rules or production readiness.

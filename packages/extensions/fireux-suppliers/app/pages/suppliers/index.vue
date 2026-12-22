@@ -1,9 +1,7 @@
+<!-- packages/extensions/fireux-suppliers/app/pages/suppliers/index.vue -->
 <template>
   <UPage>
     <UPageHeader title="Supplier browsing is unavailable" />
-    <UPageBody>
-      <UButton to="/suppliers/create" label="Create Supplier Workspace" />
-    </UPageBody>
   </UPage>
 </template>
 

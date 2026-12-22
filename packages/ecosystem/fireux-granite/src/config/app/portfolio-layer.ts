@@ -1,9 +1,8 @@
+// packages/ecosystem/fireux-granite/src/config/app/portfolio-layer.ts
 import type { NuxtConfig } from '@nuxt/schema'
 
-/** Historical composition for the declared portfolio Workspace. */
 export default {
   extends: [
-    'fireux-properties/legacy-layer',
     'fireux-compliance/layer',
     'fireux-documents/layer',
     'fireux-tasks/layer',

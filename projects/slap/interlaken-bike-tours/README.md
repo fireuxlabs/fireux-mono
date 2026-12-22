@@ -1,3 +1,4 @@
+<!-- projects/slap/interlaken-bike-tours/README.md -->
 # Interlaken Bike Tours prototype
 
 FireUX visitor App. `nuxt.config.ts` owns its Apps That Slap identity, selected
@@ -130,10 +131,9 @@ Verify confirmation, conflict and validation locally.
 ## Business Workspace
 
 The App registers `fireux-businesses` and its native layer. The authenticated
-`/workspace/business` entrance uses Core Workspace framing and provides business
-profile/contact details, explicit Place links and the shared Team roster editor.
-Creating a Business uses current App membership, its configured capacity and an
-atomic root/Team/access command. Team roster entries do not grant account access.
+`/workspace/business` entrance provides profile and contact details and explicit
+Place links for existing Businesses. Access requires current App membership and
+the corresponding Business grant. Team roster entries do not grant account access.
 The Business can use Free. No Ben Business record is created by a source build.
 Legacy Company data requires the reviewed migration plan before releasing the
 new source against an existing Company-backed database.

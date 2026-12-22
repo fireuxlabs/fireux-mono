@@ -1,3 +1,4 @@
+<!-- projects/misebox/interlaken-essen/app/pages/admin/marketplace/index.vue -->
 <template>
   <section class="market-page market-personal market-workbench">
     <div class="market-personal__content">
@@ -120,18 +121,6 @@
               {{ copy('market_admin_resume') }}
             </button>
           </div>
-
-          <form class="market-admin__member" @submit.prevent="assign(store.id)">
-            <label>
-              <span>{{ copy('market_admin_assign_user') }}</span>
-              <input
-                v-model="memberUid[store.id]"
-                required
-                placeholder="Firebase User UID"
-              />
-            </label>
-            <button type="submit">{{ copy('account_save') }}</button>
-          </form>
         </article>
       </div>
     </div>
@@ -180,7 +169,6 @@ watch(
   },
   { flush: 'sync' }
 )
-const memberUid = reactive<Record<string, string>>({})
 const draftForm = reactive({
   name: '',
   slug: '',
@@ -224,26 +212,6 @@ async function moderate(
   try {
     await marketplace.moderateStore(storeId, { action })
     if (!isCurrent()) return
-    await load()
-  } catch {
-    if (!isCurrent()) return
-    state.value = 'error'
-    message.value = copy('market_generic_error')
-  }
-}
-
-async function assign(storeId: string) {
-  const isCurrent = marketplace.captureIntent()
-  state.value = 'saving'
-  try {
-    await marketplace.mutateStoreMember(storeId, {
-      uid: memberUid[storeId]?.trim() || '',
-      name: '',
-      role_ids: [],
-      action: 'add',
-    })
-    if (!isCurrent()) return
-    memberUid[storeId] = ''
     await load()
   } catch {
     if (!isCurrent()) return

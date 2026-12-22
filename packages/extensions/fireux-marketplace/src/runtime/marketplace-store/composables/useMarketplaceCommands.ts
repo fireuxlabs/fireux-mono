@@ -1,3 +1,4 @@
+// packages/extensions/fireux-marketplace/src/runtime/marketplace-store/composables/useMarketplaceCommands.ts
 import { refreshNuxtData } from 'nuxt/app'
 import { useRoute } from '#imports'
 import { useRequireUser } from 'fireux-core/runtime/composables/fireux/firebase/useRequireUser'
@@ -12,7 +13,6 @@ import type {
   MarketplaceOfferPatchIntent,
   MarketplaceOrderCreateIntent,
   MarketplaceStoreCreateIntent,
-  MarketplaceStoreMemberIntent,
   MarketplaceStoreModerationIntent,
   MarketplaceStorePatchIntent,
 } from '../models/marketplace-api.model'
@@ -210,19 +210,6 @@ export function useMarketplaceCommands(ownerSources: WatchSource[] = []) {
       { id: storeId }
     )
 
-  const mutateStoreMember = async (
-    storeId: string,
-    body: MarketplaceStoreMemberIntent
-  ) =>
-    request<MarketplaceStore>(
-      `/api/admin/marketplace/stores/${encodeURIComponent(storeId)}/members`,
-      {
-        method: 'POST',
-        body,
-      },
-      { id: storeId }
-    )
-
   return {
     createStore,
     patchStore,
@@ -233,7 +220,6 @@ export function useMarketplaceCommands(ownerSources: WatchSource[] = []) {
     createOrder,
     transitionOrder,
     moderateStore,
-    mutateStoreMember,
     captureIntent,
     scopeEpoch,
   }

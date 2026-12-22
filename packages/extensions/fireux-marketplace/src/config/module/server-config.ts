@@ -1,3 +1,4 @@
+// packages/extensions/fireux-marketplace/src/config/module/server-config.ts
 import type { Resolver } from '@nuxt/kit'
 import {
   registerServerHandlers,
@@ -79,11 +80,6 @@ const serverHandlers = [
     route: '/api/admin/marketplace/stores/:storeId/moderate',
     method: 'post',
     handler: './runtime/server/api/admin/marketplace/stores/[storeId]/moderate.post',
-  },
-  {
-    route: '/api/admin/marketplace/stores/:storeId/members',
-    method: 'post',
-    handler: './runtime/server/api/admin/marketplace/stores/[storeId]/members.post',
   },
 ] satisfies FireuxServerHandler[]
 

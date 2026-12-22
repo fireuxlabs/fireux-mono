@@ -1,3 +1,4 @@
+// projects/misebox/interlaken-essen/nuxt.config.ts
 import { defineFireuxApp } from 'fireux-app/config'
 
 export default defineFireuxApp({
@@ -10,9 +11,6 @@ export default defineFireuxApp({
   name: 'Interlaken Essen',
   shortName: 'Interlaken Essen',
   role: 'tenant',
-  subscriptionCapacity: {
-    'marketplace-store.team': { free: 3, pro: 7, business: null },
-  },
   domains: ['jobs'],
   profiles: ['agent', 'professional'],
   modules: [
