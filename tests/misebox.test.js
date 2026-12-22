@@ -102,6 +102,10 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   assert.deepEqual(await defaults(), { created: false })
   assert.equal((await api(guestMenu)).name, 'Lunch')
   assert.equal((await api(guestMenus)).length, 3)
+  const duplicate = await api(guestMenus, 'POST', { name: ' Lunch ' }, 201)
+  assert.notEqual(duplicate.id, cards.find(card => card.name === 'Food').id)
+  assert.equal(duplicate.name, 'Lunch')
+  assert.equal(duplicate.description, '')
   await api(guestMenu, 'PATCH', { action: 'publish' }, 403)
   await linkWithCredential(guestUser, existing)
   await signOut(auth)
@@ -127,6 +131,7 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   assert.deepEqual(await api('workspace'), empty)
   await api('kitchen/' + guestKitchen, 'GET', undefined, 404)
   await api(guestMenus, 'POST', undefined, 404)
+  await api(guestMenus, 'POST', { name: 'Wrong Kitchen' }, 404)
   await api('kitchen/' + guestKitchen + '/items', 'POST', { name: 'Other', category: 'food' }, 404)
 
   const results = await Promise.all([createKitchen(), createKitchen()])
@@ -180,9 +185,30 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   ])
   assert.notEqual(item.id, second.id)
   assert.equal('image' in item, false)
+  assert.equal(item.available, true)
   const itemPath = kitchen + '/items/' + item.id
   assert.deepEqual(await api(kitchen + '/menus'), [])
   assert.deepEqual((await api(itemPath)).appearsOn, [])
+
+  const menuList = kitchen + '/menus'
+  for (const input of [null, {}, { description: 'Missing' }, { name: ' ' }, { name: 'x'.repeat(81) },
+    { name: 'Long', description: 'x'.repeat(501) }, { name: 'Injected', published: true }, { name: 'ID', id: 'food' }]) {
+    await api(menuList, 'POST', input, 400)
+  }
+  assert.equal((await menus.get()).empty, true)
+  const firstMenu = await api(menuList, 'POST', { name: ' Friday Evening Tapas ', description: ' Share ' }, 201)
+  assert.match(firstMenu.id, /^[a-zA-Z0-9]{20}$/)
+  assert.deepEqual(firstMenu, {
+    id: firstMenu.id, name: 'Friday Evening Tapas', description: 'Share', items: [], published: false,
+    theme: { colours: colours.Merchandise, fonts: { heading: 'Sans', body: 'Sans' } },
+  })
+  assert.equal((await api(menuList))[0].createdIndividually, true)
+  const batches = await Promise.all([api(menuList, 'POST'), api(menuList, 'POST')])
+  assert.deepEqual(batches.map(result => result.created).sort(), [false, true])
+  assert.deepEqual(await api(menuList + '/' + firstMenu.id), { ...firstMenu, sections: [] })
+  const initialMenus = await menus.get()
+  assert.equal(initialMenus.size, 4)
+  await Promise.all(initialMenus.docs.map(doc => doc.ref.delete()))
 
   const specials = await menus.add({ name: 'Specials', status: 'published' })
   assert.deepEqual(await api(kitchen + '/menus'), [])
@@ -329,6 +355,7 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
 
   await membership.update({ myWorkspaces: [] })
   await api(itemPath, 'PATCH', { name: 'Denied' }, 404)
+  await api(itemPath, 'PATCH', { available: false }, 404)
   await api(menu, 'PATCH', { action: 'publish' }, 404)
   await api(menu, 'PATCH', { action: 'edit', theme: {} }, 404)
   await api(menu, 'PATCH', { action: 'removeSection', sectionId: main.id }, 404)
@@ -358,8 +385,8 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   const published = await anonymousGet(200)
   assert.equal(published.currency, 'CHF')
   assert.deepEqual(published.items, [
-    { name: 'Soup', description: 'Seasonal', price: 12.5, heading: 'Main' },
-    { name: 'Bread', description: '' },
+    { name: 'Soup', description: 'Seasonal', available: true, price: 12.5, heading: 'Main' },
+    { name: 'Bread', description: '', available: true },
   ])
   assert.deepEqual(Object.keys(published).sort(), ['currency', 'description', 'items', 'kitchen', 'name'])
 
@@ -420,8 +447,8 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   const publicLunch = await (await fetch(url)).json()
   assert.deepEqual(publicLunch.theme, theme)
   assert.deepEqual(publicLunch.items, [
-    { name: 'Soup', description: 'Seasonal', price: 12.5 },
-    { name: 'Mug', description: '' },
+    { name: 'Soup', description: 'Seasonal', available: true, price: 12.5 },
+    { name: 'Mug', description: '', available: true },
   ])
   // A missing source invalidates the Menu. Its price must never move to the next Item.
   await lunch.update({ items: [{ id: 'missing-source', item_id: 'missing', price: 7 }, ...items] })
@@ -462,7 +489,7 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   const legacy = db.doc('kitchens/' + kitchenId + '/items/legacy')
   const legacyPath = kitchen + '/items/legacy'
   await legacy.create({ name: 'Salad', description: '', image: 'https://user@example.org/photo' })
-  const salad = { id: 'legacy', name: 'Salad', description: '' }
+  const salad = { id: 'legacy', name: 'Salad', description: '', available: true }
   assert.deepEqual((await api(kitchen + '/items')).find(row => row.id === legacy.id), salad)
   assert.deepEqual(await api(legacyPath), { ...salad, appearsOn: [] })
   assert.deepEqual(await api(legacyPath, 'PATCH', { description: 'Fresh' }), { ...salad, description: 'Fresh' })
@@ -530,8 +557,8 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
     assert.deepEqual((await target.get()).data(), after)
     const projected = await (await fetch('http://127.0.0.1:28193/api/public-menu/' + kitchenId + '/rehearsal')).json()
     assert.deepEqual(projected.items, [
-      { heading: 'Tapas', name: 'Soup', description: 'Seasonal', price: 0 },
-      { name: 'Bread', description: '' }, { name: 'Water', description: '', price: 4 },
+      { heading: 'Tapas', name: 'Soup', description: 'Seasonal', available: true, price: 0 },
+      { name: 'Bread', description: '', available: true }, { name: 'Water', description: '', available: true, price: 4 },
     ])
     await assert.rejects(target.update({ items: [] }, { lastUpdateTime: original.updateTime }), { code: 9 })
     await target.update({ sections: previous.sections, items: previous.items }, { lastUpdateTime: write.writeTime })
@@ -608,6 +635,26 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
     assert.deepEqual(customer.find(line => line.name === 'Zorza').options.map(row => row.price), [15, 15])
     assert.deepEqual(customer.find(line => line.name === tortilla.name).options.map(row => row.price), [6, 9, 14])
     assert.doesNotMatch(JSON.stringify(customer), /"(id|item_id|menuItemIds|note)":/)
+    // One Item is offered twice on Food and separately on Lunch.
+    const other = await api(custom, 'PATCH', { action: 'add', itemId: patatas.id })
+    const otherId = other.items.find(row => row.item_id === patatas.id).id
+    await api(custom, 'PATCH', { action: 'price', menuItemId: otherId, price: 8 })
+    await api(custom, 'PATCH', { action: 'publish' })
+    const original = await (await fetch(url)).json()
+    const menusBefore = [(await stored.get()).data(), (await lunch.get()).data()]
+    for (const available of [null, 'false', 0]) await api(path, 'PATCH', { available }, 400)
+    for (const available of [false, true]) {
+      await api(path, 'PATCH', { available })
+      assert.equal((await api(path)).available, available)
+      assert.equal((await api(kitchen + '/items')).find(row => row.id === patatas.id).available, available)
+      const affected = [fields.name, side.name, patatas.name]
+      const expected = row => affected.includes(row.name) ? { ...row, available } : row
+      assert.deepEqual((await anonymousGet(200)).items, customer.map(expected))
+      assert.deepEqual((await (await fetch(url)).json()).items, original.items.map(expected))
+      assert.deepEqual([(await stored.get()).data(), (await lunch.get()).data()], menusBefore)
+    }
+    await api(custom, 'PATCH', { action: 'withdraw' })
+    await api(custom, 'PATCH', { action: 'remove', menuItemId: otherId })
     await api(path, 'PATCH', { category: 'merchandise' })
     assert.equal((await api(menu)).items.length, 7)
     assert.deepEqual((await anonymousGet(200)).items, customer)

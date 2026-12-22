@@ -35,7 +35,7 @@ Complete the operator journey from bringing an existing Menu online through
 daily maintenance and customer sharing before unrelated enrichment.
 
 - Kitchen Item owns its name, description, one category (`food`, `drink` or
-  `merchandise`), photography and future availability. It carries no Menu
+  `merchandise`), photography and availability. It carries no Menu
   memberships, serving sizes, selling options or standard selling prices.
 - Menu owns identity, presentation, publication, sections and commercial
   composition. Several MenuItems may use the same preparation, such as a
@@ -58,6 +58,10 @@ Preview and the guest page use the same groups. They omit empty headings,
 show Unassigned without a heading and exclude internal IDs from customer rows.
 
 The Kitchen's `menus` subcollection determines which Menus exist.
+[Create a Menu](../../packages/extensions/fireux-kitchens/entities/Menu/server/create.ts)
+with a name and optional description. Names may repeat. Each Menu starts as
+an empty unpublished document. The optional Food, Drinks and Merchandise set
+can be added once, before or after creating individual Menus.
 Catalogue creation saves only the Item. Creation in a Menu saves the Item
 and its MenuItem atomically. Every Menu accepts mixed categories.
 Renaming a Menu or reclassifying an Item leaves membership intact.
@@ -140,8 +144,9 @@ responsibilities separate when adding the next capability. The [Menu and
 Orders map](menu-ordering.md) and [fulfilment map](order-processing-kitchen-fulfilment.md)
 route work on existing Order consumers.
 
-The parked availability decision is KitchenItem `available` across all its
-MenuItems. Selling out preserves Menu membership and configuration.
+KitchenItem `available` defaults to true. Only an explicit `false` marks all
+its offerings **Sold out** in Menu Studio, preview and published Menus.
+No MenuItem, section, price, option or extra changes when availability changes.
 Submission must check current availability once ordering is in scope. The
 [roadmap](../roadmaps/fireux-priorities.md#current-checkpoint) tracks what is
 scheduled.

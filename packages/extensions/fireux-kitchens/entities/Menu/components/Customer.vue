@@ -12,7 +12,7 @@
         <h2 v-if="item.heading">{{ item.heading }}</h2>
         <p v-if="item.sectionDescription">{{ item.sectionDescription }}</p>
         <div class="dish">
-          <strong>{{ item.name }}</strong>
+          <strong>{{ item.name }} <small v-if="!item.available">Sold out</small></strong>
           <span v-if="item.price !== undefined">{{ formatPrice(item.price, menu.currency, 'de-CH') }}</span>
           <p v-if="item.description">{{ item.description }}</p>
         </div>
@@ -89,6 +89,14 @@ h2 {
   margin-top: 1.2rem;
 }
 .dish strong { font-weight: 600; }
+.dish small {
+  display: inline-block;
+  border: 1px solid currentColor;
+  border-radius: .3em;
+  padding: .1em .45em;
+  font: 600 .75rem/1.4 system-ui, sans-serif;
+  vertical-align: middle;
+}
 .dish span { white-space: nowrap; font-size: .9em; font-variant-numeric: tabular-nums; }
 .dish p { grid-column: 1; font-size: .88em; margin-top: .2rem; line-height: 1.45; }
 .dish strong + p { grid-column: 1/-1; }

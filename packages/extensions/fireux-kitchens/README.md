@@ -30,11 +30,18 @@ fields are preserved.
 
 
 First creation establishes missing App participation and starts with no Menus.
-From an empty Collection, the operator can [create the three default Menus](entities/Menu/server/create.ts)
-in one transaction. Each has a generated ID and can be edited independently.
+[Menu creation](entities/Menu/server/create.ts) accepts a name and optional description.
+Each request creates a separate, empty, unpublished Linen Menu with a generated ID.
+Only these Menus carry `createdIndividually: true`. A bodyless request adds the
+three editable defaults atomically while the Collection is empty or contains
+only individually created Menus. Renames and duplicate names have no effect on
+that check. Existing unmarked Menus still prevent a second batch.
 
 [Menu](entities/Menu/shared/menu.model.ts) is a Kitchen-scoped Entity.
-Each MenuItem references one Kitchen Item. Sections order MenuItems by ID.
+Each MenuItem references one Kitchen Item. Availability is a boolean on
+that Item, defaulting to true for new and historical Items. An availability
+PATCH updates only the Item. Studio and customer views resolve the saved
+value through the same Item reference. Sections order MenuItems by ID.
 A MenuItem owns its single price or named option totals and optional extras.
 Removing a section keeps its MenuItems. Removing a MenuItem keeps the Item.
 Creation and updates recheck the Kitchen reference in their transactions. The

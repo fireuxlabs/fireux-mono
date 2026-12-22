@@ -1,15 +1,15 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/ItemPicker.vue -->
 <template>
-  <UFormField label="Item">
+  <UFormField v-if="choices.length" label="Item">
     <USelectMenu
       v-model="selectedId"
       :items="choices"
       value-key="value"
       placeholder="Select an Item"
-      :disabled="busy || !choices.length"
+      :disabled="busy"
     />
   </UFormField>
-  <UButton label="Add Item" :disabled="busy || !selectedId" @click="addItem" />
+  <UButton v-if="choices.length" label="Add Item" :disabled="busy || !selectedId" @click="addItem" />
 </template>
 
 <script setup lang="ts">
@@ -30,7 +30,7 @@ const choices = computed(() => {
   const placed = new Set(props.items.map(item => item.item_id))
   return Array.from(props.catalogue.values())
     .filter(item => !placed.has(item.id))
-    .map(item => ({ label: item.name, value: item.id }))
+    .map(item => ({ label: item.available ? item.name : item.name + ' · Sold out', value: item.id }))
 })
 
 async function addItem() {

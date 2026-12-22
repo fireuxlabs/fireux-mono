@@ -19,7 +19,7 @@ export async function createItem(
       throw createError({ statusCode: 400, statusMessage: 'Provide an Item.' })
     }
     const { menuId, ...details } = input as Record<string, unknown>
-    const { name, description = '', category } = readItemInput(details)
+    const { name, description = '', category, available = true } = readItemInput(details)
     if (!name) throw createError({ statusCode: 400, statusMessage: 'Enter an Item name.' })
     if (!category) throw createError({ statusCode: 400, statusMessage: 'Choose an Item category.' })
 
@@ -33,7 +33,7 @@ export async function createItem(
       transaction.update(menu, changes)
     }
 
-    const fields = { name, description, category }
+    const fields = { name, description, category, available }
     transaction.create(item, fields)
     return { id: item.id, ...fields }
   })

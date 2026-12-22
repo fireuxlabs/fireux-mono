@@ -4,12 +4,13 @@ export type KitchenItem = {
   id: string
   name: string
   description: string
+  available: boolean
   category?: ItemCategory
   image?: string
 }
 
 export type KitchenItemFields = Pick<KitchenItem, 'name' | 'description' | 'category'>
-export type KitchenItemChanges = Partial<KitchenItemFields>
+export type KitchenItemChanges = Partial<KitchenItemFields & Pick<KitchenItem, 'available'>>
 
 export const itemCategories = [
   { label: 'Food', value: 'food' },

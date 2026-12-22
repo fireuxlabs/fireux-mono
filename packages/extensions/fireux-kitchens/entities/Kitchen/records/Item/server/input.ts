@@ -7,12 +7,12 @@ export function readItemInput(input: unknown): KitchenItemChanges {
     throw createError({ statusCode: 400, statusMessage: 'Provide Item changes.' })
   }
   const fields = Object.keys(input)
-  if (!fields.length || fields.some(field => field !== 'name' && field !== 'description' && field !== 'category')) {
+  if (!fields.length || fields.some(field => field !== 'name' && field !== 'description' && field !== 'category' && field !== 'available')) {
     throw createError({ statusCode: 400, statusMessage: 'Provide supported Item changes.' })
   }
 
   const changes: KitchenItemChanges = {}
-  const { name, description, category } = input as Record<string, unknown>
+  const { name, description, category, available } = input as Record<string, unknown>
   if (fields.includes('name')) {
     if (typeof name !== 'string' || !name.trim()) {
       throw createError({ statusCode: 400, statusMessage: 'Enter an Item name.' })
@@ -30,6 +30,12 @@ export function readItemInput(input: unknown): KitchenItemChanges {
       throw createError({ statusCode: 400, statusMessage: 'Choose a valid Item category.' })
     }
     changes.category = category
+  }
+  if (fields.includes('available')) {
+    if (typeof available !== 'boolean') {
+      throw createError({ statusCode: 400, statusMessage: 'Availability must be true or false.' })
+    }
+    changes.available = available
   }
   return changes
 }

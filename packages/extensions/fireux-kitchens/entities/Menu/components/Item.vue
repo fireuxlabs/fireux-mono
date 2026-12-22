@@ -5,6 +5,7 @@
       <div class="photo-frame photo-frame--card"><FirePhoto :src="item.image" /></div>
       <span>
         {{ name }}
+        <UBadge v-if="!item.available" label="Sold out" color="warning" variant="subtle" />
         <small v-if="row.extras"> · {{ row.extras.length }} {{ row.extras.length === 1 ? 'extra' : 'extras' }}</small>
       </span>
     </ULink>

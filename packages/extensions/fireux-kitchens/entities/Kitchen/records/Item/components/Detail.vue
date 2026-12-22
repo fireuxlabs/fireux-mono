@@ -13,6 +13,7 @@
         <KitchenItemCategory :category="item.category" />
         <h1 class="title">{{ item.name }}</h1>
         <p v-if="item.description" class="description">{{ item.description }}</p>
+        <KitchenItemAvailability :item="item" :save="(available, signal) => update({ available }, signal)" />
         <UButton label="Edit Item" icon="i-lucide-pencil" color="neutral" size="xl" @click="editing = true" />
         <section v-if="item.appearsOn.length" aria-labelledby="appears-on">
           <h2 id="appears-on" class="workspace-label">Appears on</h2>

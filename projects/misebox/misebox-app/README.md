@@ -52,8 +52,10 @@ as the dated, searchable books. Dates and times use the operator's local clock.
 
 ## Menu management and publication
 
-New Kitchens start without Menus. The Collection lists the Kitchen's stored
-Menus. Each Menu has an editable name and appearance.
+New Kitchens start without Menus. Choose **New Menu** to name a draft and open
+Menu Studio. A description is optional. You can also add Food, Drinks and
+Merchandise together, even if you started with a custom Menu. Each cover shows
+the Menu's appearance, publication state and offering and section counts.
 
 The [Items page](app/pages/workspace/items/index.vue) renders
 [KitchenItemCollection](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Collection.vue).
@@ -63,6 +65,11 @@ Both Collections consume Kitchen scope directly.
 Creating an Item in the catalogue leaves it unassigned. In Menu Detail,
 **Create first Item** and **New Item** save the Item and its MenuItem
 together in the open Menu. Any Menu can include any category.
+Use the availability switch in **Items** or on an Item’s Detail page to mark
+it **Sold out** or **Available** across all Menus. Menu Studio and preview
+show the saved state. Refresh an open customer Menu to see it. No need to
+republish or reconfigure the offering.
+
 Search matches names and descriptions in the alphabetical list. Existing
 Items without a category remain editable. Removing a MenuItem preserves the Item.
 [Item Detail](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Detail.vue)

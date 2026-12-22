@@ -1,5 +1,6 @@
 // packages/extensions/fireux-kitchens/entities/Menu/composables/useKitchenMenu.ts
 import type { MaybeRefOrGetter } from 'vue'
+import type { Menu } from '../shared/menu.model'
 import type { MenuCommand } from '../shared/menu.command'
 
 export function useKitchenMenu(kitchenIdSource: MaybeRefOrGetter<string | undefined>) {
@@ -9,14 +10,6 @@ export function useKitchenMenu(kitchenIdSource: MaybeRefOrGetter<string | undefi
   const enabled = computed(() => !!user.value && !!kitchenId.value && kitchenId.value !== '.' && kitchenId.value !== '..')
   const path = computed(() => `/api/kitchen/${encodeURIComponent(kitchenId.value ?? '')}/menus` as const)
 
-  async function createDefaults() {
-    if (!enabled.value) return
-    const owner = user.value?.uid
-    const target = path.value
-    const result = await $firebaseFetch(target, { method: 'POST' })
-    if (user.value?.uid === owner && path.value === target) return result
-  }
-
   function collection() {
     const scopeKey = computed(() => `kitchen:menu-collection:${user.value?.uid ?? ''}:${path.value}`)
     const { data, status, error, refresh } = useFirebaseFetch(path, {
@@ -24,9 +17,41 @@ export function useKitchenMenu(kitchenIdSource: MaybeRefOrGetter<string | undefi
       enabled,
     })
 
+    const request = shallowRef<AbortController>()
+    function cancel() {
+      request.value?.abort()
+      request.value = undefined
+    }
+    watch(scopeKey, cancel, { flush: 'sync' })
+    onScopeDispose(cancel)
+
+    async function post(fields?: Pick<Menu, 'name' | 'description'>) {
+      if (request.value || !enabled.value || status.value !== 'success' || !data.value) return
+      const controller = new AbortController()
+      request.value = controller
+      try {
+        const result = await $firebaseFetch(path.value, { method: 'POST', body: fields, signal: controller.signal })
+        if (!controller.signal.aborted) return result
+      } catch (cause) {
+        if (!controller.signal.aborted) throw cause
+      } finally {
+        if (request.value === controller) request.value = undefined
+      }
+    }
+
+    async function create(fields: Pick<Menu, 'name' | 'description'>) {
+      const result = await post(fields)
+      if (result && 'id' in result) return result
+    }
+
+    async function createDefaults() {
+      if (await post()) await refresh()
+    }
+
     return {
       data: computed(() => enabled.value && status.value === 'success' ? data.value : undefined),
-      status, error, refresh,
+      status, error, refresh, scopeKey, create, createDefaults,
+      creating: computed(() => !!request.value),
     }
   }
 
@@ -64,5 +89,5 @@ export function useKitchenMenu(kitchenIdSource: MaybeRefOrGetter<string | undefi
     return { data: current, status, error, refresh, scopeKey, saving, update }
   }
 
-  return { collection, detail, createDefaults }
+  return { collection, detail }
 }

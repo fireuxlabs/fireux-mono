@@ -51,6 +51,10 @@
         @edit="editor = { id: row.id, create: $event }"
       />
       <UEmpty v-if="!group.items.length" :title="section ? 'No Items in this section' : menu.items.length ? 'All Items assigned' : 'No Items yet'" />
+      <UButton
+        v-if="section && groups.at(-1)?.items.length" label="Show unassigned Items"
+        variant="link" color="neutral" :disabled="busy || !!sectionDraft" @click="active = null"
+      />
       <div class="workspace-actions">
         <UModal
           v-if="createItem"

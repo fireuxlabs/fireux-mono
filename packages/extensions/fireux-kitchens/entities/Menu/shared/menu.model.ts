@@ -44,6 +44,7 @@ export type MenuCard = Pick<
   'name' | 'description' | 'theme' | 'published'
 > & {
   id: string
+  createdIndividually?: boolean
   itemCount: number
   sectionCount: number
 }

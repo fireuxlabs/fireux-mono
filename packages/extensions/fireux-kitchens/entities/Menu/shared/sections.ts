@@ -21,7 +21,7 @@ export function menuGroups({ sections = [], items }: Pick<Menu, 'sections' | 'it
 
 export function customerRows(
   menu: Menu,
-  itemFor: (id: string) => Pick<KitchenItem, 'name' | 'description'> | undefined,
+  itemFor: (id: string) => Pick<KitchenItem, 'name' | 'description' | 'available'> | undefined,
   currency?: string,
 ) {
   const rows = []
@@ -33,6 +33,7 @@ export function customerRows(
       rows.push({
         name: row.name ?? item.name,
         description: item.description,
+        available: item.available,
         ...(price !== undefined && { price }),
         ...(options && { options: options.map(({ name, description, price }) =>
           ({ name, price, ...(description && { description }) })) }),

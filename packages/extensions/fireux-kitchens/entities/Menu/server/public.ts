@@ -7,6 +7,7 @@ import type {
 } from 'firebase-admin/firestore'
 import { requireActiveApp } from 'fireux-core/server/app'
 import { createError, type H3Event } from 'h3'
+import { projectItem } from '../../Kitchen/records/Item/server/read'
 import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
 import { projectKitchen } from '../../Kitchen/server/read'
 import { projectMenu } from './read'
@@ -57,17 +58,18 @@ export async function readCustomerItems(
   menu: Menu,
   currency?: string,
 ) {
-  const sources = new Map<string, Pick<KitchenItem, 'name' | 'description'>>()
+  const sources = new Map<string, KitchenItem>()
   const ids = new Set(menu.items.map(row => row.item_id))
   const docs = await transaction.getAll(
     ...Array.from(ids, id => kitchen.collection('items').doc(id)),
-    { fieldMask: ['name', 'description', 'kitchen_id'] },
+    { fieldMask: ['name', 'description', 'available', 'kitchen_id'] },
   )
   for (const doc of docs) {
-    const { name, description, kitchen_id } = doc.data() ?? {}
-    if (kitchen_id != null && kitchen_id !== kitchen.id) return null
-    if (typeof name !== 'string' || typeof description !== 'string') return null
-    sources.set(doc.id, { name, description })
+    const fields = doc.data()
+    if (fields?.kitchen_id != null && fields.kitchen_id !== kitchen.id) return null
+    const item = projectItem(doc.id, fields)
+    if (!item) return null
+    sources.set(doc.id, item)
   }
   return customerRows(menu, id => sources.get(id), currency)
 }

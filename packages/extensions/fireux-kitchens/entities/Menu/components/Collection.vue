@@ -1,35 +1,80 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Collection.vue -->
 <template>
-  <UButton v-if="menuList?.length === 0" label="Create default menus" loading-auto @click="createDefaults" />
-  <UPageGrid v-else>
-    <ULink
-      v-for="menu in menuList"
-      :key="menu.id"
-      :to="'/workspace/menus/' + encodeURIComponent(menu.id)"
-      raw
-      class="menu-link"
+  <section class="workspace-page" aria-labelledby="menus-title">
+    <header class="workspace-heading">
+      <h1 id="menus-title" class="title">Menus</h1>
+      <UModal
+        v-if="menuList" :key="scopeKey" v-model:open="open" title="New Menu"
+        :dismissible="!creating" :close="!creating"
+      >
+        <UButton label="New Menu" icon="i-lucide-plus" color="neutral" size="xl" :disabled="creating" />
+        <template #body>
+          <KitchenMenuForm :busy="creating" :create="createMenu" @close="open = false" />
+        </template>
+      </UModal>
+    </header>
+
+    <UAlert v-if="error" color="error" title="Could not load Menus">
+      <template #actions><UButton label="Try again" color="neutral" @click="refresh()" /></template>
+    </UAlert>
+    <UProgress v-else-if="status === 'pending'" aria-label="Loading Menus" />
+    <UEmpty
+      v-else-if="menuList?.length === 0" title="No Menus yet"
+      description="Choose New Menu to start from scratch, or start with Food, Drinks and Merchandise."
     >
-      <KitchenMenuCard :menu="menu" />
-    </ULink>
-  </UPageGrid>
+      <template #actions>
+        <UButton label="Create default Menus" color="neutral" variant="outline" :loading="creating && !open" @click="defaults" />
+      </template>
+    </UEmpty>
+    <UPageGrid v-else-if="menuList">
+      <ULink
+        v-for="menu in menuList" :key="menu.id" raw class="menu-link"
+        :to="'/workspace/menus/' + encodeURIComponent(menu.id)"
+      >
+        <KitchenMenuCard :menu="menu" />
+      </ULink>
+    </UPageGrid>
+    <UButton
+      v-if="menuList?.length && menuList.every(menu => menu.createdIndividually)"
+      label="Add Food, Drinks and Merchandise" color="neutral" variant="outline" class="justify-self-start"
+      :loading="creating && !open" @click="defaults"
+    />
+  </section>
 </template>
 
 <script setup lang="ts">
-const { menus } = useKitchenWorkspace()
-const { data: menuList, refresh } = menus.collection()
-const toast = useToast()
+import type { Menu } from '../shared/menu.model'
 
-async function createDefaults() {
+const { menus } = useKitchenWorkspace()
+const { data: menuList, status, error, refresh, scopeKey, create, createDefaults, creating } = menus.collection()
+const toast = useToast()
+const open = ref(false)
+watch(scopeKey, () => { open.value = false })
+
+async function createMenu(fields: Pick<Menu, 'name' | 'description'>) {
   try {
-    if (await menus.createDefaults()) await refresh()
+    const menu = await create(fields)
+    if (!menu) return false
+    await navigateTo('/workspace/menus/' + encodeURIComponent(menu.id))
+    return true
   } catch {
-    toast.add({ title: 'Could not create default menus.', color: 'error' })
+    toast.add({ title: 'Could not create the Menu. Try again.', color: 'error' })
+    return false
+  }
+}
+
+async function defaults() {
+  try {
+    await createDefaults()
+  } catch {
+    toast.add({ title: 'Could not create default Menus. Try again.', color: 'error' })
   }
 }
 </script>
 
 <style scoped>
 .menu-link {
+  min-width: 0;
   align-self: start;
   border-radius: var(--ui-radius);
 }

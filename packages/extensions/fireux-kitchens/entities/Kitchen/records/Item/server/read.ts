@@ -7,14 +7,14 @@ export function projectItem(id: string, fields?: Record<string, unknown>): Kitch
   if (typeof name !== 'string' || !name.trim() || typeof description !== 'string') return null
   const url = typeof image === 'string' ? URL.parse(image) : null
   return {
-    id, name, description,
+    id, name, description, available: fields?.available !== false,
     ...(isItemCategory(category) && { category }),
     ...(url?.protocol === 'https:' && !url.username && !url.password && { image: url.href }),
   }
 }
 
 export async function readItemCollection(reference: DocumentReference) {
-  const { docs } = await reference.collection('items').select('name', 'description', 'category', 'image').get()
+  const { docs } = await reference.collection('items').select('name', 'description', 'category', 'image', 'available').get()
   return docs.flatMap(doc => projectItem(doc.id, doc.data()) ?? [])
 }
 

@@ -20,8 +20,9 @@
       <UInput v-model="search" type="search" aria-label="Search Items" placeholder="Search Items" icon="i-lucide-search" size="xl" />
       <UEmpty v-if="!rows.length" title="No matching Items" />
       <ul v-else>
-        <li v-for="item in rows" :key="item.id">
-          <KitchenItemCard :item="item" :to="itemPath(item.id)" />
+        <li v-for="item in rows" :key="scopeKey + '/' + item.id" class="flex items-center gap-2">
+          <KitchenItemCard class="min-w-0 flex-1" :item="item" :to="itemPath(item.id)" />
+          <KitchenItemAvailability :item="item" :save="(available, signal) => setAvailability(item.id, available, signal)" />
         </li>
       </ul>
     </template>
@@ -32,7 +33,7 @@
 import type { KitchenItemFields } from '../shared/item.model'
 
 const { items } = useKitchenWorkspace()
-const { data: catalogue, status, error, create, refresh, scopeKey } = items.collection()
+const { data: catalogue, status, error, create, setAvailability, refresh, scopeKey } = items.collection()
 const search = ref('')
 watch(scopeKey, () => { search.value = '' })
 
