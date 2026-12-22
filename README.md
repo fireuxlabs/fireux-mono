@@ -13,6 +13,9 @@ See the [architecture map](docs/concepts/fireux-mono.md),
 [current priorities](docs/roadmaps/fireux-priorities.md), and
 [App developer guide](https://fireux.app/getting-started) as needed.
 
+[FireUX Ignite](docs/concepts/ignite.md) is the living development method.
+Its provisional v0.1 baseline will first be tested end to end with the sixth industry.
+
 ## Core
 
 The native Core reset is active in Blank, Holzworm, Misebox, FireUX, the

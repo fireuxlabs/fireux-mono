@@ -1,7 +1,11 @@
+<!-- docs/ai/gpt-context.md -->
 # FireUX task guidance
 
 Use [AGENTS.md](../../AGENTS.md) for authority, workflow and verification.
 Consult only the relevant owner and topic below.
+
+Use [FireUX Ignite](../concepts/ignite.md) for the agreed development process.
+Scale the investigation to what remains uncertain.
 
 ## Native source placement
 

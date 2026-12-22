@@ -12,7 +12,7 @@ reference validation and [selection](../fireux-workspace/app/composables/useWork
 [useProperty(id)](entities/Property/composables/useProperty.ts) reads one Property.
 [usePropertyWorkspace](entities/Property/composables/usePropertyWorkspace.ts)
 binds Detail to the selected reference. The [handlers](server/api/property/)
-use the verified BuenoHost AppUser’s exact `property` reference for private
+use the verified caller’s exact `property` reference in the admitted App for private
 reads in `properties`. The separate [POST /api/property](server/api/property/index.post.ts)
 creates the first Property, its reference and missing participation together. Reads leave records alone.
 

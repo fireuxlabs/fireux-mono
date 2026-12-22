@@ -12,7 +12,8 @@ for acquisition and [useProject](entities/Project/composables/useProject.ts) for
   expose only ID, name and description.
 - [Project Workspace](entities/Project/composables/useProjectWorkspace.ts)
   reads Detail for the Project selected by Workspace. Entry never creates one.
-  A separate bodyless POST `/api/project` establishes **My Project** with an
+  When [Workspace creation](../fireux-workspace/README.md) is enabled, a
+  separate bodyless POST `/api/project` establishes **My Project** with an
   empty description.
 - `useProjectCollection()` reads Projects and supports explicit named creation
   through POST `/api/project` for existing participants.

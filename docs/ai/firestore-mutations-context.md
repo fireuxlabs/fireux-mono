@@ -74,12 +74,14 @@ Project creation when relationships must be established together. A
 relationship move is a separately authorized operation. Do not hide it
 inside an ordinary record update.
 
-For private Workspace Entity operations, [Workspace](../../packages/extensions/fireux-workspace/README.md)
-requires the verified AppUser's exact type and document ID in `myWorkspaces`.
+For private Entity operations, [Workspace](../../packages/extensions/fireux-workspace/README.md)
+checks the App’s private domain binding. Initial and explicit Entity creation
+require creation permission. Access to an existing Entity requires the verified
+AppUser's exact type and document ID in `myWorkspaces` for that App.
 Create the Entity and its reference atomically. Recheck App admission and the
 reference inside write transactions. Preserve the [Project ownership safeguard](../../packages/extensions/fireux-projects/README.md)
-pending reconciliation. For Misebox Kitchens, authored Rules
-check the same relationship for direct Kitchen reads and deny client AppUser
+pending reconciliation. The Misebox Rules candidate checks the `misebox-app`
+relationship specifically for direct Kitchen reads and denies client AppUser
 writes. Stored assignments, grant indexes and timestamps confer no Kitchen
 Workspace access. See the [Kitchen acquisition source](../../packages/extensions/fireux-kitchens/entities/Kitchen/server/read.ts)
 and its [Kitchen access contract](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-and-its-records).

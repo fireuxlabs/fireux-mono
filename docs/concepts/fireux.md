@@ -9,13 +9,15 @@ These conventions guide development. Check the owner’s source for current beha
 
 ## Organisation and identity
 
-- Auth owns authenticated identity. App owns application admission.
+- Core verifies identity and App admission. Each Workspace App declares its private
+  [Workspace binding](../../packages/extensions/fireux-workspace/README.md).
 - [AppUser](../../packages/core/fireux-core/README.md#auth-and-appuser) owns participation
   in the admitted App for a verified UID.
 - [Workspace](workspace.md) owns reference validation, selection, access,
   shared Collection and Detail acquisition, and atomic Workspace Entity creation.
   Entry reads existing membership only.
-  Each Entity owns its document, response fields, capabilities and commands.
+  Each Entity owns its reference type, collection, document, response fields,
+  capabilities and commands.
 - A Project is a domain Entity independent of Apps and Ecosystems.
   A Firebase project supplies infrastructure.
 

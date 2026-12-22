@@ -2,7 +2,8 @@
 # Workspace
 ## Context and capabilities
 [Workspace](../../packages/extensions/fireux-workspace/README.md) selects the first reference
-of the requested type. On the server, the admitted App's verified AppUser must have
+of the requested type. The server checks the App’s private binding for that
+domain. The admitted App's verified AppUser must have
 the exact type and ID for private access. Client selection alone grants no authority.
 See [Project](../../packages/extensions/fireux-projects/README.md) for the temporary ownership check.
 Keep runtime operations separate from stored data.
@@ -24,7 +25,8 @@ Account can link a guest to a provider without changing UID.
 Entry never creates an AppUser, Entity or reference. Failed reads and inaccessible
 references never authorise replacement. Discard stale results on account changes.
 
-Existing creation commands remain separate. The [transaction](../../packages/extensions/fireux-workspace/server/create.ts)
+Creation requires the App’s explicit Workspace creation permission.
+The [transaction](../../packages/extensions/fireux-workspace/server/create.ts)
 rechecks admission and references and commits the Entity, reference and any permitted
 missing participation together. Firestore supplies the ID. Start with a name, empty
 description and required authority fields. Capabilities supply defaults when

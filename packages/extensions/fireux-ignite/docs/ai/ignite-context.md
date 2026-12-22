@@ -1,17 +1,17 @@
+<!-- packages/extensions/fireux-ignite/docs/ai/ignite-context.md -->
 # FireUX Ignite context
 
-Updated: 2026-11-17
-Ref: 93fd879be
+Updated: 2026-12-22
 Role: living context
 Scope: reusable FireUX app ignition and reconciliation
 
 ## Purpose and inheritance
 
-Inherit [AGENTS.md](../../../../../AGENTS.md) and [global context](../../../../../docs/ai/gpt-context.md). FireUX Ignite owns the reusable process for moving from industry needs to an app assembly and comparing that assembly with an evidenced reference build. Its intended outcome is to help creators assemble industry operating systems with connected Apps and Workspaces. Concrete product-family statements belong to the FireUX App intake context, not a neutral package catalogue.
+Inherit [AGENTS.md](../../../../../AGENTS.md) and [global context](../../../../../docs/ai/gpt-context.md). [FireUX Ignite](../../../../../docs/concepts/ignite.md) is the authoritative, provisional development method. This context covers the existing software package and preserves its earlier assembly and reconciliation work. Concrete product-family statements belong to the FireUX App intake context, not a neutral package catalogue.
 
 ## Scope, ownership and authority
 
-The package owns the brief/assembly/evidence contracts, structural reconciliation and reusable working method. It exports compiled JavaScript for execution and authored TypeScript contracts for typing and Nuxt development; it has no Nuxt registration hooks because it owns no automatically registered runtime surfaces. Apps own reference cases, concrete industry decisions, credentials, intake, transport, persistence and deployment. Existing domain packages retain models, authority and commands. Research uses the existing FireUX AI method rather than duplicating it.
+The package owns the brief/assembly/evidence contracts, structural reconciliation and the earlier software workflow. It exports compiled JavaScript for execution and authored TypeScript contracts for typing and Nuxt development; it has no Nuxt registration hooks because it owns no automatically registered runtime surfaces. Apps own reference cases, concrete industry decisions, credentials, intake, transport, persistence and deployment. Existing domain packages retain models, authority and commands. Research uses the existing FireUX AI method rather than duplicating it.
 
 Historical App requests and reconciliation examples are evidence of intent.
 Verify current consumers before claiming an operational integration.
@@ -20,7 +20,7 @@ A product service is a configured business outcome composed from capabilities an
 
 Misebox is a reference implementation, not proof that Ignition generated it. Keep business briefs independent of reference app names, routes and file structure. Record durable decisions, reasons, owners and source evidence; do not embed raw chat history, credentials or private operator/customer records. A path is a pointer, not proof that its behaviour has been tested.
 
-## One creation path
+## Earlier software design for creation
 
 The intended creation contract has two clients: the FireUX App and Codex acting
 as an authorized operator. Both use the same brief/assembly contracts and
@@ -40,17 +40,20 @@ Prove each supported path through its actual commands and preview before
 claiming it is shared. The [priority list](../../../../../docs/roadmaps/fireux-priorities.md)
 records which outcomes are selected and which still need a decision.
 
-## Shared structure first, explicit deltas second
+## Comparing assemblies during alignment
 
 The working hypothesis is that industry SaaS products share a strong architectural thread. Use the same words for the same architectural responsibility on both sides of a comparison. Keep domain substitutions in a separate view; do not describe one ecosystem as Apps and the other as salons or venues in the architectural row.
 
 [Comparison dimensions](../../src/runtime/models/industry-comparison.ts) are review lenses, not a mandatory capability catalogue, storage schema or generated folder scaffold. [compareIndustries](../../src/runtime/utils/compare-industries.ts) projects explicitly reviewed cases; it does not infer semantic equivalence. Missing observations remain unverified. Identical contract wording does not assert equal implementation readiness.
 
-Classify a real delta as configuration of a supported mechanism, composition of existing owners, or behaviour the current library cannot fully provide. Record source availability separately as existing source, partial reuse candidate or implementation needed. A different domain name is not evidence for a new framework. Conversely, a shared name must not hide a different invariant, authority boundary or lifecycle. Preserve justified exceptions such as FireUX’s Workspace-first arrival and incomplete adoption such as an absent branded tenant App.
+Classify a real delta as configuration of a supported mechanism, composition of existing owners, or behaviour the current library cannot fully provide. Record source availability separately as existing source, partial reuse candidate or implementation needed. A different domain name is not evidence for a new framework. Conversely, a shared name must not hide a different invariant, authority boundary or lifecycle. For example, FireUX retains its public homepage while the four industry Apps open their Workspace at the root.
 
 ## Building decisions and research integration
 
-The ordered working loop is owned by [ignition-method.ts](../../src/runtime/utils/ignition-method.ts); this context explains its boundaries rather than maintaining a second lifecycle. Start with business outcomes and operator roles, investigate demand, then map owned Entities, Workspaces, capabilities, Tools, product services and surfaces. Refine capabilities recursively when the evidence requires it. Do not start with a compulsory page list, storage schema or a copy of the reference app.
+The eleven stages in [ignition-method.ts](../../src/runtime/utils/ignition-method.ts)
+describe the earlier software workflow. Retain them as implementation evidence.
+Its search plan, delivery queue, infrastructure and task steps apply only to
+work commissioned in those areas. The package does not automate v0.1.
 
 **Delivery order follows demonstrated prerequisites.** Start with Core and adopt
 Workspace where the operator manages an Entity. Identify which slices are
@@ -59,7 +62,7 @@ Navigation and folder order describe how someone finds a capability. The
 [dependency-ordered Ignite proposal](../../../../../docs/handoffs/2026-11-20-entity-core-dependency-ordered-ignite.md)
 holds the unimplemented scheduling work.
 
-Use the [FireUX AI research context](../../../fireux-ai/docs/ai/research-context.md) and its [runtime method](../../../fireux-ai/src/runtime/utils/industry-research-context.ts) for research within Ignition or a selected capability. That research responsibility is reusable outside Ignition and remains FireUX AI-owned. Ignition coordinates its place in the build process; neither a link nor a method instruction proves automated research execution or context injection.
+For the existing research software, consult the [FireUX AI research context](../../../fireux-ai/docs/ai/research-context.md) and its [runtime method](../../../fireux-ai/src/runtime/utils/industry-research-context.ts) for research within Ignition or a selected capability. That research responsibility is reusable outside Ignition and remains FireUX AI-owned. Ignition coordinates its place in the build process; neither a link nor a method instruction proves automated research execution or context injection.
 
 For each domain or capability scope, preserve the greenfield question: what do people need when working in this domain? Keep parent and child observations separate. Use multiple neutral seed families, record provenance and limitations, retain empty results and unsupported demand, and never manufacture search volume, interviews or willingness to pay. AI-generated seed terms and summaries are interpretations until supported by inspected external or operator evidence.
 
@@ -105,7 +108,7 @@ Run the package typecheck, and the consuming App check when contracts change. Ve
 
 ## Infrastructure knowledge at creation
 
-The method's `infrastructure` step requires metadata discovery when creating or
+The earlier software workflow’s `infrastructure` step requires metadata discovery when creating or
 connecting a Firebase project or App. The owning Project/Ecosystem records actual
 project and web App identities and each configured database's ID, edition, mode,
 location and dated read-only evidence in its infrastructure notes. Inheriting
@@ -130,5 +133,7 @@ background, distinct from public description, instructions and approved settings
 Verify Core admission and Project relationship authority in the consuming App.
 
 ## Living maintenance
-Refresh stable scope, ownership and checks here. Keep examples with the App
+Revise the [method](../../../../../docs/concepts/ignite.md) in place when Daniel
+approves changes based on operator observations. Update its version and date.
+Refresh stable package scope, ownership and checks here. Keep examples with the App
 until a reusable method has been demonstrated.

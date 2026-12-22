@@ -9,11 +9,14 @@ export type WorkspaceRef = {
   id: string
 }
 
+function isWorkspaceType(type: unknown): type is string {
+  return typeof type === 'string' && /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(type)
+}
+
 function isWorkspaceRef(value: unknown): value is WorkspaceRef {
   if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).length !== 2) return false
   const { type, id } = value as Record<string, unknown>
-  return typeof type === 'string' && /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(type)
-    && isFirestoreDocumentId(id)
+  return isWorkspaceType(type) && isFirestoreDocumentId(id)
 }
 
 function readWorkspaceRefs(value: unknown): WorkspaceRef[] {
@@ -30,18 +33,28 @@ export async function readWorkspace(event: H3Event, uid: string, transaction?: T
   return { app, member, refs: readWorkspaceRefs(member?.get('myWorkspaces')) }
 }
 
-// Only the owning server supplies the App, reference type and collection.
+export function requireWorkspaceBinding(event: H3Event) {
+  const config = useRuntimeConfig(event)
+  const binding = config.fireux?.workspace
+  if (!binding?.appId || binding.appId !== config.public.fireux?.appId
+    || !isWorkspaceType(binding.type) || typeof binding.canCreate !== 'boolean') {
+    throw createError({ statusCode: 404, statusMessage: 'Workspace unavailable' })
+  }
+  return binding
+}
+
 export async function requireWorkspaceEntity(
   event: H3Event,
-  entity: { appId: string; type: string; collection: string },
+  entity: { type: string; collection: string },
 ) {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
-  if (useRuntimeConfig(event).public.fireux?.appId !== entity.appId) {
+  const binding = requireWorkspaceBinding(event)
+  if (binding.type !== entity.type) {
     throw createError({ statusCode: 404, statusMessage: 'Workspace unavailable' })
   }
   const { uid, signInProvider } = await requireFirebaseUser(event)
   const collection = useFirestoreServer(event).collection(entity.collection)
-  return { event, uid, signInProvider, type: entity.type, collection }
+  return { event, uid, signInProvider, type: entity.type, collection, canCreate: binding.canCreate }
 }
 
 export type WorkspaceEntityScope = Awaited<ReturnType<typeof requireWorkspaceEntity>>

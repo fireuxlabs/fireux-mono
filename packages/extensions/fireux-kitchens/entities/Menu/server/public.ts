@@ -3,19 +3,20 @@ import { customerRows, type CustomerMenu } from '../shared/sections'
 import type { Menu } from '../shared/menu.model'
 import type {
   DocumentReference,
-  Firestore,
   Transaction,
 } from 'firebase-admin/firestore'
-import { createError } from 'h3'
+import { requireActiveApp } from 'fireux-core/server/app'
+import { createError, type H3Event } from 'h3'
 import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
 import { projectKitchen } from '../../Kitchen/server/read'
 import { projectMenu } from './read'
 
 export async function readPublicMenu(
-  db: Firestore,
+  event: H3Event,
   kitchenId: string,
   menuId: string
 ) {
+  const db = useFirestoreServer(event)
   const kitchen = db.collection('kitchens').doc(kitchenId)
   const reference = kitchen.collection('menus').doc(menuId)
   const unavailable = () =>
@@ -23,6 +24,7 @@ export async function readPublicMenu(
 
   return db.runTransaction(
     async (transaction) => {
+      await requireActiveApp(event, transaction)
       const [root, document] = await transaction.getAll(kitchen, reference)
       if (!root || !document) throw unavailable()
       const venue = projectKitchen(root)

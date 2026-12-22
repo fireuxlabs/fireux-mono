@@ -22,10 +22,19 @@ It selects the first reference matching the Entity type in `app.workspace`.
 Each domain's `useXWorkspace()` passes the reactive `entityId` to `useX(id)`,
 which exposes the named Entity with `status`, `error` and `refresh`. A missing ID
 leaves Detail idle. Collections are acquired explicitly with `useXCollection()` where needed.
-[Shared reads](server/read.ts) check admission and membership, batch referenced
-documents and check the exact target again inside write transactions. Only the
-owning server supplies the App, type and collection. Entities shape their responses.
+
+Each Workspace App declares private `runtimeConfig.fireux.workspace` with
+`{ appId, type, canCreate }`. [Workspace](server/read.ts) matches that App ID
+against the running server’s `runtimeConfig.public.fireux.appId` and the type
+against the domain’s declaration. The domain supplies only its reference type
+and collection. Client selection grants no access.
+
+Private Entity reads require Core admission and the verified caller’s matching
+AppUser references. Writes recheck authority in the transaction.
 Entry and presentation never create an AppUser, Entity or reference.
-[Transactional creation](server/create.ts) remains separate. Initial creation
-requires an empty reference list and writes the Entity, reference and any missing
-participation atomically. See [Workspace](../../../docs/concepts/workspace.md).
+[Initial and explicit Entity creation](server/create.ts) both require
+`canCreate === true`. Initial creation requires an empty reference list
+and writes the Entity, reference and any missing
+participation atomically. Set `canCreate` to `false` to disable creation.
+A null environment override does not clear a compiled Nuxt setting.
+See [Workspace](../../../docs/concepts/workspace.md).

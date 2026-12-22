@@ -9,10 +9,8 @@ import { readKitchenMenus } from '../../Menu/server/read'
 import type { Kitchen } from '../shared/kitchen.model'
 import { readKitchenIdentity } from './identity'
 
-export const kitchenWorkspace = { appId: 'misebox-app', type: 'kitchen', collection: 'kitchens' } as const
-
 export function requireKitchenWorkspace(event: H3Event) {
-  return requireWorkspaceEntity(event, kitchenWorkspace)
+  return requireWorkspaceEntity(event, { type: 'kitchen', collection: 'kitchens' })
 }
 
 export function projectKitchen(snapshot: DocumentSnapshot) {

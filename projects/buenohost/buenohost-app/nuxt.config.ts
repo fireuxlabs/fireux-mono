@@ -1,4 +1,7 @@
+// projects/buenohost/buenohost-app/nuxt.config.ts
 import { ecosystemId, firebase, firebaseClient } from './firebase.config'
+
+const appId = 'buenohost-app'
 
 export default defineNuxtConfig({
   app: {
@@ -19,9 +22,12 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     firebase,
-    fireux: { ecosystemId },
+    fireux: {
+      ecosystemId,
+      workspace: { appId, type: 'property', canCreate: true },
+    },
     public: {
-      fireux: { appId: 'buenohost-app' },
+      fireux: { appId },
       firebaseClient,
     },
   },

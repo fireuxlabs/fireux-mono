@@ -8,9 +8,8 @@ description. Firestore supplies the ID.
 [Core](../../core/fireux-core/README.md) owns authentication, admission
 and AppUser participation. [Workspace](../fireux-workspace/README.md) owns
 reference validation, selection and transactional creation. The [Portfolio
-handlers](server/api/portfolio/) bind those operations to `granite-app`,
-the `portfolio` reference type and the `portfolios` collection in Granite’s
-named database. The separate [POST /api/portfolio](server/api/portfolio/index.post.ts)
+handlers](server/api/portfolio/) supply the `portfolio` reference type and
+the `portfolios` collection. The separate [POST /api/portfolio](server/api/portfolio/index.post.ts)
 creates the first Portfolio, its reference and missing participation together. Historical roles grant no access.
 
 [usePortfolio(id)](entities/Portfolio/composables/usePortfolio.ts) reads one Portfolio.

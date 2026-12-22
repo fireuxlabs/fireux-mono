@@ -1,9 +1,10 @@
+// packages/extensions/fireux-agencies/entities/Agency/server/read.ts
 import { readWorkspaceEntityDetail, requireWorkspaceEntity } from 'fireux-workspace/server/read'
 import { createError, getRouterParam, type H3Event } from 'h3'
 import type { Agency } from './agency.model'
 
 export function requireAgencyWorkspace(event: H3Event) {
-  return requireWorkspaceEntity(event, { appId: 'fairtrace-app', type: 'agency', collection: 'agencies' })
+  return requireWorkspaceEntity(event, { type: 'agency', collection: 'agencies' })
 }
 
 export async function readAgencyDetail(event: H3Event) {

@@ -1,13 +1,15 @@
+<!-- projects/fireux/fireux-app/docs/ai/ignition-intake-context.md -->
 # FireUX App Ignition intake context
 
-Updated: 2026-11-15
-Ref: 93fd879be
+Updated: 2026-12-22
 Role: living context
 Scope: FireUX App Ignition requests and private delivery tracking
 
 ## Purpose and inheritance
 
-Inherit [AGENTS.md](../../../../../AGENTS.md) and [global context](../../../../../docs/ai/gpt-context.md). This context owns the App-specific request and delivery workflow. The reusable build process belongs to [fireux-ignite](../../../../../packages/extensions/fireux-ignite/docs/ai/ignite-context.md).
+Inherit [AGENTS.md](../../../../../AGENTS.md) and [global context](../../../../../docs/ai/gpt-context.md). This context owns the App-specific request and delivery workflow. Use [FireUX Ignite](../../../../../docs/concepts/ignite.md) for the development method.
+The [package context](../../../../../packages/extensions/fireux-ignite/docs/ai/ignite-context.md)
+describes earlier assembly and reconciliation software.
 
 ## Scope, ownership and authority
 

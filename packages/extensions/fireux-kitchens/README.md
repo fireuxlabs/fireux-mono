@@ -24,8 +24,7 @@ Kitchens owns price validation for Menu and Shift. Menu prices accept
 nonnegative amounts with up to two decimal places.
 Firestore supplies the ID through the document path. Workspace
 creation writes only `My Kitchen` and an empty description alongside the typed
-Misebox AppUser reference in one transaction. Workspace access comes from
-that reference. Publication slugs, Place links, assignments and
+AppUser reference in one transaction. Publication slugs, Place links, assignments and
 audit metadata sit outside the active Kitchen contract. Existing stored
 fields are preserved.
 
@@ -71,14 +70,14 @@ Logo editing, cover images and other branding controls remain deferred.
 
 The [native Kitchen layer](nuxt.config.ts) is consumed as `fireux-kitchens`
 by [Misebox](../../../projects/misebox/misebox-app/README.md).
-The [Kitchen server operations](entities/Kitchen/server/read.ts) and
-[public Menu endpoint](server/api/public-menu/%5Bid%5D/%5BmenuId%5D.get.ts)
-require the `misebox-app` identity. Public reads follow the
-[Menu publication policy](entities/Menu/server/public.ts).
-The verified caller’s Misebox AppUser at
-`apps/misebox-app/users/{uid}` must contain the exact `{ type: 'kitchen', id }`
+The [Kitchen domain](entities/Kitchen/server/read.ts) supplies `kitchen` and
+`kitchens` to [Workspace](../fireux-workspace/README.md). The verified caller’s
+AppUser at `apps/{appId}/users/{uid}` must contain the exact `{ type: 'kitchen', id }`
 in `myWorkspaces` for Collection, Detail and updates. The server owns the
 array and rechecks the reference in write transactions.
+
+The [public Menu endpoint](server/api/public-menu/%5Bid%5D/%5BmenuId%5D.get.ts)
+uses separate [public delivery and publication checks](../../../docs/concepts/family-menu.md#publication-and-customer-access).
 
 See [Kitchen reads](entities/Kitchen/server/read.ts) and the
 [acquisition convention](../../../docs/concepts/fireux.md#server-acquisition).

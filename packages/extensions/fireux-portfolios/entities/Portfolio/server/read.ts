@@ -1,3 +1,4 @@
+// packages/extensions/fireux-portfolios/entities/Portfolio/server/read.ts
 import type { DocumentSnapshot } from 'firebase-admin/firestore'
 import {
   readWorkspaceEntityCollection, readWorkspaceEntityDetail, requireWorkspaceEntity,
@@ -6,7 +7,7 @@ import { createError, getRouterParam, type H3Event } from 'h3'
 import type { Portfolio } from './portfolio.model'
 
 export function requirePortfolioWorkspace(event: H3Event) {
-  return requireWorkspaceEntity(event, { appId: 'granite-app', type: 'portfolio', collection: 'portfolios' })
+  return requireWorkspaceEntity(event, { type: 'portfolio', collection: 'portfolios' })
 }
 
 function projectPortfolio(snapshot: DocumentSnapshot): (Portfolio & { id: string }) | undefined {

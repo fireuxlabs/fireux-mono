@@ -1,7 +1,7 @@
+<!-- docs/ai/giraffe-context.md -->
 # FireUX Shape context
 
-Updated: 2026-11-30  
-Ref: e66377f17  
+Updated: 2026-12-22
 Role: living context  
 Scope: industry-neutral value discovery and product organisation
 
@@ -11,12 +11,13 @@ forward under the new name. Historical handoffs retain the Giraffe name.
 ## Purpose and ownership
 
 Inherit [AGENTS.md](../../AGENTS.md) and [repository working guidance](gpt-context.md).
-Shape owns the method and analysis. Trace owns industry research and
-requirement discovery. Ignite turns approved decisions into application plans.
+[FireUX Ignite](../concepts/ignite.md) owns the development process.
+Trace investigates the work. Shape organises the operator’s responsibilities,
+outcomes and capabilities after independent concept design.
 Daniel determines product direction and architecture.
 
-When commissioned to complete a design cycle, Shape owns the progression
-from the available handoff through alignment, presentation, and evaluation.
+When commissioned to complete a design cycle, carry the Shape analysis
+through alignment, presentation and evaluation.
 Carry bounded assumptions forward as proposals and surface decisions with
 their evidence, alternatives, and consequences at a consolidated approval
 gate. Pause earlier only when a missing decision makes meaningful progress
@@ -30,6 +31,9 @@ product alignment. Misebox is the first practice case for this boundary.
 See the [FireUX canon](../concepts/fireux.md), and [Workspace concept](../concepts/workspace.md).
 
 ## Method
+
+When a case uses cards, the following technique supports Shape. Keep the
+independent concept available when comparing it with the aligned design.
 
 1. Take Trace's flat information, capability, and process inventories as
    input. Retain the original cards and their provenance. Flag missing

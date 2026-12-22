@@ -347,6 +347,12 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   assert.equal((await api(menu)).published, false)
   await anonymousGet(404)
   await api(menu, 'PATCH', { action: 'publish' })
+  const registrationData = (await app.get()).data()
+  await app.update({ status: 'inactive' })
+  await anonymousGet(404)
+  await app.delete()
+  await anonymousGet(404)
+  await app.set(registrationData)
   const published = await anonymousGet(200)
   assert.equal(published.currency, 'CHF')
   assert.deepEqual(published.items, [

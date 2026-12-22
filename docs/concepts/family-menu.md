@@ -109,6 +109,12 @@ owns configuration validation. The Menu command validates MenuItem amounts.
 
 ## Publication and customer access
 
+Only [Misebox](../../projects/misebox/misebox-app/nuxt.config.ts) currently
+declares private `runtimeConfig.fireux.publicMenuAppId`. The [public endpoint](../../packages/extensions/fireux-kitchens/server/api/public-menu/%5Bid%5D/%5BmenuId%5D.get.ts)
+requires it to match the running App ID. The [Menu reader](../../packages/extensions/fireux-kitchens/entities/Menu/server/public.ts)
+checks active App admission through Core in the read transaction. Guests need
+no user identity or Workspace membership.
+
 A Menu starts private. Publish and Withdraw write `published`. Only an explicit
 `true` enables the public route. The reader checks `public_menu_enabled` only
 when `published` is absent on an unmigrated document. Publishing requires

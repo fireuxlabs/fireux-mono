@@ -4,7 +4,7 @@ import { readWorkspaceEntityCollection, readWorkspaceEntityDetail, requireWorksp
 import { createError, getRouterParam, type H3Event } from 'h3'
 import type { Project } from './project.model'
 
-export const projectWorkspace = { appId: 'fireux-app', type: 'project', collection: 'projects' } as const
+export const projectWorkspace = { type: 'project', collection: 'projects' } as const
 
 function toProjectResponse(snapshot: DocumentSnapshot, uid: string) {
   const project = snapshot.data()

@@ -9,8 +9,8 @@ The [layer](nuxt.config.ts) registers its components and composables.
 [useAgencyWorkspace](entities/Agency/composables/useAgencyWorkspace.ts) binds the
 first matching reference to Detail and the sidebar footer.
 
-[Handlers](server/api/agency/) bind the verified `fairtrace-app` user to
-`agency` references and the `agencies` collection. [Reads](entities/Agency/server/read.ts)
+[Handlers](server/api/agency/) use the admitted AppUser’s `agency` references
+for private access to `agencies`. [Reads](entities/Agency/server/read.ts)
 return only the document ID and supported model fields. A bodyless
 [POST /api/agency](entities/Agency/server/create.ts) delegates first creation
 to [Workspace](../fireux-workspace/README.md), which commits the Agency,

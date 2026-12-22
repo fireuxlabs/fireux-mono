@@ -1,3 +1,4 @@
+// packages/extensions/fireux-workspace/server/create.ts
 import { createAppUser } from 'fireux-core/server/app-user/create'
 import { createError } from 'h3'
 import { readWorkspace, type WorkspaceEntityScope } from './read'
@@ -7,6 +8,9 @@ export async function createWorkspaceEntity(
   document: Record<string, unknown>,
   mode: 'initial' | 'explicit' = 'initial',
 ) {
+  if (scope.canCreate !== true) {
+    throw createError({ statusCode: 403, statusMessage: 'Entity creation is unavailable' })
+  }
   const { event, uid, type, collection } = scope
   const entity = collection.doc()
 
