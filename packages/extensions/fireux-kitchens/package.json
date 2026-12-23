@@ -6,8 +6,12 @@
   "type": "module",
   "exports": "./nuxt.config.ts",
   "dependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
     "fireux-core": "workspace:*",
-    "fireux-workspace": "workspace:*"
+    "fireux-workspace": "workspace:*",
+    "pdfjs-dist": "5.6.205",
+    "tesseract.js": "7.0.0",
+    "tesseract.js-core": "7.0.0"
   },
   "peerDependencies": {
     "@nuxt/ui": "^4.12.0",

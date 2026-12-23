@@ -4,6 +4,7 @@ import {
   readWorkspaceEntityDetail, requireWorkspaceEntity, type WorkspaceEntityScope,
 } from 'fireux-workspace/server/read'
 import { createError, getRouterParam, type H3Event } from 'h3'
+import { readKitchenMenus } from '../../Menu/server/read'
 import type { Kitchen } from '../shared/kitchen.model'
 import { readKitchenIdentity } from './identity'
 
@@ -20,6 +21,7 @@ export function projectKitchen(snapshot: DocumentSnapshot) {
   return {
     id: snapshot.id, name, description,
     identity: readKitchenIdentity(kitchen),
+    menus: readKitchenMenus(kitchen.menus),
   } satisfies Kitchen & { id: string }
 }
 

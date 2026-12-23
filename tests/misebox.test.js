@@ -160,15 +160,22 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   await api(kitchen, 'GET', undefined, 409)
   await api(kitchen + '/items', 'POST', { name: 'Invalid scope', category: 'food' }, 409)
   await membership.update({ myWorkspaces: [...refs, ...refs] })
-  const safeKitchen = { id: kitchenId, name: 'My Kitchen', description: '', identity: { visible: false } }
+  const baseKitchen = { id: kitchenId, name: 'My Kitchen', description: '', identity: { visible: false } }
+  const defaultKitchen = { ...baseKitchen, menus: { hello: 'world', translation: false } }
+  assert.deepEqual(await api(kitchen), defaultKitchen)
+  assert.deepEqual((await kitchenRef.get()).data(), { name: 'My Kitchen', description: '' })
+  await kitchenRef.update({ menus: { translation: 'true' } })
+  assert.deepEqual(await api(kitchen), defaultKitchen)
+  const safeKitchen = { ...baseKitchen, menus: { hello: 'world', translation: true } }
+  const storedMenus = { translation: true, internal: 'private', hello: 'legacy' }
   await kitchenRef.update({
     internal: 'private', 'identity.internal': 'private', 'identity.logoBackgroundColor': '#ffffff',
-    menus: { translation: true }, items: {},
+    menus: storedMenus, items: { internal: 'private' },
   })
   assert.deepEqual(await api(kitchen), safeKitchen)
   await membership.update({ myWorkspaces: refs })
   assert.equal((await menus.get()).empty, true)
-  for (const patch of [{}, { name: ' ' }, { name: 'Denied', menus: {} }, { visible: 'false' }, { currency: 'bad' }]) {
+  for (const patch of [{}, { name: ' ' }, { name: 'Denied', menus: {} }, { items: {} }, { visible: 'false' }, { currency: 'bad' }]) {
     await api(kitchen, 'PATCH', patch, 400)
   }
   assert.deepEqual(await api(kitchen), safeKitchen)
@@ -282,6 +289,8 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   assert.deepEqual(await api(kitchen, 'PATCH', { description: ' Lunch ' }), { description: 'Lunch' })
   await api(kitchen, 'PATCH', { name: 'Denied', currency: 'USD' }, 409)
   assert.deepEqual((await kitchenRef.get()).data(), { ...beforeEdit, name: 'Bistro', description: 'Lunch' })
+  assert.deepEqual((await kitchenRef.get()).get('menus'), storedMenus)
+  assert.deepEqual((await api(kitchen)).menus, safeKitchen.menus)
   await api(menu, 'PATCH', price)
   await api(menu, 'PATCH', { ...price, price: -1 }, 400)
   await api(itemPath, 'PATCH', { description: 'Seasonal' })

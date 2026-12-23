@@ -1,6 +1,11 @@
 // packages/extensions/fireux-kitchens/entities/Menu/shared/menu.model.ts
 import type { MenuTheme } from './theme'
 
+export type KitchenMenus = {
+  hello: string
+  translation: boolean
+}
+
 export type Menu = {
   name: string
   description: string

@@ -3,6 +3,9 @@
   <div class="workspace-page">
     <UBreadcrumb :items="[{ label: 'Menus', to: '/workspace/menus', icon: 'i-lucide-arrow-left' }, { label: menu?.name ?? 'Menu' }]" />
     <UAlert v-if="kitchenError" color="error" title="Could not open this Kitchen." />
+    <UAlert v-else-if="lookup && (lookup.error.value || (lookup.data.value && !resolvedId))" color="error" title="Could not find this Menu.">
+      <template #actions><UButton label="Back to Menus" color="neutral" to="/workspace/menus" /></template>
+    </UAlert>
     <UAlert v-else-if="error || catalogueError" color="error" :title="error ? 'Could not load this Menu.' : 'Could not load the Item catalogue.'">
       <template #actions>
         <UButton label="Try again" color="neutral" @click="error ? refresh() : refreshItems()" />
@@ -23,7 +26,6 @@
         </div>
       </header>
       <UAlert v-if="failure" :title="failure" color="error" close @update:open="failure = ''" />
-      <UAlert v-if="!preview" color="warning" title="Check for missing Items or Kitchen currency before publishing." />
       <div v-if="dirty" class="workspace-actions" role="status">
         Unsaved changes
         <UButton label="Discard changes" color="neutral" variant="outline" :disabled="saving" @click="discard" />
@@ -40,11 +42,12 @@
         :busy="saving" :save="save" :create-item="dirty ? undefined : createItem"
       />
     </template>
-    <UProgress v-else-if="status === 'pending' || catalogueStatus === 'pending'" aria-label="Loading Menu" />
+    <UProgress v-else-if="lookup?.status.value === 'pending' || status === 'pending' || catalogueStatus === 'pending'" aria-label="Loading Menu" />
   </div>
 </template>
 
 <script setup lang="ts">
+import { resolveStudioId, studioKey } from '../shared/link'
 import { isPrice } from '../../Kitchen/shared/price'
 import type { KitchenItemFields } from '../../Kitchen/records/Item/shared/item.model'
 import type { MenuCommand } from '../shared/menu.command'
@@ -55,7 +58,12 @@ import type { SectionDraft } from './Items.vue'
 
 const props = defineProps<{ menuId?: string }>()
 const { kitchen, error: kitchenError, menus, items } = useKitchenWorkspace()
-const { data: menu, status, error, refresh, scopeKey, saving, update } = menus.detail(() => props.menuId)
+const lookup = studioKey(props.menuId ?? '') ? menus.collection() : undefined
+const resolvedId = computed(() => lookup
+  ? resolveStudioId(props.menuId!, lookup.data.value ?? [])
+  : props.menuId)
+if (lookup?.data.value && !resolvedId.value) void lookup.refresh()
+const { data: menu, status, error, refresh, scopeKey, saving, update } = menus.detail(resolvedId)
 const { data: catalogue, status: catalogueStatus, error: catalogueError, refresh: refreshItems, create } = items.collection()
 const byId = computed(() => new Map(catalogue.value?.map(item => [item.id, item])))
 const toast = useToast()

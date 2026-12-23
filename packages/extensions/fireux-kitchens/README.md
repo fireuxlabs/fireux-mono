@@ -28,14 +28,42 @@ AppUser reference in one transaction. Publication slugs, Place links, assignment
 audit metadata sit outside the active Kitchen contract. Existing stored
 fields are preserved.
 
+Private Kitchen reads expose [Menu configuration](entities/Menu/server/read.ts)
+as `kitchen.menus`. The demonstration value is `hello: 'world'` and
+`translation` defaults to false unless the stored value is exactly true.
+`kitchen.items` has no settings yet. Creation and edits leave both maps
+untouched. The separate `menus` and `items` returned by
+[useKitchenWorkspace](entities/Kitchen/composables/useKitchenWorkspace.ts)
+operate on records in the Kitchen's subcollections.
 
 First creation establishes missing App participation and starts with no Menus.
 [Menu creation](entities/Menu/server/create.ts) accepts a name and optional description.
 Each request creates a separate, empty, unpublished Linen Menu with a generated ID.
-Only these Menus carry `createdIndividually: true`. A bodyless request adds the
+Individual drafts, including imports, carry `createdIndividually: true`.
+A bodyless request adds the
 three editable defaults atomically while the Collection is empty or contains
 only individually created Menus. Renames and duplicate names have no effect on
 that check. Existing unmarked Menus still prevent a second batch.
+
+[Upload existing Menu](entities/Menu/components/Import.vue) reads PDFs and
+images in the browser with PDF.js and local English OCR. Operators can add
+files across selections and remove individual photos before import. The
+reader processes files in order, skipping byte-identical files. It sends one set of
+extracted fields after reading all files. Operators edit the draft in Studio.
+[Import](entities/Menu/server/import.ts) rechecks the Kitchen, currency, Item
+links and any empty Food or Drinks drafts in one transaction. It creates an
+unpublished Menu and missing Items. The ordered file digest on that Menu identifies
+repeat submissions within the Kitchen. No source file is stored.
+
+The separate [Menu vision benchmark](../../../tests/menu-vision.mjs) is a
+development check. It does not run on an operator upload. With approved page
+images in print order, `NODE_ENV=development node tests/menu-vision.mjs --codex page*.png`
+sends the pages through the [Codex transport](../fireux-ai/README.md) and
+prints a proposed Menu. Keep the result outside the repository. Run
+`node tests/menu-vision.mjs --check result.json reference.json 6` offline,
+using the actual page count and an independent transcription. This compares
+ordered offerings, Item reuse, categories, options and prices. Review wording
+against the original pages. The benchmark has no Kitchen write authority.
 
 [Menu](entities/Menu/shared/menu.model.ts) is a Kitchen-scoped Entity.
 Each MenuItem references one Kitchen Item. Availability is a boolean on

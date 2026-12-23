@@ -1,6 +1,7 @@
 // packages/extensions/fireux-kitchens/entities/Menu/composables/useKitchenMenu.ts
 import type { MaybeRefOrGetter } from 'vue'
 import type { Menu } from '../shared/menu.model'
+import type { MenuImport } from '../shared/import'
 import type { MenuCommand } from '../shared/menu.command'
 
 export function useKitchenMenu(kitchenIdSource: MaybeRefOrGetter<string | undefined>) {
@@ -25,12 +26,16 @@ export function useKitchenMenu(kitchenIdSource: MaybeRefOrGetter<string | undefi
     watch(scopeKey, cancel, { flush: 'sync' })
     onScopeDispose(cancel)
 
-    async function post(fields?: Pick<Menu, 'name' | 'description'>) {
+    async function post(fields?: Pick<Menu, 'name' | 'description'> | MenuImport, refreshItems?: () => Promise<unknown>) {
       if (request.value || !enabled.value || status.value !== 'success' || !data.value) return
       const controller = new AbortController()
       request.value = controller
       try {
-        const result = await $firebaseFetch(path.value, { method: 'POST', body: fields, signal: controller.signal })
+        const options = { method: 'POST', body: fields, signal: controller.signal } as const
+        const result = fields && 'source' in fields
+          ? await $firebaseFetch(`/api/kitchen/${encodeURIComponent(kitchenId.value!)}/menu-import` as const, options)
+          : await $firebaseFetch(path.value, options)
+        if (!controller.signal.aborted && refreshItems) await refreshItems()
         if (!controller.signal.aborted) return result
       } catch (cause) {
         if (!controller.signal.aborted) throw cause
@@ -39,8 +44,8 @@ export function useKitchenMenu(kitchenIdSource: MaybeRefOrGetter<string | undefi
       }
     }
 
-    async function create(fields: Pick<Menu, 'name' | 'description'>) {
-      const result = await post(fields)
+    async function create(fields: Pick<Menu, 'name' | 'description'> | MenuImport, refreshItems?: () => Promise<unknown>) {
+      const result = await post(fields, refreshItems)
       if (result && 'id' in result) return result
     }
 

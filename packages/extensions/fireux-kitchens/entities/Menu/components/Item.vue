@@ -1,6 +1,6 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Item.vue -->
 <template>
-  <article tabindex="-1" :id="'item-' + row.id" :class="{ changed: draft }" @keydown.esc="organising = false">
+  <article tabindex="-1" :class="{ changed: draft }" @keydown.esc="organising = false">
     <ULink v-if="item" class="dish" :title="item.name" :to="'/workspace/items/' + encodeURIComponent(item.id)">
       <div class="photo-frame photo-frame--card"><FirePhoto :src="item.image" /></div>
       <span>

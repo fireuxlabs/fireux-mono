@@ -19,7 +19,7 @@
           <h2 id="appears-on" class="workspace-label">Appears on</h2>
           <ULink
             v-for="menu in item.appearsOn" :key="menu.id + '/' + menu.menuItemId" raw
-            :to="{ path: '/workspace/menus/' + encodeURIComponent(menu.id), query: { menuItemId: menu.menuItemId } }"
+            :to="{ path: studioLink(menu), query: { menuItemId: menu.menuItemId } }"
           >
             <strong>{{ menu.name }}<template v-if="menu.menuItemName"> · {{ menu.menuItemName }}</template> <UIcon name="i-lucide-arrow-up-right" /></strong>
             <span v-if="!menu.options">{{ formatPrice(menu.price, kitchen.identity.currency, 'de-CH') ?? 'Unpriced' }}</span>
@@ -38,6 +38,7 @@
 </template>
 
 <script setup lang="ts">
+import { studioLink } from '../../../../Menu/shared/link'
 import { formatPrice } from 'fireux-core/format-price'
 
 const props = defineProps<{ itemId?: string }>()

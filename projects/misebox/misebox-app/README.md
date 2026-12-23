@@ -52,10 +52,18 @@ as the dated, searchable books. Dates and times use the operator's local clock.
 
 ## Menu management and publication
 
-New Kitchens start without Menus. Choose **New Menu** to name a draft and open
-Menu Studio. A description is optional. You can also add Food, Drinks and
-Merchandise together, even if you started with a custom Menu. Each cover shows
-the Menu's appearance, publication state and offering and section counts.
+New Kitchens start without Menus. Choose **New Menu** then **Create blank Menu**
+or **Upload existing Menu**. Select PDFs and photos together or add them
+one at a time. On touch devices, **Take photo** adds another page.
+Remove unwanted files, then choose **Import Menu**. The browser reads
+the files in the order shown as one unpublished draft, up to
+eight pages total and 12 MB per file. Files stay on the device. **View Menu**
+opens Studio. Selecting the same files in the same order reopens the draft.
+
+You can add Food, Drinks and Merchandise together before or after creating
+individual Menus. Import copies offerings once to existing empty Food and
+Drinks drafts when each name has a single match. Their prices and options
+are independent. Availability follows the shared Kitchen Item.
 
 The [Items page](app/pages/workspace/items/index.vue) renders
 [KitchenItemCollection](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Collection.vue).
@@ -79,7 +87,12 @@ Changing category leaves saved MenuItems intact.
 
 [Menu Detail](../../../packages/extensions/fireux-kitchens/entities/Menu/components/Detail.vue)
 acquires the Menu and Kitchen Item catalogue independently.
-Select a section or Unassigned to view its MenuItems. Choose **Edit MenuItem** under the row actions
+Studio opens on **All**, showing the Menu in section order, followed by any
+unassigned offerings. The section picker filters the list. A link from an
+Item opens the relevant section and focuses its offering. For generated IDs,
+Studio links use the Menu name and a short ID from the current Kitchen.
+Existing full-ID links still work. Customer links are unchanged.
+Choose **Edit MenuItem** under the row actions
 to change its name, sections, pricing and extras. Select multiple sections to
 share the same MenuItem. Choose **Another MenuItem** for an independent sale
 of the same preparation. Removing a section moves only its otherwise unlinked

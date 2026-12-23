@@ -9,7 +9,10 @@
       >
         <UButton label="New Menu" icon="i-lucide-plus" color="neutral" size="xl" :disabled="creating" />
         <template #body>
-          <KitchenMenuForm :busy="creating" :create="createMenu" @close="open = false" />
+          <KitchenMenuForm v-if="blank" :busy="creating" :create="createMenu" @close="open = false" />
+          <KitchenMenuImport v-else-if="open" :menus="menuList" :submit="create" @imported="imported = true">
+            <UButton label="Create blank Menu" icon="i-lucide-file-plus" color="neutral" variant="outline" size="xl" @click="blank = true" />
+          </KitchenMenuImport>
         </template>
       </UModal>
     </header>
@@ -29,7 +32,7 @@
     <UPageGrid v-else-if="menuList">
       <ULink
         v-for="menu in menuList" :key="menu.id" raw class="menu-link"
-        :to="'/workspace/menus/' + encodeURIComponent(menu.id)"
+        :to="studioLink(menu, menuList)"
       >
         <KitchenMenuCard :menu="menu" />
       </ULink>
@@ -43,19 +46,27 @@
 </template>
 
 <script setup lang="ts">
+import { studioLink } from '../shared/link'
 import type { Menu } from '../shared/menu.model'
 
 const { menus } = useKitchenWorkspace()
 const { data: menuList, status, error, refresh, scopeKey, create, createDefaults, creating } = menus.collection()
 const toast = useToast()
 const open = ref(false)
+const blank = ref(false)
+const imported = ref(false)
+watch(open, value => {
+  if (!value && imported.value) void refresh()
+  blank.value = imported.value = false
+})
 watch(scopeKey, () => { open.value = false })
 
 async function createMenu(fields: Pick<Menu, 'name' | 'description'>) {
   try {
     const menu = await create(fields)
     if (!menu) return false
-    await navigateTo('/workspace/menus/' + encodeURIComponent(menu.id))
+    open.value = false
+    await navigateTo(studioLink({ id: menu.id, name: fields.name }, menuList.value))
     return true
   } catch {
     toast.add({ title: 'Could not create the Menu. Try again.', color: 'error' })

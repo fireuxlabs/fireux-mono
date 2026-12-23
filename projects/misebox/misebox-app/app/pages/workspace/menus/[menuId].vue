@@ -1,6 +1,6 @@
 <!-- projects/misebox/misebox-app/app/pages/workspace/menus/[menuId].vue -->
 <template>
-  <KitchenMenuDetail :menu-id="menuId" />
+  <KitchenMenuDetail :key="menuId" :menu-id="menuId" />
 </template>
 
 <script setup lang="ts">

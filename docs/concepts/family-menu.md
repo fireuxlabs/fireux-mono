@@ -59,9 +59,12 @@ show Unassigned without a heading and exclude internal IDs from customer rows.
 
 The Kitchen's `menus` subcollection determines which Menus exist.
 [Create a Menu](../../packages/extensions/fireux-kitchens/entities/Menu/server/create.ts)
-with a name and optional description. Names may repeat. Each Menu starts as
-an empty unpublished document. The optional Food, Drinks and Merchandise set
-can be added once, before or after creating individual Menus.
+with a name and optional description. Names may repeat. Blank Menus start empty.
+An [import](../../packages/extensions/fireux-kitchens/entities/Menu/server/import.ts)
+combines the selected pages into one Menu. Both start unpublished. The optional Food,
+Drinks and Merchandise set can be added once, before or after creating individual
+Menus. Import populates matching empty Food and Drinks drafts once.
+The copies reference the same Kitchen Items and own separate MenuItems.
 Catalogue creation saves only the Item. Creation in a Menu saves the Item
 and its MenuItem atomically. Every Menu accepts mixed categories.
 Renaming a Menu or reclassifying an Item leaves membership intact.

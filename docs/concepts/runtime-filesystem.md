@@ -86,7 +86,9 @@ from `fireux-workspace/entity` for name and description.
 and [Business](../../packages/extensions/fireux-businesses/entities/Business/server/business.model.ts)
 define their persisted fields in their Entity's `server/` directory.
 [Kitchen](../../packages/extensions/fireux-kitchens/entities/Kitchen/shared/kitchen.model.ts)
-extends `WorkspaceEntity` with its optional identity configuration.
+extends `WorkspaceEntity` with optional identity, Menu and Item configuration.
+The [Menu reader](../../packages/extensions/fireux-kitchens/entities/Menu/server/read.ts)
+supplies Kitchen-wide Menu defaults independently of Menu records and operations.
 
 Follow the [Canon](fireux.md#model-driven-file-organisation) when splitting
 operations or contracts. For example, a split update lives under the owner's

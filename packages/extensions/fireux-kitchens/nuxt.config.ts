@@ -1,6 +1,12 @@
 // packages/extensions/fireux-kitchens/nuxt.config.ts
 export default defineNuxtConfig({
   srcDir: 'app',
+  nitro: {
+    publicAssets: [{
+      dir: import.meta.dirname + '/node_modules/@tesseract.js-data/eng/4.0.0_best_int',
+      baseURL: '/menu-reader',
+    }],
+  },
   css: [import.meta.dirname + '/app/assets/styles/workspace.css'],
   components: [
     { path: '../entities/Kitchen/components', prefix: 'Kitchen' },
