@@ -1,49 +1,43 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Form.vue -->
 <template>
-  <form class="workspace-form" @submit.prevent="save" @keydown.esc="!busy && cancel()">
-    <UFormField label="Menu name" required>
-      <UInput class="field" size="xl" :model-value="name ?? menu?.name" @update:model-value="name = $event" :disabled="busy" maxlength="80" required />
+  <UForm class="workspace-form" :state="fields" @submit="save">
+    <UFormField label="Name" required>
+      <UInput v-model="fields.name" class="field" maxlength="80" required autofocus :disabled="saving" />
     </UFormField>
-    <UFormField label="Description" hint="Optional">
-      <UTextarea class="field" size="xl" :model-value="description ?? menu?.description" @update:model-value="description = $event" maxlength="500" :disabled="busy" autoresize />
+    <UFormField label="Description">
+      <UTextarea v-model="fields.description" class="field" maxlength="500" autoresize :disabled="saving" />
     </UFormField>
+    <UAlert v-if="failed" color="error" title="Could not save. Please try again." />
     <div class="workspace-actions">
-      <UButton size="xl" type="submit" :label="menu ? 'Save details' : 'Create Menu'" :loading="busy" color="neutral" :disabled="busy || !canSave" />
-      <UButton size="xl" label="Cancel" color="neutral" variant="ghost" :disabled="busy" @click="cancel" />
+      <UButton type="submit" color="neutral" label="Save" :loading="saving" :disabled="!fields.name.trim() || unchanged" />
+      <UButton color="neutral" label="Cancel" variant="ghost" :disabled="saving" @click="emit('close')" />
     </div>
-  </form>
+  </UForm>
 </template>
 
 <script setup lang="ts">
-import type { MenuChanges, MenuCommand } from '../shared/menu.command'
 import type { Menu } from '../shared/menu.model'
 
-const props = defineProps<{ busy: boolean } & ({
-  menu: Menu
-  changes: Pick<MenuChanges, 'name' | 'description'>
-  save: (command: MenuCommand) => Promise<boolean>
-} | {
-  menu?: never
-  create: (fields: Pick<Menu, 'name' | 'description'>) => Promise<boolean>
-})>()
+const props = defineProps<{
+  value?: { name: string; description?: string }
+  submit: (fields: Pick<Menu, 'name' | 'description'>) => Promise<boolean>
+}>()
 const emit = defineEmits<{ close: [] }>()
-const name = defineModel<string>('name')
-const description = defineModel<string>('description')
-const canSave = computed(() => props.menu
-  ? props.changes.name !== '' && Object.keys(props.changes).length > 0
-  : !!name.value?.trim())
-
-function cancel() {
-  name.value = undefined
-  description.value = undefined
-  emit('close')
-}
+const initial = { name: props.value?.name ?? '', description: props.value?.description ?? '' }
+const fields = reactive({ ...initial })
+const unchanged = computed(() => fields.name.trim() === initial.name && fields.description.trim() === initial.description)
+const saving = ref(false)
+const failed = ref(false)
 
 async function save() {
-  if (props.busy || !canSave.value) return
-  const saved = props.menu
-    ? await props.save({ action: 'edit', ...props.changes })
-    : await props.create({ name: name.value?.trim() ?? '', description: description.value?.trim() ?? '' })
-  if (saved) cancel()
+  if (saving.value || unchanged.value || !fields.name.trim()) return
+  saving.value = true
+  try {
+    if (await props.submit({ name: fields.name.trim(), description: fields.description.trim() })) emit('close')
+  } catch {
+    failed.value = true
+  } finally {
+    saving.value = false
+  }
 }
 </script>

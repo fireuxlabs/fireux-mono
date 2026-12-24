@@ -9,7 +9,8 @@ export function useKitchenMenu(kitchenIdSource: MaybeRefOrGetter<string | undefi
   const { $firebaseFetch } = useNuxtApp()
   const kitchenId = computed(() => toValue(kitchenIdSource))
   const enabled = computed(() => !!user.value && !!kitchenId.value && kitchenId.value !== '.' && kitchenId.value !== '..')
-  const path = computed(() => `/api/kitchen/${encodeURIComponent(kitchenId.value ?? '')}/menus` as const)
+  const kitchenPath = computed(() => `/api/kitchen/${encodeURIComponent(kitchenId.value ?? '')}` as const)
+  const path = computed(() => `${kitchenPath.value}/menus` as const)
 
   function collection() {
     const scopeKey = computed(() => `kitchen:menu-collection:${user.value?.uid ?? ''}:${path.value}`)
@@ -26,17 +27,16 @@ export function useKitchenMenu(kitchenIdSource: MaybeRefOrGetter<string | undefi
     watch(scopeKey, cancel, { flush: 'sync' })
     onScopeDispose(cancel)
 
-    async function post(fields?: Pick<Menu, 'name' | 'description'> | MenuImport, refreshItems?: () => Promise<unknown>) {
+    async function post(endpoint: 'menus' | 'menu-import', body: Pick<Menu, 'name' | 'description'> | MenuImport) {
       if (request.value || !enabled.value || status.value !== 'success' || !data.value) return
       const controller = new AbortController()
       request.value = controller
       try {
-        const options = { method: 'POST', body: fields, signal: controller.signal } as const
-        const result = fields && 'source' in fields
-          ? await $firebaseFetch(`/api/kitchen/${encodeURIComponent(kitchenId.value!)}/menu-import` as const, options)
-          : await $firebaseFetch(path.value, options)
-        if (!controller.signal.aborted && refreshItems) await refreshItems()
-        if (!controller.signal.aborted) return result
+        const result = await $firebaseFetch(`${kitchenPath.value}/${endpoint}` as const, {
+          method: 'POST', body, signal: controller.signal,
+        })
+        if (controller.signal.aborted) return
+        return result
       } catch (cause) {
         if (!controller.signal.aborted) throw cause
       } finally {
@@ -44,18 +44,11 @@ export function useKitchenMenu(kitchenIdSource: MaybeRefOrGetter<string | undefi
       }
     }
 
-    async function create(fields: Pick<Menu, 'name' | 'description'> | MenuImport, refreshItems?: () => Promise<unknown>) {
-      const result = await post(fields, refreshItems)
-      if (result && 'id' in result) return result
-    }
-
-    async function createDefaults() {
-      if (await post()) await refresh()
-    }
-
     return {
       data: computed(() => enabled.value && status.value === 'success' ? data.value : undefined),
-      status, error, refresh, scopeKey, create, createDefaults,
+      status, error, refresh, scopeKey,
+      create: (fields: Pick<Menu, 'name' | 'description'>) => post('menus', fields),
+      importMenu: (fields: MenuImport) => post('menu-import', fields),
       creating: computed(() => !!request.value),
     }
   }
@@ -64,7 +57,7 @@ export function useKitchenMenu(kitchenIdSource: MaybeRefOrGetter<string | undefi
     const id = computed(() => toValue(menuId))
     const menuPath = computed(() => `${path.value}/${encodeURIComponent(id.value ?? '')}` as const)
     const scopeKey = computed(() => `kitchen:menu-detail:${user.value?.uid ?? ''}:${menuPath.value}`)
-    const { data, status, error, refresh } = useFirebaseFetch(menuPath, {
+    const { data, status, error, refresh, clear } = useFirebaseFetch(menuPath, {
       key: scopeKey,
       enabled: () => enabled.value && !!id.value && id.value !== '.' && id.value !== '..',
     })
@@ -84,7 +77,13 @@ export function useKitchenMenu(kitchenIdSource: MaybeRefOrGetter<string | undefi
         }
       } catch (cause) {
         const code = (cause as { statusCode?: number })?.statusCode
-        if (code === 404 && !signal.aborted && scope === scopeKey.value) await refresh()
+        if (!signal.aborted && scope === scopeKey.value) {
+          if (code === 401 || (code === 403 && command.action !== 'publish')) {
+            clear()
+            error.value = createError({ statusCode: code })
+            status.value = 'error'
+          } else if (code === 404) await refresh()
+        }
         throw cause
       } finally {
         saving.value = false

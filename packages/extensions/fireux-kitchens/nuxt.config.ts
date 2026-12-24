@@ -10,7 +10,7 @@ export default defineNuxtConfig({
   css: [import.meta.dirname + '/app/assets/styles/workspace.css'],
   components: [
     { path: '../entities/Kitchen/components', prefix: 'Kitchen' },
-    { path: '../entities/Kitchen/records/Item/components', prefix: 'KitchenItem' },
+    { path: '../entities/Item/components', prefix: 'KitchenItem' },
     { path: '../entities/Kitchen/records/Shift/components', prefix: 'KitchenShift' },
     { path: '../entities/Menu/components', prefix: 'KitchenMenu' },
   ],

@@ -1,4 +1,5 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/update/items.ts
+import { isDeepStrictEqual } from 'node:util'
 import { randomUUID } from 'node:crypto'
 import type { DocumentReference, DocumentSnapshot, Transaction } from 'firebase-admin/firestore'
 import { createError } from 'h3'
@@ -19,7 +20,7 @@ export async function menuItemChanges(
   input: Record<string, unknown>,
   currency: string | undefined,
 ) {
-  const { action, itemId, menuItemId, price, fields: values } = input
+  const { action, itemId, menuItemId, fields: values } = input
   const items: MenuItem[] = snapshot.get('items')
   const sections: MenuSection[] = snapshot.get('sections') ?? []
   if (action === 'add') {
@@ -43,16 +44,61 @@ export async function menuItemChanges(
     return { items: items.filter(item => item.id !== row.id), sections }
   }
 
-  if (action === 'price') {
-    if (row.options) throw createError({ statusCode: 409, statusMessage: 'Edit the option prices for this MenuItem.' })
-    if (price !== null && !isPrice(price)) {
-      throw createError({ statusCode: 400, statusMessage: 'Enter a non-negative price with up to two decimals.' })
+  if (action === 'price' || (action === 'editMenuItem' && 'changes' in input)) {
+    const changes = action === 'price' ? { price: input.price } : input.changes
+    if (!changes || typeof changes !== 'object' || Array.isArray(changes) || !Object.keys(changes).length ||
+      Object.keys(changes).some(key => !['name', 'price', 'options', 'extras', 'sectionIds'].includes(key))) {
+      throw createError({ statusCode: 400, statusMessage: 'Check the offering changes.' })
     }
-    if (price !== null && !currency) throw createError({ statusCode: 409, statusMessage: 'Set the Kitchen currency first.' })
-    if (price === null && row.price === undefined) return null
-    if (price === null) delete row.price
-    else row.price = price
-    return { items }
+    if (action === 'editMenuItem' && ('price' in changes || 'options' in changes || 'extras' in changes)) {
+      const expected = readMenuItemFields(input.expected)
+      const current = readMenuItemFields(row)
+      // Alternatives replace the single price. Extras can change independently.
+      if (!expected || !current ||
+        (('price' in changes || 'options' in changes) &&
+          (expected.price !== current.price || !isDeepStrictEqual(expected.options, current.options))) ||
+        ('extras' in changes && !isDeepStrictEqual(expected.extras, current.extras))) {
+        throw createError({ statusCode: 409, statusMessage: 'Pricing changed. Reload the Menu and try again.' })
+      }
+    }
+    if ('name' in changes) {
+      if (changes.name === null) delete row.name
+      else {
+        const name = typeof changes.name === 'string' && changes.name.trim()
+        if (!name || name.length > 80) throw createError({ statusCode: 400, statusMessage: 'Check the offering name.' })
+        row.name = name
+      }
+    }
+    if ('options' in changes || 'extras' in changes) {
+      if (!currency) throw createError({ statusCode: 409, statusMessage: 'Set a currency first.' })
+      for (const key of ['options', 'extras'] as const) {
+        if (!Object.hasOwn(changes, key)) continue
+        const value = Reflect.get(changes, key)
+        if (value === null) delete row[key]
+        else {
+          const choices = readMenuItemFields({ [key]: value })?.[key]
+          if (!choices) throw createError({ statusCode: 400, statusMessage: 'Check names and prices.' })
+          row[key] = choices
+        }
+      }
+      if (row.options && 'options' in changes) {
+        if ('price' in changes) throw createError({ statusCode: 400, statusMessage: 'Choose one pricing mode.' })
+        delete row.price
+      }
+    }
+    if ('price' in changes) {
+      const { price } = changes
+      if (row.options) throw createError({ statusCode: 409, statusMessage: 'This offering uses named options.' })
+      if (price !== null && !isPrice(price)) {
+        throw createError({ statusCode: 400, statusMessage: 'Enter a non-negative price with up to two decimals.' })
+      }
+      if (price !== null && !currency) throw createError({ statusCode: 409, statusMessage: 'Set the Kitchen currency first.' })
+      if (action === 'price' && price === null && row.price === undefined) return null
+      if (price === null) delete row.price
+      else row.price = price
+    }
+    if ('sectionIds' in changes) placeMenuItem(sections, row.id, changes.sectionIds)
+    return 'sectionIds' in changes ? { items, sections } : { items }
   }
 
   if (action !== 'editMenuItem' && action !== 'addMenuItem') {

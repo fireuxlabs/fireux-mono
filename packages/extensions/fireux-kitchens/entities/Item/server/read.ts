@@ -1,5 +1,5 @@
-// packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/server/read.ts
-import type { DocumentReference } from 'firebase-admin/firestore'
+// packages/extensions/fireux-kitchens/entities/Item/server/read.ts
+import type { DocumentReference, DocumentSnapshot } from 'firebase-admin/firestore'
 import { isItemCategory, type KitchenItem } from '../shared/item.model'
 
 export function projectItem(id: string, fields?: Record<string, unknown>): KitchenItem | null {
@@ -13,12 +13,19 @@ export function projectItem(id: string, fields?: Record<string, unknown>): Kitch
   }
 }
 
+function readScopedItem(snapshot: DocumentSnapshot, kitchenId: string) {
+  const fields = snapshot.data()
+  if (fields?.kitchen_id != null && fields.kitchen_id !== kitchenId) return null
+  return projectItem(snapshot.id, fields)
+}
+
 export async function readItemCollection(reference: DocumentReference) {
-  const { docs } = await reference.collection('items').select('name', 'description', 'category', 'image', 'available').get()
-  return docs.flatMap(doc => projectItem(doc.id, doc.data()) ?? [])
+  const { docs } = await reference.collection('items')
+    .select('name', 'description', 'category', 'image', 'available', 'kitchen_id').get()
+  return docs.flatMap(doc => readScopedItem(doc, reference.id) ?? [])
 }
 
 export async function readItemDetail(reference: DocumentReference, id: string) {
   const snapshot = await reference.collection('items').doc(id).get()
-  return projectItem(snapshot.id, snapshot.data())
+  return readScopedItem(snapshot, reference.id)
 }

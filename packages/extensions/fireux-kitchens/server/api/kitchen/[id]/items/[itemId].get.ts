@@ -1,7 +1,7 @@
 // packages/extensions/fireux-kitchens/server/api/kitchen/[id]/items/[itemId].get.ts
 import { getRouterParam, createError, defineEventHandler } from 'h3'
 import { readItemMenus } from '../../../../../entities/Menu/server/read'
-import { readItemDetail } from '../../../../../entities/Kitchen/records/Item/server/read'
+import { readItemDetail } from '../../../../../entities/Item/server/read'
 import { readKitchenDetail, requireKitchenWorkspace } from '../../../../../entities/Kitchen/server/read'
 
 export default defineEventHandler(async (event) => {

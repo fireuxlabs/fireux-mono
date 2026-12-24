@@ -1,4 +1,4 @@
-// packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/composables/useKitchenItem.ts
+// packages/extensions/fireux-kitchens/entities/Item/composables/useKitchenItem.ts
 import type { MaybeRefOrGetter } from 'vue'
 import type { KitchenItemChanges, KitchenItemFields } from '../shared/item.model'
 
@@ -26,11 +26,11 @@ export function useKitchenItem(kitchenIdSource: MaybeRefOrGetter<string | undefi
     }
   }
 
-  function collection() {
+  function collection({ immediate = true } = {}) {
     const scopeKey = computed(() => `kitchen:item-collection:${user.value?.uid ?? ''}:${path.value}`)
     const { data, status, error, refresh } = useFirebaseFetch(path, {
       key: scopeKey,
-      enabled,
+      enabled, immediate,
     })
 
     async function create(fields: KitchenItemFields, signal: AbortSignal, menuId?: string) {
@@ -40,17 +40,14 @@ export function useKitchenItem(kitchenIdSource: MaybeRefOrGetter<string | undefi
       if (!signal.aborted && scope === scopeKey.value) return item
     }
 
-    async function setAvailability(id: string, available: boolean, signal: AbortSignal) {
-      if (status.value !== 'success' || !data.value?.some(item => item.id === id)) return
-      const saved = await patch(id, { available }, signal, refresh)
-      if (!signal.aborted && saved && data.value) {
-        data.value = data.value.map(item => item.id === id ? saved : item)
-      }
+    async function update(id: string, changes: KitchenItemChanges, signal: AbortSignal) {
+      const saved = await patch(id, changes, signal, refresh)
+      if (saved && data.value) data.value = data.value.map(item => item.id === saved.id ? saved : item)
     }
 
     return {
       data: computed(() => enabled.value && status.value === 'success' ? data.value : undefined),
-      status, error, refresh, scopeKey, create, setAvailability,
+      status, error, refresh, scopeKey, create, update,
     }
   }
 

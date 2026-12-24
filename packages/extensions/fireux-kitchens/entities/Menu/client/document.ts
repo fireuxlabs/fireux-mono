@@ -1,5 +1,5 @@
 // packages/extensions/fireux-kitchens/entities/Menu/client/document.ts
-import { parseMenu, pdfLines, scanLines, type TextLine } from '../shared/extract'
+import { parseMenu, pdfLines, scanLines, type TextLine } from './extract'
 import { MenuReadError } from '../shared/import'
 import pdfWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import workerPath from 'tesseract.js/dist/worker.min.js?url'
@@ -10,7 +10,7 @@ async function digest(bytes: ArrayBuffer) {
     b => b.toString(16).padStart(2, '0')).join('')
 }
 
-export async function readMenuFiles(files: File[], signal: AbortSignal, progress: (index: number) => void) {
+export async function readMenuFiles(files: File[], currency: string, signal: AbortSignal) {
   if (!files.length || files.length > 8) throw new MenuReadError('Choose up to eight Menu pages.')
   if (files.some(file => !file.size || file.size > 12 * 1024 * 1024)) throw new MenuReadError('Each file must be non-empty and up to 12 MB.')
   const lines: TextLine[] = []
@@ -19,7 +19,7 @@ export async function readMenuFiles(files: File[], signal: AbortSignal, progress
   let pages = 0
   let worker: import('tesseract.js').Worker | undefined
 
-  async function recognise() {
+  async function recognise(number: number) {
     if (!worker) {
       const { createWorker, PSM } = await import('tesseract.js')
       signal.throwIfAborted()
@@ -31,7 +31,9 @@ export async function readMenuFiles(files: File[], signal: AbortSignal, progress
     }
     signal.throwIfAborted()
     const { data } = await worker.recognize(canvas, {}, { tsv: true })
-    lines.push(...scanLines(data.tsv ?? '', canvas.width))
+    const page = scanLines(data.tsv ?? '', canvas.width)
+    if (!page.length) throw new MenuReadError(`Page ${number} was unreadable. Retry with a clearer page or remove blank pages.`)
+    lines.push(...page)
   }
 
   async function readPDF(bytes: ArrayBuffer) {
@@ -52,13 +54,13 @@ export async function readMenuFiles(files: File[], signal: AbortSignal, progress
         const runs = items.flatMap(item => 'str' in item && item.str.trim()
           ? [{ text: item.str.trim(), size: item.height, x: item.transform[4], y: item.transform[5] }] : [])
         const { width, height } = page.getViewport({ scale: 1 })
-        if (runs.length) lines.push(...pdfLines(runs, width))
+        if (runs.some(run => /\d/.test(run.text)) && runs.some(run => /\p{L}/u.test(run.text))) lines.push(...pdfLines(runs, width))
         else {
           const viewport = page.getViewport({ scale: 3000 / Math.max(width, height) })
           canvas.width = viewport.width
           canvas.height = viewport.height
           await page.render({ canvas, viewport }).promise
-          await recognise()
+          await recognise(pages - pdf.numPages + i)
         }
         page.cleanup()
       }
@@ -74,9 +76,8 @@ export async function readMenuFiles(files: File[], signal: AbortSignal, progress
   }
   signal.addEventListener('abort', stop, { once: true })
   try {
-    for (const [index, file] of files.entries()) {
+    for (const file of files) {
       signal.throwIfAborted()
-      progress(index + 1)
       const bytes = await file.arrayBuffer()
       const hash = await digest(bytes)
       if (hashes.includes(hash)) continue
@@ -92,26 +93,39 @@ export async function readMenuFiles(files: File[], signal: AbortSignal, progress
           const scale = Math.min(1, 3500 / Math.max(image.width, image.height))
           canvas.width = image.width * scale
           canvas.height = image.height * scale
-          canvas.getContext('2d')!.drawImage(image, 0, 0, canvas.width, canvas.height)
+          const context = canvas.getContext('2d')!
+          context.fillStyle = 'white'
+          context.fillRect(0, 0, canvas.width, canvas.height)
+          context.drawImage(image, 0, 0, canvas.width, canvas.height)
         } finally {
           image.close()
         }
-        await recognise()
+        await recognise(pages)
       }
       if (lines.length > 1500 || lines.some(line => line.text.length > 2000)) throw new MenuReadError('Please select a shorter Menu.')
     }
+  } catch (error) {
+    signal.throwIfAborted()
+    if (error instanceof MenuReadError) throw error
+    throw new MenuReadError('Could not read the Menu. Try an unlocked PDF or a clearer photo.')
   } finally {
     signal.removeEventListener('abort', stop)
     stop()
     canvas.width = canvas.height = 0
   }
   signal.throwIfAborted()
-  const draft = parseMenu(lines)
-  if (!draft.sections.length) throw new MenuReadError('No priced offerings found. Try clearer photos or a text PDF.')
-  if (draft.sections.length > 40 || draft.sections.flatMap(s => s.rows).length > 150) {
+  const result = parseMenu(lines)
+  const { sections, checks } = result
+  if (result.currency && result.currency !== currency) {
+    throw new MenuReadError(`The Menu uses ${result.currency}. This Kitchen uses ${currency}. Check the file before importing.`)
+  }
+  if (!result.currency) checks.push(`No currency was detected. Use the Kitchen currency, ${currency}.`)
+  const name = result.name || files[0]!.name.replace(/\.[^.]+$/, '')
+  if (!result.name) checks.push(`Use the file name “${name}” as the Menu name.`)
+  if (sections.length > 40 || sections.flatMap(s => s.rows).length > 150) {
     throw new MenuReadError('Choose up to 40 sections and 150 offerings.')
   }
   // Preserve single-file imports. A multi-file Menu has one ordered fingerprint.
   const source = hashes.length === 1 ? hashes[0]! : await digest(new TextEncoder().encode(hashes.join('')).buffer)
-  return { description: '', ...draft, source }
+  return { draft: { name, description: '', currency, sections, source }, checks }
 }

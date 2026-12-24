@@ -1,6 +1,6 @@
-<!-- packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Form.vue -->
+<!-- packages/extensions/fireux-kitchens/entities/Item/components/Form.vue -->
 <template>
-  <UForm class="workspace-form" :state="fields" @submit="save" @keydown.esc="item && !saving && emit('close')">
+  <UForm class="workspace-form" :state="fields" @submit="save">
     <UFormField label="Name" name="name" required>
       <UInput v-model="fields.name" class="field" size="xl" :disabled="saving" required autofocus />
     </UFormField>
@@ -19,63 +19,57 @@
         </UButton>
       </div>
     </fieldset>
+    <USwitch v-if="item" v-model="fields.available" label="Available on all Menus" :disabled="saving" />
     <UAlert v-if="error" color="error" :title="error" />
     <div class="workspace-actions">
-      <UButton type="submit" size="xl" color="neutral" :label="label" :loading="saving" :disabled="!canSave" />
-      <UButton v-if="item" size="xl" label="Cancel" variant="outline" color="neutral" :disabled="saving" @click="emit('close')" />
+      <UButton type="submit" size="xl" color="neutral" :label="item ? 'Save' : 'Create Item'" :loading="saving" :disabled="!canSave" />
+      <UButton size="xl" label="Cancel" variant="outline" color="neutral" :disabled="saving" @click="emit('close')" />
     </div>
   </UForm>
 </template>
 
 <script setup lang="ts">
-import { itemCategories, type KitchenItemChanges, type KitchenItemFields } from '../shared/item.model'
+import { itemCategories, type KitchenItem, type KitchenItemChanges, type KitchenItemFields } from '../shared/item.model'
 
-const props = defineProps<{ label: string } & (
+const props = defineProps<
   | { item?: never; submit: (fields: KitchenItemFields, signal: AbortSignal) => Promise<unknown> }
-  | { item: KitchenItemFields; submit: (changes: KitchenItemChanges, signal: AbortSignal) => Promise<unknown> }
-)>()
+  | { item: KitchenItem; submit: (changes: KitchenItemChanges, signal: AbortSignal) => Promise<unknown> }
+>()
 
 const emit = defineEmits<{ close: [] }>()
 const initial = {
   name: props.item?.name ?? '',
   description: props.item?.description ?? '',
   category: props.item?.category,
+  available: props.item?.available ?? true,
 }
 const fields = reactive({ ...initial })
 const changes = computed<KitchenItemChanges>(() => ({
   ...(fields.name.trim() !== initial.name.trim() && { name: fields.name.trim() }),
   ...(fields.description.trim() !== initial.description.trim() && { description: fields.description.trim() }),
+  ...(fields.available !== initial.available && { available: fields.available }),
   ...(fields.category !== initial.category && { category: fields.category }),
 }))
 const canSave = computed(() => !!fields.name.trim() &&
   (props.item ? Object.keys(changes.value).length > 0 : !!fields.category))
-const toast = useToast()
 const saving = ref(false)
 const error = ref('')
-let request: AbortController | undefined
-
-onScopeDispose(() => request?.abort())
+const controller = new AbortController()
+onScopeDispose(() => controller.abort())
 
 async function save() {
   if (saving.value || !canSave.value) return
-  const controller = new AbortController()
-  request = controller
   saving.value = true
   error.value = ''
+  const { signal } = controller
   try {
-    if (props.item) await props.submit(changes.value, controller.signal)
-    else await props.submit({ ...fields }, controller.signal)
-    if (!controller.signal.aborted) {
-      toast.add({ title: 'Changes saved', duration: 1800 })
-      emit('close')
-    }
-  } catch (cause) {
-    const response = cause as { statusCode?: number; statusMessage?: string }
-    if (!controller.signal.aborted) {
-      error.value = response.statusCode === 409 && response.statusMessage || 'Could not save the Item.'
-    }
+    const { name, description, category } = fields
+    if (props.item) await props.submit(changes.value, signal)
+    else await props.submit({ name, description, category }, signal)
+    if (!signal.aborted) emit('close')
+  } catch {
+    error.value = 'Could not save the Item. Please try again.'
   } finally {
-    request = undefined
     saving.value = false
   }
 }

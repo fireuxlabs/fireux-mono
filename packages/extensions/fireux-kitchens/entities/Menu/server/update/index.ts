@@ -1,5 +1,6 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/update/index.ts
 import type { WorkspaceEntityScope } from 'fireux-workspace/server/read'
+import { readWorkspaceChanges } from 'fireux-workspace/entity'
 import { createError } from 'h3'
 import { readKitchenDetail } from '../../../Kitchen/server/read'
 import type { MenuChanges } from '../../shared/menu.command'
@@ -56,23 +57,12 @@ export async function updateMenu(scope: WorkspaceEntityScope, id: string, input:
 }
 
 function readMenuChanges(input: Record<string, unknown>): MenuChanges {
-  if (Object.keys(input).some(field => !['action', 'name', 'description', 'theme'].includes(field))) {
-    throw createError({ statusCode: 400, statusMessage: 'Provide Menu identity changes.' })
-  }
-  const name = typeof input.name === 'string' ? input.name.trim() : undefined
-  const description = typeof input.description === 'string' ? input.description.trim() : undefined
-  if ('name' in input && (!name || name.length > 80)) {
-    throw createError({ statusCode: 400, statusMessage: 'Enter a Menu name of up to 80 characters.' })
-  }
-  if ('description' in input && (description === undefined || description.length > 500)) {
-    throw createError({ statusCode: 400, statusMessage: 'Enter a description of up to 500 characters.' })
-  }
-
-  const changes: MenuChanges = {}
-  if (name !== undefined) changes.name = name
-  if (description !== undefined) changes.description = description
+  const { action: _action, theme: appearance, ...fields } = input
+  const result = Object.keys(fields).length ? readWorkspaceChanges(fields) : { changes: {} }
+  if ('error' in result) throw createError({ statusCode: 400, statusMessage: result.error })
+  const changes: MenuChanges = result.changes
   if ('theme' in input) {
-    const theme = readMenuTheme(input.theme, 'input')
+    const theme = readMenuTheme(appearance, 'input')
     if (!theme) throw createError({ statusCode: 400, statusMessage: 'Choose a supported Menu appearance.' })
     changes.theme = theme
   }

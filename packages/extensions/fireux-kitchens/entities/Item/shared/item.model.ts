@@ -1,4 +1,4 @@
-// packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/shared/item.model.ts
+// packages/extensions/fireux-kitchens/entities/Item/shared/item.model.ts
 
 export type KitchenItem = {
   id: string
@@ -7,6 +7,11 @@ export type KitchenItem = {
   available: boolean
   category?: ItemCategory
   image?: string
+}
+
+export function matchesItem(item: KitchenItem, query: string) {
+  const fold = (text: string) => text.normalize('NFD').replace(/\p{Mark}/gu, '').toLowerCase()
+  return fold([item.name, item.description].join(' ')).includes(fold(query.trim()))
 }
 
 export type KitchenItemFields = Pick<KitchenItem, 'name' | 'description' | 'category'>

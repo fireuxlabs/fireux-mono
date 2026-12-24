@@ -1,4 +1,4 @@
-// packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/server/input.ts
+// packages/extensions/fireux-kitchens/entities/Item/server/input.ts
 import { createError } from 'h3'
 import { isItemCategory, type KitchenItemChanges } from '../shared/item.model'
 

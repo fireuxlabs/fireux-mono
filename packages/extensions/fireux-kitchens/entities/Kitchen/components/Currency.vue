@@ -1,7 +1,7 @@
 <!-- packages/extensions/fireux-kitchens/entities/Kitchen/components/Currency.vue -->
 <template>
   <UPageCard :orientation="orientation ?? 'horizontal'" icon="i-lucide-coins" variant="ghost">
-    <template #title>Kitchen currency</template>
+    <template #title>{{ label ?? 'Kitchen currency' }}</template>
     <template #description>Once saved, the currency cannot be changed.</template>
     <UBadge v-if="currency" icon="i-lucide-lock" color="neutral" variant="subtle">
       {{ currency }}
@@ -21,7 +21,7 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{ currency?: string; orientation?: 'horizontal' | 'vertical' }>()
+const props = defineProps<{ label?: string; currency?: string; orientation?: 'horizontal' | 'vertical' }>()
 const { update } = useKitchenWorkspace()
 const toast = useToast()
 const selected = ref<string>()

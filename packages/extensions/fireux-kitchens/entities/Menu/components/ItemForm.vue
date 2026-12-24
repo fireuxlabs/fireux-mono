@@ -1,152 +1,126 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/ItemForm.vue -->
 <template>
-  <UModal
-    :open="true" :dismissible="false" :close="false"
-    :title="create ? 'Another MenuItem' : 'Edit MenuItem'"
-    :description="itemName"
-  >
+  <UModal open title="Edit offering" :description="item?.name" :dismissible="false" :close="false">
     <template #body>
-      <KitchenCurrency v-if="!currency" orientation="vertical" />
-      <form id="menu-item-form" class="workspace-form" @submit.prevent="submit">
-        <UFormField label="Name on this Menu" :hint="create ? 'Required' : 'Optional'">
-          <UInput v-model="name" class="field" size="xl" maxlength="80" :required="create" :placeholder="itemName" :disabled="busy" />
+      <KitchenItemForm v-if="editingItem && item" :item="item" :submit="(values, signal) => update(row.item_id, values, signal)" @close="emit('close')" />
+      <UForm v-else class="workspace-form" :state="fields" @submit="submit">
+        <UButton v-if="standalone && item" label="Edit Item & availability" color="neutral" variant="outline"
+          :disabled="saving || !!Object.keys(changes).length" @click="editingItem = true" />
+        <UFormField label="Name on this Menu" hint="Optional">
+          <UInput v-model="fields.name" class="field" :placeholder="item?.name" maxlength="80" :disabled="saving" />
         </UFormField>
-        <UFormField v-if="sections.length" label="Show in" help="One price list across all selected sections. Leave empty for Unassigned.">
-          <UCheckboxGroup
-            v-model="sectionIds" :items="sections.map(s => ({ label: s.name, value: s.id }))"
-            :disabled="busy"
-          />
+        <UFormField v-if="!fields.options.length && currency" label="Selling price" :hint="currency"
+          :error="Number.isNaN(amount) ? 'Enter zero or more with up to two decimals.' : undefined">
+          <UInput v-model="fields.price" class="field" inputmode="decimal" placeholder="Unpriced" :disabled="saving" />
         </UFormField>
-        <UFormField label="Pricing" :hint="currency">
-          <USelect
-            v-model="pricing" size="xl" aria-label="Pricing" class="field"
-            :items="['Unpriced', 'Single price', 'Named options']" :disabled="busy || !currency"
-          />
-        </UFormField>
-        <UFormField v-if="pricing === 'Single price'" label="Selling price">
-          <UInput v-model="price" class="field" size="xl" inputmode="decimal" placeholder="0.00" required :disabled="busy" />
-        </UFormField>
-        <template v-for="group in groups" :key="group.label">
-          <USeparator :label="group.label" />
-          <p v-if="group.rows.length">{{ group.help }}</p>
-          <fieldset v-for="(choice, i) in group.rows" :key="choice.id" :disabled="busy">
-            <legend>{{ group.unit }} {{ i + 1 }} · {{ group.unit === 'Extra' ? '+' : '' }}{{ currency }}</legend>
-            <UFieldGroup class="field" size="lg">
-              <UInput
-                v-model="choice.name" class="field" maxlength="80" required placeholder="Name"
-                :aria-label="group.unit + ' ' + (i + 1) + ' name'"
-              />
-              <UInput
-                v-model="choice.price" class="field" inputmode="decimal" required
-                :placeholder="group.unit === 'Option' ? 'Price' : 'Amount'"
-                :aria-label="group.unit + ' ' + (i + 1) + ' price'"
-              />
-              <UButton
-                color="neutral" variant="outline" icon="i-lucide-trash-2" :aria-label="'Remove ' + group.unit + ' ' + (i + 1)"
-                @click="group.rows.splice(i, 1)"
-              />
-            </UFieldGroup>
-            <UInput
-              v-if="group.unit === 'Option'" v-model="choice.description" class="field" maxlength="500"
-              placeholder="Description (optional)" :aria-label="'Option ' + (i + 1) + ' description'"
-            />
+        <template v-if="standalone && currency">
+          <fieldset v-for="group in groups" :key="group.key" class="grid gap-2 min-w-0" :disabled="saving">
+            <legend class="font-medium mb-1">{{ group.title }}</legend>
+            <p v-if="group.key === 'options' && fields.options.length" class="text-sm text-muted">Alternatives replace the single selling price.</p>
+            <div v-for="(choice, index) in fields[group.key]" :key="choice.id" class="grid gap-2">
+              <div class="flex gap-2">
+                <UInput v-model="choice.name" class="min-w-0 flex-1" placeholder="Name" :aria-label="group.label + ' name'" maxlength="80" required />
+                <UInput v-model="choice.price" class="w-24" inputmode="decimal" :placeholder="currency" :aria-label="group.label + ' price'" required />
+                <UButton icon="i-lucide-x" :aria-label="'Remove ' + group.label" variant="ghost" color="neutral" @click="fields[group.key].splice(index, 1)" />
+              </div>
+              <UInput v-if="group.key === 'options'" v-model="choice.description" placeholder="Description (optional)" aria-label="Alternative description" maxlength="500" />
+            </div>
+            <UButton :label="'Add ' + group.label" icon="i-lucide-plus" variant="link" class="justify-self-start" @click="add(group.key)" />
           </fieldset>
-          <UButton
-            color="neutral" variant="outline" icon="i-lucide-plus" :disabled="busy"
-            :label="'Add ' + group.unit.toLowerCase()" @click="group.rows.push(newChoice())"
-          />
+          <p v-if="invalid" role="alert">Enter a name and a valid price for each choice.</p>
         </template>
-        <UAlert v-if="invalidPrice" color="warning" title="Enter a price of zero or more with up to two decimals." />
-        <UAlert v-if="failed" color="error" :title="error || 'Could not save this MenuItem. Please try again.'" />
-      </form>
-    </template>
-    <template #footer>
-      <UButton color="neutral" type="submit" form="menu-item-form" :disabled="busy || !valid" :label="create ? 'Add MenuItem' : 'Save MenuItem'" />
-      <UButton color="neutral" variant="ghost" :disabled="busy" label="Cancel" @click="emit('close')" />
+        <template v-else>
+        <p v-for="option in row.options" :key="option.id">{{ option.name }} · {{ formatPrice(option.price, currency, 'de-CH') }}</p>
+        <p v-for="extra in row.extras" :key="extra.id">{{ extra.name }} + {{ formatPrice(extra.price, currency, 'de-CH') }}</p>
+        </template>
+        <UFormField v-if="sections.length" label="Show in" help="Leave empty for Unassigned.">
+          <UCheckboxGroup v-model="fields.sections" :items="sections.map(s => ({ label: s.name, value: s.id }))" :disabled="saving" />
+        </UFormField>
+        <div class="workspace-actions">
+          <UButton type="submit" label="Save" color="neutral" :loading="saving" :disabled="invalid || !Object.keys(changes).length" />
+          <UButton label="Cancel" color="neutral" variant="ghost" :disabled="saving" @click="emit('close')" />
+          <UButton label="Remove from Menu" color="error" variant="ghost" :disabled="saving" @click="remove" />
+        </div>
+      </UForm>
     </template>
   </UModal>
 </template>
 
 <script setup lang="ts">
-import type { MenuCommand } from '../shared/menu.command'
-import type { ItemOption, MenuItem, MenuSection } from '../shared/menu.model'
+import { formatPrice } from 'fireux-core/format-price'
 import { parsePrice } from '../../Kitchen/shared/price'
+import type { KitchenItem } from '../../Item/shared/item.model'
+import type { MenuCommand } from '../shared/menu.command'
+import type { MenuItem, MenuSection } from '../shared/menu.model'
 
 const props = defineProps<{
   row: MenuItem
-  itemName?: string
-  create: boolean
+  item?: KitchenItem
+  standalone?: boolean
   sections: MenuSection[]
-  active: string | null
   currency?: string
-  busy: boolean
-  error: string
   save: (command: MenuCommand) => Promise<boolean>
 }>()
-const emit = defineEmits<{ close: []; saved: [sections: string[]] }>()
-const initial = props.create ? undefined : props.row
-const name = ref(initial?.name ?? '')
-const sectionIds = ref(props.sections
-  .filter(section => props.create ? section.id === props.active : section.menuItemIds.includes(props.row.id))
-  .map(section => section.id))
-const pricing = ref(initial?.options ? 'Named options' : initial?.price !== undefined ? 'Single price' : 'Unpriced')
-const price = ref(initial?.price?.toFixed(2) ?? '')
-const failed = ref(false)
-
-function newChoice(row?: ItemOption) {
-  return {
-    id: row?.id ?? crypto.randomUUID(),
-    name: row?.name ?? '',
-    description: row?.description ?? '',
-    price: row?.price.toFixed(2) ?? '',
-  }
+const emit = defineEmits<{ close: [] }>()
+const { id, name = '', price } = props.row
+const assigned = props.sections.filter(section => section.menuItemIds.includes(id)).map(section => section.id)
+const { items } = useKitchenWorkspace()
+const { update } = items.collection()
+const editingItem = ref(false)
+const groups = [
+  { key: 'options', title: 'Serving alternatives', label: 'alternative' },
+  { key: 'extras', title: 'Extras', label: 'extra' },
+] as const
+type Choice = { id: string; name: string; price: number; description?: string }
+function draft(rows: Choice[] = []) {
+  return rows.map(row => ({ ...row, price: row.price.toFixed(2) }))
 }
-
-const options = ref(initial?.options?.map(newChoice) ?? [])
-const extras = ref(initial?.extras?.map(newChoice) ?? [])
-watch(pricing, value => {
-  if (value === 'Named options' && !options.value.length) options.value.push(newChoice())
+const initial = { options: draft(props.row.options), extras: draft(props.row.extras) }
+const pricing = { price, options: props.row.options?.map(row => ({ ...row })), extras: props.row.extras?.map(row => ({ ...row })) }
+const fields = reactive({
+  name, price: price?.toFixed(2) ?? '', sections: [...assigned],
+  ...structuredClone(initial),
 })
-const groups = computed(() => [
-  ...(pricing.value === 'Named options' ? [{
-    label: 'Named options', unit: 'Option', rows: options.value, help: 'Enter the full selling price for each alternative.',
-  }] : []),
-  ...(props.currency ? [{
-    label: 'Optional extras', unit: 'Extra', rows: extras.value, help: 'These amounts are added to the selling price.',
-  }] : []),
-])
-const amounts = computed(() => [
-  ...(pricing.value === 'Single price' ? [price.value] : []),
-  ...groups.value.flatMap(group => group.rows.map(row => row.price)),
-].map(parsePrice))
-const invalidPrice = computed(() => amounts.value.some(Number.isNaN))
-const valid = computed(() => (!props.create || !!name.value.trim()) &&
-  (pricing.value !== 'Named options' || !!options.value.length) &&
-  groups.value.every(group => group.rows.every(row => row.name.trim())) &&
-  !invalidPrice.value && !amounts.value.includes(null))
+function add(key: 'options' | 'extras') {
+  fields[key].push({ id: crypto.randomUUID(), name: '', price: '' })
+}
+function changedChoices(key: 'options' | 'extras') {
+  const rows = fields[key]
+  if (JSON.stringify(rows) === JSON.stringify(initial[key])) return {}
+  return { [key]: rows.length ? rows.map(({ id, name, price, description }) => ({
+    id, name: name.trim(), price: parsePrice(price), ...(description?.trim() && { description: description.trim() }),
+  })) : null }
+}
+const amount = computed(() => parsePrice(fields.price))
+const invalid = computed(() => (!fields.options.length && Number.isNaN(amount.value)) ||
+  [...fields.options, ...fields.extras].some(row => !row.name.trim() || !Number.isFinite(parsePrice(row.price))))
+const saving = ref(false)
+const changes = computed(() => ({
+  ...(fields.name.trim() !== name && { name: fields.name.trim() || null }),
+  ...changedChoices('options'),
+  ...changedChoices('extras'),
+  ...(!fields.options.length && amount.value !== (price ?? null) && { price: amount.value }),
+  ...((assigned.length !== fields.sections.length || assigned.some(section => !fields.sections.includes(section))) &&
+    { sectionIds: fields.sections }),
+}))
 
-function priced(row: ReturnType<typeof newChoice>) {
-  return { id: row.id, name: row.name.trim(), price: parsePrice(row.price)! }
+async function apply(command: MenuCommand) {
+  if (saving.value) return
+  saving.value = true
+  if (await props.save(command)) emit('close')
+  saving.value = false
 }
 
-async function submit() {
-  if (!valid.value || props.busy) return
-  const saved = await props.save({
-    action: props.create ? 'addMenuItem' : 'editMenuItem',
-    menuItemId: props.row.id,
-    sectionIds: sectionIds.value,
-    fields: {
-      ...(name.value.trim() && { name: name.value.trim() }),
-      ...(pricing.value === 'Single price' && { price: parsePrice(price.value)! }),
-      ...(pricing.value === 'Named options' && {
-        options: options.value.map(row => ({
-          ...priced(row), ...(row.description.trim() && { description: row.description.trim() }),
-        })),
-      }),
-      ...(extras.value.length && { extras: extras.value.map(priced) }),
-    },
-  })
-  failed.value = !saved
-  if (saved) emit('saved', sectionIds.value)
+function submit() {
+  if (invalid.value || !Object.keys(changes.value).length) return
+  const patch = changes.value
+  const commercial = 'price' in patch || 'options' in patch || 'extras' in patch
+  return apply({ action: 'editMenuItem', menuItemId: id, changes: patch, ...(commercial && { expected: pricing }) })
+}
+
+function remove() {
+  if (window.confirm('Remove this offering and its pricing from the Menu? The Kitchen Item will stay.')) {
+    void apply({ action: 'remove', menuItemId: id })
+  }
 }
 </script>

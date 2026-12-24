@@ -1,4 +1,4 @@
-<!-- packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Detail.vue -->
+<!-- packages/extensions/fireux-kitchens/entities/Item/components/Detail.vue -->
 <template>
   <div class="workspace-page">
     <UBreadcrumb :items="[{ label: 'Items', to: '/workspace/items', icon: 'i-lucide-arrow-left' }, { label: item?.name ?? 'Item' }]" />
@@ -8,18 +8,22 @@
     </UAlert>
     <article v-else-if="item && kitchen?.identity" :key="scopeKey" class="detail-overview">
       <FirePhoto :src="item.image" :alt="item.name" />
-      <KitchenItemForm v-if="editing" :item="item" label="Save Item" :submit="update" @close="editing = false" />
-      <div v-else class="detail-identity">
+      <div class="detail-identity">
         <KitchenItemCategory :category="item.category" />
         <h1 class="title">{{ item.name }}</h1>
         <p v-if="item.description" class="description">{{ item.description }}</p>
-        <KitchenItemAvailability :item="item" :save="(available, signal) => update({ available }, signal)" />
-        <UButton label="Edit Item" icon="i-lucide-pencil" color="neutral" size="xl" @click="editing = true" />
+        <UBadge :label="item.available ? 'Available' : 'Sold out'" :color="item.available ? 'success' : 'warning'" />
+        <UModal title="Edit Item" :dismissible="false" :close="false">
+          <UButton label="Edit Item" icon="i-lucide-pencil" color="neutral" />
+          <template #body="{ close }">
+            <KitchenItemForm :item="item" :submit="update" @close="close" />
+          </template>
+        </UModal>
         <section v-if="item.appearsOn.length" aria-labelledby="appears-on">
           <h2 id="appears-on" class="workspace-label">Appears on</h2>
           <ULink
             v-for="menu in item.appearsOn" :key="menu.id + '/' + menu.menuItemId" raw
-            :to="{ path: studioLink(menu), query: { menuItemId: menu.menuItemId } }"
+            :to="{ path: menuLink(menu.id), query: { menuItemId: menu.menuItemId } }"
           >
             <strong>{{ menu.name }}<template v-if="menu.menuItemName"> · {{ menu.menuItemName }}</template> <UIcon name="i-lucide-arrow-up-right" /></strong>
             <span v-if="!menu.options">{{ formatPrice(menu.price, kitchen.identity.currency, 'de-CH') ?? 'Unpriced' }}</span>
@@ -31,6 +35,7 @@
             </span>
           </ULink>
         </section>
+        <p v-else class="text-sm text-muted">Not on a Menu yet. <ULink to="/workspace/menus" class="underline">Open Menus</ULink> to add it.</p>
       </div>
     </article>
     <UProgress v-else-if="status === 'pending'" aria-label="Loading Item" />
@@ -38,20 +43,23 @@
 </template>
 
 <script setup lang="ts">
-import { studioLink } from '../../../../Menu/shared/link'
+import { menuLink } from '../../Menu/shared/link'
 import { formatPrice } from 'fireux-core/format-price'
 
 const props = defineProps<{ itemId?: string }>()
 const { kitchen, error: kitchenError, items } = useKitchenWorkspace()
 const { data: item, status, error, refresh, scopeKey, update } = items.detail(() => props.itemId)
-const editing = ref(false)
-watch(scopeKey, () => { editing.value = false })
 </script>
 
 <style scoped>
+.detail-overview > :deep(.photo) { height: auto; border-radius: calc(3 * var(--ui-radius)); }
+.detail-identity { min-width: 0; }
+@container (max-width: 42rem) {
+  .detail-overview > :deep(.photo) { aspect-ratio: 3 / 2; }
+}
 section { width: 100%; }
 h2 { margin-bottom: .5rem; }
-a {
+section a {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: .4rem 1rem;

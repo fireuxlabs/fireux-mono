@@ -7,10 +7,10 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: false })
-const route = useRoute()
+definePageMeta({ layout: false, props: true })
+const { kitchenId, menuId } = defineProps<{ kitchenId: string; menuId: string }>()
 const { data: menu, error } = await useFetch(() =>
-  `/api/public-menu/${encodeURIComponent(String(route.params.kitchenId))}/${encodeURIComponent(String(route.params.menuId))}` as const)
+  `/api/public-menu/${encodeURIComponent(kitchenId)}/${encodeURIComponent(menuId)}` as const)
 if (import.meta.server) {
   useResponseHeader('Cache-Control').value = 'no-store'
   if (error.value) setResponseStatus(error.value.statusCode ?? 503)

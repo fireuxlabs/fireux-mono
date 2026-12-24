@@ -1,14 +1,9 @@
 // packages/extensions/fireux-kitchens/server/api/public-menu/[id]/[menuId].get.ts
-import { getRouterParam, createError, defineEventHandler, setResponseHeader } from 'h3'
-import { readPublicMenu } from '../../../../entities/Menu/server/public'
+import { getRouterParam, createError, defineEventHandler } from 'h3'
+import { readPublicMenu, requireMenuHost } from '../../../../entities/Menu/server/public'
 
 export default defineEventHandler(async (event) => {
-  setResponseHeader(event, 'Cache-Control', 'no-store')
-  const config = useRuntimeConfig(event)
-  const host = config.fireux?.publicMenuAppId
-  if (!host || host !== config.public.fireux?.appId) {
-    throw createError({ statusCode: 404, statusMessage: 'Menu unavailable' })
-  }
+  requireMenuHost(event)
   const kitchen = getRouterParam(event, 'id', { decode: true })
   if (!isFirestoreDocumentId(kitchen)) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid Kitchen ID' })

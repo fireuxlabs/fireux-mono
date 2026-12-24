@@ -1,7 +1,7 @@
-// packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/server/update.ts
+// packages/extensions/fireux-kitchens/entities/Item/server/update.ts
 import type { WorkspaceEntityScope } from 'fireux-workspace/server/read'
 import { createError } from 'h3'
-import { readKitchenDetail } from '../../../server/read'
+import { readKitchenDetail } from '../../Kitchen/server/read'
 import { readItemInput } from './input'
 import { projectItem } from './read'
 

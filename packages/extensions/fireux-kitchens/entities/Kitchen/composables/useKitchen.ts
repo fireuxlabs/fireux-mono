@@ -35,6 +35,7 @@ export function useKitchen(source: MaybeRefOrGetter<string | undefined>) {
       data.value = {
         ...kitchen.value,
         ...saved,
+        menus: { ...kitchen.value.menus, ...saved.menus },
         identity: { ...kitchen.value.identity, ...saved.identity },
       }
       return saved

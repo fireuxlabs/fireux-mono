@@ -1,5 +1,5 @@
 // packages/extensions/fireux-kitchens/entities/Menu/shared/sections.ts
-import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
+import type { KitchenItem } from '../../Item/shared/item.model'
 import type { Menu, MenuItem } from './menu.model'
 
 export function menuGroups({ sections = [], items }: Pick<Menu, 'sections' | 'items'>) {

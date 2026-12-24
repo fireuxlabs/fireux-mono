@@ -2,7 +2,8 @@
 <template>
   <div class="menu-card">
     <div class="status">
-      <UBadge v-if="menu.published" label="Published" color="success" icon="i-lucide-radio" />
+      <strong v-if="venue">{{ venue }}</strong>
+      <UBadge v-else-if="menu.published" label="Published" color="success" icon="i-lucide-radio" />
       <UBadge v-else label="Draft" color="neutral" />
       <UIcon name="i-lucide-arrow-up-right" aria-hidden="true" />
     </div>
@@ -10,7 +11,8 @@
       <h2>{{ menu.name }}</h2>
       <p v-if="menu.description" class="line-clamp-2">{{ menu.description }}</p>
     </div>
-    <footer>
+    <footer v-if="!menu.itemCount && !menu.sectionCount">Add your first Item</footer>
+    <footer v-else>
       {{ menu.itemCount }} {{ menu.itemCount === 1 ? 'offering' : 'offerings' }}
       · {{ menu.sectionCount }} {{ menu.sectionCount === 1 ? 'section' : 'sections' }}
     </footer>
@@ -21,7 +23,7 @@
 import type { MenuCard } from '../shared/menu.model'
 import { fonts, menuTheme } from '../shared/theme'
 
-const props = defineProps<{ menu: MenuCard }>()
+const props = defineProps<{ menu: MenuCard; venue?: string }>()
 const theme = computed(() => menuTheme(props.menu.theme))
 </script>
 
@@ -32,7 +34,8 @@ const theme = computed(() => menuTheme(props.menu.theme))
   grid-template-rows: auto 1fr auto;
   align-items: center;
   gap: 1.25rem;
-  aspect-ratio: 4 / 5;
+  height: 100%;
+  min-height: 16rem;
   overflow-wrap: anywhere;
   padding: 9% 8% 9% 11%;
   border-radius: .2rem var(--ui-radius) var(--ui-radius) .2rem;
@@ -43,7 +46,7 @@ const theme = computed(() => menuTheme(props.menu.theme))
 
 h2 {
   font-family: v-bind('fonts[theme.fonts.heading]');
-  font-size: clamp(1.5rem, 12cqi, 3rem);
+  font-size: clamp(1.5rem, 11cqi, 2.6rem);
   line-height: 1.05;
   letter-spacing: -.045em;
   font-weight: 600;
@@ -54,6 +57,6 @@ h2 {
 p { margin-top: .75rem; font-family: v-bind('fonts[theme.fonts.body]'); }
 footer { padding-top: .75rem; border-top: 1px solid v-bind('theme.colours.accent'); font-size: .875rem; }
 @container (max-width: 32rem) {
-  .menu-card { aspect-ratio: auto; padding-block: 1.25rem; }
+  .menu-card { min-height: 0; gap: 1rem; padding-block: 1.25rem; }
 }
 </style>

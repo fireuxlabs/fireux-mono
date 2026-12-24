@@ -6,11 +6,20 @@ import type {
   Transaction,
 } from 'firebase-admin/firestore'
 import { requireActiveApp } from 'fireux-core/server/app'
-import { createError, type H3Event } from 'h3'
-import { projectItem } from '../../Kitchen/records/Item/server/read'
-import type { KitchenItem } from '../../Kitchen/records/Item/shared/item.model'
+import { createError, setResponseHeader, type H3Event } from 'h3'
+import { projectItem } from '../../Item/server/read'
+import type { KitchenItem } from '../../Item/shared/item.model'
 import { projectKitchen } from '../../Kitchen/server/read'
 import { projectMenu } from './read'
+
+export function requireMenuHost(event: H3Event) {
+  setResponseHeader(event, 'Cache-Control', 'no-store')
+  const config = useRuntimeConfig(event)
+  const host = config.fireux?.publicMenuAppId
+  if (!host || host !== config.public.fireux?.appId) {
+    throw createError({ statusCode: 404, statusMessage: 'Menu unavailable' })
+  }
+}
 
 export async function readPublicMenu(
   event: H3Event,
@@ -72,4 +81,32 @@ export async function readCustomerItems(
     sources.set(doc.id, item)
   }
   return customerRows(menu, id => sources.get(id), currency)
+}
+
+// A bounded showcase. Direct-link publication alone never opts a venue into discovery.
+export async function readDiscoverableMenus(event: H3Event) {
+  const db = useFirestoreServer(event)
+  return db.runTransaction(async (transaction) => {
+    await requireActiveApp(event, transaction)
+    const venues = await transaction.get(db.collection('kitchens').where('identity.visible', '==', true).limit(12))
+    const cards = []
+    for (const root of venues.docs) {
+      const venue = projectKitchen(root)
+      if (!venue?.identity.visible || !isFirestoreDocumentId(root.id)) continue
+      const live = await transaction.get(root.ref.collection('menus').where('published', '==', true).limit(6))
+      for (const doc of live.docs) {
+        const menu = projectMenu(doc.id, doc.data())
+        if (!menu?.published || !menu.items.length || !isFirestoreDocumentId(doc.id)) continue
+        const rows = await readCustomerItems(transaction, root.ref, menu, venue.identity.currency)
+        if (!rows) continue
+        cards.push({
+          kitchenId: root.id, venue: venue.name, id: doc.id, name: menu.name,
+          description: menu.description, published: true, theme: menu.theme,
+          itemCount: menu.items.length, sectionCount: menu.sections?.length ?? 0,
+        })
+        if (cards.length === 12) return cards
+      }
+    }
+    return cards
+  }, { readOnly: true })
 }

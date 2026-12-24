@@ -1,4 +1,4 @@
-<!-- packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Category.vue -->
+<!-- packages/extensions/fireux-kitchens/entities/Item/components/Category.vue -->
 <template>
   <span class="category" :data-category="category">
     <span class="marker" aria-hidden="true">

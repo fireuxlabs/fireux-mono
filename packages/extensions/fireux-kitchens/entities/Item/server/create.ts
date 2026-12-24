@@ -1,9 +1,9 @@
-// packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/server/create.ts
+// packages/extensions/fireux-kitchens/entities/Item/server/create.ts
 import type { WorkspaceEntityScope } from 'fireux-workspace/server/read'
 import { createError } from 'h3'
-import { projectMenu } from '../../../../Menu/server/read'
-import { assignItem } from '../../../../Menu/server/update/items'
-import { readKitchenDetail } from '../../../server/read'
+import { projectMenu } from '../../Menu/server/read'
+import { assignItem } from '../../Menu/server/update/items'
+import { readKitchenDetail } from '../../Kitchen/server/read'
 import { readItemInput } from './input'
 
 export async function createItem(

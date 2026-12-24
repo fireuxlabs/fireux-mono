@@ -1,6 +1,6 @@
 // packages/extensions/fireux-kitchens/server/api/kitchen/[id]/items/[itemId].patch.ts
 import { createError, getRouterParam, defineEventHandler, readBody } from 'h3'
-import { updateItem } from '../../../../../entities/Kitchen/records/Item/server/update'
+import { updateItem } from '../../../../../entities/Item/server/update'
 import { requireKitchenWorkspace } from '../../../../../entities/Kitchen/server/read'
 
 export default defineEventHandler(async (event) => {

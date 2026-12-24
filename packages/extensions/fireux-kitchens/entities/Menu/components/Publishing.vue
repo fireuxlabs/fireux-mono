@@ -14,10 +14,11 @@
         <template v-else>
           <strong>Publish {{ menu.name }}?</strong>
           <p>Anyone with the link will see the saved Menu, including future edits.</p>
-          <p v-if="dirty || busy">{{ busy ? 'Saving changes…' : 'Save or discard your changes first.' }}</p>
+          <p v-if="busy">Saving changes…</p>
           <UButton v-else-if="user?.isAnonymous" to="/account" label="Sign in to publish" />
           <template v-else>
             <p v-if="!menu.items.length">Add an Item before publishing.</p>
+            <p v-else-if="blocked">Check for missing Items or prices without a Kitchen currency.</p>
             <UButton label="Publish Menu" color="neutral" :disabled="!user || blocked || !menu.items.length" @click="publish('publish')" />
           </template>
         </template>
@@ -34,7 +35,6 @@ const props = defineProps<{
   kitchenId: string
   menu: Menu & { id: string }
   busy: boolean
-  dirty: boolean
   blocked: boolean
   save: (command: MenuCommand) => Promise<boolean>
 }>()

@@ -17,6 +17,7 @@ type SectionCommand =
 
 type ItemCommand =
   | { action: 'add'; itemId: string }
+  | { action: 'editMenuItem'; menuItemId: string; expected?: Omit<MenuItemFields, 'name'>; changes: { name?: string | null; price?: number | null; options?: MenuItemFields['options'] | null; extras?: MenuItemFields['extras'] | null; sectionIds?: string[] } }
   | { action: 'addMenuItem' | 'editMenuItem'; menuItemId: string; fields: MenuItemFields; sectionIds: string[] }
   | { action: 'remove'; menuItemId: string }
   | { action: 'move'; menuItemId: string; sectionId: string | null; direction: 'up' | 'down' }

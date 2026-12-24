@@ -7,7 +7,18 @@
       </template>
     </UPageHeader>
     <UPageBody>
-      <KitchenCard :kitchen="kitchen" />
+      <UCard>
+        <template #header>
+          <h2>{{ kitchen.name }}</h2>
+        </template>
+        <p v-if="kitchen.description">{{ kitchen.description }}</p>
+        <dl>
+          <dt>Currency</dt>
+          <dd>{{ kitchen.identity.currency }}</dd>
+          <dt>Visibility</dt>
+          <dd>{{ kitchen.identity.visible ? 'Visible' : 'Hidden' }}</dd>
+        </dl>
+      </UCard>
     </UPageBody>
   </UPage>
 </template>

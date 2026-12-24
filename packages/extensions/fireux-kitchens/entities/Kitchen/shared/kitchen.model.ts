@@ -16,4 +16,4 @@ export type KitchenIdentity = {
 
 export type KitchenItems = Record<string, never>
 
-export type KitchenChanges = Partial<WorkspaceEntity & Pick<KitchenIdentity, 'currency' | 'visible'>>
+export type KitchenChanges = Partial<WorkspaceEntity & Pick<KitchenIdentity, 'currency' | 'visible'> & { translation: boolean }>
