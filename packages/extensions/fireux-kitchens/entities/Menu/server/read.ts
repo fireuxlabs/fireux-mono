@@ -22,14 +22,13 @@ export function menuHeader(id: string, fields: DocumentData | undefined) {
 
 export async function readMenuCollection(kitchen: DocumentReference): Promise<MenuCard[]> {
   const { docs } = await kitchen.collection('menus')
-    .select('name', 'description', 'published', 'public_menu_enabled', 'theme', 'items', 'sections', 'createdIndividually').get()
+    .select('name', 'description', 'published', 'public_menu_enabled', 'theme', 'items', 'sections').get()
   return docs.flatMap((doc) => {
     const fields = doc.data()
     const header = menuHeader(doc.id, fields)
     if (!header) return []
     return {
       ...header, itemCount: fields.items.length, sectionCount: fields.sections?.length ?? 0,
-      ...(fields.createdIndividually === true && { createdIndividually: true }),
     }
   })
 }

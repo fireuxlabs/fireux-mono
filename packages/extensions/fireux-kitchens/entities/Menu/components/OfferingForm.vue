@@ -1,10 +1,10 @@
-<!-- packages/extensions/fireux-kitchens/entities/Menu/components/ItemForm.vue -->
+<!-- packages/extensions/fireux-kitchens/entities/Menu/components/OfferingForm.vue -->
 <template>
   <UModal open title="Edit offering" :description="item?.name" :dismissible="false" :close="false">
     <template #body>
       <KitchenItemForm v-if="editingItem && item" :item="item" :submit="(values, signal) => update(row.item_id, values, signal)" @close="emit('close')" />
       <UForm v-else class="workspace-form" :state="fields" @submit="submit">
-        <UButton v-if="standalone && item" label="Edit Item & availability" color="neutral" variant="outline"
+        <UButton v-if="item" label="Edit Item & availability" color="neutral" variant="outline"
           :disabled="saving || !!Object.keys(changes).length" @click="editingItem = true" />
         <UFormField label="Name on this Menu" hint="Optional">
           <UInput v-model="fields.name" class="field" :placeholder="item?.name" maxlength="80" :disabled="saving" />
@@ -13,7 +13,7 @@
           :error="Number.isNaN(amount) ? 'Enter zero or more with up to two decimals.' : undefined">
           <UInput v-model="fields.price" class="field" inputmode="decimal" placeholder="Unpriced" :disabled="saving" />
         </UFormField>
-        <template v-if="standalone && currency">
+        <template v-if="currency">
           <fieldset v-for="group in groups" :key="group.key" class="grid gap-2 min-w-0" :disabled="saving">
             <legend class="font-medium mb-1">{{ group.title }}</legend>
             <p v-if="group.key === 'options' && fields.options.length" class="text-sm text-muted">Alternatives replace the single selling price.</p>
@@ -29,10 +29,6 @@
           </fieldset>
           <p v-if="invalid" role="alert">Enter a name and a valid price for each choice.</p>
         </template>
-        <template v-else>
-        <p v-for="option in row.options" :key="option.id">{{ option.name }} · {{ formatPrice(option.price, currency, 'de-CH') }}</p>
-        <p v-for="extra in row.extras" :key="extra.id">{{ extra.name }} + {{ formatPrice(extra.price, currency, 'de-CH') }}</p>
-        </template>
         <UFormField v-if="sections.length" label="Show in" help="Leave empty for Unassigned.">
           <UCheckboxGroup v-model="fields.sections" :items="sections.map(s => ({ label: s.name, value: s.id }))" :disabled="saving" />
         </UFormField>
@@ -47,7 +43,6 @@
 </template>
 
 <script setup lang="ts">
-import { formatPrice } from 'fireux-core/format-price'
 import { parsePrice } from '../../Kitchen/shared/price'
 import type { KitchenItem } from '../../Item/shared/item.model'
 import type { MenuCommand } from '../shared/menu.command'
@@ -56,7 +51,6 @@ import type { MenuItem, MenuSection } from '../shared/menu.model'
 const props = defineProps<{
   row: MenuItem
   item?: KitchenItem
-  standalone?: boolean
   sections: MenuSection[]
   currency?: string
   save: (command: MenuCommand) => Promise<boolean>
@@ -65,7 +59,7 @@ const emit = defineEmits<{ close: [] }>()
 const { id, name = '', price } = props.row
 const assigned = props.sections.filter(section => section.menuItemIds.includes(id)).map(section => section.id)
 const { items } = useKitchenWorkspace()
-const { update } = items.collection()
+const { update } = items.collection({ immediate: false })
 const editingItem = ref(false)
 const groups = [
   { key: 'options', title: 'Serving alternatives', label: 'alternative' },

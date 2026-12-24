@@ -32,8 +32,8 @@ import type { MenuCommand } from '../shared/menu.command'
 import type { Menu } from '../shared/menu.model'
 
 const props = defineProps<{
-  kitchenId: string
-  menu: Menu & { id: string }
+  url: string
+  menu: Menu
   busy: boolean
   blocked: boolean
   save: (command: MenuCommand) => Promise<boolean>
@@ -41,7 +41,6 @@ const props = defineProps<{
 const { user } = useAuth()
 const open = ref(false)
 const toast = useToast()
-const url = computed(() => `/menu/${encodeURIComponent(props.kitchenId)}/${encodeURIComponent(props.menu.id)}`)
 
 async function publish(action: 'publish' | 'withdraw') {
   if (await props.save({ action })) open.value = false
@@ -49,7 +48,7 @@ async function publish(action: 'publish' | 'withdraw') {
 
 async function copy() {
   try {
-    await navigator.clipboard.writeText(new URL(url.value, window.location.origin).href)
+    await navigator.clipboard.writeText(new URL(props.url, window.location.origin).href)
     toast.add({ title: 'Menu link copied' })
   } catch {
     toast.add({ title: 'Open the public Menu and copy its address.', color: 'error' })

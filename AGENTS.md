@@ -1,4 +1,4 @@
-
+<!-- AGENTS.md -->
 # Working in FireUX Mono
 
 Daniel owns product direction, architecture, priorities and scope.
@@ -27,12 +27,26 @@ inefficiencies. Address additional requirements when they become relevant.
 Simplification must remove unnecessary complexity rather than relocate it.
 Preserve correctness, security, account isolation and data integrity.
 
-**Native first. Compose second. Extend only where necessary.** Justify each
-additional abstraction, wrapper or manual mechanism with a demonstrated
-current need that native behaviour and direct composition cannot meet.
+**Native first. Compose second. Extend only where necessary.** Before implementing,
+establish the product need and ask what we would build today. Find existing
+workflows across the repository. Inspect the owner, a real consumer, applicable
+conventions and what Nuxt, Vue, Nuxt UI, Core and participating extensions
+already provide. Challenge existing implementations before copying them.
+
+**Ownership → filesystem → composition → contracts → implementation → verification.**
+Decide what to remove or reuse first. Before designing functions, make the
+owners and responsibilities apparent from the proposed files. Study the
+[Menu reference](docs/concepts/runtime-filesystem.md#reference-capability) for
+how the parts fit together. Copy only what the requirement justifies.
+
+Justify each additional component, abstraction, wrapper or manual mechanism
+with a demonstrated current need that native behaviour and direct
+composition cannot meet. Preserve domain
+independence. Avoid arbitrary file-length or file-count targets, compulsory
+wrappers and layers. Splitting unnecessary complexity across files preserves it.
 
 Develop from Core through extensions and ecosystems to Apps. Prove the smallest
-working pipeline before enriching it. Consumers adapt to the agreed architecture.
+working pipeline first. Consumers adapt to the agreed architecture.
 Retire superseded code in scope. Avoid compatibility wrappers, speculative
 infrastructure and restoring removed features to satisfy historical consumers.
 
@@ -60,11 +74,15 @@ and applicable [Workspace](packages/extensions/fireux-workspace/AGENTS.md)
 or [Kitchen](packages/extensions/fireux-kitchens/AGENTS.md) instructions.
 Keep new test infrastructure at the root.
 
-Prefer native Nuxt UI components with their existing presentation and shared
-semantic styles for reusable visual decisions. Within an authorised presentation
-task, make minor Tailwind adjustments as needed. Avoid accumulating arbitrary
-utilities and unnecessary custom styles. Daniel owns visual direction and
-permanent design conventions.
+## Composition and presentation
+
+Inherit FireUX presentation, native Nuxt UI defaults and shared semantic styles.
+Identify the unmet need before introducing bespoke markup, styles, responsive
+behaviour or interactions. Minor Tailwind adjustments are allowed within
+authorised presentation work. Avoid accumulating arbitrary utilities.
+Wireframes and mockups communicate product organisation. They do not by
+themselves authorise replacing design systems or implementation conventions.
+Daniel owns visual direction and permanent design conventions.
 
 ## Internal Codex coordination
 
@@ -107,21 +125,27 @@ and retirement. Deployment requires separate approval.
 
 ## Verify and report
 
-Inspect the owner, reference consumer and nearest working example. State scope
-and deliberate differences. Check the resulting source for ownership and composition.
+**Definition of complete.** Working functionality and passing checks alone
+are insufficient. Before reporting completion, independently review the
+resulting source against the product need. Check ownership, public contracts,
+native behaviour, reuse, component composition, error handling and recovery.
+Remove redundant code and dependencies and correct unnecessary complexity
+within scope. Reverify affected behaviour. Flag unresolved gaps explicitly.
+Report engineering evidence separately from Daniel’s product acceptance.
 
 - **Ordinary development** — Run focused checks and relevant type or build checks.
-  Exercise changed UI at affected viewport sizes. Verify immediate correctness,
+  Exercise changed UI at affected viewport sizes and compare its presentation
+  and interactions with the App and wider FireUX family. Verify correctness,
   authorisation, account isolation, cleanup and stale-result handling.
 - **Architectural integration** — Also verify affected routes in running Apps
-  and check changed contracts across active consumers. Report gaps explicitly.
+  and check changed contracts across active consumers.
 - **Release** — Retain all [CI checks](.github/workflows/ci.yml) and
   [release gates](docs/roadmaps/fireux-priorities.md#release-and-verification-gates).
   Local success cannot establish deployed behaviour.
 
 Update owning guidance when durable responsibilities or conventions change.
-Verify documentation claims and links. Run `git diff --check`. Report actual
-results, unresolved work, blockers and decisions reserved for Daniel.
+Verify documentation claims and links. Run `git diff --check`. Report scope,
+deliberate differences, actual results, blockers and decisions reserved for Daniel.
 
 ## Collaborative source review
 

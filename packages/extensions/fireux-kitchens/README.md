@@ -1,7 +1,6 @@
 <!-- packages/extensions/fireux-kitchens/README.md -->
 # FireUX Kitchens
 
-Updated: 2026-12-16
 Role: package landing map, not canon
 
 `fireux-kitchens` owns reusable Kitchen domain contracts, Workspace surfaces,
@@ -14,8 +13,9 @@ terminology and the current customer/staff boundary.
 
 ## Native Kitchen and its records
 
-The [Kitchen instructions](AGENTS.md) define the Entity and capability
-boundaries for the native Workspace.
+Follow the [Kitchen instructions](AGENTS.md) for access and the
+[Menu reference](../../../docs/concepts/runtime-filesystem.md#reference-capability)
+for the path from App composition to trusted operations.
 
 The [Kitchen MVP contract](entities/Kitchen/shared/kitchen.model.ts) requires a
 name and description. Missing identity configuration reads as private (`visible: false`).
@@ -39,21 +39,24 @@ operate on records in the Kitchen's subcollections.
 First creation establishes missing App participation and starts with no Menus.
 [Menu creation](entities/Menu/server/create.ts) accepts a name and optional description.
 Each request creates a separate, empty, unpublished Linen Menu with a generated ID.
-Individual drafts, including imports, carry `createdIndividually: true`.
-A bodyless request adds the
-three editable defaults atomically while the Collection is empty or contains
-only individually created Menus. Renames and duplicate names have no effect on
-that check. Existing unmarked Menus still prevent a second batch.
+A name is required. Kitchen creation and imports never add default Menus.
 
 [Upload existing Menu](entities/Menu/components/Import.vue) reads PDFs and
 images in the browser with PDF.js and local English OCR. Operators can add
 files across selections and remove individual photos before import. The
-reader processes files in order, skipping byte-identical files. It sends one set of
-extracted fields after reading all files. Operators edit the draft in Studio.
-[Import](entities/Menu/server/import.ts) rechecks the Kitchen, currency, Item
-links and any empty Food or Drinks drafts in one transaction. It creates an
-unpublished Menu and missing Items. The ordered file digest on that Menu identifies
-repeat submissions within the Kitchen. No source file is stored.
+reader processes files in order, skipping byte-identical files. Clear results go
+straight to import. The reader lists specific uncertainties for confirmation
+before saving, including missing currency and unpriced Items. Conflicting
+amounts and unreadable pages stop import. Kitchen owns currency setup.
+The App supplies the saved Menu destination. Edit catalogue data in Item
+and commercial offerings in Menu.
+[Import](entities/Menu/server/import.ts) checks authority, currency and the
+current catalogue inside one transaction. It uses full Item IDs, matching
+category, name and description. A printed sharing qualifier can refer to the
+same preparation with an identical non-empty description. Ambiguous matches
+stop the write. Each offering gets its own ID. The operation creates one
+unpublished Menu and missing Items. The ordered file digest on that Menu
+identifies repeat submissions within the Kitchen. No source file is stored.
 
 The separate [Menu vision benchmark](../../../tests/menu-vision.mjs) is a
 development check. It does not run on an operator upload. With approved page
@@ -68,9 +71,12 @@ against the original pages. The benchmark has no Kitchen write authority.
 [Menu](entities/Menu/shared/menu.model.ts) is a Kitchen-scoped Entity.
 Each MenuItem references one Kitchen Item. Availability is a boolean on
 that Item, defaulting to true for new and historical Items. An availability
-PATCH updates only the Item. Studio and customer views resolve the saved
+PATCH updates only the Item. Menu Detail and customer views resolve the saved
 value through the same Item reference. Sections order MenuItems by ID.
 A MenuItem owns its single price or named option totals and optional extras.
+For a partial pricing edit, the form supplies the values seen when it opened.
+The transaction compares price and alternatives together and extras separately.
+A conflicting edit returns 409. Reload before reapplying the change.
 Removing a section keeps its MenuItems. Removing a MenuItem keeps the Item.
 Creation and updates recheck the Kitchen reference in their transactions. The
 [customer projection](entities/Menu/server/public.ts) reads only explicitly
@@ -78,7 +84,8 @@ published Menus and resolves Items within that Kitchen.
 
 The native layer follows the [entity-first placement convention](../../../docs/concepts/runtime-filesystem.md).
 Kitchen-specific [page styles](app/assets/styles/workspace.css) live in this layer.
-Kitchen and Menu have separate source roots within each runtime that owns code.
+Kitchen, Item and Menu are sibling Entities. Kitchen owns the catalogue and
+supplies the scope for both Item and Menu operations.
 
 Future branches use `orders`, `ingredients`, `recipes`, `prep`,
 `stations`, `team` and `integrations` when their capabilities are implemented.
@@ -88,11 +95,13 @@ their existing data.
 ## Kitchen identity
 
 Workspace home edits the saved Kitchen name and description.
-[Kitchen Card](entities/Kitchen/components/Card.vue) remains available.
+The [Kitchen Card study](../../../projects/misebox/misebox-app/app/pages/docs/components/kitchen/index.vue) lives in Misebox documentation.
 [Currency](entities/Kitchen/components/Currency.vue) remains available in Menu Detail.
 Currency requires explicit confirmation. The [Kitchen update](entities/Kitchen/server/update.ts)
-prevents changing a configured currency. Visibility editing is deferred
-until a product decision defines what `visible` controls and for whom.
+prevents changing a configured currency. [Venue settings](entities/Kitchen/components/MenuSettings.vue)
+use `identity.visible` for venue-wide discovery of published Menus. Enabling
+discovery requires a registered operator. The `menus.translation` preference
+does not run translation or replace other stored Menu settings.
 [Menu publication](entities/Menu/server/public.ts) has its own flag.
 
 Keep Settings at `/workspace/settings` until a concrete configuration need justifies controls.
@@ -118,11 +127,13 @@ account and Kitchen. A denied edit clears that Detail.
 
 [`useKitchenWorkspace()`](entities/Kitchen/composables/useKitchenWorkspace.ts)
 uses the selected ID with `useKitchen(id)`. Both expose `kitchen` when acquired,
-alongside `status`, `error`, `refresh`, `create` and `update`. Item and Menu operations
+alongside `status`, `error`, `refresh`, `create` and `update`. On explicit
+submission, `ensureKitchen` can establish the first eligible Kitchen and
+refresh membership. Item and Menu operations
 remain scoped to the selected Kitchen. The [identity reader](entities/Kitchen/server/identity.ts)
 still accepts historical root `logo_image`, `currency` and `visible` values.
-The Kitchen response omits `menus.hello`, `menus.translation` and the empty
-`items` placeholder. Existing stored fields remain intact.
+The Kitchen response includes `menus.hello` and `menus.translation`. It omits
+the empty `items` placeholder. Existing stored fields remain intact.
 Entry never creates a Kitchen. [Workspace home](../../../docs/concepts/workspace.md#workspace-creation)
 offers explicit first creation through a bodyless POST `/api/kitchen` and edits
 the selected Kitchen’s name and description through the existing Kitchen update.
@@ -130,11 +141,11 @@ the selected Kitchen’s name and description through the existing Kitchen updat
 inside the transaction and uses a generated Kitchen ID. Existing IDs remain valid.
 
 The Kitchen Item catalogue stores name, description and category under
-`kitchens/{id}/items/{itemId}`. New Items require one [Item category](entities/Kitchen/records/Item/shared/item.model.ts)
+`kitchens/{id}/items/{itemId}`. New Items require one [Item category](entities/Item/shared/item.model.ts)
 in `category` (`food`, `drink` or `merchandise`). Existing Items can omit it.
 Only an explicit valid selection changes classification. Firestore supplies
-the Item ID. The Workspace
-can list, acquire, create and update native Items. Creation and updates
+the Item ID. Private reads omit Items whose historical `kitchen_id` contradicts
+the parent path. The field is optional and grants no access. Creation and updates
 recheck the Kitchen reference in their transactions. Updates patch the
 submitted fields and preserve stored data outside the catalogue contract.
 

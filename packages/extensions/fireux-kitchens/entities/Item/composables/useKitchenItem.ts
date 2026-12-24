@@ -5,7 +5,7 @@ import type { KitchenItemChanges, KitchenItemFields } from '../shared/item.model
 export function useKitchenItem(kitchenIdSource: MaybeRefOrGetter<string | undefined>) {
   const { user } = useAuth()
   const { $firebaseFetch } = useNuxtApp()
-  const kitchenId = computed(() => toValue(kitchenIdSource))
+  const kitchenId = toRef(kitchenIdSource)
   const enabled = computed(() => !!user.value && !!kitchenId.value && kitchenId.value !== '.' && kitchenId.value !== '..')
   const path = computed(() => `/api/kitchen/${encodeURIComponent(kitchenId.value ?? '')}/items` as const)
 
@@ -52,7 +52,7 @@ export function useKitchenItem(kitchenIdSource: MaybeRefOrGetter<string | undefi
   }
 
   function detail(itemId: MaybeRefOrGetter<string | undefined>) {
-    const id = computed(() => toValue(itemId))
+    const id = toRef(itemId)
     const target = computed(() => itemPath(id.value ?? ''))
     const scopeKey = computed(() => `kitchen:item-detail:${user.value?.uid ?? ''}:${target.value}`)
     const { data, status, error, refresh } = useFirebaseFetch(target, {

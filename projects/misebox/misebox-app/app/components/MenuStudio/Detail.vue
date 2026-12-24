@@ -1,8 +1,8 @@
-<!-- packages/extensions/fireux-kitchens/entities/Menu/components/Studio.vue -->
+<!-- projects/misebox/misebox-app/app/components/MenuStudio/Detail.vue -->
 <template>
   <div>
     <ClientOnly>
-      <KitchenMenuDetail v-if="editing" :key="editing" :menu-id="menuId" back-to="/menus" standalone />
+      <KitchenMenuDetail v-if="editing" :key="editing" :menu-id="menuId" back-to="/menus" :public-link="publicMenuLink" />
       <div v-else class="space-y-5">
         <UButton to="/menus" label="Menu Studio" variant="link" color="neutral" icon="i-lucide-arrow-left" />
         <UProgress v-if="pending" aria-label="Opening Menu" />
@@ -23,11 +23,14 @@ const props = defineProps<{ menuId: string }>()
 const route = useRoute()
 const { user } = useAuth()
 const { entityId, current, error, refresh: acquire } = useWorkspace()
+const resolvingWorkspace = computed(() => !!user.value && !current.value && !error.value)
 const target = computed(() => route.query.kitchen)
 const { data: resolved, status, refresh } = useAsyncData(
-  () => JSON.stringify(['studio', props.menuId, target.value === undefined, target.value, entityId.value]),
+  () => JSON.stringify(['studio', props.menuId, target.value === undefined, target.value, entityId.value, resolvingWorkspace.value]),
   async (_app, { signal }) => {
+    if (resolvingWorkspace.value) return {}
     let id = target.value
+    // Legacy unqualified discovery links only. New links always identify the Kitchen.
     if (id === undefined) {
       const matches = (await $fetch('/api/public-menu', { signal })).filter(card => card.id === props.menuId)
       if (matches.length === 1) id = matches[0]?.kitchenId
@@ -38,7 +41,7 @@ const { data: resolved, status, refresh } = useAsyncData(
     return { id, menu }
   }, { server: false, deep: false },
 )
-const pending = computed(() => status.value === 'pending' || (!!user.value && !current.value && !error.value))
+const pending = computed(() => resolvingWorkspace.value || status.value === 'pending')
 const editing = computed(() => !pending.value && entityId.value && entityId.value === resolved.value?.id
   ? JSON.stringify([user.value?.uid, entityId.value]) : undefined)
 const menu = computed(() => resolved.value?.menu)

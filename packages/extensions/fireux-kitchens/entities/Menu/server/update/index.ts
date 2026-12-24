@@ -47,9 +47,9 @@ export async function updateMenu(scope: WorkspaceEntityScope, id: string, input:
     }
 
     const updated = projectMenu(id, { ...fields, ...changes })
-    if (!updated) throw createError({ statusCode: 409, statusMessage: 'Check the MenuItems and sections.' })
+    if (!updated) throw createError({ statusCode: 409, statusMessage: 'Check the offerings and sections.' })
     if (updated.published && !updated.items.length) {
-      throw createError({ statusCode: 409, statusMessage: 'Withdraw the Menu before removing its last MenuItem.' })
+      throw createError({ statusCode: 409, statusMessage: 'Withdraw the Menu before removing its last offering.' })
     }
     transaction.update(reference, changes)
     return updated

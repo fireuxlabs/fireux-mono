@@ -57,6 +57,7 @@ do not determine [Workspace access](workspace.md#context-and-capabilities).
 | --- | --- |
 | App | Core admission using the configured App ID and Ecosystem scope |
 | Auth, AppUser | Core exposes Firebase identity and owns App-scoped membership |
+| Item | Kitchen-scoped catalogue Entity with reusable identity, classification and availability |
 | Menu | Kitchen-scoped Entity, with its own acquisition, commands, and publication |
 | Place, Business | Independent venue/location and organization Entities |
 | Supplier | Workspace Entity for supplier operations |
@@ -91,18 +92,17 @@ changing it.
 
 ## Kitchen-owned Menu identity
 
-Kitchen supplies Menu scope and access. Menu owns
-offerings, section ordering, presentation and publication.
-That operational lifecycle warrants its own Entity root. Kitchen owns the
-Item catalogue and each Item owns its identity and classification. See the
+Kitchen owns the catalogue and supplies scope and private access for both Item
+and Menu. They are sibling Entities. An Item can exist without a Menu.
+Menu owns publication and embeds MenuItems and sections. Each MenuItem
+references a catalogue Item and carries its own selling terms. See the
 [Menu offering contract](family-menu.md#native-menu-contract).
 
 ## Parent-owned records
 
 | Record | Owner and responsibility |
 | --- | --- |
-| KitchenItem | Kitchen catalogue Record referenced by Menu |
-| Shift entry | Kitchen operational Record with revision checks |
+| Shift entry | Kitchen operational entry with revision checks |
 | KitchenStation and Preparation | Kitchen owns its operational records and associations |
 | SupplierItem | Supplier owns its offer. Kitchen-specific terms belong to the private purchasing relationship |
 | ProductPrice | Product owns its price record and the provider binding |

@@ -1,9 +1,11 @@
 <!-- projects/misebox/misebox-app/app/pages/workspace/menus/[menuId].vue -->
 <template>
-  <KitchenMenuDetail
-    :menu-id="menuId" back-to="/workspace/menus"
-    :initial-menu-item-id="typeof route.query.menuItemId === 'string' ? route.query.menuItemId : undefined"
-  />
+  <WorkspaceKitchen>
+    <KitchenMenuDetail
+      :menu-id="menuId" :public-link="publicMenuLink" back-to="/workspace/menus"
+      :initial-menu-item-id="typeof route.query.menuItemId === 'string' ? route.query.menuItemId : undefined"
+    />
+  </WorkspaceKitchen>
 </template>
 
 <script setup lang="ts">

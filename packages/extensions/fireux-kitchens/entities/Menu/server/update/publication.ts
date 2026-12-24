@@ -24,7 +24,7 @@ export async function publicationChanges(
   }
   if (published) {
     const items = await readCustomerItems(transaction, kitchen, menu, currency)
-    if (!items) throw createError({ statusCode: 409, statusMessage: 'Check the Menu Items and Kitchen currency.' })
+    if (!items) throw createError({ statusCode: 409, statusMessage: 'Check the offerings and Kitchen currency.' })
   }
   return { published }
 }

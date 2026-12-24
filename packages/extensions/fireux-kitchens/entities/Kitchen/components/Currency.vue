@@ -22,7 +22,8 @@
 
 <script setup lang="ts">
 const props = defineProps<{ label?: string; currency?: string; orientation?: 'horizontal' | 'vertical' }>()
-const { update } = useKitchenWorkspace()
+const emit = defineEmits<{ saved: [] }>()
+const { update, kitchen, ensureKitchen, refresh } = useKitchenWorkspace()
 const toast = useToast()
 const selected = ref<string>()
 const saving = ref(false)
@@ -35,8 +36,15 @@ async function confirm() {
   saving.value = true
   error.value = undefined
   try {
-    await update({ currency: selected.value }, controller.signal)
-    if (!controller.signal.aborted) toast.add({ title: 'Currency saved', duration: 1800 })
+    const { signal } = controller
+    await ensureKitchen(signal)
+    if (!kitchen.value) await refresh()
+    signal.throwIfAborted()
+    if (!kitchen.value?.identity?.currency) await update({ currency: selected.value }, signal)
+    signal.throwIfAborted()
+    if (kitchen.value?.identity?.currency !== selected.value) throw new Error('Currency unavailable')
+    toast.add({ title: 'Currency saved', duration: 1800 })
+    emit('saved')
   } catch {
     error.value = 'Could not save the currency. Please try again.'
   } finally {

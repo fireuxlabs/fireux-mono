@@ -1,7 +1,7 @@
 <!-- projects/misebox/misebox-app/app/pages/menus/[id].vue -->
 <template>
   <UContainer class="py-8">
-    <KitchenMenuStudio :menu-id="id" />
+    <MenuStudioDetail :menu-id="id" />
   </UContainer>
 </template>
 

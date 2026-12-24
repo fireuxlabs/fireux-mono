@@ -1,4 +1,4 @@
-<!-- packages/extensions/fireux-kitchens/entities/Menu/components/Item.vue -->
+<!-- packages/extensions/fireux-kitchens/entities/Menu/components/Offering.vue -->
 <template>
   <button type="button" class="flex min-w-0 flex-1 items-center gap-3 rounded-md py-3 text-left hover:bg-muted">
     <span class="photo-frame size-12 shrink-0 rounded-md"><FirePhoto :src="item?.image" /></span>

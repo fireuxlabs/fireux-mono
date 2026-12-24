@@ -2,7 +2,9 @@
 <template>
   <div class="workspace-page">
     <UBreadcrumb :items="[{ label: 'Menus', to: backTo }, { label: menu?.name ?? 'Menu' }]" />
-    <UAlert v-if="kitchenError" color="error" title="Could not open this Kitchen." />
+    <UAlert v-if="kitchenError" color="error" title="Could not open this Kitchen.">
+      <template #actions><UButton label="Try again" @click="reload()" /></template>
+    </UAlert>
     <UAlert v-else-if="error || catalogueError" color="error" :title="error ? 'Could not load this Menu.' : 'Could not load Items.'">
       <template #actions><UButton label="Try again" @click="error ? refresh() : refreshItems()" /></template>
     </UAlert>
@@ -23,19 +25,19 @@
             <UButton label="Preview" color="neutral" variant="outline" :disabled="!preview || saving" />
             <template #body><KitchenMenuCustomer v-if="preview" :menu="preview" /></template>
           </UModal>
-          <KitchenMenuAppearance v-if="standalone" :name="menu.name" :theme="menu.theme" :busy="saving" :save="save" />
-          <KitchenMenuSettings v-if="standalone" />
-          <KitchenMenuPublishing :kitchen-id="kitchen.id" :menu="menu" :busy="saving" :blocked="!preview" :save="save" />
+          <KitchenMenuAppearance :name="menu.name" :theme="menu.theme" :busy="saving" :save="save" />
+          <KitchenMenuSettings />
+          <KitchenMenuPublishing :url="publicLink(kitchen.id, menu.id)" :menu="menu" :busy="saving" :blocked="!preview" :save="save" />
         </div>
       </header>
-      <KitchenCurrency v-if="!kitchen.identity.currency" :label="standalone ? 'Menu currency' : undefined" orientation="vertical" />
+      <KitchenCurrency v-if="!kitchen.identity.currency" orientation="vertical" />
       <UModal title="Add Item" :close="false" :dismissible="false">
         <UButton label="Add Item" icon="i-lucide-plus" color="neutral" class="justify-self-start" :disabled="saving" />
         <template #body="{ close }">
           <KitchenMenuItemPicker :menu="menu" :catalogue="catalogue" :create="createItem" :save="save" @close="close" />
         </template>
       </UModal>
-      <KitchenMenuItems :standalone="standalone" :menu="menu" :catalogue="byId" :currency="kitchen.identity.currency"
+      <KitchenMenuSections :menu="menu" :catalogue="byId" :currency="kitchen.identity.currency"
         :initial-menu-item-id="initialMenuItemId" :save="save" :busy="saving" />
     </div>
     <UProgress v-else-if="status === 'pending' || catalogueStatus === 'pending'" aria-label="Loading Menu" />
@@ -47,8 +49,13 @@ import type { KitchenItemFields } from '../../Item/shared/item.model'
 import type { MenuCommand } from '../shared/menu.command'
 import { customerRows } from '../shared/sections'
 
-const props = defineProps<{ menuId: string; backTo: string; initialMenuItemId?: string; standalone?: boolean }>()
-const { kitchen, error: kitchenError, menus, items } = useKitchenWorkspace()
+const props = defineProps<{
+  menuId: string
+  backTo: string
+  initialMenuItemId?: string
+  publicLink: (kitchenId: string, menuId: string) => string
+}>()
+const { kitchen, error: kitchenError, refresh: reload, menus, items } = useKitchenWorkspace()
 const { data: menu, status, error, refresh, scopeKey, saving, update } = menus.detail(() => props.menuId)
 const { data: catalogue, status: catalogueStatus, error: catalogueError, refresh: refreshItems, create } = items.collection()
 const byId = computed(() => new Map(catalogue.value?.map(item => [item.id, item])))

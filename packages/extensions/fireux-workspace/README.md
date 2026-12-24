@@ -18,7 +18,9 @@ The layout sets `workspace-layout` on the document body for App-owned styling.
 All five Apps use [Navigation](app/components/Workspace/Navigation.vue) without
 overrides. Static pages under `/workspace/` opt in with
 `definePageMeta({ navigation: { label, icon, order } })`. The shared component
-lists canonical registered routes in a flat menu, ordered by `order` then path.
+orders canonical routes by `order` then path. Pages with the same optional
+`navigation.group` label appear under one heading. Other links stay at the
+top level. Grouping changes neither the route nor its authority.
 The inherited Overview has order 0. Aliases and dynamic routes add no entries.
 A destination stays active on its descendants.
 

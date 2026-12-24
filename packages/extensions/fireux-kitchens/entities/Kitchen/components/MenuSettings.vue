@@ -1,4 +1,4 @@
-<!-- packages/extensions/fireux-kitchens/entities/Menu/components/Settings.vue -->
+<!-- packages/extensions/fireux-kitchens/entities/Kitchen/components/MenuSettings.vue -->
 <template>
   <UModal title="Venue settings" :dismissible="false" :close="false">
     <UButton label="Venue settings" color="neutral" variant="outline" />

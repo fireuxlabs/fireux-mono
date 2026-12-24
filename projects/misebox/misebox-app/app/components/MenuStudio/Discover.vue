@@ -1,4 +1,4 @@
-<!-- packages/extensions/fireux-kitchens/entities/Menu/components/Discover.vue -->
+<!-- projects/misebox/misebox-app/app/components/MenuStudio/Discover.vue -->
 <template>
   <section class="space-y-5" aria-labelledby="discover">
     <h2 id="discover" class="text-2xl font-semibold tracking-tight">Explore published Menus</h2>
@@ -8,7 +8,7 @@
     <UProgress v-else-if="status === 'pending'" aria-label="Loading public Menus" />
     <UPageGrid v-else-if="menus?.length">
       <ULink v-for="menu in menus" :key="menu.kitchenId + '/' + menu.id" raw
-        :to="studioLink(menu.id, menu.kitchenId)" class="min-w-0">
+        :to="publicMenuLink(menu.kitchenId, menu.id)" class="min-w-0">
         <KitchenMenuCard :menu="menu" :venue="menu.venue" />
       </ULink>
     </UPageGrid>
@@ -17,8 +17,6 @@
 </template>
 
 <script setup lang="ts">
-import { studioLink } from '../shared/link'
-
 useResponseHeader('Cache-Control').value = 'no-store'
 const { data: menus, status, error, refresh } = await useFetch('/api/public-menu')
 </script>

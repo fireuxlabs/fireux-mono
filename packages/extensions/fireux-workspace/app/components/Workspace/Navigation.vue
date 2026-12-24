@@ -4,6 +4,8 @@
 </template>
 
 <script setup lang="ts">
+import type { NavigationMenuItem } from '@nuxt/ui'
+
 const route = useRoute()
 const destinations = useRouter().getRoutes().flatMap(({ path, aliasOf, meta }) => {
   if (aliasOf || !meta.navigation || !path.startsWith('/workspace/') || path.includes(':')) return []
@@ -13,8 +15,17 @@ const destinations = useRouter().getRoutes().flatMap(({ path, aliasOf, meta }) =
 const items = computed(() => {
   const page = route.matched.at(-1)
   const path = page?.aliasOf?.path ?? page?.path ?? route.path
-  return destinations.map(({ label, icon, to }) => ({
-    label, icon, to, active: path === to || path.startsWith(to + '/'),
-  }))
+  const entries: NavigationMenuItem[] = []
+  for (const { label, icon, to, group } of destinations) {
+    const link = { label, icon, to, active: path === to || path.startsWith(to + '/') }
+    if (!group) {
+      entries.push(link)
+      continue
+    }
+    const parent = entries.find(item => item.children && item.label === group)
+    if (parent?.children) parent.children.push(link)
+    else entries.push({ label: group, icon, defaultOpen: true, children: [link] })
+  }
+  return entries
 })
 </script>

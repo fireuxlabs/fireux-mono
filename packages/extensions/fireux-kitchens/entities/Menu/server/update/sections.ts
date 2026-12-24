@@ -62,7 +62,7 @@ export function moveMenuItem(
   const group = menuGroups({ items, sections }).find(entry => (entry.section?.id ?? null) === input.sectionId)
   const index = group?.items.findIndex(entry => entry.id === row.id) ?? -1
   if (!group || index < 0 || (input.direction !== 'up' && input.direction !== 'down')) {
-    throw createError({ statusCode: 409, statusMessage: 'Choose a MenuItem in this section.' })
+    throw createError({ statusCode: 409, statusMessage: 'Choose an offering in this section.' })
   }
   const other = group.items[index + (input.direction === 'up' ? -1 : 1)]
   if (!other) return null

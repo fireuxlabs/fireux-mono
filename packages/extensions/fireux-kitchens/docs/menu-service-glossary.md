@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-kitchens/docs/menu-service-glossary.md -->
 # Menu and service glossary
 
 Updated: 2026-12-15
@@ -15,14 +16,14 @@ for available customer and staff surfaces.
 | --------- | ------------------------------------------------------------------------------------- |
 | Place     | Physical venue: name, address, branding and facilities.                               |
 | Kitchen   | Food operation that owns its Item catalogue and supplies Menu scope.       |
-| Item      | The Kitchen-owned record for food, drink or merchandise. The operator catalogue is called Items. |
+| Item      | The Kitchen-scoped Entity for food, drink or merchandise. The operator catalogue is called Items. |
 | Menu      | Organises the Kitchen’s customer offer. Owns offerings, sections and publication.      |
 | Promotion | A discount or meal deal supplying promotional prices.                                 |
 | Browse    | Explore menus without selecting how to receive food.                                  |
 | Surface   | A screen that presents existing food and service choices.                             |
 
 Use **dish** or **drink** in customer copy when it describes the food. In source
-and architecture docs, use **Item** for the Kitchen-owned record. The collection
+and architecture docs, use **Item** for the Kitchen-scoped Entity. The collection
 is `items` and the route parameter is `itemId`. A **MenuItem** is an offering
 that references a preparation by `item_id`. It may be unpriced, have a single
 price or list named options at complete prices. Extras are incremental. See the [native contract and terminology review](../../../../docs/concepts/family-menu.md#native-menu-contract).

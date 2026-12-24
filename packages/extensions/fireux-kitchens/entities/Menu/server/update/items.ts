@@ -20,7 +20,7 @@ export async function menuItemChanges(
   input: Record<string, unknown>,
   currency: string | undefined,
 ) {
-  const { action, itemId, menuItemId, fields: values } = input
+  const { action, itemId, menuItemId } = input
   const items: MenuItem[] = snapshot.get('items')
   const sections: MenuSection[] = snapshot.get('sections') ?? []
   if (action === 'add') {
@@ -34,9 +34,9 @@ export async function menuItemChanges(
     return changes
   }
 
-  if (!isFirestoreDocumentId(menuItemId)) throw createError({ statusCode: 400, statusMessage: 'Choose a MenuItem.' })
+  if (!isFirestoreDocumentId(menuItemId)) throw createError({ statusCode: 400, statusMessage: 'Choose an offering.' })
   const row = items.find(item => item.id === menuItemId)
-  if (!row) throw createError({ statusCode: 404, statusMessage: 'MenuItem not found.' })
+  if (!row) throw createError({ statusCode: 404, statusMessage: 'Offering not found.' })
   if (action === 'move') return moveMenuItem(items, sections, row, input)
 
   if (action === 'remove') {
@@ -44,17 +44,19 @@ export async function menuItemChanges(
     return { items: items.filter(item => item.id !== row.id), sections }
   }
 
-  if (action === 'price' || (action === 'editMenuItem' && 'changes' in input)) {
-    const changes = action === 'price' ? { price: input.price } : input.changes
-    if (!changes || typeof changes !== 'object' || Array.isArray(changes) || !Object.keys(changes).length ||
+  if (action === 'editMenuItem') {
+    const { changes } = input
+    if (Object.keys(input).some(key => !['action', 'menuItemId', 'changes', 'expected'].includes(key)) ||
+      !changes || typeof changes !== 'object' || Array.isArray(changes) || !Object.keys(changes).length ||
       Object.keys(changes).some(key => !['name', 'price', 'options', 'extras', 'sectionIds'].includes(key))) {
       throw createError({ statusCode: 400, statusMessage: 'Check the offering changes.' })
     }
-    if (action === 'editMenuItem' && ('price' in changes || 'options' in changes || 'extras' in changes)) {
+    if ('price' in changes || 'options' in changes || 'extras' in changes) {
       const expected = readMenuItemFields(input.expected)
       const current = readMenuItemFields(row)
       // Alternatives replace the single price. Extras can change independently.
-      if (!expected || !current ||
+      if (!expected || !current || !input.expected ||
+        Object.keys(input.expected).some(key => !['price', 'options', 'extras'].includes(key)) ||
         (('price' in changes || 'options' in changes) &&
           (expected.price !== current.price || !isDeepStrictEqual(expected.options, current.options))) ||
         ('extras' in changes && !isDeepStrictEqual(expected.extras, current.extras))) {
@@ -93,7 +95,6 @@ export async function menuItemChanges(
         throw createError({ statusCode: 400, statusMessage: 'Enter a non-negative price with up to two decimals.' })
       }
       if (price !== null && !currency) throw createError({ statusCode: 409, statusMessage: 'Set the Kitchen currency first.' })
-      if (action === 'price' && price === null && row.price === undefined) return null
       if (price === null) delete row.price
       else row.price = price
     }
@@ -101,27 +102,19 @@ export async function menuItemChanges(
     return 'sectionIds' in changes ? { items, sections } : { items }
   }
 
-  if (action !== 'editMenuItem' && action !== 'addMenuItem') {
+  if (action !== 'addMenuItem' || Object.keys(input).some(key => !['action', 'menuItemId', 'fields', 'sectionIds'].includes(key))) {
     throw createError({ statusCode: 400, statusMessage: 'Choose a Menu change.' })
   }
+  const values = input.fields
   const fields = readMenuItemFields(values)
   if (!fields || !values || Object.keys(values).some(key => !['name', 'price', 'options', 'extras'].includes(key))) {
-    throw createError({ statusCode: 400, statusMessage: 'Check the MenuItem name, options and prices.' })
+    throw createError({ statusCode: 400, statusMessage: 'Check the offering name, options and prices.' })
   }
   if (!currency && (fields.price !== undefined || fields.options || fields.extras)) {
     throw createError({ statusCode: 409, statusMessage: 'Set the Kitchen currency first.' })
   }
-  if (action === 'addMenuItem') {
-    const additional = { id: randomUUID(), item_id: row.item_id, ...fields }
-    items.push(additional)
-    placeMenuItem(sections, additional.id, input.sectionIds)
-  } else {
-    delete row.name
-    delete row.price
-    delete row.options
-    delete row.extras
-    Object.assign(row, fields)
-    placeMenuItem(sections, row.id, input.sectionIds)
-  }
+  const additional = { id: randomUUID(), item_id: row.item_id, ...fields }
+  items.push(additional)
+  placeMenuItem(sections, additional.id, input.sectionIds)
   return { items, sections }
 }

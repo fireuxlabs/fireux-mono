@@ -1,7 +1,6 @@
 <!-- docs/concepts/family-menu.md -->
 # Menu family
 
-Updated: 2026-12-16
 Role: map, not canon
 
 ## Purpose
@@ -16,9 +15,9 @@ documents the operator and customer flows available in the native App.
 | Concept | Owner and responsibility |
 | --- | --- |
 | Kitchen | Workspace Entity that owns reusable Items and the operating currency |
-| KitchenItem | Kitchen-owned Record with reusable Item identity and Kitchen context |
+| KitchenItem | Kitchen-scoped Entity that owns reusable catalogue identity and availability |
 | Menu | Kitchen-scoped Entity that organizes MenuItems and owns its publication state |
-| MenuItem | One sale configuration referencing a Kitchen Item |
+| Offering (`MenuItem` in code) | A commercial placement of one Kitchen Item on a Menu |
 | MenuSection | Heading with an ordered list of MenuItem IDs |
 | ItemOption | Named alternative with its complete selling price |
 | ItemExtra | Optional addition with its incremental amount |
@@ -27,7 +26,7 @@ documents the operator and customer flows available in the native App.
 
 KitchenItem can exist with no Menu. A Menu can exist with no Service or Orders.
 Customer-facing presentation can reuse the Misebox Item Detail.
-The owner of the underlying Record retains data acquisition and authority.
+The owning domain retains acquisition and authority.
 
 ## Agreed ownership and delivery direction
 
@@ -61,10 +60,8 @@ The Kitchen's `menus` subcollection determines which Menus exist.
 [Create a Menu](../../packages/extensions/fireux-kitchens/entities/Menu/server/create.ts)
 with a name and optional description. Names may repeat. Blank Menus start empty.
 An [import](../../packages/extensions/fireux-kitchens/entities/Menu/server/import.ts)
-combines the selected pages into one Menu. Both start unpublished. The optional Food,
-Drinks and Merchandise set can be added once, before or after creating individual
-Menus. Import populates matching empty Food and Drinks drafts once.
-The copies reference the same Kitchen Items and own separate MenuItems.
+combines the selected pages into one Menu. Both start unpublished.
+Import leaves all other Menus untouched.
 Catalogue creation saves only the Item. Creation in a Menu saves the Item
 and its MenuItem atomically. Every Menu accepts mixed categories.
 Renaming a Menu or reclassifying an Item leaves membership intact.
@@ -76,9 +73,10 @@ corresponding ordered list. Review duplicate sources, dangling links and mixed
 formats separately. Compare public output and verify rollback with a version
 precondition. Hosted cutover requires separate approval.
 
-The Collection projects `MenuCard` fields and counts the stored arrays directly.
-Detail validates the selected Menu's contents and owns publication controls.
-Workspace supplies the Kitchen scope. The [Menu commands](../../packages/extensions/fireux-kitchens/entities/Menu/shared/menu.command.ts)
+The [server readers](../../packages/extensions/fireux-kitchens/entities/Menu/server/read.ts)
+project `MenuCard` summaries and validate the selected Menu. Studio and Workspace
+share one [editor](runtime-filesystem.md#reference-capability) for authorised operators.
+The [Menu commands](../../packages/extensions/fireux-kitchens/entities/Menu/shared/menu.command.ts)
 cover edits, publication, sections and MenuItems. The
 [update operation](../../packages/extensions/fireux-kitchens/entities/Menu/server/update/index.ts)
 checks Kitchen authority in its transaction and resolves added Items from
@@ -97,7 +95,7 @@ highlights section headings. Covers, previews and public pages resolve the same
 Kitchen appearance is independent. The server validates supported choices and
 projects display fields only.
 
-Kitchen operators can edit appearance through the authorised Menu transaction.
+The authorised Menu transaction validates appearance changes.
 Each Menu can be renamed and published independently.
 
 ## Item offer denomination
@@ -115,6 +113,12 @@ Currency transitions and advanced pricing remain later product work. The
 owns configuration validation. The Menu command validates MenuItem amounts.
 
 ## Publication and customer access
+
+Misebox `/menus` offers a bounded public showcase. It checks up to 12 venues
+with `identity.visible === true` and up to six explicitly published Menus
+per venue. It returns at most 12 summary cards after customer projection
+checks. Hiding a venue removes it from discovery without withdrawing its
+published links. Drafts remain private.
 
 Only [Misebox](../../projects/misebox/misebox-app/nuxt.config.ts) currently
 declares private `runtimeConfig.fireux.publicMenuAppId`. The [public endpoint](../../packages/extensions/fireux-kitchens/server/api/public-menu/%5Bid%5D/%5BmenuId%5D.get.ts)
@@ -148,7 +152,7 @@ Orders map](menu-ordering.md) and [fulfilment map](order-processing-kitchen-fulf
 route work on existing Order consumers.
 
 KitchenItem `available` defaults to true. Only an explicit `false` marks all
-its offerings **Sold out** in Menu Studio, preview and published Menus.
+its offerings **Sold out** in Menu Detail, preview and published Menus.
 No MenuItem, section, price, option or extra changes when availability changes.
 Submission must check current availability once ordering is in scope. The
 [roadmap](../roadmaps/fireux-priorities.md#current-checkpoint) tracks what is
@@ -171,8 +175,10 @@ navigation helpers used by Bären and La Tap Berne before retiring the old
 
 ## Verification
 
-Read the owning route and Menu command before changing record shape or
-authority. Verify on disposable data that private Menus stay private,
-authorized edits apply to the exact Kitchen and Menu, and the guest view
-reflects saved MenuItem prices and unpublishing. Verify retained consumers
-only when their registration, contracts, or source change.
+Use disposable data to prove the returning operator journey. Publish from
+Studio, reopen in a later session and change one offering price. Verify the
+original customer link shows the change, unrelated terms remain intact and
+Item availability applies across Menus. Open the same editor in Workspace,
+withdraw publication and confirm the link no longer exposes the Menu.
+Check both entrances enforce the same Kitchen and Menu authority.
+Verify retained consumers only when their registration, contracts or source change.

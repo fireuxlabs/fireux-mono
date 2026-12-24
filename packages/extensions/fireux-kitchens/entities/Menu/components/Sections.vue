@@ -1,4 +1,4 @@
-<!-- packages/extensions/fireux-kitchens/entities/Menu/components/Items.vue -->
+<!-- packages/extensions/fireux-kitchens/entities/Menu/components/Sections.vue -->
 <template>
   <div class="workspace-form">
     <UModal title="New section" :dismissible="false" :close="false">
@@ -27,10 +27,10 @@
           </template>
         </div>
         <p v-if="section?.description" class="text-muted">{{ section.description }}</p>
-        <p v-if="!items.length" class="text-muted">No Items in this section.</p>
+        <p v-if="!items.length" class="text-muted">No offerings in this section.</p>
         <ul class="divide-y divide-default">
           <li v-for="(row, index) in items" :key="row.id" class="flex items-center gap-1">
-            <KitchenMenuItem :row="row" :item="catalogue.get(row.item_id)" :currency="currency"
+            <KitchenMenuOffering :row="row" :item="catalogue.get(row.item_id)" :currency="currency"
               :data-menu-item="row.id" :disabled="busy" @click="selected = row" />
             <UButton v-for="direction in directions" :key="direction" :icon="'i-lucide-arrow-' + direction"
               :aria-label="'Move ' + (row.name || catalogue.get(row.item_id)?.name) + ' ' + direction"
@@ -40,8 +40,8 @@
         </ul>
       </section>
     </template>
-    <UEmpty v-if="!menu.items.length && !menu.sections?.length" title="No Items yet" />
-    <KitchenMenuItemForm v-if="selected" :row="selected" :item="catalogue.get(selected.item_id)" :standalone="standalone"
+    <UEmpty v-if="!menu.items.length && !menu.sections?.length" title="No offerings yet" />
+    <KitchenMenuOfferingForm v-if="selected" :row="selected" :item="catalogue.get(selected.item_id)"
       :sections="menu.sections ?? []" :currency="currency" :save="save" @close="selected = undefined" />
   </div>
 </template>
@@ -57,7 +57,6 @@ const props = defineProps<{
   catalogue: Map<string, KitchenItem>
   currency?: string
   initialMenuItemId?: string
-  standalone?: boolean
   busy: boolean
   save: (command: MenuCommand) => Promise<boolean>
 }>()

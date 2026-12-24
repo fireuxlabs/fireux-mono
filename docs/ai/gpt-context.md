@@ -1,7 +1,8 @@
 <!-- docs/ai/gpt-context.md -->
 # FireUX task guidance
 
-Use [AGENTS.md](../../AGENTS.md) for authority, workflow and verification.
+Use [AGENTS.md](../../AGENTS.md) for authority and workflow. Apply its
+[completion standard](../../AGENTS.md#verify-and-report) to engineering work.
 Consult only the relevant owner and topic below.
 
 Use [FireUX Ignite](../concepts/ignite.md) for the agreed development process.
@@ -16,8 +17,10 @@ discovery changes against the layer and consuming App’s Nuxt declarations.
 
 ## UI implementation references
 
-Check [presentation](../concepts/fireux.md#presentation), the consuming App’s
-pages and layouts and, where relevant, [Workspace](../concepts/workspace.md).
+Trace the [Menu reference](../concepts/runtime-filesystem.md#reference-capability)
+against the [presentation conventions](../concepts/fireux.md#presentation)
+and the consuming App’s pages and layouts. For [Workspace](../concepts/workspace.md)
+check the shared parent and layout as well.
 
 ## Data and mutations
 

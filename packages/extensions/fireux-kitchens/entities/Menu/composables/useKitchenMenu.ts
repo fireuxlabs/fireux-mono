@@ -7,7 +7,7 @@ import type { MenuCommand } from '../shared/menu.command'
 export function useKitchenMenu(kitchenIdSource: MaybeRefOrGetter<string | undefined>) {
   const { user } = useAuth()
   const { $firebaseFetch } = useNuxtApp()
-  const kitchenId = computed(() => toValue(kitchenIdSource))
+  const kitchenId = toRef(kitchenIdSource)
   const enabled = computed(() => !!user.value && !!kitchenId.value && kitchenId.value !== '.' && kitchenId.value !== '..')
   const kitchenPath = computed(() => `/api/kitchen/${encodeURIComponent(kitchenId.value ?? '')}` as const)
   const path = computed(() => `${kitchenPath.value}/menus` as const)
@@ -54,7 +54,7 @@ export function useKitchenMenu(kitchenIdSource: MaybeRefOrGetter<string | undefi
   }
 
   function detail(menuId: MaybeRefOrGetter<string | undefined>) {
-    const id = computed(() => toValue(menuId))
+    const id = toRef(menuId)
     const menuPath = computed(() => `${path.value}/${encodeURIComponent(id.value ?? '')}` as const)
     const scopeKey = computed(() => `kitchen:menu-detail:${user.value?.uid ?? ''}:${menuPath.value}`)
     const { data, status, error, refresh, clear } = useFirebaseFetch(menuPath, {
@@ -73,6 +73,7 @@ export function useKitchenMenu(kitchenIdSource: MaybeRefOrGetter<string | undefi
       try {
         const menu = await $firebaseFetch(menuPath.value, { method: 'PATCH', body: command, signal })
         if (!signal.aborted && scope === scopeKey.value && current.value) {
+          if (menu.id !== current.value.id) throw new Error('Unexpected Menu response.')
           data.value = { ...current.value, ...menu }
         }
       } catch (cause) {

@@ -3,7 +3,9 @@
 
 **v0.1 · Agreed working baseline · 22 December 2026**
 
-Start with a real task. Finish when the operator can do it. Use this process for a new industry, a capability, a Tool or a change to an existing workflow. For smaller changes, reuse what we already know and investigate only what is uncertain.
+Start with a real task. Operator success demonstrates product value.
+Apply the [engineering completion standard](../../AGENTS.md#verify-and-report)
+before reporting delivery. For smaller changes, investigate only what is uncertain.
 
 ## 1. Discover
 
@@ -17,7 +19,7 @@ Explore how the operator could achieve that result. Use fictional data for an in
 
 ## 3. Shape
 
-Group the work by operator and outcome. Ask what the operator manages independently, what belongs together and what must remain separate. Identify the Workspace Entity where appropriate, its properties and Records, the capabilities it needs and the Tools the operator uses. Consider commercial offerings separately.
+Group the work by operator and outcome. Ask what the operator manages independently, what belongs together and what must remain separate. Identify the Workspace Entity where appropriate, its properties and related Entities, the capabilities it needs and the Tools the operator uses. Consider commercial offerings separately.
 
 Keep unresolved choices visible. A proposed grouping creates no automatic requirement for a page, package or database structure.
 
@@ -33,7 +35,8 @@ Share implementation where the answer warrants it. Use a common convention where
 
 ## 5. Ignite
 
-Build the smallest approved journey that delivers the result. Use the established foundation and add the industry capabilities the task requires. For existing products, change only the affected parts. Treat the current foundation file count as a reference that can evolve.
+Build the smallest approved journey using the [development sequence](../../AGENTS.md#rebuild-core-outward).
+Use the established foundation and change only the affected parts.
 
 ## 6. Prove
 

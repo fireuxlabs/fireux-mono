@@ -30,6 +30,7 @@
 <script setup lang="ts">
 import { matchesItem, type KitchenItemFields } from '../shared/item.model'
 
+const props = defineProps<{ base: string }>()
 const { items } = useKitchenWorkspace()
 const { data: catalogue, status, error, create, refresh, scopeKey } = items.collection()
 const search = ref('')
@@ -38,7 +39,7 @@ const rows = computed(() => catalogue.value?.filter(item => matchesItem(item, se
   .sort((a, b) => a.name.localeCompare(b.name)) ?? [])
 
 function itemPath(id: string) {
-  return '/workspace/items/' + encodeURIComponent(id)
+  return props.base + '/' + encodeURIComponent(id)
 }
 
 async function createItem(fields: KitchenItemFields, signal: AbortSignal) {

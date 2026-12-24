@@ -1,7 +1,6 @@
 <!-- docs/concepts/runtime-filesystem.md -->
 # Runtime ownership
 
-Updated: 2026-12-15
 Role: implementation map for the [FireUX spine](fireux.md#active-spine)
 
 FireUX colocates domain implementation in `entities/<Entity>/`. Nuxt owns
@@ -22,7 +21,6 @@ separate development documentation layer.
 | Vue presentation and acquisition | `components/` and `composables/` | Use native `components` and `imports.dirs` in the owning layer's `nuxt.config.ts`. |
 | Runtime-neutral domain contracts | `shared/` | Import explicitly and export a package path for external consumers. |
 | Trusted operations and storage models | `server/` | Native handlers in `server/api/` or `server/routes/` import the operations. |
-| Owned records | `records/<Record>/` | Apply the same placement within the Record where needed. |
 
 Within an owning layer, use these roots for the reference domains.
 
@@ -33,8 +31,7 @@ fireux-projects/entities/Project/
 fireux-properties/entities/Property/
 fireux-portfolios/entities/Portfolio/
 fireux-kitchens/entities/Kitchen/
-fireux-kitchens/entities/Kitchen/records/Item/
-fireux-kitchens/entities/Kitchen/records/Shift/
+fireux-kitchens/entities/Item/
 fireux-kitchens/entities/Menu/
 ```
 
@@ -59,7 +56,7 @@ and native discovery from a clean checkout.
 ## Persisted Entity models
 
 For domain-specific models use a PascalCase type and kebab-case `<name>.model.ts`
-within the Entity or Record. Place server-only persistence models in `server/`
+within the owning Entity. Place server-only persistence models in `server/`
 and contracts genuinely consumed on both sides
 in `shared/` (for example `item.model.ts`). Keep one declaration per shape.
 Do not move models for symmetry. Firestore paths supply document IDs.
@@ -108,8 +105,10 @@ server/api/kitchen/[id]/
 │   ├── index.post.ts
 │   ├── [itemId].get.ts
 │   └── [itemId].patch.ts
+├── menu-import.post.ts
 └── menus/
     ├── index.get.ts
+    ├── index.post.ts
     ├── [menuId].get.ts
     └── [menuId].patch.ts
 ```
@@ -117,57 +116,57 @@ server/api/kitchen/[id]/
 For example, GET and POST share `/api/kitchen/:id/items`. GET and PATCH
 share `/api/kitchen/:id/items/:itemId`.
 
-## Native references
+## Reference capability
 
-Current source locations demonstrate ownership. Their APIs and client
-signatures are at different stages of [alignment](../roadmaps/fireux-priorities.md#working-sequence).
+Trace [Menu](family-menu.md#native-menu-contract) from entrance to persistence.
+These paths illustrate ownership. Other capabilities need only the parts they use.
 
-- Core keeps the [App admission check](../../packages/core/fireux-core/entities/App/server/read.ts)
-  under `entities/App/server/`. The [AppWordmark](../../packages/core/fireux-core/app/components/App/Wordmark.vue)
-  is native App infrastructure. [AppUser](../../packages/core/fireux-core/entities/AppUser/)
-  owns its domain code under `entities/`.
-- [Project](../../packages/extensions/fireux-projects/entities/Project/),
-  [Property](../../packages/extensions/fireux-properties/entities/Property/),
-  [Portfolio](../../packages/extensions/fireux-portfolios/entities/Portfolio/)
-  and [Kitchen](../../packages/extensions/fireux-kitchens/entities/Kitchen/)
-  colocate presentation, acquisition, models and trusted operations under
-  their Entity owners.
-  [Product](../../packages/extensions/fireux-products/app/Product/) uses
-  owner-first placement in its native layer.
-- [Supplier](../../packages/extensions/fireux-suppliers/entities/Supplier/) and
-  [Business](../../packages/extensions/fireux-businesses/entities/Business/)
-  register Entity components and composables through their native layer configs.
-  Pages and API entry points live in `app/pages/` and `server/api/`. Their Entity
-  directories own presentation, acquisition, shared contracts, and server operations.
-- [KitchenItem](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/)
-  is the reference for [server operations](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/server/)
-  and [validation shared by Create and Update](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/server/input.ts).
-  Its [shared model](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/shared/item.model.ts)
-  describes the native record.
-- [Shift](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Shift/)
-  is another Record under `entities/Kitchen/records/`.
-- [Menu](../../packages/extensions/fireux-kitchens/entities/Menu/) stays at
-  `entities/Menu/` with the `KitchenMenu` discovery prefix.
-  See [classification](entities.md#kitchen-owned-menu-identity).
+- [Menu Studio](../../projects/misebox/misebox-app/app/pages/menus/index.vue)
+  and [Workspace](../../projects/misebox/misebox-app/app/pages/workspace/menus/index.vue)
+  compose the same operations. Misebox owns [Studio content, discovery and detail routing](../../projects/misebox/misebox-app/app/components/MenuStudio/)
+  and [destinations](../../projects/misebox/misebox-app/app/utils/menuLinks.ts).
+- In [Kitchens](../../packages/extensions/fireux-kitchens/entities/),
+  `Kitchen/`, `Item/` and `Menu/` are siblings. Kitchen owns `Currency.vue` and
+  `MenuSettings.vue`. Item owns catalogue identity, availability and
+  [input validation](../../packages/extensions/fireux-kitchens/entities/Item/server/input.ts).
+  Menu owns offerings. The discovery prefixes remain `KitchenItem` and `KitchenMenu`.
+  [useKitchenWorkspace](../../packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
+  supplies the selected scope to the domain composables.
+- In [Menu components](../../packages/extensions/fireux-kitchens/entities/Menu/components/),
+  `Collection` lists Menus. `Create` offers a blank Menu or `Import`. Both
+  entrances use `Detail`, where `Sections` arranges each `Offering`,
+  `OfferingForm` edits commercial terms, `ItemPicker` selects catalogue
+  Items and `Publishing` presents publication actions.
+- [useKitchenMenu](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useKitchenMenu.ts)
+  acquires data on demand and sends commands through the resource routes above.
+  [Menu server operations](../../packages/extensions/fireux-kitchens/entities/Menu/server/)
+  read and validate data and recheck Kitchen authority for transactional writes.
+  The [public reader](../../packages/extensions/fireux-kitchens/entities/Menu/server/public.ts)
+  supplies the customer projection.
 
-[Workspace](workspace.md) is a management environment, independent of
-domain ownership. Its layer supplies the parent page, Overview and visual layout.
-Workspace selects the Entity and enforces reference access. Record readers
-and domain commands stay with their owners.
+## Other source locations
 
-The Service/Offering boundary remains open. An App may organize
-its own feature components under an entity while keeping reusable domain
-contracts and authority in the owning package.
+[Core](../../packages/core/fireux-core/README.md) owns App admission and AppUser.
+[Workspace](workspace.md) supplies the parent page, Overview, dashboard layout
+and reference checks. See the [Entity family](entities.md#workspace-entity-family)
+for the five domains. [Product](../../packages/extensions/fireux-products/app/Product/),
+[Supplier](../../packages/extensions/fireux-suppliers/entities/Supplier/) and
+[Business](../../packages/extensions/fireux-businesses/entities/Business/)
+have their own layer registrations. [Shift](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Shift/)
+retains its earlier location. Historical layouts and studies explain existing
+consumers without setting conventions for new capabilities.
+Service design remains open. Keep reusable contracts and authority in their
+domain even when an App supplies the experience.
 
 ## Domain component surfaces
 
 Use the discovery prefix plus a responsibility filename, such as
-`KitchenItemForm` from `Kitchen/records/Item/components/Form.vue`.
+`KitchenItemForm` from `Item/components/Form.vue`.
 
 | File | Responsibility |
 | --- | --- |
 | `Collection.vue` | Collection experience |
-| `Detail.vue` | Individual Entity or Record experience |
+| `Detail.vue` | Individual object experience |
 | `Card.vue` | Compact representation of supplied data |
 | `Form.vue` | Reusable editable fields, draft and interaction |
 | `Create.vue`, `Edit.vue` | Independent creation or editing workflows where justified |

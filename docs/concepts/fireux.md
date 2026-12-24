@@ -48,7 +48,9 @@ of Item validation.
 
 ## Native source conventions
 
-Colocate [Entities and Records](entities.md#working-vocabulary) with their owners.
+Place independently managed [Entities](entities.md#working-vocabulary) side by side
+in the owning package. Keep embedded models with their owner. Parent scope and
+access remain explicit in domain operations.
 Follow the [runtime map](runtime-filesystem.md) for placement and discovery.
 An Entity owns its fundamental properties. Capabilities own their configuration,
 interpretation, validation and behaviour without requiring separate files or
@@ -65,7 +67,7 @@ writers, queries, indexes, Rules and tests.
 
 ### Model-driven file organisation
 
-For Entities, Records and capabilities, start each server operation in one
+For Entities and capabilities, start each server operation in one
 file. Structured properties suggest where to split. Extract behaviour only
 when it has a distinct responsibility.
 
@@ -80,7 +82,7 @@ contracts their own file.
 ### Server acquisition
 
 For ordinary reads use `readEntityCollection()` and `readEntityDetail()`,
-substituting the Entity or Record name. Prefer native Firestore operations
+substituting the domain name. Prefer native Firestore operations
 within authorised scope. Create only the files and operations the domain needs.
 
 Creation establishes valid documents. Updates preserve integrity. Input operations
@@ -110,11 +112,20 @@ deployment context or verified Auth. Validate supplied IDs within that scope.
 
 ### Presentation
 
-Prefer native Nuxt and Nuxt UI composition. Prove the data pipeline first,
-then progressively enrich presentation and supporting interface states.
+Keep pages declarative. Apps own routes, links, product messaging and
+entrance-specific presentation. Compose the same authorised capability
+across entrances. Navigation grouping changes neither ownership nor access.
+Give each component a coherent responsibility. Let children own local operations
+and interactions. Avoid routing internal state
+through parents via chains of props, callbacks, events or `v-model` bindings.
+Reuse editors, forms and workflows where their responsibilities match.
+Keep acquisition and mutations with their owners and domain interpretation
+out of presentation. Follow the [presentation guidance](../../AGENTS.md#composition-and-presentation).
+
+Use the following roles where needed. They do not require separate components.
 
 - Pages own content. Layouts own shared presentation.
-- Collection acquires and iterates records.
+- Collection requests and lists records through the domain reader.
 - Card presents one record. Card, Collection or Page may own navigation.
 - Detail presents the selected record.
-- Edit owns editing.
+- Editors own drafts, Save and Cancel. Trusted commands validate and persist changes.

@@ -37,20 +37,6 @@
     gap: 1rem;
   }
 
-  @media (min-height: 36rem) {
-    .workspace-tools {
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      background: var(--ui-bg);
-      box-shadow: 0 -1.5rem var(--ui-bg), 0 .5rem var(--ui-bg);
-    }
-
-    .workspace-tools ~ * :focus {
-      scroll-margin-block-start: 10rem;
-    }
-  }
-
   .workspace-label {
     display: block;
     color: var(--ui-text-toned);

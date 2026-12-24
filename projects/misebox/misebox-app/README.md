@@ -14,7 +14,8 @@ Opening Workspace or a nested destination never creates a Kitchen.
 Workspace home offers [Create Kitchen](../../../docs/concepts/workspace.md#workspace-creation)
 when initial creation is permitted.
 The first Kitchen reference supplies reactive scope through `useKitchenWorkspace()`.
-Server operations enforce Kitchen authority.
+[Workspace Kitchen](app/components/Workspace/Kitchen.vue) handles missing selection and
+membership recovery on the four Item and Menu pages. Server operations enforce Kitchen authority.
 [Editor lifecycle isolation](../../../docs/roadmaps/fireux-priorities.md#release-and-verification-gates)
 remains a release requirement. Personal account
 content lives at `/account`. The old scoped Item and Menu pages direct operators
@@ -23,9 +24,10 @@ to the Workspace.
 ## Kitchen operations
 
 Workspace home lets the operator edit the Kitchen name and description.
-The sidebar shows the Kitchen and account. Menus and Items appear alongside
-the other [shared navigation](../../../packages/extensions/fireux-workspace/README.md)
-links and remain active on their respective Detail pages. Misebox owns the
+The sidebar shows the Kitchen and account. [Shared navigation](../../../packages/extensions/fireux-workspace/README.md)
+groups Menus and Items under **Menus**. Their independent URLs remain
+`/workspace/menus` and `/workspace/items`. Each link stays active on its
+own Detail pages. Kitchen owns the catalogue. Misebox owns the
 [Workspace theme](app/assets/css/main.css) scoped to `.workspace-layout`.
 [Overview](../../../packages/extensions/fireux-workspace/app/pages/workspace/overview.vue)
 lists Workspace references. Menu Detail supports one-time currency setup.
@@ -50,66 +52,58 @@ as the dated, searchable books. Dates and times use the operator's local clock.
 - Equipment tracks faults and servicing. Finance totals due and paid expenses
   in Kitchen currency and does not transfer funds.
 
+## Standalone Menu Studio
+
+[Menu Studio](app/pages/menus/index.vue) at `/menus` and Workspace share the
+[full Menu editor](../../../docs/concepts/runtime-filesystem.md#reference-capability).
+The App supplies Studio content, discovery and [links](app/utils/menuLinks.ts).
+Opening the page never creates records.
+For an eligible new operator, saving a named Menu or confirming the upload
+currency creates the first Kitchen and refreshes membership. Registration
+is required to publish or opt into public discovery.
+
+[Studio links](app/pages/menus/[id].vue) include `?kitchen=` because Menu IDs
+are scoped to a Kitchen. The selected authorised Kitchen opens the editor.
+Other visitors can only read the published customer projection. An unqualified
+ID resolves only if it matches one card in the public showcase.
+
 ## Menu management and publication
 
-New Kitchens start without Menus. Choose **New Menu** then **Create blank Menu**
-or **Upload existing Menu**. Select PDFs and photos together or add them
-one at a time. On touch devices, **Take photo** adds another page.
-Remove unwanted files, then choose **Import Menu**. The browser reads
-the files in the order shown as one unpublished draft, up to
-eight pages total and 12 MB per file. Files stay on the device. **View Menu**
-opens Studio. Selecting the same files in the same order reopens the draft.
+New Kitchens start without Menus. Choose **Create Menu**, enter a name and
+optionally a description, then **Save** to open an empty unpublished Menu.
 
-You can add Food, Drinks and Merchandise together before or after creating
-individual Menus. Import copies offerings once to existing empty Food and
-Drinks drafts when each name has a single match. Their prices and options
-are independent. Availability follows the shared Kitchen Item.
+Choose **Upload Menu** to select PDFs and photos. Add files in order, up to
+eight pages total and 12 MB per file. **Take photo** adds a page on touch
+devices. Remove unwanted files before importing. Files stay on the device.
+Confirm flagged details against the original or go back to the files.
+**Menu ready** links to the saved Menu through **View Menu**.
+New imports are unpublished. Importing the same files in the same order reopens that Menu.
+Other Menus remain untouched.
 
-The [Items page](app/pages/workspace/items/index.vue) renders
-[KitchenItemCollection](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Collection.vue).
-The [Menus page](app/pages/workspace/menus/index.vue) renders KitchenMenuCollection.
-Each cover opens Menu Detail for editing and publication.
-Both Collections consume Kitchen scope directly.
-Creating an Item in the catalogue leaves it unassigned. In Menu Detail,
-**Create first Item** and **New Item** save the Item and its MenuItem
-together in the open Menu. Any Menu can include any category.
-Use the availability switch in **Items** or on an Item’s Detail page to mark
-it **Sold out** or **Available** across all Menus. Menu Studio and preview
-show the saved state. Refresh an open customer Menu to see it. No need to
-republish or reconfigure the offering.
-
-Search matches names and descriptions in the alphabetical list. Existing
-Items without a category remain editable. Removing a MenuItem preserves the Item.
-[Item Detail](../../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Item/components/Detail.vue)
-lists each MenuItem with its prices under **Appears on**. Each link opens
-the matching MenuItem in Menu Detail. Use **Save Item** to confirm changes.
-Changing category leaves saved MenuItems intact.
-
+The [Menus page](app/pages/workspace/menus/index.vue) shows published Menus
+first, followed by populated drafts and empty Menus. Each cover opens
 [Menu Detail](../../../packages/extensions/fireux-kitchens/entities/Menu/components/Detail.vue)
-acquires the Menu and Kitchen Item catalogue independently.
-Studio opens on **All**, showing the Menu in section order, followed by any
-unassigned offerings. The section picker filters the list. A link from an
-Item opens the relevant section and focuses its offering. For generated IDs,
-Studio links use the Menu name and a short ID from the current Kitchen.
-Existing full-ID links still work. Customer links are unchanged.
-Choose **Edit MenuItem** under the row actions
-to change its name, sections, pricing and extras. Select multiple sections to
-share the same MenuItem. Choose **Another MenuItem** for an independent sale
-of the same preparation. Removing a section moves only its otherwise unlinked
-MenuItems to Unassigned. Prices survive.
+using the full document ID. Detail acquires the Menu and catalogue independently.
 
-If the Kitchen has no currency, choose and confirm it above the MenuItems
-or in **Edit MenuItem**. This sets the currency once for the whole Kitchen.
-Save a single price inline with Enter or the save action. Named options
-each require a full selling price. Extras add to that amount. Save the
-MenuItem to apply these changes together.
-Equivalent amounts such as 4 and 4.00 need no save. Erase the amount and
-confirm to clear it. Escape cancels a price edit. A failed save leaves the
-draft available for retry until the Menu confirms the MenuItem has left or switched to options.
-Save or discard draft changes before registering.
+Choose **Add Item** to select a catalogue Item or create one. Creating an
+Item here saves it and its offering (`MenuItem`) together. Creating one on the
+[Items page](app/pages/workspace/items/index.vue) leaves it unassigned.
+Any Menu can include any category. Edit availability in the Item form.
+Marking an Item **Sold out** affects all its offerings on the next read.
+Reclassification preserves membership. [Item Detail](../../../packages/extensions/fireux-kitchens/entities/Item/components/Detail.vue)
+links to the matching offerings.
+
+Choose **New section** to organise the Menu. In either entrance, select an
+offering to edit its display name, sections, price, alternatives and extras.
+**Save** applies the changes and **Cancel** discards them. Choose a Kitchen
+currency before pricing. Zero is a price. Clearing the field removes it.
+If pricing changed elsewhere, reload before reapplying the edit.
+An offering can appear in several sections. Removing the
+last section reference returns it to Unassigned with its price intact.
+
 Preview and the public page share the
 [customer renderer](../../../packages/extensions/fireux-kitchens/entities/Menu/components/Customer.vue).
-Only saved data can reach the public page.
+Both show saved data. Changes to a published Menu are live on the next read.
 
 A signed-in operator can publish a populated Menu, open or copy
 `/menu/<kitchenId>/<menuId>`, and withdraw it. Kitchen visibility is separate.

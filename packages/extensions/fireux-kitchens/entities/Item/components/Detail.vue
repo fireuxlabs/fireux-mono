@@ -1,8 +1,10 @@
 <!-- packages/extensions/fireux-kitchens/entities/Item/components/Detail.vue -->
 <template>
   <div class="workspace-page">
-    <UBreadcrumb :items="[{ label: 'Items', to: '/workspace/items', icon: 'i-lucide-arrow-left' }, { label: item?.name ?? 'Item' }]" />
-    <UAlert v-if="kitchenError" color="error" title="Could not open this Kitchen." />
+    <UBreadcrumb :items="[{ label: 'Items', to: backTo, icon: 'i-lucide-arrow-left' }, { label: item?.name ?? 'Item' }]" />
+    <UAlert v-if="kitchenError" color="error" title="Could not open this Kitchen.">
+      <template #actions><UButton label="Try again" @click="reload()" /></template>
+    </UAlert>
     <UAlert v-else-if="error" color="error" title="Could not load Item">
       <template #actions><UButton label="Try again" color="neutral" @click="refresh()" /></template>
     </UAlert>
@@ -23,7 +25,7 @@
           <h2 id="appears-on" class="workspace-label">Appears on</h2>
           <ULink
             v-for="menu in item.appearsOn" :key="menu.id + '/' + menu.menuItemId" raw
-            :to="{ path: menuLink(menu.id), query: { menuItemId: menu.menuItemId } }"
+            :to="{ path: menusTo + '/' + encodeURIComponent(menu.id), query: { menuItemId: menu.menuItemId } }"
           >
             <strong>{{ menu.name }}<template v-if="menu.menuItemName"> · {{ menu.menuItemName }}</template> <UIcon name="i-lucide-arrow-up-right" /></strong>
             <span v-if="!menu.options">{{ formatPrice(menu.price, kitchen.identity.currency, 'de-CH') ?? 'Unpriced' }}</span>
@@ -35,7 +37,7 @@
             </span>
           </ULink>
         </section>
-        <p v-else class="text-sm text-muted">Not on a Menu yet. <ULink to="/workspace/menus" class="underline">Open Menus</ULink> to add it.</p>
+        <p v-else class="text-sm text-muted">Not on a Menu yet. <ULink :to="menusTo" class="underline">Open Menus</ULink> to add it.</p>
       </div>
     </article>
     <UProgress v-else-if="status === 'pending'" aria-label="Loading Item" />
@@ -43,11 +45,10 @@
 </template>
 
 <script setup lang="ts">
-import { menuLink } from '../../Menu/shared/link'
 import { formatPrice } from 'fireux-core/format-price'
 
-const props = defineProps<{ itemId?: string }>()
-const { kitchen, error: kitchenError, items } = useKitchenWorkspace()
+const props = defineProps<{ itemId: string; backTo: string; menusTo: string }>()
+const { kitchen, error: kitchenError, refresh: reload, items } = useKitchenWorkspace()
 const { data: item, status, error, refresh, scopeKey, update } = items.detail(() => props.itemId)
 </script>
 
