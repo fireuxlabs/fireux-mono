@@ -53,6 +53,10 @@ entries. Team schedules grant no access.
 
 ## Authority and data
 
+For ordinary authorised use, use Daniel’s existing Firebase identity,
+Misebox AppUser and La Tap Berne Workspace. This identifies the target only.
+Use isolated fixtures for tests that could affect real data or access.
+
 Trusted commands validate account and exact resource access independently of
 browser state. Native Kitchen management follows the
 [Kitchen authority contract](../../../../extensions/fireux-kitchens/README.md#native-kitchen-and-its-records),

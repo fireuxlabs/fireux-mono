@@ -7,6 +7,19 @@ FireUX is a web-first composition of Nuxt, Nuxt UI, Vue, Firebase and VueFire.
 Prefer native mechanisms, then composition. Extend only for a demonstrated need.
 These conventions guide development. Check the owner’s source for current behaviour.
 
+## Zero wombling
+
+Keep the provider understandable on its own. Three pressures add complexity
+without proving a current need.
+
+- **Historical** — Carrying superseded behaviour into a new contract.
+- **Current** — Letting a particular consumer dictate the provider’s design.
+- **Future** — Building for requirements that have yet to arise.
+
+[Prove one path, then align the retained consumers](../../AGENTS.md#rebuild-core-outward).
+Moving unnecessary work into a different file leaves it in the system.
+Judge a file or abstraction by the responsibility it earns, without size quotas.
+
 ## Organisation and identity
 
 - Core verifies identity and App admission. Each Workspace App declares its private
@@ -121,6 +134,9 @@ through parents via chains of props, callbacks, events or `v-model` bindings.
 Reuse editors, forms and workflows where their responsibilities match.
 Keep acquisition and mutations with their owners and domain interpretation
 out of presentation. Follow the [presentation guidance](../../AGENTS.md#composition-and-presentation).
+
+Use minor Tailwind adjustments within authorised presentation work. Avoid
+accumulating arbitrary utilities or duplicating native responsive behaviour.
 
 Use the following roles where needed. They do not require separate components.
 

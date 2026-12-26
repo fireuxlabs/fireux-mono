@@ -10,6 +10,11 @@ Scale the investigation to what remains uncertain.
 
 ## Native source placement
 
+For [Core](../../packages/core/fireux-core/AGENTS.md), start with its package
+and layer entry points. Apply [Workspace](../../packages/extensions/fireux-workspace/AGENTS.md)
+or [Kitchen](../../packages/extensions/fireux-kitchens/AGENTS.md) instructions
+when the assignment concerns those packages.
+
 The [Canon](../concepts/fireux.md#native-source-conventions) defines conventions,
 [Entities](../concepts/entities.md) classifies responsibilities and the
 [runtime map](../concepts/runtime-filesystem.md) explains placement. Verify
@@ -17,10 +22,11 @@ discovery changes against the layer and consuming App’s Nuxt declarations.
 
 ## UI implementation references
 
-Trace the [Menu reference](../concepts/runtime-filesystem.md#reference-capability)
-against the [presentation conventions](../concepts/fireux.md#presentation)
-and the consuming App’s pages and layouts. For [Workspace](../concepts/workspace.md)
-check the shared parent and layout as well.
+Check [presentation conventions](../concepts/fireux.md#presentation) and the
+affected App’s pages and layouts. For a comparable capability, the
+[Menu reference](../concepts/runtime-filesystem.md#reference-capability)
+illustrates composition. For [Workspace](../concepts/workspace.md), check the
+shared parent and layout as well.
 
 ## Data and mutations
 
@@ -34,7 +40,8 @@ Rules and stored data require separate evidence.
 ## Working and verification rules
 
 Choose [native checks](../../tools/ide/README.md) for the affected consumer.
-Claim family-wide alignment only after comparing all maintained members.
+For [architectural alignment](../../AGENTS.md#rebuild-core-outward), verify each
+retained consumer in scope and report any gaps.
 
 ## Coordination and handoffs
 

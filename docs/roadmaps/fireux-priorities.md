@@ -8,6 +8,7 @@ Kitchen, Item and Menu workflow. Use La Tap Berne as the reference. Keep its
 recovered Menu, ordering, pricing, appearance and original evidence intact.
 Retain `public_menu_enabled` until a coordinated reader and writer switch is approved.
 Commercial enforcement and hosted publication migration remain separate decisions.
+Defer SEO until marketing begins.
 
 ## Workspace MVP progress
 

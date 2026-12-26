@@ -12,7 +12,7 @@ and native Entity views. App routes and layouts compose those views with
 components from the owning packages.
 
 Use defaults and follow the styling authority in
-[AGENTS.md](../../AGENTS.md#entity-and-workspace-direction). Verify the
+[AGENTS.md](../../AGENTS.md#composition-and-presentation). Verify the
 installed component contract and real App behavior when changing a surface.
 
 ## Workspace

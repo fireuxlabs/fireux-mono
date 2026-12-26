@@ -28,5 +28,5 @@ where needed. Keep selection, access, and storage with their own owners.
   App compositions. Entity-owned media remains subject to its own rules.
 
 Use [colour-mode guidance](color-mode.md) and the styling rule in
-[AGENTS.md](../../AGENTS.md#entity-and-workspace-direction). Verify the
+[AGENTS.md](../../AGENTS.md#composition-and-presentation). Verify the
 affected App and viewport. Keep documented asset choices near their owner.
