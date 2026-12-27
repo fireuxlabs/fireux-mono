@@ -23,7 +23,8 @@ The native Core reset is active in Blank, Holzworm, Misebox, FireUX, the
 [Granite](projects/granite/granite-app/) and
 [FairTrace](projects/fairtrace/fairtrace-app/README.md).
 See the [Workspace Entity family](docs/concepts/entities.md#workspace-entity-family).
-Core is common to all Apps. Workspace is optional. [Bären Native](projects/misebox/baeren-ringgenberg/native/README.md)
+Native Apps extend their Ecosystem, which extends [Core](packages/core/fireux-core/README.md).
+Workspace is optional. [Bären Native](projects/misebox/baeren-ringgenberg/native/README.md)
 is deferred. Core provides
 Firebase connectivity, App admission and protected AppUser operations. Start with the [FireUX Canon](docs/concepts/fireux.md) and the
 [current checkpoint](docs/roadmaps/fireux-priorities.md#current-checkpoint)

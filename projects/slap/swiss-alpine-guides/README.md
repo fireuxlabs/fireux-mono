@@ -4,7 +4,8 @@ Complete source-backed client-review website for the operator’s summer and win
 activities, courses, rentals, gift vouchers, private groups and contact enquiries.
 The original mountain-ascent landing and traditional navigation remain.
 
-Native Nuxt configuration loads Core, Slap and Nuxt UI. Installation runs
+The App inherits Core and Nuxt UI through `fireux-slap/nuxt` and retains
+its historical Slap layer. Installation runs
 `nuxt prepare`. The historical shell and SEO imports still require alignment
 before a build or preview release. App content owns
 17 activity families and 44 non-heli programmes, plus five heli routes. Original

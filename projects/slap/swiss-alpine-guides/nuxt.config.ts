@@ -4,10 +4,8 @@ import { activities } from './app/content/activities'
 import { informationPages } from './app/content/site-information'
 
 export default defineNuxtConfig({
-  extends: ['fireux-core', 'fireux-slap/layer'],
-  modules: ['@nuxt/ui'],
+  extends: ['fireux-slap/nuxt', 'fireux-slap/layer'],
   runtimeConfig: {
-    fireux: { ecosystemId: 'slap' },
     public: { fireux: { appId: 'swiss-alpine-guides' } },
   },
   app: {

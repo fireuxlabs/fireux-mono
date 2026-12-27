@@ -21,7 +21,7 @@ create a real anonymous account. Workspace entry never creates an AppUser or Cli
 
 The [App](nuxt.config.ts) extends [Clients](../../../packages/extensions/fireux-clients/README.md)
 and [Workspace](../../../packages/extensions/fireux-workspace/README.md) in that order.
-Workspace inherits [Core](../../../packages/core/fireux-core/README.md).
+The last layer, `fireux-fairtrace/nuxt`, inherits [Core](../../../packages/core/fireux-core/README.md).
 The [ecosystem](../../../packages/ecosystem/fireux-fairtrace/README.md)
 owns project `fairtrace-ecosystem`. The App reads its registered Web App ID
 from `NUXT_FIREBASE_APP_ID` in its [Firebase configuration](firebase.config.ts).

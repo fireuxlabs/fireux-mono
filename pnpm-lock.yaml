@@ -194,6 +194,9 @@ importers:
 
   packages/core/fireux-core:
     dependencies:
+      '@nuxt/ui':
+        specifier: 'catalog:'
+        version: 4.13.3(cba4f60408ea4d0fbf7fe74ba95b3303)
       firebase:
         specifier: 'catalog:'
         version: 12.19.0
@@ -203,6 +206,9 @@ importers:
       h3:
         specifier: 'catalog:'
         version: 1.15.11
+      tailwindcss:
+        specifier: 'catalog:'
+        version: 4.3.5
       vuefire:
         specifier: 'catalog:'
         version: 3.3.0(consola@3.4.2)(firebase@12.19.0)(vue@3.5.48(typescript@5.9.2))
@@ -245,7 +251,11 @@ importers:
         specifier: 'catalog:'
         version: 6.0.1
 
-  packages/ecosystem/fireux-fairtrace: {}
+  packages/ecosystem/fireux-fairtrace:
+    dependencies:
+      fireux-core:
+        specifier: workspace:*
+        version: link:../../core/fireux-core
 
   packages/ecosystem/fireux-fireux:
     dependencies:
@@ -980,9 +990,6 @@ importers:
       fireux-buenohost:
         specifier: workspace:*
         version: link:../../../packages/ecosystem/fireux-buenohost
-      fireux-core:
-        specifier: workspace:*
-        version: link:../../../packages/core/fireux-core
       fireux-docs:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-docs
@@ -1022,9 +1029,6 @@ importers:
       fireux-clients:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-clients
-      fireux-core:
-        specifier: workspace:*
-        version: link:../../../packages/core/fireux-core
       fireux-docs:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-docs
@@ -1113,9 +1117,6 @@ importers:
       firebase-admin:
         specifier: 'catalog:'
         version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
-      fireux-core:
-        specifier: workspace:*
-        version: link:../../../packages/core/fireux-core
       fireux-docs:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-docs
@@ -1152,9 +1153,9 @@ importers:
       firebase-admin:
         specifier: catalog:admin12
         version: 12.7.0
-      fireux-core:
+      fireux-fireux:
         specifier: workspace:*
-        version: link:../../../packages/core/fireux-core
+        version: link:../../../packages/ecosystem/fireux-fireux
       h3:
         specifier: 'catalog:'
         version: 1.15.11
@@ -1249,9 +1250,9 @@ importers:
       firebase-admin:
         specifier: catalog:admin12
         version: 12.7.0
-      fireux-core:
+      fireux-fireux:
         specifier: workspace:*
-        version: link:../../../packages/core/fireux-core
+        version: link:../../../packages/ecosystem/fireux-fireux
       fireux-products:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-products
@@ -1432,9 +1433,9 @@ importers:
       firebase-functions:
         specifier: 'catalog:'
         version: 6.6.0(firebase-admin@12.7.0)
-      fireux-core:
+      fireux-fireux:
         specifier: workspace:*
-        version: link:../../../packages/core/fireux-core
+        version: link:../../../packages/ecosystem/fireux-fireux
       fireux-products:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-products
@@ -1469,9 +1470,6 @@ importers:
       firebase-admin:
         specifier: 'catalog:'
         version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
-      fireux-core:
-        specifier: workspace:*
-        version: link:../../../packages/core/fireux-core
       fireux-docs:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-docs

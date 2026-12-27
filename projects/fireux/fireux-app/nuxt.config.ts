@@ -1,5 +1,5 @@
 // projects/fireux/fireux-app/nuxt.config.ts
-import { ecosystemId, firebase, firebaseClient } from './firebase.config'
+import { firebase, firebaseClient } from './firebase.config'
 
 const appId = 'fireux-app'
 
@@ -15,15 +15,12 @@ export default defineNuxtConfig({
     'fireux-docs/library',
     'fireux-projects',
     'fireux-workspace',
+    'fireux-fireux/nuxt',
   ],
-
-  modules: ['@nuxt/ui'],
-  css: ['~/assets/css/main.css'],
 
   runtimeConfig: {
     firebase,
     fireux: {
-      ecosystemId,
       workspace: { appId, type: 'project', canCreate: true },
     },
     public: {

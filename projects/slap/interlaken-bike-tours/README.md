@@ -15,7 +15,8 @@ or assembly.
 The preview release preflight is retired. Verify the HTTPS origin, Firebase identity,
 [runtime environment](server/firebase.runtime-env.json), deployed Rules, Hosting site and SSR target before release.
 
-The App extends Core, Slap, Businesses and Bookings layers. Its native
+The App inherits Core through `fireux-slap/nuxt` and keeps the Slap,
+Businesses and Bookings layers. Its native
 configuration registers Bookings components and server imports directly.
 `server/utils/tour-calendar.ts` consumes the Calendar adapter. The visitor booking page checks a
 configured departure (09:00 by default) against Ben's calendar, working days, closed dates and a Business-scoped daily booking lock. It composes the shared `confirmBooking` lifecycle with an App-owned tour adapter, Business-scoped storage and Calendar integration, then inserts the Calendar event before showing an

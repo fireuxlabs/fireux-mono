@@ -4,7 +4,7 @@ Michel uses native Nuxt, Nuxt UI, `fireux-core` and
 `fireux-products/layer`, following the [Holzworm reference](../holzworm/README.md).
 Its existing App ID is `fireux-tenant`. The native target is a Standalone
 catalogue. The App document supplies its role and application identity. The
-historical FireUX ecosystem scope is still explicit in Nuxt configuration.
+[FireUX layer](../../../packages/ecosystem/fireux-fireux/nuxt.config.ts) supplies its existing Ecosystem scope.
 
 The landing page keeps Michel's public company and contact information
 and composes the public Product Collection.

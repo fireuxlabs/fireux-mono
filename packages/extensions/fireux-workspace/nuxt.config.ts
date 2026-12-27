@@ -1,3 +1,1 @@
-export default defineNuxtConfig({
-  extends: ['fireux-core'],
-})
+export default defineNuxtConfig({})

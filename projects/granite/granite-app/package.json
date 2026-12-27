@@ -12,7 +12,6 @@
     "@nuxt/ui": "catalog:",
     "firebase": "catalog:",
     "firebase-admin": "catalog:",
-    "fireux-core": "workspace:*",
     "fireux-docs": "workspace:*",
     "fireux-granite": "workspace:*",
     "fireux-portfolios": "workspace:*",

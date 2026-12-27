@@ -5,6 +5,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./nuxt": "./nuxt.config.ts",
     ".": "./src/module.ts",
     "./item": "./shared/Item/item.ts",
     "./item/Detail.vue": "./app/Item/components/Detail.vue",

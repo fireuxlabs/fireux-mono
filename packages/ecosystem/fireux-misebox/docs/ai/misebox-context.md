@@ -31,7 +31,8 @@ particular product or capability are separate decisions.
 Start with the [Misebox App README](../../../../../projects/misebox/misebox-app/README.md),
 [App registration](../../../../../projects/misebox/misebox-app/nuxt.config.ts),
 and [Kitchen layer README](../../../../extensions/fireux-kitchens/README.md).
-Misebox extends Kitchen and Workspace in that order. Workspace inherits Core. The App owns
+Misebox selects Kitchen, Workspace and `fireux-misebox/nuxt` in that order.
+The [Ecosystem layer](../../nuxt.config.ts) inherits Core. The App owns
 the Workspace homepage, direct Kitchen routes, standalone [Menu Studio](../../../../../projects/misebox/misebox-app/README.md#standalone-menu-studio)
 and the public customer Menu route. Studio reuses Kitchen operations and
 the Workspace editor. The selected Kitchen and trusted server checks govern

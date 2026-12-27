@@ -5,7 +5,11 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./nuxt": "./nuxt.config.ts",
     "./ecosystem": "./src/config/firebase/ecosystem.config.ts",
     "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "fireux-core": "workspace:*"
   }
 }

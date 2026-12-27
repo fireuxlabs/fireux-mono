@@ -13,7 +13,6 @@
     "firebase": "catalog:",
     "firebase-admin": "catalog:",
     "fireux-clients": "workspace:*",
-    "fireux-core": "workspace:*",
     "fireux-docs": "workspace:*",
     "fireux-fairtrace": "workspace:*",
     "fireux-workspace": "workspace:*",

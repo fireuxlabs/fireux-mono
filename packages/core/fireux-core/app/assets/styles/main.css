@@ -1,5 +1,6 @@
 /* packages/core/fireux-core/app/assets/styles/main.css */
-@layer theme, base, components, utilities;
+@import 'tailwindcss';
+@import '@nuxt/ui';
 
 @layer components {
   .photo {

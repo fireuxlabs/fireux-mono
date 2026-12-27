@@ -10,7 +10,7 @@
   "dependencies": {
     "@nuxt/ui": "catalog:",
     "firebase-admin": "catalog:admin12",
-    "fireux-core": "workspace:*",
+    "fireux-fireux": "workspace:*",
     "h3": "catalog:",
     "nuxt": "catalog:",
     "tailwindcss": "catalog:",

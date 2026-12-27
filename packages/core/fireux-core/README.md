@@ -23,18 +23,21 @@ to the App home.
 
 ## Native App configuration
 
-Workspace Apps inherit Core through [Workspace](../../extensions/fireux-workspace/nuxt.config.ts).
-Other Apps extend the [package’s Nuxt layer](package.json) at `fireux-core`
-directly, as in the Blank example below. Register `@nuxt/ui` in the App. Declare the App ID in
-`runtimeConfig.public.fireux.appId`. Set `runtimeConfig.fireux.ecosystemId`
-when the deployment requires a private Ecosystem scope.
+[Blank](../../../projects/fireux/fireux-blank/nuxt.config.ts) extends
+[its Ecosystem](../../ecosystem/fireux-fireux/nuxt.config.ts), which extends
+Core and supplies `runtimeConfig.fireux.ecosystemId`. Select optional layers
+before the Ecosystem when they need higher priority. Workspace is optional.
+
+Core registers Nuxt UI and loads [common CSS](app/assets/styles/main.css).
+The default [Application root](app/app.vue) composes UApp, NuxtLayout and
+NuxtPage. An App may provide its own root without losing those styles.
+Keep the App's framework dependencies, ID, pages and branding in the App.
 
 ```ts
 export default defineNuxtConfig({
-  extends: ['fireux-core'],
-  modules: ['@nuxt/ui'],
+  extends: ['fireux-fireux/nuxt'],
   runtimeConfig: {
-    fireux: { ecosystemId: 'fireux' },
+    firebase: { projectId: '', databaseId: '' },
     public: { fireux: { appId: 'fireux-blank' } },
   },
 })
@@ -43,7 +46,7 @@ export default defineNuxtConfig({
 The five Workspace Apps import `ecosystemConfig` from their owning package's
 `./ecosystem` export in `firebase.config.ts`. The Ecosystem owns its admission
 ID, project, named database, browser API key and Auth domain. The App passes
-`ecosystemId` and the private `firebase` target to Nuxt. It explicitly selects
+the private `firebase` target to Nuxt. It explicitly selects
 the public `firebaseClient` settings and adds its own Web App registration
 from `NUXT_FIREBASE_APP_ID` when available at configuration time. A missing
 project disables the browser client. See [Misebox](../../../projects/misebox/misebox-app/firebase.config.ts)

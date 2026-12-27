@@ -1,5 +1,5 @@
 // projects/granite/granite-app/nuxt.config.ts
-import { ecosystemId, firebase, firebaseClient } from './firebase.config'
+import { firebase, firebaseClient } from './firebase.config'
 
 const appId = 'granite-app'
 
@@ -15,15 +15,12 @@ export default defineNuxtConfig({
     'fireux-docs/library',
     'fireux-portfolios',
     'fireux-workspace',
+    'fireux-granite/nuxt',
   ],
-
-  modules: ['@nuxt/ui'],
-  css: ['~/assets/css/main.css'],
 
   runtimeConfig: {
     firebase,
     fireux: {
-      ecosystemId,
       workspace: { appId, type: 'portfolio', canCreate: true },
     },
     public: {

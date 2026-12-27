@@ -16,7 +16,7 @@
     "@nuxt/ui": "catalog:",
     "firebase-admin": "catalog:admin12",
     "firebase-functions": "catalog:",
-    "fireux-core": "workspace:*",
+    "fireux-fireux": "workspace:*",
     "fireux-products": "workspace:*",
     "nuxt": "catalog:",
     "tailwindcss": "catalog:",

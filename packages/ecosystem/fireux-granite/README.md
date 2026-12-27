@@ -4,7 +4,7 @@
 Granite serves property investors and portfolio managers. The
 [native App](../../../projects/granite/granite-app/nuxt.config.ts) uses
 Nuxt UI and extends `fireux-portfolios` followed by `fireux-workspace`.
-Workspace inherits `fireux-core`.
+The [Granite layer](nuxt.config.ts) follows Workspace and inherits `fireux-core`.
 Its App ID is `granite-app` and its
 Ecosystem ID is `granite`. The [App Firebase settings](../../../projects/granite/granite-app/firebase.config.ts)
 use this package's [binding](src/config/firebase/ecosystem.config.ts)

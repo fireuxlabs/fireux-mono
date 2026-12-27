@@ -7,11 +7,16 @@ FireUX colocates domain implementation in `entities/<Entity>/`. Nuxt owns
 application infrastructure under `app/`, generic shared infrastructure under
 `shared/`, and Nitro entry points and infrastructure under `server/`. Auth
 belongs to the native spine. Core and the Workspace Entities listed below
-use this layout at the root of their owning package. Workspace Apps extend
-their chosen Entity layer followed by [Workspace](../../packages/extensions/fireux-workspace/nuxt.config.ts),
-which extends Core. Nuxt resolves these layers in descending priority.
-Apps without Workspace can extend Core directly. Each layer exposes
-`nuxt.config.ts` at its package root. Use `fireux-docs/library` for the
+use this layout at the root of their owning package. Native Apps extend
+their Ecosystem's `./nuxt` entry. The [Ecosystem](../../packages/ecosystem/fireux-fireux/nuxt.config.ts)
+extends [Core](../../packages/core/fireux-core/nuxt.config.ts) and supplies its private ID.
+Core registers Nuxt UI and common CSS. Apps may replace the inherited
+[app.vue](../../packages/core/fireux-core/app/app.vue) while keeping those styles.
+
+Nuxt resolves layers in descending priority. Workspace Apps list the Entity
+layer and [Workspace](../../packages/extensions/fireux-workspace/nuxt.config.ts)
+before the Ecosystem. [Blank](../../projects/fireux/fireux-blank/nuxt.config.ts)
+needs only its Ecosystem. Use `fireux-docs/library` for the
 separate development documentation layer.
 
 ## Native entrypoints and domain owners

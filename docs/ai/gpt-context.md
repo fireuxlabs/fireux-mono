@@ -11,7 +11,10 @@ Scale the investigation to what remains uncertain.
 ## Native source placement
 
 For [Core](../../packages/core/fireux-core/AGENTS.md), start with its package
-and layer entry points. Apply [Workspace](../../packages/extensions/fireux-workspace/AGENTS.md)
+and layer entry points. Verify shared shell and CSS changes through
+[Blank](../../projects/fireux/fireux-blank/nuxt.config.ts) and the consuming Apps.
+The [Ecosystem](../../packages/ecosystem/fireux-fireux/nuxt.config.ts) supplies
+Core inheritance independently of optional extensions. Apply [Workspace](../../packages/extensions/fireux-workspace/AGENTS.md)
 or [Kitchen](../../packages/extensions/fireux-kitchens/AGENTS.md) instructions
 when the assignment concerns those packages.
 

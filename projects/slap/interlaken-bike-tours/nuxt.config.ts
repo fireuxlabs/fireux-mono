@@ -4,9 +4,8 @@ import { fileURLToPath } from 'node:url'
 const bookings = new URL(import.meta.resolve('fireux-bookings/layer'))
 
 export default defineNuxtConfig({
-  modules: ['@nuxt/ui'],
   extends: [
-    'fireux-core',
+    'fireux-slap/nuxt',
     'fireux-slap/layer',
     'fireux-businesses/layer',
     'fireux-bookings/layer',
@@ -19,7 +18,6 @@ export default defineNuxtConfig({
     imports: { dirs: [fileURLToPath(new URL('./server', bookings))] },
   },
   runtimeConfig: {
-    fireux: { ecosystemId: 'slap' },
     public: {
       fireux: {
         appId: 'interlaken-bike-tours',

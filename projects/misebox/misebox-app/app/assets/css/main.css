@@ -1,8 +1,6 @@
 /* projects/misebox/misebox-app/app/assets/css/main.css */
-@import 'tailwindcss';
-@import '@nuxt/ui';
 
-@theme static {
+:root {
   --color-theme-50: #f2f4ec;
   --color-theme-100: #e6e9da;
   --color-theme-200: #d5dac1;

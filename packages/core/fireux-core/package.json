@@ -11,9 +11,11 @@
     "./format-price": "./shared/utils/format-price.ts"
   },
   "dependencies": {
+    "@nuxt/ui": "catalog:",
     "firebase": "catalog:",
     "firebase-admin": "catalog:",
     "h3": "catalog:",
+    "tailwindcss": "catalog:",
     "vuefire": "catalog:"
   },
   "peerDependencies": {

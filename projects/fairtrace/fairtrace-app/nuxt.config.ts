@@ -1,5 +1,5 @@
 // projects/fairtrace/fairtrace-app/nuxt.config.ts
-import { ecosystemId, firebase, firebaseClient } from './firebase.config'
+import { firebase, firebaseClient } from './firebase.config'
 
 const appId = 'fairtrace-app'
 
@@ -15,15 +15,12 @@ export default defineNuxtConfig({
     'fireux-docs/library',
     'fireux-clients',
     'fireux-workspace',
+    'fireux-fairtrace/nuxt',
   ],
-
-  modules: ['@nuxt/ui'],
-  css: ['~/assets/css/main.css'],
 
   runtimeConfig: {
     firebase,
     fireux: {
-      ecosystemId,
       workspace: { appId, type: 'client', canCreate: true },
     },
     public: {

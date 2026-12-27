@@ -4,8 +4,9 @@
 Workspace applies the [Nuxt UI Dashboard pattern](https://dashboard-template.nuxt.dev/)
 to the environment for managing an entity. The
 optional native layer is `fireux-workspace`. Add it after the App's chosen
-Entity layer. Workspace [extends Core](nuxt.config.ts), giving the Entity
-priority over Workspace and Workspace priority over Core.
+Entity layer and before the Ecosystem. The [Workspace layer](nuxt.config.ts)
+has no parent. The Ecosystem inherits Core. Workspace still imports Core
+operations directly in [read](server/read.ts) and [create](server/create.ts).
 
 The [parent page](app/pages/workspace.vue) selects the Workspace layout and
 renders `NuxtPage` inside `ClientOnly` for the App’s Workspace homepage and
