@@ -1,6 +1,5 @@
 {
   "name": "fireux-clients",
-  "version": "0.1.0",
   "description": "FireUX Client extension",
   "private": true,
   "type": "module",

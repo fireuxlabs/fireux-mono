@@ -49,13 +49,9 @@
   },
   "peerDependencies": {
     "@nuxt/kit": "^4.4.0",
+    "@nuxt/schema": "^4.4.0",
+    "@nuxt/ui": "^4.12.0",
     "nuxt": "^4.4.0",
     "vue": "^3.5.40"
-  },
-  "files": [
-    "nuxt.config.ts",
-    "app",
-    "library",
-    "src/**/*"
-  ]
+  }
 }

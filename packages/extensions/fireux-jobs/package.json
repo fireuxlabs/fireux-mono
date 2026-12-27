@@ -42,26 +42,18 @@
       ]
     }
   },
-  "files": [
-    "src/**/*"
-  ],
   "scripts": {
     "build": "nuxt-module-build build",
     "dev": "nuxt-module-build --stub",
     "postbuild": "rimraf src/**/*.map",
     "clean": "rimraf dist"
   },
-  "engines": {
-    "node": ">=22.23 <23",
-    "pnpm": "11.9.0"
-  },
   "dependencies": {
     "@internationalized/date": "3.12.4",
     "fireux-core": "workspace:*",
     "fireux-businesses": "workspace:*",
     "fireux-finance": "workspace:*",
-    "fireux-places": "workspace:*",
-    "qrcode": "^1.5.4"
+    "fireux-places": "workspace:*"
   },
   "peerDependencies": {
     "nuxt": "^4.4.0",
@@ -77,9 +69,8 @@
     "@vueuse/core": "*"
   },
   "devDependencies": {
-    "@nuxt/module-builder": "^1.0.2",
-    "@types/qrcode": "^1.5.6",
-    "rimraf": "^6.0.1"
+    "@nuxt/module-builder": "catalog:",
+    "rimraf": "catalog:"
   },
   "type": "module"
 }

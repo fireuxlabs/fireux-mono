@@ -1,6 +1,5 @@
 {
   "name": "fireux-projects",
-  "version": "0.1.0",
   "description": "FireUX Project extension",
   "private": true,
   "type": "module",

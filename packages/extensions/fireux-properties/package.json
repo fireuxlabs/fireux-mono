@@ -1,6 +1,5 @@
 {
   "name": "fireux-properties",
-  "version": "0.1.0",
   "description": "FireUX Property extension",
   "private": true,
   "type": "module",

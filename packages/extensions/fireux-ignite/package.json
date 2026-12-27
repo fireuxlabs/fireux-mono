@@ -35,10 +35,6 @@
     "build": "tsc -p tsconfig.build.json",
     "prepack": "pnpm run build"
   },
-  "engines": {
-    "node": ">=22.23 <23",
-    "pnpm": "11.9.0"
-  },
   "devDependencies": {
     "typescript": "catalog:"
   }

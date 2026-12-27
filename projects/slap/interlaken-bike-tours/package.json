@@ -10,22 +10,24 @@
     "generate": "nuxt generate"
   },
   "dependencies": {
-    "@nuxt/ui": "4.12.0",
+    "@google-cloud/functions-framework": "catalog:",
+    "@nuxt/icon": "catalog:",
+    "@nuxt/ui": "catalog:",
+    "firebase-admin": "catalog:admin12",
+    "firebase-functions": "catalog:",
     "fireux-app": "workspace:*",
-    "fireux-core": "workspace:*",
-    "fireux-workspace": "workspace:*",
-    "nuxt": "4.6.1",
-    "vue": "3.5.43",
-    "vue-router": "5.4.0",
-    "fireux-slap": "workspace:*",
     "fireux-bookings": "workspace:*",
-    "@nuxt/icon": "2.5.1",
-    "firebase-functions": "^6.3.2",
-    "@google-cloud/functions-framework": "5.0.5",
     "fireux-businesses": "workspace:*",
-    "fireux-notifications": "workspace:*"
+    "fireux-core": "workspace:*",
+    "fireux-notifications": "workspace:*",
+    "fireux-slap": "workspace:*",
+    "fireux-workspace": "workspace:*",
+    "h3": "catalog:",
+    "nuxt": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "catalog:"
   },
   "devDependencies": {
-    "@vite-pwa/nuxt": "1.1.1"
+    "@vite-pwa/nuxt": "catalog:"
   }
 }

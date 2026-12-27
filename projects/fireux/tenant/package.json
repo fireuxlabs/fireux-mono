@@ -11,19 +11,20 @@
     "clean": "rimraf .nuxt app/.nuxt .output dist"
   },
   "dependencies": {
-    "@google-cloud/functions-framework": "5.0.5",
-    "@nuxt/icon": "2.5.1",
-    "@nuxt/ui": "4.12.0",
-    "firebase-functions": "^6.3.2",
+    "@google-cloud/functions-framework": "catalog:",
+    "@nuxt/icon": "catalog:",
+    "@nuxt/ui": "catalog:",
+    "firebase-admin": "catalog:admin12",
+    "firebase-functions": "catalog:",
     "fireux-core": "workspace:*",
     "fireux-products": "workspace:*",
-    "nuxt": "4.6.1",
-    "tailwindcss": "4.3.3",
-    "vue": "3.5.43",
-    "vue-router": "5.4.0"
+    "nuxt": "catalog:",
+    "tailwindcss": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "catalog:"
   },
   "devDependencies": {
-    "@vite-pwa/nuxt": "1.1.1",
-    "rimraf": "^6.0.1"
+    "@vite-pwa/nuxt": "catalog:",
+    "rimraf": "catalog:"
   }
 }

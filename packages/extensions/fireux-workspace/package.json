@@ -1,6 +1,5 @@
 {
   "name": "fireux-workspace",
-  "version": "0.1.0",
   "description": "Optional FireUX Workspace composition",
   "private": true,
   "type": "module",

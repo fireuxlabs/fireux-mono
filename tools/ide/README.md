@@ -7,6 +7,12 @@ Use Vue Official and the App's generated Nuxt declarations. Maintain shared
 [development tasks](../../.vscode/tasks.json) and [debug configurations](../../.vscode/launch.json)
 directly. Stop the task or its terminal when finished.
 
+Shared versions live in the [pnpm catalogue](../../pnpm-workspace.yaml).
+Declare direct dependencies in the consuming package with `catalog:` or
+`workspace:*` and keep peer compatibility ranges explicit. The named
+`firebase11` and `admin12` catalogues preserve existing SDK majors.
+The root provides TypeScript, Vue typechecking and Node types for Apps.
+
 From the repository root run `pnpm dev:fireux` or `pnpm dev:misebox`.
 `pnpm dev:fairtrace` starts native Nuxt on port 3037. Its
 [Workspace entrance](../../projects/fairtrace/fairtrace-app/README.md) can create hosted data.

@@ -8,17 +8,17 @@
     "typecheck": "APP_DOMAIN=http://localhost:3048 nuxi typecheck --dotenv ../fireux-app/.env"
   },
   "dependencies": {
-    "nuxt": "4.6.1",
-    "vue": "3.5.43",
-    "vue-router": "5.4.0",
-    "@nuxt/ui": "4.12.0",
-    "@nuxt/icon": "2.5.1",
+    "@iconify-json/lucide": "catalog:",
+    "@nuxt/icon": "catalog:",
+    "@nuxt/ui": "catalog:",
+    "@vite-pwa/nuxt": "catalog:",
     "fireux-app": "workspace:*",
     "fireux-core": "workspace:*",
     "fireux-fireux": "workspace:*",
-    "fireux-kitchens": "workspace:*",
     "fireux-ignite": "workspace:*",
-    "@vite-pwa/nuxt": "1.1.1",
-    "@iconify-json/lucide": "^1.2.82"
+    "fireux-kitchens": "workspace:*",
+    "nuxt": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "catalog:"
   }
 }

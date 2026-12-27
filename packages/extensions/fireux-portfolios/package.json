@@ -1,6 +1,5 @@
 {
   "name": "fireux-portfolios",
-  "version": "0.1.0",
   "description": "FireUX Portfolio extension",
   "private": true,
   "type": "module",

@@ -21,26 +21,20 @@
       "default": "./src/runtime/*.ts"
     }
   },
-  "files": [
-    "src/**/*"
-  ],
   "scripts": {
     "check": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
     "fireux-app": "workspace:*",
     "fireux-core": "workspace:*",
-    "h3": "^1.15.4"
+    "h3": "catalog:"
   },
   "peerDependencies": {
     "@nuxt/schema": "^4.6.1",
-    "nuxt": "^4.6.1"
+    "nuxt": "^4.6.1",
+    "vue": "^3.5.40"
   },
   "devDependencies": {
     "typescript": "catalog:"
-  },
-  "engines": {
-    "node": ">=22.23 <23",
-    "pnpm": "11.9.0"
   }
 }

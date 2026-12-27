@@ -11,23 +11,23 @@
     "clean": "rimraf .nuxt app/.nuxt .output dist"
   },
   "dependencies": {
-    "@nuxt/icon": "2.5.1",
-    "@nuxt/ui": "4.12.0",
+    "@google-cloud/functions-framework": "catalog:",
+    "@nuxt/icon": "catalog:",
+    "@nuxt/ui": "catalog:",
+    "fireux-app": "workspace:*",
     "fireux-bringli": "workspace:*",
     "fireux-businesses": "workspace:*",
     "fireux-core": "workspace:*",
-    "fireux-workspace": "workspace:*",
     "fireux-ecosystem": "workspace:*",
     "fireux-places": "workspace:*",
     "fireux-suppliers": "workspace:*",
-    "nuxt": "4.6.1",
-    "vue": "3.5.43",
-    "vue-router": "5.4.0",
-    "@google-cloud/functions-framework": "5.0.5",
-    "fireux-app": "workspace:*"
+    "fireux-workspace": "workspace:*",
+    "nuxt": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "catalog:"
   },
   "devDependencies": {
-    "@vite-pwa/nuxt": "1.1.1",
-    "rimraf": "^6.0.1"
+    "@vite-pwa/nuxt": "catalog:",
+    "rimraf": "catalog:"
   }
 }

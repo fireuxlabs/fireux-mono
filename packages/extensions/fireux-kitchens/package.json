@@ -1,6 +1,5 @@
 {
   "name": "fireux-kitchens",
-  "version": "0.1.0",
   "description": "FireUX Kitchen extension",
   "private": true,
   "type": "module",

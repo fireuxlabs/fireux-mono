@@ -29,9 +29,6 @@
       "default": "./src/runtime/*.ts"
     }
   },
-  "files": [
-    "src/**/*"
-  ],
   "scripts": {
     "check": "tsc --noEmit -p tsconfig.json"
   },
@@ -41,7 +38,7 @@
     "fireux-products": "workspace:*",
     "@nuxt/eslint": "^1.12.1",
     "fireux-ai": "workspace:*",
-    "h3": "^1.15.4",
+    "h3": "catalog:",
     "gsap": "^3.15.0"
   },
   "peerDependencies": {
@@ -51,10 +48,6 @@
   },
   "devDependencies": {
     "typescript": "catalog:"
-  },
-  "engines": {
-    "node": ">=22.23 <23",
-    "pnpm": "11.9.0"
   },
   "typesVersions": {
     "*": {

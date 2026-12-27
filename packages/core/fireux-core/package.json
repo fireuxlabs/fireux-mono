@@ -1,6 +1,5 @@
 {
   "name": "fireux-core",
-  "version": "0.1.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -11,21 +10,10 @@
     "./currency": "./shared/utils/is-currency.ts",
     "./format-price": "./shared/utils/format-price.ts"
   },
-  "files": [
-    "nuxt.config.ts",
-    "entities",
-    "app",
-    "server",
-    "shared"
-  ],
-  "engines": {
-    "node": ">=22.23 <23",
-    "pnpm": "11.9.0"
-  },
   "dependencies": {
-    "firebase": "12.19.0",
-    "firebase-admin": "13.10.0",
-    "h3": "1.15.11",
+    "firebase": "catalog:",
+    "firebase-admin": "catalog:",
+    "h3": "catalog:",
     "vuefire": "catalog:"
   },
   "peerDependencies": {
