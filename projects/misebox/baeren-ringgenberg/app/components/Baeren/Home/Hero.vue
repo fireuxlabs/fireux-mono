@@ -69,7 +69,7 @@
 import {
   menuRoutePath,
   tenantMenuRouteScope,
-} from 'fireux-kitchens/runtime/menu/utils/navigation/route'
+} from 'fireux-kitchens/legacy/menu-route'
 import { baerenRinggenbergContent } from '../../../content/site'
 
 defineOptions({ name: 'BaerenHomeHero' })

@@ -7,9 +7,7 @@
     ]
   },
   "files": [
-    "./types/nuxt-shims.d.ts",
-    "./types/nuxt-content.d.ts",
-    "./types/pwa.d.ts"
+    "./types/nuxt-shims.d.ts"
   ],
   "exclude": [
     "node_modules",

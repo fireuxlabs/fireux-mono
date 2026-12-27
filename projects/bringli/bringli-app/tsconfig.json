@@ -2,78 +2,13 @@
   "extends": "../../tsconfig.projects.json",
   "compilerOptions": {
     "paths": {
-      "#pwa": [
-        "../../../node_modules/@vite-pwa/nuxt/dist/runtime/composables/index"
-      ],
-      "#components": [
-        "./.nuxt/components.d.ts",
-        "./app/.nuxt/components.d.ts"
-      ],
-      "#imports": [
-        "./.nuxt/imports.d.ts",
-        "./app/.nuxt/imports.d.ts"
-      ],
-      "#build/*": [
-        "./.nuxt/*",
-        "./app/.nuxt/*"
-      ],
-      "~": [
-        "./app"
-      ],
-      "~/*": [
-        "./app/*"
-      ],
-      "@": [
-        "./app"
-      ],
-      "@/*": [
-        "./app/*"
-      ],
-      "fireux-core": [
-        "../../../packages/core/fireux-core/src/module.ts"
-      ],
-      "fireux-core/*": [
-        "../../../packages/core/fireux-core/src/*"
-      ],
-      "fireux-core/runtime/*": [
-        "../../../packages/core/fireux-core/src/runtime/*"
-      ],
-      "fireux-bringli": [
-        "../../../packages/ecosystem/fireux-bringli/src/module.ts"
-      ],
-      "fireux-bringli/*": [
-        "../../../packages/ecosystem/fireux-bringli/src/*"
-      ],
-      "fireux-bringli/runtime/*": [
-        "../../../packages/ecosystem/fireux-bringli/src/runtime/*"
-      ],
-      "fireux-blogs": [
-        "../../../packages/extensions/fireux-blogs/src/module.ts"
-      ],
-      "fireux-blogs/*": [
-        "../../../packages/extensions/fireux-blogs/src/*"
-      ],
-      "fireux-blogs/runtime/*": [
-        "../../../packages/extensions/fireux-blogs/src/runtime/*"
-      ],
-      "fireux-products": [
-        "../../../packages/extensions/fireux-products/src/module.ts"
-      ],
-      "fireux-products/*": [
-        "../../../packages/extensions/fireux-products/src/*"
-      ],
-      "fireux-products/runtime/*": [
-        "../../../packages/extensions/fireux-products/src/runtime/*"
-      ],
-      "fireux-suppliers": [
-        "../../../packages/extensions/fireux-suppliers/src/module.ts"
-      ],
-      "fireux-suppliers/*": [
-        "../../../packages/extensions/fireux-suppliers/src/*"
-      ],
-      "fireux-suppliers/entities/*": [
-        "../../../packages/extensions/fireux-suppliers/entities/*"
-      ]
+      "#components": ["./.nuxt/components.d.ts", "./app/.nuxt/components.d.ts"],
+      "#imports": ["./.nuxt/imports.d.ts", "./app/.nuxt/imports.d.ts"],
+      "#build/*": ["./.nuxt/*", "./app/.nuxt/*"],
+      "~": ["./app"],
+      "~/*": ["./app/*"],
+      "@": ["./app"],
+      "@/*": ["./app/*"]
     }
   },
   "include": [

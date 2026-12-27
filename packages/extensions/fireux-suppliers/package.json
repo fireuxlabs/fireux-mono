@@ -3,23 +3,11 @@
   "version": "0.1.0",
   "description": "Supplier identity, public directory and procurement capabilities",
   "private": true,
-  "main": "./src/module.ts",
-  "types": "./src/module.ts",
   "exports": {
     ".": "./src/module.ts",
     "./package.json": "./package.json",
     "./layer": "./nuxt.config.ts",
-    "./entities/*": {
-      "types": "./entities/*.ts",
-      "default": "./entities/*.ts"
-    }
-  },
-  "typesVersions": {
-    "*": {
-      "entities/*": [
-        "entities/*.ts"
-      ]
-    }
+    "./entities/*": "./entities/*.ts"
   },
   "scripts": {
     "build": "nuxt-module-build build",

@@ -1,0 +1,10 @@
+{
+  "files": [],
+  "references": [
+    { "path": "../projects/fireux/fireux-app" },
+    { "path": "../projects/misebox/misebox-app" },
+    { "path": "../projects/buenohost/buenohost-app" },
+    { "path": "../projects/fairtrace/fairtrace-app" },
+    { "path": "../projects/granite/granite-app" }
+  ]
+}

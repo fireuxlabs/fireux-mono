@@ -4,46 +4,16 @@
   "description": "FireUX Bringli - Local producer delivery marketplace ecosystem",
   "private": true,
   "type": "module",
-  "main": "./src/module.ts",
-  "types": "./src/module.ts",
   "exports": {
     ".": "./src/module.ts",
     "./config/*": "./src/config/*",
-    "./runtime/*.vue": {
-      "types": "./src/runtime/*.vue",
-      "default": "./src/runtime/*.vue"
-    },
-    "./runtime/*.css": {
-      "types": "./src/runtime/*.css",
-      "default": "./src/runtime/*.css"
-    },
-    "./runtime/*.scss": {
-      "types": "./src/runtime/*.scss",
-      "default": "./src/runtime/*.scss"
-    },
-    "./runtime/*": {
-      "types": "./src/runtime/*.ts",
-      "default": "./src/runtime/*.ts"
-    },
+    "./runtime/*.vue": "./src/runtime/*.vue",
+    "./runtime/*.css": "./src/runtime/*.css",
+    "./runtime/*.scss": "./src/runtime/*.scss",
+    "./runtime/*": "./src/runtime/*.ts",
     "./package.json": "./package.json",
     "./layer": "./src/runtime/nuxt.config.ts",
     "./supplier-layer": "./src/config/app/supplier-layer.ts"
-  },
-  "typesVersions": {
-    "*": {
-      "runtime/*.vue": [
-        "src/runtime/*.vue"
-      ],
-      "runtime/*.css": [
-        "src/runtime/*.css"
-      ],
-      "runtime/*.scss": [
-        "src/runtime/*.scss"
-      ],
-      "runtime/*": [
-        "src/runtime/*.ts"
-      ]
-    }
   },
   "scripts": {
     "build": "nuxt-module-build build",

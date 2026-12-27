@@ -3,23 +3,11 @@
   "version": "2.0.0",
   "description": "Business identity, directory, locations and profile management",
   "private": true,
-  "main": "./src/module.ts",
-  "types": "./src/module.ts",
   "exports": {
     ".": "./src/module.ts",
     "./layer": "./nuxt.config.ts",
     "./package.json": "./package.json",
-    "./entities/*": {
-      "types": "./entities/*.ts",
-      "default": "./entities/*.ts"
-    }
-  },
-  "typesVersions": {
-    "*": {
-      "entities/*": [
-        "entities/*.ts"
-      ]
-    }
+    "./entities/*": "./entities/*.ts"
   },
   "scripts": {
     "build": "nuxt-module-build build",

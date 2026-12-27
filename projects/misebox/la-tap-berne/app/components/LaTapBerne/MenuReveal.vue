@@ -22,7 +22,7 @@
 
 <script setup lang="ts">
 import { useMiseboxTenantChrome } from 'fireux-misebox/runtime/composables/fireux/app/useMiseboxTenantChrome'
-import { rootMenuRouteScope } from 'fireux-kitchens/runtime/menu/utils/navigation/route'
+import { rootMenuRouteScope } from 'fireux-kitchens/legacy/menu-route'
 import { onBeforeUnmount, ref } from 'vue'
 
 const { setChromeHidden } = useMiseboxTenantChrome()

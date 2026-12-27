@@ -3,44 +3,14 @@
   "version": "0.1.0",
   "description": "Granite cross-domain task projection and tracking extension",
   "private": true,
-  "main": "./src/module.ts",
-  "types": "./src/module.ts",
   "exports": {
     ".": "./src/module.ts",
-    "./runtime/*.vue": {
-      "types": "./src/runtime/*.vue",
-      "default": "./src/runtime/*.vue"
-    },
-    "./runtime/*.css": {
-      "types": "./src/runtime/*.css",
-      "default": "./src/runtime/*.css"
-    },
-    "./runtime/*.scss": {
-      "types": "./src/runtime/*.scss",
-      "default": "./src/runtime/*.scss"
-    },
-    "./runtime/*": {
-      "types": "./src/runtime/*.ts",
-      "default": "./src/runtime/*.ts"
-    },
+    "./runtime/*.vue": "./src/runtime/*.vue",
+    "./runtime/*.css": "./src/runtime/*.css",
+    "./runtime/*.scss": "./src/runtime/*.scss",
+    "./runtime/*": "./src/runtime/*.ts",
     "./package.json": "./package.json",
     "./layer": "./src/runtime/nuxt.config.ts"
-  },
-  "typesVersions": {
-    "*": {
-      "runtime/*.vue": [
-        "src/runtime/*.vue"
-      ],
-      "runtime/*.css": [
-        "src/runtime/*.css"
-      ],
-      "runtime/*.scss": [
-        "src/runtime/*.scss"
-      ],
-      "runtime/*": [
-        "src/runtime/*.ts"
-      ]
-    }
   },
   "scripts": {
     "build": "nuxt-module-build build",

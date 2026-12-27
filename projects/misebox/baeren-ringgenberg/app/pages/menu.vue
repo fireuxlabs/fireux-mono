@@ -7,7 +7,7 @@ import {
   menuRouteIndexPath,
   menuRoutePath,
   tenantMenuRouteScope,
-} from 'fireux-kitchens/runtime/menu/utils/navigation/route'
+} from 'fireux-kitchens/legacy/menu-route'
 import { normalizeMenuRouteContext } from 'fireux-kitchens/runtime/menu/utils/navigation/context'
 
 import { baerenRinggenbergContent } from '../content/site'

@@ -20,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-import type { PublicMenuItem } from 'fireux-kitchens/runtime/menu/models/menu-detail.model'
+import type { PublicMenuItem } from 'fireux-kitchens/legacy/menu-detail'
 
 withDefaults(
   defineProps<{

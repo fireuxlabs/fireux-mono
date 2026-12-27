@@ -3,7 +3,13 @@
   "description": "FireUX Kitchen extension",
   "private": true,
   "type": "module",
-  "exports": "./nuxt.config.ts",
+  "exports": {
+    ".": "./nuxt.config.ts",
+    "./legacy/menu-route": "./src/runtime/menu/utils/navigation/route.ts",
+    "./legacy/menu-detail": {
+      "types": "./src/runtime/menu/models/menu-detail.model.ts"
+    }
+  },
   "dependencies": {
     "@tesseract.js-data/eng": "1.0.0",
     "fireux-core": "workspace:*",
@@ -11,6 +17,10 @@
     "pdfjs-dist": "5.6.205",
     "tesseract.js": "7.0.0",
     "tesseract.js-core": "7.0.0"
+  },
+  "devDependencies": {
+    "fireux-places": "workspace:*",
+    "fireux-sproochli": "workspace:*"
   },
   "peerDependencies": {
     "@nuxt/ui": "^4.12.0",

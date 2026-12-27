@@ -8,7 +8,7 @@ import type { AppTypography } from 'fireux-core/types/theme'
 import type {
   MenuManifestContent,
   PublicMenuItem,
-} from 'fireux-kitchens/runtime/menu/models/menu-detail.model'
+} from 'fireux-kitchens/legacy/menu-detail'
 
 export type { AppPalette, AppPaletteLayer, AppTypography, WorkspacePalette }
 

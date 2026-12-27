@@ -38,17 +38,6 @@ import type {} from '@nuxt/nitro-server/augments'
   export const useRuntimeConfig: typeof import('nuxt/app')['useRuntimeConfig']
   export const useRequestEvent: typeof import('nuxt/app')['useRequestEvent']
 
-// Minimal shim for vuefire server utilities used in package runtime plugins.
-declare module 'vuefire/server' {
-  export function ensureAdminApp(options?: any): any
-}
-
-/**
- * Shim for `#app` so you can import from it in packages
- * (runtime app context, defineNuxtPlugin, etc.)
- */
-
-
 /**
  * Shim for `#build` – some Nuxt internals / modules import this.
  * You usually don't need strong typing here, just avoid TS errors.

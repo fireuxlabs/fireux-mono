@@ -3,30 +3,12 @@
   "files": [],
   "compilerOptions": {
     "paths": {
-      "#pwa": [
-        "../../../node_modules/@vite-pwa/nuxt/dist/runtime/composables/index"
-      ],
-      "#imports": [
-        "./.nuxt/imports.d.ts",
-        "./app/.nuxt/imports.d.ts"
-      ],
+      "#imports": ["./.nuxt/imports.d.ts", "./app/.nuxt/imports.d.ts"],
       "#build/*": ["./.nuxt/*", "./app/.nuxt/*"],
       "~": ["./app"],
       "~/*": ["./app/*"],
       "@": ["./app"],
-      "@/*": ["./app/*"],
-      "fireux-core": ["../../../packages/core/fireux-core/src/module.ts"],
-      "fireux-core/*": ["../../../packages/core/fireux-core/src/*"],
-      "fireux-core/runtime/*": [
-        "../../../packages/core/fireux-core/src/runtime/*"
-      ],
-      "fireux-werkbox": [
-        "../../../packages/ecosystem/fireux-werkbox/src/module.ts"
-      ],
-      "fireux-werkbox/*": ["../../../packages/ecosystem/fireux-werkbox/src/*"],
-      "fireux-werkbox/runtime/*": [
-        "../../../packages/ecosystem/fireux-werkbox/src/runtime/*"
-      ]
+      "@/*": ["./app/*"]
     }
   },
   "include": [

@@ -60,10 +60,6 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: pnpm --dir projects/fireux/fireux-app exec nuxt prepare
 
-      - name: Typecheck Platform
-        if: ${{ !cancelled() && steps.prepare_platform.outcome == 'success' }}
-        run: pnpm --dir projects/fireux/fireux-app exec nuxt typecheck
-
       - name: Build Platform
         if: ${{ !cancelled() && steps.prepare_platform.outcome == 'success' }}
         run: pnpm --dir projects/fireux/fireux-app build
@@ -72,10 +68,6 @@ jobs:
         id: prepare_misebox
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: pnpm --dir projects/misebox/misebox-app exec nuxt prepare
-
-      - name: Typecheck Misebox
-        if: ${{ !cancelled() && steps.prepare_misebox.outcome == 'success' }}
-        run: pnpm --dir projects/misebox/misebox-app exec nuxt typecheck
 
       - name: Build Misebox
         id: build_misebox
@@ -116,9 +108,13 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: pnpm lint
 
-      - name: Typecheck packages
+      - name: Typecheck native layers through consuming Apps
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: pnpm typecheck:packages
+        run: pnpm typecheck:layers
+
+      - name: Typecheck standalone packages
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm typecheck:standalone
 
       - name: Build packages
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}

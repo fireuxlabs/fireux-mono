@@ -145,7 +145,7 @@ importers:
         version: 12.19.0
       firebase-admin:
         specifier: 'catalog:'
-        version: 13.10.0
+        version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
       h3:
         specifier: 'catalog:'
         version: 1.15.11
@@ -199,7 +199,7 @@ importers:
         version: 12.19.0
       firebase-admin:
         specifier: 'catalog:'
-        version: 13.10.0
+        version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
       h3:
         specifier: 'catalog:'
         version: 1.15.11
@@ -629,6 +629,13 @@ importers:
       tesseract.js-core:
         specifier: 7.0.0
         version: 7.0.0
+    devDependencies:
+      fireux-places:
+        specifier: workspace:*
+        version: link:../fireux-places
+      fireux-sproochli:
+        specifier: workspace:*
+        version: link:../fireux-sproochli
 
   packages/extensions/fireux-marketplace:
     dependencies:
@@ -969,7 +976,7 @@ importers:
         version: 12.19.0
       firebase-admin:
         specifier: 'catalog:'
-        version: 13.10.0
+        version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
       fireux-buenohost:
         specifier: workspace:*
         version: link:../../../packages/ecosystem/fireux-buenohost
@@ -1011,7 +1018,7 @@ importers:
         version: 12.19.0
       firebase-admin:
         specifier: 'catalog:'
-        version: 13.10.0
+        version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
       fireux-clients:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-clients
@@ -1105,7 +1112,7 @@ importers:
         version: 12.19.0
       firebase-admin:
         specifier: 'catalog:'
-        version: 13.10.0
+        version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
       fireux-core:
         specifier: workspace:*
         version: link:../../../packages/core/fireux-core
@@ -1461,7 +1468,7 @@ importers:
         version: 12.19.0
       firebase-admin:
         specifier: 'catalog:'
-        version: 13.10.0
+        version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
       fireux-core:
         specifier: workspace:*
         version: link:../../../packages/core/fireux-core
@@ -1880,7 +1887,7 @@ importers:
         version: 12.19.0
       firebase-admin:
         specifier: 'catalog:'
-        version: 13.10.0
+        version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
       fireux-core:
         specifier: workspace:*
         version: link:../../../packages/core/fireux-core
@@ -16053,7 +16060,7 @@ snapshots:
       - encoding
       - supports-color
 
-  firebase-admin@13.10.0:
+  firebase-admin@13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2):
     dependencies:
       '@fastify/busboy': 3.2.0
       '@firebase/database-compat': 2.1.7(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)

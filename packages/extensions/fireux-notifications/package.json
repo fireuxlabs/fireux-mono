@@ -9,16 +9,6 @@
     "./runtime/*": "./src/runtime/*.ts",
     "./package.json": "./package.json"
   },
-  "typesVersions": {
-    "*": {
-      "runtime/*.vue": [
-        "src/runtime/*.vue"
-      ],
-      "runtime/*": [
-        "src/runtime/*.ts"
-      ]
-    }
-  },
   "dependencies": {
     "nodemailer": "^10.5.0"
   },

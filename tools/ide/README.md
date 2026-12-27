@@ -19,6 +19,26 @@ From the repository root run `pnpm dev:fireux` or `pnpm dev:misebox`.
 Firebase emulators are prohibited during the current development phase.
 For focused checks use the consuming App directory.
 
+## Package checks
+
+Run `pnpm typecheck:layers` after installation. This runs the Applications'
+`check:layers` scripts and prepares their native Nuxt projects for VS Code.
+The [editor solution](../../packages/tsconfig.json) references the consuming
+Applications so shared source opens with the same client, server and shared
+types. A layer adds its own nonstandard source directories to Nuxt's generated
+projects. No standalone Nuxt installation is needed for a layer.
+
+Run `pnpm typecheck:standalone` for packages with their own TypeScript
+projects, including the FairTrace configuration. `pnpm typecheck:packages`
+runs both checks. CI runs them independently to preserve failure reporting.
+Historical packages can still report imports from retired Core entrypoints.
+
+Declare public import paths in the owning package's `exports`. The Kitchens
+legacy route export and type-only Menu import preserve the historical tenant
+and template references. Revisit them when those consumers are reconciled.
+
+## Focused Application checks
+
 ```sh
 pnpm --dir projects/fireux/fireux-app exec nuxt prepare
 pnpm --dir projects/fireux/fireux-app exec vue-tsc --noEmit -p .nuxt/tsconfig.app.json
@@ -30,10 +50,10 @@ pnpm --dir projects/fireux/fireux-app build
 For Misebox use `projects/misebox/misebox-app`. The two project checks isolate
 client and server diagnostics. [CI](../../.github/workflows/ci.yml) uses
 one frozen install at the workspace root, including Blank. Run with `CI=1` to
-reproduce hosted lifecycle conditions. Each reference App's preparation gates
-its own checks. Typecheck failures leave independent builds, lint and package
-checks running and still fail the job. Use a clean checkout to confirm results
-when local directories affect Nuxt discovery.
+reproduce hosted lifecycle conditions. Each reference build waits for its own
+preparation. The layer and standalone checks report independently. A typecheck
+failure still fails the job without cancelling other checks. Use a clean
+checkout to confirm results when local directories affect Nuxt discovery.
 
 Run `pnpm exec eslint <paths>`
 and `git diff --check` for affected source. Verify the actual workflow and

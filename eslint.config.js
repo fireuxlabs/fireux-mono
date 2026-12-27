@@ -10,7 +10,7 @@ const baseRestrictedImportPatterns = [
   {
     group: ['fireux-core/src/*', 'fireux-core/src/**'],
     message:
-      'Do not import internal source files from fireux-core; use exported runtime modules instead.',
+      'Use the public exports declared by fireux-core.',
   },
   {
     group: [
@@ -24,7 +24,7 @@ const baseRestrictedImportPatterns = [
       'packages/*/*/**',
     ],
     message:
-      'Do not deep-relative import into other workspace packages; import via the package name instead (e.g. fireux-core/runtime/*).',
+      'Import a public entrypoint from the owning workspace package.',
   },
 ]
 
@@ -217,7 +217,7 @@ export default [
     },
   })),
 
-  // fireux-products: forbid relative Firestore manager imports; use fireux-core runtime path
+  // Keep historical Firestore manager imports out of Products.
   // (placed after global + package rules so it actually applies)
   {
     files: ['packages/extensions/fireux-products/src/runtime/**/*.{ts,vue}'],
@@ -228,27 +228,14 @@ export default [
           ...internalAliasBanPatterns,
         ],
         paths: [
-          {
-            name: '../../operations/useFirestoreManager',
-            message:
-              'Import useFirestoreManager from fireux-core/runtime/composables/fireux/firestore/operations/useFirestoreManager',
-          },
-          {
-            name: '../../../operations/useFirestoreManager',
-            message:
-              'Import useFirestoreManager from fireux-core/runtime/composables/fireux/firestore/operations/useFirestoreManager',
-          },
-          {
-            name: '../../operations/useFirestoreManager.ts',
-            message:
-              'Import useFirestoreManager from fireux-core/runtime/composables/fireux/firestore/operations/useFirestoreManager',
-          },
-          {
-            name: '../../../operations/useFirestoreManager.ts',
-            message:
-              'Import useFirestoreManager from fireux-core/runtime/composables/fireux/firestore/operations/useFirestoreManager',
-          },
-        ],
+          '../../operations/useFirestoreManager',
+          '../../../operations/useFirestoreManager',
+          '../../operations/useFirestoreManager.ts',
+          '../../../operations/useFirestoreManager.ts',
+        ].map((name) => ({
+          name,
+          message: 'This historical Firestore manager has no public Core export. Use a supported package entrypoint.',
+        })),
       }),
     },
   },

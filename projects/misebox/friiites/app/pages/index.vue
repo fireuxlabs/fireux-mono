@@ -10,7 +10,7 @@ import {
   createTemplateOneFixtureProjection,
   findLandingTemplateBrand,
 } from 'fireux-misebox/runtime/content/template-one-fixtures'
-import type { MenuDetailPayload } from 'fireux-kitchens/runtime/menu/models/menu-detail.model'
+import type { MenuDetailPayload } from 'fireux-kitchens/legacy/menu-detail'
 import type { KitchenFlagshipItemResult } from 'fireux-kitchens/runtime/kitchen/server/items/flagship-projection'
 
 const kitchen = findLandingTemplateBrand('friiites')!
