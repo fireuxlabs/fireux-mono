@@ -4,7 +4,6 @@ packages:
   - 'packages/ecosystem/*'
   - 'projects/*/*'
   - 'projects/misebox/baeren-ringgenberg/native'
-  - '!projects/fireux/fireux-blank'
   - 'tools/*'
 
 autoInstallPeers: false

@@ -8,19 +8,19 @@
     "preview": "nuxt preview"
   },
   "dependencies": {
-    "@nuxt/ui": "4.13.1",
+    "@nuxt/ui": "4.13.3",
     "firebase-admin": "12.7.0",
     "h3": "1.15.11",
-    "nuxt": "4.7.0",
+    "nuxt": "4.7.1",
     "tailwindcss": "4.3.5",
-    "vue": "3.5.46",
-    "vue-router": "5.5.1"
+    "vue": "3.5.48",
+    "vue-router": "5.7.6"
   },
   "packageManager": "pnpm@11.9.0",
   "devDependencies": {
     "@types/node": "22.18.1",
-    "fireux-core": "link:../../../packages/core/fireux-core",
-    "typescript": "5.9.2",
+    "fireux-core": "workspace:*",
+    "typescript": "catalog:",
     "vue-tsc": "3.3.0"
   }
 }

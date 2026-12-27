@@ -23,7 +23,7 @@ pnpm --dir projects/fireux/fireux-app build
 
 For Misebox use `projects/misebox/misebox-app`. The two project checks isolate
 client and server diagnostics. [CI](../../.github/workflows/ci.yml) uses
-frozen installs at the root and separately in Blank. Run with `CI=1` to
+one frozen install at the workspace root, including Blank. Run with `CI=1` to
 reproduce hosted lifecycle conditions. Each reference App's preparation gates
 its own checks. Typecheck failures leave independent builds, lint and package
 checks running and still fail the job. Use a clean checkout to confirm results
