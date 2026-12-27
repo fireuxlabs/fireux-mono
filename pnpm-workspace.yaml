@@ -42,9 +42,7 @@ overrides:
   '@tailwindcss/postcss': 4.3.5
   postcss: 8.5.35
   vite-plugin-pwa: 1.3.0
-  '@nuxt/content': 3.6.3
   c12: 3.3.4
   h3: 1.15.11
   vue: 3.5.48
   vue-router: 5.7.6
-  nuxt-vuefire: ^1.1.0
