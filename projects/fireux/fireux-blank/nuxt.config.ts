@@ -1,3 +1,4 @@
+// projects/fireux/fireux-blank/nuxt.config.ts
 export default defineNuxtConfig({
   app: {
     head: { link: [{ rel: 'icon', href: '/img/app/favicon.ico' }] },

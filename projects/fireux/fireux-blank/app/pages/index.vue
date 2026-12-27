@@ -1,4 +1,4 @@
 <!-- projects/fireux/fireux-blank/app/pages/index.vue -->
 <template>
-  <div />
+  <h1>FireUX Blank</h1>
 </template>
