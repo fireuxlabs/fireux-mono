@@ -4,6 +4,15 @@ settings:
   autoInstallPeers: false
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    typescript:
+      specifier: 5.9.2
+      version: 5.9.2
+    vuefire:
+      specifier: 3.3.0
+      version: 3.3.0
+
 overrides:
   nuxt: 4.7.1
   '@nuxt/kit': 4.7.1
@@ -20,7 +29,6 @@ overrides:
   h3: 1.15.11
   vue: 3.5.48
   vue-router: 5.7.6
-  vuefire: 3.3.0
   nuxt-vuefire: ^1.1.0
 
 importers:
@@ -103,7 +111,7 @@ importers:
         specifier: ^1.96.0
         version: 1.96.0
       typescript:
-        specifier: ^5.9.2
+        specifier: 'catalog:'
         version: 5.9.2
       vue:
         specifier: 3.5.48
@@ -118,7 +126,7 @@ importers:
         specifier: 3.3.0
         version: 3.3.0(typescript@5.9.2)
       vuefire:
-        specifier: 3.3.0
+        specifier: 'catalog:'
         version: 3.3.0(consola@3.4.2)(firebase@12.19.0)(vue@3.5.48(typescript@5.9.2))
       y-protocols:
         specifier: 1.0.7
@@ -139,7 +147,7 @@ importers:
         specifier: 1.15.11
         version: 1.15.11
       vuefire:
-        specifier: 3.3.0
+        specifier: 'catalog:'
         version: 3.3.0(consola@3.4.2)(firebase@12.19.0)(vue@3.5.48(typescript@5.9.2))
 
   packages/ecosystem/fireux-bringli:
@@ -315,7 +323,7 @@ importers:
         specifier: ^6.0.1
         version: 6.0.1
       typescript:
-        specifier: ^5.9.2
+        specifier: 'catalog:'
         version: 5.9.2
 
   packages/extensions/fireux-app:
@@ -343,7 +351,7 @@ importers:
         version: 1.15.11
     devDependencies:
       typescript:
-        specifier: ^5.9.2
+        specifier: 'catalog:'
         version: 5.9.2
 
   packages/extensions/fireux-blogs:
@@ -475,7 +483,7 @@ importers:
         version: 1.15.11
     devDependencies:
       typescript:
-        specifier: ^5.9.2
+        specifier: 'catalog:'
         version: 5.9.2
 
   packages/extensions/fireux-finance:
@@ -516,7 +524,7 @@ importers:
   packages/extensions/fireux-ignite:
     devDependencies:
       typescript:
-        specifier: ^5.9.2
+        specifier: 'catalog:'
         version: 5.9.2
 
   packages/extensions/fireux-jobs:

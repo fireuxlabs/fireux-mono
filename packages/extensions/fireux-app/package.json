@@ -50,7 +50,7 @@
     "vue": "^3.5.40"
   },
   "devDependencies": {
-    "typescript": "^5.9.2"
+    "typescript": "catalog:"
   },
   "engines": {
     "node": ">=22.23 <23",

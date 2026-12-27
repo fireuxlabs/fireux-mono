@@ -15,6 +15,10 @@ packageManagerStrictVersion: true
 verifyDepsBeforeRun: false
 nodeVersion: 22.23.1
 
+catalog:
+  typescript: 5.9.2
+  vuefire: 3.3.0
+
 # Narrow install-script allowlist for dependencies required by the current toolchain.
 allowBuilds:
   '@firebase/util': true
@@ -23,6 +27,7 @@ allowBuilds:
   better-sqlite3: true
   esbuild: true
   protobufjs: true
+  tesseract.js@7.0.0: false
   unrs-resolver: true
   vue-demi: true
 
@@ -42,5 +47,4 @@ overrides:
   h3: 1.15.11
   vue: 3.5.48
   vue-router: 5.7.6
-  vuefire: 3.3.0
   nuxt-vuefire: ^1.1.0

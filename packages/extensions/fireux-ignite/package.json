@@ -40,6 +40,6 @@
     "pnpm": "11.9.0"
   },
   "devDependencies": {
-    "typescript": "^5.9.2"
+    "typescript": "catalog:"
   }
 }
