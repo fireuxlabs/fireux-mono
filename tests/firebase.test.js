@@ -82,8 +82,7 @@ test('Firebase browser registration and session isolation', async t => {
     useRuntimeConfig: () => ({ public: browser }),
     clearNuxtData: () => {},
     async $fetch(request, options) {
-      options.headers = new Headers()
-      for (const hook of options.onRequest) await hook({ request, options })
+      assert.equal(request, '/api/test')
       dispatched(options)
       return new Promise(resolve => { complete = resolve })
     },
@@ -111,16 +110,41 @@ test('Firebase browser registration and session isolation', async t => {
   const { provide } = await start()
   assert.equal(globals.initializeApp.mock.callCount(), 1)
   assert.equal(globals.initializeApp.mock.calls[0].arguments[0].appId, '1:123:web:abcd')
+  const send = provide.firebaseFetch
+  for (const path of ['https://other.invalid/api/test', '//other.invalid/api/test', '/api/%2e%2e/account']) {
+    await assert.rejects(send(path), /local API route/)
+  }
+  await assert.rejects(send('/api/test', { baseURL: 'https://other.invalid' }), /local API route/)
+  await assert.rejects(send('/api/test', { method: 'DELETE' }), /local API route/)
+
   for (const method of ['GET', 'POST', 'PATCH']) {
     const ready = new Promise(resolve => { dispatched = resolve })
-    const response = provide.firebaseFetch('/api/test', { method, onRequest: () => {} })
+    const body = method === 'GET' ? undefined : { name: 'example' }
+    const response = send('/api/test', {
+      method, body, headers: { Authorization: 'wrong' }, redirect: 'follow', retry: 2,
+      onRequest: assert.fail, onResponse: assert.fail, onRequestError: assert.fail, onResponseError: assert.fail,
+    })
     const options = await ready
-    assert.equal(options.headers.get('Authorization'), 'Bearer test-token')
+    assert.equal(options.method, method)
+    assert.equal(options.body, body)
+    assert.equal(new Headers(options.headers).get('Authorization'), 'Bearer test-token')
     assert.equal(options.redirect, 'error')
+    assert.equal(options.retry, 0)
+    assert.ok(!Object.keys(options).some(key => key.startsWith('on')))
     user.value = { uid: 'B' }
     user.value = a
     assert.equal(options.signal.aborted, true)
     complete({ stale: true })
     await assert.rejects(response, { name: 'AbortError' })
   }
+
+  const token = Promise.withResolvers()
+  a.getIdToken = () => token.promise
+  dispatched = t.mock.fn()
+  const caller = new AbortController()
+  const pending = send('/api/test', { signal: caller.signal })
+  caller.abort()
+  token.resolve('too-late')
+  await assert.rejects(pending, { name: 'AbortError' })
+  assert.equal(dispatched.mock.callCount(), 0)
 })

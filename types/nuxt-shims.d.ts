@@ -47,12 +47,6 @@ declare module '#build' {
   export default _default
 }
 
-declare module 'nuxt/app' {
-  interface NuxtApp {
-    $firebaseFetch: import('nuxt/app').$Fetch
-  }
-}
-
 declare module 'nuxt/schema' {
   interface PublicRuntimeConfig {
     fireux?: { appId?: string }

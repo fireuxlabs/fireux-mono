@@ -6,9 +6,8 @@ const authenticated = defineUseFetchAddon({
     const uid = () => $firebaseReads?.user.value?.uid
     const { key, enabled = true, getCachedData } = options
     const ready = () => !!uid() && toValue(enabled)
-    options.$fetch = $firebaseFetch
-    options.server = options.serialize = false
-    options.enabled = ready
+    // Nuxt calls the transport directly. Its full $fetch interface also exposes raw and create.
+    Object.assign(options, { $fetch: $firebaseFetch, server: false, serialize: false, enabled: ready })
     if (options.watch !== false && options.immediate !== false) {
       options.watch = [...(options.watch ?? []), uid, ready]
     }

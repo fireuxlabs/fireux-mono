@@ -1,4 +1,5 @@
 // packages/core/fireux-core/app/plugins/firebase.client.ts
+import type { FetchResult, TypedFetchOptions } from 'nuxt/app'
 import { initializeApp, type FirebaseOptions } from 'firebase/app'
 import { getAuth, signInAnonymously } from 'firebase/auth'
 import { useCurrentUser, VueFire, VueFireAuth } from 'vuefire'
@@ -45,48 +46,37 @@ export default defineNuxtPlugin(async ({ vueApp }) => {
     firebaseKeys.clear()
   }, { flush: 'sync' })
 
-  const firebaseFetch = (async (request: string, options: NonNullable<Parameters<typeof $fetch>[1]> = {}) => {
+  async function firebaseFetch<R extends `/api/${string}`, M extends 'GET' | 'POST' | 'PATCH' = 'GET'>(
+    request: R, options: Pick<TypedFetchOptions<R, M>, 'body' | 'signal'> & { method?: M } = {},
+  ) {
+    const { method = 'GET', body, signal: caller } = options
+    if (typeof request !== 'string' || !request.startsWith('/api/') ||
+      !new URL(request, window.location.origin).pathname.startsWith('/api/') ||
+      ('baseURL' in options && options.baseURL && options.baseURL !== '/') ||
+      !['GET', 'POST', 'PATCH'].includes(method)) {
+      throw new Error('Firebase credentials require a local API route')
+    }
     const account = toRaw(user.value)
     if (!account || auth.currentUser !== account) throw createError({ statusCode: 401, statusMessage: 'Sign-in required' })
 
-    const signal = options.signal ? AbortSignal.any([session.signal, options.signal]) : session.signal
+    const signal = caller ? AbortSignal.any([session.signal, caller]) : session.signal
     function check() {
       signal.throwIfAborted()
       if (auth.currentUser !== account) throw new DOMException('Account changed', 'AbortError')
     }
 
-    // Run last so caller hooks cannot replace authentication or redirect credentials.
-    const authorize: UseFetchAddonOptions['onRequest'][number] = async ({ request, options }) => {
-      const { origin } = window.location
-      if (typeof request !== 'string' || !request.startsWith('/api/') ||
-        !new URL(request, origin).pathname.startsWith('/api/') ||
-        new URL(options.baseURL || '/', origin).href !== origin + '/') {
-        throw new Error('Firebase credentials require a local API route')
-      }
-      check()
-      const token = await account.getIdToken()
-      check()
-      options.signal = signal
-      options.retry = 0
-      options.redirect = 'error'
-      options.headers = new Headers(options.headers)
-      options.headers.set('Authorization', `Bearer ${token}`)
-    }
-
     check()
     try {
-      return await $fetch(request, {
-        ...options,
-        signal,
-        onRequest: [options.onRequest ?? [], authorize].flat(),
-        onResponse: [check, options.onResponse ?? []].flat(),
-        onResponseError: [check, options.onResponseError ?? []].flat(),
-        onRequestError: [check, options.onRequestError ?? []].flat(),
+      const token = await account.getIdToken()
+      check()
+      return await $fetch<FetchResult<R, M>>(request, {
+        method, body, signal, retry: 0, redirect: 'error', baseURL: '/',
+        headers: { Authorization: `Bearer ${token}` },
       })
     } finally {
       check()
     }
-  }) as typeof $fetch
+  }
 
   return { provide: { firebaseFetch, firebaseReads: { user, keys: firebaseKeys } } }
 })

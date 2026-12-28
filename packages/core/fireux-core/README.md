@@ -86,7 +86,10 @@ Reactive keys keep their exact names for direct Nuxt cache access. Keep the
 UID and resource scope in those keys. Callers own resource eligibility,
 result checks and commercial reconciliation. Cancellation cannot undo a
 committed write.
-Use `$firebaseFetch` for explicit mutations and `useFetch` for public reads.
+Use `$firebaseFetch` for explicit authenticated requests to local `/api/`
+routes. It accepts GET, POST and PATCH with a body and cancellation signal
+where needed. Core owns the credentials, headers and redirect policy.
+Use `useFetch` for public reads.
 
 [`useFirestoreServer(event)`](server/utils/firebase.ts) returns the
 Admin SDK instance for the private configured target. Protected routes verify
