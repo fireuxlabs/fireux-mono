@@ -1,3 +1,4 @@
+// packages/ecosystem/fireux-fireux/src/config/firebase/ecosystem.config.ts
 export const ecosystemConfig = {
   ecosystemId: 'fireux',
   firebase: {

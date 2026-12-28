@@ -14,7 +14,7 @@
     "@google-cloud/functions-framework": "catalog:",
     "@nuxt/icon": "catalog:",
     "@nuxt/ui": "catalog:",
-    "firebase-admin": "catalog:admin12",
+    "firebase-admin": "catalog:",
     "firebase-functions": "catalog:",
     "fireux-fireux": "workspace:*",
     "fireux-products": "workspace:*",

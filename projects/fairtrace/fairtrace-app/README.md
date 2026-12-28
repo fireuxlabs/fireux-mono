@@ -24,7 +24,7 @@ and [Workspace](../../../packages/extensions/fireux-workspace/README.md) in that
 The last layer, `fireux-fairtrace/nuxt`, inherits [Core](../../../packages/core/fireux-core/README.md).
 The [ecosystem](../../../packages/ecosystem/fireux-fairtrace/README.md)
 owns project `fairtrace-ecosystem`. The App reads its registered Web App ID
-from `NUXT_FIREBASE_APP_ID` in its [Firebase configuration](firebase.config.ts).
+from `NUXT_FIREBASE_APP_ID` in its [Nuxt configuration](nuxt.config.ts).
 Core uses Application Default Credentials for the named `fairtrace` database.
 FairTrace is registered as a global App. Its active `apps/fairtrace-app`
 record must match the configured `fairtrace` ecosystem. The server binding

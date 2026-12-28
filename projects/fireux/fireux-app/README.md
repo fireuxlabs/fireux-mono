@@ -39,8 +39,8 @@ The development-only Library uses the shared native Docs layout.
 ## Local development
 
 Run `pnpm dev:fireux` and open [port 3000](http://127.0.0.1:3000).
-[`firebase.config.ts`](firebase.config.ts) declares the FireUX browser
-registration and private Firestore target. Nitro uses local Application Default
+[`nuxt.config.ts`](nuxt.config.ts) enables guest Auth and supplies the Web
+registration. The FireUX layer supplies the Firestore target. Nitro uses local Application Default
 Credentials. Native Nuxt environment overrides apply to deployment settings.
 
 Profile consent URLs can be set

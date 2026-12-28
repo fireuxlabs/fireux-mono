@@ -129,8 +129,8 @@ respectively in both the listing and the selected Detail.
 
 ## Local Firebase connection
 
-[`firebase.config.ts`](firebase.config.ts) configures the browser registration
-and private Firestore target for `misebox-78f9c / misebox`. Core installs Auth
+[`nuxt.config.ts`](nuxt.config.ts) enables guest Auth and supplies the Web
+registration. The Misebox layer selects `misebox-78f9c / misebox`. Core installs Auth
 and VueFire once. Run `pnpm --filter misebox-app dev` and open
 [port 3001](http://127.0.0.1:3001). Nitro uses Application Default Credentials.
 

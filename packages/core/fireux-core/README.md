@@ -43,20 +43,25 @@ export default defineNuxtConfig({
 })
 ```
 
-The five Workspace Apps import `ecosystemConfig` from their owning package's
-`./ecosystem` export in `firebase.config.ts`. The Ecosystem owns its admission
-ID, project, named database, browser API key and Auth domain. The App passes
-the private `firebase` target to Nuxt. It explicitly selects
-the public `firebaseClient` settings and adds its own Web App registration
-from `NUXT_FIREBASE_APP_ID` when available at configuration time. A missing
-project disables the browser client. See [Misebox](../../../projects/misebox/misebox-app/firebase.config.ts)
-and [FireUX Platform](../../../projects/fireux/fireux-app/firebase.config.ts).
+The Ecosystem layer supplies the Firebase project, named database, browser
+API key and Auth domain in private `runtimeConfig.firebase`. Apps explicitly
+opt into browser Auth with `runtimeConfig.public.firebaseClient`. The
+[server plugin](server/plugins/firebase.ts) copies only the project ID, browser
+API key and Auth domain from the request's resolved Firebase settings.
+The database ID and Admin credentials stay server-side.
 
-The current Auth and Firestore bindings work without Firebase's web
-`appId`. FireUX's `runtimeConfig.public.fireux.appId` identifies the running
-FireUX App. Use native Nuxt environment overrides for values the App
-declares. Admin credentials come from Application Default Credentials and
-stay server-side. Hosted Admin reads require an explicit development setting.
+[Misebox](../../../projects/misebox/misebox-app/nuxt.config.ts) and
+[FireUX Platform](../../../projects/fireux/fireux-app/nuxt.config.ts) enable
+guest startup with `anonymous: true`. They read an optional Firebase Web App
+ID from `NUXT_FIREBASE_APP_ID` when Nuxt loads the config. At runtime set
+`NUXT_PUBLIC_FIREBASE_CLIENT_APP_ID` to override that registration.
+`NUXT_FIREBASE_PROJECT_ID`, `NUXT_FIREBASE_API_KEY` and
+`NUXT_FIREBASE_AUTH_DOMAIN` must target the same project.
+`NUXT_FIREBASE_DATABASE_ID` selects the server database.
+`runtimeConfig.public.fireux.appId` identifies the FireUX Application.
+Omitting `firebaseClient` leaves browser Auth off. A configured client
+requires a project and browser API key. Hosted Admin reads require an
+explicit development setting.
 
 ## Firestore foundation
 
@@ -65,7 +70,12 @@ Auth on one Firebase App. Pass document and query
 references directly to VueFire where Security Rules authorize the operation
 and the full document. For authenticated Nitro reads, [useFirebaseFetch](app/composables/useFirebaseFetch.ts)
 uses the plugin's transport on the client, skips payload serialization and shares
-pending requests by default. Callers own reactive keys, eligibility and result checks.
+pending requests by default. Core cancels requests and clears authenticated
+reads on account changes. Automatic and string keys include account identity.
+Reactive keys keep their exact names for direct Nuxt cache access. Keep the
+UID and resource scope in those keys. Callers own resource eligibility,
+result checks and commercial reconciliation. Cancellation cannot undo a
+committed write.
 Use `$firebaseFetch` for explicit mutations and `useFetch` for public reads.
 
 [`useFirestoreServer(event)`](server/utils/firebase.ts) returns the
@@ -73,7 +83,7 @@ Admin SDK instance for the private configured target. Protected routes verify
 the caller with [`requireFirebaseUser(event)`](server/utils/firebase.ts)
 and enforce domain permissions separately. The SDKs own CRUD and
 transactions. The owning Entity defines paths, validation and access policy.
-The consuming App declares the project and database. Core requires those
+The Ecosystem supplies the project and database. Core requires those
 settings, and Firebase handles target validation. The Admin SDK uses
 Application Default Credentials.
 
@@ -128,12 +138,13 @@ name declared in `app/app.config.ts`.
 ### Auth and AppUser
 
 On each configured browser startup, the [Firebase client](app/plugins/firebase.client.ts)
-waits for Firebase Auth to restore its session. If no user exists, it signs in
-anonymously once, including on public pages and in Apps without Workspace.
+waits for Firebase Auth to restore its session. When the App opts into guest
+startup and no user exists, it signs in anonymously once, including on public pages.
 Signing out leaves the session signed out until another sign-in or a fresh startup.
 Identity alone creates no AppUser or Workspace Entity.
 
-[Core Auth](app/composables/useAuth.ts) exposes only VueFire’s reactive `user`.
+[Core Auth](app/composables/useAuth.ts) exposes VueFire’s reactive `user` and the
+Firebase Auth instance when available.
 `undefined` means restoring or unavailable, `null` means signed out, and a
 Firebase User supplies the UID and anonymous status.
 

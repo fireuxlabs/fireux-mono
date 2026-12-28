@@ -1,3 +1,4 @@
+// packages/core/fireux-core/app/composables/useAuth.ts
 import { useCurrentUser, useFirebaseAuth } from 'vuefire'
 
 export function useAuth() {
@@ -7,5 +8,5 @@ export function useAuth() {
 
   const user = auth ? useCurrentUser() : ref(undefined)
 
-  return { user }
+  return { auth, user }
 }

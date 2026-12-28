@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { registerHooks } from 'node:module'
 import { test } from 'node:test'
+import { loadNuxtConfig } from '@nuxt/kit'
 import { createApp, createError, createRouter, toPlainHandler } from 'h3'
 
 test('FairTrace Client creation, private Detail and edits', async t => {
@@ -36,10 +37,10 @@ test('FairTrace Client creation, private Detail and edits', async t => {
     t.after(() => { delete globalThis[key] })
   }
 
-  const { default: nuxt } = await import('../projects/fairtrace/fairtrace-app/nuxt.config.ts')
+  const nuxt = await loadNuxtConfig({ cwd: import.meta.dirname + '/../projects/fairtrace/fairtrace-app', dotenv: false })
   const { default: app } = await import('../projects/fairtrace/fairtrace-app/app/app.config.ts')
   const config = nuxt.runtimeConfig
-  assert.ok(nuxt.extends.includes('fireux-clients'))
+  assert.ok(nuxt._layers.some(layer => layer.cwd.endsWith('/fireux-clients')))
   assert.equal(app.app.workspace, 'client')
   assert.equal(config.public.fireux.appId, 'fairtrace-app')
   assert.equal(config.fireux.ecosystemId, 'fairtrace')

@@ -5,6 +5,8 @@ and supplies the private Ecosystem ID. [Blank](../../../projects/fireux/fireux-b
 uses it without extensions.
 
 The [FireUX App](../../../projects/fireux/fireux-app/nuxt.config.ts) selects
-Projects and Workspace. Its [Firebase configuration](../../../projects/fireux/fireux-app/firebase.config.ts)
-uses `fireux-fireux/ecosystem`. The [historical module](src/module.ts) and
+Projects and Workspace. The App opts into guest Auth.
+The layer supplies the [Firebase binding](src/config/firebase/ecosystem.config.ts).
+
+The [historical module](src/module.ts) and
 [older layer](src/runtime/nuxt.config.ts) remain separate entrypoints.

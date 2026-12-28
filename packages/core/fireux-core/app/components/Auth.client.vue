@@ -47,11 +47,9 @@
 <script setup lang="ts">
 import { GoogleAuthProvider, linkWithPopup, reload, signInWithPopup, signOut } from 'firebase/auth'
 import { triggerRef } from 'vue'
-import { useFirebaseAuth } from 'vuefire'
 
 const provider = new GoogleAuthProvider()
-const auth = useRuntimeConfig().public.firebaseClient ? useFirebaseAuth() : null
-const { user } = useAuth()
+const { auth, user } = useAuth()
 const busy = ref(false)
 const error = ref('')
 

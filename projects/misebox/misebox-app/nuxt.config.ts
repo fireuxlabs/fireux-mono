@@ -1,6 +1,4 @@
 // projects/misebox/misebox-app/nuxt.config.ts
-import { firebase, firebaseClient } from './firebase.config'
-
 const appId = 'misebox-app'
 
 export default defineNuxtConfig({
@@ -21,14 +19,13 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
 
   runtimeConfig: {
-    firebase,
     fireux: {
       workspace: { appId, type: 'kitchen', canCreate: true },
       publicMenuAppId: appId,
     },
     public: {
       fireux: { appId },
-      firebaseClient,
+      firebaseClient: { appId: process.env.NUXT_FIREBASE_APP_ID ?? '', anonymous: true },
     },
   },
 })

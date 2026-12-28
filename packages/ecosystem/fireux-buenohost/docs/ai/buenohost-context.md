@@ -17,10 +17,10 @@ global ecosystem app. Tenant apps such as
 select their own bounded property targets.
 
 The global App uses native Nuxt UI and extends `fireux-properties` followed by
-`fireux-workspace`. Workspace supplies `fireux-core` for the entrance and
-Account. Its App ID is `buenohost-app`. The App's `firebase.config.ts` reads
-the [ecosystem binding](../../src/config/firebase/ecosystem.config.ts) through
-`fireux-buenohost/ecosystem` and adds the App's Web registration. The Workspace
+`fireux-workspace`. [The BuenoHost layer](../../nuxt.config.ts) supplies Core and
+the [Firebase binding](../../src/config/firebase/ecosystem.config.ts).
+The App identifies itself as `buenohost-app`, enables guest Auth and adds
+its Web registration. The Workspace
 entrance at `/` and `/workspace` supports initial Property creation and editing the selected Property.
 For a read-only participation check use authenticated `GET /api/workspace`.
 Check the active `apps/buenohost-app` admission and

@@ -4,6 +4,7 @@ export default defineNuxtConfig({
   srcDir: 'app',
   extends: ['fireux-core'],
   runtimeConfig: {
+    firebase: ecosystemConfig.firebase,
     fireux: { ecosystemId: ecosystemConfig.ecosystemId },
   },
 })
