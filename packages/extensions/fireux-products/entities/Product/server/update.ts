@@ -1,7 +1,15 @@
 // packages/extensions/fireux-products/entities/Product/server/update.ts
-import { createError } from 'h3'
+import { createError, readBody, type H3Event } from 'h3'
+import { readFixtureProduct } from './read'
+import { readProductInput } from './input'
 
-// Publication and App ownership do not grant editing authority.
-export function updateProduct(): never {
-  throw createError({ statusCode: 403, statusMessage: 'Product update is not authorised.' })
+export async function updateProduct(event: H3Event) {
+  if (!isEntityEmulator(event)) throw createError({ statusCode: 403 })
+  const { uid } = await requireFirebaseUser(event)
+  const changes = readProductInput(await readBody(event))
+  return useFirestoreServer(event).runTransaction(async transaction => {
+    const { ref, product } = await readFixtureProduct(event, uid, transaction)
+    transaction.update(ref, changes)
+    return { ...product, ...changes }
+  })
 }

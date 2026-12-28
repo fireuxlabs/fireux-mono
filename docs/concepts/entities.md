@@ -97,13 +97,29 @@ Each Entity must define who may delete it and
 what happens to dependent data before deletion can be enabled. Never infer a
 cascade from a collection path or a Workspace reference.
 
-Current exceptions apply to the eight active Entities. All reject deletion
-until those decisions are made. The public Product projection is read-only.
+Outside the isolated emulator test, all eight reject deletion until those
+decisions are made. The public Product projection is read-only.
 Product creation and updates require a separate trusted authoring policy.
 Kitchen, Client, Portfolio and Property accept only first creation without
 fields. A repeat can return 204 without creating anything. Project additionally
 accepts named creation by a participating user. Item and Menu require Kitchen
 scope for their private operations.
+
+The [local CRUD test](../../tests/entities.test.js) exercises two creations,
+collection and detail reads, an update and a clean deletion for each Entity.
+The [emulator check](../../packages/core/fireux-core/server/utils/entity-emulator.ts)
+requires a dedicated demo project, named database and both loopback endpoints.
+Private fixtures use the active App and verified UID. They create no Workspace
+references. Product writes apply only to synthetic catalogue records.
+
+With fresh Auth and Firestore emulators for `demo-fireux-entities` running,
+use the following command from the repository root.
+
+```sh
+NODE_ENV=test GCLOUD_PROJECT=demo-fireux-entities \
+  FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:28191 FIRESTORE_EMULATOR_HOST=127.0.0.1:28192 \
+  node --test tests/entities.test.js
+```
 
 The active scope covers Project, Product, Kitchen, Item, Menu, Client,
 Portfolio and Property. The other 22 reviewed candidates remain deferred

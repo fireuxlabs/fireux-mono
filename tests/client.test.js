@@ -20,7 +20,9 @@ test('FairTrace Client creation, private Detail and edits', async t => {
   })
   t.after(() => hooks.deregister())
 
+  const { isEntityEmulator } = await import('../packages/core/fireux-core/server/utils/entity-emulator.ts')
   const globals = {
+    isEntityEmulator,
     defineNuxtConfig: config => config,
     defineAppConfig: config => config,
     useRuntimeConfig: event => event.context.config,

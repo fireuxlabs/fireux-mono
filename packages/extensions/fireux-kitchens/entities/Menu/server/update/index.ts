@@ -2,10 +2,9 @@
 import type { WorkspaceEntityScope } from 'fireux-workspace/server/read'
 import { readWorkspaceChanges } from 'fireux-workspace/entity'
 import { createError } from 'h3'
-import { readKitchenDetail } from '../../../Kitchen/server/read'
 import type { MenuChanges } from '../../shared/menu.command'
 import { readMenuTheme } from '../../shared/theme'
-import { projectMenu } from '../read'
+import { projectMenu, readScopedMenu } from '../read'
 import { menuItemChanges } from './items'
 import { publicationChanges } from './publication'
 import { sectionChanges } from './sections'
@@ -17,13 +16,8 @@ export async function updateMenu(scope: WorkspaceEntityScope, id: string, input:
   const change = input as Record<string, unknown>
 
   return scope.collection.firestore.runTransaction(async (transaction) => {
-    const { reference: kitchen, kitchen: venue } = await readKitchenDetail(scope, transaction)
-    const reference = kitchen.collection('menus').doc(id)
-    const snapshot = await transaction.get(reference)
-    const fields = snapshot.data()
-
-    const menu = projectMenu(id, fields)
-    if (!menu) throw createError({ statusCode: 404, statusMessage: 'Menu not found.' })
+    const { snapshot, menu, kitchen, venue } = await readScopedMenu(scope, id, transaction)
+    const reference = snapshot.ref
     if (change.action === 'edit') {
       const changes = readMenuChanges(change)
       transaction.set(reference, changes, { merge: true })
@@ -44,7 +38,7 @@ export async function updateMenu(scope: WorkspaceEntityScope, id: string, input:
       if (!changes) return menu
     }
 
-    const updated = projectMenu(id, { ...fields, ...changes })
+    const updated = projectMenu(id, { ...snapshot.data(), ...changes })
     if (!updated) throw createError({ statusCode: 409, statusMessage: 'Check the offerings and sections.' })
     if (updated.published && !updated.items.length) {
       throw createError({ statusCode: 409, statusMessage: 'Withdraw the Menu before removing its last offering.' })

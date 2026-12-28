@@ -1,7 +1,13 @@
 // packages/extensions/fireux-projects/entities/Project/server/delete.ts
-import { createError } from 'h3'
+import { createError, sendNoContent, type H3Event } from 'h3'
+import { readProjectDetail, requireProjectWorkspace } from './read'
 
-// An editing reference cannot authorise removal of other participants’ references.
-export function deleteProject(): never {
-  throw createError({ statusCode: 403, statusMessage: 'Project delete is not authorised.' })
+export async function deleteProject(event: H3Event) {
+  if (!isEntityEmulator(event)) throw createError({ statusCode: 403 })
+  const scope = await requireProjectWorkspace(event)
+  await scope.collection.firestore.runTransaction(async transaction => {
+    const { reference } = await readProjectDetail(scope, transaction)
+    transaction.delete(reference)
+  })
+  return sendNoContent(event)
 }

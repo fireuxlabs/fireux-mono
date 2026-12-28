@@ -1,7 +1,13 @@
 // packages/extensions/fireux-products/entities/Product/server/delete.ts
-import { createError } from 'h3'
+import { createError, sendNoContent, type H3Event } from 'h3'
+import { readFixtureProduct } from './read'
 
-// Retiring a Product needs decisions on prices and historical orders.
-export function deleteProduct(): never {
-  throw createError({ statusCode: 403, statusMessage: 'Product delete is not authorised.' })
+export async function deleteProduct(event: H3Event) {
+  if (!isEntityEmulator(event)) throw createError({ statusCode: 403 })
+  const { uid } = await requireFirebaseUser(event)
+  await useFirestoreServer(event).runTransaction(async transaction => {
+    const { ref } = await readFixtureProduct(event, uid, transaction)
+    transaction.delete(ref)
+  })
+  return sendNoContent(event)
 }

@@ -27,4 +27,6 @@ Run `node --test tests/client.test.js` from the repository root. The
 fictional identities and in-memory documents. It requires no Firebase connection.
 
 `useClient().read()` lists only referenced clients. `create()` accepts no fields
-and can establish the first reference. Deletion is denied.
+and can establish the first reference. The [isolated Entity test](../../../tests/entities.test.js)
+uses named creation and clean deletion without provisioning a Workspace.
+Deletion remains disabled outside that test.

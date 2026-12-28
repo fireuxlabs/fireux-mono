@@ -28,10 +28,8 @@ export function useProperty() {
     return args.length ? detail(args[0]) : collection()
   }
 
-  // First creation accepts no fields. A repeated request may find an existing reference.
-  async function create(input?: void, signal?: AbortSignal) {
-    if (input !== undefined) throw new Error('Property creation does not accept fields.')
-    const saved = await $firebaseFetch('/api/property', { method: 'POST', signal })
+  async function create(input?: { name: string; description?: string }, signal?: AbortSignal) {
+    const saved = await $firebaseFetch('/api/property', { method: 'POST', body: input, signal })
     void refreshNuxtData(collectionKey())
     return saved
   }
@@ -56,7 +54,11 @@ export function useProperty() {
 
   async function remove(id: string, signal?: AbortSignal): Promise<void> {
     if (!id || id === '.' || id === '..') throw new Error('Invalid Property ID.')
+    const list = collectionKey()
+    const detail = key(id)
     await $firebaseFetch(path(id), { method: 'DELETE', signal })
+    clearNuxtData(detail)
+    await refreshNuxtData(list)
   }
 
   return { read, create, update, delete: remove }

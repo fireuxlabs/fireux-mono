@@ -130,7 +130,7 @@ binds selection and first creation. `useKitchen().read(id)` supplies reactive De
 and `update(id, changes)` returns the saved Kitchen. [Item](entities/Item/composables/useItem.ts)
 and [Menu](entities/Menu/composables/useMenu.ts) accept Kitchen scope independently
 of Workspace. Use `read()` for Collection and `read(id)` for Detail.
-All three reject deletion. On explicit
+All three reject deletion outside the isolated Entity test. On explicit
 submission, `ensureKitchen` can establish the first eligible Kitchen and
 refresh membership. Item and Menu operations
 remain scoped to the selected Kitchen. The [identity reader](entities/Kitchen/server/identity.ts)

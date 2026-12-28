@@ -95,7 +95,13 @@ export function useMenu(source: Selection) {
 
   async function remove(id: string, signal?: AbortSignal): Promise<void> {
     if (!valid(kitchenId.value) || !valid(id)) throw new Error('Invalid Menu scope.')
-    await $firebaseFetch(menuPath(id), { method: 'DELETE', signal })
+    const list = key.value
+    const detail = menuKey(id)
+    const owner = scope.signal
+    await $firebaseFetch(menuPath(id), { method: 'DELETE', signal: signal ? AbortSignal.any([owner, signal]) : owner })
+    owner.throwIfAborted()
+    clearNuxtData(detail)
+    await refreshNuxtData(list)
   }
 
   return {

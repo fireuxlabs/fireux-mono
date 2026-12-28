@@ -55,7 +55,11 @@ export function useProject() {
 
   async function remove(id: string, signal?: AbortSignal): Promise<void> {
     if (!id || id === '.' || id === '..') throw new Error('Invalid Project ID.')
+    const list = collectionKey()
+    const detail = key(id)
     await $firebaseFetch(path(id), { method: 'DELETE', signal })
+    clearNuxtData(detail)
+    await refreshNuxtData(list)
   }
 
   return { read, create, update, delete: remove }

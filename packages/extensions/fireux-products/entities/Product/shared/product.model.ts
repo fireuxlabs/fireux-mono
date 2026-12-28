@@ -11,3 +11,5 @@ export type ProductDocument = {
   kind: 'concept' | 'product'
   source_app_id: string
 }
+
+export type ProductInput = Pick<ProductDocument, 'name' | 'kind' | 'description'>

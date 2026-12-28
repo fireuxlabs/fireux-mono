@@ -19,13 +19,26 @@ function toPropertyResponse(snapshot: DocumentSnapshot) {
 
 export async function readPropertyCollection(event: H3Event) {
   const scope = await requirePropertyWorkspace(event)
-  const docs = await readWorkspaceEntityCollection(scope)
+  const root = isEntityEmulator(event) ? await entityEmulatorRoot(event, scope.uid) : undefined
+  const docs = root
+    ? (await root.collection('properties').get()).docs
+    : await readWorkspaceEntityCollection(scope)
   return docs.flatMap(doc => toPropertyResponse(doc) ?? [])
 }
 
 export async function readPropertyDetail(scope: WorkspaceEntityScope, transaction?: Transaction) {
   const id = getRouterParam(scope.event, 'id', { decode: true })
-  const snapshot = await readWorkspaceEntityDetail(scope, id, transaction)
+  if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 400 })
+  if (isEntityEmulator(scope.event)) {
+    const root = await entityEmulatorRoot(scope.event, scope.uid, transaction)
+    const reference = root.collection('properties').doc(id)
+    const snapshot = transaction ? await transaction.get(reference) : await reference.get()
+    return toPropertyDetail(snapshot)
+  }
+  return toPropertyDetail(await readWorkspaceEntityDetail(scope, id, transaction))
+}
+
+function toPropertyDetail(snapshot: DocumentSnapshot) {
   const property = toPropertyResponse(snapshot)
   if (!property) throw createError({ statusCode: 404, statusMessage: 'Property not found' })
   return { reference: snapshot.ref, property }

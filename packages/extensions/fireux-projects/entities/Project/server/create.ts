@@ -24,7 +24,14 @@ export async function createProject(event: H3Event) {
   const scope = await requireProjectWorkspace(event)
   const raw = await readRawBody(event)
   const document: Project = raw ? projectFields(raw) : { name: 'My Project', description: '' }
-  const id = await createWorkspaceEntity(scope, document, raw ? 'explicit' : 'initial')
+  const id = isEntityEmulator(event)
+    ? await scope.collection.firestore.runTransaction(async transaction => {
+      const root = await entityEmulatorRoot(event, scope.uid, transaction)
+      const ref = root.collection('projects').doc()
+      transaction.create(ref, document)
+      return ref.id
+    })
+    : await createWorkspaceEntity(scope, document, raw ? 'explicit' : 'initial')
   if (!id) return sendNoContent(event, 204)
 
   setResponseStatus(event, 201)

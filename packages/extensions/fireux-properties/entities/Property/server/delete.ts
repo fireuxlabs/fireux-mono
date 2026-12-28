@@ -1,7 +1,13 @@
 // packages/extensions/fireux-properties/entities/Property/server/delete.ts
-import { createError } from 'h3'
+import { createError, sendNoContent, type H3Event } from 'h3'
+import { readPropertyDetail, requirePropertyWorkspace } from './read'
 
-// Removing a Property requires a policy for its references and reservations.
-export function deleteProperty(): never {
-  throw createError({ statusCode: 403, statusMessage: 'Property delete is not authorised.' })
+export async function deleteProperty(event: H3Event) {
+  if (!isEntityEmulator(event)) throw createError({ statusCode: 403 })
+  const scope = await requirePropertyWorkspace(event)
+  await scope.collection.firestore.runTransaction(async transaction => {
+    const { reference } = await readPropertyDetail(scope, transaction)
+    transaction.delete(reference)
+  })
+  return sendNoContent(event)
 }

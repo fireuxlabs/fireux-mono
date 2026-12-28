@@ -1,5 +1,7 @@
 // packages/extensions/fireux-products/entities/Product/server/read.ts
-import type { DocumentSnapshot, Firestore } from 'firebase-admin/firestore'
+import { requireActiveApp } from 'fireux-core/server/app'
+import { createError, getRouterParam, type H3Event } from 'h3'
+import type { DocumentSnapshot, Firestore, Transaction } from 'firebase-admin/firestore'
 import { isCurrency } from 'fireux-core/currency'
 import type { ProductDocument } from '../shared/product.model'
 
@@ -53,4 +55,14 @@ export async function readProductCollection(db: Firestore, appId: string) {
 
 export async function readProductDetail(db: Firestore, appId: string, id: string) {
   return toPublicProduct(await db.collection('products').doc(id).get(), appId)
+}
+
+export async function readFixtureProduct(event: H3Event, uid: string, transaction: Transaction) {
+  const app = await requireActiveApp(event, transaction)
+  const id = getRouterParam(event, 'id', { decode: true })
+  if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 400 })
+  const doc = await transaction.get(app.firestore.collection('products').doc(id))
+  const product = toPublicProduct(doc, app.id)
+  if (!product || doc.get('fixture_uid') !== uid) throw createError({ statusCode: 404 })
+  return { ref: doc.ref, product }
 }

@@ -29,4 +29,6 @@ firebase emulators:exec --config firebase.test.json --only auth,firestore --proj
 ```
 
 `usePortfolio().read()` lists only referenced portfolios. `create()` accepts no fields
-and can establish the first reference. Deletion is denied.
+and can establish the first reference. The [isolated Entity test](../../../tests/entities.test.js)
+uses named creation and clean deletion without provisioning a Workspace.
+Deletion remains disabled outside that test.

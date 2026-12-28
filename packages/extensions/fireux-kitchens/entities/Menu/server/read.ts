@@ -1,5 +1,7 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/read.ts
-import type { DocumentData, DocumentReference } from 'firebase-admin/firestore'
+import type { DocumentData, DocumentReference, Transaction } from 'firebase-admin/firestore'
+import type { WorkspaceEntityScope } from 'fireux-workspace/server/read'
+import { readKitchenDetail } from '../../Kitchen/server/read'
 import { readMenuItemFields } from './input'
 import { readMenuTheme } from '../shared/theme'
 import { createError } from 'h3'
@@ -16,8 +18,12 @@ export function menuHeader(id: string, fields: DocumentData | undefined) {
   return { id, name, description, published, ...(theme && { theme }) }
 }
 
+export function kitchenMenus(kitchen: DocumentReference) {
+  return kitchen.collection('menus')
+}
+
 export async function readMenuCollection(kitchen: DocumentReference): Promise<MenuCard[]> {
-  const { docs } = await kitchen.collection('menus')
+  const { docs } = await kitchenMenus(kitchen)
     .select('name', 'description', 'published', 'public_menu_enabled', 'theme', 'items', 'sections').get()
   return docs.flatMap((doc) => {
     const fields = doc.data()
@@ -61,7 +67,7 @@ export function projectMenu(id: string, fields: DocumentData | undefined): (Menu
 }
 
 export async function readItemMenus(kitchen: DocumentReference, itemId: string) {
-  const { docs } = await kitchen.collection('menus').select('name', 'items').get()
+  const { docs } = await kitchenMenus(kitchen).select('name', 'items').get()
   return docs.flatMap((doc) => {
     const { name, items } = doc.data()
     if (typeof name !== 'string' || !name.trim() || !Array.isArray(items)) return []
@@ -76,8 +82,16 @@ export async function readItemMenus(kitchen: DocumentReference, itemId: string) 
   })
 }
 
+export async function readScopedMenu(scope: WorkspaceEntityScope, id: string, transaction: Transaction) {
+  const { reference: kitchen, kitchen: venue } = await readKitchenDetail(scope, transaction)
+  const snapshot = await transaction.get(kitchenMenus(kitchen).doc(id))
+  const menu = projectMenu(id, snapshot.data())
+  if (!menu) throw createError({ statusCode: 404, statusMessage: 'Menu not found.' })
+  return { snapshot, menu, kitchen, venue }
+}
+
 export async function readMenuDetail(kitchen: DocumentReference, id: string) {
-  const snapshot = await kitchen.collection('menus').doc(id).get()
+  const snapshot = await kitchenMenus(kitchen).doc(id).get()
   const menu = projectMenu(id, snapshot.data())
   if (!menu) throw createError({ statusCode: 404, statusMessage: 'Menu not found.' })
   return menu

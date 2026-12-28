@@ -1,0 +1,151 @@
+// tests/entities.test.js
+import assert from 'node:assert/strict'
+import { randomUUID } from 'node:crypto'
+import { existsSync } from 'node:fs'
+import { registerHooks } from 'node:module'
+import { test } from 'node:test'
+import { createApp, createRouter, toPlainHandler } from 'h3'
+import { deleteApp } from 'firebase-admin/app'
+
+// Load the native API handlers with Nuxt's local TS resolution and real Core utilities.
+test('Local Entity CRUD', { timeout: 60000 }, async t => {
+  const projectId = 'demo-fireux-entities'
+  const firebase = { projectId, databaseId: 'entity-mvp' }
+  const hooks = registerHooks({
+    resolve(name, ctx, next) {
+      if (ctx.parentURL?.endsWith('.ts') && name.startsWith('.') && !name.endsWith('.ts')) {
+        return next(name + (existsSync(new URL(name + '.ts', ctx.parentURL)) ? '.ts' : '/index.ts'), ctx)
+      }
+      return next(name, ctx)
+    },
+  })
+  t.after(() => hooks.deregister())
+  const { isFirestoreDocumentId } = await import('../packages/core/fireux-core/server/utils/firestore-document-id.ts')
+  const { getFirebaseAdminApp, requireFirebaseUser, useFirestoreServer } = await import('../packages/core/fireux-core/server/utils/firebase.ts')
+  const { entityEmulatorRoot, isEntityEmulator } = await import('../packages/core/fireux-core/server/utils/entity-emulator.ts')
+  const globals = {
+    entityEmulatorRoot, isEntityEmulator, isFirestoreDocumentId, requireFirebaseUser, useFirestoreServer,
+    useRuntimeConfig: event => event.context.config,
+  }
+  for (const [name, value] of Object.entries(globals)) {
+    assert.equal(Object.hasOwn(globalThis, name), false)
+    globalThis[name] = value
+    t.after(() => { delete globalThis[name] })
+  }
+
+  const setup = { context: { config: { firebase } } }
+  assert.equal(isEntityEmulator(setup), true, 'Requires isolated Entity emulators and NODE_ENV=test')
+  assert.equal(isEntityEmulator({ context: { config: { firebase: { ...firebase, projectId: 'other' } } } }), false)
+  for (const key of ['NODE_ENV', 'GCLOUD_PROJECT', 'FIRESTORE_EMULATOR_HOST', 'FIREBASE_AUTH_EMULATOR_HOST']) {
+    const original = process.env[key]
+    try {
+      delete process.env[key]
+      assert.equal(isEntityEmulator(setup), false)
+    } finally {
+      process.env[key] = original
+    }
+  }
+  const db = useFirestoreServer(setup)
+  const admin = getFirebaseAdminApp(setup)
+  t.after(async () => {
+    await db.terminate()
+    await deleteApp(admin)
+  })
+  async function guest() {
+    const response = await fetch('http://127.0.0.1:28191/identitytoolkit.googleapis.com/v1/accounts:signUp?key=demo', {
+      method: 'POST', redirect: 'error', headers: { 'Content-Type': 'application/json' }, body: '{"returnSecureToken":true}',
+    })
+    assert.equal(response.status, 200)
+    return response.json()
+  }
+  const { idToken: token, localId: uid } = await guest()
+  const { idToken: other } = await guest()
+  const run = randomUUID()
+  let kitchenId
+  for (const type of ['project', 'product', 'kitchen', 'item', 'menu', 'client', 'portfolio', 'property']) {
+    await t.test(type, async () => {
+      const nested = type === 'item' || type === 'menu'
+      const binding = nested ? 'kitchen' : type
+      const name = type === 'property' ? 'properties' : type + 's'
+      const appId = binding + '-' + run
+      const config = {
+        firebase, public: { fireux: { appId } },
+        fireux: { ecosystemId: 'demo', workspace: { appId, type: binding, canCreate: false } },
+      }
+      if (!nested) await db.doc('apps/' + appId).create({ role: 'global', status: 'active', ecosystem_id: 'demo' })
+      const path = nested ? 'kitchen/[id]/' + name : type
+      const base = '/api/' + path.replace('[id]', kitchenId)
+      const app = db.doc('apps/' + appId)
+      const root = app.collection('fixtures').doc(uid)
+      const kitchen = nested && root.collection('kitchens').doc(kitchenId)
+      const collection = type === 'product' ? db.collection('products') : kitchen ? kitchen.collection(name) : root.collection(name)
+      async function stored(id) {
+        if (type !== 'menu') return collection.doc(id).get()
+        const { kitchenMenus } = await import('../packages/extensions/fireux-kitchens/entities/Menu/server/read.ts')
+        const snapshot = await kitchenMenus(kitchen).get()
+        return snapshot.docs.find(doc => doc.id === id)
+      }
+      const pkg = nested ? 'kitchens' : name
+      const router = createRouter()
+      for (const [op, method] of [['index', 'get'], ['index', 'post'], ['id', 'get'], ['id', 'patch'], ['id', 'delete']]) {
+        const route = op === 'index' ? '' : '/[' + (nested ? type + 'Id' : 'id') + ']'
+        const mod = await import('../packages/extensions/fireux-' + pkg + '/server/api/' + path + (route || '/index') + '.' + method + '.ts')
+        router[method]('/api/' + (path + route).replaceAll(/\[(\w+)\]/g, ':$1'), mod.default)
+      }
+      const handle = toPlainHandler(createApp().use(router))
+      async function request(url, method, body, auth = token, settings = config) {
+        return handle({
+          path: url, method, context: { config: settings },
+          headers: { 'content-type': 'application/json', ...(auth && { authorization: 'Bearer ' + auth }) }, body,
+        })
+      }
+      async function api(path, method, status, body, auth) {
+        const res = await request(base + path, method, JSON.stringify(body), auth)
+        assert.equal(res.status, status, method + ' ' + type + ' expected ' + status + ' got ' + res.status)
+        if (status === 200 || status === 201) return JSON.parse(res.body)
+      }
+      const input = { name: 'One', description: 'Example' }
+      if (type === 'product') input.kind = 'product'
+      if (type === 'item') input.category = 'food'
+      const changes = type === 'menu' ? { action: 'edit', name: 'Updated' } : { name: 'Updated' }
+      const unsafe = { ...config, firebase: { ...firebase, databaseId: 'other' } }
+      assert.equal((await request(base + '/forbidden', 'DELETE', undefined, token, unsafe)).status, 403)
+      await api('', 'POST', 401, input, '')
+      if (type === 'product') {
+        await api('', 'POST', 400, { ...input, source_app_id: 'another-app' })
+        assert.equal((await request(base, 'POST', JSON.stringify(input), token, unsafe)).status, 403)
+      }
+      const first = await api('', 'POST', 201, input)
+      const second = await api('', 'POST', 201, { ...input, name: 'Two' })
+      assert.ok(first.id && second.id && first.id !== second.id)
+      if (type === 'kitchen') kitchenId = first.id
+      if (type === 'product') {
+        await api('/' + first.id, 'PATCH', 404, changes, other)
+        await api('/' + first.id, 'PATCH', 400, { status: 'draft' })
+        assert.equal((await request(base + '/' + first.id, 'PATCH', JSON.stringify(changes), token, unsafe)).status, 403)
+        assert.equal(Object.hasOwn(await api('/' + first.id, 'GET', 200), 'fixture_uid'), false)
+      } else {
+        await api('/' + first.id, 'GET', 404, undefined, other)
+      }
+      const list = async () => (await api('', 'GET', 200)).map(row => row.id).sort()
+      assert.deepEqual(await list(), [first.id, second.id].sort())
+      for (const doc of [first, second]) {
+        assert.equal((await api('/' + doc.id, 'GET', 200)).name, doc.name)
+        assert.equal((await stored(doc.id)).get('name'), doc.name)
+      }
+      const saved = await api('/' + first.id, 'PATCH', 200, changes)
+      assert.equal(saved.id, first.id)
+      assert.equal(saved.name, 'Updated')
+      assert.equal((await api('/' + first.id, 'GET', 200)).name, saved.name)
+      assert.equal((await stored(first.id)).get('name'), saved.name)
+      await api('/' + second.id, 'DELETE', 404, undefined, other)
+      assert.ok((await stored(second.id)).exists)
+      await api('/' + second.id, 'DELETE', 204)
+      await api('/' + second.id, 'GET', 404)
+      assert.ok(!(await stored(second.id))?.exists)
+      assert.deepEqual(await list(), [first.id])
+      assert.equal((await app.collection('users').get()).empty, true)
+      assert.equal((await stored(first.id)).get('name'), saved.name)
+    })
+  }
+})
