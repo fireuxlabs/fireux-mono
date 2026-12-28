@@ -1,6 +1,6 @@
 <!-- packages/core/fireux-core/app/components/Auth/Actions.client.vue -->
 <template>
-  <div class="space-y-3">
+  <div class="auth-actions">
     <UAlert v-if="error" role="alert" color="error" variant="subtle" :title="error" />
     <UAlert v-else-if="step === 'linked'" role="status" color="success" variant="subtle" title="Your guest account is now linked to Google." />
 
@@ -9,13 +9,15 @@
       color="warning"
       variant="subtle"
       role="alert"
-      class="text-start"
+      class="account-conflict"
       title="That sign-in belongs to another account"
       description="Your guest work is still here. Switching accounts won’t move it, and you may lose access to it permanently."
     >
       <template #actions>
         <UButton label="Stay as guest" :disabled="busy" @click="reset" />
-        <UButton v-if="step === 'confirm'" label="Leave guest work and switch accounts" color="warning" :ui="{ label: 'whitespace-normal' }" :loading="busy" @click="changeSession('switch')" />
+        <UButton v-if="step === 'confirm'" color="warning" :loading="busy" @click="changeSession('switch')">
+          Leave guest work and switch accounts
+        </UButton>
         <template v-else>
           <UButton label="Try another account" variant="outline" :loading="busy" @click="changeSession('link')" />
           <UButton label="Switch accounts…" variant="ghost" :disabled="busy" @click="step = 'confirm'" />
@@ -37,7 +39,7 @@
       color="neutral"
       icon="i-logos-google-icon"
       label="Continue with Google"
-      class="min-h-12 rounded-lg"
+      class="google-sign-in"
       :loading="busy"
       @click="changeSession(user?.isAnonymous ? 'link' : 'sign-in')"
     />
@@ -126,3 +128,20 @@ async function changeSession(action: 'sign-in' | 'link' | 'switch' | 'sign-out')
   }
 }
 </script>
+
+<style scoped>
+.auth-actions {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--spacing) * 3);
+}
+
+.account-conflict {
+  text-align: start;
+}
+
+.google-sign-in {
+  min-block-size: calc(var(--spacing) * 12);
+  border-radius: calc(var(--ui-radius) * 2);
+}
+</style>

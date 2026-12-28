@@ -1,7 +1,26 @@
 <!-- packages/core/fireux-core/app/pages/account.vue -->
 <template>
-  <UContainer class="grid min-h-[calc(100svh-var(--ui-header-height))] place-items-center py-10">
-    <h1 class="sr-only">Account</h1>
+  <UContainer class="account-page">
+    <h1>Account</h1>
     <AuthCard />
   </UContainer>
 </template>
+
+<style scoped>
+.account-page {
+  display: grid;
+  place-items: center;
+  min-block-size: calc(100svh - var(--ui-header-height));
+  padding-block: calc(var(--spacing) * 10);
+}
+
+/* Keep the page heading available to screen readers. */
+h1 {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+</style>

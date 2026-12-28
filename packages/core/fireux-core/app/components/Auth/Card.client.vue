@@ -4,16 +4,7 @@
     v-if="auth"
     :as="{ root: 'section', title: 'h2' }"
     v-bind="heading"
-    class="w-full max-w-lg rounded-2xl shadow-sm"
-    :ui="{
-      container: 'min-w-0 p-6 sm:p-10',
-      wrapper: 'items-center text-center',
-      leading: 'mb-5 rounded-full bg-primary/10 p-4',
-      leadingIcon: 'size-7',
-      title: 'text-2xl tracking-tight',
-      description: 'mt-2 text-balance text-base',
-      footer: 'w-full pt-7'
-    }"
+    :ui="card"
   >
     <template v-if="user && !user.isAnonymous" #description>
       <UUser
@@ -22,8 +13,7 @@
         :avatar="{ src: user.photoURL ?? undefined }"
         orientation="vertical"
         size="3xl"
-        class="items-center wrap-anywhere"
-        :ui="{ avatar: 'size-16', name: 'text-2xl font-semibold tracking-tight', description: 'mt-1 text-sm' }"
+        :ui="profile"
       />
     </template>
 
@@ -51,3 +41,80 @@ const heading = computed(() => {
   }
 })
 </script>
+
+<style module="card">
+.root {
+  inline-size: min(100%, var(--container-lg, 32rem));
+  border-radius: calc(var(--ui-radius) * 4);
+  box-shadow: 0 0 0 1px var(--ui-border), var(--shadow-sm);
+}
+
+.container {
+  min-inline-size: 0;
+  padding: calc(var(--spacing) * 6);
+}
+
+@media (min-width: 40rem) {
+  .container { padding: calc(var(--spacing) * 10); }
+}
+
+.wrapper {
+  align-items: center;
+  text-align: center;
+}
+
+.leading {
+  margin-block-end: calc(var(--spacing) * 5);
+  padding: calc(var(--spacing) * 4);
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--ui-primary) 10%, transparent);
+}
+
+.leadingIcon {
+  inline-size: calc(var(--spacing) * 7);
+  block-size: calc(var(--spacing) * 7);
+}
+
+.title {
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+  letter-spacing: var(--tracking-tight);
+}
+
+.description {
+  margin-block-start: calc(var(--spacing) * 2);
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+  text-wrap: balance;
+}
+
+.footer {
+  inline-size: 100%;
+  padding-block-start: calc(var(--spacing) * 7);
+}
+</style>
+
+<style module="profile">
+.root {
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+
+.avatar {
+  inline-size: calc(var(--spacing) * 16);
+  block-size: calc(var(--spacing) * 16);
+}
+
+.name {
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.description {
+  margin-block-start: var(--spacing);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+</style>
