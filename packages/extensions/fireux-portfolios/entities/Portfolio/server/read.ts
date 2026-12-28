@@ -1,11 +1,11 @@
 // packages/extensions/fireux-portfolios/entities/Portfolio/server/read.ts
-import type { WorkspaceEntity } from 'fireux-workspace/entity'
 import type { DocumentSnapshot, Transaction } from 'firebase-admin/firestore'
 import {
-  readWorkspaceEntityDetail,
+  readWorkspaceEntityCollection, readWorkspaceEntityDetail,
   requireWorkspaceEntity, type WorkspaceEntityScope,
 } from 'fireux-workspace/server/read'
 import { createError, getRouterParam, type H3Event } from 'h3'
+import type { Portfolio } from '../shared/portfolio.model'
 
 export function requirePortfolioWorkspace(event: H3Event) {
   return requireWorkspaceEntity(event, { type: 'portfolio', collection: 'portfolios' })
@@ -14,7 +14,13 @@ export function requirePortfolioWorkspace(event: H3Event) {
 function toPortfolioResponse(snapshot: DocumentSnapshot) {
   const { name, description } = snapshot.data() ?? {}
   if (typeof name !== 'string' || !name.trim() || typeof description !== 'string') return
-  return { id: snapshot.id, name, description } satisfies WorkspaceEntity & { id: string }
+  return { id: snapshot.id, name, description } satisfies Portfolio & { id: string }
+}
+
+export async function readPortfolioCollection(event: H3Event) {
+  const scope = await requirePortfolioWorkspace(event)
+  const docs = await readWorkspaceEntityCollection(scope)
+  return docs.flatMap(doc => toPortfolioResponse(doc) ?? [])
 }
 
 export async function readPortfolioDetail(scope: WorkspaceEntityScope, transaction?: Transaction) {

@@ -1,4 +1,4 @@
-<!-- packages/extensions/fireux-products/app/Product/components/Detail.vue -->
+<!-- packages/extensions/fireux-products/entities/Product/components/Detail.vue -->
 <template>
   <ProductDetailCard v-if="status === 'success' && data && data.id === props.id" :product="data" />
   <UEmpty

@@ -72,8 +72,10 @@ READMEs to verify storage and authority for a concrete feature.
 
 ## Entity operations
 
-Expose only the operations the Entity supports through one principal `useX()`
-composable. Use native [Nitro routes](fireux.md#nitro-routes) for HTTP operations.
+Start each Entity with its own `entities/<Entity>/shared/` model,
+`composables/useX.ts`, server operations and native [Nitro routes](fireux.md#nitro-routes).
+Use one principal composable with the full CRUD vocabulary. Document any
+exception against the Entity’s authority or lifecycle.
 
 | Operation | Route file | Result |
 | --- | --- | --- |
@@ -90,8 +92,18 @@ or changes. Expose native Nuxt `data`, `status`, `error` and `refresh`.
 The Entity owns its model, validation, domain rules, server operations and
 reconciliation of mounted reads. Return the server's saved result directly.
 Core owns authenticated transport and account isolation. A shared Entity
-supplies both client and server implementation. The prototype used nine
-files. Choose files according to the responsibilities each Entity needs.
+supplies both client and server implementation. A route grants no permission.
+Each Entity must define who may delete it and
+what happens to dependent data before deletion can be enabled. Never infer a
+cascade from a collection path or a Workspace reference.
+
+Current exceptions apply to the eight active Entities. All reject deletion
+until those decisions are made. The public Product projection is read-only.
+Product creation and updates require a separate trusted authoring policy.
+Kitchen, Client, Portfolio and Property accept only first creation without
+fields. A repeat can return 204 without creating anything. Project additionally
+accepts named creation by a participating user. Item and Menu require Kitchen
+scope for their private operations.
 
 The active scope covers Project, Product, Kitchen, Item, Menu, Client,
 Portfolio and Property. The other 22 reviewed candidates remain deferred

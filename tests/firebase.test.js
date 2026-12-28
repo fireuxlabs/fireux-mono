@@ -115,11 +115,11 @@ test('Firebase browser registration and session isolation', async t => {
     await assert.rejects(send(path), /local API route/)
   }
   await assert.rejects(send('/api/test', { baseURL: 'https://other.invalid' }), /local API route/)
-  await assert.rejects(send('/api/test', { method: 'DELETE' }), /local API route/)
+  await assert.rejects(send('/api/test', { method: 'PUT' }), /local API route/)
 
-  for (const method of ['GET', 'POST', 'PATCH']) {
+  for (const method of ['GET', 'POST', 'PATCH', 'DELETE']) {
     const ready = new Promise(resolve => { dispatched = resolve })
-    const body = method === 'GET' ? undefined : { name: 'example' }
+    const body = method === 'GET' || method === 'DELETE' ? undefined : { name: 'example' }
     const response = send('/api/test', {
       method, body, headers: { Authorization: 'wrong' }, redirect: 'follow', retry: 2,
       onRequest: assert.fail, onResponse: assert.fail, onRequestError: assert.fail, onResponseError: assert.fail,

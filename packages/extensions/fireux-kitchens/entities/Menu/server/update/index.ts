@@ -5,7 +5,7 @@ import { createError } from 'h3'
 import { readKitchenDetail } from '../../../Kitchen/server/read'
 import type { MenuChanges } from '../../shared/menu.command'
 import { readMenuTheme } from '../../shared/theme'
-import { menuHeader, projectMenu } from '../read'
+import { projectMenu } from '../read'
 import { menuItemChanges } from './items'
 import { publicationChanges } from './publication'
 import { sectionChanges } from './sections'
@@ -22,20 +22,18 @@ export async function updateMenu(scope: WorkspaceEntityScope, id: string, input:
     const snapshot = await transaction.get(reference)
     const fields = snapshot.data()
 
-    if (change.action === 'edit') {
-      const header = menuHeader(id, fields)
-      if (!header) throw createError({ statusCode: 404, statusMessage: 'Menu not found.' })
-      const changes = readMenuChanges(change)
-      transaction.set(reference, changes, { merge: true })
-      return { id, name: header.name, description: header.description, ...changes }
-    }
-
     const menu = projectMenu(id, fields)
     if (!menu) throw createError({ statusCode: 404, statusMessage: 'Menu not found.' })
+    if (change.action === 'edit') {
+      const changes = readMenuChanges(change)
+      transaction.set(reference, changes, { merge: true })
+      return { ...menu, ...changes }
+    }
+
     if (change.action === 'publish' || change.action === 'withdraw') {
       const { published } = await publicationChanges(transaction, kitchen, menu, change, venue.identity.currency, scope.signInProvider)
       transaction.update(reference, { published })
-      return { id, published }
+      return { ...menu, published }
     }
 
     let changes

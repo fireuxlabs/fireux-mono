@@ -18,7 +18,7 @@
         <UModal title="Edit Item" :dismissible="false" :close="false">
           <UButton label="Edit Item" icon="i-lucide-pencil" color="neutral" />
           <template #body="{ close }">
-            <KitchenItemForm :item="item" :submit="update" @close="close" />
+            <KitchenItemForm :item="item" :submit="(changes, signal) => items.update(props.itemId, changes, signal)" @close="close" />
           </template>
         </UModal>
         <section v-if="item.appearsOn.length" aria-labelledby="appears-on">
@@ -49,7 +49,7 @@ import { formatPrice } from 'fireux-core/format-price'
 
 const props = defineProps<{ itemId: string; backTo: string; menusTo: string }>()
 const { kitchen, error: kitchenError, refresh: reload, items } = useKitchenWorkspace()
-const { data: item, status, error, refresh, scopeKey, update } = items.detail(() => props.itemId)
+const { data: item, status, error, refresh, scopeKey } = items.read(() => props.itemId)
 </script>
 
 <style scoped>

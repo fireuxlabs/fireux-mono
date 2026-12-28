@@ -1,4 +1,4 @@
-<!-- packages/extensions/fireux-products/app/Product/components/Collection.vue -->
+<!-- packages/extensions/fireux-products/entities/Product/components/Collection.vue -->
 <template>
   <section aria-label="Katalog" class="product-collection">
     <UPageHeader :as="{ title: 'h2' }" title="Katalog" />

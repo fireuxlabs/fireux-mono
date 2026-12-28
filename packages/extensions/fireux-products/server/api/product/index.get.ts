@@ -1,6 +1,6 @@
 // packages/extensions/fireux-products/server/api/product/index.get.ts
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
-import { readProductCollection } from '../../product/read'
+import { readProductCollection } from '../../../entities/Product/server/read'
 
 export default defineEventHandler((event) => {
   setResponseHeader(event, 'Cache-Control', 'no-store')

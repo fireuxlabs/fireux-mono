@@ -56,8 +56,9 @@ const props = defineProps<{
   publicLink: (kitchenId: string, menuId: string) => string
 }>()
 const { kitchen, error: kitchenError, refresh: reload, menus, items } = useKitchenWorkspace()
-const { data: menu, status, error, refresh, scopeKey, saving, update } = menus.detail(() => props.menuId)
-const { data: catalogue, status: catalogueStatus, error: catalogueError, refresh: refreshItems, create } = items.collection()
+const { saving, update } = menus
+const { data: menu, status, error, refresh, scopeKey } = menus.read(() => props.menuId)
+const { data: catalogue, status: catalogueStatus, error: catalogueError, refresh: refreshItems } = items.read()
 const byId = computed(() => new Map(catalogue.value?.map(item => [item.id, item])))
 const preview = computed(() => {
   if (!menu.value || !kitchen.value?.identity || !kitchen.value.name) return
@@ -77,8 +78,8 @@ watch(scopeKey, () => {
 
 async function createItem(fields: KitchenItemFields, signal: AbortSignal) {
   const scope = controller.signal
-  const item = await create(fields, signal, props.menuId)
-  if (item && !scope.aborted) await Promise.all([refreshItems(), refresh()])
+  const item = await items.create(fields, signal, props.menuId)
+  if (item && !scope.aborted) await refresh()
 }
 
 function edit({ name, description }: { name: string; description: string }) {
@@ -92,7 +93,7 @@ function edit({ name, description }: { name: string; description: string }) {
 async function save(command: MenuCommand) {
   const { signal } = controller
   try {
-    await update(command, signal)
+    await update(props.menuId, command, signal)
     return !signal.aborted
   } catch (cause) {
     if (signal.aborted) return false

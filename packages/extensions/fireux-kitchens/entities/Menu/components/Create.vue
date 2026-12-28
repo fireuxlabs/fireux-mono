@@ -32,7 +32,8 @@ const props = defineProps<{ destination: (menuId: string, kitchenId: string) => 
 const { user } = useAuth()
 const { entityId } = useWorkspace()
 const { menus, kitchen, canCreate, ensureKitchen } = useKitchenWorkspace()
-const { data: list, error, refresh, create, importMenu, creating } = menus.collection()
+const { create, importMenu, creating } = menus
+const { data: list, error, refresh } = menus.read()
 const action = ref<'create' | 'currency' | 'upload'>()
 const saved = ref<{ id: string; existing?: boolean }>()
 const canClose = computed(() => !creating.value && (action.value !== 'create' || !!saved.value))

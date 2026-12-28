@@ -32,7 +32,8 @@ import { matchesItem, type KitchenItemFields } from '../shared/item.model'
 
 const props = defineProps<{ base: string }>()
 const { items } = useKitchenWorkspace()
-const { data: catalogue, status, error, create, refresh, scopeKey } = items.collection()
+const { create } = items
+const { data: catalogue, status, error, refresh, scopeKey } = items.read()
 const search = ref('')
 watch(scopeKey, () => { search.value = '' })
 const rows = computed(() => catalogue.value?.filter(item => matchesItem(item, search.value))

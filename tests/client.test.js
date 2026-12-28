@@ -69,6 +69,7 @@ test('FairTrace Client creation, private Detail and edits', async t => {
   }
   const db = {
     collection,
+    getAll: (...refs) => Promise.all(refs.map(ref => ref.get())),
     runTransaction: operation => operation({
       get: ref => ref.get(),
       create(ref, data) {
@@ -84,6 +85,8 @@ test('FairTrace Client creation, private Detail and edits', async t => {
 
   const router = createRouter()
   router.get('/api/workspace', (await import('../packages/extensions/fireux-workspace/server/api/workspace/index.get.ts')).default)
+  router.get('/api/client', (await import('../packages/extensions/fireux-clients/server/api/client/index.get.ts')).default)
+  router.delete('/api/client/:id', (await import('../packages/extensions/fireux-clients/server/api/client/[id].delete.ts')).default)
   router.post('/api/client', (await import('../packages/extensions/fireux-clients/server/api/client/index.post.ts')).default)
   router.get('/api/client/:id', (await import('../packages/extensions/fireux-clients/server/api/client/[id].get.ts')).default)
   router.patch('/api/client/:id', (await import('../packages/extensions/fireux-clients/server/api/client/[id].patch.ts')).default)
@@ -106,9 +109,13 @@ test('FairTrace Client creation, private Detail and edits', async t => {
   await api(uid, 'POST', 'client', 400, { name: 'Unexpected' })
   assert.equal(documents.size, 1)
 
+  assert.deepEqual(await api(uid, 'GET', 'client', 200), [])
   const created = await api(uid, 'POST', 'client', 201)
   const { id } = created
   const path = 'client/' + id
+  assert.deepEqual(await api(uid, 'GET', 'client', 200), [created])
+  assert.deepEqual(await api('other', 'GET', 'client', 200), [])
+  await api(uid, 'DELETE', path, 403)
   const initial = { name: 'My Client', description: '' }
   assert.deepEqual(created, { id, ...initial })
   assert.deepEqual(documents.get('clients/' + id), initial)
@@ -128,7 +135,7 @@ test('FairTrace Client creation, private Detail and edits', async t => {
     await api(uid, 'PATCH', path, 400, changes)
   }
   assert.deepEqual(documents.get('clients/' + id), initial)
-  assert.deepEqual(await api(uid, 'PATCH', path, 200, { name: '  Example Water  ' }), { name: 'Example Water' })
-  assert.deepEqual(await api(uid, 'PATCH', path, 200, { description: '  Fictional  ' }), { description: 'Fictional' })
+  assert.deepEqual(await api(uid, 'PATCH', path, 200, { name: '  Example Water  ' }), { ...created, name: 'Example Water' })
+  assert.deepEqual(await api(uid, 'PATCH', path, 200, { description: '  Fictional  ' }), { id, name: 'Example Water', description: 'Fictional' })
   assert.deepEqual(await api(uid, 'GET', path, 200), { id, name: 'Example Water', description: 'Fictional' })
 })

@@ -20,7 +20,7 @@
 defineProps<{ destination: (menuId: string, kitchenId: string) => string }>()
 const { entityId, current, status: membership, refresh: acquire, error: membershipError } = useWorkspace()
 const { menus, canCreate, error: kitchenError, refresh: reload } = useKitchenWorkspace()
-const { data: list, status, error, refresh } = menus.collection()
+const { data: list, status, error, refresh } = menus.read()
 const covers = computed(() => [...(list.value ?? [])].sort((a, b) =>
   Number(b.published) - Number(a.published) || Number(!!b.itemCount) - Number(!!a.itemCount)))
 </script>

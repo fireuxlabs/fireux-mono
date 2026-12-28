@@ -1,10 +1,9 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/server/read.ts
 import type { DocumentSnapshot, Transaction } from 'firebase-admin/firestore'
 import {
-  readWorkspaceEntityDetail, requireWorkspaceEntity, type WorkspaceEntityScope,
+  readWorkspaceEntityCollection, readWorkspaceEntityDetail, requireWorkspaceEntity, type WorkspaceEntityScope,
 } from 'fireux-workspace/server/read'
 import { createError, getRouterParam, type H3Event } from 'h3'
-import { readKitchenMenus } from '../../Menu/server/read'
 import type { Kitchen } from '../shared/kitchen.model'
 import { readKitchenIdentity } from './identity'
 
@@ -21,8 +20,14 @@ export function projectKitchen(snapshot: DocumentSnapshot) {
   return {
     id: snapshot.id, name, description,
     identity: readKitchenIdentity(kitchen),
-    menus: readKitchenMenus(kitchen.menus),
+    menus: { hello: 'world', translation: kitchen.menus?.translation === true },
   } satisfies Kitchen & { id: string }
+}
+
+export async function readKitchenCollection(event: H3Event) {
+  const scope = await requireKitchenWorkspace(event)
+  const docs = await readWorkspaceEntityCollection(scope)
+  return docs.flatMap(doc => projectKitchen(doc) ?? [])
 }
 
 export async function readKitchenDetail(scope: WorkspaceEntityScope, transaction?: Transaction) {

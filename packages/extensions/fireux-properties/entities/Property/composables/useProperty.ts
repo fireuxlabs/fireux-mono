@@ -1,49 +1,63 @@
 // packages/extensions/fireux-properties/entities/Property/composables/useProperty.ts
-import type { WorkspaceEntity } from 'fireux-workspace/entity'
 import type { MaybeRefOrGetter } from 'vue'
+import type { Property } from '../shared/property.model'
 
-export function useProperty(source: MaybeRefOrGetter<string | undefined>) {
+export function useProperty() {
   const { user } = useAuth()
   const { $firebaseFetch } = useNuxtApp()
-  const id = toRef(source)
-  const path = computed(() => `/api/property/${encodeURIComponent(id.value ?? '')}` as const)
-  const scopeKey = computed(() => `property:detail:${user.value?.uid ?? ''}:${path.value}`)
+  const path = (id: string) => `/api/property/${encodeURIComponent(id)}` as const
+  const key = (id: string) => `property:detail:${user.value?.uid ?? ''}:${path(id)}`
 
-  const { data, status, error, refresh, clear } = useFirebaseFetch(path, {
-    key: scopeKey,
-    enabled: () => !!user.value && !!id.value && id.value !== '.' && id.value !== '..',
-  })
+  const collectionKey = () => `property:collection:${user.value?.uid ?? ''}`
 
-  const property = computed(() =>
-    user.value && status.value === 'success' && data.value?.id === id.value ? data.value : undefined,
-  )
-
-  async function create(signal: AbortSignal): Promise<boolean> {
-    const uid = user.value?.uid
-    if (!uid || id.value || signal.aborted) return false
-    await $firebaseFetch('/api/property', { method: 'POST', signal })
-    return !signal.aborted && user.value?.uid === uid
+  function collection() {
+    return useFirebaseFetch('/api/property', { key: collectionKey })
   }
 
-  async function update(changes: Partial<WorkspaceEntity>, signal: AbortSignal) {
-    if (signal.aborted) return
-    if (!property.value) throw new Error('Property editing is unavailable.')
-    const scope = scopeKey.value
+  function detail(source: MaybeRefOrGetter<string | undefined>) {
+    const id = toRef(source)
+    return useFirebaseFetch(() => path(id.value ?? ''), {
+      key: () => key(id.value ?? ''),
+      enabled: () => !!id.value && id.value !== '.' && id.value !== '..',
+    })
+  }
+
+  function read(): ReturnType<typeof collection>
+  function read(id: MaybeRefOrGetter<string | undefined>): ReturnType<typeof detail>
+  function read(...args: [] | [MaybeRefOrGetter<string | undefined>]) {
+    return args.length ? detail(args[0]) : collection()
+  }
+
+  // First creation accepts no fields. A repeated request may find an existing reference.
+  async function create(input?: void, signal?: AbortSignal) {
+    if (input !== undefined) throw new Error('Property creation does not accept fields.')
+    const saved = await $firebaseFetch('/api/property', { method: 'POST', signal })
+    void refreshNuxtData(collectionKey())
+    return saved
+  }
+
+  async function update(id: string, changes: Partial<Property>, signal?: AbortSignal) {
+    if (!id || id === '.' || id === '..') throw new Error('Invalid Property ID.')
+    const keys = [collectionKey(), key(id)]
     try {
-      const saved = await $firebaseFetch(path.value, { method: 'PATCH', body: changes, signal })
-      if (signal.aborted || scope !== scopeKey.value || !property.value) return
-      data.value = { ...property.value, ...saved }
+      const saved = await $firebaseFetch(path(id), { method: 'PATCH', body: changes, signal })
+      if (saved.id !== id) throw new Error('Unexpected Property response.')
+      void refreshNuxtData(keys)
       return saved
     } catch (cause) {
-      const code = (cause as { statusCode?: number })?.statusCode
-      if (!signal.aborted && scope === scopeKey.value && (code === 401 || code === 403 || code === 404)) {
-        clear()
-        error.value = createError({ statusCode: code })
-        status.value = 'error'
+      const code = (cause as { statusCode?: number }).statusCode
+      if (!signal?.aborted && (code === 401 || code === 403 || code === 404)) {
+        clearNuxtData(keys)
+        void refreshNuxtData(keys)
       }
       throw cause
     }
   }
 
-  return { property, status, error, refresh, create, update }
+  async function remove(id: string, signal?: AbortSignal): Promise<void> {
+    if (!id || id === '.' || id === '..') throw new Error('Invalid Property ID.')
+    await $firebaseFetch(path(id), { method: 'DELETE', signal })
+  }
+
+  return { read, create, update, delete: remove }
 }

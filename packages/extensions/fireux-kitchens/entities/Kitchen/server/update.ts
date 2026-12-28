@@ -55,6 +55,10 @@ export async function updateKitchen(scope: WorkspaceEntityScope, readInput: () =
       ...(translation !== undefined && { menus: { translation } }),
     }
     transaction.set(reference, changes, { merge: true })
-    return changes
+    return {
+      ...kitchen, ...fields,
+      identity: { ...kitchen.identity, ...identity },
+      menus: { ...kitchen.menus, ...changes.menus },
+    }
   })
 }

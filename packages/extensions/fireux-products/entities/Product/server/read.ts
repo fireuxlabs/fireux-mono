@@ -1,7 +1,7 @@
-// packages/extensions/fireux-products/server/product/read.ts
+// packages/extensions/fireux-products/entities/Product/server/read.ts
 import type { DocumentSnapshot, Firestore } from 'firebase-admin/firestore'
 import { isCurrency } from 'fireux-core/currency'
-import type { ProductDocument } from './product.model'
+import type { ProductDocument } from '../shared/product.model'
 
 function productImage(value: unknown) {
   if (typeof value !== 'string') return

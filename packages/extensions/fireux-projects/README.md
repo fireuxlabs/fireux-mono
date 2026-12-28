@@ -25,3 +25,5 @@ for acquisition and [useProject](entities/Project/composables/useProject.ts) for
 
 The standalone page passes its route ID to
 [ProjectDetail](entities/Project/components/Detail.vue) for `useProject().read(id)`.
+
+A reference permits basic edits. Project deletion is denied.

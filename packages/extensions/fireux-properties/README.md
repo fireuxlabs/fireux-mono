@@ -3,13 +3,14 @@
 
 The [native layer](nuxt.config.ts) owns [Property](entities/Property/) for
 [BuenoHost](../../../projects/buenohost/buenohost-app/nuxt.config.ts).
-The shared [WorkspaceEntity](../fireux-workspace/shared/entity.ts) holds a name and
+The [Property model](entities/Property/shared/property.model.ts) holds a name and
 description. Firestore supplies the ID.
 
 [Core](../../core/fireux-core/README.md) owns authentication, App admission
 and AppUser participation. [Workspace](../fireux-workspace/README.md) owns
 reference validation and [selection](../fireux-workspace/app/composables/useWorkspace.ts).
-[useProperty(id)](entities/Property/composables/useProperty.ts) reads one Property.
+[useProperty().read(id)](entities/Property/composables/useProperty.ts) reads one Property.
+`update(id, changes)` returns the saved Property with its ID.
 [usePropertyWorkspace](entities/Property/composables/usePropertyWorkspace.ts)
 binds Detail to the selected reference. The [handlers](server/api/property/)
 use the verified caller’s exact `property` reference in the admitted App for private
@@ -31,3 +32,6 @@ historical Property and Portfolio implementation has retired. Readers ignore
 legacy `owner_id` and `identity` fields when selecting referenced Properties.
 Preserve existing relationships for capability review.
 [Portfolio](../fireux-portfolios/README.md) is independent.
+
+`useProperty().read()` lists only referenced properties. `create()` accepts no fields
+and can establish the first reference. Deletion is denied.

@@ -1,3 +1,4 @@
+// packages/extensions/fireux-products/entities/Product/shared/product.model.ts
 export type ProductDocument = {
   name: string
   description?: string

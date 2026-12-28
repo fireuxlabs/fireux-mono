@@ -59,7 +59,7 @@ const emit = defineEmits<{ close: [] }>()
 const { id, name = '', price } = props.row
 const assigned = props.sections.filter(section => section.menuItemIds.includes(id)).map(section => section.id)
 const { items } = useKitchenWorkspace()
-const { update } = items.collection({ immediate: false })
+const { update } = items
 const editingItem = ref(false)
 const groups = [
   { key: 'options', title: 'Serving alternatives', label: 'alternative' },

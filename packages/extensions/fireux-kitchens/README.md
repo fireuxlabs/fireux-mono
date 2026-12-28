@@ -126,8 +126,11 @@ Keep [edits](entities/Kitchen/composables/useKitchen.ts) scoped to the same
 account and Kitchen. A denied edit clears that Detail.
 
 [`useKitchenWorkspace()`](entities/Kitchen/composables/useKitchenWorkspace.ts)
-uses the selected ID with `useKitchen(id)`. Both expose `kitchen` when acquired,
-alongside `status`, `error`, `refresh`, `create` and `update`. On explicit
+binds selection and first creation. `useKitchen().read(id)` supplies reactive Detail
+and `update(id, changes)` returns the saved Kitchen. [Item](entities/Item/composables/useItem.ts)
+and [Menu](entities/Menu/composables/useMenu.ts) accept Kitchen scope independently
+of Workspace. Use `read()` for Collection and `read(id)` for Detail.
+All three reject deletion. On explicit
 submission, `ensureKitchen` can establish the first eligible Kitchen and
 refresh membership. Item and Menu operations
 remain scoped to the selected Kitchen. The [identity reader](entities/Kitchen/server/identity.ts)

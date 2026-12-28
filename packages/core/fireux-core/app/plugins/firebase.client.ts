@@ -46,14 +46,14 @@ export default defineNuxtPlugin(async ({ vueApp }) => {
     firebaseKeys.clear()
   }, { flush: 'sync' })
 
-  async function firebaseFetch<R extends `/api/${string}`, M extends 'GET' | 'POST' | 'PATCH' = 'GET'>(
+  async function firebaseFetch<R extends `/api/${string}`, M extends 'GET' | 'POST' | 'PATCH' | 'DELETE' = 'GET'>(
     request: R, options: Pick<TypedFetchOptions<R, M>, 'body' | 'signal'> & { method?: M } = {},
   ) {
     const { method = 'GET', body, signal: caller } = options
     if (typeof request !== 'string' || !request.startsWith('/api/') ||
       !new URL(request, window.location.origin).pathname.startsWith('/api/') ||
       ('baseURL' in options && options.baseURL && options.baseURL !== '/') ||
-      !['GET', 'POST', 'PATCH'].includes(method)) {
+      !['GET', 'POST', 'PATCH', 'DELETE'].includes(method)) {
       throw new Error('Firebase credentials require a local API route')
     }
     const account = toRaw(user.value)

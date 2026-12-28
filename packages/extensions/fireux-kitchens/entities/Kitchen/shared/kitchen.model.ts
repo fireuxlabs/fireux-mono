@@ -1,10 +1,9 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/shared/kitchen.model.ts
-import type { WorkspaceEntity } from 'fireux-workspace/entity'
-import type { KitchenMenus } from '../../Menu/shared/menu.model'
-
-export type Kitchen = WorkspaceEntity & {
+export type Kitchen = {
+  name: string
+  description: string
   identity?: KitchenIdentity
-  menus?: KitchenMenus
+  menus?: { hello: string; translation: boolean }
   items?: KitchenItems
 }
 
@@ -16,4 +15,4 @@ export type KitchenIdentity = {
 
 export type KitchenItems = Record<string, never>
 
-export type KitchenChanges = Partial<WorkspaceEntity & Pick<KitchenIdentity, 'currency' | 'visible'> & { translation: boolean }>
+export type KitchenChanges = Partial<Pick<Kitchen, 'name' | 'description'> & Pick<KitchenIdentity, 'currency' | 'visible'> & { translation: boolean }>

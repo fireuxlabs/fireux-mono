@@ -87,6 +87,7 @@ test('Project Workspace authority', { timeout: 60000 }, async t => {
   assert.deepEqual(await api('project'), [project, second])
   assert.deepEqual(await api('project/' + second.id), second)
   const extra = 'project/' + second.id
+  await api(extra, 'DELETE', 403)
   await api(extra, 'PATCH', 400, { owner_id: 'other' })
   assert.deepEqual(await api(extra, 'PATCH', 200, { name: '  Updated  ' }), { ...second, name: 'Updated' })
   assert.deepEqual(await api(extra), { ...second, name: 'Updated' })

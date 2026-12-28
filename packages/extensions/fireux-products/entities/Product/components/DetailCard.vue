@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-products/entities/Product/components/DetailCard.vue -->
 <template>
   <UPageCard :to="to" :description="product.description">
     <template v-if="product.image_url" #header>

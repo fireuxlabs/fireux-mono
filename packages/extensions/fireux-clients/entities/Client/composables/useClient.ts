@@ -1,49 +1,63 @@
 // packages/extensions/fireux-clients/entities/Client/composables/useClient.ts
-import type { WorkspaceEntity } from 'fireux-workspace/entity'
 import type { MaybeRefOrGetter } from 'vue'
+import type { Client } from '../shared/client.model'
 
-export function useClient(source: MaybeRefOrGetter<string | undefined>) {
+export function useClient() {
   const { user } = useAuth()
   const { $firebaseFetch } = useNuxtApp()
-  const id = toRef(source)
-  const path = computed(() => `/api/client/${encodeURIComponent(id.value ?? '')}` as const)
-  const scopeKey = computed(() => `client:detail:${user.value?.uid ?? ''}:${path.value}`)
+  const path = (id: string) => `/api/client/${encodeURIComponent(id)}` as const
+  const key = (id: string) => `client:detail:${user.value?.uid ?? ''}:${path(id)}`
 
-  const { data, status, error, refresh, clear } = useFirebaseFetch(path, {
-    key: scopeKey,
-    enabled: () => !!user.value && !!id.value && id.value !== '.' && id.value !== '..',
-  })
+  const collectionKey = () => `client:collection:${user.value?.uid ?? ''}`
 
-  const client = computed(() =>
-    user.value && status.value === 'success' && data.value?.id === id.value ? data.value : undefined,
-  )
-
-  async function create(signal: AbortSignal): Promise<boolean> {
-    const uid = user.value?.uid
-    if (!uid || id.value || signal.aborted) return false
-    await $firebaseFetch('/api/client', { method: 'POST', signal })
-    return !signal.aborted && user.value?.uid === uid
+  function collection() {
+    return useFirebaseFetch('/api/client', { key: collectionKey })
   }
 
-  async function update(changes: Partial<WorkspaceEntity>, signal: AbortSignal) {
-    if (signal.aborted) return
-    if (!client.value) throw new Error('Client editing is unavailable.')
-    const scope = scopeKey.value
+  function detail(source: MaybeRefOrGetter<string | undefined>) {
+    const id = toRef(source)
+    return useFirebaseFetch(() => path(id.value ?? ''), {
+      key: () => key(id.value ?? ''),
+      enabled: () => !!id.value && id.value !== '.' && id.value !== '..',
+    })
+  }
+
+  function read(): ReturnType<typeof collection>
+  function read(id: MaybeRefOrGetter<string | undefined>): ReturnType<typeof detail>
+  function read(...args: [] | [MaybeRefOrGetter<string | undefined>]) {
+    return args.length ? detail(args[0]) : collection()
+  }
+
+  // First creation accepts no fields. A repeated request may find an existing reference.
+  async function create(input?: void, signal?: AbortSignal) {
+    if (input !== undefined) throw new Error('Client creation does not accept fields.')
+    const saved = await $firebaseFetch('/api/client', { method: 'POST', signal })
+    void refreshNuxtData(collectionKey())
+    return saved
+  }
+
+  async function update(id: string, changes: Partial<Client>, signal?: AbortSignal) {
+    if (!id || id === '.' || id === '..') throw new Error('Invalid Client ID.')
+    const keys = [collectionKey(), key(id)]
     try {
-      const saved = await $firebaseFetch(path.value, { method: 'PATCH', body: changes, signal })
-      if (signal.aborted || scope !== scopeKey.value || !client.value) return
-      data.value = { ...client.value, ...saved }
+      const saved = await $firebaseFetch(path(id), { method: 'PATCH', body: changes, signal })
+      if (saved.id !== id) throw new Error('Unexpected Client response.')
+      void refreshNuxtData(keys)
       return saved
     } catch (cause) {
-      const code = (cause as { statusCode?: number })?.statusCode
-      if (!signal.aborted && scope === scopeKey.value && (code === 401 || code === 403 || code === 404)) {
-        clear()
-        error.value = createError({ statusCode: code })
-        status.value = 'error'
+      const code = (cause as { statusCode?: number }).statusCode
+      if (!signal?.aborted && (code === 401 || code === 403 || code === 404)) {
+        clearNuxtData(keys)
+        void refreshNuxtData(keys)
       }
       throw cause
     }
   }
 
-  return { client, status, error, refresh, create, update }
+  async function remove(id: string, signal?: AbortSignal): Promise<void> {
+    if (!id || id === '.' || id === '..') throw new Error('Invalid Client ID.')
+    await $firebaseFetch(path(id), { method: 'DELETE', signal })
+  }
+
+  return { read, create, update, delete: remove }
 }

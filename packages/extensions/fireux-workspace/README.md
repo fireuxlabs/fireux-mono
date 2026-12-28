@@ -29,10 +29,10 @@ A destination stays active on its descendants.
 It uses the Core identity to read
 [participation and references](server/api/workspace/index.get.ts) by App and UID.
 It restores the first reference matching the Entity type in `app.workspace`.
-Each domain's `useXWorkspace()` passes the reactive `entityId` to `useX(id)`,
-which exposes the named Entity with `status`, `error`, `refresh`, `create` and `update`. A missing ID
-leaves Detail idle. Of the five Workspace Entities, only Project also has
-a Collection and standalone Detail.
+Each domain’s `useXWorkspace()` binds `entityId` to `useX().read(entityId)`.
+A missing ID leaves Detail idle. All five domains support scoped `read()`
+collections. Project also has standalone Collection and Detail pages.
+First creation stays explicit and selection stays with Workspace.
 
 The shared [Workspace Detail](app/components/Workspace/Detail.vue) presents creation,
 editing and recovery on the home page. The domain’s `create(signal)` sends

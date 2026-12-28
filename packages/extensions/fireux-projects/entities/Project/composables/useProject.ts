@@ -53,5 +53,10 @@ export function useProject() {
     }
   }
 
-  return { read, create, update }
+  async function remove(id: string, signal?: AbortSignal): Promise<void> {
+    if (!id || id === '.' || id === '..') throw new Error('Invalid Project ID.')
+    await $firebaseFetch(path(id), { method: 'DELETE', signal })
+  }
+
+  return { read, create, update, delete: remove }
 }

@@ -82,14 +82,14 @@ and domain lifecycle distinctions when migrating stored fields.
 [AppUser participation](../../packages/core/fireux-core/entities/AppUser/server/read.ts)
 is identified by the App ID and UID in the document path.
 
-Client, Project, Property and Portfolio use [WorkspaceEntity](../../packages/extensions/fireux-workspace/shared/entity.ts)
-from `fireux-workspace/entity` for name and description.
+Client, Project, Property and Portfolio own their name and description models.
+Their server operations reuse [field validation](../../packages/extensions/fireux-workspace/shared/entity.ts).
 [Supplier](../../packages/extensions/fireux-suppliers/entities/Supplier/server/supplier.model.ts)
 and [Business](../../packages/extensions/fireux-businesses/entities/Business/server/business.model.ts)
 define their persisted fields in their Entity's `server/` directory.
 [Kitchen](../../packages/extensions/fireux-kitchens/entities/Kitchen/shared/kitchen.model.ts)
-extends `WorkspaceEntity` with optional identity, Menu and Item configuration.
-The [Menu reader](../../packages/extensions/fireux-kitchens/entities/Menu/server/read.ts)
+owns its identity, Menu preferences and catalogue scope.
+The [Kitchen reader](../../packages/extensions/fireux-kitchens/entities/Kitchen/server/read.ts)
 supplies Kitchen-wide Menu defaults independently of Menu records and operations.
 
 Follow the [Canon](fireux.md#model-driven-file-organisation) when splitting
@@ -109,17 +109,19 @@ server/api/kitchen/[id]/
 │   ├── index.get.ts
 │   ├── index.post.ts
 │   ├── [itemId].get.ts
-│   └── [itemId].patch.ts
+│   ├── [itemId].patch.ts
+│   └── [itemId].delete.ts
 ├── menu-import.post.ts
 └── menus/
     ├── index.get.ts
     ├── index.post.ts
     ├── [menuId].get.ts
-    └── [menuId].patch.ts
+    ├── [menuId].patch.ts
+    └── [menuId].delete.ts
 ```
 
-For example, GET and POST share `/api/kitchen/:id/items`. GET and PATCH
-share `/api/kitchen/:id/items/:itemId`.
+For example, GET and POST share `/api/kitchen/:id/items`. GET, PATCH and DELETE
+share `/api/kitchen/:id/items/:itemId`. [Deletion is denied](entities.md#entity-operations).
 
 ## Reference capability
 
@@ -137,12 +139,14 @@ These paths illustrate ownership. Other capabilities need only the parts they us
   Menu owns offerings. The discovery prefixes remain `KitchenItem` and `KitchenMenu`.
   [useKitchenWorkspace](../../packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
   supplies the selected scope to the domain composables.
+- [useItem(kitchenId)](../../packages/extensions/fireux-kitchens/entities/Item/composables/useItem.ts)
+  exposes `read()` and `read(id)`. Create and update reconcile mounted readers.
 - In [Menu components](../../packages/extensions/fireux-kitchens/entities/Menu/components/),
   `Collection` lists Menus. `Create` offers a blank Menu or `Import`. Both
   entrances use `Detail`, where `Sections` arranges each `Offering`,
   `OfferingForm` edits commercial terms, `ItemPicker` selects catalogue
   Items and `Publishing` presents publication actions.
-- [useKitchenMenu](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useKitchenMenu.ts)
+- [useMenu](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useMenu.ts)
   acquires data on demand and sends commands through the resource routes above.
   [Menu server operations](../../packages/extensions/fireux-kitchens/entities/Menu/server/)
   read and validate data and recheck Kitchen authority for transactional writes.
@@ -154,7 +158,7 @@ These paths illustrate ownership. Other capabilities need only the parts they us
 [Core](../../packages/core/fireux-core/README.md) owns App admission and AppUser.
 [Workspace](workspace.md) supplies the parent page, Overview, dashboard layout
 and reference checks. See the [Entity family](entities.md#workspace-entity-family)
-for the five domains. [Product](../../packages/extensions/fireux-products/app/Product/),
+for the five domains. [Product](../../packages/extensions/fireux-products/entities/Product/),
 [Supplier](../../packages/extensions/fireux-suppliers/entities/Supplier/) and
 [Business](../../packages/extensions/fireux-businesses/entities/Business/)
 have their own layer registrations. [Shift](../../packages/extensions/fireux-kitchens/entities/Kitchen/records/Shift/)
