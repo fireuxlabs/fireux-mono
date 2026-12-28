@@ -21,8 +21,8 @@ Apps own templates, recipients, trigger authority, consent and sender settings.
 Never expose SMTP credentials or arbitrary send commands to browser callers.
 The package contains no Business, booking or named-App knowledge.
 
-Consumers: Blank `/sandbox/notifications`, Docs `/docs/components/notifications`,
-and Interlaken Bike Tours' development-only booking notification hook and preview.
+The historical Docs page at `/docs/components/notifications` and Interlaken Bike
+Tours' development-only booking notification hook and preview use this package.
 WhatsApp is not implemented in this email slice.
 
 Verify delivery with the local preview transport before testing a live provider.

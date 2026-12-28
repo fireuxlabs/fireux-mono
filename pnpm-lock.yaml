@@ -509,6 +509,10 @@ importers:
       fireux-workspace:
         specifier: workspace:*
         version: link:../fireux-workspace
+    devDependencies:
+      '@nuxt/ui':
+        specifier: 'catalog:'
+        version: 4.13.3(cba4f60408ea4d0fbf7fe74ba95b3303)
 
   packages/extensions/fireux-documents:
     dependencies:
@@ -669,10 +673,6 @@ importers:
       nodemailer:
         specifier: ^10.5.0
         version: 10.5.0
-    devDependencies:
-      '@types/nodemailer':
-        specifier: ^8.0.2
-        version: 8.0.2
 
   packages/extensions/fireux-places:
     dependencies:
@@ -5453,9 +5453,6 @@ packages:
 
   '@types/node@22.18.1':
     resolution: {integrity: sha512-rzSDyhn4cYznVG+PCzGe1lwuMYJrcBS1fc3JqSa2PvtABwWo+dZ1ij5OVok3tqfpEBCBoaR4d7upFJk73HRJDw==}
-
-  '@types/nodemailer@8.0.2':
-    resolution: {integrity: sha512-c7M5ox8p0nEOfbJ2E9Qcmt8/QCu/VzsiAhzBiZbvky2PhKZDHpKB3sQHBM5MEZNkCfBOaS6S9//AGPRTNB7IaA==}
 
   '@types/normalize-package-data@2.4.4':
     resolution: {integrity: sha512-37i+OaWTh9qeK4LSHPsyRC7NahnGotNuZvjLSgcPzblpHB3rrCJxAOgI5gCdKm7coonsaX1Of0ILiTcnZjbfxA==}
@@ -14082,10 +14079,6 @@ snapshots:
   '@types/node@22.18.1':
     dependencies:
       undici-types: 6.21.0
-
-  '@types/nodemailer@8.0.2':
-    dependencies:
-      '@types/node': 22.18.1
 
   '@types/normalize-package-data@2.4.4': {}
 

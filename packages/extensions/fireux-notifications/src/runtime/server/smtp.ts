@@ -1,3 +1,4 @@
+// packages/extensions/fireux-notifications/src/runtime/server/smtp.ts
 import nodemailer from 'nodemailer'
 import type { EmailTransport } from '../types/email'
 import { EmailRejected, validateEmail } from '../utils/email-delivery'

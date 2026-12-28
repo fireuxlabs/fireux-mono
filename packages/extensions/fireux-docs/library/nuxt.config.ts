@@ -1,3 +1,4 @@
+// packages/extensions/fireux-docs/library/nuxt.config.ts
 export default defineNuxtConfig({
   extends: ['..'],
   modules: [(_options, nuxt) => {
