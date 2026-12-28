@@ -1,3 +1,4 @@
+// packages/extensions/fireux-ignite/src/runtime/utils/reconcile-ignition.ts
 import type { IgnitionAssembly, IgnitionBrief } from '../models/ignition.js'
 import { reviewSearchPlan } from './review-search-plan.ts'
 

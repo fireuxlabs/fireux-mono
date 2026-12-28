@@ -1,3 +1,4 @@
+// projects/fireux/ignition-menu-demo/app/ignition/brief.ts
 import type { IgnitionBrief } from 'fireux-ignite/runtime/models/ignition'
 
 export const name = 'Ignition Menu Demo'

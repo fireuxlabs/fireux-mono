@@ -1,3 +1,4 @@
+<!-- projects/fireux/ignition-menu-demo/app/pages/index.vue -->
 <template>
   <UPage>
     <UPageHeader :title="name" :description="brief.outcome" />
