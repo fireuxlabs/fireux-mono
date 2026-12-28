@@ -63,13 +63,14 @@ could be affected. Keep new test infrastructure at the repository root.
 
 ## Composition and presentation
 
-Inherit shared styles and Nuxt UI defaults. Justify custom presentation.
+Use native Nuxt UI props and slots, inherited themes and shared semantic styles.
+Keep unique presentation in scoped CSS using theme tokens. Do not author inline
+Tailwind utilities, including through `class`, `:class` or `:ui`.
 Daniel owns visual direction. Mockups alone do not authorise new design conventions.
 
 Derive presentation from existing reactive state. Represent mutually
-exclusive interaction states explicitly. Prefer native component capabilities
-and styling utilities. Development inspection should exercise the real
-implementation wherever possible. Introduce abstractions only for
+exclusive interaction states explicitly. Development inspection should exercise
+the real implementation wherever possible. Introduce abstractions only for
 demonstrated independent responsibilities.
 
 ## Internal Codex coordination

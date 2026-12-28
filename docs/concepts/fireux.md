@@ -133,10 +133,7 @@ and interactions. Avoid routing internal state
 through parents via chains of props, callbacks, events or `v-model` bindings.
 Reuse editors, forms and workflows where their responsibilities match.
 Keep acquisition and mutations with their owners and domain interpretation
-out of presentation. Follow the [presentation guidance](../../AGENTS.md#composition-and-presentation).
-
-Use minor Tailwind adjustments within authorised presentation work. Avoid
-accumulating arbitrary utilities or duplicating native responsive behaviour.
+out of presentation. Follow the repository’s [composition and styling rules](../../AGENTS.md#composition-and-presentation).
 
 Use the following roles where needed. They do not require separate components.
 
