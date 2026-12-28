@@ -66,6 +66,12 @@ could be affected. Keep new test infrastructure at the repository root.
 Inherit shared styles and Nuxt UI defaults. Justify custom presentation.
 Daniel owns visual direction. Mockups alone do not authorise new design conventions.
 
+Derive presentation from existing reactive state. Represent mutually
+exclusive interaction states explicitly. Prefer native component capabilities
+and styling utilities. Development inspection should exercise the real
+implementation wherever possible. Introduce abstractions only for
+demonstrated independent responsibilities.
+
 ## Internal Codex coordination
 
 C1–C7 may communicate internally on authorised work. C7 may assign approved
