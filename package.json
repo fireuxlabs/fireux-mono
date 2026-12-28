@@ -61,7 +61,7 @@
     "@tiptap/y-tiptap": "3.3.3",
     "@types/node": "catalog:",
     "@typescript-eslint/parser": "^8.50.0",
-    "@vueuse/core": "13.9.0",
+    "@vueuse/core": "catalog:",
     "eslint": "^9.39.4",
     "firebase": "catalog:",
     "firebase-admin": "catalog:",

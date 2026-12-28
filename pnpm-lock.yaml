@@ -40,6 +40,9 @@ catalogs:
     '@vite-pwa/nuxt':
       specifier: 1.1.1
       version: 1.1.1
+    '@vueuse/core':
+      specifier: 13.9.0
+      version: 13.9.0
     firebase:
       specifier: 12.19.0
       version: 12.19.0
@@ -135,7 +138,7 @@ importers:
         specifier: ^8.50.0
         version: 8.50.0(eslint@9.39.4(jiti@2.7.0))(typescript@5.9.2)
       '@vueuse/core':
-        specifier: 13.9.0
+        specifier: 'catalog:'
         version: 13.9.0(vue@3.5.48(typescript@5.9.2))
       eslint:
         specifier: ^9.39.4
@@ -408,6 +411,9 @@ importers:
 
   packages/extensions/fireux-blogs:
     dependencies:
+      '@vueuse/core':
+        specifier: 'catalog:'
+        version: 13.9.0(vue@3.5.48(typescript@5.9.2))
       dompurify:
         specifier: ^3.2.7
         version: 3.3.1
@@ -630,6 +636,9 @@ importers:
 
   packages/extensions/fireux-products:
     dependencies:
+      '@vueuse/core':
+        specifier: 'catalog:'
+        version: 13.9.0(vue@3.5.48(typescript@5.9.2))
       fireux-core:
         specifier: workspace:*
         version: link:../../core/fireux-core
