@@ -462,12 +462,16 @@ importers:
 
   packages/extensions/fireux-clients:
     dependencies:
-      fireux-core:
-        specifier: workspace:*
-        version: link:../../core/fireux-core
       fireux-workspace:
         specifier: workspace:*
         version: link:../fireux-workspace
+      h3:
+        specifier: 'catalog:'
+        version: 1.15.11
+    devDependencies:
+      firebase-admin:
+        specifier: 'catalog:'
+        version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
 
   packages/extensions/fireux-compliance:
     dependencies:
@@ -621,6 +625,9 @@ importers:
       fireux-workspace:
         specifier: workspace:*
         version: link:../fireux-workspace
+      h3:
+        specifier: 'catalog:'
+        version: 1.15.11
       pdfjs-dist:
         specifier: 5.6.205
         version: 5.6.205
@@ -631,6 +638,9 @@ importers:
         specifier: 7.0.0
         version: 7.0.0
     devDependencies:
+      firebase-admin:
+        specifier: 'catalog:'
+        version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
       fireux-places:
         specifier: workspace:*
         version: link:../fireux-places
@@ -685,12 +695,16 @@ importers:
 
   packages/extensions/fireux-portfolios:
     dependencies:
-      fireux-core:
-        specifier: workspace:*
-        version: link:../../core/fireux-core
       fireux-workspace:
         specifier: workspace:*
         version: link:../fireux-workspace
+      h3:
+        specifier: 'catalog:'
+        version: 1.15.11
+    devDependencies:
+      firebase-admin:
+        specifier: 'catalog:'
+        version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
 
   packages/extensions/fireux-products:
     dependencies:
@@ -707,21 +721,29 @@ importers:
 
   packages/extensions/fireux-projects:
     dependencies:
-      fireux-core:
-        specifier: workspace:*
-        version: link:../../core/fireux-core
       fireux-workspace:
         specifier: workspace:*
         version: link:../fireux-workspace
+      h3:
+        specifier: 'catalog:'
+        version: 1.15.11
+    devDependencies:
+      firebase-admin:
+        specifier: 'catalog:'
+        version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
 
   packages/extensions/fireux-properties:
     dependencies:
-      fireux-core:
-        specifier: workspace:*
-        version: link:../../core/fireux-core
       fireux-workspace:
         specifier: workspace:*
         version: link:../fireux-workspace
+      h3:
+        specifier: 'catalog:'
+        version: 1.15.11
+    devDependencies:
+      firebase-admin:
+        specifier: 'catalog:'
+        version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
 
   packages/extensions/fireux-reservations:
     dependencies:
@@ -807,9 +829,19 @@ importers:
 
   packages/extensions/fireux-workspace:
     dependencies:
+      firebase-admin:
+        specifier: 'catalog:'
+        version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
       fireux-core:
         specifier: workspace:*
         version: link:../../core/fireux-core
+      h3:
+        specifier: 'catalog:'
+        version: 1.15.11
+    devDependencies:
+      '@nuxt/ui':
+        specifier: 'catalog:'
+        version: 4.13.3(cba4f60408ea4d0fbf7fe74ba95b3303)
 
   projects/bringli/bringli-app:
     dependencies:
