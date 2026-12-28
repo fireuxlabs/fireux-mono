@@ -9,21 +9,38 @@
       color="warning"
       variant="subtle"
       role="alert"
+      class="text-start"
       title="That sign-in belongs to another account"
       description="Your guest work is still here. Switching accounts won’t move it, and you may lose access to it permanently."
     >
       <template #actions>
         <UButton label="Stay as guest" :disabled="busy" @click="reset" />
-        <UButton v-if="step === 'confirm'" label="Leave guest work and switch accounts" color="warning" :loading="busy" @click="changeSession('switch')" />
+        <UButton v-if="step === 'confirm'" label="Leave guest work and switch accounts" color="warning" :ui="{ label: 'whitespace-normal' }" :loading="busy" @click="changeSession('switch')" />
         <template v-else>
           <UButton label="Try another account" variant="outline" :loading="busy" @click="changeSession('link')" />
           <UButton label="Switch accounts…" variant="ghost" :disabled="busy" @click="step = 'confirm'" />
         </template>
       </template>
     </UAlert>
-    <UButton v-else-if="user?.isAnonymous" label="Sign in" :loading="busy" @click="changeSession('link')" />
-    <UButton v-else-if="user" label="Sign out" color="neutral" variant="outline" :loading="busy" @click="changeSession('sign-out')" />
-    <UButton v-else label="Sign in with Google" :loading="busy" @click="changeSession('sign-in')" />
+    <UButton
+      v-else-if="user && !user.isAnonymous"
+      label="Sign out"
+      color="neutral"
+      variant="ghost"
+      :loading="busy"
+      @click="changeSession('sign-out')"
+    />
+    <UButton
+      v-else
+      block
+      size="xl"
+      color="neutral"
+      icon="i-logos-google-icon"
+      label="Continue with Google"
+      class="min-h-12 rounded-lg"
+      :loading="busy"
+      @click="changeSession(user?.isAnonymous ? 'link' : 'sign-in')"
+    />
   </div>
 </template>
 
