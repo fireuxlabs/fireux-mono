@@ -9,12 +9,6 @@
     "./layer": "./nuxt.config.ts",
     "./entities/*": "./entities/*.ts"
   },
-  "scripts": {
-    "build": "nuxt-module-build build",
-    "dev": "nuxt-module-build --stub",
-    "postbuild": "rimraf src/**/*.map",
-    "clean": "rimraf dist"
-  },
   "dependencies": {
     "fireux-ai": "workspace:*",
     "fireux-businesses": "workspace:*",
@@ -34,10 +28,6 @@
     "h3": "*",
     "stripe": "*",
     "@vueuse/core": "*"
-  },
-  "devDependencies": {
-    "@nuxt/module-builder": "catalog:",
-    "rimraf": "catalog:"
   },
   "type": "module"
 }

@@ -9,12 +9,6 @@
     "./package.json": "./package.json",
     "./entities/*": "./entities/*.ts"
   },
-  "scripts": {
-    "build": "nuxt-module-build build",
-    "dev": "nuxt-module-build --stub",
-    "postbuild": "rimraf src/**/*.map",
-    "clean": "rimraf dist"
-  },
   "dependencies": {
     "fireux-core": "workspace:*",
     "fireux-places": "workspace:*"
@@ -30,10 +24,6 @@
     "firebase-admin": "*",
     "h3": "*",
     "@vueuse/core": "*"
-  },
-  "devDependencies": {
-    "@nuxt/module-builder": "catalog:",
-    "rimraf": "catalog:"
   },
   "type": "module"
 }

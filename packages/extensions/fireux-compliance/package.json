@@ -12,12 +12,6 @@
     "./package.json": "./package.json",
     "./layer": "./src/runtime/nuxt.config.ts"
   },
-  "scripts": {
-    "build": "nuxt-module-build build",
-    "dev": "nuxt-module-build --stub",
-    "postbuild": "rimraf src/**/*.map",
-    "clean": "rimraf dist"
-  },
   "dependencies": {
     "fireux-core": "workspace:*",
     "fireux-workspace": "workspace:*",
@@ -34,10 +28,6 @@
     "firebase": "^11.10.0",
     "firebase-admin": "*",
     "@vueuse/core": "*"
-  },
-  "devDependencies": {
-    "@nuxt/module-builder": "catalog:",
-    "rimraf": "catalog:"
   },
   "type": "module"
 }

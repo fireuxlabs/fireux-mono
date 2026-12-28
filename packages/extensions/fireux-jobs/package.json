@@ -12,12 +12,6 @@
     "./runtime/*": "./src/runtime/*.ts",
     "./package.json": "./package.json"
   },
-  "scripts": {
-    "build": "nuxt-module-build build",
-    "dev": "nuxt-module-build --stub",
-    "postbuild": "rimraf src/**/*.map",
-    "clean": "rimraf dist"
-  },
   "dependencies": {
     "@internationalized/date": "3.12.4",
     "fireux-core": "workspace:*",
@@ -37,10 +31,6 @@
     "h3": "*",
     "stripe": "*",
     "@vueuse/core": "*"
-  },
-  "devDependencies": {
-    "@nuxt/module-builder": "catalog:",
-    "rimraf": "catalog:"
   },
   "type": "module"
 }

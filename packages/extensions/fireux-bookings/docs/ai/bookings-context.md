@@ -122,15 +122,16 @@ status, and speculative integration plans out of this file.
 ## Verification expectations
 
 - Verify the provider boundary with isolated inputs.
-- Run `pnpm --filter fireux-bookings build` and focused type checks after package
-  changes.
+- From the repository root, run
+  `pnpm exec tsc --noEmit -p packages/extensions/fireux-bookings/tsconfig.json`
+  after package changes. Compare diagnostics with the existing baseline.
 - Run the consuming App's typecheck and verify booking behaviour when its adapter or
   registration changes.
 - For shared surface or form changes, verify the generic Docs preview, Blank sandbox, and
   Interlaken Bike Tours customer flow compile and retain their distinct
   App-owned rules.
 - Verify registration and the route-to-command path for any future UI/API
-  consumer; the package build alone does not prove a booking workflow or live
+  consumer. Type checks alone do not prove a booking workflow or live
   Calendar connection.
 
 ## Living-context maintenance
