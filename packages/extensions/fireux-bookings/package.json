@@ -14,14 +14,16 @@
   },
   "peerDependencies": {
     "nuxt": "^4.4.0",
-    "@nuxt/kit": "^4.4.0",
-    "@nuxt/schema": "^4.4.0",
-    "vue": "^3.5.40",
-    "h3": "^1.15.4"
+    "vue": "^3.5.40"
   },
   "type": "module",
   "dependencies": {
     "fireux-core": "workspace:*",
-    "fireux-businesses": "workspace:*"
+    "fireux-businesses": "workspace:*",
+    "@nuxt/kit": "catalog:",
+    "h3": "catalog:"
+  },
+  "devDependencies": {
+    "@nuxt/schema": "catalog:"
   }
 }

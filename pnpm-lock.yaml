@@ -370,13 +370,22 @@ importers:
 
   packages/extensions/fireux-ai:
     dependencies:
+      '@nuxt/kit':
+        specifier: 'catalog:'
+        version: 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@22.18.1)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.96.0)(terser@5.51.4)))
       fireux-core:
         specifier: workspace:*
         version: link:../../core/fireux-core
+      h3:
+        specifier: 'catalog:'
+        version: 1.15.11
       jiti:
         specifier: ^2.7.0
         version: 2.7.0
     devDependencies:
+      '@nuxt/schema':
+        specifier: 'catalog:'
+        version: 4.7.1
       typescript:
         specifier: 'catalog:'
         version: 5.9.2
@@ -411,6 +420,9 @@ importers:
 
   packages/extensions/fireux-blogs:
     dependencies:
+      '@nuxt/kit':
+        specifier: 'catalog:'
+        version: 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@22.18.1)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.96.0)(terser@5.51.4)))
       '@vueuse/core':
         specifier: 'catalog:'
         version: 13.9.0(vue@3.5.48(typescript@5.9.2))
@@ -420,24 +432,54 @@ importers:
       fireux-core:
         specifier: workspace:*
         version: link:../../core/fireux-core
+      h3:
+        specifier: 'catalog:'
+        version: 1.15.11
+    devDependencies:
+      '@nuxt/schema':
+        specifier: 'catalog:'
+        version: 4.7.1
+      '@nuxt/ui':
+        specifier: 'catalog:'
+        version: 4.13.3(cba4f60408ea4d0fbf7fe74ba95b3303)
 
   packages/extensions/fireux-bookings:
     dependencies:
+      '@nuxt/kit':
+        specifier: 'catalog:'
+        version: 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@22.18.1)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.96.0)(terser@5.51.4)))
       fireux-businesses:
         specifier: workspace:*
         version: link:../fireux-businesses
       fireux-core:
         specifier: workspace:*
         version: link:../../core/fireux-core
+      h3:
+        specifier: 'catalog:'
+        version: 1.15.11
+    devDependencies:
+      '@nuxt/schema':
+        specifier: 'catalog:'
+        version: 4.7.1
 
   packages/extensions/fireux-businesses:
     dependencies:
+      '@nuxt/kit':
+        specifier: 'catalog:'
+        version: 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@22.18.1)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.96.0)(terser@5.51.4)))
       fireux-core:
         specifier: workspace:*
         version: link:../../core/fireux-core
       fireux-places:
         specifier: workspace:*
         version: link:../fireux-places
+      h3:
+        specifier: 'catalog:'
+        version: 1.15.11
+    devDependencies:
+      '@nuxt/schema':
+        specifier: 'catalog:'
+        version: 4.7.1
 
   packages/extensions/fireux-clients:
     dependencies:
@@ -454,18 +496,19 @@ importers:
 
   packages/extensions/fireux-compliance:
     dependencies:
+      '@nuxt/kit':
+        specifier: 'catalog:'
+        version: 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@22.18.1)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.96.0)(terser@5.51.4)))
       fireux-core:
         specifier: workspace:*
         version: link:../../core/fireux-core
       fireux-properties:
         specifier: workspace:*
         version: link:../fireux-properties
-      fireux-tasks:
-        specifier: workspace:*
-        version: link:../fireux-tasks
-      fireux-workspace:
-        specifier: workspace:*
-        version: link:../fireux-workspace
+    devDependencies:
+      '@nuxt/schema':
+        specifier: 'catalog:'
+        version: 4.7.1
 
   packages/extensions/fireux-docs:
     dependencies:
@@ -488,6 +531,9 @@ importers:
 
   packages/extensions/fireux-documents:
     dependencies:
+      '@nuxt/kit':
+        specifier: 'catalog:'
+        version: 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@22.18.1)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.96.0)(terser@5.51.4)))
       fireux-core:
         specifier: workspace:*
         version: link:../../core/fireux-core
@@ -497,9 +543,13 @@ importers:
       fireux-tasks:
         specifier: workspace:*
         version: link:../fireux-tasks
-      fireux-workspace:
-        specifier: workspace:*
-        version: link:../fireux-workspace
+      h3:
+        specifier: 'catalog:'
+        version: 1.15.11
+    devDependencies:
+      '@nuxt/schema':
+        specifier: 'catalog:'
+        version: 4.7.1
 
   packages/extensions/fireux-ecosystem:
     dependencies:
@@ -516,22 +566,22 @@ importers:
 
   packages/extensions/fireux-finance:
     dependencies:
+      '@nuxt/kit':
+        specifier: 'catalog:'
+        version: 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@22.18.1)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.96.0)(terser@5.51.4)))
       fireux-core:
         specifier: workspace:*
         version: link:../../core/fireux-core
     devDependencies:
-      '@nuxt/kit':
-        specifier: 'catalog:'
-        version: 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@22.18.1)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.96.0)(terser@5.51.4)))
-      '@nuxt/schema':
-        specifier: 'catalog:'
-        version: 4.7.1
       vue:
         specifier: 'catalog:'
         version: 3.5.48(typescript@5.9.2)
 
   packages/extensions/fireux-go-qr:
     dependencies:
+      '@nuxt/kit':
+        specifier: 'catalog:'
+        version: 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@22.18.1)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.96.0)(terser@5.51.4)))
       fireux-core:
         specifier: workspace:*
         version: link:../../core/fireux-core
@@ -547,6 +597,9 @@ importers:
       '@internationalized/date':
         specifier: 3.12.4
         version: 3.12.4
+      '@nuxt/kit':
+        specifier: 'catalog:'
+        version: 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@22.18.1)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.96.0)(terser@5.51.4)))
       fireux-businesses:
         specifier: workspace:*
         version: link:../fireux-businesses
@@ -559,6 +612,13 @@ importers:
       fireux-places:
         specifier: workspace:*
         version: link:../fireux-places
+      h3:
+        specifier: 'catalog:'
+        version: 1.15.11
+    devDependencies:
+      '@nuxt/schema':
+        specifier: 'catalog:'
+        version: 4.7.1
 
   packages/extensions/fireux-kitchens:
     dependencies:
@@ -596,15 +656,18 @@ importers:
 
   packages/extensions/fireux-marketplace:
     dependencies:
+      '@nuxt/kit':
+        specifier: 'catalog:'
+        version: 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@22.18.1)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.96.0)(terser@5.51.4)))
       fireux-core:
         specifier: workspace:*
         version: link:../../core/fireux-core
       fireux-finance:
         specifier: workspace:*
         version: link:../fireux-finance
-      fireux-suppliers:
-        specifier: workspace:*
-        version: link:../fireux-suppliers
+      h3:
+        specifier: 'catalog:'
+        version: 1.15.11
 
   packages/extensions/fireux-notifications:
     dependencies:
@@ -614,12 +677,22 @@ importers:
 
   packages/extensions/fireux-places:
     dependencies:
+      '@nuxt/kit':
+        specifier: 'catalog:'
+        version: 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@22.18.1)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.96.0)(terser@5.51.4)))
       fireux-ai:
         specifier: workspace:*
         version: link:../fireux-ai
       fireux-core:
         specifier: workspace:*
         version: link:../../core/fireux-core
+      h3:
+        specifier: 'catalog:'
+        version: 1.15.11
+    devDependencies:
+      '@nuxt/schema':
+        specifier: 'catalog:'
+        version: 4.7.1
 
   packages/extensions/fireux-portfolios:
     dependencies:
@@ -636,12 +709,25 @@ importers:
 
   packages/extensions/fireux-products:
     dependencies:
+      '@nuxt/kit':
+        specifier: 'catalog:'
+        version: 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@22.18.1)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.96.0)(terser@5.51.4)))
       '@vueuse/core':
         specifier: 'catalog:'
         version: 13.9.0(vue@3.5.48(typescript@5.9.2))
       fireux-core:
         specifier: workspace:*
         version: link:../../core/fireux-core
+      h3:
+        specifier: 'catalog:'
+        version: 1.15.11
+    devDependencies:
+      '@nuxt/schema':
+        specifier: 'catalog:'
+        version: 4.7.1
+      '@nuxt/ui':
+        specifier: 'catalog:'
+        version: 4.13.3(cba4f60408ea4d0fbf7fe74ba95b3303)
 
   packages/extensions/fireux-projects:
     dependencies:
@@ -671,6 +757,9 @@ importers:
 
   packages/extensions/fireux-reservations:
     dependencies:
+      '@nuxt/kit':
+        specifier: 'catalog:'
+        version: 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@22.18.1)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.96.0)(terser@5.51.4)))
       fireux-core:
         specifier: workspace:*
         version: link:../../core/fireux-core
@@ -680,12 +769,19 @@ importers:
       fireux-properties:
         specifier: workspace:*
         version: link:../fireux-properties
-      fireux-workspace:
-        specifier: workspace:*
-        version: link:../fireux-workspace
+      h3:
+        specifier: 'catalog:'
+        version: 1.15.11
+    devDependencies:
+      '@nuxt/schema':
+        specifier: 'catalog:'
+        version: 4.7.1
 
   packages/extensions/fireux-sproochli:
     dependencies:
+      '@nuxt/kit':
+        specifier: 'catalog:'
+        version: 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@22.18.1)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.96.0)(terser@5.51.4)))
       fireux-core:
         specifier: workspace:*
         version: link:../../core/fireux-core
@@ -695,6 +791,9 @@ importers:
 
   packages/extensions/fireux-suppliers:
     dependencies:
+      '@nuxt/kit':
+        specifier: 'catalog:'
+        version: 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@22.18.1)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.96.0)(terser@5.51.4)))
       fireux-ai:
         specifier: workspace:*
         version: link:../fireux-ai
@@ -710,18 +809,28 @@ importers:
       fireux-products:
         specifier: workspace:*
         version: link:../fireux-products
+      h3:
+        specifier: 'catalog:'
+        version: 1.15.11
 
   packages/extensions/fireux-tasks:
     dependencies:
+      '@nuxt/kit':
+        specifier: 'catalog:'
+        version: 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@22.18.1)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.96.0)(terser@5.51.4)))
       fireux-core:
         specifier: workspace:*
         version: link:../../core/fireux-core
       fireux-properties:
         specifier: workspace:*
         version: link:../fireux-properties
-      fireux-workspace:
-        specifier: workspace:*
-        version: link:../fireux-workspace
+      h3:
+        specifier: 'catalog:'
+        version: 1.15.11
+    devDependencies:
+      '@nuxt/schema':
+        specifier: 'catalog:'
+        version: 4.7.1
 
   packages/extensions/fireux-workspace:
     dependencies:

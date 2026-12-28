@@ -15,17 +15,14 @@
   },
   "dependencies": {
     "fireux-core": "workspace:*",
-    "google-auth-library": "catalog:"
+    "google-auth-library": "catalog:",
+    "@nuxt/kit": "catalog:"
   },
   "peerDependencies": {
     "nuxt": "^4.4.0",
-    "@nuxt/kit": "^4.4.0",
-    "@nuxt/schema": "^4.4.0",
     "vue": "^3.5.40",
-    "firebase": "^11.10.0",
-    "firebase-admin": "*",
-    "h3": "*",
-    "stripe": "*"
+    "firebase-admin": "*"
   },
-  "type": "module"
+  "type": "module",
+  "devDependencies": {}
 }
