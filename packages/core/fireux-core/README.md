@@ -170,10 +170,10 @@ does not transfer ownership.
 The [UserPill](app/components/User/Pill.client.vue) links directly to `/account`
 and displays the current identity or Sign in. It stays hidden when browser Auth
 is unavailable or still restoring the session.
-[Account](app/pages/account.vue) renders Auth for sign-in and registered
-sign-out when browser Firebase is configured. Development adds
-[Account previews](app/components/AccountInspection.client.vue) for inspecting
-presentation states. Preview selection does not change Firebase identity.
+[Account](app/pages/account.vue) renders the shared Auth component in development
+and production when browser Firebase is configured. Development also provides
+a collapsible, sanitised [inspection](app/components/AccountInspection.client.vue)
+of the current Firebase identity.
 
 A trusted AppUser document at `apps/{appId}/users/{uid}` establishes participation
 in an admitted App. The App ID and UID come from the document path.
