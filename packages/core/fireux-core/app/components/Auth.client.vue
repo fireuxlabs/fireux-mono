@@ -1,40 +1,34 @@
 <!-- packages/core/fireux-core/app/components/Auth.client.vue -->
 <template>
-  <UPageCard
-    v-if="auth"
-    as="section"
-    :description="user?.isAnonymous ? 'Sign in with Google to keep access to your guest work on other devices.' : user === null ? 'Sign in to access your account.' : undefined"
-  >
-    <template #title><h2>{{ user?.isAnonymous ? 'Guest account' : user ? 'Your account' : user === null ? 'Sign in' : 'Account' }}</h2></template>
-
+  <UPageCard v-if="auth" :as="{ root: 'section', title: 'h2' }" v-bind="heading">
     <template v-if="user && !user.isAnonymous" #description>
       <UUser
         :name="user.displayName || user.email || 'Signed in'"
         :description="user.displayName ? user.email ?? undefined : undefined"
         :avatar="{ src: user.photoURL ?? undefined }"
-        size="lg" class="account-identity"
+        size="lg" class="mbs-3"
       />
     </template>
 
-    <template v-if="error || user === undefined || conflict || linked" #header>
+    <template v-if="error || user === undefined || step !== 'idle'" #header>
       <UAlert
-        v-if="conflict"
+        v-if="showConflict"
         color="warning"
         variant="subtle"
         role="alert"
         title="That sign-in belongs to another account"
         description="Your guest work is still here. Switching accounts won’t move it, and you may lose access to it permanently."
       />
-      <UAlert v-if="linked" color="success" variant="subtle" role="status" title="Your guest account is now linked to Google." />
       <UAlert v-if="error" role="alert" color="error" variant="subtle" :title="error" />
+      <UAlert v-else-if="step === 'linked'" color="success" variant="subtle" role="status" title="Your guest account is now linked to Google." />
       <p v-if="user === undefined" role="status">Checking sign-in…</p>
     </template>
 
     <template v-if="user !== undefined" #footer>
-      <template v-if="conflict">
+      <template v-if="showConflict">
         <UButton label="Stay as guest" :disabled="busy" @click="reset" />
-        <UButton v-if="!confirmSwitch" label="Try another account" variant="outline" :loading="busy" @click="changeSession('link')" />
-        <UButton v-if="!confirmSwitch" label="Switch accounts…" variant="ghost" :disabled="busy" @click="confirmSwitch = true" />
+        <UButton v-if="step === 'conflict'" label="Try another account" variant="outline" :loading="busy" @click="changeSession('link')" />
+        <UButton v-if="step === 'conflict'" label="Switch accounts…" variant="ghost" :disabled="busy" @click="step = 'confirm'" />
         <UButton v-else label="Leave guest work and switch accounts" color="warning" :loading="busy" @click="changeSession('switch')" />
       </template>
       <UButton v-else-if="user?.isAnonymous" label="Sign in" :loading="busy" @click="changeSession('link')" />
@@ -52,29 +46,38 @@ const provider = new GoogleAuthProvider()
 const { auth, user } = useAuth()
 const busy = ref(false)
 const error = ref('')
+const step = ref<'idle' | 'conflict' | 'confirm' | 'linked'>('idle')
+const showConflict = computed(() => user.value?.isAnonymous && (step.value === 'conflict' || step.value === 'confirm'))
+const heading = computed(() => {
+  const account = user.value
+  if (account === undefined) return { title: 'Account' }
+  if (!account) return { title: 'Sign in', description: 'Sign in to access your account.' }
+  if (account.isAnonymous) return { title: 'Guest account', description: 'Sign in with Google to keep access to your guest work on other devices.' }
+  return { title: 'Your account' }
+})
 
-const conflict = ref(false)
-const confirmSwitch = ref(false)
-const linked = ref(false)
-
+// A popup can finish after switching away and back to the same user.
+let revision = 0
 function reset() {
+  revision++
   error.value = ''
-  linked.value = false
-  conflict.value = false
-  confirmSwitch.value = false
+  step.value = 'idle'
 }
 
-watch(() => user.value?.uid, reset, { flush: 'sync' })
+watch(() => toRaw(user.value), reset, { flush: 'sync' })
 
 async function changeSession(action: 'sign-in' | 'link' | 'switch' | 'sign-out') {
   if (!auth || user.value === undefined || busy.value) return
   const account = auth.currentUser
-  if (account !== toRaw(user.value)) return
+  const started = revision
+  const current = () => started === revision && account === auth.currentUser && account === toRaw(user.value)
+  if (!current()) return
   if (action === 'sign-in' && account) return
-  if (action === 'switch' && (!account?.isAnonymous || !conflict.value || !confirmSwitch.value)) return
+  if (action === 'sign-out' && (!account || account.isAnonymous)) return
+  if (action === 'switch' && (!account?.isAnonymous || step.value !== 'confirm')) return
 
   busy.value = true
-  reset()
+  error.value = ''
   try {
     if (action === 'link') {
       if (!account?.isAnonymous) return
@@ -82,7 +85,7 @@ async function changeSession(action: 'sign-in' | 'link' | 'switch' | 'sign-out')
         await linkWithPopup(account, provider)
       } catch (cause) {
         const code = (cause as { code?: string }).code
-        if (auth.currentUser !== account || (code !== 'auth/network-request-failed' && code !== 'auth/provider-already-linked')) {
+        if (!current() || (code !== 'auth/network-request-failed' && code !== 'auth/provider-already-linked')) {
           throw cause
         }
         // Firebase may have committed the link before the response was lost.
@@ -90,23 +93,28 @@ async function changeSession(action: 'sign-in' | 'link' | 'switch' | 'sign-out')
         if (!account.providerData.some(entry => entry.providerId === provider.providerId)) throw cause
       }
 
-      if (auth.currentUser !== account || account.isAnonymous) throw new Error('Account changed')
+      if (!current()) return
+      if (account.isAnonymous) throw new Error('Link unconfirmed')
       // Linking mutates the same Firebase User in place.
       triggerRef(user)
+      step.value = 'linked'
       await account.getIdToken(true)
-      if (auth.currentUser !== account) return
-      linked.value = true
     } else if (action === 'sign-out') {
+      step.value = 'idle'
       await signOut(auth)
     } else {
       await signInWithPopup(auth, provider)
     }
   } catch (cause) {
-    if (account !== auth.currentUser) return
+    if (!current()) return
+    if (step.value === 'linked') {
+      error.value = 'Your guest account is linked to Google, but the session could not refresh. Reload this page.'
+      return
+    }
     const code = (cause as { code?: string }).code
     if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return
     if (action === 'link' && ['auth/credential-already-in-use', 'auth/email-already-in-use', 'auth/account-exists-with-different-credential'].includes(code ?? '')) {
-      conflict.value = true
+      step.value = 'conflict'
     } else if (code === 'auth/popup-blocked') {
       error.value = 'Allow pop-ups for this site and try again.'
     } else if (action === 'link') {
@@ -119,9 +127,3 @@ async function changeSession(action: 'sign-in' | 'link' | 'switch' | 'sign-out')
   }
 }
 </script>
-
-<style scoped>
-.account-identity {
-  margin-block-start: calc(var(--spacing) * 3);
-}
-</style>
