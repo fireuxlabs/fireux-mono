@@ -1,3 +1,4 @@
+// packages/ecosystem/fireux-misebox/nuxt.config.ts
 import { ecosystemConfig } from './src/config/firebase/ecosystem.config'
 
 export default defineNuxtConfig({

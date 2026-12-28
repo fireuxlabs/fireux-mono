@@ -14,31 +14,18 @@
     "./package.json": "./package.json",
     "./layer": "./src/runtime/nuxt.config.ts"
   },
-  "scripts": {
-    "build": "nuxt-module-build build",
-    "dev": "nuxt-module-build --stub",
-    "postbuild": "rimraf src/**/*.map",
-    "clean": "rimraf dist"
-  },
   "dependencies": {
-    "fireux-core": "workspace:*"
+    "fireux-core": "workspace:*",
+    "@nuxt/kit": "catalog:",
+    "h3": "catalog:"
   },
   "peerDependencies": {
     "nuxt": "^4.1.0",
-    "@nuxt/kit": "^4.1.0",
-    "@nuxt/schema": "^4.1.0",
     "vue": "^3.5.40",
-    "vue-router": "^5.2.0",
-    "vuefire": "^3.2.2",
     "firebase": "^11.10.0",
-    "firebase-admin": "*",
-    "h3": "*",
-    "stripe": "*",
-    "@vueuse/core": "*"
+    "firebase-admin": "*"
   },
   "devDependencies": {
-    "@nuxt/module-builder": "catalog:",
-    "rimraf": "catalog:",
-    "glob": "^11.0.3"
+    "@nuxt/schema": "catalog:"
   }
 }

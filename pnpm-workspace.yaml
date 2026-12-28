@@ -20,7 +20,6 @@ catalog:
   '@iconify-json/lucide': 1.2.82
   '@nuxt/icon': 2.5.1
   '@nuxt/kit': 4.7.1
-  '@nuxt/module-builder': 1.0.2
   '@nuxt/schema': 4.7.1
   '@nuxt/ui': 4.13.3
   '@types/node': 22.18.1

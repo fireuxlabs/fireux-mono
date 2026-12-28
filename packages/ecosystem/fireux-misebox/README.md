@@ -1,11 +1,11 @@
 <!-- packages/ecosystem/fireux-misebox/README.md -->
 # Misebox ecosystem
 
-This package owns shared Misebox App composition and ecosystem configuration.
-Use [the native layer](nuxt.config.ts) for Core inheritance and the
-[Firebase binding](src/config/firebase/ecosystem.config.ts). The [module](src/module.ts)
-is historical. See the
-[Misebox context](docs/ai/misebox-context.md) for ecosystem and App ownership.
+The native [Misebox App](../../../projects/misebox/misebox-app/nuxt.config.ts)
+selects Kitchen, Workspace and [the Misebox layer](nuxt.config.ts). The layer supplies
+the [Firebase binding](src/config/firebase/ecosystem.config.ts). The App opts into guest Auth.
+See the [Misebox context](docs/ai/misebox-context.md) for ownership.
+The [historical module](src/module.ts) depends on retired Core wiring.
 Use the [Template One context](docs/ai/templates-context.md) for storefront work.
 
 ## Misebox Item
