@@ -1,11 +1,11 @@
 // packages/extensions/fireux-projects/entities/Project/server/read.ts
-import type { WorkspaceEntity } from 'fireux-workspace/entity'
 import type { DocumentSnapshot, Transaction } from 'firebase-admin/firestore'
 import {
   readWorkspaceEntityCollection, readWorkspaceEntityDetail,
   requireWorkspaceEntity, type WorkspaceEntityScope,
 } from 'fireux-workspace/server/read'
 import { createError, getRouterParam, type H3Event } from 'h3'
+import type { Project } from '../shared/project.model'
 
 export function requireProjectWorkspace(event: H3Event) {
   return requireWorkspaceEntity(event, { type: 'project', collection: 'projects' })
@@ -14,7 +14,7 @@ export function requireProjectWorkspace(event: H3Event) {
 function toProjectResponse(snapshot: DocumentSnapshot) {
   const { name, description } = snapshot.data() ?? {}
   if (typeof name !== 'string' || !name.trim() || typeof description !== 'string') return
-  return { id: snapshot.id, name, description } satisfies WorkspaceEntity & { id: string }
+  return { id: snapshot.id, name, description } satisfies Project & { id: string }
 }
 
 export async function readProjectCollection(event: H3Event) {

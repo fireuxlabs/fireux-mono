@@ -1,86 +1,57 @@
 // packages/extensions/fireux-projects/entities/Project/composables/useProject.ts
-import type { WorkspaceEntity } from 'fireux-workspace/entity'
 import type { MaybeRefOrGetter } from 'vue'
+import type { Project, ProjectCreationInput } from '../shared/project.model'
 
-export function useProject(source: MaybeRefOrGetter<string | undefined>) {
+export function useProject() {
   const { user } = useAuth()
   const { $firebaseFetch } = useNuxtApp()
-  const id = toRef(source)
-  const path = computed(() => `/api/project/${encodeURIComponent(id.value ?? '')}` as const)
-  const scopeKey = computed(() => `project:detail:${user.value?.uid ?? ''}:${path.value}`)
+  const path = (id: string) => `/api/project/${encodeURIComponent(id)}` as const
+  const key = (id: string) => `project:detail:${user.value?.uid ?? ''}:${path(id)}`
 
-  const { data, status, error, refresh, clear } = useFirebaseFetch(path, {
-    key: scopeKey,
-    enabled: () => !!user.value && !!id.value && id.value !== '.' && id.value !== '..',
-  })
+  const collectionKey = () => `project:collection:${user.value?.uid ?? ''}`
 
-  const project = computed(() =>
-    user.value && status.value === 'success' && data.value?.id === id.value ? data.value : undefined,
-  )
-
-  async function create(signal: AbortSignal): Promise<boolean> {
-    const uid = user.value?.uid
-    if (!uid || id.value || signal.aborted) return false
-    await $firebaseFetch('/api/project', { method: 'POST', signal })
-    return !signal.aborted && user.value?.uid === uid
+  function collection() {
+    return useFirebaseFetch('/api/project', { key: collectionKey })
   }
 
-  async function update(changes: Partial<WorkspaceEntity>, signal: AbortSignal) {
-    if (signal.aborted) return
-    if (!project.value) throw new Error('Project editing is unavailable.')
-    const scope = scopeKey.value
+  function detail(source: MaybeRefOrGetter<string | undefined>) {
+    const id = toRef(source)
+    return useFirebaseFetch(() => path(id.value ?? ''), {
+      key: () => key(id.value ?? ''),
+      enabled: () => !!id.value && id.value !== '.' && id.value !== '..',
+    })
+  }
+
+  function read(): ReturnType<typeof collection>
+  function read(id: MaybeRefOrGetter<string | undefined>): ReturnType<typeof detail>
+  function read(...args: [] | [MaybeRefOrGetter<string | undefined>]) {
+    return args.length ? detail(args[0]) : collection()
+  }
+
+  async function create(input: ProjectCreationInput, signal?: AbortSignal) {
+    const saved = await $firebaseFetch('/api/project', { method: 'POST', body: input, signal })
+    if (!saved) throw new Error('Project creation returned no project.')
+    void refreshNuxtData(collectionKey())
+    return saved
+  }
+
+  async function update(id: string, changes: Partial<Project>, signal?: AbortSignal) {
+    if (!id || id === '.' || id === '..') throw new Error('Invalid Project ID.')
+    const keys = [collectionKey(), key(id)]
     try {
-      const saved = await $firebaseFetch(path.value, { method: 'PATCH', body: changes, signal })
-      if (signal.aborted || scope !== scopeKey.value || !project.value) return
-      data.value = { ...project.value, ...saved }
+      const saved = await $firebaseFetch(path(id), { method: 'PATCH', body: changes, signal })
+      if (saved.id !== id) throw new Error('Unexpected Project response.')
+      void refreshNuxtData(keys)
       return saved
     } catch (cause) {
-      const code = (cause as { statusCode?: number })?.statusCode
-      if (!signal.aborted && scope === scopeKey.value && (code === 401 || code === 403 || code === 404)) {
-        clear()
-        error.value = createError({ statusCode: code })
-        status.value = 'error'
+      const code = (cause as { statusCode?: number }).statusCode
+      if (!signal?.aborted && (code === 401 || code === 403 || code === 404)) {
+        clearNuxtData(keys)
+        void refreshNuxtData(keys)
       }
       throw cause
     }
   }
 
-  return { project, status, error, refresh, create, update }
-}
-
-export type ProjectCreationInput = { name: string; description?: string }
-
-export function useProjectCollection() {
-  const { user } = useAuth()
-  const { $firebaseFetch } = useNuxtApp()
-  const { data, status, error, refresh } = useFirebaseFetch('/api/project', {
-    key: () => `project:collection:${user.value?.uid ?? ''}`,
-    enabled: () => !!user.value,
-  })
-
-  const creation = shallowRef<AbortController>()
-  function cancelCreation() {
-    creation.value?.abort()
-    creation.value = undefined
-  }
-  watch(() => user.value?.uid, cancelCreation, { flush: 'sync' })
-  onScopeDispose(cancelCreation)
-
-  async function create(input: ProjectCreationInput) {
-    if (!user.value || creation.value) return
-    const request = new AbortController()
-    creation.value = request
-    try {
-      const project = await $firebaseFetch('/api/project', { method: 'POST', body: input, signal: request.signal })
-      if (!request.signal.aborted && project) return project
-    } finally {
-      if (creation.value === request) creation.value = undefined
-    }
-  }
-
-  return {
-    projects: computed(() => user.value && status.value === 'success' ? data.value : undefined),
-    status, error, refresh, create,
-    creating: computed(() => !!creation.value),
-  }
+  return { read, create, update }
 }

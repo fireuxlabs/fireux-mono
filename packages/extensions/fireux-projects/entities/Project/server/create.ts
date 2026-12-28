@@ -1,8 +1,9 @@
 // packages/extensions/fireux-projects/entities/Project/server/create.ts
-import { readWorkspaceChanges, type WorkspaceEntity } from 'fireux-workspace/entity'
+import { readWorkspaceChanges } from 'fireux-workspace/entity'
 import { createWorkspaceEntity } from 'fireux-workspace/server/create'
 import { createError, readRawBody, sendNoContent, setResponseStatus, type H3Event } from 'h3'
 import { requireProjectWorkspace } from './read'
+import type { Project } from '../shared/project.model'
 
 function projectFields(raw: string) {
   let input: unknown
@@ -22,7 +23,7 @@ function projectFields(raw: string) {
 export async function createProject(event: H3Event) {
   const scope = await requireProjectWorkspace(event)
   const raw = await readRawBody(event)
-  const document: WorkspaceEntity = raw ? projectFields(raw) : { name: 'My Project', description: '' }
+  const document: Project = raw ? projectFields(raw) : { name: 'My Project', description: '' }
   const id = await createWorkspaceEntity(scope, document, raw ? 'explicit' : 'initial')
   if (!id) return sendNoContent(event, 204)
 

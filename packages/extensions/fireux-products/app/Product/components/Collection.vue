@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-products/app/Product/components/Collection.vue -->
 <template>
   <section aria-label="Katalog" class="product-collection">
     <UPageHeader :as="{ title: 'h2' }" title="Katalog" />
@@ -16,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-const { data, error, status } = await useFetch('/api/product/collection', { retry: 0 })
+const { data, error, status } = await useProduct().read()
 </script>
 
 <style scoped>

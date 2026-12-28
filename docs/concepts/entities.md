@@ -70,6 +70,33 @@ do not determine [Workspace access](workspace.md#context-and-capabilities).
 Use the [Firestore coverage map](firestore-entity.md) and owning package
 READMEs to verify storage and authority for a concrete feature.
 
+## Entity operations
+
+Expose only the operations the Entity supports through one principal `useX()`
+composable. Use native [Nitro routes](fireux.md#nitro-routes) for HTTP operations.
+
+| Operation | Route file | Result |
+| --- | --- | --- |
+| `read()` | `index.get.ts` | Reactive Collection |
+| `read(id)` | `[id].get.ts` | Reactive Detail |
+| `create(input)` | `index.post.ts` | Saved Entity including its ID |
+| `update(id, changes)` | `[id].patch.ts` | Saved Entity including its ID |
+| `delete(id)` | `[id].delete.ts` | `void` |
+
+Only an omitted argument selects Collection. If the caller supplies an
+unresolved ID, wait without fetching. Fetch Detail when the ID resolves
+or changes. Expose native Nuxt `data`, `status`, `error` and `refresh`.
+
+The Entity owns its model, validation, domain rules, server operations and
+reconciliation of mounted reads. Return the server's saved result directly.
+Core owns authenticated transport and account isolation. A shared Entity
+supplies both client and server implementation. The prototype used nine
+files. Choose files according to the responsibilities each Entity needs.
+
+The active scope covers Project, Product, Kitchen, Item, Menu, Client,
+Portfolio and Property. The other 22 reviewed candidates remain deferred
+or owned by their existing capabilities and do not constrain this contract.
+
 ## Entity and Workspace patterns
 
 Use the [principal acquisition contract](fireux.md#client-acquisition) and

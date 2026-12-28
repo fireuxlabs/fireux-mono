@@ -4,8 +4,6 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'default', key: route => route.path })
-
-const route = useRoute()
-const id = computed(() => typeof route.params.id === 'string' ? route.params.id : undefined)
+definePageMeta({ layout: 'default', key: route => route.path, props: true })
+defineProps<{ id: string }>()
 </script>

@@ -1,15 +1,16 @@
+<!-- projects/fireux/holzworm/app/pages/products/[id].vue -->
 <template>
   <UContainer class="product-page">
     <nav aria-label="Katalog">
       <UButton to="/" label="Zurück zum Katalog" color="neutral" variant="outline" />
     </nav>
-    <ProductDetail :id="id" :key="id" />
+    <ProductDetail :id="id" />
   </UContainer>
 </template>
 
 <script setup lang="ts">
-const route = useRoute()
-const id = computed(() => String(route.params.id))
+definePageMeta({ props: true })
+defineProps<{ id: string }>()
 </script>
 
 <style scoped>

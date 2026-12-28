@@ -1,3 +1,4 @@
+// packages/extensions/fireux-products/server/api/product/index.get.ts
 import { createError, defineEventHandler, setResponseHeader } from 'h3'
 import { readProductCollection } from '../../product/read'
 

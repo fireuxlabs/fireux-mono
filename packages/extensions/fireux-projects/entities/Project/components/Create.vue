@@ -19,12 +19,10 @@
 
 <script setup lang="ts">
 import { workspaceDescriptionLimit, workspaceNameLimit } from 'fireux-workspace/entity'
-import type { ProjectCreationInput } from '../composables/useProject'
-
-const props = defineProps<{
-  createProject: (input: ProjectCreationInput) => Promise<{ id: string } | undefined>
-  submitting: boolean
-}>()
+const { create } = useProject()
+const submitting = ref(false)
+const controller = new AbortController()
+onScopeDispose(() => controller.abort())
 const emit = defineEmits<{ created: [id: string] }>()
 const form = reactive({ name: '', description: '' })
 const failed = ref(false)
@@ -36,14 +34,17 @@ function validate(state: typeof form) {
 }
 
 async function submit() {
-  if (props.submitting) return
+  if (submitting.value) return
+  submitting.value = true
   failed.value = false
 
   try {
-    const project = await props.createProject(form)
-    if (project) emit('created', project.id)
+    const project = await create(form, controller.signal)
+    if (!controller.signal.aborted) emit('created', project.id)
   } catch {
-    failed.value = true
+    if (!controller.signal.aborted) failed.value = true
+  } finally {
+    submitting.value = false
   }
 }
 </script>

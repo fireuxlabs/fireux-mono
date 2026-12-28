@@ -1,8 +1,9 @@
+<!-- packages/extensions/fireux-products/README.md -->
 # FireUX Products
 
-The native Product layer supplies a read-only public catalogue. Holzworm
-extends `fireux-products/layer` alongside `fireux-fireux/nuxt`. Nitro discovers
-`GET /api/product/collection` and `GET /api/product/[id]/detail`. Both use the
+The native Product layer supplies a read-only public catalogue. Holzworm and Tenant
+extend `fireux-products/layer` alongside `fireux-fireux/nuxt`. Nitro discovers
+`GET /api/product` and `GET /api/product/[id]`. Both use the
 configured App's Firebase target and return only published Products with its
 exact `source_app_id`. Each Product's ID comes from `products/{productId}`.
 
@@ -10,7 +11,7 @@ Concepts can appear in a published catalogue with a clear concept label.
 Price is optional and displayed only with a supported currency. The native
 layer has no authoring or checkout endpoints. The layer discovers its
 [Product components](app/Product/components/) under the entity. They use
-native `useFetch` with response types inferred from Nitro.
+[useProduct().read() and read(id)](app/composables/useProduct.ts) with native `useFetch` and response types inferred from Nitro.
 
 ## Historical runtime
 

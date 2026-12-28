@@ -1,5 +1,6 @@
+// packages/extensions/fireux-products/server/api/product/[id].get.ts
 import { createError, defineEventHandler, getRouterParam, setResponseHeader } from 'h3'
-import { readProductDetail } from '../../../product/read'
+import { readProductDetail } from '../../product/read'
 
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Cache-Control', 'no-store')

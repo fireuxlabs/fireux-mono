@@ -20,9 +20,7 @@
     <ProjectCreate
       v-if="current?.participating && current.canCreate"
       :key="user.uid"
-      :create-project="create"
       @created="navigateTo(projectTo($event))"
-      :submitting="creating"
     />
   </section>
   <UEmpty v-else title="No projects available" />
@@ -30,12 +28,11 @@
 
 <script setup lang="ts">
 import { navigateTo } from '#app'
-import { useProjectCollection } from '../composables/useProject'
 
 defineProps<{ projectTo: (id: string) => string }>()
 const { user } = useAuth()
 const { current, error: membershipError } = useWorkspace()
-const { projects, error, create, creating } = useProjectCollection()
+const { data: projects, error } = useProject().read()
 const sorted = computed(() =>
   projects.value?.toSorted((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id))
 )

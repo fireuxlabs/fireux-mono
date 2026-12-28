@@ -1,5 +1,6 @@
+<!-- packages/extensions/fireux-products/app/Product/components/Detail.vue -->
 <template>
-  <ProductDetailCard v-if="data" :product="data" />
+  <ProductDetailCard v-if="status === 'success' && data && data.id === props.id" :product="data" />
   <UEmpty
     v-else-if="error?.statusCode === 404"
     title="Produkt nicht gefunden"
@@ -10,8 +11,5 @@
 
 <script setup lang="ts">
 const props = defineProps<{ id: string }>()
-const { data, error, status } = await useFetch(
-  `/api/product/${encodeURIComponent(props.id)}/detail`,
-  { retry: 0 },
-)
+const { data, error, status } = await useProduct().read(() => props.id)
 </script>
