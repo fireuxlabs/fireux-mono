@@ -1,3 +1,4 @@
+// packages/extensions/fireux-ecosystem/src/config.ts
 import { fileURLToPath } from 'node:url'
 import { defineFireuxApp, type FireuxAppConfig } from 'fireux-app/config'
 

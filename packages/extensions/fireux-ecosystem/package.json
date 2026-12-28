@@ -16,8 +16,7 @@
   },
   "dependencies": {
     "fireux-app": "workspace:*",
-    "fireux-core": "workspace:*",
-    "h3": "catalog:"
+    "fireux-core": "workspace:*"
   },
   "peerDependencies": {
     "@nuxt/schema": "^4.6.1",

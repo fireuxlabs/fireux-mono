@@ -1,3 +1,4 @@
+// packages/extensions/fireux-app/src/defaults.ts
 import type { NuxtConfig } from '@nuxt/schema'
 import { moduleName } from 'fireux-core/config/app/modules'
 

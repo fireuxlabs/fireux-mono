@@ -1,3 +1,4 @@
+// packages/extensions/fireux-app/src/config.ts
 import EslintModule from '@nuxt/eslint'
 import FirebaseModule from 'fireux-core/config/app/firebase'
 import type { NuxtConfig } from '@nuxt/schema'

@@ -540,9 +540,6 @@ importers:
       fireux-core:
         specifier: workspace:*
         version: link:../../core/fireux-core
-      h3:
-        specifier: 'catalog:'
-        version: 1.15.11
     devDependencies:
       typescript:
         specifier: 'catalog:'
