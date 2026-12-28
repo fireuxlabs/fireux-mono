@@ -67,8 +67,11 @@ initializing the browser SDK.
 `NUXT_FIREBASE_DATABASE_ID` selects the server database.
 `runtimeConfig.public.fireux.appId` identifies the FireUX Application.
 Omitting `firebaseClient` leaves browser Auth off. A configured client
-requires a project and browser API key. Hosted Admin reads require an
-explicit development setting.
+requires a project and browser API key. Core has no development switch
+for hosted Admin reads. Local servers can reach the configured project
+using Application Default Credentials. For isolated checks, use a disposable
+demo project and verify loopback emulator endpoints before SDK startup, as
+in the [Misebox test](../../../tests/misebox.test.js).
 
 ## Firestore foundation
 

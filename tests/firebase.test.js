@@ -7,7 +7,6 @@ import { shallowRef, toRaw, watch } from 'vue'
 
 test('Only participating Apps receive the browser fields of the inherited Firebase target', async t => {
   const originalId = process.env.NUXT_FIREBASE_APP_ID
-  process.env.NUXT_FIREBASE_APP_ID = '1:123:web:abcd'
   globalThis.defineNitroPlugin = setup => setup
   globalThis.useRuntimeConfig = event => event.config
   t.after(() => {
@@ -23,25 +22,35 @@ test('Only participating Apps receive the browser fields of the inherited Fireba
     applyConfig = apply
   } } })
 
-  for (const name of ['fireux', 'misebox', 'buenohost', 'fairtrace', 'granite', 'fireux-blank', 'tenant', 'holzworm']) {
-    const enabled = !['fireux-blank', 'tenant', 'holzworm'].includes(name)
-    const path = enabled ? name + '/' + name + '-app' : 'fireux/' + name
-    const { runtimeConfig: config } = await loadNuxtConfig({ cwd: import.meta.dirname + '/../projects/' + path, dotenv: false })
+  const participating = ['fireux', 'misebox', 'buenohost', 'fairtrace', 'granite']
+  const load = async path => (await loadNuxtConfig({
+    cwd: import.meta.dirname + '/../projects/' + path, dotenv: false,
+  })).runtimeConfig
+  for (const [index, name] of participating.entries()) {
+    const appId = '1:123:web:abcd' + index
+    process.env.NUXT_FIREBASE_APP_ID = appId
+    const config = await load(name + '/' + name + '-app')
     const { firebase, public: browser } = config
-    assert.equal(!!browser.firebaseClient, enabled)
-    if (enabled) {
-      assert.equal(firebase.databaseId, name)
-      assert.ok(firebase.projectId && firebase.apiKey && firebase.authDomain)
-      assert.equal(browser.firebaseClient.appId, '1:123:web:abcd')
-    }
+    assert.equal(firebase.databaseId, name)
+    assert.ok(firebase.projectId && firebase.apiKey && firebase.authDomain)
+    assert.equal(browser.fireux.appId, name + '-app')
     firebase.projectId = 'demo-runtime'
+    firebase.databaseId = 'private-database'
     firebase.privateKey = 'server-only'
     applyConfig({ config })
-    if (!enabled) assert.equal(browser.firebaseClient, undefined)
-    else assert.deepEqual(browser.firebaseClient, {
+    assert.deepEqual(browser.firebaseClient, {
       projectId: 'demo-runtime', apiKey: firebase.apiKey, authDomain: firebase.authDomain,
-      appId: '1:123:web:abcd', anonymous: true,
+      appId, anonymous: true,
     })
+  }
+  for (const path of [
+    'fireux/fireux-blank', 'fireux/tenant', 'fireux/holzworm',
+    'slap/interlaken-bike-tours', 'slap/swiss-alpine-guides',
+  ]) {
+    const config = await load(path)
+    assert.ok(!config.firebase?.projectId && !config.firebase?.databaseId)
+    applyConfig({ config })
+    assert.equal(config.public.firebaseClient, undefined)
   }
 })
 
@@ -86,8 +95,12 @@ test('Firebase browser registration and session isolation', async t => {
   }
   const { default: plugin } = await import('../packages/core/fireux-core/app/plugins/firebase.client.ts')
   const start = () => plugin({ vueApp: { use() {} } })
-  await t.test('Opt-out skips Firebase and invalid Web App IDs fail before SDK startup', async () => {
+  await t.test('Opt-out skips Firebase and invalid browser settings fail before SDK startup', async () => {
     assert.deepEqual(await start(), {})
+    for (const invalid of [{ projectId: 'demo/test' }, { apiKey: ' ' }, { authDomain: 'https://invalid.example' }]) {
+      browser.firebaseClient = { ...config, appId: '1:123:web:abcd', ...invalid }
+      await assert.rejects(start(), /Invalid Firebase browser configuration/)
+    }
     for (const appId of [undefined, null, '', ' ', 123, 'misebox-app', '1:123:ios:abcd', '1:123:web:']) {
       browser.firebaseClient = { ...config, appId }
       await assert.rejects(start(), /Invalid Firebase Web App ID/)

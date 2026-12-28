@@ -6,6 +6,7 @@ import { createError, type H3Event } from 'h3'
 export function getFixtureFirestore(event: H3Event) {
   const { projectId, databaseId } = useRuntimeConfig(event).firebase
   if (projectId !== 'demo-fireux-foundation' ||
+    typeof databaseId !== 'string' || !/^[^\s/\\?#]+$/.test(databaseId) ||
     process.env.FIRESTORE_EMULATOR_HOST !== '127.0.0.1:18754') {
     throw createError({ statusCode: 503, statusMessage: 'Fixture emulator required' })
   }

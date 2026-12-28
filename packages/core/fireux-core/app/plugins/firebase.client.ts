@@ -10,9 +10,10 @@ export default defineNuxtPlugin(async ({ vueApp }) => {
   if (!config) return {}
 
   const { projectId, apiKey, authDomain, appId, anonymous } = config
-  if (typeof projectId !== 'string' || !projectId.trim() ||
-      typeof apiKey !== 'string' || !apiKey.trim()) {
-    throw new Error('Firebase browser project and API key are required')
+  const fields = [projectId, apiKey]
+  if (authDomain !== undefined) fields.push(authDomain)
+  if (fields.some(value => typeof value !== 'string' || !/^[^\s/\\?#]+$/.test(value))) {
+    throw new Error('Invalid Firebase browser configuration')
   }
 
   if (typeof appId !== 'string' || !/^\d+:\d+:web:[\w-]+$/.test(appId)) {

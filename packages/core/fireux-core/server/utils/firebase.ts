@@ -7,7 +7,7 @@ import { isFirestoreDocumentId } from './firestore-document-id'
 
 export function getFirebaseAdminApp(event: H3Event) {
   const projectId = useRuntimeConfig(event).firebase?.projectId
-  if (typeof projectId !== 'string' || !projectId.trim()) {
+  if (typeof projectId !== 'string' || !/^[^\s/\\?#]+$/.test(projectId)) {
     throw createError({ statusCode: 503, statusMessage: 'Firebase project is not configured' })
   }
 
@@ -53,7 +53,7 @@ export async function requireFirebaseUser(event: H3Event) {
 
 export function useFirestoreServer(event: H3Event) {
   const databaseId = useRuntimeConfig(event).firebase?.databaseId
-  if (typeof databaseId !== 'string' || !databaseId.trim()) {
+  if (typeof databaseId !== 'string' || !/^[^\s/\\?#]+$/.test(databaseId)) {
     throw createError({ statusCode: 503, statusMessage: 'Firestore database is not configured' })
   }
   return getFirestore(getFirebaseAdminApp(event), databaseId)
