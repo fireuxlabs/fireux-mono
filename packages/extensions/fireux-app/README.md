@@ -1,15 +1,20 @@
+<!-- packages/extensions/fireux-app/README.md -->
 # fireux-app
 
-Standard FireUX App composition. `fireux-app/config` selects Core, Blogs,
+Historical App builder. Its [configuration](src/config.ts) imports retired
+Core modules. See [native App configuration](../../../docs/concepts/app-config.md)
+for current development.
+
+The original `fireux-app/config` recipe selected Core, Blogs,
 Products, AI and the native `fireux-app/layer`. The layer owns shared commercial
 offers, pricing and public landing presentation (including shared motion), legal documents, and the
 Operations, Solutions and Tools catalogue pages and read-only APIs.
 
-Apps own their copy and pricing profiles. Core retains membership, subscription
-access and capacity checks, account consent, neutral controls and layout shells.
+Apps own their copy and pricing profiles. For current Core responsibilities
+see [Core](../../core/fireux-core/README.md).
 Main discovery and child-App composition belong to `fireux-ecosystem`.
 
-## App assembly
+## Historical App assembly
 
 [`defineFireuxApp`](src/config.ts) validates the App recipe and returns native
 Nuxt configuration. [Defaults](src/defaults.ts) supply standard modules and

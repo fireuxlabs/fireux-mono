@@ -18,18 +18,18 @@ Its provisional v0.1 baseline will first be tested end to end with the sixth ind
 
 ## Core
 
-The native Core reset is active in Blank, Holzworm, Misebox, FireUX, the
-[Michel catalogue](projects/fireux/tenant/README.md), [BuenoHost](projects/buenohost/buenohost-app/),
-[Granite](projects/granite/granite-app/) and
-[FairTrace](projects/fairtrace/fairtrace-app/README.md).
-See the [Workspace Entity family](docs/concepts/entities.md#workspace-entity-family).
-Native Apps extend their Ecosystem, which extends [Core](packages/core/fireux-core/README.md).
-Workspace is optional. [Bären Native](projects/misebox/baeren-ringgenberg/native/README.md)
-is deferred. Core provides
-Firebase connectivity, App admission and protected AppUser operations. Start with the [FireUX Canon](docs/concepts/fireux.md) and the
-[current checkpoint](docs/roadmaps/fireux-priorities.md#current-checkpoint)
-for rebuild work. The package and App listings include historical consumers.
-Use the owning README and source for implemented capabilities.
+[Core](packages/core/fireux-core/README.md) provides Firebase connectivity,
+authentication, App admission, AppUser participation and Account.
+The [five Workspace Apps](docs/concepts/entities.md#workspace-entity-family)
+compose their domain layer with [Workspace](packages/extensions/fireux-workspace/README.md).
+Each native App extends its Ecosystem, which extends Core. Start with the
+[Canon](docs/concepts/fireux.md) and the [Misebox App](projects/misebox/misebox-app/README.md)
+for a working example.
+
+Blank, Holzworm and the [Michel catalogue](projects/fireux/tenant/README.md)
+use `fireux-fireux/nuxt` without Workspace. [Bären Native](projects/misebox/baeren-ringgenberg/native/README.md)
+is deferred. The inventory below also includes historical consumers.
+Check the owning README and Nuxt configuration before reusing an example.
 
 | Name          | Purpose                                      | Documentation                                 |
 | ------------- | -------------------------------------------- | --------------------------------------------- |
@@ -43,14 +43,14 @@ Extensions add reusable domains, integrations, and App capabilities.
 | ---------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | `fireux-clients`        | Native Client Workspace for FairTrace.                      | [README](packages/extensions/fireux-clients/README.md)        |
 | `fireux-ai`            | Shared AI providers, execution, and presentation.            | [README](packages/extensions/fireux-ai/README.md)            |
-| `fireux-app`           | Standard App assembly and shared public surfaces.            | [README](packages/extensions/fireux-app/README.md)           |
+| `fireux-app` | Historical App builder and shared public surfaces. | [README](packages/extensions/fireux-app/README.md) |
 | `fireux-blogs`         | Blog authoring and publishing.                               | [README](packages/extensions/fireux-blogs/README.md)         |
 | `fireux-bookings`      | Server-side booking and calendar integrations.               | [README](packages/extensions/fireux-bookings/README.md)      |
 | `fireux-businesses`    | Business identity, locations and Workspace access.          | [README](packages/extensions/fireux-businesses/README.md)    |
 | `fireux-compliance`    | Portfolio compliance records and expiry tracking.            | [README](packages/extensions/fireux-compliance/README.md)    |
 | `fireux-docs`          | Public FireUX developer reference.                           | [README](packages/extensions/fireux-docs/README.md)          |
 | `fireux-documents`     | Portfolio document storage and record links.                 | [README](packages/extensions/fireux-documents/README.md)     |
-| `fireux-ecosystem`     | Shared Main App composition and child-App discovery.         | [README](packages/extensions/fireux-ecosystem/README.md)     |
+| `fireux-ecosystem` | Historical Main App composition and child-App discovery. | [README](packages/extensions/fireux-ecosystem/README.md) |
 | `fireux-finance`       | Money primitives, financial facts, and report presentation.  | [README](packages/extensions/fireux-finance/README.md)       |
 | `fireux-go-qr`         | Go QR provider integration and UI.                           | [README](packages/extensions/fireux-go-qr/README.md)         |
 | `fireux-ignite`        | Evidence-led App assembly and reconciliation.                | [Directory](packages/extensions/fireux-ignite/)              |
@@ -113,7 +113,7 @@ Concrete Apps, the reusable starter, and local test harnesses.
 | `kjordi`                  | Kjordi’s personal sharing profile.                                 | [Directory](projects/sharer/kjordi/)                    |
 | `la-tap-berne`            | La Tap Berne venue and Menu.                                       | [Directory](projects/misebox/la-tap-berne/)             |
 | `lifeguard-community-app` | Discussion and learning for lifeguards.                            | [Directory](projects/fireux/lifeguard-community/)       |
-| `misebox-app`             | Maintained native reset App and Auth proof.                         | [Directory](projects/misebox/misebox-app/)              |
+| `misebox-app` | Kitchen Workspace, Items, Menu Studio and published Menus. | [README](projects/misebox/misebox-app/README.md) |
 | `no-fireux-embed-test`    | Static host for testing FireUX embeds.                             | [Directory](projects/fireux/no-fireux-embed-test/)      |
 | `richies-reinigung`       | Cleaning services around Interlaken.                               | [Directory](projects/werkbox/richies-reinigung/)        |
 | `sharer-app`              | Save and share links from an installable App.                      | [Directory](projects/sharer/sharer-app/)                |
@@ -131,5 +131,4 @@ Concrete Apps, the reusable starter, and local test harnesses.
 | `ide`                   | Native development and verification commands.        | [README](tools/ide/README.md)                |
 | `misebox-migrations`    | Misebox data migration scripts and notes.           | [README](tools/misebox-migrations/README.md) |
 | `scripts-parked`        | Parked repository scripts.                          | [Directory](tools/scripts-parked/)           |
-| `vscode-fireux-toolbar` | VS Code toolbar for local FireUX Apps and files.    | [Directory](tools/vscode-fireux-toolbar/)    |
 | `workspace-migrations`  | Workspace record migration and planning scripts.    | [Directory](tools/workspace-migrations/)     |

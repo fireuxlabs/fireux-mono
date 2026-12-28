@@ -2,14 +2,6 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Run FireUX Toolbar Extension",
-      "type": "extensionHost",
-      "request": "launch",
-      "args": [
-        "--extensionDevelopmentPath=${workspaceFolder}/tools/vscode-fireux-toolbar"
-      ]
-    },
-    {
       "name": "Debug: bringli (3006)",
       "type": "node-terminal",
       "request": "launch",

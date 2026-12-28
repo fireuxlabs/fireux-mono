@@ -1,6 +1,8 @@
+<!-- packages/extensions/fireux-ecosystem/README.md -->
 # fireux-ecosystem
 
-Shared FireUX ecosystem Main App composition. See [App configuration](../../../docs/concepts/app-config.md) for its current entrypoint and ownership.
+Historical Main App builder. The five Workspace Apps use
+[native App configuration](../../../docs/concepts/app-config.md).
 
 [`defineFireuxEcosystem`](src/config.ts) requires a global Main App. It adds the
 shared Main App layer and delegates standard assembly to

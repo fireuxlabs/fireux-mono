@@ -1,3 +1,4 @@
+<!-- docs/concepts/fireux-mono.md -->
 # FireUX Mono repository map
 
 Updated: 2026-11-15
@@ -33,10 +34,10 @@ composition and imports awaiting migration.
 
 The Core lane contains `fireux-core`, including its Firebase integration.
 The optional public-reference layer, `fireux-docs`, belongs to Extensions.
-`fireux-app` and `fireux-ecosystem` also live in Extensions: the first composes
-standard Apps, and the second adds shared Main App features. Neither is a Core
-dependency. The concrete FireUX deployment is the `fireux-platform-app` workspace
-member; its runtime App ID remains `fireux-app`.
+The [five Workspace Apps](entities.md#workspace-entity-family) use native Nuxt
+layers. `fireux-app` and `fireux-ecosystem` are historical builders.
+The FireUX App’s package name is `fireux-platform-app` and its runtime App ID
+is `fireux-app`.
 
 A directory is a pnpm workspace member when it has its own package.json and is
 included by pnpm-workspace.yaml. That workspace file owns the member globs.
@@ -70,8 +71,8 @@ Workspace when no owned product surface proves one.
 
 - package.json owns package identity, dependencies, exports and commands.
 - pnpm-workspace.yaml owns workspace package globs and install-script policy.
-- tsconfig.base.json owns package path mapping; project App TypeScript
-  configuration is shared through projects/tsconfig.projects.json.
+- Each App’s `tsconfig.json` identifies its TypeScript projects. Check the
+  consuming App before assuming it uses a shared root configuration.
 - App manifests define development commands and ports. VS Code tasks and
   debug configurations are maintained directly.
 - Generated Nuxt output, dist and node_modules are not authored source.

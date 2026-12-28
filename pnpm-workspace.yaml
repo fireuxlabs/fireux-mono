@@ -4,7 +4,6 @@ packages:
   - 'packages/extensions/*'
   - 'packages/ecosystem/*'
   - 'projects/*/*'
-  - 'projects/misebox/baeren-ringgenberg/native'
   - 'tools/*'
 
 autoInstallPeers: false
