@@ -8,7 +8,7 @@ Consuming Apps own Nuxt assembly, page composition, and styling. Deployment
 configuration supplies Firebase targets and credentials. App, Ecosystem, and
 extension owners define their product behavior and domain authorization.
 Core owns the shared Firebase integration and the [Account page](app/pages/account.vue).
-All Apps inherit `/account`, including those without Workspace.
+Native Apps inherit `/account`, including those without Workspace.
 
 See the [FireUX canon](../../../docs/concepts/fireux.md) for project-wide
 principles. This README documents the implemented native layer.
@@ -19,7 +19,10 @@ Core's native [`default` layout](app/layouts/default.vue) composes the
 [header](app/components/Layouts/Default/Header.vue), Nuxt UI main content and
 footer. Apps can select their own layout or omit it. The header links the
 [local App wordmark](../../../docs/concepts/brand-assets.md#artwork-authority)
-to the App home.
+to the App home. Its [UserPill](app/components/User/Pill.client.vue) provides
+an account link once browser Auth has resolved. The
+[Workspace layout](../../extensions/fireux-workspace/app/layouts/workspace.vue)
+places the same link in its sidebar footer.
 
 ## Native App configuration
 
@@ -29,6 +32,8 @@ Core and supplies `runtimeConfig.fireux.ecosystemId`. Select optional layers
 before the Ecosystem when they need higher priority. Workspace is optional.
 
 Core registers Nuxt UI and loads [common CSS](app/assets/styles/main.css).
+Nuxt DevTools are off by default. An App can enable them with
+`devtools: { enabled: true }` in its Nuxt configuration.
 The default [Application root](app/app.vue) composes UApp, NuxtLayout and
 NuxtPage. An App may provide its own root without losing those styles.
 Keep the App's framework dependencies, ID, pages and branding in the App.
@@ -100,9 +105,9 @@ Nitro routes and infrastructure in `server/`. See the
 ## Package interface
 
 The [package manifest](package.json) exposes `fireux-core` to consuming
-Apps and shared currency and price utilities to domain packages. Core owns its
-Firebase browser and Admin SDKs, VueFire, and H3. Consuming Apps provide Nuxt,
-Nuxt UI, and Vue as peers.
+Apps and shared currency and price utilities to domain packages. Core declares
+Nuxt UI, Tailwind CSS, the Firebase browser and Admin SDKs, VueFire and H3
+as direct dependencies. Its host peers are Nuxt and Vue.
 
 Use relative imports for Core implementation files. In an extending App, use
 discovered components by name or import them from `#components`. Import
@@ -157,9 +162,12 @@ guest active. Switching requires a separate warning and confirmation and
 does not transfer ownership.
 
 The [UserPill](app/components/User/Pill.client.vue) links directly to `/account`
-and displays the current identity or Sign in, independently of Workspace.
-Account shows Auth for sign-in and registered sign-out when browser Firebase
-is configured. Otherwise it shows only the Account heading.
+and displays the current identity or Sign in. It stays hidden when browser Auth
+is unavailable or still restoring the session.
+[Account](app/pages/account.vue) renders Auth for sign-in and registered
+sign-out when browser Firebase is configured. Development adds
+[Account previews](app/components/AccountInspection.client.vue) for inspecting
+presentation states. Preview selection does not change Firebase identity.
 
 A trusted AppUser document at `apps/{appId}/users/{uid}` establishes participation
 in an admitted App. The App ID and UID come from the document path.
