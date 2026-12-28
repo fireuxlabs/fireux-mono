@@ -4,10 +4,7 @@
     <UPage>
       <UPageHeader title="Account" />
       <UPageBody>
-        <Auth />
-        <DevOnly>
-          <AccountInspection />
-        </DevOnly>
+        <AuthCard />
       </UPageBody>
     </UPage>
   </UContainer>

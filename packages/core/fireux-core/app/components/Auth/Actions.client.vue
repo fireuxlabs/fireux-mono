@@ -1,41 +1,30 @@
-<!-- packages/core/fireux-core/app/components/Auth.client.vue -->
+<!-- packages/core/fireux-core/app/components/Auth/Actions.client.vue -->
 <template>
-  <UPageCard v-if="auth" :as="{ root: 'section', title: 'h2' }" v-bind="heading">
-    <template v-if="user && !user.isAnonymous" #description>
-      <UUser
-        :name="user.displayName || user.email || 'Signed in'"
-        :description="user.displayName ? user.email ?? undefined : undefined"
-        :avatar="{ src: user.photoURL ?? undefined }"
-        size="lg" class="mbs-3"
-      />
-    </template>
+  <div class="space-y-3">
+    <UAlert v-if="error" role="alert" color="error" variant="subtle" :title="error" />
+    <UAlert v-else-if="step === 'linked'" role="status" color="success" variant="subtle" title="Your guest account is now linked to Google." />
 
-    <template v-if="error || user === undefined || step !== 'idle'" #header>
-      <UAlert
-        v-if="showConflict"
-        color="warning"
-        variant="subtle"
-        role="alert"
-        title="That sign-in belongs to another account"
-        description="Your guest work is still here. Switching accounts won’t move it, and you may lose access to it permanently."
-      />
-      <UAlert v-if="error" role="alert" color="error" variant="subtle" :title="error" />
-      <UAlert v-else-if="step === 'linked'" color="success" variant="subtle" role="status" title="Your guest account is now linked to Google." />
-      <p v-if="user === undefined" role="status">Checking sign-in…</p>
-    </template>
-
-    <template v-if="user !== undefined" #footer>
-      <template v-if="showConflict">
+    <UAlert
+      v-if="showConflict"
+      color="warning"
+      variant="subtle"
+      role="alert"
+      title="That sign-in belongs to another account"
+      description="Your guest work is still here. Switching accounts won’t move it, and you may lose access to it permanently."
+    >
+      <template #actions>
         <UButton label="Stay as guest" :disabled="busy" @click="reset" />
-        <UButton v-if="step === 'conflict'" label="Try another account" variant="outline" :loading="busy" @click="changeSession('link')" />
-        <UButton v-if="step === 'conflict'" label="Switch accounts…" variant="ghost" :disabled="busy" @click="step = 'confirm'" />
-        <UButton v-else label="Leave guest work and switch accounts" color="warning" :loading="busy" @click="changeSession('switch')" />
+        <UButton v-if="step === 'confirm'" label="Leave guest work and switch accounts" color="warning" :loading="busy" @click="changeSession('switch')" />
+        <template v-else>
+          <UButton label="Try another account" variant="outline" :loading="busy" @click="changeSession('link')" />
+          <UButton label="Switch accounts…" variant="ghost" :disabled="busy" @click="step = 'confirm'" />
+        </template>
       </template>
-      <UButton v-else-if="user?.isAnonymous" label="Sign in" :loading="busy" @click="changeSession('link')" />
-      <UButton v-else-if="user" label="Sign out" color="neutral" variant="outline" :loading="busy" @click="changeSession('sign-out')" />
-      <UButton v-else label="Sign in with Google" :loading="busy" @click="changeSession('sign-in')" />
-    </template>
-  </UPageCard>
+    </UAlert>
+    <UButton v-else-if="user?.isAnonymous" label="Sign in" :loading="busy" @click="changeSession('link')" />
+    <UButton v-else-if="user" label="Sign out" color="neutral" variant="outline" :loading="busy" @click="changeSession('sign-out')" />
+    <UButton v-else label="Sign in with Google" :loading="busy" @click="changeSession('sign-in')" />
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -48,13 +37,6 @@ const busy = ref(false)
 const error = ref('')
 const step = ref<'idle' | 'conflict' | 'confirm' | 'linked'>('idle')
 const showConflict = computed(() => user.value?.isAnonymous && (step.value === 'conflict' || step.value === 'confirm'))
-const heading = computed(() => {
-  const account = user.value
-  if (account === undefined) return { title: 'Account' }
-  if (!account) return { title: 'Sign in', description: 'Sign in to access your account.' }
-  if (account.isAnonymous) return { title: 'Guest account', description: 'Sign in with Google to keep access to your guest work on other devices.' }
-  return { title: 'Your account' }
-})
 
 // A popup can finish after switching away and back to the same user.
 let revision = 0

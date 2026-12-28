@@ -161,19 +161,16 @@ Firebase Auth instance when available.
 `undefined` means restoring or unavailable, `null` means signed out, and a
 Firebase User supplies the UID and anonymous status.
 
-[Auth](app/components/Auth.client.vue) links anonymous users to Google,
-refreshes VueFire after an in-place identity change
-and requests a fresh token. A credential conflict leaves the
-guest active. Switching requires a separate warning and confirmation and
-does not transfer ownership.
+[Account](app/pages/account.vue) renders [AuthCard](app/components/Auth/Card.client.vue)
+when browser Firebase is configured. The card displays the current identity.
+[AuthActions](app/components/Auth/Actions.client.vue) handles Google sign-in,
+guest linking and sign-out. Linking preserves the guest UID, refreshes VueFire
+and requests a fresh token. A credential conflict leaves the guest active.
+Switching requires explicit confirmation and does not transfer ownership.
 
 The [UserPill](app/components/User/Pill.client.vue) links directly to `/account`
 and displays the current identity or Sign in. It stays hidden when browser Auth
 is unavailable or still restoring the session.
-[Account](app/pages/account.vue) renders the shared Auth component in development
-and production when browser Firebase is configured. Development also provides
-a collapsible, sanitised [inspection](app/components/AccountInspection.client.vue)
-of the current Firebase identity.
 
 A trusted AppUser document at `apps/{appId}/users/{uid}` establishes participation
 in an admitted App. The App ID and UID come from the document path.
