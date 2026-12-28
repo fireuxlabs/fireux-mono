@@ -12,19 +12,13 @@
   },
   "dependencies": {
     "@google-cloud/functions-framework": "catalog:",
-    "@nuxt/icon": "catalog:",
-    "@nuxt/ui": "catalog:",
     "firebase-admin": "catalog:admin12",
     "firebase-functions": "catalog:",
-    "fireux-app": "workspace:*",
     "fireux-core": "workspace:*",
     "fireux-slap": "workspace:*",
     "h3": "catalog:",
     "nuxt": "catalog:",
     "vue": "catalog:",
     "vue-router": "catalog:"
-  },
-  "devDependencies": {
-    "@vite-pwa/nuxt": "catalog:"
   }
 }

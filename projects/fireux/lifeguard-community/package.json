@@ -21,7 +21,6 @@
   },
   "devDependencies": {
     "@iconify-json/lucide": "catalog:",
-    "@vite-pwa/nuxt": "catalog:",
-    "rimraf": "catalog:"
+    "@vite-pwa/nuxt": "catalog:"
   }
 }

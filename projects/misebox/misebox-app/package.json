@@ -16,7 +16,6 @@
     "fireux-kitchens": "workspace:*",
     "fireux-misebox": "workspace:*",
     "fireux-workspace": "workspace:*",
-    "h3": "catalog:",
     "nuxt": "catalog:",
     "tailwindcss": "catalog:",
     "vue": "catalog:",

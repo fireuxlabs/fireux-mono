@@ -28,9 +28,8 @@ environment settings: `BOOKINGS_GOOGLE_CALENDAR_ID`,
 `BOOKINGS_GOOGLE_REFRESH_TOKEN`. Store secrets in the server environment, never
 browser config or committed files.
 
-The `fireux-app` bundle supplies Blogs and Products. Core owns Firebase integration, shared
-account/management routes, configured App initialization, SEO and the versioned
-PWA manifest. App-owned public tour pages
+The prototype targeted the historical `fireux-app` bundle and earlier Core
+management, SEO and PWA features. App-owned public tour pages
 use Core’s stock `default` layout and existing native page compositions; shared runtime routes retain their owning layouts. The App has no separate site-wide CSS system. `components/Booking/Index.vue` is registered by Nuxt as `Booking` and owns the visitor booking adapter UI.
 The App-owned `useTourBooking` adapter supplies the shared `BookingsSurface`.
 It validates the confirmed API response and passes the host’s reference, group,
@@ -67,7 +66,10 @@ destinations, guide and enquiry. Tour content has one owner in
 owns its local draft for rental, bespoke and direct enquiries. Tour details and
 the homepage CTA open `/book` for fixed-price booking.
 
-PWA metadata is served by Core at `/manifest.webmanifest` from the configured
+The following describes the historical Core integration. The current Core
+no longer supplies the PWA controller or its storage controls.
+
+PWA metadata was served by Core at `/manifest.webmanifest` from the configured
 App identity and palette; there is no competing static manifest. Icons in `public/img/app/pwa` are resized exports of the original
 business logo (source: the existing site, Wix media
 `a7aafb_b2d699a1140641ed8892f9dca953c004~mv2.png`). The maskable export adds safe
@@ -82,9 +84,7 @@ live data and actions need a connection. Fresh visits create no PWA registration
 or cache; later visits may resume the saved choice. Disable offline support
 removes the preference, owned worker and cache, while Update and reload
 deliberately applies a waiting worker. An already-open page may retain worker
-control until reloaded or closed. Shared behavior is owned by Core
-`src/config/app/pwa.ts`, `src/runtime/composables/pwa/controller.ts`,
-`src/runtime/components/Pwa`.
+control until reloaded or closed.
 
 The public layout uses the Core header, with Blog and Products available in its
 navigation. It consumes Core `FireLayoutsSharedPlatformFooter` for FireUX attribution

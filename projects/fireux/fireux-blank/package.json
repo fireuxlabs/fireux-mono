@@ -8,10 +8,8 @@
     "preview": "nuxt preview"
   },
   "dependencies": {
-    "@nuxt/ui": "catalog:",
     "firebase-admin": "catalog:",
     "fireux-fireux": "workspace:*",
-    "h3": "catalog:",
     "nuxt": "catalog:",
     "tailwindcss": "catalog:",
     "vue": "catalog:",

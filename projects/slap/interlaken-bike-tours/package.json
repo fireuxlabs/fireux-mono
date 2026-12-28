@@ -11,23 +11,17 @@
   },
   "dependencies": {
     "@google-cloud/functions-framework": "catalog:",
-    "@nuxt/icon": "catalog:",
     "@nuxt/ui": "catalog:",
     "firebase-admin": "catalog:admin12",
     "firebase-functions": "catalog:",
-    "fireux-app": "workspace:*",
     "fireux-bookings": "workspace:*",
     "fireux-businesses": "workspace:*",
     "fireux-core": "workspace:*",
     "fireux-notifications": "workspace:*",
     "fireux-slap": "workspace:*",
-    "fireux-workspace": "workspace:*",
     "h3": "catalog:",
     "nuxt": "catalog:",
     "vue": "catalog:",
     "vue-router": "catalog:"
-  },
-  "devDependencies": {
-    "@vite-pwa/nuxt": "catalog:"
   }
 }

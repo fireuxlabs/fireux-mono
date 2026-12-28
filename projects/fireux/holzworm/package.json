@@ -14,13 +14,9 @@
     "firebase-admin": "catalog:",
     "fireux-fireux": "workspace:*",
     "fireux-products": "workspace:*",
-    "h3": "catalog:",
     "nuxt": "catalog:",
     "tailwindcss": "catalog:",
     "vue": "catalog:",
     "vue-router": "catalog:"
-  },
-  "devDependencies": {
-    "rimraf": "catalog:"
   }
 }
