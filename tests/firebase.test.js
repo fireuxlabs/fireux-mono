@@ -6,9 +6,13 @@ import { loadNuxtConfig } from '@nuxt/kit'
 import { shallowRef, toRaw, watch } from 'vue'
 
 test('Only participating Apps receive the browser fields of the inherited Firebase target', async t => {
+  const originalId = process.env.NUXT_FIREBASE_APP_ID
+  process.env.NUXT_FIREBASE_APP_ID = '1:123:web:abcd'
   globalThis.defineNitroPlugin = setup => setup
   globalThis.useRuntimeConfig = event => event.config
   t.after(() => {
+    if (originalId === undefined) delete process.env.NUXT_FIREBASE_APP_ID
+    else process.env.NUXT_FIREBASE_APP_ID = originalId
     delete globalThis.defineNitroPlugin
     delete globalThis.useRuntimeConfig
   })
@@ -28,7 +32,7 @@ test('Only participating Apps receive the browser fields of the inherited Fireba
     if (enabled) {
       assert.equal(firebase.databaseId, name)
       assert.ok(firebase.projectId && firebase.apiKey && firebase.authDomain)
-      browser.firebaseClient.appId = '1:123:web:abcd'
+      assert.equal(browser.firebaseClient.appId, '1:123:web:abcd')
     }
     firebase.projectId = 'demo-runtime'
     firebase.privateKey = 'server-only'
@@ -41,12 +45,12 @@ test('Only participating Apps receive the browser fields of the inherited Fireba
   }
 })
 
-test('A delayed Firebase request cannot outlive its original session, even when the same user returns', async t => {
+test('Firebase browser registration and session isolation', async t => {
   const hooks = registerHooks({
     resolve(name, context, next) {
       if (context.parentURL?.endsWith('/plugins/firebase.client.ts') && ['firebase/app', 'firebase/auth', 'vuefire'].includes(name)) {
         return { shortCircuit: true, url: 'data:text/javascript,' + encodeURIComponent(`
-          export const initializeApp = () => ({ name: 'test' })
+          export const initializeApp = globalThis.initializeApp
           export const getAuth = () => globalThis.auth
           export const signInAnonymously = () => { throw Error('Unexpected guest sign-in') }
           export const VueFire = {}, VueFireAuth = () => ({}), useCurrentUser = () => globalThis.user
@@ -58,12 +62,15 @@ test('A delayed Firebase request cannot outlive its original session, even when 
   t.after(() => hooks.deregister())
   const a = { uid: 'A', getIdToken: async () => 'test-token' }
   const user = shallowRef(a)
+  const config = { projectId: 'demo-test', apiKey: 'demo-key' }
+  const browser = {}
   let dispatched, complete
   const globals = {
+    initializeApp: t.mock.fn(() => ({ name: 'test' })),
     user, watch, toRaw, window: { location: { origin: 'http://localhost' } },
     auth: { authStateReady: async () => {}, get currentUser() { return user.value } },
     defineNuxtPlugin: setup => setup,
-    useRuntimeConfig: () => ({ public: { firebaseClient: { projectId: 'demo-test', apiKey: 'demo-key' } } }),
+    useRuntimeConfig: () => ({ public: browser }),
     clearNuxtData: () => {},
     async $fetch(request, options) {
       options.headers = new Headers()
@@ -78,7 +85,19 @@ test('A delayed Firebase request cannot outlive its original session, even when 
     t.after(() => { delete globalThis[key] })
   }
   const { default: plugin } = await import('../packages/core/fireux-core/app/plugins/firebase.client.ts')
-  const { provide } = await plugin({ vueApp: { use() {} } })
+  const start = () => plugin({ vueApp: { use() {} } })
+  await t.test('Opt-out skips Firebase and invalid Web App IDs fail before SDK startup', async () => {
+    assert.deepEqual(await start(), {})
+    for (const appId of [undefined, null, '', ' ', 123, 'misebox-app', '1:123:ios:abcd', '1:123:web:']) {
+      browser.firebaseClient = { ...config, appId }
+      await assert.rejects(start(), /Invalid Firebase Web App ID/)
+    }
+    assert.equal(globals.initializeApp.mock.callCount(), 0)
+  })
+  browser.firebaseClient = { ...config, appId: '1:123:web:abcd' }
+  const { provide } = await start()
+  assert.equal(globals.initializeApp.mock.callCount(), 1)
+  assert.equal(globals.initializeApp.mock.calls[0].arguments[0].appId, '1:123:web:abcd')
   for (const method of ['GET', 'POST', 'PATCH']) {
     const ready = new Promise(resolve => { dispatched = resolve })
     const response = provide.firebaseFetch('/api/test', { method, onRequest: () => {} })

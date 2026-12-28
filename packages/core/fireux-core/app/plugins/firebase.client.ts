@@ -15,12 +15,12 @@ export default defineNuxtPlugin(async ({ vueApp }) => {
     throw new Error('Firebase browser project and API key are required')
   }
 
-  if (appId !== undefined && appId !== '' && (typeof appId !== 'string' || !/^\d+:\d+:web:[\w-]+$/.test(appId))) {
+  if (typeof appId !== 'string' || !/^\d+:\d+:web:[\w-]+$/.test(appId)) {
     throw new Error('Invalid Firebase Web App ID')
   }
 
   // VueFire's Auth listener resolves the default App outside component setup.
-  const app = initializeApp({ projectId, apiKey, authDomain, appId: appId || undefined })
+  const app = initializeApp({ projectId, apiKey, authDomain, appId })
   vueApp.use(VueFire, { firebaseApp: app, modules: [VueFireAuth()] })
   const auth = getAuth(app)
   const user = useCurrentUser(app.name)

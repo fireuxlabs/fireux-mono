@@ -52,9 +52,11 @@ The database ID and Admin credentials stay server-side.
 
 [Misebox](../../../projects/misebox/misebox-app/nuxt.config.ts) and
 [FireUX Platform](../../../projects/fireux/fireux-app/nuxt.config.ts) enable
-guest startup with `anonymous: true`. They read an optional Firebase Web App
-ID from `NUXT_FIREBASE_APP_ID` when Nuxt loads the config. At runtime set
-`NUXT_PUBLIC_FIREBASE_CLIENT_APP_ID` to override that registration.
+guest startup with `anonymous: true`. Every browser Firebase client requires
+a valid Firebase Web App ID. Supply `NUXT_FIREBASE_APP_ID` when Nuxt loads
+the config or set `NUXT_PUBLIC_FIREBASE_CLIENT_APP_ID` on the running server.
+The runtime value takes precedence. Core validates the resolved ID before
+initializing the browser SDK.
 `NUXT_FIREBASE_PROJECT_ID`, `NUXT_FIREBASE_API_KEY` and
 `NUXT_FIREBASE_AUTH_DOMAIN` must target the same project.
 `NUXT_FIREBASE_DATABASE_ID` selects the server database.
