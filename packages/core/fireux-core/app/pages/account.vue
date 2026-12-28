@@ -4,9 +4,9 @@
     <UPage>
       <UPageHeader title="Account" />
       <UPageBody>
+        <Auth />
         <DevOnly>
           <AccountInspection />
-          <template #fallback><Auth /></template>
         </DevOnly>
       </UPageBody>
     </UPage>
