@@ -1,5 +1,5 @@
+// packages/extensions/fireux-blogs/src/runtime/blog/composables/directory/useBlogDirectory.ts
 import { useAsyncData } from 'nuxt/app'
-import { readPages } from 'fireux-core/runtime/composables/http/readPages'
 
 import { computed, ref, watch } from 'vue'
 import type { BlogDirectoryPage } from '../../models/blog-directory.model.ts'
@@ -11,15 +11,21 @@ export function useBlogDirectory() {
   const state = useAsyncData<BlogDirectoryPage>(
     'blog-directory',
     async (_nuxtApp, { signal }) => {
-      const fetchRead = $fetch.create({ signal, cache: 'no-store' })
-      return readPages<BlogDirectoryPage>(
-        fetchRead,
-        '/api/blogs',
-        pageCount.value,
-        {
-          query: blogLanguage.query.value,
-        }
-      )
+      const query = blogLanguage.query.value
+      const pages = pageCount.value
+      const entries = new Map<string, BlogDirectoryPage['items'][number]>()
+      let cursor: string | undefined
+      for (let page = 0; page < pages; page++) {
+        const batch = await $fetch<BlogDirectoryPage>('/api/blogs', {
+          signal,
+          cache: 'no-store',
+          query: { ...query, ...(cursor ? { cursor } : {}) },
+        })
+        for (const item of batch.items) entries.set(item.id, item)
+        cursor = batch.nextCursor
+        if (!cursor) break
+      }
+      return { items: [...entries.values()], nextCursor: cursor }
     },
     {
       watch: [blogLanguage.language],

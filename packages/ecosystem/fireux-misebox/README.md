@@ -30,5 +30,7 @@ Check `/choufe` and its seven category links separately from historical Marketpl
 The [account handlers](../../../projects/misebox/interlaken-essen/server/api/marketplace/)
 remain unregistered. The [emulator test](../../../tests/interlaken-essen.test.js)
 checks the App binding, registered caller, existing user or admin membership,
-and isolation of private profile changes. Seller workflows and the historical
-client session still require reconciliation before enabling those routes.
+and isolation of private profile changes. The [personal account](../../../projects/misebox/interlaken-essen/app/composables/usePersonalMarketplace.ts)
+uses Core authentication and account-scoped reads. Verify the complete
+seller, account and moderation workflows with the intended App binding before
+enabling those routes.

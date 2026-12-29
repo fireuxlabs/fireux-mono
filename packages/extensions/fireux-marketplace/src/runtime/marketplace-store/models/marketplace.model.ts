@@ -1,6 +1,4 @@
-import type { FireuxStamps } from 'fireux-core/runtime/models/utils/stamps.model'
-import type { FireuxEntityManagement } from 'fireux-core/runtime/types/entity-management'
-import type { FirebaseTimestamp } from 'fireux-core/types/firebase'
+// packages/extensions/fireux-marketplace/src/runtime/marketplace-store/models/marketplace.model.ts
 import type { FinancialMoney } from 'fireux-finance/runtime/models/money.model'
 
 export const MarketplaceStoreStorage = {
@@ -70,21 +68,18 @@ export type MarketplaceLocality = {
   postal_code: string
 }
 
-type MarketplaceAudit = FireuxStamps & {
-  created: FireuxStamps['created'] & {
-    at: FirebaseTimestamp
-    by: string
-    app_id: string
-  }
-  updated: FireuxStamps['updated'] & {
-    at: FirebaseTimestamp
-    by: string
-  }
+type MarketplaceTimestamp = { seconds: number; nanoseconds: number }
+type MarketplaceAudit = {
+  created: { at: MarketplaceTimestamp; by: string; app_id: string }
+  updated: { at: MarketplaceTimestamp; by: string }
 }
 
 export type MarketplaceStore = MarketplaceAudit & {
   id: string
-  management: FireuxEntityManagement
+  management:
+    | { mode: 'root' }
+    | { mode: 'workspace' }
+    | { mode: 'app'; app_id: string }
   slug: string
   name: string
   description: string
@@ -94,8 +89,8 @@ export type MarketplaceStore = MarketplaceAudit & {
   section_ids: string[]
   fulfilment_methods: MarketplaceFulfilmentMethod[]
   publication_state: MarketplaceStoreState
-  submitted_at: FirebaseTimestamp | null
-  published_at: FirebaseTimestamp | null
+  submitted_at: MarketplaceTimestamp | null
+  published_at: MarketplaceTimestamp | null
 }
 
 export type MarketplaceOffer = MarketplaceAudit & {

@@ -1,3 +1,4 @@
+<!-- projects/misebox/interlaken-essen/app/components/Market/ProfileEditor.vue -->
 <template>
   <ClientOnly>
     <UModal
@@ -231,6 +232,7 @@ import { useMarketplaceProfile } from '@/composables/useMarketplaceProfile'
 import type { MarketplaceProfile } from '@/content/marketplace-profile'
 
 const props = defineProps<{ profile: MarketplaceProfile }>()
+const emit = defineEmits<{ saved: [] }>()
 const open = defineModel<boolean>('open', { required: true })
 
 const {
@@ -253,7 +255,9 @@ const {
 } = useMarketplaceProfile(props.profile)
 
 async function save() {
-  if (await saveProfile()) open.value = false
+  if (!await saveProfile()) return
+  open.value = false
+  emit('saved')
 }
 </script>
 

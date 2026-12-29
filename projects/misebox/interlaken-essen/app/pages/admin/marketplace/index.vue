@@ -130,41 +130,25 @@
 <script setup lang="ts">
 import { useMarketplaceClient } from 'fireux-marketplace/runtime/marketplace-store/composables/useMarketplaceClient'
 import { useMarketplaceCommands } from 'fireux-marketplace/runtime/marketplace-store/composables/useMarketplaceCommands'
-import { useAsyncData } from 'nuxt/app'
 
-import { onMounted, reactive, ref } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import { useInterlakenCopy } from '@/composables/useInterlakenCopy'
 import type { MarketplaceStoreModerationIntent } from 'fireux-marketplace/runtime/marketplace-store/models/marketplace-api.model'
 import type {
-  MarketplaceStore,
   MarketplaceStoreState,
 } from 'fireux-marketplace/runtime/marketplace-store/models/marketplace.model'
 
 definePageMeta({ layout: 'marketplace' })
 const { copy } = useInterlakenCopy()
 const marketplace = useMarketplaceCommands()
-const stores = ref<MarketplaceStore[]>([])
-const { user: liveUser } = useAuth()
-const liveRecords = useAsyncData(
-  computed(() => `market-adminStores:${liveUser.value?.uid || ''}`),
-  async (_nuxtApp, { signal }) => {
-    const fetchRead = $fetch.create({ signal, cache: 'no-store' })
-    return useMarketplaceClient(fetchRead).adminStores()
-  },
-  { server: false }
-)
-watch(
-  liveRecords.data,
-  (value) => {
-    stores.value = value?.items || []
-  },
-  { immediate: true }
-)
-const state = ref<'loading' | 'idle' | 'saving' | 'error'>('loading')
+const liveRecords = useMarketplaceClient(useFirebaseFetch).adminStores()
+const stores = computed(() => liveRecords.data.value?.items ?? [])
+const state = ref<'loading' | 'idle' | 'saving' | 'error'>('idle')
 const message = ref('')
 watch(
   marketplace.scopeEpoch,
   () => {
+    clearDraft()
     state.value = 'idle'
     message.value = ''
   },
@@ -177,6 +161,10 @@ const draftForm = reactive({
   locality: '',
   postcode: '',
 })
+
+function clearDraft() {
+  Object.assign(draftForm, { name: '', slug: '', description: '', locality: '', postcode: '' })
+}
 
 function storeStateLabel(state: MarketplaceStoreState) {
   return copy(
@@ -195,7 +183,6 @@ async function load() {
     await liveRecords.refresh()
     if (!isCurrent()) return
     if (liveRecords.error.value) throw liveRecords.error.value
-    stores.value = liveRecords.data.value?.items || []
     state.value = 'idle'
   } catch {
     if (!isCurrent()) return
@@ -240,13 +227,7 @@ async function createDraft() {
       fulfilment_methods: [],
     })
     if (!isCurrent()) return
-    Object.assign(draftForm, {
-      name: '',
-      slug: '',
-      description: '',
-      locality: '',
-      postcode: '',
-    })
+    clearDraft()
     await load()
   } catch {
     if (!isCurrent()) return
@@ -255,5 +236,9 @@ async function createDraft() {
   }
 }
 
-onMounted(load)
+watch(liveRecords.status, (status) => {
+  if (state.value === 'saving') return
+  message.value = status === 'error' ? copy('market_generic_error') : ''
+  state.value = status === 'pending' ? 'loading' : status === 'error' ? 'error' : 'idle'
+}, { immediate: true })
 </script>

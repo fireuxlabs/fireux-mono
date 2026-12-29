@@ -1,3 +1,4 @@
+<!-- projects/misebox/interlaken-essen/app/pages/mis.vue -->
 <template>
   <section class="market-page market-personal" aria-labelledby="personal-title">
     <div class="market-personal__content">
@@ -296,6 +297,7 @@
             v-if="profileEditorOpen && accountProfile"
             v-model:open="profileEditorOpen"
             :profile="accountProfile"
+            @saved="refreshAccount()"
           />
         </div>
 
@@ -323,6 +325,7 @@ definePageMeta({
 
 const {
   accountProfile,
+  refreshAccount,
   accountPending,
   accountError,
   profileEditorOpen,

@@ -1,4 +1,6 @@
-import { useRequireUser } from 'fireux-core/runtime/composables/fireux/firebase/useRequireUser'
+// packages/extensions/fireux-marketplace/src/runtime/marketplace-store/composables/useMarketplaceClient.ts
+import type { useFetch } from 'nuxt/app'
+import { computed, toValue, type MaybeRefOrGetter } from 'vue'
 import type {
   ManagedMarketplaceStoreResponse,
   ManagedMarketplaceStoresResponse,
@@ -8,53 +10,46 @@ import type {
   MarketplaceStoreDirectoryPage,
 } from '../models/marketplace-api.model.ts'
 
-async function marketplaceAuthorization() {
-  const user = await useRequireUser()
-  const token = await user.getIdToken()
-  return { Authorization: `Bearer ${token}` }
-}
-
-export function useMarketplaceClient(fetcher: typeof $fetch = $fetch) {
+export function useMarketplaceClient(useFirebaseFetch: typeof useFetch) {
+  const { user } = useAuth()
+  const enabled = computed(() => user.value?.isAnonymous === false)
   const directoryStores = () =>
-    fetcher<MarketplaceStoreDirectoryPage>('/api/marketplace-stores')
+    $fetch<MarketplaceStoreDirectoryPage>('/api/marketplace-stores')
 
   const storeDetail = (slug: string) =>
-    fetcher<MarketplaceStoreDetailResponse>(
+    $fetch<MarketplaceStoreDetailResponse>(
       `/api/marketplace-stores/${encodeURIComponent(slug)}`
     )
 
-  const previewStore = async (slug: string) =>
-    fetcher<MarketplaceStoreDetailResponse>(
-      `/api/marketplace-stores/${encodeURIComponent(slug)}`,
-      import.meta.dev
-        ? undefined
-        : {
-            query: { visibility: 'all' },
-            headers: await marketplaceAuthorization(),
-          }
+  const previewQuery = import.meta.dev ? '' : '?visibility=all'
+  const previewStore = (slug: MaybeRefOrGetter<string>) =>
+    useFirebaseFetch<MarketplaceStoreDetailResponse>(
+      () => `/api/marketplace-stores/${encodeURIComponent(toValue(slug))}${previewQuery}`,
+      { enabled: () => enabled.value && !!toValue(slug) }
     )
 
-  const managedStores = async () =>
-    fetcher<ManagedMarketplaceStoresResponse>('/api/marketplace/stores', {
-      headers: await marketplaceAuthorization(),
-    })
+  const managedStores = () =>
+    useFirebaseFetch<ManagedMarketplaceStoresResponse>('/api/marketplace/stores', { enabled })
 
-  const managedStore = async (storeId: string) =>
-    fetcher<ManagedMarketplaceStoreResponse>(
-      `/api/marketplace/stores/${encodeURIComponent(storeId)}`,
-      { headers: await marketplaceAuthorization() }
+  const managedStore = (storeId: MaybeRefOrGetter<string>) =>
+    useFirebaseFetch<ManagedMarketplaceStoreResponse>(
+      () => `/api/marketplace/stores/${encodeURIComponent(toValue(storeId))}`,
+      { enabled: () => enabled.value && !!toValue(storeId) }
     )
 
-  const orders = async (view: 'buyer' | 'seller', storeId = '') =>
-    fetcher<MarketplaceOrdersResponse>('/api/marketplace/orders', {
-      headers: await marketplaceAuthorization(),
-      query: { view, ...(storeId ? { storeId } : {}) },
-    })
+  const orders = (view: 'buyer' | 'seller', storeId: MaybeRefOrGetter<string> = '') =>
+    useFirebaseFetch<MarketplaceOrdersResponse>(
+      () => {
+        const query = new URLSearchParams({ view })
+        const id = toValue(storeId)
+        if (id) query.set('storeId', id)
+        return `/api/marketplace/orders?${query}`
+      },
+      { enabled: () => enabled.value && (view === 'buyer' || !!toValue(storeId)) }
+    )
 
-  const adminStores = async () =>
-    fetcher<MarketplaceAdminStoresResponse>('/api/admin/marketplace/stores', {
-      headers: await marketplaceAuthorization(),
-    })
+  const adminStores = () =>
+    useFirebaseFetch<MarketplaceAdminStoresResponse>('/api/admin/marketplace/stores', { enabled })
 
   return {
     directoryStores,

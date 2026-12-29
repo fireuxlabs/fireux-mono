@@ -1,14 +1,6 @@
 // packages/extensions/fireux-marketplace/src/runtime/marketplace-store/composables/useMarketplaceCommands.ts
-import { refreshNuxtData } from 'nuxt/app'
-import { useRoute } from '#imports'
-import { useRequireUser } from 'fireux-core/runtime/composables/fireux/firebase/useRequireUser'
-import { useAuth } from 'fireux-core/runtime/composables/fireux/firebase/useAuth'
-import { useFireUXConfig } from 'fireux-core/runtime/app/composables/config/FireUXConfig'
-import { useUserSession } from 'fireux-core/runtime/user/composables/session/useUserSession'
-import { useCommandScope } from 'fireux-core/runtime/composables/fireux/commands/useCommandScope'
-import { ref, watch, type WatchSource } from 'vue'
+import { onScopeDispose, ref, watch, type WatchSource } from 'vue'
 import type {
-  MarketplaceMutationResponse,
   MarketplaceOfferCreateIntent,
   MarketplaceOfferPatchIntent,
   MarketplaceOrderCreateIntent,
@@ -17,92 +9,64 @@ import type {
   MarketplaceStorePatchIntent,
 } from '../models/marketplace-api.model'
 import type {
-  MarketplaceOffer,
   MarketplaceOfferState,
-  MarketplaceOrder,
   MarketplaceOrderStatus,
-  MarketplaceStore,
 } from '../models/marketplace.model'
 
 export function useMarketplaceCommands(ownerSources: WatchSource[] = []) {
-  const { currentUser } = useAuth(),
-    config = useFireUXConfig(),
-    route = useRoute()
-  const { appUser, appUserPending, appUserError, appUserOutcome } =
-    useUserSession()
-  const sources = [
-    () => currentUser.value?.uid,
-    () => config.appId,
-    appUser,
-    appUserPending,
-    appUserError,
-    appUserOutcome,
-    () => route.fullPath,
-    ...ownerSources,
-  ]
-  const captureIntent = useCommandScope(sources),
-    scopeEpoch = ref(0)
+  const { user } = useAuth()
+  const { $firebaseFetch } = useNuxtApp()
+  const config = useRuntimeConfig()
+  const route = useRoute()
+  const scopeEpoch = ref(0)
+  let scope = new AbortController()
+  function captureIntent() {
+    const signal = scope.signal
+    return () => !signal.aborted
+  }
   watch(
-    sources,
+    [user, () => config.public.fireux?.appId, () => route.fullPath, ...ownerSources],
     () => {
-      scopeEpoch.value += 1
+      scope.abort()
+      scope = new AbortController()
+      scopeEpoch.value++
     },
     { flush: 'sync' }
   )
-  async function request<
-    T extends { id: string; store_id?: string; slug?: string },
-  >(
-    path: string,
-    options: { method: 'POST' | 'PATCH'; body?: unknown },
+  onScopeDispose(() => scope.abort())
+
+  async function request(
+    path: `/api/${string}`,
+    options: { method: 'POST' | 'PATCH'; body?: Record<string, unknown> },
     expected: { id?: string; storeId?: string; slug?: string } = {}
   ) {
-    const uid = currentUser.value?.uid,
-      isCurrent = captureIntent()
-    const body =
-      options.body === undefined
-        ? undefined
-        : JSON.parse(JSON.stringify(options.body))
-    const assertCurrent = () => {
-      if (!uid || !isCurrent())
-        throw new Error(
-          'The account, App, store or page changed. Reopen this Marketplace action.'
-        )
+    if (!config.public.fireux?.appId || user.value?.isAnonymous !== false ||
+        typeof $firebaseFetch !== 'function') {
+      throw new Error('Sign in before continuing.')
     }
-    assertCurrent()
-    const user = await useRequireUser()
-    assertCurrent()
-    if (user.uid !== uid)
-      throw new Error('The account changed. Reopen this Marketplace action.')
-    const token = await user.getIdToken()
-    assertCurrent()
-    const result = await $fetch<MarketplaceMutationResponse<T>>(path, {
-      onResponse: async ({ options, response }) => {
-        if (
-          response.ok &&
-          !['GET', 'HEAD'].includes(
-            String(options.method || 'GET').toUpperCase()
-          )
-        )
-          await refreshNuxtData()
-      },
+    const { signal } = scope
+    signal.throwIfAborted()
+    const result: unknown = await $firebaseFetch(path, {
       method: options.method,
-      headers: { Authorization: `Bearer ${token}` },
-      ...(body === undefined ? {} : { body }),
+      signal,
+      body: options.body && JSON.parse(JSON.stringify(options.body)),
     })
+    signal.throwIfAborted()
+    const item = result && typeof result === 'object' && 'ok' in result && result.ok === true &&
+      'item' in result ? result.item : undefined
     if (
-      result?.ok !== true ||
-      !result.item?.id ||
-      (expected.id && result.item.id !== expected.id) ||
-      (expected.storeId && result.item.store_id !== expected.storeId) ||
-      (expected.slug && result.item.slug !== expected.slug)
-    )
-      throw new Error(
-        'Marketplace response did not match the requested record.'
-      )
+      !item || typeof item !== 'object' || !('id' in item) || typeof item.id !== 'string' || !item.id ||
+      (expected.id && item.id !== expected.id) ||
+      (expected.storeId && (!('store_id' in item) || item.store_id !== expected.storeId)) ||
+      (expected.slug && (!('slug' in item) || item.slug !== expected.slug))
+    ) {
+      throw new Error('Marketplace response did not match the requested record.')
+    }
     return result
   }
+
   const createStore = async (body: MarketplaceStoreCreateIntent) =>
-    request<MarketplaceStore>(
+    request(
       '/api/marketplace/stores',
       {
         method: 'POST',
@@ -115,7 +79,7 @@ export function useMarketplaceCommands(ownerSources: WatchSource[] = []) {
     storeId: string,
     body: MarketplaceStorePatchIntent
   ) =>
-    request<MarketplaceStore>(
+    request(
       `/api/marketplace/stores/${encodeURIComponent(storeId)}`,
       {
         method: 'PATCH',
@@ -125,7 +89,7 @@ export function useMarketplaceCommands(ownerSources: WatchSource[] = []) {
     )
 
   const submitStore = async (storeId: string) =>
-    request<MarketplaceStore>(
+    request(
       `/api/marketplace/stores/${encodeURIComponent(storeId)}/submit`,
       {
         method: 'POST',
@@ -137,7 +101,7 @@ export function useMarketplaceCommands(ownerSources: WatchSource[] = []) {
     storeId: string,
     body: MarketplaceOfferCreateIntent
   ) =>
-    request<MarketplaceOffer>(
+    request(
       `/api/marketplace/stores/${encodeURIComponent(storeId)}/offers`,
       {
         method: 'POST',
@@ -151,7 +115,7 @@ export function useMarketplaceCommands(ownerSources: WatchSource[] = []) {
     offerId: string,
     body: MarketplaceOfferPatchIntent
   ) =>
-    request<MarketplaceOffer>(
+    request(
       `/api/marketplace/stores/${encodeURIComponent(storeId)}/offers/${encodeURIComponent(offerId)}`,
       {
         method: 'PATCH',
@@ -165,7 +129,7 @@ export function useMarketplaceCommands(ownerSources: WatchSource[] = []) {
     offerId: string,
     state: MarketplaceOfferState
   ) =>
-    request<MarketplaceOffer>(
+    request(
       `/api/marketplace/stores/${encodeURIComponent(storeId)}/offers/${encodeURIComponent(offerId)}/transition`,
       {
         method: 'POST',
@@ -175,7 +139,7 @@ export function useMarketplaceCommands(ownerSources: WatchSource[] = []) {
     )
 
   const createOrder = async (body: MarketplaceOrderCreateIntent) =>
-    request<MarketplaceOrder>(
+    request(
       '/api/marketplace/orders',
       {
         method: 'POST',
@@ -188,7 +152,7 @@ export function useMarketplaceCommands(ownerSources: WatchSource[] = []) {
     orderId: string,
     status: MarketplaceOrderStatus
   ) =>
-    request<MarketplaceOrder>(
+    request(
       `/api/marketplace/orders/${encodeURIComponent(orderId)}/transition`,
       {
         method: 'POST',
@@ -201,7 +165,7 @@ export function useMarketplaceCommands(ownerSources: WatchSource[] = []) {
     storeId: string,
     body: MarketplaceStoreModerationIntent
   ) =>
-    request<MarketplaceStore>(
+    request(
       `/api/admin/marketplace/stores/${encodeURIComponent(storeId)}/moderate`,
       {
         method: 'POST',

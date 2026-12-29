@@ -1,9 +1,6 @@
 // projects/misebox/interlaken-essen/app/composables/useMarketplaceProfile.ts
-import { refreshNuxtData } from 'nuxt/app'
 import { useInterlakenCopy } from '@/composables/useInterlakenCopy'
-import { computed, ref, watch } from 'vue'
-import { useAvatarProxy } from 'fireux-core/runtime/composables/media/useAvatarProxy'
-import { useUserSession } from 'fireux-core/runtime/user/composables/session/useUserSession'
+import { computed, onScopeDispose, ref, watch } from 'vue'
 import {
   INTERLAKEN_LOCALITIES,
   OTHER_LOCALITY_ID,
@@ -16,9 +13,11 @@ import {
 export function useMarketplaceProfile(profile: MarketplaceProfile) {
   const { copy } = useInterlakenCopy()
   const { user: authUser } = useAuth()
-  const ownerUid = authUser.value?.uid
-  const { avatarSrc } = useUserSession()
-  const { getProxiedAvatarUrl } = useAvatarProxy()
+  const { $firebaseFetch } = useNuxtApp()
+  const owner = authUser.value
+  const draft = new AbortController()
+  watch(authUser, () => draft.abort(), { flush: 'sync' })
+  onScopeDispose(() => draft.abort())
   const localityId = ref<InterlakenLocalityId | ''>(profile.locality_id)
   const localityLabel = ref(profile.locality_label)
   const postalCode = ref(profile.postal_code)
@@ -39,13 +38,7 @@ export function useMarketplaceProfile(profile: MarketplaceProfile) {
     if (parts.length === 1) return parts[0]?.slice(0, 2).toUpperCase() || 'U'
     return `${parts[0]?.[0] ?? ''}${parts[1]?.[0] ?? ''}`.toUpperCase() || 'U'
   })
-  const authAvatarSrc = computed(() => {
-    const authSource =
-      typeof authUser.value?.photoURL === 'string'
-        ? authUser.value.photoURL.trim()
-        : ''
-    return getProxiedAvatarUrl(avatarSrc.value || authSource || undefined)
-  })
+  const authAvatarSrc = computed(() => authUser.value?.photoURL ?? '')
 
   const formIsValid = computed(() => {
     if (!localityId.value) return false
@@ -72,7 +65,7 @@ export function useMarketplaceProfile(profile: MarketplaceProfile) {
   async function saveProfile() {
     if (loading.value || !formIsValid.value) return false
     const user = authUser.value
-    if (!user || user.uid !== ownerUid) {
+    if (user?.isAnonymous !== false || user !== owner || draft.signal.aborted || !$firebaseFetch) {
       errorKey.value = 'profile_error_auth'
       return false
     }
@@ -96,27 +89,18 @@ export function useMarketplaceProfile(profile: MarketplaceProfile) {
     }
 
     try {
-      const token = await user.getIdToken()
-      if (authUser.value?.uid !== ownerUid) {
-        errorKey.value = 'profile_error_auth'
-        return false
-      }
-      await $fetch('/api/marketplace/profile', {
-        onResponse: async ({ options, response }) => {
-          if (
-            response.ok &&
-            !['GET', 'HEAD'].includes(
-              String(options.method || 'GET').toUpperCase()
-            )
-          )
-            await refreshNuxtData()
-        },
+      const response = await $firebaseFetch('/api/marketplace/profile', {
         method: 'POST',
-        headers: { Authorization: `Bearer ${token}` },
         body,
+        signal: draft.signal,
       })
+      if (draft.signal.aborted) return false
+      if (!response || typeof response !== 'object' || !('ok' in response) || response.ok !== true) {
+        throw new Error('Invalid marketplace profile response.')
+      }
       return true
     } catch {
+      if (draft.signal.aborted) return false
       errorKey.value = 'profile_error_save_retry'
       return false
     } finally {

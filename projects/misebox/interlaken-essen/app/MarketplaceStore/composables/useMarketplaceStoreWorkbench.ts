@@ -1,17 +1,14 @@
 // projects/misebox/interlaken-essen/app/MarketplaceStore/composables/useMarketplaceStoreWorkbench.ts
 import { useMarketplaceClient } from 'fireux-marketplace/runtime/marketplace-store/composables/useMarketplaceClient'
 import { useMarketplaceCommands } from 'fireux-marketplace/runtime/marketplace-store/composables/useMarketplaceCommands'
-import { useAsyncData } from 'nuxt/app'
 
-import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import { useInterlakenCopy } from '@/composables/useInterlakenCopy'
 import { marketSections } from '@/content/market-sections'
-import type { ManagedMarketplaceStore } from 'fireux-marketplace/runtime/marketplace-store/models/marketplace-api.model'
 import type {
   MarketplaceFulfilmentMethod,
   MarketplaceOffer,
   MarketplaceOfferState,
-  MarketplaceOrder,
   MarketplaceOrderStatus,
   MarketplaceStoreState,
 } from 'fireux-marketplace/runtime/marketplace-store/models/marketplace.model'
@@ -24,29 +21,11 @@ export function useMarketplaceStoreWorkbench() {
     return typeof id === 'string' ? id.trim() : ''
   })
   const marketplace = useMarketplaceCommands([storeId])
-  const store = ref<ManagedMarketplaceStore>()
-  const orders = ref<MarketplaceOrder[]>([])
-  const { user: liveUser } = useAuth()
-  const liveRecords = useAsyncData(
-    computed(
-      () => `market-workbench:${liveUser.value?.uid || ''}:${storeId.value}`
-    ),
-    async (_nuxtApp, { signal }) => {
-      const fetchRead = $fetch.create({ signal, cache: 'no-store' })
-
-      const client = useMarketplaceClient(fetchRead)
-      const [store, orders] = await Promise.all([
-        client.managedStore(storeId.value),
-        client.orders('seller', storeId.value),
-      ])
-      return { store: store.store, orders: orders.items }
-    },
-    { server: false }
-  )
-  watch(liveRecords.data, (value) => {
-    store.value = value?.store
-    orders.value = value?.orders || []
-  })
+  const client = useMarketplaceClient(useFirebaseFetch)
+  const detail = client.managedStore(storeId)
+  const sales = client.orders('seller', storeId)
+  const store = computed(() => detail.data.value?.store)
+  const orders = computed(() => sales.data.value?.items ?? [])
   const state = ref<'loading' | 'idle' | 'saving' | 'error'>('loading')
   const message = ref('')
   watch(
@@ -54,6 +33,9 @@ export function useMarketplaceStoreWorkbench() {
     () => {
       state.value = 'idle'
       message.value = ''
+      Object.assign(storeForm, { name: '', description: '', locality: '', postcode: '', sections: [], methods: [] })
+      Object.assign(offerForm, { title: '', description: '', unit: '', price: '' })
+      for (const id of Object.keys(offerPrices)) delete offerPrices[id]
     },
     { flush: 'sync' }
   )
@@ -93,11 +75,10 @@ export function useMarketplaceStoreWorkbench() {
     state.value = 'loading'
     message.value = ''
     try {
-      await liveRecords.refresh()
+      await Promise.all([detail.refresh(), sales.refresh()])
       if (!isCurrent()) return
-      if (liveRecords.error.value) throw liveRecords.error.value
-      store.value = liveRecords.data.value?.store
-      orders.value = liveRecords.data.value?.orders || []
+      if (detail.error.value) throw detail.error.value
+      if (sales.error.value) throw sales.error.value
       fillStoreForm()
       state.value = 'idle'
     } catch {
@@ -277,7 +258,17 @@ export function useMarketplaceStoreWorkbench() {
     }
   }
 
-  onMounted(load)
+  watch([detail.status, sales.status], (statuses) => {
+    if (state.value === 'saving') return
+    if (statuses.includes('error')) {
+      state.value = 'error'
+      message.value = copy('market_generic_error')
+    } else {
+      state.value = statuses.includes('pending') ? 'loading' : 'idle'
+      message.value = ''
+    }
+  }, { immediate: true })
+  watch(() => store.value?.id, id => { if (id) fillStoreForm() })
 
   return {
     addOffer,

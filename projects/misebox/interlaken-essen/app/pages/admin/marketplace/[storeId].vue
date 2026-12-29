@@ -18,7 +18,6 @@
 <script setup lang="ts">
 import { useMarketplaceClient } from 'fireux-marketplace/runtime/marketplace-store/composables/useMarketplaceClient'
 import MarketplaceCanonicalStorefront from '@/MarketplaceStore/components/CanonicalStorefront.vue'
-import { useAsyncData } from 'nuxt/app'
 
 import { computed } from 'vue'
 
@@ -33,17 +32,7 @@ const storeId = computed(() => {
   const id = route.params.storeId
   return typeof id === 'string' ? id.trim() : ''
 })
-const { user: liveUser } = useAuth()
-const liveRecords = useAsyncData(
-  computed(
-    () => `market-preview:${liveUser.value?.uid || ''}:${storeId.value}`
-  ),
-  async (_nuxtApp, { signal }) => {
-    const fetchRead = $fetch.create({ signal, cache: 'no-store' })
-    return useMarketplaceClient(fetchRead).previewStore(storeId.value)
-  },
-  { server: false }
-)
+const liveRecords = useMarketplaceClient(useFirebaseFetch).previewStore(storeId)
 const store = computed<MarketplaceStoreDirectoryEntry | null>(
   () => liveRecords.data.value?.store || null
 )

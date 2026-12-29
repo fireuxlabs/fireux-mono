@@ -38,35 +38,18 @@
 
 <script setup lang="ts">
 import { useMarketplaceClient } from 'fireux-marketplace/runtime/marketplace-store/composables/useMarketplaceClient'
-import { useAsyncData } from 'nuxt/app'
 
-import { onMounted, ref } from 'vue'
+import { computed } from 'vue'
 import { useInterlakenCopy } from '@/composables/useInterlakenCopy'
 import type {
-  MarketplaceStore,
   MarketplaceStoreState,
 } from 'fireux-marketplace/runtime/marketplace-store/models/marketplace.model'
 
 definePageMeta({ layout: 'marketplace' })
 const { copy } = useInterlakenCopy()
-const stores = ref<MarketplaceStore[]>([])
-const { user: liveUser } = useAuth()
-const liveRecords = useAsyncData(
-  computed(() => `market-managedStores:${liveUser.value?.uid || ''}`),
-  async (_nuxtApp, { signal }) => {
-    const fetchRead = $fetch.create({ signal, cache: 'no-store' })
-    return useMarketplaceClient(fetchRead).managedStores()
-  },
-  { server: false }
-)
-watch(
-  liveRecords.data,
-  (value) => {
-    stores.value = value?.items || []
-  },
-  { immediate: true }
-)
-const state = ref<'loading' | 'idle' | 'error'>('loading')
+const liveRecords = useMarketplaceClient(useFirebaseFetch).managedStores()
+const stores = computed(() => liveRecords.data.value?.items ?? [])
+const state = computed(() => liveRecords.error.value ? 'error' : liveRecords.pending.value ? 'loading' : 'idle')
 
 function storeStateLabel(state: MarketplaceStoreState) {
   return copy(
@@ -77,18 +60,4 @@ function storeStateLabel(state: MarketplaceStoreState) {
       | 'market_store_paused'
   )
 }
-
-async function load() {
-  state.value = 'loading'
-  try {
-    await liveRecords.refresh()
-    if (liveRecords.error.value) throw liveRecords.error.value
-    stores.value = liveRecords.data.value?.items || []
-    state.value = 'idle'
-  } catch {
-    state.value = 'error'
-  }
-}
-
-onMounted(load)
 </script>

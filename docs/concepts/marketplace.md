@@ -68,20 +68,25 @@ current App-nested prototype is migration input, not a compatibility contract.
 
 ## Verification
 
-Start with the marketplace package build and Interlaken Essen build. When
-Rules change, render the Misebox artifact, run the official compile/adversarial
-checks, and apply the Security Rules auditor before any deployment.
+Run `node --test tests/marketplace-client.test.js` for isolated client checks.
+Verify the consuming Interlaken Essen App with its generated Nuxt types and
+build. The package exports source. The public preview excludes seller and
+account routes. Verify server access independently before enabling them.
+When Rules change, render the Misebox artifact, run the official compile
+and adversarial checks, and apply the Security Rules auditor before deployment.
 
 ## Client transport boundary
 
-`marketplace-store/composables/useMarketplaceClient.ts` owns read transport,
-including injected live fetchers. Setup-owned `useMarketplaceCommands.ts` owns
-writing intents: it copies original input, captures account/App/membership/page
-and any selected Store, checks again before dispatch, and validates exact
-record/Store results. Immediate Interlaken Essen writing screens consume those
-commands and suppress obsolete local completion. Trusted Store, Offer and Order
-workflows retain their named server authority and lifecycle checks; browser
-scope predicates do not authorize writes.
+[Marketplace reads](../../packages/extensions/fireux-marketplace/src/runtime/marketplace-store/composables/useMarketplaceClient.ts)
+use public fetches for directory and store details. For private reads the
+App passes Core's `useFirebaseFetch` during setup. Components consume the
+reactive result and refresh the affected resource after a successful write.
+
+[Marketplace commands](../../packages/extensions/fireux-marketplace/src/runtime/marketplace-store/composables/useMarketplaceCommands.ts)
+snapshot input, send it through Core's authenticated transport and verify
+the returned record and Store identity. Account, App, page and selection
+changes invalidate outstanding actions. Cancellation cannot undo a committed
+write. Only the trusted server determines membership and permitted operations.
 
 ## Boundaries
 
