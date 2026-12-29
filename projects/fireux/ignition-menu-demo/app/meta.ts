@@ -1,6 +1,5 @@
-import { defineFireuxMeta } from 'fireux-core/runtime/app/literature/define-meta'
-
-export const metaContent = defineFireuxMeta({
+// projects/fireux/ignition-menu-demo/app/meta.ts
+export const metaContent = {
   app: {
     id: 'ignition-menu-demo',
     name: 'Ignition Menu Demo',
@@ -20,4 +19,4 @@ export const metaContent = defineFireuxMeta({
     description:
       'Let guests browse the existing fictional Kitchen Menu in a normal FireUX App.',
   },
-})
+} as const

@@ -1,20 +1,21 @@
-import { defineFireuxApp } from 'fireux-app/config'
+// projects/fireux/ignition-menu-demo/nuxt.config.ts
+import { metaContent } from './app/meta'
 
-export default defineFireuxApp({
-  ecosystem: 'fireux',
-  projectId: 'fireux',
-  ecosystemId: 'fireux',
-  id: 'ignition-menu-demo',
-  name: 'Ignition Menu Demo',
-  shortName: 'Ignition Menu Demo',
-  role: 'tenant',
-  context:
-    'TEST PREVIEW. Let guests browse the existing fictional Kitchen Menu in a normal FireUX App. This bounded assisted App uses read-only Kitchen demo data; it does not accept orders or claim general industry generation.',
-  modules: ['fireux-kitchens'],
-  extends: ['fireux-fireux/layer', 'fireux-kitchens/legacy-layer'],
-  seo: {
-    siteUrl: 'http://localhost:3048',
-    noindexPaths: ['/', '/**'],
-    disallowPaths: ['/'],
+const appId = metaContent.app.id
+
+export default defineNuxtConfig({
+  extends: ['fireux-kitchens/customer', 'fireux-fireux/nuxt'],
+  app: {
+    head: {
+      title: metaContent.app.name,
+      link: [{ rel: 'icon', href: '/img/app/favicon.ico' }],
+      meta: [{ name: 'robots', content: 'noindex' }],
+    },
+  },
+  routeRules: { '/**': { headers: { 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store' } } },
+  runtimeConfig: {
+    firebase: { projectId: '', databaseId: '' },
+    fireux: { publicMenuAppId: appId },
+    public: { fireux: { appId } },
   },
 })

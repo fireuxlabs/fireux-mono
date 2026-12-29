@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./nuxt.config.ts",
+    "./customer": "./customer/nuxt.config.ts",
     "./legacy/menu-route": "./src/runtime/menu/utils/navigation/route.ts",
     "./legacy/menu-detail": {
       "types": "./src/runtime/menu/models/menu-detail.model.ts"

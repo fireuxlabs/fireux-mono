@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "APP_DOMAIN=http://localhost:3048 nuxi dev --port 3048 --dotenv ../fireux-app/.env",
-    "build": "APP_DOMAIN=http://localhost:3048 nuxi build --dotenv ../fireux-app/.env",
-    "typecheck": "APP_DOMAIN=http://localhost:3048 nuxi typecheck --dotenv ../fireux-app/.env"
+    "dev": "APP_DOMAIN=http://localhost:3048 nuxi dev --port 3048",
+    "build": "APP_DOMAIN=http://localhost:3048 nuxi build",
+    "typecheck": "APP_DOMAIN=http://localhost:3048 nuxi typecheck"
   },
   "dependencies": {
     "@iconify-json/lucide": "catalog:",

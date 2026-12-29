@@ -11,6 +11,13 @@ for the relevant Kitchen capability.
 See the [Menu and service glossary](docs/menu-service-glossary.md) for Kitchen
 terminology and the current customer/staff boundary.
 
+[Ignition Menu Demo](../../../projects/fireux/ignition-menu-demo/nuxt.config.ts)
+uses [the customer layer](customer/nuxt.config.ts) for the two public Menu
+reads and customer presentation. It has no operator or ordering routes.
+Use an isolated project with an active App record, the FireUX ecosystem
+binding and fictional published Menus. The demo has no default server target
+and does not read another App's environment file.
+
 ## Native Kitchen and its records
 
 Follow the [Kitchen instructions](AGENTS.md) for access and the

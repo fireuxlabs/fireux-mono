@@ -4,7 +4,7 @@
     <UPageHeader :title="name" :description="brief.outcome" />
     <UPageBody>
       <UAlert
-        title="Choose a real Menu"
+        title="Choose a demonstration Menu"
         description="Open an existing Menu to inspect its guest presentation."
         color="neutral"
       />
@@ -14,7 +14,6 @@
 </template>
 
 <script setup lang="ts">
-import { useSeo } from 'fireux-core/runtime/composables/fireux/seo/useSeo'
 import { brief, name } from '../ignition/brief'
-useSeo({ title: name, description: brief.outcome, path: '/' })
+useSeoMeta({ title: name, description: brief.outcome })
 </script>
