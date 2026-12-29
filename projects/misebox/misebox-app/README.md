@@ -13,9 +13,9 @@ access to guest work. It does not transfer the Kitchen.
 Opening Workspace or a nested destination never creates a Kitchen.
 Workspace home offers [Create Kitchen](../../../docs/concepts/workspace.md#workspace-creation)
 when initial creation is permitted.
-The first Kitchen reference supplies reactive scope through `useKitchenWorkspace()`.
+The selected Kitchen supplies reactive scope through `useKitchenWorkspace()`.
 [Workspace Kitchen](app/components/Workspace/Kitchen.vue) handles missing selection and
-membership recovery on the four Item and Menu pages. Server operations enforce Kitchen authority.
+membership recovery on the Identity, Settings, Item and Menu pages. Server operations enforce Kitchen authority.
 [Editor lifecycle isolation](../../../docs/roadmaps/fireux-priorities.md#release-and-verification-gates)
 remains a release requirement. Personal account
 content lives at `/account`. The old scoped Item and Menu pages direct operators
@@ -23,7 +23,10 @@ to the Workspace.
 
 ## Kitchen operations
 
-Workspace home lets the operator edit the Kitchen name and description.
+Workspace home and [Identity](app/pages/workspace/identity.vue) share the
+Kitchen name and description editor. [Settings](app/pages/workspace/settings.vue)
+shows the selected Kitchen's currency and venue controls. A registered operator
+can enable directory listing for published Menus. Translation is a saved preference.
 The sidebar shows the Kitchen and account. [Shared navigation](../../../packages/extensions/fireux-workspace/README.md)
 groups Menus and Items under **Menus**. Their independent URLs remain
 `/workspace/menus` and `/workspace/items`. Each link stays active on its
@@ -34,7 +37,7 @@ lists Workspace references. Menu Detail supports one-time currency setup.
 
 ### Deferred destinations
 
-The Kitchen directory, explicit Kitchen inspection, Identity & Brand, Settings,
+The Kitchen directory, explicit Kitchen inspection,
 Team, Bookings, Prep & Production, Stock & Purchasing, Food Safety, Equipment,
 Finance and Reports render headings only. Shift components remain available
 in the Kitchen package. Before restoring a page,

@@ -112,7 +112,8 @@ their existing data.
 
 ## Kitchen identity
 
-Workspace home edits the saved Kitchen name and description.
+Workspace home and Misebox [Identity](../../../projects/misebox/misebox-app/app/pages/workspace/identity.vue)
+share the [Kitchen editor](entities/Kitchen/components/Detail.vue) for the saved name and description.
 The [Kitchen Card study](../../../projects/misebox/misebox-app/app/pages/docs/components/kitchen/index.vue) lives in Misebox documentation.
 [Currency](entities/Kitchen/components/Currency.vue) remains available in Menu Detail.
 Currency requires explicit confirmation. The [Kitchen update](entities/Kitchen/server/update.ts)
@@ -122,7 +123,8 @@ discovery requires a registered operator. The `menus.translation` preference
 does not run translation or replace other stored Menu settings.
 [Menu publication](entities/Menu/server/public.ts) has its own flag.
 
-Keep Settings at `/workspace/settings` until a concrete configuration need justifies controls.
+Misebox [Settings](../../../projects/misebox/misebox-app/app/pages/workspace/settings.vue)
+uses the same currency and venue controls for the selected Kitchen.
 Logo editing, cover images and other branding controls remain deferred.
 
 ## Native Kitchen layer

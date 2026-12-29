@@ -1,10 +1,12 @@
 <!-- projects/misebox/misebox-app/app/pages/workspace/identity.vue -->
 <template>
-  <UPageHeader title="Identity & Brand" />
+  <WorkspaceKitchen>
+    <KitchenDetail />
+  </WorkspaceKitchen>
 </template>
 
 <script setup lang="ts">
 definePageMeta({
-  navigation: { label: 'Identity & Brand', icon: 'i-lucide-badge', order: 10 },
+  navigation: { label: 'Identity', icon: 'i-lucide-badge', order: 10 },
 })
 </script>
