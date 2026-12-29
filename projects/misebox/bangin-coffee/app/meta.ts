@@ -1,6 +1,5 @@
-import { defineFireuxMeta } from 'fireux-core/runtime/app/literature/define-meta'
-
-export const metaContent = defineFireuxMeta({
+// projects/misebox/bangin-coffee/app/meta.ts
+export const metaContent = {
   app: {
     id: 'bangin-coffee',
     name: 'Bangin Coffee',
@@ -21,4 +20,4 @@ export const metaContent = defineFireuxMeta({
     description:
       'Mobile coffee bar serving in-house roasted coffee for weddings, corporate events, festivals, and private parties.',
   },
-})
+} as const

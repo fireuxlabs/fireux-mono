@@ -1,3 +1,4 @@
+// projects/buenohost/ausfinn-apartments/app/content/site.ts
 export type AusfinnStay = {
   id: string
   name: string
@@ -142,7 +143,7 @@ export const ausfinnContent = {
       image: images.villa,
       imageAlt: 'Alpine guest house bathroom with stone walls and wooden bath',
     },
-  ] satisfies readonly AusfinnStay[],
+  ] as const satisfies readonly AusfinnStay[],
 } as const
 
 export const featuredAusfinnStays = [

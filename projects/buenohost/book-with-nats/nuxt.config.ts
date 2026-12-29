@@ -1,30 +1,23 @@
 // projects/buenohost/book-with-nats/nuxt.config.ts
-import { defineFireuxApp } from 'fireux-app/config'
+import { metaContent } from './app/meta'
 
-export default defineFireuxApp({
-  ecosystem: 'buenohost',
-  projectId: 'fireux',
-  ecosystemId: 'buenohost',
-  id: 'book-with-nats',
-  context:
-    'Book with Nats presents a private Swiss alpine stay through a personal hospitality experience. Property details and booking arrangements belong to the particular stay.',
-  name: 'Book with Nats',
-  shortName: 'Nats',
-  role: 'tenant',
-  seo: {
-    siteUrl: 'https://book-with-nats-buenohost.web.app',
-  },
-  extends: [
-    'fireux-core',
-    'fireux-buenohost/property-layer',
-  ],
-  subscriptionCapacity: {
-    property: { free: 1, pro: 1, business: null },
-  },
-  workspaceConfig: {
-    property: {
-      canCreate: false,
+export default defineNuxtConfig({
+  extends: ['fireux-buenohost/nuxt'],
+  css: ['~/assets/styles/main.css'],
+  app: {
+    head: {
+      title: metaContent.app.name,
+      link: [{ rel: 'icon', href: '/img/app/favicon.ico' }],
     },
   },
-  domains: ['properties'],
+  runtimeConfig: {
+    public: {
+      fireux: {
+        appId: metaContent.app.id,
+        role: 'tenant',
+        siteUrl: 'https://book-with-nats-buenohost.web.app',
+        workspaceConfig: { property: { canCreate: false } },
+      },
+    },
+  },
 })

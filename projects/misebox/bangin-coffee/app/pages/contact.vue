@@ -1,3 +1,4 @@
+<!-- projects/misebox/bangin-coffee/app/pages/contact.vue -->
 <template>
   <UPage class="bangin-page">
     <div class="bangin-shell">
@@ -66,17 +67,7 @@
 <script setup lang="ts">
 import { banginCoffeeLinks as links } from '../content/site'
 
-definePageMeta({
-  layout: 'landing',
-  nav: {
-    key: 'contact',
-    label: 'Contact',
-    icon: 'i-lucide-message-circle',
-    desktop: true,
-    mobile: true,
-    menus: ['landing'],
-  },
-})
+definePageMeta({ layout: false })
 
 useSeoMeta({
   title: 'Contact Bangin Coffee',

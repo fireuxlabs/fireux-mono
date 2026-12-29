@@ -1,6 +1,5 @@
-import { defineFireuxMeta } from 'fireux-core/runtime/app/literature/define-meta'
-
-export const metaContent = defineFireuxMeta({
+// projects/buenohost/ausfinn-apartments/app/meta.ts
+export const metaContent = {
   app: {
     id: 'ausfinn-apartments',
     name: 'AUSFinn Apartments',
@@ -21,4 +20,4 @@ export const metaContent = defineFireuxMeta({
     description:
       'Apartments, houses and an alpine villa around Interlaken, Unterseen, Ringgenberg and Bönigen.',
   },
-})
+} as const

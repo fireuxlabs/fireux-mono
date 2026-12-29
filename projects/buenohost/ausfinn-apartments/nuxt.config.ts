@@ -1,30 +1,23 @@
 // projects/buenohost/ausfinn-apartments/nuxt.config.ts
-import { defineFireuxApp } from 'fireux-app/config'
+import { metaContent } from './app/meta'
 
-export default defineFireuxApp({
-  ecosystem: 'buenohost',
-  projectId: 'fireux',
-  ecosystemId: 'buenohost',
-  id: 'ausfinn-apartments',
-  context:
-    'AUSFinn Apartments presents apartments, houses and an alpine villa around Interlaken, Unterseen, Ringgenberg and Bönigen. Each property retains its own accommodation information.',
-  name: 'AUSFinn Apartments',
-  shortName: 'AUSFinn',
-  role: 'tenant',
-  seo: {
-    siteUrl: 'https://ausfinn-apartments.web.app',
-  },
-  extends: [
-    'fireux-core',
-    'fireux-buenohost/property-layer',
-  ],
-  subscriptionCapacity: {
-    property: { free: 1, pro: 1, business: null },
-  },
-  workspaceConfig: {
-    property: {
-      canCreate: false,
+export default defineNuxtConfig({
+  extends: ['fireux-buenohost/nuxt'],
+  css: ['~/assets/styles/main.css'],
+  app: {
+    head: {
+      title: metaContent.app.name,
+      link: [{ rel: 'icon', href: '/img/app/favicon.ico' }],
     },
   },
-  domains: ['properties'],
+  runtimeConfig: {
+    public: {
+      fireux: {
+        appId: metaContent.app.id,
+        role: 'tenant',
+        siteUrl: 'https://ausfinn-apartments.web.app',
+        workspaceConfig: { property: { canCreate: false } },
+      },
+    },
+  },
 })

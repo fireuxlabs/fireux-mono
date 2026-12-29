@@ -26,6 +26,10 @@ Product packages a capability for use. Workspace is the connected management
 environment. App subscription, resource access, and the ability to use a
 particular product or capability are separate decisions.
 
+[Bangin Coffee](../../../../../projects/misebox/bangin-coffee/nuxt.config.ts)
+uses the native Misebox layer for a public enquiry site. It links to the
+operator's form without selecting Kitchen, Workspace or browser Auth.
+
 ## Native reset Workspace
 
 Start with the [Misebox App README](../../../../../projects/misebox/misebox-app/README.md),

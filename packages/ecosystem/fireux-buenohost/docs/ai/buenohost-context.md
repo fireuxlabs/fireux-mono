@@ -14,7 +14,9 @@ binding, and shared ecosystem media. `projects/buenohost/buenohost-app` is the
 global ecosystem app. Tenant apps such as
 `projects/buenohost/book-with-nats` and
 `projects/buenohost/ausfinn-apartments` belong to the same ecosystem and
-select their own bounded property targets.
+present their own stays, contact details and enquiry forms. Both extend
+`fireux-buenohost/nuxt` directly. Neither visitor App loads the deferred
+Property layer, creates a Property, or confirms a reservation.
 
 The global App uses native Nuxt UI and extends `fireux-properties` followed by
 `fireux-workspace`. [The BuenoHost layer](../../nuxt.config.ts) supplies Core and
