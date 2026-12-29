@@ -1,30 +1,24 @@
+// projects/fireux/sproochli/server/utils/sproochliTools.ts
 import { setResponseHeaders, type H3Event } from 'h3'
-import {
-  defineToolProviderRegistry,
-  setToolProviderResponseHeaders,
-} from 'fireux-core/runtime/server/utils/tool-provider'
 import { languageTriggerTool } from './tools/language-trigger'
 import { menuTool } from './tools/menu'
-import type { SproochliToolContract, SproochliToolId } from './tools/types'
+import type { SproochliToolId } from './tools/types'
 
-const registry = defineToolProviderRegistry({
-  provider: 'sproochli',
-  tools: {
-    'language-trigger': languageTriggerTool,
-    menu: menuTool,
-  } satisfies Record<SproochliToolId, SproochliToolContract>,
-})
-
-export function sproochliTool(id: SproochliToolId) {
-  return registry.tool(id)
-}
+const tools = { 'language-trigger': languageTriggerTool, menu: menuTool }
 
 export function sproochliToolResponse(event: H3Event, id: SproochliToolId) {
-  return registry.toolResponse(event, id)
+  setSproochliToolHeaders(event)
+  return { ok: true, tool: tools[id] }
 }
 
 export function setSproochliToolHeaders(event: H3Event) {
-  setToolProviderResponseHeaders(event)
+  setResponseHeaders(event, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type,Authorization',
+  })
 }
 
 export function setSproochliPrivateToolHeaders(event: H3Event) {

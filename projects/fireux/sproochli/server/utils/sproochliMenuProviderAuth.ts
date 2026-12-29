@@ -1,16 +1,15 @@
+// projects/fireux/sproochli/server/utils/sproochliMenuProviderAuth.ts
 import {
   createError,
-  getRequestURL,
+  getHeader,
   type H3Event,
 } from 'h3'
 import type {
   SproochliHostTarget,
 } from 'fireux-sproochli/runtime/host'
-import { requireBearerToken } from 'fireux-core/runtime/server/utils/auth/bearer'
-import {
-  ServiceAccountOidcError,
-  verifyServiceAccountOidc,
-} from 'fireux-core/runtime/server/utils/auth/service-account-oidc'
+import { OAuth2Client } from 'google-auth-library'
+
+const verifier = new OAuth2Client()
 
 type SproochliMenuProviderSourceScope = {
   serviceAccountEmail: string
@@ -81,12 +80,10 @@ function receiverConfig() {
 function isLoopbackDevelopmentRequest(event: H3Event) {
   if (process.env.NODE_ENV === 'production') return false
   const address = text(event.node.req.socket.remoteAddress).toLowerCase()
-  const hostname = getRequestURL(event).hostname.toLowerCase()
   return (
     address === '127.0.0.1' ||
     address === '::1' ||
-    address === '::ffff:127.0.0.1' ||
-    ['localhost', '127.0.0.1', '::1'].includes(hostname)
+    address === '::ffff:127.0.0.1'
   )
 }
 
@@ -108,25 +105,19 @@ export async function assertSproochliMenuProviderAccess(
     })
   }
 
-  const token = requireBearerToken(
-    event,
-    'Sproochli Menu provider authentication is required.'
-  )
-  let principal
-  try {
-    principal = await verifyServiceAccountOidc(token, config.audience)
-  } catch (error) {
-    if (error instanceof ServiceAccountOidcError) {
-      throw createError({
-        statusCode: 401,
-        statusMessage: 'Sproochli Menu provider authentication failed.',
-      })
-    }
-    throw error
+  const idToken = /^Bearer ([^\s]+)$/i.exec(getHeader(event, 'authorization') ?? '')?.[1]
+  if (!idToken) throw createError({ statusCode: 401, statusMessage: 'Sproochli Menu provider authentication is required.' })
+
+  const ticket = await verifier.verifyIdToken({ idToken, audience: config.audience, maxExpiry: 3600 }).catch(() => null)
+  const claims = ticket?.getPayload()
+  const email = text(claims?.email).toLowerCase()
+  if (!claims || !['accounts.google.com', 'https://accounts.google.com'].includes(claims.iss) ||
+    !text(claims.sub) || claims.email_verified !== true || !/^[^\s@]+@[^\s@]+\.gserviceaccount\.com$/.test(email)) {
+    throw createError({ statusCode: 401, statusMessage: 'Sproochli Menu provider authentication failed.' })
   }
 
   const authorized = config.scopes.some(scope =>
-    scope.serviceAccountEmail === principal.service_account_email &&
+    scope.serviceAccountEmail === email &&
     scope.firebaseProjectId === host.firebaseProjectId &&
     scope.databaseId === host.databaseId &&
     scope.appIds.includes(host.appId)
@@ -139,6 +130,6 @@ export async function assertSproochliMenuProviderAccess(
   }
   return {
     kind: 'service-account' as const,
-    serviceAccountEmail: principal.service_account_email,
+    serviceAccountEmail: email,
   }
 }

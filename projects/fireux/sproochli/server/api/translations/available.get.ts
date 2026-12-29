@@ -1,10 +1,10 @@
+// projects/fireux/sproochli/server/api/translations/available.get.ts
 import {
   createError,
   defineEventHandler,
   getQuery,
   setResponseHeaders,
 } from 'h3'
-import { getRuntimeFirestore } from 'fireux-core/runtime/server/utils/getRuntimeFirestore'
 import {
   TranslationDocumentStorage,
   TranslationStorage,
@@ -64,7 +64,10 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  const db = getRuntimeFirestore('sproochli')
+  if (useRuntimeConfig(event).firebase?.databaseId !== 'sproochli') {
+    throw createError({ statusCode: 503, statusMessage: 'Translation storage is unavailable.' })
+  }
+  const db = useFirestoreServer(event)
   const docRef = db.collection(TranslationDocumentStorage.collection).doc(
     documentKey(sourceApp, documentType, documentSlug)
   )

@@ -1,9 +1,9 @@
+// projects/fireux/sproochli/server/utils/sproochliTranslate.ts
 import { createSign } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { isAbsolute, resolve } from 'node:path'
 import { GoogleAuth } from 'google-auth-library'
-import { useRuntimeConfig } from '#imports'
 
 export type SproochliServiceAccount = {
   project_id?: string
@@ -114,10 +114,7 @@ function parseFirebaseConfigProjectId() {
 
 function runtimeFirebaseProjectId() {
   try {
-    const runtime = useRuntimeConfig()
-    return normalizeSproochliText(
-      runtime.public?.firebaseEcosystem?.firebase?.projectId
-    )
+    return normalizeSproochliText(useRuntimeConfig().firebase?.projectId)
   } catch {
     return ''
   }

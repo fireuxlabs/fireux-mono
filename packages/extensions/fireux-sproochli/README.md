@@ -21,7 +21,11 @@ The [standalone preview](../../../projects/fireux/sproochli/nuxt.config.ts)
 uses the language picker on `/menus` with the two existing EN and GSW strings.
 The App leaves the historical translation and tool handlers unregistered.
 Their provider identity, storage access and AI billing must be reviewed
-before activation. Check the server sources separately from the public build.
+before activation. The [service-account check](../../../projects/fireux/sproochli/server/utils/sproochliMenuProviderAuth.ts)
+uses Google’s token verifier and checks the configured audience and host scope.
+The [local test](../../../tests/sproochli.test.js) substitutes the verifier.
+It checks claim handling, not live token acceptance. Metadata reads require the
+`sproochli` database and return only published language labels and directions.
 
 ## Ownership
 
