@@ -41,8 +41,9 @@ A new Kitchen starts with no Menus.
 Each request creates a separate, empty, unpublished Linen Menu with a generated ID.
 A name is required. Kitchen creation and imports never add default Menus.
 
-The following import flow is parked. It has no registered import endpoint
-or operation on the base Menu composable.
+The [import endpoint](server/api/kitchen/%5Bid%5D/menu-import.post.ts) checks
+Kitchen access in the same transaction as the import. Repeating a source
+reopens the saved Menu in that Kitchen.
 
 [Upload existing Menu](entities/Menu/components/Import.vue) reads PDFs and
 images in the browser with PDF.js and local English OCR. Operators can add
@@ -159,13 +160,15 @@ the parent path. The field is optional and grants no access. Creation and update
 recheck the Kitchen reference in their transactions. Updates patch the
 submitted fields and preserve stored data outside the catalogue contract.
 
-Item creation writes only to the Kitchen catalogue, including from Menu Detail.
-Menu owns assignment of an existing Item. The combined create-and-assign
-workflow is deferred to Level 3.
-Menu updates accept name and description only. The existing
-[Menu Detail](entities/Menu/components/Detail.vue) and
-[creation form](entities/Menu/components/Create.vue) still expect command
-handling, import and busy state. Their specialist controls remain deferred.
+Item creation writes only to the Kitchen catalogue. [Menu Detail](entities/Menu/components/Detail.vue)
+then assigns the saved Item through a [Menu action](entities/Menu/server/manage.ts).
+If assignment fails the Item remains available for selection.
+
+Menu PATCH accepts name and description only. The
+[action endpoint](server/api/kitchen/%5Bid%5D/menus/%5BmenuId%5D/actions.post.ts)
+handles appearance, sections, offerings, pricing and publication. It rechecks
+access in the write transaction. The editor owns busy state and refreshes
+the scoped reads after a change.
 See [publication](../../../docs/concepts/family-menu.md#publication-and-customer-access).
 
 ## Kitchen shift records

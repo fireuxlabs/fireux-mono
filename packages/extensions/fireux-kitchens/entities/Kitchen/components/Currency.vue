@@ -40,9 +40,11 @@ async function confirm() {
     await ensureKitchen(signal)
     if (!kitchen.value) await refresh()
     signal.throwIfAborted()
-    if (!kitchen.value?.identity?.currency) await update({ currency: selected.value }, signal)
+    const owner = kitchen.value?.identity?.currency
+      ? kitchen.value
+      : await update({ currency: selected.value }, signal)
     signal.throwIfAborted()
-    if (kitchen.value?.identity?.currency !== selected.value) throw new Error('Currency unavailable')
+    if (owner.identity?.currency !== selected.value) throw new Error('Currency unavailable')
     toast.add({ title: 'Currency saved', duration: 1800 })
     emit('saved')
   } catch {

@@ -59,7 +59,7 @@ show Unassigned without a heading and exclude internal IDs from customer rows.
 The Kitchen's `menus` subcollection determines which Menus exist.
 [Create a Menu](../../packages/extensions/fireux-kitchens/entities/Menu/server/create.ts)
 with a name and optional description. Names may repeat. Blank Menus start empty.
-The deferred [import](../../packages/extensions/fireux-kitchens/entities/Menu/server/import.ts)
+The [import](../../packages/extensions/fireux-kitchens/entities/Menu/server/import.ts)
 combines the selected pages into one Menu. Both start unpublished.
 Import leaves all other Menus untouched.
 Item creation saves only the catalogue Item. Menu owns assignment of an
@@ -80,7 +80,9 @@ The [base update](../../packages/extensions/fireux-kitchens/entities/Menu/server
 accepts name and description. The handler rechecks Kitchen access inside the
 write transaction. Appearance, publication, sections and MenuItems are
 [separate commands](../../packages/extensions/fireux-kitchens/entities/Menu/shared/menu.command.ts)
-and remain outside this endpoint.
+handled by the [Menu action endpoint](../../packages/extensions/fireux-kitchens/server/api/kitchen/%5Bid%5D/menus/%5BmenuId%5D/actions.post.ts).
+The editor can save an Item and then add it to the Menu. A failed assignment
+leaves the saved Item in the catalogue.
 
 The [Menu reader](../../packages/extensions/fireux-kitchens/entities/Menu/server/read.ts)
 derives Item Detail's **Appears on** list from the acquired Item and one

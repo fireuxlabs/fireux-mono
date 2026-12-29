@@ -1,10 +1,8 @@
 // packages/extensions/fireux-kitchens/entities/Menu/shared/menu.command.ts
 import type { Menu, MenuItemFields } from './menu.model'
 
-export type MenuChanges = Partial<Pick<Menu, 'name' | 'description' | 'theme'>>
-
 export type MenuCommand =
-  | ({ action: 'edit' } & MenuChanges)
+  | { action: 'appearance'; theme: NonNullable<Menu['theme']> }
   | { action: 'publish' | 'withdraw' }
   | SectionCommand
   | ItemCommand

@@ -4,7 +4,8 @@ import { randomUUID } from 'node:crypto'
 import { createError } from 'h3'
 import { readKitchenDetail } from '../../Kitchen/server/read'
 import { readItemInput } from '../../Item/server/input'
-import { projectItem } from '../../Item/server/read'
+import { projectMenu } from './read'
+import { projectItem, readScopedItem } from '../../Item/server/read'
 import { isPrice, parsePrice } from '../../Kitchen/shared/price'
 import type { ImportChoice, MenuImport } from '../shared/import'
 import type { Menu, MenuItem, MenuSection } from '../shared/menu.model'
@@ -36,6 +37,7 @@ function normal(text: string) {
 
 export async function importMenu(kitchenRef: DocumentReference, transaction: Transaction, input: MenuImport) {
   check(typeof input?.source === 'string' && /^[0-9a-f]{64}$/.test(input.source))
+  check(!('kitchen_id' in input))
   const header = readEntityFields({ name: input.name, description: input.description })
   check('changes' in header && header.changes.name)
   const name = header.changes.name
@@ -52,7 +54,11 @@ export async function importMenu(kitchenRef: DocumentReference, transaction: Tra
   const menus = reference.collection('menus')
   const existing = await transaction.get(menus.select('importSource'))
   const previous = existing.docs.find(doc => doc.get('importSource') === input.source)
-  if (previous) return { id: previous.id, existing: true }
+  if (previous) {
+    const saved = await transaction.get(menus.doc(previous.id))
+    check(isFirestoreDocumentId(previous.id) && projectMenu(previous.id, saved.data()), 'Check the existing Menu before importing.', 409)
+    return { id: previous.id, existing: true }
+  }
 
   const catalogue = reference.collection('items')
   const snapshot = await transaction.get(catalogue.select('name', 'description', 'category', 'kitchen_id'))
@@ -75,8 +81,7 @@ export async function importMenu(kitchenRef: DocumentReference, transaction: Tra
         .filter(item => normal(item.description) === normal(description))
       let item = matches[0]
       const previousItem = item && snapshot.docs.find(doc => doc.id === item?.id)
-      const owner = previousItem?.get('kitchen_id')
-      check(owner == null || owner === reference.id, 'An Item belongs to another Kitchen. Check the catalogue before importing.', 409)
+      if (previousItem) check(readScopedItem(previousItem, reference.id), 'Check the matched Item in the Kitchen catalogue.', 409)
       const nameOnly = previousItem && !description
       if (nameOnly || matches.length > 1 || (!matches.length && candidates.some(item => !description || !item.description))) {
         throw createError({ statusCode: 409, statusMessage: 'Check the catalogue for ambiguous Items.', data: { item: name } })

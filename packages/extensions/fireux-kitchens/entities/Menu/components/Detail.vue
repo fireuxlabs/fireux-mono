@@ -32,7 +32,7 @@
       </header>
       <KitchenCurrency v-if="!kitchen.identity.currency" orientation="vertical" />
       <UModal title="Add Item" :close="false" :dismissible="false">
-        <UButton label="Add Item" icon="i-lucide-plus" color="neutral" class="justify-self-start" :disabled="saving" />
+        <UButton label="Add Item" icon="i-lucide-plus" color="neutral" class="add-item" :disabled="saving" />
         <template #body="{ close }">
           <KitchenMenuItemPicker :menu="menu" :catalogue="catalogue" :create="createItem" :save="save" @close="close" />
         </template>
@@ -56,7 +56,8 @@ const props = defineProps<{
   publicLink: (kitchenId: string, menuId: string) => string
 }>()
 const { kitchen, error: kitchenError, refresh: reload, menus, items } = useKitchenWorkspace()
-const { saving, update } = menus
+const { $firebaseFetch } = useNuxtApp()
+const saving = ref(false)
 const { data: menu, status, error, refresh, scopeKey } = menus.read(() => props.menuId)
 const { data: catalogue, status: catalogueStatus, error: catalogueError, refresh: refreshItems } = items.read()
 const byId = computed(() => new Map(catalogue.value?.map(item => [item.id, item])))
@@ -74,35 +75,61 @@ onScopeDispose(() => controller.abort())
 watch(scopeKey, () => {
   controller.abort()
   controller = new AbortController()
+  saving.value = false
 }, { flush: 'sync' })
 
 async function createItem(fields: KitchenItemFields, signal: AbortSignal) {
-  const scope = controller.signal
-  const item = await items.create(fields, signal)
-  if (item && !scope.aborted) await refresh()
+  const owner = controller.signal
+  const item = await items.create(fields, AbortSignal.any([owner, signal]))
+  if (owner.aborted) return
+  if (!await save({ action: 'add', itemId: item.id }) && !owner.aborted) {
+    toast.add({ title: 'Item saved in the catalogue. Choose it again to add it to this Menu.', color: 'warning' })
+  }
 }
 
 function edit({ name, description }: { name: string; description: string }) {
-  return save({
-    action: 'edit',
+  return submit(signal => menus.update(props.menuId, {
     ...(name !== menu.value?.name && { name }),
     ...(description !== menu.value?.description && { description }),
+  }, signal))
+}
+
+function save(command: MenuCommand) {
+  return submit(async signal => {
+    if (!kitchen.value || !menu.value) throw new Error('Menu unavailable.')
+    const id = encodeURIComponent(kitchen.value.id)
+    const menuId = encodeURIComponent(props.menuId)
+    const saved = await $firebaseFetch(`/api/kitchen/${id}/menus/${menuId}/actions`, {
+      method: 'POST', body: command, signal,
+    })
+    signal.throwIfAborted()
+    if (saved.id !== props.menuId) throw new Error('Unexpected Menu response.')
+    await refresh()
   })
 }
 
-async function save(command: MenuCommand) {
+async function submit(write: (signal: AbortSignal) => Promise<unknown>) {
+  if (saving.value) return false
   const { signal } = controller
+  saving.value = true
   try {
-    await update(props.menuId, command, signal)
+    await write(signal)
     return !signal.aborted
   } catch (cause) {
     if (signal.aborted) return false
     const { statusCode, data } = cause as { statusCode?: number; data?: { statusMessage?: string } }
-    const statusMessage = data?.statusMessage
-    const title = (statusCode === 400 || statusCode === 409) && statusMessage
-      ? statusMessage : 'Could not save the Menu. Please try again.'
+    if (statusCode && [401, 403, 404, 409].includes(statusCode)) await refresh()
+    if (signal.aborted) return false
+    const title = (statusCode === 400 || statusCode === 409) && data?.statusMessage
+      ? data.statusMessage : 'Could not save the Menu. Please try again.'
     toast.add({ title, color: 'error' })
     return false
+  } finally {
+    if (!signal.aborted) saving.value = false
   }
 }
 </script>
+
+<style scoped>
+.add-item { justify-self: start; }
+</style>

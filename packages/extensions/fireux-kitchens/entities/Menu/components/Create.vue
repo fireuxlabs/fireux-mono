@@ -26,13 +26,15 @@
 </template>
 
 <script setup lang="ts">
+import type { MenuImport } from '../shared/import'
 import type { Menu } from '../shared/menu.model'
 
 const props = defineProps<{ destination: (menuId: string, kitchenId: string) => string }>()
 const { user } = useAuth()
 const { entityId } = useWorkspace()
 const { menus, kitchen, canCreate, ensureKitchen } = useKitchenWorkspace()
-const { create, importMenu, creating } = menus
+const { $firebaseFetch } = useNuxtApp()
+const creating = ref(false)
 const { data: list, error, refresh } = menus.read()
 const action = ref<'create' | 'currency' | 'upload'>()
 const saved = ref<{ id: string; existing?: boolean }>()
@@ -44,6 +46,7 @@ watch([() => user.value?.uid, entityId], ([uid, id], [previous, priorId]) => {
   if (uid === previous && !priorId && id && (action.value === 'create' || action.value === 'currency')) return
   controller.abort()
   controller = new AbortController()
+  creating.value = false
   close()
 }, { flush: 'sync' })
 
@@ -53,12 +56,35 @@ function close() {
   saved.value = undefined
 }
 
-async function createMenu(fields: Pick<Menu, 'name' | 'description'>) {
+async function importMenu(draft: MenuImport) {
+  if (creating.value || !entityId.value) return
   const { signal } = controller
+  creating.value = true
+  try {
+    const id = encodeURIComponent(entityId.value)
+    const result = await $firebaseFetch(`/api/kitchen/${id}/menu-import`, { method: 'POST', body: draft, signal })
+    if (!signal.aborted) return result
+  } finally {
+    if (!signal.aborted) creating.value = false
+  }
+}
+
+async function createMenu(fields: Pick<Menu, 'name' | 'description'>) {
+  if (creating.value) return false
+  const { signal } = controller
+  creating.value = true
+  try {
+    return await createDraft(fields, signal)
+  } finally {
+    if (!signal.aborted) creating.value = false
+  }
+}
+
+async function createDraft(fields: Pick<Menu, 'name' | 'description'>, signal: AbortSignal) {
   await ensureKitchen(signal)
   if (!list.value) await refresh()
   if (signal.aborted) return false
-  const menu = await create(fields)
+  const menu = await menus.create(fields, signal)
   if (signal.aborted) return false
   if (!menu || !entityId.value) throw new Error('Menu creation unavailable')
   // A navigation failure must never invite another POST for the saved draft.

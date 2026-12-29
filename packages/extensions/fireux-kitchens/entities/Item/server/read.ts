@@ -13,8 +13,9 @@ export function projectItem(id: string, fields?: Record<string, unknown>): Kitch
   }
 }
 
-function readScopedItem(snapshot: DocumentSnapshot, kitchenId: string) {
+export function readScopedItem(snapshot: DocumentSnapshot, kitchenId: string) {
   const fields = snapshot.data()
+  if (!isFirestoreDocumentId(snapshot.id)) return null
   if (fields?.kitchen_id != null && fields.kitchen_id !== kitchenId) return null
   return projectItem(snapshot.id, fields)
 }

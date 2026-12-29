@@ -1,13 +1,19 @@
 // tests/menu-import.test.js
 import assert from 'node:assert/strict'
 import { registerHooks } from 'node:module'
-import { test } from 'node:test'
+import { after, test } from 'node:test'
+
+const { readEntityFields } = await import('../packages/core/fireux-core/shared/utils/entity-fields.ts')
+const { isFirestoreDocumentId } = await import('../packages/core/fireux-core/server/utils/firestore-document-id.ts')
+
+Object.assign(globalThis, { readEntityFields, isFirestoreDocumentId })
+after(() => {
+  delete globalThis.readEntityFields
+  delete globalThis.isFirestoreDocumentId
+})
 
 const hooks = registerHooks({
   resolve(specifier, context, next) {
-    if (specifier === '../../Kitchen/server/read' && context.parentURL?.endsWith('/Menu/server/import.ts')) {
-      return { shortCircuit: true, url: 'data:text/javascript,export const readKitchenDetail = (scope, tx) => scope.authorise(tx)' }
-    }
     if (context.parentURL?.endsWith('.ts') && specifier.startsWith('.') && !specifier.endsWith('.ts')) return next(specifier + '.ts', context)
     return next(specifier, context)
   },
@@ -24,26 +30,20 @@ function kitchen(records = [], currency = 'CHF') {
     return { select: () => store, doc: (id = crypto.randomUUID()) => ({ store, id }) }
   } }
   const transaction = {
-    get: async store => ({ docs: [...store].map(([id, data]) => ({ id, data: () => data, get: key => data[key] })) }),
+    get: async store => {
+      if (store === reference) return { id: reference.id, data: () => ({ name: 'Kitchen', description: '', identity: { currency } }) }
+      if (store.store) return { data: () => store.store.get(store.id) }
+      return { docs: [...store].map(([id, data]) => ({ id, data: () => data, get: key => data[key] })) }
+    },
     create: ({ store, id }, fields) => { assert.ok(!store.has(id)); store.set(id, fields) },
   }
-  const scope = {
-    collection: { firestore: { runTransaction: work => work(transaction) } },
-    authorise: tx => {
-      assert.equal(tx, transaction)
-      return { kitchen: { identity: { currency } }, reference }
-    },
-  }
-  return { scope, items, menus }
+  return { reference, transaction, items, menus }
 }
 
 const read = (...lines) => parseMenu(lines.map(text => ({ text, size: 0 })))
 const request = draft => ({ source: 'a'.repeat(64), description: '', ...draft })
 
-test('Menu import preserves serving prices, extras, sections and shared preparations', async t => {
-  // Nitro supplies this check for the generated choice IDs.
-  globalThis.isFirestoreDocumentId = id => /^[a-f0-9-]{36}$/.test(id)
-  t.after(() => { delete globalThis.isFirestoreDocumentId })
+test('Menu import preserves serving prices, extras, sections and shared preparations', async () => {
   const document = [
     ['Friday Tapas', 20], ['Hot tapas', 15], ['Patatas Bravas', 11, '9.50'],
     ['Potatoes and aioli'], ['Extra aioli +1.50'], ['Sharing dishes', 15],
@@ -70,7 +70,7 @@ test('Menu import preserves serving prices, extras, sections and shared preparat
   assert.equal(wine.category, 'drink')
   assert.deepEqual(wine.options, [{ name: 'Glass', price: '7.50' }, { name: 'Bottle', price: '48.00' }])
   const fixture = kitchen()
-  const result = await importMenu(fixture.scope, request(draft))
+  const result = await importMenu(fixture.reference, fixture.transaction, request(draft))
   assert.equal(result.itemCount, 2)
   const menu = fixture.menus.get(result.id)
   assert.equal(menu.published, false)
@@ -80,7 +80,7 @@ test('Menu import preserves serving prices, extras, sections and shared preparat
   assert.deepEqual(menu.items[2].options.map(o => o.price), [7.5, 48])
   assert.equal(menu.items[0].extras[0].price, 1.5)
   assert.deepEqual(fixture.menus.get('existing').items, [])
-  assert.deepEqual(await importMenu(fixture.scope, request(draft)), { id: result.id, existing: true })
+  assert.deepEqual(await importMenu(fixture.reference, fixture.transaction, request(draft)), { id: result.id, existing: true })
   assert.equal(fixture.menus.size, 2)
 
   const words = [1, 2, 3, 4].flatMap(n => [[20, 'Toast'], [450, '6.50'], [530, 'Juice'], [940, '4.00']]
@@ -96,7 +96,7 @@ test('currency, distinct preparations, unpriced bread, repeated servings and mix
   assert.equal(draft.currency, 'EUR')
   assert.ok(draft.checks.includes('“Bread” will have no price.'))
   const fixture = kitchen([], 'EUR')
-  const { id } = await importMenu(fixture.scope, request(draft))
+  const { id } = await importMenu(fixture.reference, fixture.transaction, request(draft))
   const menu = fixture.menus.get(id)
   assert.deepEqual(menu.items.map(i => i.price), [12.5, undefined, 8, 9, 17, 4.5, 0, 12])
   assert.equal(menu.items[0].item_id, menu.items[4].item_id)
@@ -110,16 +110,25 @@ test('catalogue matching uses complete identities and rejects stale or ambiguous
   const fields = { name: 'Pâté', category: 'food', description: 'with liver' }
   const fixture = kitchen([['same-prefix-1', fields], ['same-prefix-2', { ...fields, description: 'with mushrooms' }]])
   const body = request(read('Lunch', 'Mains', 'Pâté CHF 12', 'with mushrooms'))
-  const { id } = await importMenu(fixture.scope, body)
+  const { id } = await importMenu(fixture.reference, fixture.transaction, body)
   assert.equal(fixture.menus.get(id).items[0].item_id, 'same-prefix-2')
   assert.equal(fixture.items.size, 2)
   const conflict = kitchen([['a', fields], ['b', fields]])
   const ambiguous = request(read('Lunch', 'Mains', 'Salad CHF 7', 'Pâté 12', 'with liver'))
-  await assert.rejects(importMenu(conflict.scope, ambiguous), { statusCode: 409 })
+  await assert.rejects(importMenu(conflict.reference, conflict.transaction, ambiguous), { statusCode: 409 })
   assert.equal(conflict.items.size, 2)
   assert.equal(conflict.menus.size, 1)
   body.sections[0].rows[0].link = 'item:same-prefix-1'
-  await assert.rejects(importMenu(kitchen().scope, body), { statusCode: 400 })
+  const invalid = kitchen()
+  await assert.rejects(importMenu(invalid.reference, invalid.transaction, body), { statusCode: 400 })
+})
+
+test('servings, diameters, vintages, volumes and table numbers are not inferred prices', () => {
+  for (const line of ['Serves 2', 'Pizza Ø 32', 'Wine 2021', 'Beer 0,33', 'Bottle 750', 'Table 12']) {
+    assert.throws(() => read('Lunch', 'Mains', 'Bread CHF 3', line), /a price\?/, line)
+  }
+  const draft = read('Lunch', 'Drinks', 'Wine CHF 2021', 'Beer CHF 0,33')
+  assert.deepEqual(draft.sections[0].rows.map(row => row.price), ['2021', '0.33'])
 })
 
 test('commercial conflicts, currency mismatches and unreadable prices fail closed', async () => {
@@ -132,12 +141,12 @@ test('commercial conflicts, currency mismatches and unreadable prices fail close
   assert.equal(read('Mains', 'Fish CHF 7.–').sections[0].rows[0].price, '7')
   const fixture = kitchen()
   const body = request(read('Winter', 'Mains', 'Steak €12'))
-  await assert.rejects(importMenu(fixture.scope, body), { statusCode: 409 })
+  await assert.rejects(importMenu(fixture.reference, fixture.transaction, body), { statusCode: 409 })
   body.currency = 'CHF'
   body.sections[0].rows[0].options = [{ name: 'Small', price: '5' }]
-  await assert.rejects(importMenu(fixture.scope, body), { statusCode: 400 })
-  fixture.scope.authorise = () => { throw new Error('Access denied') }
-  await assert.rejects(importMenu(fixture.scope, body), /Access denied/)
+  await assert.rejects(importMenu(fixture.reference, fixture.transaction, body), { statusCode: 400 })
+  fixture.transaction.get = () => { throw new Error('Access denied') }
+  await assert.rejects(importMenu(fixture.reference, fixture.transaction, body), /Access denied/)
   assert.equal(fixture.items.size, 0)
   assert.equal(fixture.menus.size, 1)
 })
@@ -160,7 +169,7 @@ test('named additions, missing catalogue evidence and unassigned charges', async
   const dish = draft.sections[0].rows[0]
   assert.deepEqual(dish.extras, [{ name: 'pickles', price: '1.50' }, { name: 'Cheese', price: '1.50' }])
   const fixture = kitchen([['old', { name: 'Burger', description: '', category: 'food' }]])
-  await assert.rejects(importMenu(fixture.scope, request(draft)), { statusCode: 409 })
+  await assert.rejects(importMenu(fixture.reference, fixture.transaction, request(draft)), { statusCode: 409 })
   assert.equal(fixture.menus.size, 1)
   assert.throws(() => read('Mains', 'Burger £15', 'Add pickles (£3)'), /amount/)
 })
@@ -189,14 +198,28 @@ test('only the decisions that need confirmation are listed', () => {
   assert.deepEqual(read('Dinner', 'Mains', 'Soup CHF 0').checks, [])
 })
 
-test('a matching Item with a contradictory Kitchen blocks the entire import', async () => {
+test('an import cannot select its Kitchen or reopen a damaged Menu', async () => {
+  const { reference, transaction, menus } = kitchen()
+  const body = request(read('Lunch', 'Mains', 'Soup CHF 11'))
+  await assert.rejects(importMenu(reference, transaction, { ...body, kitchen_id: 'B' }), { statusCode: 400 })
+  const { id } = await importMenu(reference, transaction, body)
+  menus.get(id).items = null
+  await assert.rejects(importMenu(reference, transaction, body), { statusCode: 409 })
+  assert.equal(menus.size, 2)
+})
+
+test('a matching Item with a contradictory Kitchen or unusable ID blocks the entire import', async () => {
   const cake = { name: 'Cake', description: 'with apple', category: 'food', kitchen_id: 'B' }
   const fixture = kitchen([['cake', cake]])
   const draft = request(read('Lunch', 'Desserts', 'Ice cream CHF 4', 'Cake CHF 7', 'with apple'))
-  await assert.rejects(importMenu(fixture.scope, draft), { statusCode: 409 })
+  await assert.rejects(importMenu(fixture.reference, fixture.transaction, draft), { statusCode: 409 })
   assert.equal(fixture.items.size, 1)
   assert.equal(fixture.menus.size, 1)
   cake.kitchen_id = 'A'
-  const { id } = await importMenu(fixture.scope, draft)
+  const { id } = await importMenu(fixture.reference, fixture.transaction, draft)
   assert.equal(fixture.menus.get(id).items[1].item_id, 'cake')
+  const invalid = kitchen([[' old ', cake]])
+  await assert.rejects(importMenu(invalid.reference, invalid.transaction, draft), { statusCode: 409 })
+  assert.equal(invalid.items.size, 1)
+  assert.equal(invalid.menus.size, 1)
 })

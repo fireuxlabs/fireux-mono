@@ -1,0 +1,48 @@
+// packages/extensions/fireux-kitchens/entities/Menu/server/manage.ts
+import type { DocumentReference, Transaction } from 'firebase-admin/firestore'
+import { createError } from 'h3'
+import { readMenuTheme } from '../shared/theme'
+import { projectMenu, readScopedMenu } from './read'
+import { menuItemChanges } from './update/items'
+import { publicationChanges } from './update/publication'
+import { sectionChanges } from './update/sections'
+
+export async function manageMenu(kitchenRef: DocumentReference, transaction: Transaction, id: string, input: unknown, signInProvider?: string) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) {
+    throw createError({ statusCode: 400, statusMessage: 'Provide a Menu change.' })
+  }
+  const change = input as Record<string, unknown>
+
+  const { snapshot, menu, kitchen, venue } = await readScopedMenu(kitchenRef, id, transaction)
+  const reference = snapshot.ref
+  if (change.action === 'appearance') {
+    const theme = readMenuTheme(change.theme, 'input')
+    if (!theme || Object.keys(change).length !== 2) {
+      throw createError({ statusCode: 400, statusMessage: 'Choose a supported Menu appearance.' })
+    }
+    transaction.set(reference, { theme }, { merge: true })
+    return { ...menu, theme }
+  }
+
+  if (change.action === 'publish' || change.action === 'withdraw') {
+    const { published } = await publicationChanges(transaction, kitchen, menu, change, venue.identity.currency, signInProvider)
+    transaction.update(reference, { published })
+    return { ...menu, published }
+  }
+
+  let changes
+  if (typeof change.action === 'string' && ['createSection', 'renameSection', 'moveSection', 'removeSection'].includes(change.action)) {
+    changes = sectionChanges(snapshot, change)
+  } else {
+    changes = await menuItemChanges(transaction, kitchen, snapshot, change, venue.identity.currency)
+    if (!changes) return menu
+  }
+
+  const updated = projectMenu(id, { ...snapshot.data(), ...changes })
+  if (!updated) throw createError({ statusCode: 409, statusMessage: 'Check the offerings and sections.' })
+  if (updated.published && !updated.items.length) {
+    throw createError({ statusCode: 409, statusMessage: 'Withdraw the Menu before removing its last offering.' })
+  }
+  transaction.update(reference, changes)
+  return updated
+}

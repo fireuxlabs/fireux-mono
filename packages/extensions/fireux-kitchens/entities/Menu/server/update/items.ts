@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto'
 import type { DocumentReference, DocumentSnapshot, Transaction } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 import { isPrice } from '../../../Kitchen/shared/price'
+import { readScopedItem } from '../../../Item/server/read'
 import type { MenuItem, MenuSection } from '../../shared/menu.model'
 import { readMenuItemFields } from '../input'
 import { moveMenuItem, placeMenuItem } from './sections'
@@ -24,11 +25,14 @@ export async function menuItemChanges(
   const items: MenuItem[] = snapshot.get('items')
   const sections: MenuSection[] = snapshot.get('sections') ?? []
   if (action === 'add') {
+    if (Object.keys(input).some(key => key !== 'action' && key !== 'itemId')) {
+      throw createError({ statusCode: 400, statusMessage: 'Provide only the existing Item ID.' })
+    }
     if (!isFirestoreDocumentId(itemId)) throw createError({ statusCode: 400, statusMessage: 'Choose a Kitchen Item.' })
     const changes = assignItem(items, itemId)
     if (!changes) return null
     const item = await transaction.get(kitchen.collection('items').doc(itemId))
-    if (!item.exists || (item.get('kitchen_id') != null && item.get('kitchen_id') !== kitchen.id)) {
+    if (!readScopedItem(item, kitchen.id)) {
       throw createError({ statusCode: 404, statusMessage: 'Kitchen Item not found.' })
     }
     return changes

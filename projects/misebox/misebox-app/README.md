@@ -86,7 +86,9 @@ first, followed by populated drafts and empty Menus. Each cover opens
 using the full document ID. Detail acquires the Menu and catalogue independently.
 
 Choose **Add Item** to select a catalogue Item or create one. Creating an
-Item here saves it and its offering (`MenuItem`) together. Creating one on the
+Item here saves it in the Kitchen catalogue, then adds an offering
+(`MenuItem`). If assignment fails, select the saved Item to retry.
+Creating one on the
 [Items page](app/pages/workspace/items/index.vue) leaves it unassigned.
 Any Menu can include any category. Edit availability in the Item form.
 Marking an Item **Sold out** affects all its offerings on the next read.

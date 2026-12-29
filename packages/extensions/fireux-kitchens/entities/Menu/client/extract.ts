@@ -76,7 +76,8 @@ const symbols: Record<string, string> = { '€': 'EUR', '£': 'GBP', '₹': 'INR
 const codes = new Set(Intl.supportedValuesOf('currency'))
 
 function readLine(text: string, currencies: Set<string>) {
-  return text.normalize('NFC').replace(/[\u0000-\u001f]/g, ' ')
+  let marked = false
+  const content = text.normalize('NFC').replace(/[\u0000-\u001f]/g, ' ')
     .replace(/\s[-–—]\s+(?=\p{Sc}\s*\d)/gu, ' ')
     .replace(/\p{Sc}|(?<!\p{L})[A-Z]{3}(?!\p{L})/gu, (token, offset) => {
       const code = symbols[token] ?? token
@@ -87,8 +88,10 @@ function readLine(text: string, currencies: Set<string>) {
           !/^\s*\+?\s*\d/.test(text.slice(offset + 3)) && !/\b(?:prices?|preise|in)\s*$/i.test(text.slice(0, offset))) return token
       }
       currencies.add(code)
+      marked = true
       return ' '
     }).replace(/\s+/g, ' ').trim()
+  return { text: content, marked }
 }
 
 function charge(text: string) {
@@ -105,11 +108,11 @@ function charge(text: string) {
 export function parseMenu(source: TextLine[]) {
   const currencies = new Set<string>()
   const lines = source.map(line => {
-    const text = readLine(line.text, currencies)
+    const { text, marked } = readLine(line.text, currencies)
     if (/\p{Sc}\s*\d/u.test(line.text) && !money.test(text) && !/^\d+[.,]\d+$/.test(text)) {
       throw new MenuReadError('Could not assign the amount on “' + line.text.slice(0, 60) + '”. Check the page or enter it manually.')
     }
-    return { ...line, text }
+    return { ...line, text, marked }
   }).filter(line => line.text)
   if (currencies.has('$') && [...currencies].some(code => /^(USD|CAD|AUD|NZD|SGD|HKD|MXN)$/.test(code))) currencies.delete('$')
   if (currencies.has('¥') && (currencies.has('JPY') || currencies.has('CNY'))) currencies.delete('¥')
@@ -128,6 +131,8 @@ export function parseMenu(source: TextLine[]) {
   const alternatives = /\d\s*[/|]\s*\D.*\d$/.test(lines[firstCharge]!.text)
   const start = heading >= 0 ? heading : title ? header.indexOf(title) + 1 : Math.max(0, firstCharge - Number(alternatives))
   const name = (title ?? (start > 0 ? header[start - 1] : undefined))?.text ?? ''
+  const subtitle = title && heading === header.indexOf(title) + 2 ? header[heading - 1]?.text : undefined
+  const description = subtitle && !/\d|^(?:prices?|all prices|alle preise|preise)\b/i.test(subtitle) ? subtitle : ''
   let section: ImportSection | undefined
   let row: ImportRow | undefined
   let rowSize = 0
@@ -172,6 +177,12 @@ export function parseMenu(source: TextLine[]) {
         const extras = /\s+each$/i.test(label) ? label.replace(/\s+each$/i, '').split('|') : [label]
         for (const extra of extras) row.extras.push({ name: extra.trim(), price: single.price })
       } else {
+        // A serving size, vintage or table number is not enough evidence of a price.
+        if (!line.marked && (/(?:\b(?:serves?|table)|ø)$/iu.test(single.name) ||
+          /^(?:19|20)\d\d$/.test(single.price) ||
+          (/\b(?:bottle|can|glass|beer|wine)\b$/i.test(single.name) && /^(?:0\.\d{1,2}|\d{3,})$/.test(single.price)))) {
+          throw new MenuReadError('Is “' + text.slice(0, 60) + '” a price? Use a copy with the currency beside the price or enter it manually.')
+        }
         const [name, ...detail] = single.name.split(/\s*\|\s*/)
         const dish = add(name!, size, single.price)
         if (detail.length) {
@@ -206,5 +217,5 @@ export function parseMenu(source: TextLine[]) {
   for (const section of sections) {
     if (!section.rows.length) checks.push(`“${section.name}” appears empty and will be skipped.`)
   }
-  return { name, sections: sections.filter(s => s.rows.length), currency, checks }
+  return { name, description, sections: sections.filter(s => s.rows.length), currency, checks }
 }

@@ -4,8 +4,8 @@
     <UButton label="Appearance" color="neutral" variant="outline" :disabled="busy" />
     <template #body="{ close }">
       <form class="workspace-form" @submit.prevent="apply(close)">
-        <div class="rounded-lg p-6 text-center" :style="{ background: draft.colours.background, color: draft.colours.foreground }">
-          <strong class="text-2xl" :style="{ fontFamily: fonts[draft.fonts.heading] }">{{ name }}</strong>
+        <div class="preview" :style="{ background: draft.colours.background, color: draft.colours.foreground }">
+          <strong :style="{ fontFamily: fonts[draft.fonts.heading] }">{{ name }}</strong>
           <p :style="{ fontFamily: fonts[draft.fonts.body], color: draft.colours.accent }">Menu preview</p>
         </div>
         <div class="workspace-actions">
@@ -14,7 +14,7 @@
             @click="draft = { ...draft, colours: palette }" />
         </div>
         <UFormField v-for="part in parts" :key="part" :label="part === 'heading' ? 'Headings' : 'Body text'">
-          <USelect :model-value="draft.fonts[part]" :items="Object.keys(fonts)" class="w-full"
+          <USelect :model-value="draft.fonts[part]" :items="Object.keys(fonts)" class="font-choice"
             @update:model-value="chooseFont(part, $event)" />
         </UFormField>
         <div class="workspace-actions">
@@ -37,6 +37,16 @@ function chooseFont(part: typeof parts[number], font: string) {
   if (Object.hasOwn(fonts, font)) draft.value = { ...draft.value, fonts: { ...draft.value.fonts, [part]: font } }
 }
 async function apply(close: () => void) {
-  if (await props.save({ action: 'edit', theme: draft.value })) close()
+  if (await props.save({ action: 'appearance', theme: draft.value })) close()
 }
 </script>
+
+<style scoped>
+.preview {
+  border-radius: calc(2 * var(--ui-radius));
+  padding: calc(6 * var(--spacing));
+  text-align: center;
+}
+.preview strong { font-size: var(--text-2xl); }
+.font-choice { inline-size: 100%; }
+</style>
