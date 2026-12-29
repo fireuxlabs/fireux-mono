@@ -79,6 +79,7 @@ layer’s `server/api/`. Preserve parent IDs for scoped Entities.
 The principal composable exposes exactly `create`, `read`, `update` and
 `delete`. Keep interaction state and specialist commands with their owning
 capability, outside the composable and the CRUD routes.
+Run `node --test tests/entity-contract.test.js` to check the exact method set.
 
 | Operation | Route file | Result |
 | --- | --- | --- |
