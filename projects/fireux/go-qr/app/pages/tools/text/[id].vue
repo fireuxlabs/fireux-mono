@@ -1,6 +1,6 @@
 <!-- projects/fireux/go-qr/app/pages/tools/text/[id].vue -->
 <template>
-  <UPage ref="toolRoot">
+  <UPage>
     <GoQrProviderToolsText v-if="toolConfig" :tool="toolConfig" />
     <GoQrProviderToolsComingSoon v-else name="Text" />
   </UPage>
@@ -9,9 +9,7 @@
 <script setup lang="ts">
 import { useAsyncData } from 'nuxt/app'
 
-import { computed, ref } from 'vue'
-
-import { useToolProviderHeight } from 'fireux-core/runtime/composables/fireux/tool-provider/useToolProviderHeight'
+import { computed } from 'vue'
 
 type TextToolConfig = {
   copy: {
@@ -23,7 +21,6 @@ type TextToolConfig = {
   }
 }
 
-const toolRoot = ref<HTMLElement | null>(null)
 const { id } = defineProps<{ id: string }>()
 const toolRead = useAsyncData<{ config: TextToolConfig } | null>(
   `go-qr-text:${id}`,
@@ -42,9 +39,5 @@ definePageMeta({
   layout: false,
 })
 
-useToolProviderHeight({
-  provider: 'go-qr',
-  root: toolRoot,
-  tool: 'text',
-})
+useGoQrFrameHeight('text')
 </script>

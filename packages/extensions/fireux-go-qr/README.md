@@ -11,3 +11,10 @@ It does not register the historical document and tool routes. The iframe,
 storage, slug, billing and provider identity contracts require separate
 verification before restoring uploads or shared links. Keep checking the
 historical source independently of the public preview.
+
+The App's [local tool selector](../../../projects/fireux/go-qr/app/components/GoQr/Provider/Tools.vue)
+renders URL or text input locally. It does not send credentials to an iframe.
+The excluded document handler requires an explicitly bound Admin storage
+bucket. A bucket alone does not establish upload authority. Keep those
+routes excluded until provider admission and storage ownership are verified.
+Run the [offline checks](../../../tests/go-qr.test.js) with `node --test tests/go-qr.test.js`.

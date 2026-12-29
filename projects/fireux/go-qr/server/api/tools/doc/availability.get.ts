@@ -1,23 +1,17 @@
+// projects/fireux/go-qr/server/api/tools/doc/availability.get.ts
 import { defineEventHandler, getQuery } from 'h3'
-import { useRuntimeConfig } from '#imports'
-import { checkPublicSlugAvailability } from 'fireux-core/runtime/server/utils/slug/checkPublicSlugAvailability'
-import { goQrDocRef, reservedGoQrDocSlugs } from '../../../utils/goQrDocs'
+import { goQrDocRef, normalizeGoQrDocSlug, validateGoQrDocSlug } from '../../../utils/goQrDocs'
 
 export default defineEventHandler(async (event) => {
-  const keys = useRuntimeConfig(event).public?.fireux?.reservedRouteKeys
-  const result = await checkPublicSlugAvailability(getQuery(event).id, {
-    label: 'Doc path',
-    reservedScope: 'root',
-    runtimeReservedRouteKeys: Array.isArray(keys) ? keys : [],
-    reserved: reservedGoQrDocSlugs,
-    exists: async (slug) => (await goQrDocRef(slug).get()).exists,
-  })
+  const id = normalizeGoQrDocSlug(getQuery(event).id)
+  const { isValid, message } = validateGoQrDocSlug(id)
+  const taken = isValid && (await goQrDocRef(event, id).get()).exists
 
   return {
-    id: result.slug,
-    is_valid: result.isValid,
-    taken: result.taken,
-    available: result.available,
-    message: result.message,
+    id,
+    is_valid: isValid,
+    taken,
+    available: isValid && !taken,
+    message: taken ? 'This doc path is already taken.' : message,
   }
 })

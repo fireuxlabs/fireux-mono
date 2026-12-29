@@ -1,3 +1,4 @@
+// projects/fireux/go-qr/server/utils/tools/config-store.ts
 import { randomUUID } from 'node:crypto'
 import {
   createError,
@@ -6,7 +7,6 @@ import {
   type H3Event,
 } from 'h3'
 import { FieldValue } from 'firebase-admin/firestore'
-import { getRuntimeFirestore } from 'fireux-core/runtime/server/utils/getRuntimeFirestore'
 import type { GoQrToolId } from './types'
 
 const text = (value: unknown) => String(value ?? '').trim()
@@ -34,7 +34,7 @@ export async function createToolConfig(
   const id = randomUUID()
   const path = `/tools/${tool}/${encodeURIComponent(id)}`
 
-  await getRuntimeFirestore()
+  await useFirestoreServer(event)
     .collection('tools')
     .doc(tool)
     .collection('configs')
@@ -57,13 +57,13 @@ export async function createToolConfig(
   }
 }
 
-export async function readToolConfig(tool: GoQrToolId, id: unknown) {
+export async function readToolConfig(event: H3Event, tool: GoQrToolId, id: unknown) {
   const configId = text(id)
-  if (!configId) {
-    throw createError({ statusCode: 400, statusMessage: 'Tool id is required.' })
+  if (!isFirestoreDocumentId(configId)) {
+    throw createError({ statusCode: 400, statusMessage: 'Invalid tool id.' })
   }
 
-  const snap = await getRuntimeFirestore()
+  const snap = await useFirestoreServer(event)
     .collection('tools')
     .doc(tool)
     .collection('configs')

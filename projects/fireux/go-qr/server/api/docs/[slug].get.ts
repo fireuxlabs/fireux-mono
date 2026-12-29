@@ -1,3 +1,4 @@
+// projects/fireux/go-qr/server/api/docs/[slug].get.ts
 import {
   defineEventHandler,
   setResponseHeader,
@@ -10,7 +11,7 @@ import { readGoQrDocRecord, serializeGoQrDocRecord } from '../../utils/goQrDocs'
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Cache-Control', 'no-store')
 
-  const record = await readGoQrDocRecord(getRouterParam(event, 'slug') || '')
+  const record = await readGoQrDocRecord(event, getRouterParam(event, 'slug') || '')
 
   if (!record) {
     throw createError({

@@ -17,6 +17,7 @@ export default defineEventHandler(async (event) => {
   setGoQrToolHeaders(event)
 
   const { id, config: rawConfig } = await readToolConfig(
+    event,
     'doc',
     getRouterParam(event, 'id')
   )

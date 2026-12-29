@@ -1,17 +1,12 @@
+// projects/fireux/go-qr/server/api/tools/doc/create.post.ts
 import {
   createError,
   defineEventHandler,
   readMultipartFormData,
 } from 'h3'
-import {
-  multipartField,
-  readUploadedMultipartFile,
-} from 'fireux-core/runtime/server/utils/uploads/multipart'
-import {
-  runtimeStorageBucketName,
-  saveStorageFileWithDownloadToken,
-} from 'fireux-core/runtime/server/utils/uploads/storage'
-import { serverAuditStamp } from 'fireux-core/runtime/server/utils/records/stamps'
+import { randomUUID } from 'node:crypto'
+import { FieldValue } from 'firebase-admin/firestore'
+import { getStorage, getDownloadURL } from 'firebase-admin/storage'
 import {
   goQrDocQrUrl,
   goQrDocRef,
@@ -21,11 +16,6 @@ import {
 } from '../../../utils/goQrDocs'
 
 const maxFileSizeMb = 10
-const allowedTypes = [
-  'application/pdf',
-  'application/msword',
-  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-]
 const extensionTypes: Record<string, string> = {
   '.pdf': 'application/pdf',
   '.doc': 'application/msword',
@@ -42,8 +32,14 @@ function titleFromSlug(slug: string) {
 }
 
 export default defineEventHandler(async (event) => {
+  // This historical route remains excluded. Never infer a bucket from a project or request.
+  const app = getFirebaseAdminApp(event)
+  const bucket = app.options.storageBucket
+  if (!bucket) {
+    throw createError({ statusCode: 503, statusMessage: 'Go QR document storage is unavailable.' })
+  }
   const parts = await readMultipartFormData(event)
-  const slug = normalizeGoQrDocSlug(multipartField(parts, 'slug'))
+  const slug = normalizeGoQrDocSlug(parts?.find(part => part.name === 'slug')?.data.toString('utf8'))
   const validation = validateGoQrDocSlug(slug)
 
   if (!validation.isValid) {
@@ -53,17 +49,24 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  const file = readUploadedMultipartFile(parts, {
-    label: 'Doc file',
-    defaultFileName: 'doc',
-    maxFileSizeMb,
-    allowedTypes,
-    extensionTypes,
-    allowImageTypes: true,
-    invalidTypeMessage: 'Upload a PDF, image, DOC, or DOCX file.',
-  })
+  const file = parts?.find(part => part.name === 'file' && part.filename)
+  if (!file?.filename || !file.data.length) {
+    throw createError({ statusCode: 400, statusMessage: 'Doc file is required.' })
+  }
+  if (file.data.byteLength > maxFileSizeMb * 1024 * 1024) {
+    throw createError({ statusCode: 413, statusMessage: 'Max file size is 10 MB.' })
+  }
+  const fileName = file.filename.replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '')
+  const extension = fileName.toLowerCase().match(/\.[^.]+$/)?.[0] ?? ''
+  const contentType = file.type && file.type !== 'application/octet-stream'
+    ? file.type
+    : extensionTypes[extension]
+  if (!fileName || /^\.+$/.test(fileName) || !contentType ||
+      !(Object.values(extensionTypes).includes(contentType) || contentType.startsWith('image/'))) {
+    throw createError({ statusCode: 400, statusMessage: 'Upload a PDF, image, DOC, or DOCX file.' })
+  }
 
-  const docRef = goQrDocRef(slug)
+  const docRef = goQrDocRef(event, slug)
   const existing = await docRef.get()
   if (existing.exists) {
     throw createError({
@@ -72,16 +75,15 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  const objectPath = `go-qr/docs/${slug}/${file.fileName}`
-  const saved = await saveStorageFileWithDownloadToken({
-    bucketName: runtimeStorageBucketName(
-      'Missing Go QR Firebase Storage bucket configuration.'
-    ),
-    objectPath,
-    data: file.data,
-    contentType: file.contentType,
+  const objectPath = `go-qr/docs/${slug}/${fileName}`
+  const object = getStorage(app).bucket(bucket).file(objectPath)
+  await object.save(file.data, {
+    contentType,
+    metadata: { metadata: { firebaseStorageDownloadTokens: randomUUID() } },
+    preconditionOpts: { ifGenerationMatch: 0 },
   })
-
+  const fileUrl = await getDownloadURL(object)
+  const stamp = { by: 'anonymous', at: FieldValue.serverTimestamp() }
   const title = titleFromSlug(slug)
 
   await docRef.create({
@@ -91,14 +93,14 @@ export default defineEventHandler(async (event) => {
     status: 'published',
     source_type: 'storage_file',
     storage_owner: 'go-qr',
-    file_url: saved.fileUrl,
-    file_name: file.fileName,
-    file_type: file.contentType,
+    file_url: fileUrl,
+    file_name: fileName,
+    file_type: contentType,
     storage_path: objectPath,
     display_label: title,
     qr_centre_label: 'Q',
-    created: serverAuditStamp({ by: 'anonymous' }),
-    updated: serverAuditStamp({ by: 'anonymous' }),
+    created: stamp,
+    updated: stamp,
   })
 
   return {
@@ -109,7 +111,7 @@ export default defineEventHandler(async (event) => {
     qr_path: `/doc/${encodeURIComponent(slug)}/qr`,
     url: goQrDocUrl(slug),
     qr_url: goQrDocQrUrl(slug),
-    file_name: file.fileName,
-    file_type: file.contentType,
+    file_name: fileName,
+    file_type: contentType,
   }
 })

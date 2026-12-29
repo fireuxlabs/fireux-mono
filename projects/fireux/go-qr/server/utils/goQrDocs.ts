@@ -1,7 +1,5 @@
-import { useRuntimeConfig } from '#imports'
-import { getRuntimeFirestore } from 'fireux-core/runtime/server/utils/getRuntimeFirestore'
-import { normalizeSlug } from 'fireux-core/runtime/utils/slug/normalize-slug'
-import { validatePublicSlug } from 'fireux-core/runtime/utils/slug/validate-public-slug'
+// projects/fireux/go-qr/server/utils/goQrDocs.ts
+import type { H3Event } from 'h3'
 
 export type GoQrDocRecord = {
   id: string
@@ -17,43 +15,57 @@ export type GoQrDocRecord = {
   updated?: unknown
 }
 
-export const reservedGoQrDocSlugs = [
+const reservedGoQrDocSlugs = new Set([
   'about',
+  'account',
   'admin',
   'api',
+  'apps',
   'assets',
+  'auth',
   'blog',
-  'workspace',
   'dashboard',
+  'diagnostics',
+  'doc',
   'docs',
   'get-started',
   'help',
+  'img',
+  'legal',
+  'nuxt',
+  'onboarding',
   'pricing',
   'privacy',
   'products',
   'solutions',
+  'static',
   'terms',
-]
+  'tools',
+  'users',
+  'workspace',
+])
 
 export function normalizeGoQrDocSlug(value: unknown) {
-  return normalizeSlug(value)
+  if (typeof value !== 'string') return ''
+  return value.trim().toLowerCase()
+    .replace(/[äæ]/g, 'ae').replace(/[öœ]/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+    .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 }
 
 export function validateGoQrDocSlug(slug: string) {
-  const keys = useRuntimeConfig().public?.fireux?.reservedRouteKeys
-  return validatePublicSlug(slug, {
-    label: 'Doc path',
-    reservedScope: 'root',
-    runtimeReservedRouteKeys: Array.isArray(keys) ? keys : [],
-    reserved: reservedGoQrDocSlugs,
-  })
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !isFirestoreDocumentId(slug)) {
+    return { isValid: false, message: 'Invalid doc path.' }
+  }
+  if (reservedGoQrDocSlugs.has(slug)) {
+    return { isValid: false, message: 'This doc path is reserved.' }
+  }
+  return { isValid: true }
 }
 
 export function goQrPublicBaseUrl() {
-  const runtime = useRuntimeConfig()
-  const fireux = (runtime.public?.fireux || {}) as Record<string, unknown>
-
-  return String(fireux.siteUrl || 'https://go-qr.web.app').replace(/\/+$/, '')
+  const { siteUrl } = useRuntimeConfig().public.fireux
+  return String(siteUrl || 'https://go-qr.web.app').replace(/\/+$/, '')
 }
 
 export function goQrDocBaseUrl() {
@@ -68,17 +80,17 @@ export function goQrDocQrUrl(slug: string) {
   return `${goQrDocUrl(slug)}/qr`
 }
 
-export function goQrDocRef(slug: string) {
-  return getRuntimeFirestore().collection('docs').doc(slug)
+export function goQrDocRef(event: H3Event, slug: string) {
+  return useFirestoreServer(event).collection('docs').doc(slug)
 }
 
-export async function readGoQrDocRecord(slug: string) {
+export async function readGoQrDocRecord(event: H3Event, slug: string) {
   const id = normalizeGoQrDocSlug(slug)
   const validation = validateGoQrDocSlug(id)
   if (!validation.isValid) return null
 
-  const snap = await goQrDocRef(id).get()
-  if (!snap.exists) return null
+  const snap = await goQrDocRef(event, id).get()
+  if (!snap.exists || snap.get('status') !== 'published' || snap.get('storage_owner') !== 'go-qr') return null
 
   return {
     id: snap.id,
