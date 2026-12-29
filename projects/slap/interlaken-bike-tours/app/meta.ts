@@ -1,5 +1,5 @@
-import { defineFireuxMeta } from 'fireux-core/runtime/app/literature/define-meta'
-export const metaContent = defineFireuxMeta({
+// projects/slap/interlaken-bike-tours/app/meta.ts
+export const metaContent = {
   app: {
     id: 'interlaken-bike-tours',
     name: 'Interlaken Bike Tours',
@@ -19,4 +19,4 @@ export const metaContent = defineFireuxMeta({
     description:
       'Private guided bike tours in Interlaken and the Swiss Alps. Find your ride and enquire directly with your local guide.',
   },
-})
+} as const

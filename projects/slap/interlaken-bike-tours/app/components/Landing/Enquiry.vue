@@ -1,3 +1,4 @@
+<!-- projects/slap/interlaken-bike-tours/app/components/Landing/Enquiry.vue -->
 <template>
   <UPageSection
     id="contact"
@@ -54,10 +55,10 @@ const selected = ref<string>(tours[0].name)
 watch(
   () => route.query.tour,
   (value) => {
-    selected.value =
-      typeof value === 'string' && choices.includes(value)
-        ? value
-        : tours[0].name
+    const tour = tours.find(item => item.slug === value)
+    selected.value = tour?.name ?? (
+      typeof value === 'string' && choices.includes(value) ? value : tours[0].name
+    )
   },
   { immediate: true }
 )

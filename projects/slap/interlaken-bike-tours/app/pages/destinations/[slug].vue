@@ -1,11 +1,8 @@
+<!-- projects/slap/interlaken-bike-tours/app/pages/destinations/[slug].vue -->
 <template>
   <DestinationsDetail v-if="destination" :destination="destination" />
 </template>
 <script setup lang="ts">
-import {
-  useSeo,
-  buildPublicPageJsonLd,
-} from 'fireux-core/runtime/composables/fireux/seo/useSeo'
 import { pageSeo } from '~/content/seo'
 import { destinations } from '~/content/destinations'
 definePageMeta({ layout: 'default' })
@@ -18,15 +15,12 @@ const destination = computed(() =>
 )
 if (!destination.value)
   throw createError({ statusCode: 404, statusMessage: 'Destination not found' })
-useSeo({
+useSeoMeta({
   title: () =>
     destination.value
       ? pageSeo(`/destinations/${destination.value.slug}`).title
       : 'Destination not found',
   description: () => destination.value?.summary,
-  path: () =>
-    destination.value ? `/destinations/${destination.value.slug}` : route.path,
-  image: '/img/app/thumbnail.png',
-  jsonLdBuilder: (context) => buildPublicPageJsonLd(context),
+  ogImage: '/img/app/thumbnail.png',
 })
 </script>

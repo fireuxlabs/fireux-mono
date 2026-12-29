@@ -1,4 +1,6 @@
+// projects/slap/interlaken-bike-tours/app/app.config.ts
 export default defineAppConfig({
+  app: { name: 'Interlaken Bike Tours' },
   theme: {
     palette: {
       canvas: '#f5f5f1',

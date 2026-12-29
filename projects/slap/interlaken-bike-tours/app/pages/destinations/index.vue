@@ -1,3 +1,4 @@
+<!-- projects/slap/interlaken-bike-tours/app/pages/destinations/index.vue -->
 <template>
   <UPage>
     <UPageHeader
@@ -8,10 +9,6 @@
   </UPage>
 </template>
 <script setup lang="ts">
-import {
-  useSeo,
-  buildPublicPageJsonLd,
-} from 'fireux-core/runtime/composables/fireux/seo/useSeo'
 import { pageSeo } from '~/content/seo'
 definePageMeta({
   layout: 'default',
@@ -24,11 +21,9 @@ definePageMeta({
   },
 })
 const page = pageSeo('/destinations')
-useSeo({
+useSeoMeta({
   title: page.title,
   description: page.description,
-  path: page.path,
-  image: '/img/app/thumbnail.png',
-  jsonLdBuilder: (context) => buildPublicPageJsonLd(context),
+  ogImage: '/img/app/thumbnail.png',
 })
 </script>

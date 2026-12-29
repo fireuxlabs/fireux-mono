@@ -1,3 +1,5 @@
+// projects/slap/interlaken-bike-tours/server/utils/tour-calendar.ts
+import { queryGoogleCalendarBusy, createGoogleCalendarEvent } from 'fireux-bookings/runtime/server/google-calendar'
 import type {
   GoogleCalendarConnection,
   GoogleCalendarEventDraft,

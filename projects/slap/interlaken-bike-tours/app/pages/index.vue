@@ -1,9 +1,9 @@
+<!-- projects/slap/interlaken-bike-tours/app/pages/index.vue -->
 <template>
   <LandingHome />
 </template>
 
 <script setup lang="ts">
-import { useAppLandingSeo } from 'fireux-core/runtime/composables/fireux/seo/useSeo'
 import { pageSeo } from '~/content/seo'
 
 definePageMeta({
@@ -12,12 +12,9 @@ definePageMeta({
 
 const page = pageSeo('/')
 
-useAppLandingSeo({
+useSeoMeta({
   title: page.title,
   description: page.description,
-  path: '/',
-  image: '/img/app/thumbnail.png',
-  logo: '/img/app/logo.png',
-  language: 'en',
+  ogImage: '/img/app/thumbnail.png',
 })
 </script>

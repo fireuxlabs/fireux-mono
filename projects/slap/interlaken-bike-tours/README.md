@@ -7,30 +7,24 @@ page metadata live in `app/content`; the website has no runtime Ignition brief
 or assembly.
 
 - `pnpm dev`: local preview on port 3035.
-- `pnpm build`: check the native build. Preparation passes, but historical
-  Core imports and Firebase SSR configuration still require alignment before release.
-- `pnpm typecheck`: check Vue and TypeScript sources.
-- `firebase.json`: dedicated prototype Hosting site and App-owned SSR function.
+- `pnpm build` builds the public itinerary and direct enquiry preview.
+- `pnpm typecheck` also checks dormant server dependencies. Keep unresolved
+  Business store diagnostics visible until its transaction boundary is reviewed.
+- `firebase.json` describes the existing Hosting target. Deployment is separate.
 
-The preview release preflight is retired. Verify the HTTPS origin, Firebase identity,
-[runtime environment](server/firebase.runtime-env.json), deployed Rules, Hosting site and SSR target before release.
+The App inherits Core through `fireux-slap/nuxt`. Visitors can view tours,
+destinations and the existing operator presentation. `/book` opens the guide
+enquiry form with the selected tour. No reservation is made. Production
+booking routes return 503 before storage or Calendar access. Only the
+explicit local development test below enables the reservation form.
 
-The App inherits Core through `fireux-slap/nuxt` and keeps the Slap,
-Businesses and Bookings layers. Its native
-configuration registers Bookings components and server imports directly.
-`server/utils/tour-calendar.ts` consumes the Calendar adapter. The visitor booking page checks a
-configured departure (09:00 by default) against Ben's calendar, working days, closed dates and a Business-scoped daily booking lock. It composes the shared `confirmBooking` lifecycle with an App-owned tour adapter, Business-scoped storage and Calendar integration, then inserts the Calendar event before showing an
-on-screen confirmation. Current catalog prices are fixed per person. There is
-no payment, production confirmation email or cancellation flow. The Business booking management page has retired. A provider failure after event creation begins retains the pending reservation for manual reconciliation and returns its booking reference. Do not retry it until the operator has reconciled Calendar and storage.
-Google Calendar refresh credentials and the calendar id are server-only
-environment settings: `BOOKINGS_GOOGLE_CALENDAR_ID`,
-`BOOKINGS_GOOGLE_CLIENT_ID`, `BOOKINGS_GOOGLE_CLIENT_SECRET` and
-`BOOKINGS_GOOGLE_REFRESH_TOKEN`. Store secrets in the server environment, never
-browser config or committed files.
+The remaining Calendar, Business and release instructions describe the
+disconnected integration. Recheck access and transaction guards before
+reconnecting `server/utils/tour-booking-store.ts` or `tour-calendar.ts`.
 
 The prototype targeted the historical `fireux-app` bundle and earlier Core
 management, SEO and PWA features. App-owned public tour pages
-use Core’s stock `default` layout and existing native page compositions; shared runtime routes retain their owning layouts. The App has no separate site-wide CSS system. `components/Booking/Index.vue` is registered by Nuxt as `Booking` and owns the visitor booking adapter UI.
+use the App's native `default` layout and existing native page compositions; shared runtime routes retain their owning layouts. The App has no separate site-wide CSS system. `components/Booking/Index.vue` is registered by Nuxt as `Booking` and owns the visitor booking adapter UI.
 The App-owned `useTourBooking` adapter supplies the shared `BookingsSurface`.
 It validates the confirmed API response and passes the host’s reference, group,
 price, local departure/timezone and catalogue meeting point through the shared
@@ -39,14 +33,13 @@ repeating that intent in the current form does not send another request.
 This in-memory protection ends on reload.
 
 Enquiry controls open a prepared WhatsApp/email draft; they do not persist
-enquiries or send messages. `/book` is the separate instant-confirmation flow.
+enquiries or send messages. Instant confirmation is limited to the isolated local test.
 
-Local `.env` requires `APP_DOMAIN` and this App's `NUXT_FIREBASE_APP_ID`.
+The historical hosted setup required `APP_DOMAIN` and this App's `NUXT_FIREBASE_APP_ID`.
 Firebase web identity: `1:884456976096:web:a44e8e83518ee57f0d2a85`.
 Infrastructure: project `slap-45389`, database `slap`, region `europe-west1`.
-App initialization uses Core's authenticated trusted command. The configured
-App and initial developer membership are initialized in the owning database;
-Business booking management is exposed by the optional Bookings extension.
+The current public preview does not initialise browser Auth, App membership
+or Business booking management.
 
 Content and bundled photos were inspected from the existing business website on
 2026-10-21. Sources: [home](https://www.interlakenbiketours.com/),
@@ -119,7 +112,7 @@ integration requirement.
 Set `BOOKINGS_LOCAL_TEST=true` in the ignored App `.env` and restart `pnpm dev`
 to exercise `/book` without Business or Google credentials. The server selects
 `server/utils/tour-booking-local.ts` only when both Nuxt development mode and
-that explicit flag are active. Production continues to require real configuration.
+that explicit flag are active. Production requires a direct enquiry.
 
 The adapter uses the existing tour workflow and shared confirmation lifecycle,
 with in-memory daily reservations and Calendar events. Future dates start open
@@ -131,7 +124,7 @@ Verify confirmation, conflict and validation locally.
 
 ## Business Workspace
 
-The App extends `fireux-businesses/layer`. The
+The public preview does not extend `fireux-businesses/layer`. The
 [Business handlers](../../../packages/extensions/fireux-businesses/server/api/workspace/business/)
 retain profile reads and changes. Access requires current App membership and
 the corresponding Business grant. Team roster entries do not grant account access.

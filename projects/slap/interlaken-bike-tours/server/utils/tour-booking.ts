@@ -1,3 +1,4 @@
+// projects/slap/interlaken-bike-tours/server/utils/tour-booking.ts
 import { isBookingDayOpen } from 'fireux-bookings/runtime/utils/availability'
 import type { BookingAvailability } from 'fireux-bookings/runtime/models/business-bookings'
 import { BookingError, confirmBooking } from 'fireux-bookings/runtime/server/booking'
@@ -69,13 +70,18 @@ function localParts(epoch: number) {
       return result
     }, {})
 
+  const { year, month, day, hour, minute, second } = values
+  if (year === undefined || month === undefined || day === undefined ||
+      hour === undefined || minute === undefined || second === undefined)
+    fail(503, 'time_unavailable', 'The tour time could not be calculated.')
+
   return {
-    year: values.year,
-    month: values.month,
-    day: values.day,
-    hour: values.hour,
-    minute: values.minute,
-    second: values.second,
+    year,
+    month,
+    day,
+    hour,
+    minute,
+    second,
   }
 }
 
@@ -105,6 +111,9 @@ function localDateTime(epoch: number) {
 function makeSlot(date: string, durationHours: number, departureTime: string) {
   const [departureHour, departureMinute] = departureTime.split(':').map(Number)
   const [year, month, day] = date.split('-').map(Number)
+  if (year === undefined || month === undefined || day === undefined ||
+      departureHour === undefined || departureMinute === undefined)
+    fail(400, 'invalid_slot', 'Choose a valid tour date and departure time.')
   const wallClockAsUtc = Date.UTC(year, month - 1, day, departureHour, departureMinute)
   const atWallClock = localParts(wallClockAsUtc)
   const offsetAtWallClock =

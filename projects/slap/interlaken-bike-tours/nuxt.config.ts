@@ -1,32 +1,14 @@
 // projects/slap/interlaken-bike-tours/nuxt.config.ts
-import { fileURLToPath } from 'node:url'
-
-const bookings = new URL(import.meta.resolve('fireux-bookings/layer'))
-
 export default defineNuxtConfig({
-  extends: [
-    'fireux-slap/nuxt',
-    'fireux-slap/layer',
-    'fireux-businesses/layer',
-    'fireux-bookings/layer',
-  ],
-  components: [
-    '~/components',
-    { path: fileURLToPath(new URL('./components', bookings)), prefix: 'Bookings' },
-  ],
-  nitro: {
-    imports: { dirs: [fileURLToPath(new URL('./server', bookings))] },
-  },
+  extends: ['fireux-slap/nuxt'],
   runtimeConfig: {
+    firebase: { projectId: '', databaseId: '', apiKey: '', authDomain: '' },
     public: {
+      localBooking: process.env.BOOKINGS_LOCAL_TEST === 'true',
       fireux: {
         appId: 'interlaken-bike-tours',
         role: 'tenant',
         contactEmail: 'info@interlakenbiketours.com',
-        workspaceConfig: { business: { canCreate: true } },
-        subscriptionCapacity: {
-          business: { free: 1, pro: 1, business: null },
-        },
       },
     },
   },

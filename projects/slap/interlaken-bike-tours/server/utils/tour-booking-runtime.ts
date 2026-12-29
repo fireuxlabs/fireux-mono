@@ -1,35 +1,14 @@
-import { requireFirestoreDocumentId } from 'fireux-core/runtime/server/utils/ids/path'
+// projects/slap/interlaken-bike-tours/server/utils/tour-booking-runtime.ts
 import { createError } from 'h3'
 import { getLocalTourBookingWorkflow } from './tour-booking-local'
-import {
-  createInterlakenTourBookingWorkflow,
-  InterlakenTourBookingError,
-} from './tour-booking'
-import { createInterlakenTourBookingStore } from './tour-booking-store'
-import {
-  createInterlakenTourCalendarEvent,
-  interlakenTourCalendarConnection,
-  readInterlakenTourCalendarBusy,
-} from './tour-calendar'
+import { InterlakenTourBookingError } from './tour-booking'
 
 export function getInterlakenTourBookingWorkflow() {
   if (import.meta.dev && process.env.BOOKINGS_LOCAL_TEST === 'true')
     return getLocalTourBookingWorkflow()
-  const businessId = requireFirestoreDocumentId(
-    process.env.BOOKINGS_BUSINESS_ID,
-    'Booking Business id'
-  )
-  const connection = interlakenTourCalendarConnection()
-  const store = createInterlakenTourBookingStore(businessId)
-  return createInterlakenTourBookingWorkflow({
-    store,
-    calendar: {
-      readBusy: (startAt, endAt) =>
-        readInterlakenTourCalendarBusy(connection, startAt, endAt),
-      createEvent: (input) =>
-        createInterlakenTourCalendarEvent(connection, input),
-    },
-  })
+
+  // The Business store still depends on retired mutation guards.
+  throw createError({ statusCode: 503, statusMessage: 'Contact the guide to confirm availability.' })
 }
 
 export function asInterlakenBookingHttpError(error: unknown) {
