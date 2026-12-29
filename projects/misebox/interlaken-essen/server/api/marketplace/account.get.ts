@@ -1,11 +1,7 @@
+// projects/misebox/interlaken-essen/server/api/marketplace/account.get.ts
 import { defineEventHandler, setResponseHeader, createError } from 'h3'
-
-import { useRuntimeConfig } from '#imports'
-
-import { requireFirebaseBearerUser } from 'fireux-core/runtime/server/utils/auth/bearer'
-import { getRuntimeFirestore } from 'fireux-core/runtime/server/utils/getRuntimeFirestore'
+import { marketplaceAccount } from '../../marketplace-account'
 import {
-  INTERLAKEN_ESSEN_APP_ID,
   INTERLAKEN_LOCALITIES,
   OTHER_LOCALITY_ID,
   marketplaceProfileAppStatePath,
@@ -28,23 +24,11 @@ function profileText(value: unknown, label: string, max: number) {
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Cache-Control', 'no-store')
 
-  const runtime = useRuntimeConfig(event)
-  const appId = String(runtime.public?.fireux?.id || '').trim()
-  if (appId !== INTERLAKEN_ESSEN_APP_ID) {
-    fail(500, 'The Interlaken Essen runtime identity is not configured.')
-  }
-
-  const { uid } = await requireFirebaseBearerUser(event)
-  const db = getRuntimeFirestore()
-  const [membership, profile] = await Promise.all([
-    db.doc(`apps/${appId}/${'users'}/${uid}`).get(),
-    db.doc(marketplaceProfileAppStatePath(uid)).get(),
-  ])
-
-  const role = String(membership.get('role') || '').trim()
-  if (!membership.exists || (role !== 'user' && role !== 'admin')) {
-    fail(403, 'A valid Interlaken Essen membership is required.')
-  }
+  const { uid, db, requireMembership } = await marketplaceAccount(event)
+  const profile = await db.runTransaction(async transaction => {
+    await requireMembership(transaction)
+    return transaction.get(db.doc(marketplaceProfileAppStatePath(uid)))
+  })
 
   const storedAddress = profile.get('delivery_address')
   const storedOffersEnabled = profile.get('offers_enabled')

@@ -1,8 +1,9 @@
+// projects/misebox/interlaken-essen/app/MarketplaceStore/composables/useMarketplaceStoreWorkbench.ts
+import { useMarketplaceClient } from 'fireux-marketplace/runtime/marketplace-store/composables/useMarketplaceClient'
+import { useMarketplaceCommands } from 'fireux-marketplace/runtime/marketplace-store/composables/useMarketplaceCommands'
 import { useAsyncData } from 'nuxt/app'
 
-import { useAuth } from 'fireux-core/runtime/composables/fireux/firebase/useAuth'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
-import { useRouteParam } from 'fireux-core/runtime/composables/shared/useRouteParam'
 import { useInterlakenCopy } from '@/composables/useInterlakenCopy'
 import { marketSections } from '@/content/market-sections'
 import type { ManagedMarketplaceStore } from 'fireux-marketplace/runtime/marketplace-store/models/marketplace-api.model'
@@ -17,11 +18,15 @@ import type {
 
 export function useMarketplaceStoreWorkbench() {
   const { copy, locale } = useInterlakenCopy()
-  const storeId = useRouteParam('storeId')
+  const route = useRoute()
+  const storeId = computed(() => {
+    const id = route.params.storeId
+    return typeof id === 'string' ? id.trim() : ''
+  })
   const marketplace = useMarketplaceCommands([storeId])
   const store = ref<ManagedMarketplaceStore>()
   const orders = ref<MarketplaceOrder[]>([])
-  const { currentUser: liveUser } = useAuth()
+  const { user: liveUser } = useAuth()
   const liveRecords = useAsyncData(
     computed(
       () => `market-workbench:${liveUser.value?.uid || ''}:${storeId.value}`

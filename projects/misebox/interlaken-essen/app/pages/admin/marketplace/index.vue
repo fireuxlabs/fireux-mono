@@ -128,9 +128,10 @@
 </template>
 
 <script setup lang="ts">
+import { useMarketplaceClient } from 'fireux-marketplace/runtime/marketplace-store/composables/useMarketplaceClient'
+import { useMarketplaceCommands } from 'fireux-marketplace/runtime/marketplace-store/composables/useMarketplaceCommands'
 import { useAsyncData } from 'nuxt/app'
 
-import { useAuth } from 'fireux-core/runtime/composables/fireux/firebase/useAuth'
 import { onMounted, reactive, ref } from 'vue'
 import { useInterlakenCopy } from '@/composables/useInterlakenCopy'
 import type { MarketplaceStoreModerationIntent } from 'fireux-marketplace/runtime/marketplace-store/models/marketplace-api.model'
@@ -143,7 +144,7 @@ definePageMeta({ layout: 'marketplace' })
 const { copy } = useInterlakenCopy()
 const marketplace = useMarketplaceCommands()
 const stores = ref<MarketplaceStore[]>([])
-const { currentUser: liveUser } = useAuth()
+const { user: liveUser } = useAuth()
 const liveRecords = useAsyncData(
   computed(() => `market-adminStores:${liveUser.value?.uid || ''}`),
   async (_nuxtApp, { signal }) => {

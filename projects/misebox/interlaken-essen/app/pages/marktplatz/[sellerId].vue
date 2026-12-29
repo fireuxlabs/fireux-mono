@@ -1,3 +1,4 @@
+<!-- projects/misebox/interlaken-essen/app/pages/marktplatz/[sellerId].vue -->
 <template>
   <section
     class="market-page market-storefront"
@@ -26,7 +27,6 @@ import MarketplaceCanonicalStorefront from '@/MarketplaceStore/components/Canoni
 import { useFetch } from 'nuxt/app'
 
 import { computed } from 'vue'
-import { useRouteParam } from 'fireux-core/runtime/composables/shared/useRouteParam'
 import { useInterlakenCopy } from '@/composables/useInterlakenCopy'
 import type { MarketplaceStoreDetailResponse } from 'fireux-marketplace/runtime/marketplace-store/models/marketplace-api.model'
 
@@ -35,7 +35,11 @@ definePageMeta({
 })
 
 const { copy } = useInterlakenCopy()
-const sellerId = useRouteParam('sellerId')
+const route = useRoute()
+const sellerId = computed(() => {
+  const id = route.params.sellerId
+  return typeof id === 'string' ? id.trim() : ''
+})
 const { data } = await useFetch<MarketplaceStoreDetailResponse | null>(
   () => `/api/marketplace-stores/${encodeURIComponent(sellerId.value)}`,
   { default: () => null }

@@ -1,3 +1,4 @@
+// projects/misebox/interlaken-essen/app/composables/usePersonalMarketplace.ts
 import { refreshNuxtData, useAsyncData } from 'nuxt/app'
 
 import { useMarketplaceCommands } from 'fireux-marketplace/runtime/marketplace-store/composables/useMarketplaceCommands'
@@ -12,7 +13,6 @@ import { useInterlakenCopy } from '@/composables/useInterlakenCopy'
 import { computed, ref, watch } from '#imports'
 import { useAuthPhase } from 'fireux-core/runtime/composables/fireux/firebase/useAuthPhase'
 import { useAvatarProxy } from 'fireux-core/runtime/composables/media/useAvatarProxy'
-import { useAuth } from 'fireux-core/runtime/composables/fireux/firebase/useAuth'
 import { useUserSession } from 'fireux-core/runtime/user/composables/session/useUserSession'
 import type {
   MarketplaceOrder,
@@ -39,7 +39,7 @@ export function usePersonalMarketplace() {
 
   const { authPhase } = useAuthPhase()
   const { user, avatarSrc } = useUserSession()
-  const { currentUser: authUser } = useAuth()
+  const { user: authUser } = useAuth()
   const { getProxiedAvatarUrl } = useAvatarProxy()
 
   const activeSurface = ref<PersonalSurface>('buyer')

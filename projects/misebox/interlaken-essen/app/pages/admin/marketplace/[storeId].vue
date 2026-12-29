@@ -1,3 +1,4 @@
+<!-- projects/misebox/interlaken-essen/app/pages/admin/marketplace/[storeId].vue -->
 <template>
   <section
     class="market-page market-storefront"
@@ -15,21 +16,24 @@
 </template>
 
 <script setup lang="ts">
+import { useMarketplaceClient } from 'fireux-marketplace/runtime/marketplace-store/composables/useMarketplaceClient'
 import MarketplaceCanonicalStorefront from '@/MarketplaceStore/components/CanonicalStorefront.vue'
 import { useAsyncData } from 'nuxt/app'
 
 import { computed } from 'vue'
 
-import { useAuth } from 'fireux-core/runtime/composables/fireux/firebase/useAuth'
-import { useRouteParam } from 'fireux-core/runtime/composables/shared/useRouteParam'
 import { useInterlakenCopy } from '@/composables/useInterlakenCopy'
 import type { MarketplaceStoreDirectoryEntry } from 'fireux-marketplace/runtime/marketplace-store/models/marketplace-api.model'
 
 definePageMeta({ layout: 'marketplace' })
 
 const { copy } = useInterlakenCopy()
-const storeId = useRouteParam('storeId')
-const { currentUser: liveUser } = useAuth()
+const route = useRoute()
+const storeId = computed(() => {
+  const id = route.params.storeId
+  return typeof id === 'string' ? id.trim() : ''
+})
+const { user: liveUser } = useAuth()
 const liveRecords = useAsyncData(
   computed(
     () => `market-preview:${liveUser.value?.uid || ''}:${storeId.value}`

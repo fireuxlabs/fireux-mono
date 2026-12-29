@@ -1,8 +1,8 @@
+// projects/misebox/interlaken-essen/app/composables/useMarketplaceProfile.ts
 import { refreshNuxtData } from 'nuxt/app'
 import { useInterlakenCopy } from '@/composables/useInterlakenCopy'
 import { computed, ref, watch } from 'vue'
 import { useAvatarProxy } from 'fireux-core/runtime/composables/media/useAvatarProxy'
-import { useAuth } from 'fireux-core/runtime/composables/fireux/firebase/useAuth'
 import { useUserSession } from 'fireux-core/runtime/user/composables/session/useUserSession'
 import {
   INTERLAKEN_LOCALITIES,
@@ -15,7 +15,7 @@ import {
 /** An explicit edit draft; live account updates do not overwrite unsaved input. */
 export function useMarketplaceProfile(profile: MarketplaceProfile) {
   const { copy } = useInterlakenCopy()
-  const { currentUser: authUser } = useAuth()
+  const { user: authUser } = useAuth()
   const ownerUid = authUser.value?.uid
   const { avatarSrc } = useUserSession()
   const { getProxiedAvatarUrl } = useAvatarProxy()

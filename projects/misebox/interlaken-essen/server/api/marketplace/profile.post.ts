@@ -1,11 +1,8 @@
-import { useRuntimeConfig } from '#imports'
+// projects/misebox/interlaken-essen/server/api/marketplace/profile.post.ts
 import { createError, defineEventHandler, readBody } from 'h3'
 import { FieldValue } from 'firebase-admin/firestore'
-import { requireFirebaseBearerUser } from 'fireux-core/runtime/server/utils/auth/bearer'
-import { getRuntimeFirestore } from 'fireux-core/runtime/server/utils/getRuntimeFirestore'
-import { serverAuditStamp } from 'fireux-core/runtime/server/utils/records/stamps'
+import { marketplaceAccount } from '../../marketplace-account'
 import {
-  INTERLAKEN_ESSEN_APP_ID,
   INTERLAKEN_LOCALITIES,
   MARKETPLACE_PROFILE_KIND,
   OTHER_LOCALITY_ID,
@@ -133,30 +130,18 @@ function parseRequest(value: unknown): MarketplaceProfileInput & {
 }
 
 export default defineEventHandler(async (event) => {
-  const runtime = useRuntimeConfig(event)
-  const appId = String(runtime.public?.fireux?.id || '').trim()
-  if (appId !== INTERLAKEN_ESSEN_APP_ID) {
-    fail(500, 'The Interlaken Essen runtime identity is not configured.')
-  }
-
-  const { uid } = await requireFirebaseBearerUser(event)
+  const { uid, appId, db, requireMembership } = await marketplaceAccount(event)
   const input = parseRequest(await readBody(event))
-  const db = getRuntimeFirestore()
-  const membershipRef = db.doc(`apps/${appId}/${'users'}/${uid}`)
   const profileRef = db.doc(marketplaceProfilePath(uid))
   const appStateRef = db.doc(marketplaceProfileAppStatePath(uid))
 
   await db.runTransaction(async (transaction) => {
-    const [membership, profile, appState] = await Promise.all([
-      transaction.get(membershipRef),
+    await requireMembership(transaction, 409)
+    const [profile, appState] = await Promise.all([
       transaction.get(profileRef),
       transaction.get(appStateRef),
     ])
-
-    const role = String(membership.get('role') || '').trim()
-    if (!membership.exists || (role !== 'user' && role !== 'admin')) {
-      fail(409, 'A valid Interlaken Essen membership is required.')
-    }
+    const stamp = { by: uid, at: FieldValue.serverTimestamp() }
 
     const appStateData = {
       profile_kind: MARKETPLACE_PROFILE_KIND,
@@ -179,16 +164,16 @@ export default defineEventHandler(async (event) => {
             }
           : {}),
       ...(!appState.exists
-        ? { created: serverAuditStamp({ by: uid, appId }) }
+        ? { created: { ...stamp, app_id: appId } }
         : {}),
-      updated: serverAuditStamp({ by: uid }),
+      updated: stamp,
     }
 
     if (!profile.exists) {
       transaction.create(profileRef, {
         kind: MARKETPLACE_PROFILE_KIND,
-        created: serverAuditStamp({ by: uid }),
-        updated: serverAuditStamp({ by: uid }),
+        created: stamp,
+        updated: stamp,
       })
     }
     transaction.set(appStateRef, appStateData, { merge: true })

@@ -26,5 +26,9 @@ supplies the examples for this contract.
 [Interlaken Essen](../../../projects/misebox/interlaken-essen/nuxt.config.ts)
 uses the existing language catalogue for category discovery. The public preview
 has no verified seller directory, feed, account registration or store administration.
-Check `/choufe` and its seven category links separately from historical Marketplace
-access and transaction code. The latter must be verified before reconnecting it.
+Check `/choufe` and its seven category links separately from historical Marketplace access.
+The [account handlers](../../../projects/misebox/interlaken-essen/server/api/marketplace/)
+remain unregistered. The [emulator test](../../../tests/interlaken-essen.test.js)
+checks the App binding, registered caller, existing user or admin membership,
+and isolation of private profile changes. Seller workflows and the historical
+client session still require reconciliation before enabling those routes.

@@ -1,3 +1,4 @@
+<!-- projects/misebox/interlaken-essen/app/MarketplaceStore/components/CanonicalStorefront.vue -->
 <template>
   <article class="market-storefront__content">
     <NuxtLink :to="backTo" class="market-storefront__back">
@@ -187,9 +188,9 @@
 </template>
 
 <script setup lang="ts">
+import { useMarketplaceCommands } from 'fireux-marketplace/runtime/marketplace-store/composables/useMarketplaceCommands'
 import { computed, ref, watch } from 'vue'
 import { useInterlakenCopy } from '@/composables/useInterlakenCopy'
-import { useAuth } from 'fireux-core/runtime/composables/fireux/firebase/useAuth'
 import type { MarketplaceStoreDirectoryEntry } from 'fireux-marketplace/runtime/marketplace-store/models/marketplace-api.model'
 import type { MarketplaceFulfilmentMethod } from 'fireux-marketplace/runtime/marketplace-store/models/marketplace.model'
 
@@ -205,7 +206,7 @@ const props = withDefaults(
   }
 )
 const { copy, locale } = useInterlakenCopy()
-const { currentUser: authUser } = useAuth()
+const { user: authUser } = useAuth()
 const selectedOfferId = ref('')
 const marketplace = useMarketplaceCommands([() => props.store.id, selectedOfferId])
 const quantity = ref(1)

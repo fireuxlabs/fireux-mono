@@ -1,3 +1,4 @@
+<!-- projects/misebox/interlaken-essen/app/pages/mis/stores/index.vue -->
 <template>
   <section class="market-page market-personal market-workbench">
     <div class="market-personal__content">
@@ -36,9 +37,9 @@
 </template>
 
 <script setup lang="ts">
+import { useMarketplaceClient } from 'fireux-marketplace/runtime/marketplace-store/composables/useMarketplaceClient'
 import { useAsyncData } from 'nuxt/app'
 
-import { useAuth } from 'fireux-core/runtime/composables/fireux/firebase/useAuth'
 import { onMounted, ref } from 'vue'
 import { useInterlakenCopy } from '@/composables/useInterlakenCopy'
 import type {
@@ -49,7 +50,7 @@ import type {
 definePageMeta({ layout: 'marketplace' })
 const { copy } = useInterlakenCopy()
 const stores = ref<MarketplaceStore[]>([])
-const { currentUser: liveUser } = useAuth()
+const { user: liveUser } = useAuth()
 const liveRecords = useAsyncData(
   computed(() => `market-managedStores:${liveUser.value?.uid || ''}`),
   async (_nuxtApp, { signal }) => {
