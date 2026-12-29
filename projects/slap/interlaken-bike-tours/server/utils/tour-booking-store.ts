@@ -1,9 +1,14 @@
+// projects/slap/interlaken-bike-tours/server/utils/tour-booking-store.ts
+import type { H3Event } from 'h3'
 import { createBusinessBookingStore } from 'fireux-bookings/runtime/server/business/store'
 import type { InterlakenTourBookingRecord } from './tour-booking'
 
 /** Tours retain pricing and daily allocation policy; Bookings owns Business-scoped storage. */
-export function createInterlakenTourBookingStore(businessId: string) {
-  const store = createBusinessBookingStore(businessId)
+export function createInterlakenTourBookingStore(event: H3Event) {
+  const businessId = process.env.BOOKINGS_BUSINESS_ID
+  if (!isFirestoreDocumentId(businessId)) throw new Error('Booking Business is not configured.')
+  const business = useFirestoreServer(event).collection('businesses').doc(businessId)
+  const store = createBusinessBookingStore(business)
   return {
     readAvailability: store.readAvailability,
     isDateReserved: store.isReserved,

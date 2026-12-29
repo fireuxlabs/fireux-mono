@@ -8,8 +8,7 @@ or assembly.
 
 - `pnpm dev`: local preview on port 3035.
 - `pnpm build` builds the public itinerary and direct enquiry preview.
-- `pnpm typecheck` also checks dormant server dependencies. Keep unresolved
-  Business store diagnostics visible until its transaction boundary is reviewed.
+- `pnpm typecheck` includes the Business booking store and the tour adapter.
 - `firebase.json` describes the existing Hosting target. Deployment is separate.
 
 The App inherits Core through `fireux-slap/nuxt`. Visitors can view tours,
@@ -18,9 +17,13 @@ enquiry form with the selected tour. No reservation is made. Production
 booking routes return 503 before storage or Calendar access. Only the
 explicit local development test below enables the reservation form.
 
-The remaining Calendar, Business and release instructions describe the
-disconnected integration. Recheck access and transaction guards before
-reconnecting `server/utils/tour-booking-store.ts` or `tour-calendar.ts`.
+The [tour adapter](server/utils/tour-booking-store.ts) binds the configured Business
+to Core’s server database. The [emulator test](../../../tests/booking-store.test.js)
+uses the actual tour workflow with a fictional Calendar. It checks competing
+requests, stale schedules, cleanup before an external effect, and lock retention
+after an uncertain result. The HTTP preview does not select this adapter.
+Verify Business admission, the target database and Calendar ownership before
+enabling live reservations.
 
 The prototype targeted the historical `fireux-app` bundle and earlier Core
 management, SEO and PWA features. App-owned public tour pages

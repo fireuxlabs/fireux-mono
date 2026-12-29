@@ -455,6 +455,9 @@ importers:
       '@nuxt/schema':
         specifier: 'catalog:'
         version: 4.7.1
+      firebase-admin:
+        specifier: 'catalog:'
+        version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
 
   packages/extensions/fireux-businesses:
     dependencies:

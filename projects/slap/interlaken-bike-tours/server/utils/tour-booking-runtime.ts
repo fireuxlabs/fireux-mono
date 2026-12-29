@@ -7,7 +7,7 @@ export function getInterlakenTourBookingWorkflow() {
   if (import.meta.dev && process.env.BOOKINGS_LOCAL_TEST === 'true')
     return getLocalTourBookingWorkflow()
 
-  // The Business store still depends on retired mutation guards.
+  // Live Business admission and Calendar are deliberately disconnected.
   throw createError({ statusCode: 503, statusMessage: 'Contact the guide to confirm availability.' })
 }
 

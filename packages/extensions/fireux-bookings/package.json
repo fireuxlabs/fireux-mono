@@ -24,6 +24,7 @@
     "h3": "catalog:"
   },
   "devDependencies": {
-    "@nuxt/schema": "catalog:"
+    "@nuxt/schema": "catalog:",
+    "firebase-admin": "catalog:"
   }
 }

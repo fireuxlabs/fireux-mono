@@ -1,51 +1,72 @@
-import { BUSINESS_MUTATION_TARGETS } from 'fireux-businesses/entities/Business/server/mutation-targets'
-import { getRuntimeFirestore } from 'fireux-core/runtime/server/utils/getRuntimeFirestore'
-import { runGuardedServerTransaction } from 'fireux-core/runtime/server/utils/firestore-mutations/server-transaction'
+// packages/extensions/fireux-bookings/src/runtime/server/business/store.ts
+import type { DocumentReference, Transaction } from 'firebase-admin/firestore'
 import type { BusinessBooking } from '../../models/business-bookings'
-import { readBookingAvailability, isBookingDayOpen } from '../../utils/availability'
+import { isBookingDayOpen, readBookingAvailability } from '../../utils/availability'
 import { BookingError } from '../booking'
-import { businessBookingTargets } from './targets'
 
-export function createBusinessBookingStore(businessId: string) {
-  const targets = businessBookingTargets(businessId)
+// The server supplies an authorised Business. Keys must never address a nested path.
+export function createBusinessBookingStore(business: DocumentReference) {
+  if (business.parent.path !== 'businesses') throw new Error('Invalid booking Business.')
+  const db = business.firestore
+  const settings = business.collection('booking-settings').doc('availability')
+
+  function record(collection: 'bookings' | 'booking-locks', id: string) {
+    if (typeof id !== 'string' || !id || id !== id.trim() || id.includes('/') || id === '.' || id === '..' || /^__.*__$/.test(id))
+      throw new Error('Invalid booking key.')
+    return business.collection(collection).doc(id)
+  }
+
+  async function requireBusiness(tx: Transaction) {
+    if (!(await tx.get(business)).exists)
+      throw new BookingError(503, 'business_unavailable', 'Booking business is not available.')
+  }
+
+  async function availability(tx: Transaction) {
+    const [policy] = await Promise.all([tx.get(settings), requireBusiness(tx)])
+    return readBookingAvailability(policy.data())
+  }
+
+  async function pending(tx: Transaction, key: string, bookingId: string) {
+    const reservation = record('bookings', bookingId)
+    const lock = record('booking-locks', key)
+    const [booking, held] = await Promise.all([tx.get(reservation), tx.get(lock), requireBusiness(tx)])
+    if (booking.get('status') === 'pending' && held.get('status') === 'pending' && held.get('booking_id') === bookingId)
+      return { reservation, lock }
+  }
+
   return {
-    async readAvailability() {
-      return runGuardedServerTransaction({ kind: 'runtime' }, async (tx) => {
-        const [business, doc] = await Promise.all([tx.read(BUSINESS_MUTATION_TARGETS.businesses, businessId), tx.read(targets.settings, 'availability')])
-        if (!business.exists) throw new BookingError(503, 'business_unavailable', 'Booking business is not available.')
-        return readBookingAvailability(doc.exists ? doc.data : null)
-      })
-    },
+    readAvailability: () => db.runTransaction(availability),
     async isReserved(key: string) {
-      return (await getRuntimeFirestore().collection(targets.locks.collectionPath).doc(key).get()).exists
+      return (await record('booking-locks', key).get()).exists
     },
     async reserve(key: string, booking: BusinessBooking, expectedRevision: number) {
-      await runGuardedServerTransaction({ kind: 'runtime' }, async (tx) => {
-        const [business, lock, policy] = await Promise.all([tx.read(BUSINESS_MUTATION_TARGETS.businesses, businessId), tx.read(targets.locks, key), tx.read(targets.settings, 'availability')])
-        if (!business.exists) throw new BookingError(503, 'business_unavailable', 'Booking business is not available.')
-        const availability = readBookingAvailability(policy.exists ? policy.data : null)
-        if (lock.exists || availability.revision !== expectedRevision || !isBookingDayOpen(availability, booking.date))
+      const lock = record('booking-locks', key)
+      const { id, ...fields } = booking
+      const reservation = record('bookings', id)
+      if (fields.status !== 'pending') throw new Error('Expected a pending reservation.')
+      await db.runTransaction(async (tx) => {
+        const [existing, policy] = await Promise.all([tx.get(lock), availability(tx)])
+        if (existing.exists || policy.revision !== expectedRevision || !isBookingDayOpen(policy, fields.date))
           throw new BookingError(409, 'slot_unavailable', 'Availability changed. Choose an available date and try again.')
-        const { id: bookingId, ...record } = booking
-        tx.create(targets.bookings, bookingId, record)
-        tx.create(targets.locks, key, { booking_id: booking.id, date: booking.date, status: 'pending' })
+        tx.create(reservation, fields)
+        tx.create(lock, { booking_id: id, date: fields.date, status: 'pending' })
       })
     },
     async confirm(key: string, bookingId: string, eventId: string) {
-      await runGuardedServerTransaction({ kind: 'runtime' }, async (tx) => {
-        const [booking, lock] = await Promise.all([tx.read(targets.bookings, bookingId), tx.read(targets.locks, key)])
-        if (!booking.exists || booking.data?.status !== 'pending' || lock.data?.booking_id !== bookingId)
-          throw new Error('Pending reservation could not be finalized.')
-        tx.update(targets.bookings, bookingId, { status: 'confirmed', calendar_event_id: eventId })
-        tx.update(targets.locks, key, { status: 'confirmed' })
+      if (!eventId?.trim()) throw new Error('Calendar confirmation is missing.')
+      await db.runTransaction(async (tx) => {
+        const held = await pending(tx, key, bookingId)
+        if (!held) throw new Error('Pending reservation could not be finalized.')
+        tx.update(held.reservation, { status: 'confirmed', calendar_event_id: eventId })
+        tx.update(held.lock, { status: 'confirmed' })
       })
     },
     async release(key: string, bookingId: string) {
-      await runGuardedServerTransaction({ kind: 'runtime' }, async (tx) => {
-        const [booking, lock] = await Promise.all([tx.read(targets.bookings, bookingId), tx.read(targets.locks, key)])
-        if (!booking.exists || booking.data?.status !== 'pending') return
-        tx.update(targets.bookings, bookingId, { status: 'failed' })
-        if (lock.data?.booking_id === bookingId) tx.delete(targets.locks, key)
+      await db.runTransaction(async (tx) => {
+        const held = await pending(tx, key, bookingId)
+        if (!held) return
+        tx.update(held.reservation, { status: 'failed' })
+        tx.delete(held.lock)
       })
     },
   }

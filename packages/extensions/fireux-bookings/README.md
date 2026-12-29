@@ -94,6 +94,13 @@ and its components have retired. The `businessWorkspace` option still points
 to a missing component directory. The [management operations](src/runtime/server/business/management.ts)
 import retired Core transaction and document ID helpers. Reconcile those
 contracts and verify Business access before enabling operator workflows.
-Business-scoped storage lives in `src/runtime/server/business`. Service-specific
+The [reservation store](src/runtime/server/business/store.ts) takes a trusted
+`businesses/{id}` document reference from the server. Firestore transactions
+check Business existence, schedule revision and the allocation lock. Only
+the matching pending reservation can complete or release that lock.
+The [Bike Tours test](../../../tests/booking-store.test.js) exercises this
+contract against a local emulator without Calendar access.
+
+Service-specific
 catalogue/pricing/timezone policy remains with the consumer. Existing reservation
 domains do not move their records by importing Calendar transport.
