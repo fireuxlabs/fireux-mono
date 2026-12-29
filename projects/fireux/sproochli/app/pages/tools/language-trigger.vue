@@ -1,6 +1,8 @@
+<!-- projects/fireux/sproochli/app/pages/tools/language-trigger.vue -->
 <template>
-  <UMain>
-    <UPage ref="toolRoot">
+  <UPage>
+    <UPageHeader title="Language picker" description="Choose a language to see the selection in the page address." />
+    <UPageBody>
       <SproochliProviderToolsLanguageTrigger
         :selected-language="config.selectedLanguage"
         :default-language="config.defaultLanguage"
@@ -10,26 +12,18 @@
         :on-demand-languages="config.onDemandLanguages"
         :show-group-labels="config.showGroupLabels"
       />
-    </UPage>
-  </UMain>
+    </UPageBody>
+  </UPage>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useRoute } from '#imports'
-import { useToolProviderHeight } from 'fireux-core/runtime/composables/fireux/tool-provider/useToolProviderHeight'
 
 const route = useRoute()
-const toolRoot = ref<HTMLElement | null>(null)
 
 definePageMeta({
-  layout: false,
-})
-
-useToolProviderHeight({
-  provider: 'sproochli',
-  root: toolRoot,
-  tool: 'language-trigger',
+  layout: 'landing',
 })
 
 function queryString(key: string, defaultValue: string) {
@@ -46,8 +40,8 @@ function queryBoolean(key: string, defaultValue: boolean) {
 
 const config = computed(() => ({
   selectedLanguage: queryString(
-    'selectedLanguage',
-    queryString('sproochli', '')
+    'sproochli',
+    queryString('selectedLanguage', '')
   ),
   defaultLanguage: queryString('defaultLanguage', 'de'),
   attachedLanguages: queryString('attachedLanguages', 'de, en, fr, it'),

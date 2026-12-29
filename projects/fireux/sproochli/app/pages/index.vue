@@ -1,3 +1,4 @@
+<!-- projects/fireux/sproochli/app/pages/index.vue -->
 <template>
   <div class="sproochli-landing">
     <section class="sproochli-hero">
@@ -15,7 +16,7 @@
 
         <div class="sproochli-hero__actions">
           <UButton
-            to="/get-started"
+            to="/menus"
             color="primary"
             size="xl"
             icon="i-lucide-scan-line"
@@ -23,13 +24,13 @@
             See a translated page
           </UButton>
           <UButton
-            to="/tools/menu"
+            to="/tools/language-trigger"
             color="neutral"
             variant="soft"
             size="xl"
             icon="i-lucide-languages"
           >
-            Explore the translation tool
+            Explore the language picker
           </UButton>
         </div>
 
@@ -132,7 +133,10 @@
         <span>Where it works</span>
         <h2>Useful language at the point of need.</h2>
       </div>
-      <FireLandingSolutions variant="preview" />
+      <UPageGrid>
+        <UPageCard v-for="solution in metaContent.solutions" :key="solution.slug"
+          :title="solution.title" :description="solution.description" :icon="solution.icon" />
+      </UPageGrid>
     </section>
 
     <section class="sproochli-closing">
@@ -142,19 +146,21 @@
         <h2>Make the next thing people scan worth understanding.</h2>
       </div>
       <UButton
-        to="/get-started"
+        to="/menus"
         color="neutral"
         variant="solid"
         size="xl"
         trailing-icon="i-lucide-arrow-right"
       >
-        View the live example
+        See the example
       </UButton>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
+import { metaContent } from '../meta'
+
 definePageMeta({
   layout: 'landing',
   nav: {

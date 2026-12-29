@@ -1,15 +1,20 @@
-import { defineFireuxApp } from 'fireux-app/config'
-
-export default defineFireuxApp({
-  ecosystem: 'fireux',
-  projectId: 'fireux',
-  ecosystemId: 'fireux',
-  id: 'sproochli',
-  context:
-    'Sproochli supports drafting, reviewing and publishing multilingual copy for menus, signs, QR pages and visitor information. Generated translations remain drafts until reviewed.',
-  name: 'Sproochli',
-  shortName: 'Sproochli',
-  databaseId: 'sproochli',
-  role: 'standalone',
-  modules: ['fireux-sproochli'],
+// projects/fireux/sproochli/nuxt.config.ts
+export default defineNuxtConfig({
+  extends: ['fireux-fireux/nuxt'],
+  ui: { fonts: false },
+  app: {
+    head: {
+      title: 'Sproochli',
+      link: [{ rel: 'icon', href: '/img/app/favicon.ico' }],
+      meta: [{ name: 'robots', content: 'noindex' }],
+    },
+  },
+  // Leave provider, AI and cache endpoints unregistered until their server identity is verified.
+  nitro: { ignore: ['api/tools/**', 'api/translations/**'] },
+  runtimeConfig: {
+    firebase: { projectId: '', databaseId: '', apiKey: '', authDomain: '' },
+    public: {
+      fireux: { appId: 'sproochli', appName: 'Sproochli', role: 'standalone', siteUrl: '' },
+    },
+  },
 })

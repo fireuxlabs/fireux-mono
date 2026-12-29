@@ -1,28 +1,12 @@
+<!-- projects/fireux/sproochli/app/error.vue -->
 <template>
   <UApp>
-    <UPage>
-      <UPageHeader
-        :title="title"
-        :description="description"
-      />
-      <UPageBody>
-        <UButton to="/" icon="i-lucide-arrow-left" variant="soft">
-          Back to Sproochli
-        </UButton>
-      </UPageBody>
-    </UPage>
+    <UError :error="error" @clear="clearError({ redirect: '/' })" />
   </UApp>
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{
-  error: {
-    statusCode?: number
-    statusMessage?: string
-    message?: string
-  }
-}>()
+import type { NuxtError } from '#app'
 
-const title = computed(() => props.error.statusCode ? `Error ${props.error.statusCode}` : 'Something went wrong')
-const description = computed(() => props.error.statusMessage || props.error.message || 'The page could not be loaded.')
+defineProps<{ error: NuxtError }>()
 </script>

@@ -1,4 +1,6 @@
+// projects/fireux/sproochli/app/app.config.ts
 export default defineAppConfig({
+  app: { name: 'Sproochli' },
   ui: {
     colors: {
       primary: 'purple',

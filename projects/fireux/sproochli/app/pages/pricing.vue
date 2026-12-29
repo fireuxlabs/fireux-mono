@@ -1,24 +1,11 @@
+<!-- projects/fireux/sproochli/app/pages/pricing.vue -->
 <template>
-  <AppPricingPage
-    description="Pricing for multilingual QR pages and translation products."
-  >
-    <UCard as="section">
-      <p class="fx-type-caption">Product pricing</p>
-      <h2 class="fx-type-section-title">
-        Translation products live in Products.
-      </h2>
-      <p class="fx-type-body">
-        Sproochli pricing explains language and localisation packages. The
-        actual buyable records belong in the shared Products system.
-      </p>
-    </UCard>
-
-    <template #actions>
-      <UButton to="/products" icon="i-lucide-box" size="lg">
-        View products
-      </UButton>
-    </template>
-  </AppPricingPage>
+  <UPage>
+    <UPageHeader title="Pricing" description="Translation packages are unavailable for purchase in this preview." />
+    <UPageBody>
+      <UPageCard to="/menus" title="Explore the example" description="Read the same invitation in two languages." />
+    </UPageBody>
+  </UPage>
 </template>
 
 <script setup lang="ts">

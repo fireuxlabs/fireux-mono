@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-sproochli/README.md -->
 # fireux-sproochli
 
 Updated: 2026-11-16
@@ -15,6 +16,12 @@ Sproochli localizes food content in context. Menu generation preserves dish,
 ingredient, preparation, dietary, and allergen meaning; it is not a
 word-for-word substitution seam. Generated output remains unreviewed and must
 not be presented as reviewed safety, legal, or brand copy.
+
+The [standalone preview](../../../projects/fireux/sproochli/nuxt.config.ts)
+uses the language picker on `/menus` with the two existing EN and GSW strings.
+The App leaves the historical translation and tool handlers unregistered.
+Their provider identity, storage access and AI billing must be reviewed
+before activation. Check the server sources separately from the public build.
 
 ## Ownership
 
