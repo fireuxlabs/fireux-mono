@@ -1,13 +1,19 @@
-import { defineFireuxApp } from 'fireux-app/config'
+// projects/templates/fireux-template/nuxt.config.ts
+import { metaContent } from './app/meta'
 
-export default defineFireuxApp({
-  ecosystem: 'fireux',
-  projectId: 'fireux',
-  ecosystemId: 'fireux',
-  id: 'fireux-template',
-  context:
-    'This is the reusable starting point for a new FireUX App. Its placeholder identity and content must be replaced with the new App’s actual purpose and ownership.',
-  name: 'FireUX Template',
-  shortName: 'Template',
-  role: 'tenant',
+export default defineNuxtConfig({
+  extends: ['fireux-fireux/nuxt'],
+  ui: { fonts: false },
+  app: {
+    head: {
+      title: metaContent.app.name,
+      link: [{ rel: 'icon', href: '/img/app/favicon.ico' }],
+      meta: [{ name: 'robots', content: 'noindex' }],
+    },
+  },
+  runtimeConfig: {
+    // A new App needs its own approved binding before it reads customer data.
+    firebase: { projectId: '', databaseId: '' },
+    public: { fireux: { appId: metaContent.app.id, role: 'tenant' } },
+  },
 })

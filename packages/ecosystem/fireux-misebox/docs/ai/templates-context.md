@@ -1,3 +1,4 @@
+<!-- packages/ecosystem/fireux-misebox/docs/ai/templates-context.md -->
 # Landing templates context
 
 Updated: 2026-11-12
@@ -103,8 +104,9 @@ injected owner data.
   domain, or production record.
 - `projects/templates/fireux-template` remains the neutral starter App;
   it is not the catalogue implementation or a container for presentation
-  templates. It uses `defineFireuxApp` from `fireux-app/config`, whose bundle
-  supplies Core, Blogs, Products and AI. It does not inherit Main App host routes.
+  templates. It inherits Core through `fireux-fireux/nuxt`. Each adopter
+  selects its own capabilities. The starter links to Products and Blogs
+  only when the corresponding routes are present.
 - Friiites remains a Misebox tenant App and visual proving reference. Core owns
   no template-specific presentation.
 - Template injections consume canonical asset roles, never filenames unique to

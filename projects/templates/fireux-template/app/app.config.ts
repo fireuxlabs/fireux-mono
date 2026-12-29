@@ -1,4 +1,8 @@
+// projects/templates/fireux-template/app/app.config.ts
+import { metaContent } from './meta'
+
 export default defineAppConfig({
+  app: { name: metaContent.app.name },
   theme: {
     palette: {
       canvas: '#0f172a',

@@ -1,6 +1,5 @@
-import { defineFireuxMeta } from 'fireux-core/runtime/app/literature/define-meta'
-
-export const metaContent = defineFireuxMeta({
+// projects/templates/fireux-template/app/meta.ts
+export const metaContent = {
   app: {
     id: 'fireux-template',
     name: 'FireUX Template',
@@ -12,7 +11,7 @@ export const metaContent = defineFireuxMeta({
     positioning_html:
       'FireUX Template is a minimal app starter with the baseline FireUX runtime.',
     promise_html:
-      'Use it to validate shared pages, products, blogs, auth, and app shape.',
+      'Choose the extensions and presentation your App needs.',
     workspace_bridge_html:
       'The template keeps app-local code small and shared behavior in FireUX.',
   },
@@ -21,4 +20,4 @@ export const metaContent = defineFireuxMeta({
     description:
       'A neutral FireUX app starter for validating and extending the FireUX runtime.',
   },
-})
+} as const

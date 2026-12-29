@@ -1,21 +1,23 @@
+<!-- projects/templates/fireux-template/app/pages/index.vue -->
 <template>
-  <UPage>
+  <UContainer>
     <UPageHeader
-      headline="FireUX Template"
+      :headline="metaContent.app.name"
       title="Your neutral FireUX app starter"
-      description="Core, Products and Blogs, ready to run locally. Choose the extensions and presentation your App needs."
-      :links="[
-        { label: 'Open Products', to: '/products', color: 'primary' },
-        { label: 'Open Blog', to: '/blog', variant: 'outline' },
-      ]"
+      :description="metaContent.copy.promise_html"
+      :links="links"
     />
-  </UPage>
+  </UContainer>
 </template>
 
 <script setup lang="ts">
-definePageMeta({ title: 'FireUX starter' })
-useSeoMeta({
-  title: 'FireUX starter',
-  description: 'A neutral FireUX App with Core, Products and Blogs.',
-})
+import { metaContent } from '../meta'
+
+const routes = useRouter().getRoutes()
+const links = [
+  { label: 'Open Products', to: '/products' },
+  { label: 'Open Blog', to: '/blog', variant: 'outline' as const },
+].filter(link => routes.some(route => route.path === link.to))
+
+useSeoMeta(metaContent.seo)
 </script>
