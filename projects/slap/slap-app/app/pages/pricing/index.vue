@@ -1,8 +1,11 @@
+<!-- projects/slap/slap-app/app/pages/pricing/index.vue -->
 <template>
   <AppPricingCatalogue :tiers="tiers" />
 </template>
 
 <script setup lang="ts">
+import AppPricingCatalogue from 'fireux-app/runtime/app/components/Pricing/Catalogue.vue'
+
 const { tiers } = useSlapPricing()
 
 definePageMeta({

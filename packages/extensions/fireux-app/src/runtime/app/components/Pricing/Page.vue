@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-app/src/runtime/app/components/Pricing/Page.vue -->
 <template>
   <div>
     <UPageHero :title="props.title" :description="props.description" />
@@ -33,9 +34,8 @@
 </template>
 
 <script setup lang="ts">
-import { useHead, useRequestURL } from '#imports'
+import { useHead, useRequestURL, useRuntimeConfig } from '#imports'
 import { computed } from 'vue'
-import { useFireUXConfig } from 'fireux-core/runtime/app/composables/config/FireUXConfig'
 import {
   buildPricingOfferCatalog,
   normalizePricingPlanGroups,
@@ -58,20 +58,20 @@ const props = withDefaults(
   }
 )
 
-const fireux = useFireUXConfig()
+const { fireux } = useRuntimeConfig().public
 const requestUrl = useRequestURL()
 
 const planGroups = computed(() =>
   normalizePricingPlanGroups(props.planGroups, props.plans)
 )
 const canonicalUrl = computed(() => {
-  const origin = (fireux.siteUrl || requestUrl.origin).replace(/\/$/, '')
+  const origin = (fireux?.siteUrl || requestUrl.origin).replace(/\/$/, '')
   return `${origin}${requestUrl.pathname}`
 })
 const jsonLdScript = computed(() =>
   JSON.stringify(
     buildPricingOfferCatalog({
-      name: `${fireux.appName} Pricing`,
+      name: fireux?.appName ? `${fireux.appName} Pricing` : props.title,
       description: props.description,
       groups: planGroups.value,
     })

@@ -1,15 +1,16 @@
+<!-- projects/slap/slap-app/app/components/FireLayoutsDefaultFooter.vue -->
 <template>
   <footer class="slap-footer">
     <UContainer class="slap-footer__inner">
       <NuxtLink to="/" class="slap-footer__brand" aria-label="Slap home">
-        <AppBrandLogo size="small" class="slap-footer__logo" />
-        <AppBrandWordmark size="small" class="slap-footer__wordmark" />
+        <img src="/img/app/logo.png" alt="" class="slap-footer__logo">
+        Slap
       </NuxtLink>
 
       <nav class="slap-footer__nav" aria-label="Footer navigation">
         <NuxtLink to="/get-started">Get Started</NuxtLink>
-        <NuxtLink to="/solutions">Solutions</NuxtLink>
-        <NuxtLink to="/assets">Assets</NuxtLink>
+        <NuxtLink to="/about">About</NuxtLink>
+        <NuxtLink to="/pricing">Pricing</NuxtLink>
       </nav>
 
       <p class="slap-footer__copy">Slap © 2026.</p>
@@ -39,11 +40,6 @@
 .slap-footer__logo {
   width: 2.25rem;
   height: 2.25rem;
-}
-
-.slap-footer__wordmark {
-  width: 8.5rem;
-  max-width: 45vw;
 }
 
 .slap-footer__nav {

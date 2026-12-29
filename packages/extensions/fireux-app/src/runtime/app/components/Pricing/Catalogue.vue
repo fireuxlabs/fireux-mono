@@ -1,9 +1,11 @@
+<!-- packages/extensions/fireux-app/src/runtime/app/components/Pricing/Catalogue.vue -->
 <template>
   <AppPricingPage title="Choose your plan" :plan-groups="planGroups" />
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import AppPricingPage from './Page.vue'
 import type { AppPricingTier } from '../../composables/pricing/usePricing'
 import type { PricingPlanGroup } from '../../utils/pricing/page'
 

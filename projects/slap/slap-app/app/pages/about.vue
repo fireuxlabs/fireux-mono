@@ -1,59 +1,34 @@
+<!-- projects/slap/slap-app/app/pages/about.vue -->
 <template>
-  <div class="fx-page-stack fx-page-stack--comfortable">
-    <section>
-      <UContainer>
-        <div class="pagebody">
-          <p class="fx-type-headline">
-            {{ appMeta.about.label }}
-          </p>
-          <h1 class="fx-type-display-title">
-            {{ appMeta.about.tagline }}
-          </h1>
-          <p class="fx-type-description">
-            {{ appMeta.about.description }}
-          </p>
-          <p class="fx-type-caption">
-            {{ appMeta.about.supportingCopy }}
-          </p>
-          <div class="fx-card__actions">
-            <UButton to="/get-started" color="primary" size="lg">
-              Get started
-            </UButton>
-            <UButton to="/products" color="neutral" variant="ghost" size="lg">
-              Browse drops
-            </UButton>
-          </div>
-        </div>
-
-        <UCard>
-          <p class="fx-type-label">Boundary</p>
-          <ul class="fx-list-stack">
-            <li v-for="tick in appMeta.about.ticks" :key="tick">
-              <UIcon name="i-lucide-check" />
-              <span>{{ tick }}</span>
-            </li>
-          </ul>
-        </UCard>
-      </UContainer>
-    </section>
-
-    <section>
-      <UContainer>
-        <UCard
-          as="article"
+  <div>
+    <UPageHero
+      :headline="appMeta.about.label"
+      :title="appMeta.about.tagline"
+      :description="appMeta.about.description"
+      :links="[
+        { label: 'Get started', to: '/get-started' },
+        { label: 'Compare plans', to: '/pricing', color: 'neutral', variant: 'outline' },
+      ]"
+    />
+    <UPageSection title="About Slap" :description="appMeta.about.supportingCopy">
+      <UPageGrid>
+        <UPageCard
           v-for="item in appMeta.heroPanelItems"
           :key="item.title"
-        >
-          <UIcon :name="item.icon" />
-          <h2 class="fx-type-card-heading">
-            {{ item.title }}
-          </h2>
-          <p class="fx-type-caption">
-            {{ item.description }}
-          </p>
-        </UCard>
-      </UContainer>
-    </section>
+          :icon="item.icon"
+          :title="item.title"
+          :description="item.description"
+        />
+      </UPageGrid>
+      <UPageList>
+        <UPageFeature
+          v-for="tick in appMeta.about.ticks"
+          :key="tick"
+          icon="i-lucide-check"
+          :title="tick"
+        />
+      </UPageList>
+    </UPageSection>
   </div>
 </template>
 

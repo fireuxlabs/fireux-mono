@@ -1,13 +1,12 @@
+<!-- projects/slap/slap-app/app/error.vue -->
 <template>
-  <ErrorPage :error="error" />
+  <UApp>
+    <UError :error="error" @clear="clearError({ redirect: '/' })" />
+  </UApp>
 </template>
 
 <script setup lang="ts">
-defineProps<{
-  error: {
-    statusCode?: number
-    statusMessage?: string
-    message?: string
-  }
-}>()
+import type { NuxtError } from '#app'
+
+defineProps<{ error: NuxtError }>()
 </script>

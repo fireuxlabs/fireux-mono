@@ -1,60 +1,31 @@
+<!-- projects/slap/slap-app/app/pages/get-started.vue -->
 <template>
-  <div class="fx-page-stack fx-page-stack--comfortable">
-    <section>
-      <UContainer>
-        <div class="pagebody">
-          <p class="fx-type-headline">
-            {{ appMeta.getStarted.hero.eyebrow }}
-          </p>
-          <h1 class="fx-type-display-title">
-            {{ appMeta.getStarted.hero.title }}
-          </h1>
-          <p class="fx-type-description">
-            {{ appMeta.getStarted.hero.description }}
-          </p>
-          <div class="fx-card__actions">
-            <UButton
-              :to="appMeta.getStarted.hero.primaryAction.to"
-              color="primary"
-              size="lg"
-            >
-              {{ appMeta.getStarted.hero.primaryAction.label }}
-            </UButton>
-            <UButton
-              :to="appMeta.getStarted.hero.secondaryAction.to"
-              color="neutral"
-              variant="ghost"
-              size="lg"
-            >
-              {{ appMeta.getStarted.hero.secondaryAction.label }}
-            </UButton>
-          </div>
-        </div>
-
-        <div class="pagebody">
-          <UCard
-            as="article"
-            v-for="step in appMeta.getStarted.steps"
-            :key="step.title"
-          >
-            <p class="fx-type-label">
-              {{ step.badge }}
-            </p>
-            <h2 class="fx-type-card-heading">
-              {{ step.title }}
-            </h2>
-            <p class="fx-type-caption">
-              {{ step.copy }}
-            </p>
-          </UCard>
-        </div>
-      </UContainer>
-    </section>
+  <div>
+    <UPageHero
+      :headline="hero.eyebrow"
+      :title="hero.title"
+      :description="hero.description"
+      :links="[hero.primaryAction, { ...hero.secondaryAction, color: 'neutral', variant: 'outline' }]"
+    />
+    <UPageSection title="Getting started">
+      <UPageGrid>
+        <UPageCard
+          v-for="step in appMeta.getStarted.steps"
+          :key="step.title"
+          :title="step.title"
+          :description="step.copy"
+        >
+          <template #leading><UBadge :label="step.badge" variant="soft" /></template>
+        </UPageCard>
+      </UPageGrid>
+    </UPageSection>
   </div>
 </template>
 
 <script setup lang="ts">
 import { appMeta } from '../meta'
+
+const { hero } = appMeta.getStarted
 
 definePageMeta({
   layout: 'landing',

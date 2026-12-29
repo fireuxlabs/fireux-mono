@@ -20,9 +20,8 @@ away from genuine operational domains.
 ## Scope and ownership boundaries
 
 The [Slap Main App landing](../../../../../projects/slap/slap-app/app/components/Landing/Index.vue)
-uses the shared Ecosystem landing and disables section dwell for its
-brand-commerce presentation. Preserve that choice when changing the shared
-landing. Slap tenant Apps retain their own scene and motion choices.
+uses App-owned content and native Nuxt UI sections without section dwell.
+Slap tenant Apps retain their own scene and motion choices.
 
 - `slap` remains the stable package, project-routing, Firebase, and database
   binding key. The product name is Apps That Slap; do not create a competing
@@ -43,7 +42,11 @@ landing. Slap tenant Apps retain their own scene and motion choices.
 
 ## Runtime composition
 
-Slap Main App still uses the historical `fireux-ecosystem/config` builder.
+The [Slap Main App](../../../../../projects/slap/slap-app/nuxt.config.ts) extends
+`fireux-slap/nuxt` for public introduction, pricing and email enquiries.
+Its [pricing profile](../../../../../projects/slap/slap-app/app/composables/useSlapPricing.ts)
+supplies the plans. Check the five detail links and the Professional redirect.
+It exposes no customer Workspace, checkout or publishing operations.
 [Swiss Alpine Guides](../../../../../projects/slap/swiss-alpine-guides/README.md)
 and [Yellow Velo](../../../../../projects/slap/yellow-velo/nuxt.config.ts)
 inherit Core through `fireux-slap/nuxt`. Swiss Alpine Guides imports the

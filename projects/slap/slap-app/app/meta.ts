@@ -1,6 +1,4 @@
-// Concurrent edit — 2026-07-21 13:08 CEST — Operations catalogue: declare the current empty workspace-operation set.
-import { defineFireuxMeta } from 'fireux-core/runtime/app/literature/define-meta'
-
+// projects/slap/slap-app/app/meta.ts
 export const appMeta = {
   name: 'Slap',
   brand: {
@@ -13,8 +11,8 @@ export const appMeta = {
   workspaceBridgeHtml:
     'Built for drops, stories, galleries, and storefronts that need a pulse.',
   landingPrimaryCtaLabel: 'Get started',
-  landingSecondaryCtaLabel: 'Browse drops',
-  landingSecondaryCtaTo: '/products',
+  landingSecondaryCtaLabel: 'Compare plans',
+  landingSecondaryCtaTo: '/pricing',
   heroBullets: [
     'Hosted sites for brands where the website is part of the vibe',
     'Drops, products, stories, and gallery-led public pages',
@@ -60,8 +58,8 @@ export const appMeta = {
       description:
         'Slap begins with a clear ecosystem boundary and a global app shell. Deeper commerce, checkout, and booking workflows can arrive after the pilot proves the shape.',
       primaryAction: {
-        label: 'Open products',
-        to: '/products',
+        label: 'Compare plans',
+        to: '/pricing',
       },
       secondaryAction: {
         label: 'Read the boundary',
@@ -102,7 +100,7 @@ export const appMeta = {
   },
 } as const
 
-export const metaContent = defineFireuxMeta({
+export const metaContent = {
   app: {
     id: 'slap',
     name: appMeta.name,
@@ -150,10 +148,6 @@ export const metaContent = defineFireuxMeta({
       label: appMeta.landingSecondaryCtaLabel,
       to: appMeta.landingSecondaryCtaTo,
     },
-    workspace: {
-      label: 'Open workspace',
-      to: '/workspace',
-    },
   },
   lists: {
     hero_bullets: [...appMeta.heroBullets],
@@ -200,7 +194,7 @@ export const metaContent = defineFireuxMeta({
     },
   ],
   routes: {
-    public: ['/', '/about', '/get-started', '/products', '/blog'],
-    workspace: ['/workspace'],
+    public: ['/', '/about', '/get-started', '/pricing', '/learn-more'],
+    workspace: [],
   },
-})
+} as const
