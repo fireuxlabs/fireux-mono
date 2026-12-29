@@ -34,3 +34,8 @@ and isolation of private profile changes. The [personal account](../../../projec
 uses Core authentication and account-scoped reads. Verify the complete
 seller, account and moderation workflows with the intended App binding before
 enabling those routes.
+
+Use `pnpm --filter interlaken-essen run build` for a Node preview. To package the
+Gen 2 function declared in [firebase.json](../../../projects/misebox/interlaken-essen/firebase.json),
+run `pnpm --filter interlaken-essen run build:firebase`. Both commands replace
+the App’s `.output` directory. Neither deploys it.

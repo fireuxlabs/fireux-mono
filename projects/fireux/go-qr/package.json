@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "nuxi dev --port 3013",
     "build": "nuxi build",
+    "build:firebase": "nuxi build --preset firebase",
     "generate": "nuxi generate",
     "preview": "nuxi preview",
     "clean": "rimraf .nuxt app/.nuxt .output dist"
@@ -13,7 +14,7 @@
     "@google-cloud/functions-framework": "catalog:",
     "@nuxt/icon": "catalog:",
     "@nuxt/ui": "catalog:",
-    "firebase-admin": "catalog:admin12",
+    "firebase-admin": "catalog:",
     "firebase-functions": "catalog:",
     "fireux-app": "workspace:*",
     "fireux-core": "workspace:*",

@@ -11,7 +11,15 @@ export default defineNuxtConfig({
     '**/app/pages/mis/**',
     '**/app/pages/marktplatz/*sellerId*.vue',
   ],
-  nitro: { ignore: ['api/marketplace/**'] },
+  nitro: {
+    ignore: ['api/marketplace/**'],
+    firebase: {
+      gen: 2,
+      nodeVersion: '22',
+      serverFunctionName: 'interlakenEssen',
+      httpsOptions: { region: 'europe-west6' },
+    },
+  },
   app: {
     head: {
       title: metaContent.app.name,

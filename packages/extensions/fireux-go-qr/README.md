@@ -18,3 +18,8 @@ The excluded document handler requires an explicitly bound Admin storage
 bucket. A bucket alone does not establish upload authority. Keep those
 routes excluded until provider admission and storage ownership are verified.
 Run the [offline checks](../../../tests/go-qr.test.js) with `node --test tests/go-qr.test.js`.
+
+Use `pnpm --filter go-qr-app run build` for a Node preview. To package the
+Gen 2 function declared in [firebase.json](../../../projects/fireux/go-qr/firebase.json),
+run `pnpm --filter go-qr-app run build:firebase`. Both commands replace the
+App’s `.output` directory. Neither deploys it.
