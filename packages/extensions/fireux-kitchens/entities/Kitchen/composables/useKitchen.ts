@@ -36,23 +36,17 @@ export function useKitchen() {
 
   async function update(id: string, changes: KitchenChanges, signal?: AbortSignal) {
     if (!id || id === '.' || id === '..') throw new Error('Invalid Kitchen ID.')
-    const detailKey = key(id)
+    const keys = [collectionKey(), key(id)]
     try {
       const saved = await $firebaseFetch(path(id), { method: 'PATCH', body: changes, signal })
       if (saved.id !== id) throw new Error('Unexpected Kitchen response.')
-      const scope = effectScope()
-      scope.run(() => {
-        const { data } = useNuxtData<typeof saved>(detailKey)
-        if (data.value?.id === id) data.value = saved
-      })
-      scope.stop()
-      void refreshNuxtData(collectionKey())
+      void refreshNuxtData(keys)
       return saved
     } catch (cause) {
       const code = (cause as { statusCode?: number }).statusCode
       if (!signal?.aborted && (code === 401 || code === 403 || code === 404)) {
-        clearNuxtData([collectionKey(), detailKey])
-        void refreshNuxtData([collectionKey(), detailKey])
+        clearNuxtData(keys)
+        void refreshNuxtData(keys)
       }
       throw cause
     }

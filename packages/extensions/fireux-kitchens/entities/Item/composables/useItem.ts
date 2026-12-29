@@ -16,6 +16,7 @@ export function useItem(source: Selection) {
   const itemPath = (id: string) => `${path.value}/${encodeURIComponent(id)}` as const
   const key = computed(() => `kitchen:item-collection:${user.value?.uid ?? ''}:${path.value}`)
   const itemKey = (id: string) => `kitchen:item-detail:${user.value?.uid ?? ''}:${itemPath(id)}`
+
   let scope = new AbortController()
   onScopeDispose(() => scope.abort())
   watch(key, () => {
@@ -73,13 +74,13 @@ export function useItem(source: Selection) {
     }
   }
 
-  async function remove(id: string, signal?: AbortSignal): Promise<void> {
+  async function remove(id: string, caller?: AbortSignal): Promise<void> {
     if (!valid(kitchenId.value) || !valid(id)) throw new Error('Invalid Item scope.')
     const list = key.value
     const detail = itemKey(id)
-    const owner = scope.signal
-    await $firebaseFetch(itemPath(id), { method: 'DELETE', signal: signal ? AbortSignal.any([owner, signal]) : owner })
-    owner.throwIfAborted()
+    const signal = caller ? AbortSignal.any([scope.signal, caller]) : scope.signal
+    await $firebaseFetch(itemPath(id), { method: 'DELETE', signal })
+    signal.throwIfAborted()
     clearNuxtData(detail)
     await refreshNuxtData(list)
   }

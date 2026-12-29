@@ -31,16 +31,27 @@ export function useProduct() {
   async function create(input: ProductInput, signal?: AbortSignal) {
     if (!$firebaseFetch) throw createError({ statusCode: 403 })
     const saved = await $firebaseFetch('/api/product', { method: 'POST', body: input, signal })
-    await refreshNuxtData(collectionKey)
+    void refreshNuxtData(collectionKey)
     return saved
   }
 
   async function update(id: string, changes: Partial<ProductInput>, signal?: AbortSignal) {
     if (!$firebaseFetch) throw createError({ statusCode: 403 })
     if (!id || id === '.' || id === '..') throw new Error('Invalid Product ID.')
-    const saved = await $firebaseFetch(path(id), { method: 'PATCH', body: changes, signal })
-    await refreshNuxtData([collectionKey, detailKey(id)])
-    return saved
+    const keys = [collectionKey, detailKey(id)]
+    try {
+      const saved = await $firebaseFetch(path(id), { method: 'PATCH', body: changes, signal })
+      if (saved.id !== id) throw new Error('Unexpected Product response.')
+      void refreshNuxtData(keys)
+      return saved
+    } catch (cause) {
+      const code = (cause as { statusCode?: number }).statusCode
+      if (!signal?.aborted && (code === 401 || code === 403 || code === 404)) {
+        clearNuxtData(keys)
+        void refreshNuxtData(keys)
+      }
+      throw cause
+    }
   }
 
   async function remove(id: string, signal?: AbortSignal): Promise<void> {

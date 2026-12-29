@@ -16,6 +16,7 @@ export function useMenu(source: Selection) {
   const menuPath = (id: string) => `${path.value}/${encodeURIComponent(id)}` as const
   const key = computed(() => `kitchen:menu-collection:${user.value?.uid ?? ''}:${path.value}`)
   const menuKey = (id: string) => `kitchen:menu-detail:${user.value?.uid ?? ''}:${menuPath(id)}`
+
   let scope = new AbortController()
   onScopeDispose(() => scope.abort())
   watch(key, () => {
@@ -59,7 +60,7 @@ export function useMenu(source: Selection) {
     try {
       const saved = await $firebaseFetch(menuPath(id), { method: 'PATCH', body: changes, signal })
       signal.throwIfAborted()
-      if (saved.id !== id) throw new Error('Unexpected Menu response.')
+      if (saved.id !== id || ('kitchen_id' in saved && saved.kitchen_id !== kitchenId.value)) throw new Error('Unexpected Menu response.')
       void refreshNuxtData(keys)
       return saved
     } catch (cause) {
@@ -72,13 +73,13 @@ export function useMenu(source: Selection) {
     }
   }
 
-  async function remove(id: string, signal?: AbortSignal): Promise<void> {
+  async function remove(id: string, caller?: AbortSignal): Promise<void> {
     if (!valid(kitchenId.value) || !valid(id)) throw new Error('Invalid Menu scope.')
     const list = key.value
     const detail = menuKey(id)
-    const owner = scope.signal
-    await $firebaseFetch(menuPath(id), { method: 'DELETE', signal: signal ? AbortSignal.any([owner, signal]) : owner })
-    owner.throwIfAborted()
+    const signal = caller ? AbortSignal.any([scope.signal, caller]) : scope.signal
+    await $firebaseFetch(menuPath(id), { method: 'DELETE', signal })
+    signal.throwIfAborted()
     clearNuxtData(detail)
     await refreshNuxtData(list)
   }
