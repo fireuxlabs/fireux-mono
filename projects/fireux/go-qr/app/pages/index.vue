@@ -1,82 +1,22 @@
+<!-- projects/fireux/go-qr/app/pages/index.vue -->
 <template>
-  <UPage data-entity-cta-family="utility-managed">
-    <UContainer>
-      <header class="pagebody">
-        <h1 class="fx-type-page-title">Go QR</h1>
-        <p class="fx-type-body">
-          Create scannable public links for text, docs, forms, contact actions,
-          and more.
-        </p>
-      </header>
-
-      <section>
-        <GoQrProviderTools tool="doc" :payload="docTool" />
-      </section>
-
-      <FireLandingSolutions
-        variant="preview"
-        :limit="99"
-        title="What do you need a QR code for?"
-        subtitle="Pick the thing people should open, save, join, or contact after they scan."
-        always-show-more-button
-      />
-    </UContainer>
+  <UPage>
+    <UPageHeader title="What should your QR code open?" description="Create a code on this device. Download the image and test it before printing." />
+    <UPageBody>
+      <UPageGrid>
+        <UPageCard to="/solutions/url" title="Website or email" description="Open a link or start an email." icon="i-lucide-link" />
+        <UPageCard to="/solutions/text" title="Plain text" description="Read a short message without a network connection." icon="i-lucide-text" />
+      </UPageGrid>
+      <p>This preview does not upload documents, create short links or connect to other Apps.</p>
+      <nav aria-label="About Go QR">
+        <UButton v-for="(path, label) in links" :key="path" :to="path" variant="link">{{ label }}</UButton>
+      </nav>
+    </UPageBody>
   </UPage>
 </template>
 
 <script setup lang="ts">
-const docTool = {
-  copy: {
-    title: 'Doc',
-    description: 'Upload a doc, choose a short path, and get a QR page.',
-    ctaLabel: 'Create doc QR',
-    loadingLabel: 'Creating doc...',
-    openTargetLabel: 'Open doc',
-  },
-  upload: {
-    fileLabel: 'Doc file',
-    accept: 'application/pdf,image/*,.doc,.docx',
-    hint: 'PDF, image, DOC, or DOCX. Max 10 MB.',
-  },
-  slug: {
-    label: 'Doc path',
-    placeholder: 'doc-path',
-    initialValue: '',
-    takenMessage: 'This doc path is already taken.',
-  },
-  preview: {
-    baseUrl: '/doc',
-    pathSuffix: '/qr',
-    message: '',
-  },
-  endpoints: {
-    create: '/api/tools/doc/create',
-    availability: '/api/tools/doc/availability',
-  },
-}
-
-definePageMeta({
-  layout: 'landing',
-  nav: {
-    key: 'home',
-    label: 'Home',
-    icon: 'i-lucide-home',
-    order: 0,
-    desktop: true,
-    mobile: true,
-    menus: ['landing'],
-  },
-})
-
-useSeoMeta({
-  title: 'Go QR - Scannable public links',
-  ogTitle: 'Go QR - Scannable public links',
-  twitterTitle: 'Go QR - Scannable public links',
-  description:
-    'Create scannable public links for text, docs, forms, contact actions, and more.',
-  ogDescription:
-    'Create scannable public links for text, docs, forms, contact actions, and more.',
-  twitterDescription:
-    'Create scannable public links for text, docs, forms, contact actions, and more.',
-})
+definePageMeta({ layout: 'landing' })
+useSeoMeta({ title: 'Go QR · Create a QR code' })
+const links = { About: '/about', Pricing: '/pricing', Privacy: '/privacy', Terms: '/terms' }
 </script>

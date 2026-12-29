@@ -1,20 +1,6 @@
 <!-- projects/fireux/go-qr/app/components/GoQr/Provider/Tools/Url.vue -->
 <template>
-  <div v-if="qrOnly" class="aspect-square w-full bg-white p-3">
-    <img
-      v-if="qrDataUrl"
-      :src="qrDataUrl"
-      :alt="`QR code for ${normalizedUrl}`"
-      class="size-full"
-    />
-  </div>
-
-  <GoQrProviderFrame
-    v-else
-    :title="toolTitle"
-    :description="toolDescription"
-    endpoint="/api/tools/url"
-  >
+  <UCard>
     <form class="pagebody" @submit.prevent="createQr">
       <UFormField
         :label="urlLabel"
@@ -34,24 +20,13 @@
       </UButton>
     </form>
 
+    <UAlert v-if="failed" color="error" title="Try a shorter URL." />
     <div v-if="qrDataUrl" class="pagebody">
-      <div class="relative aspect-square w-full bg-white p-3">
-        <img
-          :src="qrDataUrl"
-          :alt="`QR code for ${normalizedUrl}`"
-          class="size-full"
-        />
-        <UBadge
-          v-if="qrCentreLabel"
-          class="absolute left-1/2 top-1/2 size-[22%] -translate-x-1/2 -translate-y-1/2 border-[0.35rem] border-white"
-          aria-hidden="true"
-        >
-          {{ qrCentreLabel }}
-        </UBadge>
-      </div>
+      <img class="url-code" :src="qrDataUrl" :alt="`QR code for ${normalizedUrl}`" />
       <div class="fx-card__actions">
         <UButton
           :href="qrDataUrl"
+          external
           :download="downloadName"
           icon="i-lucide-download"
         >
@@ -60,6 +35,7 @@
         <UButton
           :to="normalizedUrl"
           target="_blank"
+          rel="noopener noreferrer"
           icon="i-lucide-external-link"
           variant="soft"
           color="neutral"
@@ -68,7 +44,7 @@
         </UButton>
       </div>
     </div>
-  </GoQrProviderFrame>
+  </UCard>
 </template>
 
 <script setup lang="ts">
@@ -109,17 +85,18 @@ const props = withDefaults(
 
 const urlInput = ref('')
 const qrDataUrl = ref('')
+const failed = ref(false)
+watch(urlInput, () => {
+  qrDataUrl.value = ''
+  failed.value = false
+}, { flush: 'sync' })
 const text = (value: unknown) => String(value ?? '').trim()
 
-const toolTitle = computed(() => text(props.tool?.copy?.title))
-const toolDescription = computed(() => text(props.tool?.copy?.description))
 const urlLabel = computed(() => text(props.tool?.url?.label))
 const urlPlaceholder = computed(() => text(props.tool?.url?.placeholder))
 const ctaLabel = computed(() => text(props.tool?.copy?.ctaLabel))
 const downloadLabel = computed(() => text(props.tool?.copy?.downloadLabel))
 const openTargetLabel = computed(() => text(props.tool?.copy?.openTargetLabel))
-const qrCentreLabel = computed(() => text(props.tool?.qr?.centreLabel))
-const qrOnly = computed(() => props.tool?.presentation?.qrOnly === true)
 const normalizedUrl = computed(() => normalizeUrl(urlInput.value))
 const validUrl = computed(() => Boolean(normalizedUrl.value))
 const urlMessage = computed(() => {
@@ -147,19 +124,25 @@ watch(
 
 async function createQr() {
   if (!import.meta.client || !validUrl.value) return
-  qrDataUrl.value = urlQr(normalizedUrl.value)
+  try {
+    qrDataUrl.value = urlQr(normalizedUrl.value)
+  } catch {
+    failed.value = true
+  }
 }
 
 function normalizeUrl(value: string) {
   const trimmed = value.trim()
   if (!trimmed) return ''
 
+  if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed) && !/^(https?:\/\/|mailto:)/i.test(trimmed)) return ''
   const candidate = /^(?:mailto:|[a-z][a-z0-9+.-]*:\/\/)/i.test(trimmed)
     ? trimmed
     : `https://${trimmed}`
 
   try {
     const url = new URL(candidate)
+    if (url.username || url.password) return ''
     if (!['http:', 'https:', 'mailto:'].includes(url.protocol)) return ''
     if (
       url.protocol === 'mailto:' &&
@@ -172,3 +155,12 @@ function normalizeUrl(value: string) {
   }
 }
 </script>
+
+<style scoped>
+.url-code {
+  display: block;
+  inline-size: min(100%, 20rem);
+  aspect-ratio: 1;
+  margin-block: calc(var(--spacing) * 4);
+}
+</style>

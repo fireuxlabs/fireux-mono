@@ -1,19 +1,21 @@
-import { defineFireuxApp } from 'fireux-app/config'
-
-export default defineFireuxApp({
-  ecosystem: 'fireux',
-  projectId: 'fireux',
-  ecosystemId: 'fireux',
-  id: 'go-qr',
-  context:
-    'Go QR connects QR codes and short links to public content such as text, documents, forms and contact actions. The destination content should remain useful after the code is printed.',
-  name: 'Go QR',
-  shortName: 'Go QR',
-  databaseId: 'go-qr',
-  role: 'standalone',
-  modules: ['fireux-go-qr'],
-  seo: {
-    staticPaths: ['/pricing', '/terms', '/privacy', '/help'],
-    noindexPaths: ['/workspace', '/workspace/**', '/admin', '/admin/**'],
+// projects/fireux/go-qr/nuxt.config.ts
+export default defineNuxtConfig({
+  extends: ['fireux-fireux/nuxt'],
+  ui: { fonts: false },
+  app: {
+    head: {
+      title: 'Go QR',
+      link: [{ rel: 'icon', href: '/img/app/favicon.ico' }],
+      meta: [{ name: 'robots', content: 'noindex' }],
+    },
+  },
+  // No slug, upload or remote tool routes until their provider admission is available.
+  ignore: ['**/app/pages/doc/**', '**/app/pages/tools/**'],
+  nitro: { ignore: ['api/docs/**', 'api/tools/**'] },
+  runtimeConfig: {
+    firebase: { projectId: '', databaseId: '', apiKey: '', authDomain: '' },
+    public: {
+      fireux: { appId: 'go-qr', appName: 'Go QR', role: 'standalone', siteUrl: '' },
+    },
   },
 })

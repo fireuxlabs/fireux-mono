@@ -1,70 +1,14 @@
+<!-- projects/fireux/go-qr/app/pages/help.vue -->
 <template>
   <UPage>
-    <UButton to="/" variant="link"> Go QR </UButton>
-    <UPageHeader
-      title="Help"
-      description="Upload a public doc and get a QR code."
-    />
+    <UPageHeader title="Test before printing" description="Check the destination, download the SVG, then scan a printed sample with another device. Keep the clear margin around the code." />
     <UPageBody>
-      <section class="pagebody">
-        <div>
-          <h2 class="fx-type-section-title">How it works</h2>
-          <p class="fx-type-body">
-            Upload a doc, choose a short public path, then Go QR creates a
-            public doc page and a printable QR page.
-          </p>
-        </div>
-
-        <div>
-          <h2 class="fx-type-section-title">Public by design</h2>
-          <p class="fx-type-body">
-            QR docs are for public information. Anyone with the link or QR code
-            can view your doc.
-          </p>
-        </div>
-
-        <div>
-          <h2 class="fx-type-section-title">What to upload</h2>
-          <p class="fx-type-body">
-            Use Go QR for information people need to scan and read. Do not
-            upload private, sensitive, or confidential information.
-          </p>
-        </div>
-      </section>
-
-      <div>
-        <UButton to="/" icon="i-lucide-upload" size="lg">
-          Create your first QR doc free
-        </UButton>
-      </div>
+      <div><UButton to="/solutions">Choose a format</UButton></div>
     </UPageBody>
   </UPage>
 </template>
 
 <script setup lang="ts">
-definePageMeta({
-  layout: 'landing',
-  nav: {
-    key: 'help',
-    label: 'Help',
-    icon: 'i-lucide-circle-help',
-    order: 30,
-    position: 'bottom',
-    desktop: true,
-    mobile: true,
-    menus: ['landing'],
-  },
-})
-
-useSeoMeta({
-  title: 'Help - Go QR',
-  ogTitle: 'Help - Go QR',
-  twitterTitle: 'Help - Go QR',
-  description:
-    'How Go QR works: upload a public doc, get a public page and QR code.',
-  ogDescription:
-    'How Go QR works: upload a public doc, get a public page and QR code.',
-  twitterDescription:
-    'How Go QR works: upload a public doc, get a public page and QR code.',
-})
+definePageMeta({ layout: 'landing' })
+useSeoMeta({ title: 'Test before printing · Go QR' })
 </script>

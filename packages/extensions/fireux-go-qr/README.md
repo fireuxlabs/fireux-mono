@@ -1,5 +1,13 @@
+<!-- packages/extensions/fireux-go-qr/README.md -->
 # FireUX Go QR
 
 Go QR owns QR provider integration and its module registration. Verify provider and target authority before use.
 
 Start at the [module entry](src/module.ts) and check the consuming App for enabled behavior.
+
+The [Go QR preview](../../../projects/fireux/go-qr/nuxt.config.ts) generates
+URL and text codes locally at `/solutions/url` and `/solutions/text`.
+It does not register the historical document and tool routes. The iframe,
+storage, slug, billing and provider identity contracts require separate
+verification before restoring uploads or shared links. Keep checking the
+historical source independently of the public preview.

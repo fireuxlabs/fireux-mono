@@ -1,5 +1,4 @@
-import { defineFireuxMeta } from 'fireux-core/runtime/app/literature/define-meta'
-import type { FireuxMetaSolution } from 'fireux-core/runtime/app/literature/types'
+// projects/fireux/go-qr/app/meta.ts
 
 export const goQrProductSentence =
   'Turn one public thing into a scannable QR page or QR code.'
@@ -187,7 +186,7 @@ export const goQrLanguage = {
         to: '/solutions/booking-link',
       },
     },
-  ] satisfies FireuxMetaSolution[],
+  ] as const,
   entities: [
     {
       id: 'GoQrRecord',
@@ -211,11 +210,11 @@ GoQrRecord
 `,
 }
 
-export const metaContent = defineFireuxMeta({
+export const metaContent = {
   app: {
     id: 'go-qr',
     name: 'Go QR',
     ecosystem: 'fireux',
   },
   ...goQrLanguage,
-})
+} as const

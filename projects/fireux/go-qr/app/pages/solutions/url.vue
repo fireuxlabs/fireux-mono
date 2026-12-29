@@ -1,6 +1,7 @@
+<!-- projects/fireux/go-qr/app/pages/solutions/url.vue -->
 <template>
   <GoQrSolutionPage :solution="solution">
-    <GoQrProviderTools tool="url" :payload="tool" />
+    <GoQrProviderToolsUrl :tool="tool" />
   </GoQrSolutionPage>
 </template>
 

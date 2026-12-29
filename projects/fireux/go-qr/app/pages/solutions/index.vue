@@ -1,35 +1,26 @@
+<!-- projects/fireux/go-qr/app/pages/solutions/index.vue -->
 <template>
   <UPage>
+    <UPageHeader title="QR solutions" description="Available on this device" />
     <UPageBody>
-      <FireLandingSolutions
-        variant="hub"
-        title="What do you need a QR code for?"
-        subtitle="Pick the thing people should open, save, join, or contact after they scan."
-      />
+      <UPageGrid>
+        <UPageCard title="URL" to="/solutions/url" description="Create a code for a public link." />
+        <UPageCard title="Text" to="/solutions/text" description="Encode a short message." />
+      </UPageGrid>
+      <h2>Other formats</h2>
+      <p>These formats are unavailable in this preview.</p>
+      <UPageGrid>
+        <UPageCard v-for="entry in otherFormats" :key="entry.slug" :icon="entry.icon"
+          :title="entry.title" :to="entry.cta.to" />
+      </UPageGrid>
     </UPageBody>
   </UPage>
 </template>
 
 <script setup lang="ts">
-definePageMeta({
-  layout: 'landing',
-  nav: {
-    key: 'solutions',
-    label: 'Solutions',
-    icon: 'i-lucide-lightbulb',
-    order: 28,
-    position: 'bottom',
-    desktop: true,
-    mobile: true,
-    menus: ['default', 'landing'],
-    visibility: {
-      appRoles: ['global', 'standalone'],
-    },
-  },
-})
+import { goQrLanguage } from '../../meta'
 
-useSeoMeta({
-  title: 'Solutions - Go QR',
-  description: 'Choose a Go QR primitive.',
-})
+definePageMeta({ layout: 'landing' })
+const otherFormats = goQrLanguage.solutions.filter(entry => entry.slug !== 'url')
+useSeoMeta({ title: 'QR solutions · Go QR' })
 </script>
