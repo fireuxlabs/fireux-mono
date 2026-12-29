@@ -1,6 +1,6 @@
+// projects/slap/swiss-alpine-guides/app/meta.ts
 import { homeSearch } from './content/tour-pages'
-import { defineFireuxMeta } from 'fireux-core/runtime/app/literature/define-meta'
-export const metaContent = defineFireuxMeta({
+export const metaContent = {
   app: {
     id: 'swiss-alpine-guides',
     name: 'Swiss Alpine Guides',
@@ -17,4 +17,4 @@ export const metaContent = defineFireuxMeta({
       'Contact Swiss Alpine Guides for dates and reservations.',
   },
   seo: homeSearch,
-})
+} as const

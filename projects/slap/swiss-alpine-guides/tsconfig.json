@@ -1,21 +1,9 @@
 {
-  "extends": "../../tsconfig.projects.json",
   "files": [],
-  "compilerOptions": {
-    "paths": {
-      "vite/client": ["../../../types/vite/client.d.ts"],
-      "#imports": ["./app/.nuxt/imports.d.ts"],
-      "#components": ["./app/.nuxt/components.d.ts"],
-      "#build/*": ["./app/.nuxt/*"],
-      "~/*": ["./app/*"],
-      "@/*": ["./app/*"]
-    }
-  },
-  "include": [
-    "app/.nuxt/nuxt.d.ts",
-    "app/**/*.vue",
-    "app/**/*.ts",
-    "nuxt.config.ts"
-  ],
-  "exclude": ["../../../types/nuxt-shims.d.ts", "node_modules", "**/dist/**"]
+  "references": [
+    { "path": "./.nuxt/tsconfig.app.json" },
+    { "path": "./.nuxt/tsconfig.server.json" },
+    { "path": "./.nuxt/tsconfig.shared.json" },
+    { "path": "./.nuxt/tsconfig.node.json" }
+  ]
 }

@@ -1,13 +1,14 @@
+<!-- projects/slap/swiss-alpine-guides/README.md -->
 # Swiss Alpine Guides
 
 Complete source-backed client-review website for the operator’s summer and winter
 activities, courses, rentals, gift vouchers, private groups and contact enquiries.
 The original mountain-ascent landing and traditional navigation remain.
 
-The App inherits Core and Nuxt UI through `fireux-slap/nuxt` and retains
-its historical Slap layer. Installation runs
-`nuxt prepare`. The historical shell and SEO imports still require alignment
-before a build or preview release. App content owns
+The App inherits Core and Nuxt UI through `fireux-slap/nuxt`. The operator
+page imports the shared Slap activity catalogue directly. Native Nuxt head
+management uses [App metadata](app/utils/site-seo.ts) for the noindex preview.
+Run `nuxt prepare` before checking the generated Nuxt projects. App content owns
 17 activity families and 44 non-heli programmes, plus five heli routes. Original
 activity photographs, English/German source links and conflicting published facts
 are recorded in `app/content/activities.json` and `docs/content-sources.md`.

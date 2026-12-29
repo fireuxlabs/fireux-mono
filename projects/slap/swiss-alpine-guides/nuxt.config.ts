@@ -4,8 +4,10 @@ import { activities } from './app/content/activities'
 import { informationPages } from './app/content/site-information'
 
 export default defineNuxtConfig({
-  extends: ['fireux-slap/nuxt', 'fireux-slap/layer'],
+  extends: ['fireux-slap/nuxt'],
   runtimeConfig: {
+    // This public preview has no Firebase binding or browser sign-in.
+    firebase: { projectId: '', databaseId: '', apiKey: '', authDomain: '' },
     public: { fireux: { appId: 'swiss-alpine-guides' } },
   },
   app: {
