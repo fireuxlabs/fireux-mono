@@ -1,3 +1,4 @@
+<!-- packages/ecosystem/fireux-slap/docs/ai/apps-that-slap-context.md -->
 # Apps That Slap context
 
 Updated: 2026-11-13
@@ -44,24 +45,19 @@ landing. Slap tenant Apps retain their own scene and motion choices.
 
 ## Runtime composition
 
-Slap Main App uses `defineFireuxEcosystem` from `fireux-ecosystem/config`.
-Yellow Velo uses `defineFireuxApp` from `fireux-app/config`. Both receive Core,
-Blogs, Products and AI through the App bundle and select Slap's conventional runtime
-layer. The named Slap package owns its binding and product runtime, not the
-shared Main App bundle. Verify both Apps when changing discovery because their
-App-owned pages and components differ.
+Slap Main App still uses the historical `fireux-ecosystem/config` builder.
+[Swiss Alpine Guides](../../../../../projects/slap/swiss-alpine-guides/README.md)
+and [Yellow Velo](../../../../../projects/slap/yellow-velo/nuxt.config.ts)
+inherit Core through `fireux-slap/nuxt`. Swiss Alpine Guides imports the
+operator catalogue directly and prepares enquiry drafts. Yellow Velo selects
+the native [Product layer](../../../../extensions/fireux-products/README.md)
+for its published store. Verify its approved server project, named database,
+App ID and native Product data before release. Historical journal routes
+and Stripe price records are outside this catalogue.
 
-Interlaken Bike Tours (`projects/slap/interlaken-bike-tours`) uses
-`defineFireuxApp` and selects its Slap and Business layers. The App bundle
-supplies Core, Blogs, Products and AI. Public cycling routes use Core's stock
-`default` layout, header, container and footer. Core retains shared account,
-management, initialization, SEO and PWA manifest responsibilities. The dedicated
-prototype Hosting site uses the App's Firebase SSR function. Landing/detail
-metadata consumes Core SEO helpers, with preview indexing policy configured
-explicitly. App identity, selected capabilities and the explicit preview indexing policy
-live in `nuxt.config.ts`. `app/content/seo.ts` supplies route titles and descriptions;
-Core retains canonical, robots, sitemap and social metadata transport. There is
-no runtime Ignition planning/assembly dependency.
+Interlaken Bike Tours uses the native Slap layer and also retains legacy
+Slap, Business and Booking dependencies. Verify the historical imports before
+treating its management routes as operational.
 Tour and destination content (`app/content/tours.ts` and `app/content/destinations.ts`) and external
 enquiry drafts remain App-owned. Interlaken Bike Tours consumes
 `fireux-bookings` through its App-owned Calendar and tour adapters. Shared booking

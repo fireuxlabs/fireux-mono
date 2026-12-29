@@ -1,18 +1,18 @@
-import { defineFireuxApp } from 'fireux-app/config'
+// projects/slap/yellow-velo/nuxt.config.ts
+import { metaContent } from './app/meta'
 
-export default defineFireuxApp({
-  ecosystem: 'slap',
-  extends: ['fireux-core', 'fireux-slap/layer'],
-  projectId: 'slap',
-  ecosystemId: 'slap',
-  id: 'yellow-velo',
-  context:
-    'Yellow Velo represents an independent bike shop in Interlaken. Its App brings together the shop’s identity, cycling-related content and product presentation.',
-  name: 'Yellow Velo',
-  shortName: 'Yellow Velo',
-  role: 'tenant',
-  seo: {
-    staticPaths: ['/products', '/blog'],
-    noindexPaths: ['/workspace', '/workspace/**', '/admin', '/admin/**'],
+export default defineNuxtConfig({
+  extends: ['fireux-slap/nuxt', 'fireux-products/layer'],
+  ui: { fonts: false },
+  app: {
+    head: {
+      title: metaContent.app.name,
+      link: [{ rel: 'icon', href: '/img/app/favicon.ico' }],
+    },
+  },
+  runtimeConfig: {
+    // No default connection. The server requires the approved deployment binding.
+    firebase: { projectId: '', databaseId: '', apiKey: '', authDomain: '' },
+    public: { fireux: { appId: metaContent.app.id, role: 'tenant' } },
   },
 })

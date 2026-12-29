@@ -1,12 +1,12 @@
+<!-- projects/slap/yellow-velo/app/error.vue -->
 <template>
-  <FireuxAppErrorPage :error="error" />
+  <UApp>
+    <UError :error="{ statusCode: error.statusCode, statusMessage: error.statusCode === 404 ? 'Page not found' : 'Page unavailable' }" />
+  </UApp>
 </template>
 
 <script setup lang="ts">
 import type { NuxtError } from 'nuxt/app'
-import FireuxAppErrorPage from 'fireux-core/runtime/app/components/ErrorPage'
 
-defineProps<{
-  error: NuxtError
-}>()
+defineProps<{ error: NuxtError }>()
 </script>

@@ -2,7 +2,10 @@
 # FireUX Products
 
 The native Product layer supplies a read-only public catalogue. Holzworm and Tenant
-extend `fireux-products/layer` alongside `fireux-fireux/nuxt`. Nitro discovers
+extend `fireux-products/layer` alongside `fireux-fireux/nuxt`.
+[Yellow Velo](../../../projects/slap/yellow-velo/nuxt.config.ts) selects the
+same Product layer with `fireux-slap/nuxt`. Its App owns the English shop,
+category filter and detail presentation. Nitro discovers
 `GET /api/product` and `GET /api/product/[id]`. Both use the
 configured App's Firebase target and return only published Products with its
 exact `source_app_id`. Each Product's ID comes from `products/{productId}`.

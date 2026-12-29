@@ -1,68 +1,46 @@
+<!-- projects/slap/yellow-velo/app/components/Landing/FeaturedProducts.vue -->
 <template>
   <UPageSection
     headline="Fresh in"
     title="Worth a closer look."
     :links="[{ label: 'Explore the shop', to: '/products' }]"
   >
-    <UPageGrid v-if="outcome === 'ready'">
+    <UPageGrid v-if="featured.length">
       <UPageCard
-        v-for="entry in featuredProducts"
-        :key="entry.product.id"
-        :to="`/products/${entry.product.slug}`"
-        :title="entry.product.name"
-        :description="primaryCategory(entry.product)"
+        v-for="product in featured"
+        :key="product.id"
+        :to="`/products/${encodeURIComponent(product.id)}`"
+        :title="product.name"
+        :description="product.category || 'Yellow Velo'"
       >
-        <template #leading>
-          <img
-            :src="entry.product.main_image"
-            :alt="entry.product.name"
-            class="product-image"
-          />
+        <template v-if="product.image_url" #leading>
+          <img :src="product.image_url" :alt="product.image_alt ?? product.name" class="product-image" />
         </template>
         <template #footer>
-          <span>{{ formatPrice(entry.defaultPrice) }}</span>
+          <UBadge v-if="product.kind === 'concept'" color="neutral" label="Concept" />
+          <span v-else>{{ formatPrice(product.price, product.currency, 'de-CH') ?? 'Ask in the shop' }}</span>
         </template>
       </UPageCard>
     </UPageGrid>
-    <FireState v-else :outcome="outcome" entity="published products" />
+    <UAlert v-else-if="error" title="The shop is temporarily unavailable." color="neutral">
+      <template #actions><UButton label="Try again" @click="refresh()" /></template>
+    </UAlert>
+    <UEmpty v-else-if="status === 'pending'" loading title="Loading the shop…" />
+    <UEmpty v-else title="No published products yet" />
   </UPageSection>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useProductCollection } from 'fireux-products/runtime/product/composables/useProductCollection'
-import type { Product } from 'fireux-products/runtime/product/models/product.model'
-import type { ProductPrice } from 'fireux-products/runtime/product/models/product-price.model'
+import { formatPrice } from 'fireux-core/format-price'
 
-const { productReads, outcome } = useProductCollection({ prices: true })
-const featuredProducts = computed(() => {
-  const bikes = productReads.value.filter(({ product }) =>
-    product.categories.includes('Bicycles')
-  )
-  const apparel = productReads.value.find(({ product }) =>
-    product.categories.includes('Apparel')
-  )
-  const selected = [...bikes.slice(0, 2), ...(apparel ? [apparel] : [])]
-  return (selected.length ? selected : productReads.value).slice(0, 3)
+const { data, error, status, refresh } = await useProduct().read()
+const featured = computed(() => {
+  const products = data.value ?? []
+  const bikes = products.filter(product => product.category === 'Bicycles').slice(0, 2)
+  const apparel = products.find(product => product.category === 'Apparel')
+  if (apparel) bikes.push(apparel)
+  return bikes.length ? bikes : products.slice(0, 3)
 })
-
-const primaryCategory = (product: Product) =>
-  product.categories[0] || 'Yellow Velo'
-
-const formatPrice = (price: ProductPrice | null) => {
-  if (
-    !price ||
-    !Number.isFinite(price.unit_amount) ||
-    !/^[a-z]{3}$/i.test(price.currency)
-  )
-    return 'Ask in the shop'
-  const amount = price.unit_amount
-  return new Intl.NumberFormat('de-CH', {
-    style: 'currency',
-    currency: String(price?.currency || 'CHF').toUpperCase(),
-    maximumFractionDigits: amount % 100 === 0 ? 0 : 2,
-  }).format(amount / 100)
-}
 </script>
 
 <style scoped>

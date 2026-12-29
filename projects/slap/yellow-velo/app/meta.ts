@@ -1,6 +1,5 @@
-import { defineFireuxMeta } from 'fireux-core/runtime/app/literature/define-meta'
-
-export const metaContent = defineFireuxMeta({
+// projects/slap/yellow-velo/app/meta.ts
+export const metaContent = {
   app: {
     id: 'yellow-velo',
     name: 'Yellow Velo',
@@ -21,4 +20,4 @@ export const metaContent = defineFireuxMeta({
     description:
       'Yellow Velo sells modern bicycles, cycling accessories, and merchandise for everyday riders.',
   },
-})
+} as const

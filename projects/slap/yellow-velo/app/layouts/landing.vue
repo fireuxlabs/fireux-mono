@@ -1,3 +1,4 @@
+<!-- projects/slap/yellow-velo/app/layouts/landing.vue -->
 <template>
   <div class="yv-site">
     <header class="yv-header">
@@ -10,7 +11,6 @@
         <NuxtLink to="/products?category=Bicycles">Bicycles</NuxtLink>
         <NuxtLink to="/products?category=Apparel">Apparel</NuxtLink>
         <NuxtLink to="/#tours">Tours</NuxtLink>
-        <NuxtLink to="/blog">Journal</NuxtLink>
       </nav>
 
       <a
@@ -41,7 +41,6 @@
           <span>Explore</span>
           <NuxtLink to="/products">The shop</NuxtLink>
           <NuxtLink to="/#tours">Tours</NuxtLink>
-          <NuxtLink to="/blog">The journal</NuxtLink>
           <a
             href="https://www.instagram.com/yellow.velo.interlaken/"
             target="_blank"

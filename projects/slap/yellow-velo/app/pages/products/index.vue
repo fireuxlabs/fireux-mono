@@ -1,3 +1,4 @@
+<!-- projects/slap/yellow-velo/app/pages/products/index.vue -->
 <template>
   <div class="yv-shop">
     <section class="yv-shop-hero">
@@ -14,7 +15,7 @@
         <dl class="yv-shop-hero__stats">
           <div>
             <dt>In the catalogue</dt>
-            <dd>{{ outcome === 'ready' ? productReads.length : '—' }}</dd>
+            <dd>{{ outcome === 'ready' ? products.length : '—' }}</dd>
           </div>
           <div>
             <dt>Bicycles</dt>
@@ -46,7 +47,7 @@
             :color="activeCategory === category.value ? 'neutral' : 'primary'"
             :variant="activeCategory === category.value ? 'solid' : 'outline'"
             size="lg"
-            @click="activeCategory = category.value"
+            @click="selectCategory(category.value)"
           >
             {{ category.label }}
             <span>{{ outcome === 'ready' ? category.count : '—' }}</span>
@@ -91,9 +92,7 @@
         aria-live="assertive"
       >
         <template #actions>
-          <FireCopyError
-            message="The shop could not be loaded&#10;Please try again in a moment."
-          />
+          <UButton label="Try again" @click="refresh()" />
         </template>
       </UAlert>
 
@@ -103,24 +102,26 @@
         aria-label="Yellow Velo products"
       >
         <NuxtLink
-          v-for="entry in filteredProducts"
-          :key="entry.product.id"
-          :to="`/products/${entry.product.slug}`"
+          v-for="product in filteredProducts"
+          :key="product.id"
+          :to="`/products/${encodeURIComponent(product.id)}`"
           class="yv-product-card"
         >
           <div class="yv-product-card__media">
             <img
-              :src="entry.product.main_image"
-              :alt="entry.product.name"
+              v-if="product.image_url"
+              :src="product.image_url"
+              :alt="product.image_alt ?? product.name"
               loading="lazy"
             />
-            <span>{{ primaryCategory(entry.product) }}</span>
+            <span>{{ product.category || 'Shop' }}</span>
           </div>
           <div class="yv-product-card__body">
-            <h3>{{ entry.product.name }}</h3>
-            <p>{{ productSummary(entry.product) }}</p>
+            <h3>{{ product.name }}</h3>
+            <p>{{ productSummary(product.description) }}</p>
             <div>
-              <strong>{{ formatPrice(entry.defaultPrice) }}</strong>
+              <UBadge v-if="product.kind === 'concept'" color="neutral" label="Concept" />
+              <strong v-else>{{ formatPrice(product.price, product.currency, 'de-CH') ?? 'Ask in the shop' }}</strong>
               <span>View item <UIcon name="i-lucide-arrow-up-right" /></span>
             </div>
           </div>
@@ -147,26 +148,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { useProductCollection } from 'fireux-products/runtime/product/composables/useProductCollection'
-import type { Product } from 'fireux-products/runtime/product/models/product.model'
-import type { ProductPrice } from 'fireux-products/runtime/product/models/product-price.model'
+import { formatPrice } from 'fireux-core/format-price'
 
-definePageMeta({
-  layout: 'landing',
-  colorMode: 'light',
-  title: 'Shop',
-  description: 'Shop Yellow Velo bicycles, parts, apparel, and ride goods.',
-  nav: {
-    key: 'products',
-    label: 'Shop',
-    icon: 'i-lucide-shopping-bag',
-    order: 20,
-    desktop: true,
-    mobile: true,
-    menus: ['default', 'landing'],
-  },
-})
+definePageMeta({ layout: 'landing', colorMode: 'light' })
 
 useSeoMeta({
   title: 'Shop - Yellow Velo',
@@ -174,21 +158,17 @@ useSeoMeta({
     'Shop Yellow Velo bicycles, tyres, components, apparel, bags, tools, frames, forks, and accessories.',
 })
 
-const fetched = useProductCollection({ prices: true })
-const { productReads, outcome } = fetched
-const pending = computed(() => fetched.pending.value)
-const error = computed(() => fetched.error.value)
+const { data, status, error, refresh } = await useProduct().read()
+const products = computed(() => data.value ?? [])
+const pending = computed(() => status.value === 'pending')
+const outcome = computed(() => {
+  if (error.value) return 'error'
+  if (pending.value) return 'loading'
+  return products.value.length ? 'ready' : 'empty'
+})
 const search = ref('')
 const route = useRoute()
-const requestedCategory = String(route.query.category || '')
-const activeCategory = ref(
-  ['Bicycles', 'Apparel', 'Components', 'Tyres', 'Accessories'].includes(
-    requestedCategory
-  )
-    ? requestedCategory
-    : 'all'
-)
-
+const router = useRouter()
 const categoryDefinitions = [
   { label: 'Everything', value: 'all' },
   { label: 'Bicycles', value: 'Bicycles' },
@@ -198,95 +178,47 @@ const categoryDefinitions = [
   { label: 'Accessories', value: 'Accessories' },
 ] as const
 
-const productCategories = (product: Product) => {
-  return product.categories
+const activeCategory = computed(() => categoryDefinitions.find(item => item.value === route.query.category)?.value ?? 'all')
+
+function selectCategory(category: string) {
+  return router.replace({ query: { ...route.query, category: category === 'all' ? undefined : category } })
 }
 
-const categories = computed(() =>
-  categoryDefinitions.map((category) => ({
-    ...category,
-    count:
-      category.value === 'all'
-        ? productReads.value.length
-        : productReads.value.filter(({ product }) =>
-            productCategories(product).includes(category.value)
-          ).length,
-  }))
-)
-
-const bicycleCount = computed(
-  () =>
-    productReads.value.filter(({ product }) =>
-      productCategories(product).includes('Bicycles')
-    ).length
-)
-
-const activeCategoryLabel = computed(
-  () =>
-    categories.value.find((category) => category.value === activeCategory.value)
-      ?.label ?? 'Everything'
-)
-
+const categories = computed(() => categoryDefinitions.map(category => ({
+  ...category,
+  count: category.value === 'all' ? products.value.length : products.value.filter(product => product.category === category.value).length,
+})))
+const bicycleCount = computed(() => products.value.filter(product => product.category === 'Bicycles').length)
+const activeCategoryLabel = computed(() => categories.value.find(item => item.value === activeCategory.value)?.label ?? 'Everything')
 const filteredProducts = computed(() => {
   const query = search.value.trim().toLowerCase()
-  return productReads.value.filter((entry) => {
-    const product = entry.product
-    const categories = productCategories(product)
-    const matchesCategory =
-      activeCategory.value === 'all' ||
-      categories.includes(activeCategory.value)
-    if (!matchesCategory) return false
-    if (!query) return true
-    return [
-      product.name,
-      product.description,
-      ...(categories || []),
-      ...product.brands,
-    ]
-      .join(' ')
-      .toLowerCase()
-      .includes(query)
-  })
+  return products.value.filter(product =>
+    (activeCategory.value === 'all' || product.category === activeCategory.value) &&
+    [product.name, product.description, product.category].join(' ').toLowerCase().includes(query)
+  )
 })
 
-const primaryCategory = (product: Product) => {
-  const categories = productCategories(product)
-  return (
-    categories.find((category) =>
-      ['Bicycles', 'Apparel', 'Components', 'Tyres', 'Accessories'].includes(
-        category
-      )
-    ) ||
-    categories[0] ||
-    'Shop'
-  )
-}
-
-const productSummary = (product: Product) => {
-  const summary = String(product.description || '')
-    .replace(/\s+/g, ' ')
-    .trim()
+function productSummary(description = '') {
+  const summary = description.replace(/\s+/g, ' ').trim()
   return summary.length > 116 ? `${summary.slice(0, 113).trimEnd()}…` : summary
-}
-
-const formatPrice = (price: ProductPrice | null) => {
-  if (
-    !price ||
-    !Number.isFinite(price.unit_amount) ||
-    !/^[a-z]{3}$/i.test(price.currency)
-  )
-    return 'Ask in the shop'
-  const amount = price.unit_amount
-  const currency = String(price?.currency || 'CHF').toUpperCase()
-  return new Intl.NumberFormat('de-CH', {
-    style: 'currency',
-    currency,
-    maximumFractionDigits: amount % 100 === 0 ? 0 : 2,
-  }).format(amount / 100)
 }
 </script>
 
 <style scoped>
+@font-face {
+  font-family: Montserrat;
+  src: url('/fonts/montserrat/montserrat-800.ttf') format('truetype');
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Montserrat;
+  src: url('/fonts/montserrat/montserrat-900.ttf') format('truetype');
+  font-weight: 900;
+  font-display: swap;
+}
+
 .yv-shop {
   min-height: 100svh;
   background: #f4f1e8;
