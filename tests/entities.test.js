@@ -116,7 +116,7 @@ test('Local Entity CRUD', { timeout: 60000 }, async t => {
       const input = { name: 'One', description: 'Example' }
       if (type === 'product') input.kind = 'product'
       if (type === 'item') input.category = 'food'
-      const changes = type === 'menu' ? { action: 'edit', name: 'Updated' } : { name: 'Updated' }
+      const changes = { name: 'Updated' }
       const denied = await handle({
         path: base, method: 'POST', context: { config },
         headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: JSON.stringify(input),
@@ -147,6 +147,13 @@ test('Local Entity CRUD', { timeout: 60000 }, async t => {
       for (const doc of [first, second]) {
         assert.equal((await api('/' + doc.id, 'GET', 200)).name, doc.name)
         assert.equal((await stored(doc.id)).get('name'), doc.name)
+      }
+      if (type === 'menu') {
+        const before = await stored(first.id)
+        for (const command of [{ action: 'edit', name: 'Hidden' }, { action: 'publish' }, { published: true }, { items: [] }]) {
+          await api('/' + first.id, 'PATCH', 400, command)
+        }
+        assert.ok((await stored(first.id)).updateTime.isEqual(before.updateTime))
       }
       const saved = await api('/' + first.id, 'PATCH', 200, changes)
       assert.equal(saved.id, first.id)

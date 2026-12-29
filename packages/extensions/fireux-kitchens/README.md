@@ -41,6 +41,9 @@ A new Kitchen starts with no Menus.
 Each request creates a separate, empty, unpublished Linen Menu with a generated ID.
 A name is required. Kitchen creation and imports never add default Menus.
 
+The following import flow is parked. It has no registered import endpoint
+or operation on the base Menu composable.
+
 [Upload existing Menu](entities/Menu/components/Import.vue) reads PDFs and
 images in the browser with PDF.js and local English OCR. Operators can add
 files across selections and remove individual photos before import. The
@@ -152,11 +155,10 @@ submitted fields and preserve stored data outside the catalogue contract.
 Item creation writes only to the Kitchen catalogue, including from Menu Detail.
 Menu owns assignment of an existing Item. The combined create-and-assign
 workflow is deferred to Level 3.
-[Menu Detail](entities/Menu/components/Detail.vue)
-edits sections and embedded MenuItems. Covers, previews and guest pages resolve
-one [Menu appearance](entities/Menu/shared/theme.ts) independently of Kitchen.
-The authorised Menu update transaction validates appearance choices and
-edits Menu names.
+Menu updates accept name and description only. The existing
+[Menu Detail](entities/Menu/components/Detail.vue) and
+[creation form](entities/Menu/components/Create.vue) still expect command
+handling, import and busy state. Their specialist controls remain deferred.
 See [publication](../../../docs/concepts/family-menu.md#publication-and-customer-access).
 
 ## Kitchen shift records

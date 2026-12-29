@@ -58,7 +58,7 @@ do not determine [Workspace access](workspace.md#context-and-capabilities).
 | App | Core admission using the configured App ID and Ecosystem scope |
 | Auth, AppUser | Core exposes Firebase identity and owns App-scoped membership |
 | Item | Kitchen-scoped catalogue Entity with reusable identity, classification and availability |
-| Menu | Kitchen-scoped Entity, with its own acquisition, commands, and publication |
+| Menu | Kitchen-scoped Entity with name and description edits. Publication belongs to a separate capability |
 | Place, Business | Independent venue/location and organization Entities |
 | Supplier | Workspace Entity for supplier operations |
 | MarketplaceStore | Commerce Entity that owns its offers and operational records |
@@ -76,8 +76,9 @@ Under `entities/<Entity>/`, keep one model in `shared/`, the principal
 `composables/useX.ts` and `server/create.ts`, `read.ts`, `update.ts` and
 `delete.ts`. Place native [Nitro routes](fireux.md#nitro-routes) under the
 layer’s `server/api/`. Preserve parent IDs for scoped Entities.
-Use one principal composable with the full CRUD vocabulary. Document any
-exception against the Entity’s authority or lifecycle.
+The principal composable exposes exactly `create`, `read`, `update` and
+`delete`. Keep interaction state and specialist commands with their owning
+capability, outside the composable and the CRUD routes.
 
 | Operation | Route file | Result |
 | --- | --- | --- |

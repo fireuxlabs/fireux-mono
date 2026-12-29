@@ -9,6 +9,6 @@ export default defineEventHandler(async (event) => {
   const input = await readBody(event)
   return scope.reference.firestore.runTransaction(async transaction => {
     await scope.check(transaction)
-    return updateMenu(scope.reference, transaction, id, input, scope.signInProvider)
+    return updateMenu(scope.reference, transaction, id, input)
   })
 })

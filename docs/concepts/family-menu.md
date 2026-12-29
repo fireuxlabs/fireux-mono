@@ -59,7 +59,7 @@ show Unassigned without a heading and exclude internal IDs from customer rows.
 The Kitchen's `menus` subcollection determines which Menus exist.
 [Create a Menu](../../packages/extensions/fireux-kitchens/entities/Menu/server/create.ts)
 with a name and optional description. Names may repeat. Blank Menus start empty.
-An [import](../../packages/extensions/fireux-kitchens/entities/Menu/server/import.ts)
+The deferred [import](../../packages/extensions/fireux-kitchens/entities/Menu/server/import.ts)
 combines the selected pages into one Menu. Both start unpublished.
 Import leaves all other Menus untouched.
 Item creation saves only the catalogue Item. Menu owns assignment of an
@@ -76,11 +76,11 @@ precondition. Hosted cutover requires separate approval.
 The [server readers](../../packages/extensions/fireux-kitchens/entities/Menu/server/read.ts)
 project `MenuCard` summaries and validate the selected Menu. Studio and Workspace
 share one [editor](runtime-filesystem.md#reference-capability) for authorised operators.
-The [Menu commands](../../packages/extensions/fireux-kitchens/entities/Menu/shared/menu.command.ts)
-cover edits, publication, sections and MenuItems. The
-[update operation](../../packages/extensions/fireux-kitchens/entities/Menu/server/update.ts)
-checks Kitchen authority in its transaction and resolves added Items from
-that Kitchen. Existing stored metadata is preserved. The same transaction boundary covers publication.
+The [base update](../../packages/extensions/fireux-kitchens/entities/Menu/server/update.ts)
+accepts name and description. The handler rechecks Kitchen access inside the
+write transaction. Appearance, publication, sections and MenuItems are
+[separate commands](../../packages/extensions/fireux-kitchens/entities/Menu/shared/menu.command.ts)
+and remain outside this endpoint.
 
 The [Menu reader](../../packages/extensions/fireux-kitchens/entities/Menu/server/read.ts)
 derives Item Detail's **Appears on** list from the acquired Item and one
