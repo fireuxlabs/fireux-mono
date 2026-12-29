@@ -1,3 +1,4 @@
+<!-- projects/werkbox/werkbox-app/app/pages/pricing/[tier].vue -->
 <template>
   <AppPricingTier
     :app-name="appName"
@@ -7,6 +8,8 @@
   />
 </template>
 <script setup lang="ts">
+import AppPricingTier from 'fireux-app/runtime/app/components/Pricing/Tier.vue'
+
 const { appName, contactEmail, tiers } = useWerkboxPricing()
 const route = useRoute<'pricing-tier'>()
 const tierId = computed(() => String(route.params.tier || ''))

@@ -3,6 +3,8 @@
 
 # Werkbox ecosystem
 
+[Werkbox](../../../projects/werkbox/werkbox-app/nuxt.config.ts) extends the native layer for its landing page, Cleaning category and plan enquiries. Job listings and hiring are not enabled.
+
 [Richies](../../../projects/werkbox/richies-reinigung/nuxt.config.ts) extends
 [the native layer](nuxt.config.ts) for a public contact page. It inherits the
 existing private Cleanbox binding without browser sign-in or Job operations.

@@ -1,11 +1,19 @@
+<!-- projects/bringli/bringli-app/app/pages/about.vue -->
 <template>
-  <div>
-    <LandingIndex />
-  </div>
+  <UPage>
+    <UPageHeader :title="appMeta.seoAbout.title" :description="appMeta.seoAbout.description" />
+    <UPageBody>
+      <UPageGrid>
+        <UPageCard v-for="operation in supplierCapabilities" :key="operation.id"
+          :title="operation.title" :description="operation.description" :icon="operation.icon" />
+      </UPageGrid>
+      <div><UButton to="/learn-more">Read the guide</UButton></div>
+    </UPageBody>
+  </UPage>
 </template>
 
 <script setup lang="ts">
-import LandingIndex from '../components/Landing/Index.vue'
+import { supplierCapabilities } from 'fireux-suppliers/entities/Supplier/shared/capabilities'
 import { appMeta } from '../meta'
 
 definePageMeta({
@@ -23,7 +31,7 @@ definePageMeta({
 })
 
 useSeoMeta({
-  title: appMeta.seoHome.title,
-  description: appMeta.seoHome.description,
+  title: appMeta.seoAbout.title,
+  description: appMeta.seoAbout.description,
 })
 </script>

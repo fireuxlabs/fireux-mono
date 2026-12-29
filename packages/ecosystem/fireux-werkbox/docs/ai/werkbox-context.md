@@ -50,43 +50,26 @@ remembered implementations are not authority.
   binding, configuration, and genuine cross-app ecosystem behavior.
 - `projects/werkbox/*` owns app-specific composition, branding, content,
   routes, hosting configuration, and tenant presentation.
-- Both Werkbox Apps declare native Nuxt layers in their App configuration.
-  The ecosystem layer extends Core; each App declares only its enabled domain
-  layers. Modules retain domain options and route filtering. The global App
-  includes Job, Place, and Company layers; the tenant does not.
-  Core's native runtime assertion checks public resolved-layer membership and
-  rejects missing config-time declarations. Verify generated discovery and Jobs capability filtering independently.
-- The main Werkbox App follows the shared Main App product-landing spine while
-  retaining its own truthful content and photography. Start at
-  `projects/werkbox/werkbox-app/app/components/Landing`, and verify the
-  composition against Core landing components and the nearest Main App sibling;
-  visually check the affected routes. The product-landing guard is removed.
-  Do not restore a project-local landing framework or move Werkbox artwork
-  into Core.
-- Werkbox hero photography consumes Core `FireLandingProductHeroImage`; Werkbox
-  owns its reviewed asset, alternative text, and focal position but does not
-  duplicate the shared sharp image frame.
-- Werkbox follows the shared ecosystem pricing literature: Free is a functional
-  Work Workspace, Pro is CHF 20/month self-managed, Managed is CHF 50/month with
-  bounded FireUX assistance, and Your App is CHF 600 setup followed by Pro or
-  Managed. Werkbox owns work-specific capabilities and limits; Core owns the
-  common commercial meanings and amounts.
+- Both Apps extend `fireux-werkbox/nuxt`. The native layer supplies Core and
+  the private Cleanbox binding. Neither App enables sign-in, Jobs, Company
+  or Place operations. Keep the Jobs review notice in
+  `packages/extensions/fireux-jobs/src/runtime/content/swiss-legal-review.ts`
+  and complete the review before enabling placements.
+- The main App owns the photography, Cleaning guide and descriptive cards in
+  `projects/werkbox/werkbox-app/app/components/Landing`. The shared
+  `fireux-app` pricing components present plans and contact links. Verify
+  the native routes and links separately from future hiring operations.
 - Reusable work concepts remain in their owning extension packages. Job and
   category identifiers must stay product-neutral so a category can move to a
   different product without rewriting its underlying records.
 - Cleaning is represented by a neutral category identifier such as
   `cleaning`; do not encode `cleanbox` or `werkbox` into reusable Job/category
   identity.
-- The main Werkbox App enables the shared Job package's explicit all-category
-  scope. Cleaning remains a first-class landing category, not the boundary of
-  the Werkbox Job catalogue or a wildcard stored as Job identity.
-- Werkbox and Misebox use the same Agent-owned Job root, canonical Company and
-  Place references, trusted authoring boundary, exact validation, and bounded
-  public projection. Category and presentation copy are the only accepted App
-  deltas; Werkbox has no separate Place-mode Job model.
+- The Cleaning landing page carries no Job query or application action.
+  Keep hiring and application access in the owning domain if activated.
 - Hospitality-specific composition remains under Misebox. Do not make Werkbox
   an umbrella for Kitchen/Menu behavior or move those authorities here.
-- Werkbox Workspace surfaces consume the shared Workspace–Entity family proved
+- Future Werkbox Workspace surfaces should consume the shared Workspace–Entity family proved
   by the Project and Kitchen siblings. Work-domain packages retain their Entity
   data and actions; Werkbox Apps compose them and must not introduce a parallel
   Workspace selection, Team, landing, or Test system.

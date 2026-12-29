@@ -1,5 +1,4 @@
-import type { FireuxMetaLegalNotice } from 'fireux-core/runtime/app/literature/types'
-
+// packages/extensions/fireux-jobs/src/runtime/content/swiss-legal-review.ts
 /** App-selected Swiss Jobs review notice for the shared Core Legal page. */
 export const swissJobsLegalReview = {
   id: 'swiss-jobs-legal-review',
@@ -29,4 +28,4 @@ export const swissJobsLegalReview = {
       to: 'https://developers.google.com/search/docs/appearance/structured-data/job-posting',
     },
   ],
-} satisfies FireuxMetaLegalNotice
+} as const

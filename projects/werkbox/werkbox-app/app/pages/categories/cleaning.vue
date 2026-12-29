@@ -1,10 +1,11 @@
+<!-- projects/werkbox/werkbox-app/app/pages/categories/cleaning.vue -->
 <!-- Concurrent edit — 2026-07-21 12:17 CEST — Cleanbox-to-Werkbox app migration: add cleaning as a neutral Werkbox category. -->
 <template>
   <UPage>
     <UButton to="/" variant="link"> Werkbox </UButton>
     <UPageHeader
       title="Cleaning"
-      description="Find cleaning work, skilled professionals, and service organisations in one practical-work network."
+      description="What to check when comparing cleaning roles."
       headline="Practical work · Cleaning"
     />
     <UPageBody>
@@ -20,44 +21,11 @@
       <section class="pagebody">
         <h2 class="fx-type-section-title">Keep places ready for people</h2>
         <p class="fx-type-body">
-          Browse current opportunities, discover cleaning organisations, or
-          publish a Professional profile you can reuse when you apply. Employers
-          manage roles and applications directly through Werkbox.
+          Before applying, check the named employer, workplace, shift times and
+          duties. Employers manage the application and employment relationship directly.
         </p>
       </section>
-
-      <UPageGrid>
-        <UPageCard
-          title="Cleaning jobs"
-          description="Find open roles across professional cleaning work."
-          icon="i-lucide-briefcase-business"
-          to="/jobs"
-          variant="subtle"
-        />
-        <UPageCard
-          title="Service organisations"
-          description="Discover organisations hiring and delivering services."
-          icon="i-lucide-building-2"
-          to="/agents"
-          variant="subtle"
-        />
-        <UPageCard
-          title="Professionals"
-          description="Find people who publish practical-work experience."
-          icon="i-lucide-users"
-          to="/get-started"
-          variant="subtle"
-        />
-      </UPageGrid>
-
-      <div class="fx-card__actions">
-        <UButton to="/jobs" icon="i-lucide-briefcase-business">
-          Browse jobs
-        </UButton>
-        <UButton to="/agents" color="neutral" variant="soft">
-          Browse organisations
-        </UButton>
-      </div>
+      <UPageCard title="Hiring a team?" description="Compare Werkbox plans for employers." to="/pricing" />
     </UPageBody>
   </UPage>
 </template>

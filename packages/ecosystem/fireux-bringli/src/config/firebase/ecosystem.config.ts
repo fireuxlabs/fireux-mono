@@ -1,8 +1,8 @@
-import type { FireuxEcosystemConfig } from 'fireux-core/types/ecosystem'
-
+// packages/ecosystem/fireux-bringli/src/config/firebase/ecosystem.config.ts
 export const ecosystemConfig = {
   id: 'fireux-bringli',
   name: 'bringli',
+  ecosystemId: 'bringli',
   description: 'FireUX Bringli - Local producer delivery marketplace ecosystem',
   firebase: {
     apiKey: 'AIzaSyCiSkdVYeyM3vb5hbXPSaGWaHSI3FXngIc',
@@ -15,4 +15,4 @@ export const ecosystemConfig = {
   ssr: {
     region: 'europe-west1',
   },
-} as const satisfies FireuxEcosystemConfig
+} as const

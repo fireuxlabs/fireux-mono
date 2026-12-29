@@ -5,6 +5,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./nuxt": "./nuxt.config.ts",
     ".": "./src/module.ts",
     "./config/*": "./src/config/*",
     "./runtime/*.vue": "./src/runtime/*.vue",

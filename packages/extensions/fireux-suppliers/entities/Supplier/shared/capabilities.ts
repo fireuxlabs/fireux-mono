@@ -1,7 +1,5 @@
+// packages/extensions/fireux-suppliers/entities/Supplier/shared/capabilities.ts
 // Selected-Supplier capability catalogue; executable tools remain separately owned.
-import type { FireuxMetaOperation } from 'fireux-core/runtime/app/literature/types'
-import type { WorkspaceCapabilityFamilies } from 'fireux-core/runtime/app/literature/capability-families'
-
 const supplierWorkspace = {
   id: 'supplier',
   name: 'Supplier workspace',
@@ -27,13 +25,17 @@ const supplierCapabilityFamilies = {
     tools: ['record'],
     scopes: ['local'],
   },
-} as const satisfies Record<string, WorkspaceCapabilityFamilies>
+} as const
 
 const defineSupplierCapability = <
-  const T extends Omit<
-    FireuxMetaOperation,
-    'workspace' | 'capabilityFamilies'
-  > & { slug: keyof typeof supplierCapabilityFamilies },
+  const T extends {
+    id: string
+    slug: keyof typeof supplierCapabilityFamilies
+    title: string
+    description: string
+    icon: string
+    to: string
+  },
 >(
   operation: T
 ) => ({
@@ -67,4 +69,4 @@ export const supplierCapabilities = [
     to: '/workspace/supplier/items',
     icon: 'i-lucide-package-open',
   }),
-] satisfies FireuxMetaOperation[]
+]

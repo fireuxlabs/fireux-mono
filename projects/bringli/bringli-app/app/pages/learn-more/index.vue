@@ -1,3 +1,4 @@
+<!-- projects/bringli/bringli-app/app/pages/learn-more/index.vue -->
 <template>
   <div class="fx-page-stack fx-page-stack--compact">
     <section>

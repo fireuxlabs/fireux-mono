@@ -1,6 +1,6 @@
+// projects/bringli/bringli-app/app/meta.ts
 // Concurrent edit — 2026-07-20 17:03 CEST — Demo Data Spine pass: remove stale entity samples from product metadata.
 // Concurrent edit — 2026-07-21 13:08 CEST — Operations catalogue: compose Bringli Supplier operations.
-import { defineFireuxMeta } from 'fireux-core/runtime/app/literature/define-meta'
 import { supplierCapabilities } from 'fireux-suppliers/entities/Supplier/shared/capabilities'
 import { sourceMeta } from './content/meta/source'
 
@@ -58,7 +58,7 @@ const workspaceRoutes = appMeta.routes
   .filter((route) => route.kind === 'workspace')
   .map((route) => route.path)
 
-export const metaContent = defineFireuxMeta({
+export const metaContent = {
   app: {
     id: 'bringli',
     name: appMeta.name,
@@ -167,4 +167,4 @@ export const metaContent = defineFireuxMeta({
     public: publicRoutes,
     workspace: workspaceRoutes,
   },
-})
+} as const

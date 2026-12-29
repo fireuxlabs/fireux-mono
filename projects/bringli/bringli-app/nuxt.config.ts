@@ -1,27 +1,18 @@
 // projects/bringli/bringli-app/nuxt.config.ts
-import { defineFireuxEcosystem } from 'fireux-ecosystem/config'
-
-export default defineFireuxEcosystem({
-  ecosystem: 'bringli',
-  projectId: 'bringli',
-  ecosystemId: 'bringli',
-  id: 'bringli-app',
-  context:
-    'Bringli provides a Supplier Workspace for managing supplier information, catalogue records and business associations. Public business identity comes from the linked Business and Place.',
-  name: 'Bringli',
-  shortName: 'Bringli',
-  role: 'global',
-  homePath: '/home',
-  seo: { staticPaths: ['/home'], noindexPaths: ['/'] },
-  extends: [
-    'fireux-core',
-    'fireux-bringli/supplier-layer',
-    'fireux-places/layer',
-    'fireux-businesses/layer',
-  ],
-  subscriptionCapacity: {
-    supplier: { free: 1, pro: 1, business: null },
+export default defineNuxtConfig({
+  extends: ['fireux-bringli/nuxt'],
+  ui: { fonts: false },
+  app: {
+    head: {
+      title: 'Bringli',
+      link: [{ rel: 'icon', href: '/img/app/favicon.ico' }],
+      meta: [{ name: 'robots', content: 'noindex' }],
+    },
   },
-  domains: ['suppliers'],
-  modules: ['fireux-places', 'fireux-businesses'],
+  runtimeConfig: {
+    firebase: { projectId: '', databaseId: '', apiKey: '', authDomain: '' },
+    public: {
+      fireux: { appId: 'bringli-app', appName: 'Bringli', role: 'global', siteUrl: '' },
+    },
+  },
 })

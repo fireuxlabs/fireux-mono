@@ -1,9 +1,9 @@
+// projects/werkbox/werkbox-app/app/meta.ts
 // Concurrent edit — 2026-07-21 12:23 CEST — Cleanbox-to-Werkbox app migration: define truthful Werkbox identity and route metadata.
 // Concurrent edit — 2026-07-21 13:08 CEST — Operations catalogue: declare the current empty workspace-operation set.
-import { defineFireuxMeta } from 'fireux-core/runtime/app/literature/define-meta'
 import { swissJobsLegalReview } from 'fireux-jobs/runtime/content/swiss-legal-review'
 
-export const metaContent = defineFireuxMeta({
+export const metaContent = {
   app: {
     id: 'cleanbox-app',
     name: 'Werkbox',
@@ -35,8 +35,8 @@ export const metaContent = defineFireuxMeta({
   },
   cta: {
     primary: {
-      label: 'Browse jobs',
-      to: '/jobs',
+      label: 'View plans',
+      to: '/pricing',
     },
     secondary: {
       label: 'Explore cleaning',
@@ -46,7 +46,7 @@ export const metaContent = defineFireuxMeta({
   legal: { notices: [swissJobsLegalReview] },
   operations: [],
   routes: {
-    public: ['/', '/categories/cleaning', '/jobs', '/agents', '/professionals'],
+    public: ['/', '/categories/cleaning', '/pricing'],
     workspace: [],
   },
-})
+} as const

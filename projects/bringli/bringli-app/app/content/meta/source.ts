@@ -1,3 +1,4 @@
+// projects/bringli/bringli-app/app/content/meta/source.ts
 export const sourceMeta = {
   name: 'Bringli',
   landing: {
@@ -208,12 +209,12 @@ User
       description:
         'Bringli helps you run producer onboarding, supplier readiness, and delivery execution in one flow before expanding into broader marketplace operations.',
       primaryAction: {
-        label: 'Open suppliers',
-        to: '/suppliers',
+        label: 'Supplier guide',
+        to: '/learn-more',
       },
       secondaryAction: {
-        label: 'Review rollout',
-        to: '/get-started',
+        label: 'Compare plans',
+        to: '/pricing',
       },
     },
     snapshotTitle: 'Rollout snapshot',
