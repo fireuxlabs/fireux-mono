@@ -1,24 +1,24 @@
+<!-- projects/fireux/find-my-seo-app/app/pages/get-started.vue -->
 <template>
   <UPage>
-    <UButton to="/" variant="link"> Find My SEO </UButton>
     <UPageHeader
-      title="Get Started"
-      description="Create or browse SEO professional profiles."
+      title="How to compare SEO specialists"
+      description="Give each candidate the same brief and ask for an example from a similar business."
     />
     <UPageBody>
-      <section class="pagebody">
-        <ol class="fx-list-stack">
-          <li>Browse public SEO professional profiles.</li>
-          <li>Compare services, sectors, and proof.</li>
-          <li>Create a provider profile when you are ready to be listed.</li>
-        </ol>
-      </section>
-
-      <div class="fx-card__actions">
-        <UButton to="/get-started" icon="i-lucide-search" size="lg">
-          Browse professionals
-        </UButton>
-      </div>
+      <UPageCard
+        title="Define the outcome"
+        description="Choose one priority, such as sales from product searches or qualified software trials. Record the starting point and the time available."
+      />
+      <UPageCard
+        title="Check their experience"
+        description="Ask which pages they changed, what they measured and how they separated their work from seasonal demand."
+      />
+      <UPageCard
+        title="Agree on the work"
+        description="Compare the proposed deliverables, who will implement them and when you will review the results."
+      />
+      <p>Provider listings and profile registration are unavailable in this preview.</p>
     </UPageBody>
   </UPage>
 </template>
@@ -43,6 +43,6 @@ definePageMeta({
 useSeoMeta({
   title: 'Get Started - Find My SEO',
   description:
-    'Get started with Find My SEO by browsing or creating public SEO professional profiles.',
+    'Compare proposals from SEO professionals.',
 })
 </script>

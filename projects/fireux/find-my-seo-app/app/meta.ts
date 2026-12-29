@@ -1,5 +1,4 @@
-import { defineFireuxMeta } from 'fireux-core/runtime/app/literature/define-meta'
-
+// projects/fireux/find-my-seo-app/app/meta.ts
 export const findMySeoProductSentence =
   'Find, compare, and contact SEO professionals for specific SEO problems.'
 
@@ -9,9 +8,9 @@ export const appMeta = {
   landingSecondaryCtaLabel: 'Create a provider profile',
   landingSecondaryCtaTo: '/dashboard/professional/profile',
   seoHome: {
-    title: 'Find My SEO - SEO professional pool',
+    title: 'Find My SEO - Choosing an SEO specialist',
     description:
-      'Connect projects with SEO professionals using search-led profiles, service fit, sector experience, and proof.',
+      'Compare SEO specialists by service, sector experience and evidence of results.',
   },
   seoBrowse: {
     title: 'Browse SEO professionals - Find My SEO',
@@ -39,7 +38,7 @@ const dashboardRoutes = appMeta.routes
   .filter((route) => route.kind === 'dashboard')
   .map((route) => route.path)
 
-export const metaContent = defineFireuxMeta({
+export const metaContent = {
   app: {
     id: 'find-my-seo-app',
     name: appMeta.name,
@@ -152,4 +151,4 @@ export const metaContent = defineFireuxMeta({
     dashboard: dashboardRoutes,
     workspace: [],
   },
-})
+} as const

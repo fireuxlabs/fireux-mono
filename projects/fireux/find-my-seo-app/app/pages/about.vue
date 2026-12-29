@@ -1,33 +1,20 @@
+<!-- projects/fireux/find-my-seo-app/app/pages/about.vue -->
 <template>
   <UPage>
-    <UButton to="/" variant="link"> Find My SEO </UButton>
-    <UPageHeader
-      title="About"
-      description="Find My SEO helps people discover SEO professionals."
-    />
+    <UPageHeader title="About Find My SEO" />
     <UPageBody>
-      <section class="pagebody">
-        <p class="fx-type-body">
-          Find My SEO is a FireUX standalone app for public SEO profiles,
-          services, and discovery surfaces.
-        </p>
-
-        <p class="fx-type-body">
-          The first version focuses on profile and directory pages before adding
-          heavier marketplace mechanics.
-        </p>
-      </section>
-
-      <div class="fx-card__actions">
-        <UButton to="/get-started" icon="i-lucide-users" size="lg">
-          Browse professionals
-        </UButton>
-      </div>
+      <p>Find My SEO helps businesses evaluate the experience and evidence behind an SEO proposal.</p>
+      <UPageGrid>
+        <UPageCard v-for="topic in metaContent.solutions" :key="topic.slug"
+          :title="topic.title" :description="topic.description" :icon="topic.icon" />
+      </UPageGrid>
+      <div><UButton to="/get-started">Compare specialists</UButton></div>
     </UPageBody>
   </UPage>
 </template>
 
 <script setup lang="ts">
+import { metaContent } from '../meta'
 import { useSeoMeta } from '#imports'
 
 definePageMeta({

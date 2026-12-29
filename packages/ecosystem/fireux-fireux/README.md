@@ -17,3 +17,7 @@ participation on sign-out or account change. It issues no credentials.
 
 The [historical module](src/module.ts) depends on retired Core wiring.
 [Projects](../../extensions/fireux-projects/README.md) owns Project operations.
+
+[Find My SEO](../../../projects/fireux/find-my-seo-app/nuxt.config.ts) uses the
+native layer for its public sector guides and comparison checklist. The preview
+does not enable Jobs profiles, sign-in, a provider directory or checkout.

@@ -1,24 +1,15 @@
+<!-- projects/fireux/find-my-seo-app/app/pages/pricing.vue -->
 <template>
-  <AppPricingPage
-    description="Pricing for SEO profile, discovery, and lead products."
-  >
-    <UCard as="section">
-      <p class="fx-type-caption">Product pricing</p>
-      <h2 class="fx-type-section-title">
-        SEO marketplace products live in Products.
-      </h2>
-      <p class="fx-type-body">
-        Find My SEO pricing explains profile, discovery, and lead packages. The
-        actual buyable records belong in the shared Products system.
-      </p>
-    </UCard>
-
-    <template #actions>
-      <UButton to="/products" icon="i-lucide-box" size="lg">
-        View products
-      </UButton>
-    </template>
-  </AppPricingPage>
+  <UPage>
+    <UPageHeader title="Pricing" description="No packages are available to buy here yet." />
+    <UPageBody>
+      <UPageCard
+        title="Comparing quotes"
+        description="Ask what the fee covers, which costs recur and who pays for implementation."
+        to="/get-started"
+      />
+    </UPageBody>
+  </UPage>
 </template>
 
 <script setup lang="ts">
@@ -40,7 +31,6 @@ definePageMeta({
 
 useSeoMeta({
   title: 'Pricing - Find My SEO',
-  description:
-    'Find My SEO pricing for SEO profile, discovery, and lead products.',
+  description: 'How to compare SEO quotes.',
 })
 </script>

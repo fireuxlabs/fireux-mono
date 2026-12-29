@@ -1,29 +1,29 @@
+<!-- projects/fireux/find-my-seo-app/app/pages/index.vue -->
 <template>
   <UPage>
     <UPageHeader
-      title="Connect your project with SEO professionals."
-      description="Search-led profiles help you compare specialists by service, sector and proof."
+      title="What does your project need from search?"
+      :description="appMeta.seoHome.description"
     >
-      <template #headline>
-        <UBadge color="primary" variant="soft"> SEO Professional Pool </UBadge>
-      </template>
-
       <template #links>
-        <UButton to="/get-started" color="primary" icon="i-lucide-search">
-          Browse professionals
-        </UButton>
-        <UButton
-          to="/dashboard/professional/profile"
-          variant="soft"
-          icon="i-lucide-user-plus"
-        >
-          Create a provider profile
-        </UButton>
+        <UButton to="/get-started">Compare specialists</UButton>
       </template>
     </UPageHeader>
-
     <UPageBody>
-      <FireLandingSolutions variant="preview" />
+      <UPageGrid>
+        <UPageCard
+          title="eCommerce SEO"
+          description="Look at category pages, merchandising and sales from organic search."
+          to="/seo-for-ecommerce"
+          icon="i-lucide-shopping-bag"
+        />
+        <UPageCard
+          title="SaaS SEO"
+          description="Connect search intent with qualified trials and sales opportunities."
+          to="/seo-for-saas"
+          icon="i-lucide-chart-line"
+        />
+      </UPageGrid>
     </UPageBody>
   </UPage>
 </template>
