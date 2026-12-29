@@ -21,7 +21,7 @@ configuration registers Bookings components and server imports directly.
 `server/utils/tour-calendar.ts` consumes the Calendar adapter. The visitor booking page checks a
 configured departure (09:00 by default) against Ben's calendar, working days, closed dates and a Business-scoped daily booking lock. It composes the shared `confirmBooking` lifecycle with an App-owned tour adapter, Business-scoped storage and Calendar integration, then inserts the Calendar event before showing an
 on-screen confirmation. Current catalog prices are fixed per person. There is
-no payment, production confirmation email or cancellation flow. The Business Workspace manages availability and shows booking records. A provider failure after event creation begins retains the pending reservation for manual reconciliation and returns its booking reference. Do not retry it until the operator has reconciled Calendar and storage.
+no payment, production confirmation email or cancellation flow. The Business booking management page has retired. A provider failure after event creation begins retains the pending reservation for manual reconciliation and returns its booking reference. Do not retry it until the operator has reconciled Calendar and storage.
 Google Calendar refresh credentials and the calendar id are server-only
 environment settings: `BOOKINGS_GOOGLE_CALENDAR_ID`,
 `BOOKINGS_GOOGLE_CLIENT_ID`, `BOOKINGS_GOOGLE_CLIENT_SECRET` and
@@ -131,9 +131,9 @@ Verify confirmation, conflict and validation locally.
 
 ## Business Workspace
 
-The App registers `fireux-businesses` and its native layer. The authenticated
-`/workspace/business` entrance provides profile and contact details and explicit
-Place links for existing Businesses. Access requires current App membership and
+The App extends `fireux-businesses/layer`. The
+[Business handlers](../../../packages/extensions/fireux-businesses/server/api/workspace/business/)
+retain profile reads and changes. Access requires current App membership and
 the corresponding Business grant. Team roster entries do not grant account access.
 The Business can use Free. No Ben Business record is created by a source build.
 Legacy Company data requires the reviewed migration plan before releasing the
@@ -141,12 +141,13 @@ new source against an existing Company-backed database.
 
 ## Booking management
 
-Enable the Bookings Business Workspace module option and native layer to expose
-`/workspace/business/bookings`. The selected Business's current membership-bound
-authority protects availability changes and private booking/guest reads. Operators
-set working weekdays, departure time and individual closed dates. Closing a day
-does not cancel an existing reservation. Concurrent schedule edits require refresh.
-The list supports cursor pages and manual refresh.
+The former `/workspace/business/bookings` page has retired. The
+[Bookings handlers](../../../packages/extensions/fireux-bookings/src/runtime/server/api/workspace/business/bookings/)
+remain in source. The [management operations](../../../packages/extensions/fireux-bookings/src/runtime/server/business/management.ts)
+check Business authority for availability changes and paged private reads.
+They import retired Core helpers. Verify those operations and schedule revision
+checks with an isolated Business before enabling operator access. Closing a day
+must preserve existing reservations.
 
 Set server-only `BOOKINGS_BUSINESS_ID` to Ben's actual Business document id before
 accepting public bookings. The public browser cannot choose that owner. New records,

@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-bookings/docs/ai/bookings-context.md -->
 # FireUX Bookings context
 
 Updated: 2026-11-16
@@ -66,11 +67,12 @@ verify how external conflicts and failed event writes affect their own workflow.
 - Package identity, exports, and commands: `package.json`.
 - Nuxt registration of `BookingsSurface`, `BookingsCustomerForm`, server imports, and optional `businessWorkspace` module option: `src/module.ts`; explicit native layer `src/runtime/nuxt.config.ts`.
 - Shared customer form and display contracts: `src/runtime/components/Customer/Form.vue` and `src/runtime/types/customer-booking-form.ts`. The form presents customer fields and supplied view state; consumer pages own domain inputs, availability queries and booking submissions.
-- Generic library preview: `packages/extensions/fireux-docs/src/runtime/pages/docs/components/bookings.vue` supplies neutral configuration and a local confirmation handler. Blank's `projects/fireux/fireux-blank/app/pages/sandbox/bookings.vue` composes `app/components/Booking/Sandbox/Configuration.vue` with the shared surface; `app/composables/useBookingPreview.ts` owns its fixture state and local handler.
+- The [Docs preview](../../../fireux-docs/src/runtime/pages/docs/components/bookings.vue)
+  supplies neutral configuration and a local confirmation handler.
 - Check progression, duplicate submits, retry identity, configuration invalidation and stale completion.
 - Business management: `src/runtime/server/business/management.ts`, `store.ts` and `targets.ts`. Settings, records and locks live beneath `businesses/{id}` and protected management reuses Business membership-bound authority.
 - Schedule validation: `src/runtime/utils/availability.ts`. Revision checks reject stale operator saves and schedule changes during reservation. Existing reservations are preserved when closing days.
-- Business Workspace route and focused UI: `src/runtime/pages/workspace/business/bookings.vue` and `business/components/Workspace`. Private list reads use bounded cursor pages with explicit refresh.
+- [Business booking handlers](../../src/runtime/server/api/workspace/business/bookings/) retain cursor-based reads and availability updates. The former Workspace page and components have retired.
 - Verify Business authority and the provider-independent lifecycle in `src/runtime/server/booking.ts`.
 - Google Calendar request and response boundary:
   `src/runtime/server/google-calendar.ts`.
@@ -127,7 +129,7 @@ status, and speculative integration plans out of this file.
   after package changes. Compare diagnostics with the existing baseline.
 - Run the consuming App's typecheck and verify booking behaviour when its adapter or
   registration changes.
-- For shared surface or form changes, verify the generic Docs preview, Blank sandbox, and
+- For shared surface or form changes, verify the generic Docs preview and
   Interlaken Bike Tours customer flow compile and retain their distinct
   App-owned rules.
 - Verify registration and the route-to-command path for any future UI/API

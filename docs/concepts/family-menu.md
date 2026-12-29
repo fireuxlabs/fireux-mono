@@ -122,8 +122,10 @@ per venue. It returns at most 12 summary cards after customer projection
 checks. Hiding a venue removes it from discovery without withdrawing its
 published links. Drafts remain private.
 
-Only [Misebox](../../projects/misebox/misebox-app/nuxt.config.ts) currently
-declares private `runtimeConfig.fireux.publicMenuAppId`. The [public endpoint](../../packages/extensions/fireux-kitchens/server/api/public-menu/%5Bid%5D/%5BmenuId%5D.get.ts)
+[Misebox](../../projects/misebox/misebox-app/nuxt.config.ts) and the
+[Ignition demo](../../projects/fireux/ignition-menu-demo/nuxt.config.ts)
+declare private `runtimeConfig.fireux.publicMenuAppId`. The demo requires its
+own explicit server binding. The [public endpoint](../../packages/extensions/fireux-kitchens/server/api/public-menu/%5Bid%5D/%5BmenuId%5D.get.ts)
 requires it to match the running App ID. The [Menu reader](../../packages/extensions/fireux-kitchens/entities/Menu/server/public.ts)
 checks active App admission through Core in the read transaction. Guests need
 no user identity or Workspace membership.
@@ -171,9 +173,15 @@ Services.
 
 ## Outstanding historical retirement
 
-Reconcile the historical Menu payload used by Template One and Friiites and the
-navigation helpers used by Bären and La Tap Berne before retiring the old
-`fireux-kitchens/src/runtime/menu/` implementation.
+[Bären](../../projects/misebox/baeren-ringgenberg/app/pages/menu.vue) and
+[La Tap](../../projects/misebox/la-tap-berne/app/components/LaTapBerne/MenuAccess.vue)
+use a [published customer URL](../../packages/ecosystem/fireux-misebox/app/utils/publishedMenuLink.ts).
+Configure the complete approved link with `NUXT_PUBLIC_MENU_URL`. Neither venue
+discovers a Kitchen or publishes its own copy of the Menu.
+
+[Friiites](../../projects/misebox/friiites/app/pages/index.vue) and Template One
+still depend on the historical Menu payload. Reconcile that dependency and
+the missing Kitchen flagship projection before retiring the legacy source.
 
 ## Verification
 

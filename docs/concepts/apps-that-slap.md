@@ -1,3 +1,4 @@
+<!-- docs/concepts/apps-that-slap.md -->
 # Apps That Slap ecosystem map
 
 Updated: 2026-11-12
@@ -59,9 +60,10 @@ remains local.
 
 ## Current source and checks
 
-- `packages/ecosystem/fireux-slap/src/module.ts`
+- [Native Ecosystem layer](../../packages/ecosystem/fireux-slap/nuxt.config.ts)
+- [Main App](../../projects/slap/slap-app/nuxt.config.ts) and [pricing catalogue](../../projects/slap/slap-app/app/pages/pricing/index.vue)
+- [Historical module](../../packages/ecosystem/fireux-slap/src/module.ts)
 - `packages/ecosystem/fireux-slap/src/config/firebase/ecosystem.config.ts`
-- `packages/ecosystem/fireux-slap/src/config/module/runtime-config.ts`
 - `packages/extensions/fireux-app/src/runtime/composables/landing/`
 - App `nuxt.config.ts`, `package.json`, `firebase.json`, and `public/img/app/*`
 

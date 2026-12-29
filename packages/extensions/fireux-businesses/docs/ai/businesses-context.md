@@ -16,7 +16,7 @@ independent of subscription tier. A Business can use Free.
 `fireux-businesses` owns the independent `businesses` root, profile commands,
 optional Place links, membership-bound Business access and the organisational
 Team roster. Place owns locations. App owns branding, deployment and membership.
-Bookings owns its reusable lifecycle, provider operations and optional Business-scoped availability/booking tools. The optional Bookings native layer adds `/workspace/business/bookings`; Business does not depend on Bookings.
+Bookings owns its reusable lifecycle, provider operations and Business-scoped availability and booking handlers. Business does not depend on Bookings.
 The [Business reader](../../entities/Business/server/workspace.ts) checks membership and Business access.
 Roster membership alone never grants account access. Jobs and Supplier selection
 can [materialise a directory identity](../../entities/Business/server/business/materialize.ts)

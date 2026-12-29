@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-bookings/README.md -->
 # FireUX Bookings
 
 Reusable booking presentation, provider-independent lifecycle coordination and
@@ -87,10 +88,12 @@ dependency from Core into Bookings.
 
 ## Optional Business Workspace
 
-Register `fireux-businesses` and `["fireux-bookings", { businessWorkspace: true }]` and explicitly extend
-`fireux-bookings/layer` alongside `fireux-businesses/layer`. The optional route
-`/workspace/business/bookings` reuses Business selection and authority. It provides
-working days, closed dates, departure time and paged private booking records.
-Business-scoped storage lives in `runtime/server/business`; service-specific
+The layer retains [Business booking handlers](src/runtime/server/api/workspace/business/bookings/)
+for private list reads and availability updates. The former Workspace page
+and its components have retired. The `businessWorkspace` option still points
+to a missing component directory. The [management operations](src/runtime/server/business/management.ts)
+import retired Core transaction and document ID helpers. Reconcile those
+contracts and verify Business access before enabling operator workflows.
+Business-scoped storage lives in `src/runtime/server/business`. Service-specific
 catalogue/pricing/timezone policy remains with the consumer. Existing reservation
 domains do not move their records by importing Calendar transport.
