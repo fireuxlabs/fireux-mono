@@ -44,10 +44,10 @@ export function useItem(source: Selection) {
     return args.length ? detail(args[0]) : collection()
   }
 
-  async function create(fields: KitchenItemFields, caller?: AbortSignal, menuId?: string) {
+  async function create(fields: KitchenItemFields, caller?: AbortSignal) {
     if (!valid(kitchenId.value)) throw new Error('Item creation is unavailable.')
     const signal = caller ? AbortSignal.any([scope.signal, caller]) : scope.signal
-    const item = await $firebaseFetch(path.value, { method: 'POST', body: { ...fields, menuId }, signal })
+    const item = await $firebaseFetch(path.value, { method: 'POST', body: fields, signal })
     signal.throwIfAborted()
     void refreshNuxtData(key.value)
     return item

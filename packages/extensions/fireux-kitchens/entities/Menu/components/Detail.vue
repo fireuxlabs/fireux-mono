@@ -78,7 +78,7 @@ watch(scopeKey, () => {
 
 async function createItem(fields: KitchenItemFields, signal: AbortSignal) {
   const scope = controller.signal
-  const item = await items.create(fields, signal, props.menuId)
+  const item = await items.create(fields, signal)
   if (item && !scope.aborted) await refresh()
 }
 

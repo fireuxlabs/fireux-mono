@@ -62,8 +62,8 @@ with a name and optional description. Names may repeat. Blank Menus start empty.
 An [import](../../packages/extensions/fireux-kitchens/entities/Menu/server/import.ts)
 combines the selected pages into one Menu. Both start unpublished.
 Import leaves all other Menus untouched.
-Catalogue creation saves only the Item. Creation in a Menu saves the Item
-and its MenuItem atomically. Every Menu accepts mixed categories.
+Item creation saves only the catalogue Item. Menu owns assignment of an
+existing Item. Every Menu accepts mixed categories.
 Renaming a Menu or reclassifying an Item leaves membership intact.
 
 Before using the new shape against existing placements, rehearse the transition

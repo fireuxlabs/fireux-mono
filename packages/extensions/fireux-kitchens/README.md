@@ -149,8 +149,9 @@ the parent path. The field is optional and grants no access. Creation and update
 recheck the Kitchen reference in their transactions. Updates patch the
 submitted fields and preserve stored data outside the catalogue contract.
 
-Catalogue creation saves only the Item. Creation in Menu Detail also saves
-a MenuItem in the selected Menu in the same transaction.
+Item creation writes only to the Kitchen catalogue, including from Menu Detail.
+Menu owns assignment of an existing Item. The combined create-and-assign
+workflow is deferred to Level 3.
 [Menu Detail](entities/Menu/components/Detail.vue)
 edits sections and embedded MenuItems. Covers, previews and guest pages resolve
 one [Menu appearance](entities/Menu/shared/theme.ts) independently of Kitchen.
