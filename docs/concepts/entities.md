@@ -72,8 +72,10 @@ READMEs to verify storage and authority for a concrete feature.
 
 ## Entity operations
 
-Start each Entity with its own `entities/<Entity>/shared/` model,
-`composables/useX.ts`, server operations and native [Nitro routes](fireux.md#nitro-routes).
+Under `entities/<Entity>/`, keep one model in `shared/`, the principal
+`composables/useX.ts` and `server/create.ts`, `read.ts`, `update.ts` and
+`delete.ts`. Place native [Nitro routes](fireux.md#nitro-routes) under the
+layer’s `server/api/`. Preserve parent IDs for scoped Entities.
 Use one principal composable with the full CRUD vocabulary. Document any
 exception against the Entity’s authority or lifecycle.
 
@@ -97,20 +99,23 @@ Each Entity must define who may delete it and
 what happens to dependent data before deletion can be enabled. Never infer a
 cascade from a collection path or a Workspace reference.
 
-Outside the isolated emulator test, all eight reject deletion until those
-decisions are made. The public Product projection is read-only.
-Product creation and updates require a separate trusted authoring policy.
-Kitchen, Client, Portfolio and Property accept only first creation without
-fields. A repeat can return 204 without creating anything. Project additionally
-accepts named creation by a participating user. Item and Menu require Kitchen
-scope for their private operations.
+Each operation persists the Entity alone. Kitchen owns its document and
+scopes Item and Menu operations. No base operation creates participation,
+a reference or a selection. Product's public catalogue remains read-only.
 
-The [local CRUD test](../../tests/entities.test.js) exercises two creations,
-collection and detail reads, an update and a clean deletion for each Entity.
-The [emulator check](../../packages/core/fireux-core/server/utils/entity-emulator.ts)
-requires a dedicated demo project, named database and both loopback endpoints.
-Private fixtures use the active App and verified UID. They create no Workspace
-references. Product writes apply only to synthetic catalogue records.
+[Server admission](../../packages/core/fireux-core/server/utils/entity-access.ts)
+verifies the caller for private operations. The
+[Workspace host](../../packages/extensions/fireux-workspace/server/middleware/entity-access.ts)
+permits reads and edits against existing references, rechecked in write
+transactions. It grants neither initial creation nor deletion. Item and Menu
+creation requires edit access to the parent Kitchen. No catalogue host
+grants Product authoring.
+
+The [local CRUD test](../../tests/entities.test.js) supplies admission for
+one authenticated operator in a fresh named database on the loopback emulators.
+It exercises the same handlers and collections for two creations, collection
+and detail reads, an update and a clean deletion per Entity. It verifies the
+survivor and absence of AppUser writes. Configuring an emulator grants no access.
 
 With fresh Auth and Firestore emulators for `demo-fireux-entities` running,
 use the following command from the repository root.

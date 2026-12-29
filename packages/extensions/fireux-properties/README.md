@@ -15,10 +15,10 @@ reference validation and [selection](../fireux-workspace/app/composables/useWork
 binds Detail to the selected reference. The [handlers](server/api/property/)
 use the verified caller’s exact `property` reference in the admitted App for private
 reads in `properties`. [PATCH](entities/Property/server/update.ts) rechecks that
-reference in the transaction before editing name or description. The separate [POST /api/property](server/api/property/index.post.ts)
-creates the first Property, its reference and missing participation together. Reads leave records alone.
+reference in the transaction before editing name or description.
 
-After building BuenoHost, run the [isolated test](../../../tests/property.test.js)
+The existing [Workspace test](../../../tests/property.test.js) assumes bodyless
+initial provisioning and stops at that step. Run it after building the App
 from the repository root with the Auth and Firestore emulators.
 
 ```sh
@@ -33,7 +33,9 @@ legacy `owner_id` and `identity` fields when selecting referenced Properties.
 Preserve existing relationships for capability review.
 [Portfolio](../fireux-portfolios/README.md) is independent.
 
-`useProperty().read()` lists only referenced properties. `create()` accepts no fields
-and can establish the first reference. The [isolated Entity test](../../../tests/entities.test.js)
-uses named creation and clean deletion without provisioning a Workspace.
-Deletion remains disabled outside that test.
+
+`useProperty().read()` lists authorised records. `create(input)` takes a name
+and optional description. [Server admission](../../../docs/concepts/entities.md)
+currently withholds creation and deletion in this App. The
+[isolated test](../../../tests/entities.test.js) exercises both operations
+without creating membership or references.

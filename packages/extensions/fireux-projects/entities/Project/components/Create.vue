@@ -6,10 +6,10 @@
     </template>
     <UForm :state="form" :validate="validate" :disabled="submitting" @submit="submit">
       <UFormField label="Name" name="name" required>
-        <UInput v-model="form.name" :maxlength="workspaceNameLimit" />
+        <UInput v-model="form.name" :maxlength="entityNameLimit" />
       </UFormField>
       <UFormField label="Description (optional)" name="description">
-        <UTextarea v-model="form.description" :maxlength="workspaceDescriptionLimit" />
+        <UTextarea v-model="form.description" :maxlength="entityDescriptionLimit" />
       </UFormField>
       <p v-if="failed" role="alert">Could not create the project.</p>
       <UButton type="submit" label="Create project" :loading="submitting" />
@@ -18,7 +18,6 @@
 </template>
 
 <script setup lang="ts">
-import { workspaceDescriptionLimit, workspaceNameLimit } from 'fireux-workspace/entity'
 const { create } = useProject()
 const submitting = ref(false)
 const controller = new AbortController()
@@ -28,8 +27,8 @@ const form = reactive({ name: '', description: '' })
 const failed = ref(false)
 
 function validate(state: typeof form) {
-  return !state.name.trim() || state.name.trim().length > workspaceNameLimit
-    ? [{ name: 'name', message: `Enter a project name of up to ${workspaceNameLimit} characters.` }]
+  return !state.name.trim() || state.name.trim().length > entityNameLimit
+    ? [{ name: 'name', message: `Enter a project name of up to ${entityNameLimit} characters.` }]
     : []
 }
 

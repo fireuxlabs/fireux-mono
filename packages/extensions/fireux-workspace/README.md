@@ -32,11 +32,12 @@ It restores the first reference matching the Entity type in `app.workspace`.
 Each domain’s `useXWorkspace()` binds `entityId` to `useX().read(entityId)`.
 A missing ID leaves Detail idle. All five domains support scoped `read()`
 collections. Project also has standalone Collection and Detail pages.
-First creation stays explicit and selection stays with Workspace.
+Selection stays with Workspace.
 
-The shared [Workspace Detail](app/components/Workspace/Detail.vue) presents creation,
-editing and recovery on the home page. The domain’s `create(signal)` sends
-the initial POST to its own endpoint. [`fireux-workspace/entity`](shared/entity.ts)
+The shared [Workspace Detail](app/components/Workspace/Detail.vue) still
+requests initial creation through a bodyless POST. Base Entity handlers
+no longer provision membership or references. That request is denied.
+[`fireux-workspace/entity`](shared/entity.ts)
 exports `WorkspaceEntity` and `readWorkspaceChanges` for name and description.
 Kitchen retains its capability fields and domain validation.
 
@@ -46,14 +47,14 @@ against the running server’s `runtimeConfig.public.fireux.appId` and the type
 against the domain’s declaration. The domain supplies only its reference type
 and collection. Client selection grants no access.
 
-Core verifies the caller and admits the App. Workspace checks the domain
-binding. An exact `{ type, id }` in that AppUser’s `myWorkspaces` then
+Core verifies the caller. [Workspace admission](server/middleware/entity-access.ts)
+checks the domain binding and admits the App through [readWorkspace](server/read.ts). An exact `{ type, id }` in that AppUser’s `myWorkspaces` then
 authorises basic Entity reads and edits equally for anonymous and registered
 Firebase users. PATCH rechecks authority in the transaction.
 Entry and reads never create an AppUser, Entity or reference.
-[Initial and explicit Entity creation](server/create.ts) both require
+The separate [provisioning helper](server/create.ts) requires
 `canCreate === true`. Initial creation requires an empty reference list
 and writes the Entity, reference and any missing
-participation atomically. Set `canCreate` to `false` to disable creation.
+participation atomically. Base Entity handlers do not invoke this helper.
 A null environment override does not clear a compiled Nuxt setting.
 See [Workspace home and creation](../../../docs/concepts/workspace.md#workspace-creation).

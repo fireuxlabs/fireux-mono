@@ -5,7 +5,7 @@ import { test } from 'node:test'
 import { loadNuxtConfig } from '@nuxt/kit'
 import { createApp, createError, createRouter, toPlainHandler } from 'h3'
 
-test('FairTrace Client creation, private Detail and edits', async t => {
+test('FairTrace Client admission, private Detail and edits', async t => {
   // Resolve Nuxt's local TypeScript imports and keep Core's Admin SDK out of this test.
   const hooks = registerHooks({
     resolve(specifier, context, next) {
@@ -20,9 +20,11 @@ test('FairTrace Client creation, private Detail and edits', async t => {
   })
   t.after(() => hooks.deregister())
 
-  const { isEntityEmulator } = await import('../packages/core/fireux-core/server/utils/entity-emulator.ts')
+  const { requireEntityAccess, requireEntityDocument } = await import('../packages/core/fireux-core/server/utils/entity-access.ts')
+  const { readEntityFields } = await import('../packages/core/fireux-core/shared/utils/entity-fields.ts')
+  const { default: admission } = await import('../packages/extensions/fireux-workspace/server/middleware/entity-access.ts')
   const globals = {
-    isEntityEmulator,
+    requireEntityAccess, requireEntityDocument, readEntityFields,
     defineNuxtConfig: config => config,
     defineAppConfig: config => config,
     useRuntimeConfig: event => event.context.config,
@@ -59,7 +61,7 @@ test('FairTrace Client creation, private Detail and edits', async t => {
       doc(id = 'fictional-' + ++nextId) {
         const key = path + '/' + id
         return {
-          id, key,
+          id, key, firestore: db,
           collection: name => collection(key + '/' + name),
           get() {
             const data = documents.get(key)
@@ -92,7 +94,7 @@ test('FairTrace Client creation, private Detail and edits', async t => {
   router.post('/api/client', (await import('../packages/extensions/fireux-clients/server/api/client/index.post.ts')).default)
   router.get('/api/client/:id', (await import('../packages/extensions/fireux-clients/server/api/client/[id].get.ts')).default)
   router.patch('/api/client/:id', (await import('../packages/extensions/fireux-clients/server/api/client/[id].patch.ts')).default)
-  const handle = toPlainHandler(createApp().use(router))
+  const handle = toPlainHandler(createApp().use(admission).use(router))
   async function api(uid, method, path, status, body) {
     const response = await handle({
       path: '/api/' + path, method, context: { uid, db, config },
@@ -108,20 +110,22 @@ test('FairTrace Client creation, private Detail and edits', async t => {
   await api(null, 'POST', 'client', 401)
   assert.deepEqual(await api(uid, 'GET', 'workspace', 200), empty)
   await api(uid, 'GET', 'client/unassigned', 404)
-  await api(uid, 'POST', 'client', 400, { name: 'Unexpected' })
+  await api(uid, 'POST', 'client', 403, { name: 'Unexpected' })
   assert.equal(documents.size, 1)
 
   assert.deepEqual(await api(uid, 'GET', 'client', 200), [])
-  const created = await api(uid, 'POST', 'client', 201)
-  const { id } = created
+  // The host supplies existing access. Client CRUD must never provision membership.
+  const id = 'fictional-client'
+  const initial = { name: 'My Client', description: '' }
+  documents.set('clients/' + id, initial)
+  documents.set('apps/fairtrace-app/users/' + uid, { myWorkspaces: [{ type: 'client', id }] })
+  const created = { id, ...initial }
   const path = 'client/' + id
   assert.deepEqual(await api(uid, 'GET', 'client', 200), [created])
   assert.deepEqual(await api('other', 'GET', 'client', 200), [])
   await api(uid, 'DELETE', path, 403)
-  const initial = { name: 'My Client', description: '' }
-  assert.deepEqual(created, { id, ...initial })
   assert.deepEqual(documents.get('clients/' + id), initial)
-  await api(uid, 'POST', 'client', 204)
+  await api(uid, 'POST', 'client', 403)
   assert.equal(documents.size, 3)
   assert.deepEqual(await api(uid, 'GET', 'workspace', 200), {
     ...empty, participating: true, myWorkspaces: [{ type: 'client', id }],
@@ -132,7 +136,7 @@ test('FairTrace Client creation, private Detail and edits', async t => {
   documents.set('apps/fairtrace-app/users/other', { myWorkspaces: [{ type: 'agency', id }] })
   await api('other', 'GET', path, 404)
   await api('other', 'PATCH', path, 404, { name: 'Denied' })
-  await api('other', 'POST', 'client', 204)
+  await api('other', 'POST', 'client', 403)
   for (const changes of [{}, { id }, { name: ' ' }, { name: 'x'.repeat(81) }, { description: 'x'.repeat(501) }]) {
     await api(uid, 'PATCH', path, 400, changes)
   }

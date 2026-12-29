@@ -74,13 +74,15 @@ Project creation when relationships must be established together. A
 relationship move is a separately authorized operation. Do not hide it
 inside an ordinary record update.
 
-For private Entity operations, [Workspace](../../packages/extensions/fireux-workspace/README.md)
-checks the App’s private domain binding. Initial and explicit Entity creation
-require creation permission. Access to an existing Entity requires the verified
-AppUser's exact type and document ID in `myWorkspaces` for that App.
-Initial creation requires an empty reference list in the transaction. Create
-the Entity and its reference atomically. Recheck App admission and the exact
-reference inside write transactions, including PATCH for name and description.
+[Private Entity admission](../concepts/entities.md) verifies the caller.
+The [Workspace host](../../packages/extensions/fireux-workspace/server/middleware/entity-access.ts)
+checks the configured binding and the AppUser’s exact type and document ID
+in `myWorkspaces`. Recheck App admission and the reference inside write
+transactions. The host allows existing reads and edits only. Base Entity
+creation never provisions an AppUser or writes a reference. A separately
+authorised Workspace provisioning transaction must check creation permission
+and commit the Entity and reference atomically. Initial provisioning requires
+an empty reference list in that transaction.
 Preserve historical owner, identity and
 relationship data as evidence. Reconcile it capability by capability before
 reusing it. See [release considerations](../roadmaps/fireux-priorities.md#appuser-reference-validation).

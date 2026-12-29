@@ -4,13 +4,16 @@ import { randomUUID } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { registerHooks } from 'node:module'
 import { test } from 'node:test'
-import { createApp, createRouter, toPlainHandler } from 'h3'
+import { createApp, createError, createRouter, toPlainHandler } from 'h3'
 import { deleteApp } from 'firebase-admin/app'
 
 // Load the native API handlers with Nuxt's local TS resolution and real Core utilities.
 test('Local Entity CRUD', { timeout: 60000 }, async t => {
   const projectId = 'demo-fireux-entities'
-  const firebase = { projectId, databaseId: 'entity-mvp' }
+  assert.equal(process.env.GCLOUD_PROJECT, projectId)
+  assert.equal(process.env.FIRESTORE_EMULATOR_HOST, '127.0.0.1:28192')
+  assert.equal(process.env.FIREBASE_AUTH_EMULATOR_HOST, '127.0.0.1:28191')
+  const firebase = { projectId, databaseId: 'entity-' + randomUUID().slice(0, 12) }
   const hooks = registerHooks({
     resolve(name, ctx, next) {
       if (ctx.parentURL?.endsWith('.ts') && name.startsWith('.') && !name.endsWith('.ts')) {
@@ -22,9 +25,13 @@ test('Local Entity CRUD', { timeout: 60000 }, async t => {
   t.after(() => hooks.deregister())
   const { isFirestoreDocumentId } = await import('../packages/core/fireux-core/server/utils/firestore-document-id.ts')
   const { getFirebaseAdminApp, requireFirebaseUser, useFirestoreServer } = await import('../packages/core/fireux-core/server/utils/firebase.ts')
-  const { entityEmulatorRoot, isEntityEmulator } = await import('../packages/core/fireux-core/server/utils/entity-emulator.ts')
+  const { requireActiveApp } = await import('../packages/core/fireux-core/entities/App/server/read.ts')
+  const { readEntityFields } = await import('../packages/core/fireux-core/shared/utils/entity-fields.ts')
+
+  const { requireEntityAccess, requireEntityDocument } = await import('../packages/core/fireux-core/server/utils/entity-access.ts')
   const globals = {
-    entityEmulatorRoot, isEntityEmulator, isFirestoreDocumentId, requireFirebaseUser, useFirestoreServer,
+    isFirestoreDocumentId, readEntityFields, requireFirebaseUser, useFirestoreServer,
+    requireEntityAccess, requireEntityDocument,
     useRuntimeConfig: event => event.context.config,
   }
   for (const [name, value] of Object.entries(globals)) {
@@ -34,17 +41,6 @@ test('Local Entity CRUD', { timeout: 60000 }, async t => {
   }
 
   const setup = { context: { config: { firebase } } }
-  assert.equal(isEntityEmulator(setup), true, 'Requires isolated Entity emulators and NODE_ENV=test')
-  assert.equal(isEntityEmulator({ context: { config: { firebase: { ...firebase, projectId: 'other' } } } }), false)
-  for (const key of ['NODE_ENV', 'GCLOUD_PROJECT', 'FIRESTORE_EMULATOR_HOST', 'FIREBASE_AUTH_EMULATOR_HOST']) {
-    const original = process.env[key]
-    try {
-      delete process.env[key]
-      assert.equal(isEntityEmulator(setup), false)
-    } finally {
-      process.env[key] = original
-    }
-  }
   const db = useFirestoreServer(setup)
   const admin = getFirebaseAdminApp(setup)
   t.after(async () => {
@@ -70,15 +66,14 @@ test('Local Entity CRUD', { timeout: 60000 }, async t => {
       const appId = binding + '-' + run
       const config = {
         firebase, public: { fireux: { appId } },
-        fireux: { ecosystemId: 'demo', workspace: { appId, type: binding, canCreate: false } },
+        fireux: { ecosystemId: 'demo' },
       }
       if (!nested) await db.doc('apps/' + appId).create({ role: 'global', status: 'active', ecosystem_id: 'demo' })
       const path = nested ? 'kitchen/[id]/' + name : type
       const base = '/api/' + path.replace('[id]', kitchenId)
       const app = db.doc('apps/' + appId)
-      const root = app.collection('fixtures').doc(uid)
-      const kitchen = nested && root.collection('kitchens').doc(kitchenId)
-      const collection = type === 'product' ? db.collection('products') : kitchen ? kitchen.collection(name) : root.collection(name)
+      const kitchen = nested && db.collection('kitchens').doc(kitchenId)
+      const collection = kitchen ? kitchen.collection(name) : db.collection(name)
       async function stored(id) {
         if (type !== 'menu') return collection.doc(id).get()
         const { kitchenMenus } = await import('../packages/extensions/fireux-kitchens/entities/Menu/server/read.ts')
@@ -93,9 +88,23 @@ test('Local Entity CRUD', { timeout: 60000 }, async t => {
         router[method]('/api/' + (path + route).replaceAll(/\[(\w+)\]/g, ':$1'), mod.default)
       }
       const handle = toPlainHandler(createApp().use(router))
+      // Only this test host admits the synthetic operator in the fresh database.
+      // Tokens, App scope, routes and persistence use the normal server functions.
       async function request(url, method, body, auth = token, settings = config) {
+        const context = { config: settings }
+        context.authorizeEntity = (actor, resource) => {
+          if (settings.firebase !== firebase) throw createError({ statusCode: 403 })
+          if (actor !== uid || resource !== binding || settings.public.fireux.appId !== appId) {
+            throw createError({ statusCode: 404 })
+          }
+          return async transaction => {
+            await requireActiveApp({ context }, transaction)
+            const docs = await db.collection(nested ? 'kitchens' : name).listDocuments()
+            return docs.map(doc => doc.id)
+          }
+        }
         return handle({
-          path: url, method, context: { config: settings },
+          path: url, method, context,
           headers: { 'content-type': 'application/json', ...(auth && { authorization: 'Bearer ' + auth }) }, body,
         })
       }
@@ -108,6 +117,11 @@ test('Local Entity CRUD', { timeout: 60000 }, async t => {
       if (type === 'product') input.kind = 'product'
       if (type === 'item') input.category = 'food'
       const changes = type === 'menu' ? { action: 'edit', name: 'Updated' } : { name: 'Updated' }
+      const denied = await handle({
+        path: base, method: 'POST', context: { config },
+        headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: JSON.stringify(input),
+      })
+      assert.equal(denied.status, 403)
       const unsafe = { ...config, firebase: { ...firebase, databaseId: 'other' } }
       assert.equal((await request(base + '/forbidden', 'DELETE', undefined, token, unsafe)).status, 403)
       await api('', 'POST', 401, input, '')
@@ -123,7 +137,8 @@ test('Local Entity CRUD', { timeout: 60000 }, async t => {
         await api('/' + first.id, 'PATCH', 404, changes, other)
         await api('/' + first.id, 'PATCH', 400, { status: 'draft' })
         assert.equal((await request(base + '/' + first.id, 'PATCH', JSON.stringify(changes), token, unsafe)).status, 403)
-        assert.equal(Object.hasOwn(await api('/' + first.id, 'GET', 200), 'fixture_uid'), false)
+        const product = (await stored(first.id)).data()
+        assert.deepEqual(product, { ...input, status: 'published', source_app_id: appId })
       } else {
         await api('/' + first.id, 'GET', 404, undefined, other)
       }

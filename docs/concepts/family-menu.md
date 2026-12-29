@@ -78,7 +78,7 @@ project `MenuCard` summaries and validate the selected Menu. Studio and Workspac
 share one [editor](runtime-filesystem.md#reference-capability) for authorised operators.
 The [Menu commands](../../packages/extensions/fireux-kitchens/entities/Menu/shared/menu.command.ts)
 cover edits, publication, sections and MenuItems. The
-[update operation](../../packages/extensions/fireux-kitchens/entities/Menu/server/update/index.ts)
+[update operation](../../packages/extensions/fireux-kitchens/entities/Menu/server/update.ts)
 checks Kitchen authority in its transaction and resolves added Items from
 that Kitchen. Existing stored metadata is preserved. The same transaction boundary covers publication.
 

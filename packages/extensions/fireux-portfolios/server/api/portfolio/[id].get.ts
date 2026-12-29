@@ -1,9 +1,10 @@
 // packages/extensions/fireux-portfolios/server/api/portfolio/[id].get.ts
 import { defineEventHandler } from 'h3'
-import { readPortfolioDetail, requirePortfolioWorkspace } from '../../../entities/Portfolio/server/read'
+import { readPortfolioDetail } from '../../../entities/Portfolio/server/read'
 
 export default defineEventHandler(async (event) => {
-  const scope = await requirePortfolioWorkspace(event)
-  const { portfolio } = await readPortfolioDetail(scope)
+  const scope = await requireEntityDocument(event, 'portfolio', 'portfolios', 'read')
+  await scope.check()
+  const { portfolio } = await readPortfolioDetail(scope.reference)
   return portfolio
 })

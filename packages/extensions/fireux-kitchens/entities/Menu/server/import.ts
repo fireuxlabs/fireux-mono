@@ -1,8 +1,7 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/import.ts
+import type { DocumentReference, Transaction } from 'firebase-admin/firestore'
 import { randomUUID } from 'node:crypto'
 import { createError } from 'h3'
-import { readWorkspaceChanges } from 'fireux-workspace/entity'
-import type { WorkspaceEntityScope } from 'fireux-workspace/server/read'
 import { readKitchenDetail } from '../../Kitchen/server/read'
 import { readItemInput } from '../../Item/server/input'
 import { projectItem } from '../../Item/server/read'
@@ -35,9 +34,9 @@ function normal(text: string) {
   return text.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase()
 }
 
-export async function importMenu(scope: WorkspaceEntityScope, input: MenuImport) {
+export async function importMenu(kitchenRef: DocumentReference, transaction: Transaction, input: MenuImport) {
   check(typeof input?.source === 'string' && /^[0-9a-f]{64}$/.test(input.source))
-  const header = readWorkspaceChanges({ name: input.name, description: input.description })
+  const header = readEntityFields({ name: input.name, description: input.description })
   check('changes' in header && header.changes.name)
   const name = header.changes.name
   const description = header.changes.description ?? ''
@@ -48,67 +47,65 @@ export async function importMenu(scope: WorkspaceEntityScope, input: MenuImport)
   }
   check(input.sections.reduce((count, section) => count + section.rows.length, 0) <= 150, 'Import up to 150 offerings at a time.')
 
-  return scope.collection.firestore.runTransaction(async transaction => {
-    const { kitchen, reference } = await readKitchenDetail(scope, transaction)
-    check(kitchen.identity.currency && kitchen.identity.currency === input.currency, 'Check the Kitchen currency.', 409)
-    const menus = reference.collection('menus')
-    const existing = await transaction.get(menus.select('importSource'))
-    const previous = existing.docs.find(doc => doc.get('importSource') === input.source)
-    if (previous) return { id: previous.id, existing: true }
+  const { kitchen, reference } = await readKitchenDetail(kitchenRef, transaction)
+  check(kitchen.identity.currency && kitchen.identity.currency === input.currency, 'Check the Kitchen currency.', 409)
+  const menus = reference.collection('menus')
+  const existing = await transaction.get(menus.select('importSource'))
+  const previous = existing.docs.find(doc => doc.get('importSource') === input.source)
+  if (previous) return { id: previous.id, existing: true }
 
-    const catalogue = reference.collection('items')
-    const snapshot = await transaction.get(catalogue.select('name', 'description', 'category', 'kitchen_id'))
-    const records = snapshot.docs.map(doc => projectItem(doc.id, doc.data())).filter(item => !!item)
-    const stored = records.length
-    const items: MenuItem[] = []
-    const sections: MenuSection[] = []
-    for (const section of input.sections) {
-      const menuItemIds: string[] = []
-      for (const row of section.rows) {
-        check(row && typeof row.price === 'string' && !('link' in row), 'Reopen the Menu upload and try again.')
-        const fields = readItemInput({ name: row.name, description: row.description, category: row.category })
-        const { name, description, category } = fields
-        check(name && name.length <= 80 && description !== undefined && description.length <= 500 && category)
-        const label = normal(name)
-        const base = description && label.replace(/ (?:to share|para compartir)$/, '')
-        const candidates = records.filter(item => item.category === category && normal(item.name) === label)
-        const matches = (candidates.length || !base || base === label ? candidates
-          : records.filter(item => item.category === category && normal(item.name) === base))
-          .filter(item => normal(item.description) === normal(description))
-        let item = matches[0]
-        const previousItem = item && snapshot.docs.find(doc => doc.id === item?.id)
-        const owner = previousItem?.get('kitchen_id')
-        check(owner == null || owner === reference.id, 'An Item belongs to another Kitchen. Check the catalogue before importing.', 409)
-        const nameOnly = previousItem && !description
-        if (nameOnly || matches.length > 1 || (!matches.length && candidates.some(item => !description || !item.description))) {
-          throw createError({ statusCode: 409, statusMessage: 'Check the catalogue for ambiguous Items.', data: { item: name } })
-        }
-        if (!item) {
-          item = { id: catalogue.doc().id, name, description, category, available: true }
-          records.push(item)
-        }
-
-        const options = choices(row.options)
-        const extras = choices(row.extras)
-        check(!options.length || !row.price, 'Choose a fixed price or named options.')
-        const commercial = readMenuItemFields({
-          ...(name !== item.name && { name }),
-          ...(row.price && { price: amount(row.price) }),
-          ...(options.length && { options }),
-          ...(extras.length && { extras }),
-        })
-        check(commercial)
-        const id = randomUUID()
-        items.push({ id, item_id: item.id, ...commercial })
-        menuItemIds.push(id)
+  const catalogue = reference.collection('items')
+  const snapshot = await transaction.get(catalogue.select('name', 'description', 'category', 'kitchen_id'))
+  const records = snapshot.docs.map(doc => projectItem(doc.id, doc.data())).filter(item => !!item)
+  const stored = records.length
+  const items: MenuItem[] = []
+  const sections: MenuSection[] = []
+  for (const section of input.sections) {
+    const menuItemIds: string[] = []
+    for (const row of section.rows) {
+      check(row && typeof row.price === 'string' && !('link' in row), 'Reopen the Menu upload and try again.')
+      const fields = readItemInput({ name: row.name, description: row.description, category: row.category })
+      const { name, description, category } = fields
+      check(name && name.length <= 80 && description !== undefined && description.length <= 500 && category)
+      const label = normal(name)
+      const base = description && label.replace(/ (?:to share|para compartir)$/, '')
+      const candidates = records.filter(item => item.category === category && normal(item.name) === label)
+      const matches = (candidates.length || !base || base === label ? candidates
+        : records.filter(item => item.category === category && normal(item.name) === base))
+        .filter(item => normal(item.description) === normal(description))
+      let item = matches[0]
+      const previousItem = item && snapshot.docs.find(doc => doc.id === item?.id)
+      const owner = previousItem?.get('kitchen_id')
+      check(owner == null || owner === reference.id, 'An Item belongs to another Kitchen. Check the catalogue before importing.', 409)
+      const nameOnly = previousItem && !description
+      if (nameOnly || matches.length > 1 || (!matches.length && candidates.some(item => !description || !item.description))) {
+        throw createError({ statusCode: 409, statusMessage: 'Check the catalogue for ambiguous Items.', data: { item: name } })
       }
-      sections.push({ id: randomUUID(), name: section.name.trim(), menuItemIds })
-    }
+      if (!item) {
+        item = { id: catalogue.doc().id, name, description, category, available: true }
+        records.push(item)
+      }
 
-    const menu: Menu = { name, description, published: false, theme: menuTheme(), items, sections }
-    const ref = menus.doc()
-    for (const { id, ...fields } of records.slice(stored)) transaction.create(catalogue.doc(id), fields)
-    transaction.create(ref, { ...menu, importSource: input.source })
-    return { id: ref.id, existing: false, itemCount: new Set(items.map(item => item.item_id)).size }
-  })
+      const options = choices(row.options)
+      const extras = choices(row.extras)
+      check(!options.length || !row.price, 'Choose a fixed price or named options.')
+      const commercial = readMenuItemFields({
+        ...(name !== item.name && { name }),
+        ...(row.price && { price: amount(row.price) }),
+        ...(options.length && { options }),
+        ...(extras.length && { extras }),
+      })
+      check(commercial)
+      const id = randomUUID()
+      items.push({ id, item_id: item.id, ...commercial })
+      menuItemIds.push(id)
+    }
+    sections.push({ id: randomUUID(), name: section.name.trim(), menuItemIds })
+  }
+
+  const menu: Menu = { name, description, published: false, theme: menuTheme(), items, sections }
+  const ref = menus.doc()
+  for (const { id, ...fields } of records.slice(stored)) transaction.create(catalogue.doc(id), fields)
+  transaction.create(ref, { ...menu, importSource: input.source })
+  return { id: ref.id, existing: false, itemCount: new Set(items.map(item => item.item_id)).size }
 }

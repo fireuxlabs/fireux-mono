@@ -1,13 +1,9 @@
 // packages/extensions/fireux-products/entities/Product/server/delete.ts
-import { createError, sendNoContent, type H3Event } from 'h3'
-import { readFixtureProduct } from './read'
+import type { Firestore, Transaction } from 'firebase-admin/firestore'
+import { createError } from 'h3'
+import { readProductDetail } from './read'
 
-export async function deleteProduct(event: H3Event) {
-  if (!isEntityEmulator(event)) throw createError({ statusCode: 403 })
-  const { uid } = await requireFirebaseUser(event)
-  await useFirestoreServer(event).runTransaction(async transaction => {
-    const { ref } = await readFixtureProduct(event, uid, transaction)
-    transaction.delete(ref)
-  })
-  return sendNoContent(event)
+export async function deleteProduct(db: Firestore, transaction: Transaction, appId: string, id: string) {
+  if (!await readProductDetail(db, appId, id, transaction)) throw createError({ statusCode: 404 })
+  transaction.delete(db.collection('products').doc(id))
 }

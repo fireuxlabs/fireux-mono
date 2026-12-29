@@ -2,4 +2,7 @@
 import { defineEventHandler } from 'h3'
 import { readKitchenCollection } from '../../../entities/Kitchen/server/read'
 
-export default defineEventHandler(readKitchenCollection)
+export default defineEventHandler(async (event) => {
+  const access = await requireEntityAccess(event, 'kitchen', 'list')
+  return readKitchenCollection(useFirestoreServer(event), await access.ids())
+})

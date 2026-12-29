@@ -13,17 +13,12 @@ for acquisition and [useProject](entities/Project/composables/useProject.ts) for
   the exact Project reference inside the write transaction. It returns the saved Project.
 - [Project Workspace](entities/Project/composables/useProjectWorkspace.ts)
   reads Detail for the Project selected by Workspace. Entry never creates one.
-  When [Workspace creation](../fireux-workspace/README.md) is enabled, a
-  separate bodyless POST `/api/project` establishes **My Project** with an
-  empty description.
-- `useProject().read()` reads Projects and `useProject().create(input)` supports named creation
-  through POST `/api/project` for existing participants.
-  [Creation](entities/Project/server/create.ts) checks App admission and participation
-  in the transaction. Only default creation can establish missing participation.
+- `useProject().read()` reads Projects. [Creation](entities/Project/server/create.ts)
+  accepts a name and optional description without writing participation or references.
+  The existing host admits neither Project creation nor deletion. The Workspace
+  adapter still requests initial creation with an empty body.
   New Projects use the [Project model](entities/Project/shared/project.model.ts)
   for name and description. Firestore generates the ID.
 
 The standalone page passes its route ID to
 [ProjectDetail](entities/Project/components/Detail.vue) for `useProject().read(id)`.
-
-A reference permits basic edits. Project deletion is denied outside the isolated Entity test.

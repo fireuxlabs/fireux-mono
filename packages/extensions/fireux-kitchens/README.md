@@ -22,9 +22,9 @@ name and description. Missing identity configuration reads as private (`visible:
 Currency can be absent until pricing Menu Items or recording expenses.
 Kitchens owns price validation for Menu and Shift. Menu prices accept
 nonnegative amounts with up to two decimal places.
-Firestore supplies the ID through the document path. Workspace
-creation writes only `My Kitchen` and an empty description alongside the typed
-AppUser reference in one transaction. Publication slugs, Place links, assignments and
+Firestore supplies the ID through the document path. [Creation](entities/Kitchen/server/create.ts)
+writes a name and description without creating membership or references.
+Publication slugs, Place links, assignments and
 audit metadata sit outside the active Kitchen contract. Existing stored
 fields are preserved.
 
@@ -36,7 +36,7 @@ untouched. The separate `menus` and `items` returned by
 [useKitchenWorkspace](entities/Kitchen/composables/useKitchenWorkspace.ts)
 operate on records in the Kitchen's subcollections.
 
-First creation establishes missing App participation and starts with no Menus.
+A new Kitchen starts with no Menus.
 [Menu creation](entities/Menu/server/create.ts) accepts a name and optional description.
 Each request creates a separate, empty, unpublished Linen Menu with a generated ID.
 A name is required. Kitchen creation and imports never add default Menus.
@@ -111,8 +111,8 @@ Logo editing, cover images and other branding controls remain deferred.
 
 The [native Kitchen layer](nuxt.config.ts) is consumed as `fireux-kitchens`
 by [Misebox](../../../projects/misebox/misebox-app/README.md).
-The [Kitchen domain](entities/Kitchen/server/read.ts) supplies `kitchen` and
-`kitchens` to [Workspace](../fireux-workspace/README.md). The verified caller’s
+[Server admission](../fireux-workspace/server/middleware/entity-access.ts)
+checks the configured Kitchen binding. The verified caller’s
 AppUser at `apps/{appId}/users/{uid}` must contain the exact `{ type: 'kitchen', id }`
 in `myWorkspaces` for private reads and updates. The server owns the
 array and rechecks the reference in write transactions.
@@ -126,22 +126,19 @@ Keep [edits](entities/Kitchen/composables/useKitchen.ts) scoped to the same
 account and Kitchen. A denied edit clears that Detail.
 
 [`useKitchenWorkspace()`](entities/Kitchen/composables/useKitchenWorkspace.ts)
-binds selection and first creation. `useKitchen().read(id)` supplies reactive Detail
+binds selection. `useKitchen().read(id)` supplies reactive Detail
 and `update(id, changes)` returns the saved Kitchen. [Item](entities/Item/composables/useItem.ts)
 and [Menu](entities/Menu/composables/useMenu.ts) accept Kitchen scope independently
 of Workspace. Use `read()` for Collection and `read(id)` for Detail.
-All three reject deletion outside the isolated Entity test. On explicit
-submission, `ensureKitchen` can establish the first eligible Kitchen and
-refresh membership. Item and Menu operations
+The host disallows Kitchen creation and all three deletions.
+Item and Menu operations
 remain scoped to the selected Kitchen. The [identity reader](entities/Kitchen/server/identity.ts)
 still accepts historical root `logo_image`, `currency` and `visible` values.
 The Kitchen response includes `menus.hello` and `menus.translation`. It omits
 the empty `items` placeholder. Existing stored fields remain intact.
-Entry never creates a Kitchen. [Workspace home](../../../docs/concepts/workspace.md#workspace-creation)
-offers explicit first creation through a bodyless POST `/api/kitchen` and edits
-the selected Kitchen’s name and description through the existing Kitchen update.
-[Workspace creation](../fireux-workspace/server/create.ts) checks the empty reference list
-inside the transaction and uses a generated Kitchen ID. Existing IDs remain valid.
+Entry never creates a Kitchen. The existing Workspace home still requests
+bodyless creation. The base endpoint does not provision a first Kitchen.
+Existing references continue to support reads and edits.
 
 The Kitchen Item catalogue stores name, description and category under
 `kitchens/{id}/items/{itemId}`. New Items require one [Item category](entities/Item/shared/item.model.ts)

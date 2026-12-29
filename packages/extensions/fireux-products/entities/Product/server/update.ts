@@ -1,15 +1,13 @@
 // packages/extensions/fireux-products/entities/Product/server/update.ts
-import { createError, readBody, type H3Event } from 'h3'
-import { readFixtureProduct } from './read'
+import type { Firestore, Transaction } from 'firebase-admin/firestore'
+import { createError } from 'h3'
+import { readProductDetail } from './read'
 import { readProductInput } from './input'
 
-export async function updateProduct(event: H3Event) {
-  if (!isEntityEmulator(event)) throw createError({ statusCode: 403 })
-  const { uid } = await requireFirebaseUser(event)
-  const changes = readProductInput(await readBody(event))
-  return useFirestoreServer(event).runTransaction(async transaction => {
-    const { ref, product } = await readFixtureProduct(event, uid, transaction)
-    transaction.update(ref, changes)
-    return { ...product, ...changes }
-  })
+export async function updateProduct(db: Firestore, transaction: Transaction, appId: string, id: string, input: unknown) {
+  const product = await readProductDetail(db, appId, id, transaction)
+  if (!product) throw createError({ statusCode: 404 })
+  const changes = readProductInput(input)
+  transaction.update(db.collection('products').doc(id), changes)
+  return { ...product, ...changes }
 }

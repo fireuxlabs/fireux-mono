@@ -1,6 +1,5 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/server/update.ts
-import { readWorkspaceChanges } from 'fireux-workspace/entity'
-import type { WorkspaceEntityScope } from 'fireux-workspace/server/read'
+import type { DocumentReference, Transaction } from 'firebase-admin/firestore'
 import { isCurrency } from 'fireux-core/currency'
 import { createError } from 'h3'
 import type { KitchenChanges } from '../shared/kitchen.model'
@@ -23,7 +22,7 @@ function readChanges(input: unknown): KitchenChanges {
     throw createError({ statusCode: 400, statusMessage: 'Choose a translation preference.' })
   }
 
-  const result = Object.keys(fields).length ? readWorkspaceChanges(fields) : { changes: {} }
+  const result = Object.keys(fields).length ? readEntityFields(fields) : { changes: {} }
   if ('error' in result) throw createError({ statusCode: 400, statusMessage: result.error })
   return {
     ...result.changes,
@@ -33,32 +32,30 @@ function readChanges(input: unknown): KitchenChanges {
   }
 }
 
-export async function updateKitchen(scope: WorkspaceEntityScope, readInput: () => Promise<unknown>) {
-  return scope.collection.firestore.runTransaction(async (transaction) => {
-    const { reference, kitchen } = await readKitchenDetail(scope, transaction)
+export async function updateKitchen(reference: DocumentReference, transaction: Transaction, input: unknown, signInProvider?: string) {
+  const { kitchen } = await readKitchenDetail(reference, transaction)
 
-    const { currency, visible, translation, ...fields } = readChanges(await readInput())
-    if (currency && kitchen.identity.currency && currency !== kitchen.identity.currency) {
-      throw createError({ statusCode: 409, statusMessage: 'Changing a configured Kitchen currency is unavailable.' })
-    }
+  const { currency, visible, translation, ...fields } = readChanges(input)
+  if (currency && kitchen.identity.currency && currency !== kitchen.identity.currency) {
+    throw createError({ statusCode: 409, statusMessage: 'Changing a configured Kitchen currency is unavailable.' })
+  }
 
-    if (visible && (!scope.signInProvider || scope.signInProvider === 'anonymous')) {
-      throw createError({ statusCode: 403, statusMessage: 'Sign in to list published Menus.' })
-    }
-    const identity = {
-      ...(currency && { currency }),
-      ...(visible !== undefined && { visible }),
-    }
-    const changes = {
-      ...fields,
-      ...(Object.keys(identity).length && { identity }),
-      ...(translation !== undefined && { menus: { translation } }),
-    }
-    transaction.set(reference, changes, { merge: true })
-    return {
-      ...kitchen, ...fields,
-      identity: { ...kitchen.identity, ...identity },
-      menus: { ...kitchen.menus, ...changes.menus },
-    }
-  })
+  if (visible && (!signInProvider || signInProvider === 'anonymous')) {
+    throw createError({ statusCode: 403, statusMessage: 'Sign in to list published Menus.' })
+  }
+  const identity = {
+    ...(currency && { currency }),
+    ...(visible !== undefined && { visible }),
+  }
+  const changes = {
+    ...fields,
+    ...(Object.keys(identity).length && { identity }),
+    ...(translation !== undefined && { menus: { translation } }),
+  }
+  transaction.set(reference, changes, { merge: true })
+  return {
+    ...kitchen, ...fields,
+    identity: { ...kitchen.identity, ...identity },
+    menus: { ...kitchen.menus, ...changes.menus },
+  }
 }

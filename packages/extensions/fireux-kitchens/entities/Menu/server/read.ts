@@ -1,6 +1,5 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/read.ts
 import type { DocumentData, DocumentReference, Transaction } from 'firebase-admin/firestore'
-import type { WorkspaceEntityScope } from 'fireux-workspace/server/read'
 import { readKitchenDetail } from '../../Kitchen/server/read'
 import { readMenuItemFields } from './input'
 import { readMenuTheme } from '../shared/theme'
@@ -82,8 +81,8 @@ export async function readItemMenus(kitchen: DocumentReference, itemId: string) 
   })
 }
 
-export async function readScopedMenu(scope: WorkspaceEntityScope, id: string, transaction: Transaction) {
-  const { reference: kitchen, kitchen: venue } = await readKitchenDetail(scope, transaction)
+export async function readScopedMenu(kitchenRef: DocumentReference, id: string, transaction: Transaction) {
+  const { reference: kitchen, kitchen: venue } = await readKitchenDetail(kitchenRef, transaction)
   const snapshot = await transaction.get(kitchenMenus(kitchen).doc(id))
   const menu = projectMenu(id, snapshot.data())
   if (!menu) throw createError({ statusCode: 404, statusMessage: 'Menu not found.' })

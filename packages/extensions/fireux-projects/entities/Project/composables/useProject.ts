@@ -30,7 +30,6 @@ export function useProject() {
 
   async function create(input: ProjectCreationInput, signal?: AbortSignal) {
     const saved = await $firebaseFetch('/api/project', { method: 'POST', body: input, signal })
-    if (!saved) throw new Error('Project creation returned no project.')
     void refreshNuxtData(collectionKey())
     return saved
   }
