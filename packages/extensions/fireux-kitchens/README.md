@@ -90,7 +90,14 @@ Kitchen-specific [page styles](app/assets/styles/workspace.css) live in this lay
 Kitchen, Item and Menu are sibling Entities. Kitchen owns the catalogue and
 supplies the scope for both Item and Menu operations.
 
-Future branches use `orders`, `ingredients`, `recipes`, `prep`,
+[Recipe](entities/Recipe/shared/recipe.model.ts) is independent of Kitchen.
+[useRecipe()](entities/Recipe/composables/useRecipe.ts) calls the
+[Recipe routes](server/api/recipe/) for `recipes/{id}`. The server validates
+instructions, inputs, expected yield and source. References do not activate
+Ingredient or Preparation workflows. Only the isolated test host grants
+Recipe access. There is no production binding or automatic migration.
+
+Future branches use `orders`, `ingredients`, `prep`,
 `stations`, `team` and `integrations` when their capabilities are implemented.
 The native preparation branch is `prep`. Stored historical branches retain
 their existing data.

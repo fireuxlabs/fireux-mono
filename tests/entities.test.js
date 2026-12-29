@@ -58,7 +58,7 @@ test('Local Entity CRUD', { timeout: 60000 }, async t => {
   const { idToken: other } = await guest()
   const run = randomUUID()
   let kitchenId
-  for (const type of ['project', 'product', 'kitchen', 'item', 'menu', 'client', 'portfolio', 'property']) {
+  for (const type of ['project', 'product', 'kitchen', 'item', 'menu', 'recipe', 'client', 'portfolio', 'property']) {
     await t.test(type, async () => {
       const nested = type === 'item' || type === 'menu'
       const binding = nested ? 'kitchen' : type
@@ -80,7 +80,7 @@ test('Local Entity CRUD', { timeout: 60000 }, async t => {
         const snapshot = await kitchenMenus(kitchen).get()
         return snapshot.docs.find(doc => doc.id === id)
       }
-      const pkg = nested ? 'kitchens' : name
+      const pkg = nested || type === 'recipe' ? 'kitchens' : name
       const router = createRouter()
       for (const [op, method] of [['index', 'get'], ['index', 'post'], ['id', 'get'], ['id', 'patch'], ['id', 'delete']]) {
         const route = op === 'index' ? '' : '/[' + (nested ? type + 'Id' : 'id') + ']'
@@ -117,6 +117,20 @@ test('Local Entity CRUD', { timeout: 60000 }, async t => {
       if (type === 'product') input.kind = 'product'
       if (type === 'item') input.category = 'food'
       const changes = { name: 'Updated' }
+      if (type === 'recipe') {
+        await api('', 'POST', 400, { method: ['Mix'] })
+        input.inputs = [
+          { kind: 'ingredient', reference_id: 'flour', quantity: 100, unit: 'g' },
+          { kind: 'preparation', reference_id: 'starter', quantity: 25, unit: 'g' },
+        ]
+        input.method = ['Mix', 'Rest']
+        input.yield = { quantity: 1, unit: 'loaf' }
+        input.source = { title: 'Test', url: 'https://example.test/recipe' }
+        input.output_preparation_id = 'bread'
+        changes.yield = null
+        changes.source = null
+        changes.output_preparation_id = null
+      }
       const denied = await handle({
         path: base, method: 'POST', context: { config },
         headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: JSON.stringify(input),
@@ -148,6 +162,25 @@ test('Local Entity CRUD', { timeout: 60000 }, async t => {
         assert.equal((await api('/' + doc.id, 'GET', 200)).name, doc.name)
         assert.equal((await stored(doc.id)).get('name'), doc.name)
       }
+      if (type === 'recipe') {
+        const ref = collection.doc(first.id)
+        assert.deepEqual((await stored(first.id)).data(), input)
+        const renamed = await api('/' + first.id, 'PATCH', 200, { name: ' Renamed ' })
+        assert.deepEqual(renamed, { ...first, name: 'Renamed' })
+        assert.equal((await ref.get()).get('name'), 'Renamed')
+        await ref.update({ private_note: 'Keep' })
+        const before = await ref.get()
+        for (const invalid of [
+          { kitchen_id: 'forbidden' }, { created: {} }, { name: ' ' }, { method: [''] },
+          { inputs: [{ ...input.inputs[0], reference_id: 'bad/id' }] },
+          { inputs: [{ ...input.inputs[0], kind: 'product' }] },
+          { yield: { quantity: 0, unit: 'g' } },
+          { source: { title: 'Test', url: 'https://person@example.test' } },
+          { source: { title: 'Test', url: 'https://example.test/' + 'é'.repeat(350) } },
+        ]) await api('/' + first.id, 'PATCH', 400, invalid)
+        await api('/' + first.id, 'PATCH', 404, changes, other)
+        assert.ok((await ref.get()).updateTime.isEqual(before.updateTime))
+      }
       if (type === 'menu') {
         const before = await stored(first.id)
         for (const command of [{ action: 'edit', name: 'Hidden' }, { action: 'publish' }, { published: true }, { items: [] }]) {
@@ -156,6 +189,13 @@ test('Local Entity CRUD', { timeout: 60000 }, async t => {
         assert.ok((await stored(first.id)).updateTime.isEqual(before.updateTime))
       }
       const saved = await api('/' + first.id, 'PATCH', 200, changes)
+      if (type === 'recipe') {
+        const expected = { name: 'Updated', description: input.description, inputs: input.inputs, method: input.method }
+        assert.deepEqual(saved, { id: first.id, ...expected })
+        assert.deepEqual((await stored(first.id)).data(), { ...expected, private_note: 'Keep' })
+        assert.deepEqual(await api('/' + first.id, 'GET', 200), saved)
+        assert.equal((await api('', 'GET', 200)).some(row => 'private_note' in row), false)
+      }
       assert.equal(saved.id, first.id)
       assert.equal(saved.name, 'Updated')
       assert.equal((await api('/' + first.id, 'GET', 200)).name, saved.name)

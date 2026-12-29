@@ -129,7 +129,7 @@ NODE_ENV=test GCLOUD_PROJECT=demo-fireux-entities \
 ```
 
 The active scope covers Project, Product, Kitchen, Item, Menu, Client,
-Portfolio and Property. The other 22 reviewed candidates remain deferred
+Portfolio, Property and Recipe. The other 21 reviewed candidates remain deferred
 or owned by their existing capabilities and do not constrain this contract.
 
 ## Entity and Workspace patterns
@@ -188,8 +188,12 @@ A financial event that uses a money value can have its own owner and lifecycle.
 
 ## Recipe ownership and Kitchen use
 
-Recipe can exist independently of a Kitchen. Current Recipe readers and
-commands remain Kitchen-scoped. The [December 5 decision record](../handoffs/2026-12-05-alpha-4-walking-mode.md#6-recipe--ownership-flagged-for-review)
+[Recipe](../../packages/extensions/fireux-kitchens/entities/Recipe/) has an
+independent ID at `recipes/{id}`. The layer provides `useRecipe()` and
+`/api/recipe`. Ingredient and Preparation IDs are references only. Hosting the
+code in the Kitchens package grants no Kitchen, App or user access.
+
+The [December 5 decision record](../handoffs/2026-12-05-alpha-4-walking-mode.md#6-recipe--ownership-flagged-for-review)
 reopened the prior User-only ownership decision. Chef attribution, Kitchen
 provenance, usage associations, publication, and legal ownership require
 distinct treatment. Editing, publication, and operational authority still

@@ -6,7 +6,7 @@ import { computed, effectScope, onScopeDispose, shallowRef, toRef, toValue, watc
 test('Each principal Entity composable exposes exactly four operations', async t => {
   const entities = {
     Project: 'projects', Product: 'products', Kitchen: 'kitchens', Item: 'kitchens',
-    Menu: 'kitchens', Client: 'clients', Portfolio: 'portfolios', Property: 'properties',
+    Menu: 'kitchens', Recipe: 'kitchens', Client: 'clients', Portfolio: 'portfolios', Property: 'properties',
   }
   const operations = ['create', 'delete', 'read', 'update']
   const user = shallowRef()
