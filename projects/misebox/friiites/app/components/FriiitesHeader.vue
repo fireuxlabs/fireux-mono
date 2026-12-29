@@ -1,19 +1,14 @@
+<!-- projects/misebox/friiites/app/components/FriiitesHeader.vue -->
 <template>
   <header class="friiites-header" data-friiites-header>
     <div class="friiites-header__inner">
       <NuxtLink class="friiites-header__brand" to="/" aria-label="Friiites home">
-        <AppBrandWordmark
-          light-src="/img/app/wordmark-light.png"
-          dark-src="/img/app/brand/wordmark-dark-transparent.png"
-          alt="Friiites"
-          size="medium"
-          loading="eager"
-        />
+        <img src="/img/app/wordmark-dark.png" alt="Friiites" />
       </NuxtLink>
 
       <nav class="friiites-header__actions" aria-label="Primary navigation">
-        <NuxtLink class="friiites-header__sign-in" to="/auth">
-          Sign in
+        <NuxtLink class="friiites-header__method" to="/#method">
+          Our method
         </NuxtLink>
 
         <details class="friiites-header__menu">
@@ -36,11 +31,8 @@
 </template>
 
 <script setup lang="ts">
-import { templateOneOrderingCopy } from 'fireux-misebox/runtime/models/template-one'
-
 const menuItems = [
   { label: 'Menu', to: '/#menu' },
-  { label: templateOneOrderingCopy.navigationLabel, to: '/#order-now' },
   { label: 'Franchise', to: '/#franchise' },
   { label: 'Misebox', to: '/#misebox' },
 ] as const
@@ -70,7 +62,7 @@ const menuItems = [
   min-width: 0;
 }
 
-.friiites-header__brand :deep(.fx-brand-wordmark.fx-brand-wordmark) {
+.friiites-header__brand img {
   display: block;
   width: 100%;
   max-width: none;
@@ -84,7 +76,7 @@ const menuItems = [
   align-items: center;
 }
 
-.friiites-header__sign-in,
+.friiites-header__method,
 .friiites-header__menu nav a {
   font-size: var(--text-xs);
   font-weight: var(--font-weight-extrabold);
@@ -92,15 +84,13 @@ const menuItems = [
   text-transform: uppercase;
 }
 
-.friiites-header__sign-in {
+.friiites-header__method {
   color: color-mix(in srgb, currentColor 78%, transparent);
 }
 
 .friiites-header__menu summary {
   background-color: color-mix(in srgb, var(--friiites-black) 88%, transparent);
-  background-image:
-    linear-gradient(rgb(var(--brand-accent-rgb) / 7%), rgb(0 0 0 / 8%)),
-    url('/img/template-one/charcoal-texture.webp');
+  background-image: linear-gradient(rgb(var(--brand-accent-rgb) / 7%), rgb(0 0 0 / 8%));
   background-position: center;
   background-size: auto, 16rem;
   background-blend-mode: normal, soft-light;
@@ -158,7 +148,7 @@ const menuItems = [
   border-bottom: 0;
 }
 
-.friiites-header__sign-in:hover,
+.friiites-header__method:hover,
 .friiites-header__menu nav a:hover {
   color: var(--friiites-gold);
 }
@@ -177,7 +167,7 @@ const menuItems = [
     gap: 0.55rem;
   }
 
-  .friiites-header__sign-in {
+  .friiites-header__method {
     font-size: 0.6875rem;
     letter-spacing: 0.06em;
   }

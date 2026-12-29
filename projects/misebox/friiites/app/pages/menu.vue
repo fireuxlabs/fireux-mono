@@ -1,10 +1,9 @@
+<!-- projects/misebox/friiites/app/pages/menu.vue -->
 <template>
-  <div />
+  <NuxtLink to="/#menu">Friiites menu</NuxtLink>
 </template>
 
 <script setup lang="ts">
-await navigateTo('/menus', {
-  redirectCode: 301,
-  replace: true,
-})
+definePageMeta({ alias: ['/menus'], layout: 'landing' })
+await navigateTo('/#menu', { replace: true })
 </script>

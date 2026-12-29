@@ -1,16 +1,17 @@
-import type {
-  AppPalette,
-  AppPaletteLayer,
-  WorkspacePalette,
-} from 'fireux-core/types/theme'
-import type { FireuxEntityManagement } from 'fireux-core/runtime/types/entity-management'
-import type { AppTypography } from 'fireux-core/types/theme'
-import type {
-  MenuManifestContent,
-  PublicMenuItem,
-} from 'fireux-kitchens/legacy/menu-detail'
+// packages/ecosystem/fireux-misebox/src/runtime/models/template-one.ts
+// Template inputs are presentation fields only. The publishing App owns availability.
+export type WorkspacePalette = Record<'canvas' | 'surface' | 'text' | 'text_muted', string>
+export type AppPaletteLayer = Record<'canvas_inverted' | 'ink' | 'accent' | 'accent_contrast', string>
+export type AppPalette = WorkspacePalette & AppPaletteLayer
+export type AppTypography = { display_family: string; body_family: string }
 
-export type { AppPalette, AppPaletteLayer, AppTypography, WorkspacePalette }
+export type TemplateOneMenuItem = {
+  id: string
+  name: string
+  description: string
+  imageUrl: string
+  addOns: readonly { label: string }[]
+}
 
 /** Misebox Template One preview presentation; not an Entity or App theme. */
 type PageStyleFontSource = 'system' | 'google'
@@ -30,7 +31,7 @@ type PageStyle = {
   font_family?: string
 }
 
-export type TemplateOneKitchenTier = FireuxEntityManagement['mode']
+export type TemplateOneKitchenTier = 'root' | 'workspace' | 'app'
 
 type TemplateOneAssetSources = Partial<
   Record<
@@ -70,8 +71,8 @@ export type TemplateOneSceneOneRequirements = {
 }
 
 export type TemplateOneMenuContent = {
-  menu: MenuManifestContent
-  makeItYours?: PublicMenuItem | null
+  menu?: { description?: string; sections: readonly { items: readonly TemplateOneMenuItem[] }[] }
+  makeItYours?: TemplateOneMenuItem | null
   menuHref?: string
   menuActionLabel?: string
 }
@@ -108,6 +109,7 @@ export type TemplateOneKitchenProjection = {
       offsetY: number
     }
   }
+  process: NonNullable<TemplateOneKitchenSpecimen['appProps']>['process']
   menu: TemplateOneMenuContent
   ordering: {
     artifacts: readonly TemplateOneMedia[]
@@ -123,16 +125,9 @@ export type TemplateOneKitchenProjection = {
     title: string
     description: string
     href: string
-    wordmarkLightSrc: string
-    wordmarkDarkSrc: string
     name: string
   }
   footer: {
-    eyebrow: string
-    title: string
-    description: string
-    workspaceTo: string
-    workspaceLabel: string
     origin: string
     links: readonly TemplateOneLink[]
   }

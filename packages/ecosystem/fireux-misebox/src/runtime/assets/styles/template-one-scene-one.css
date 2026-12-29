@@ -1,3 +1,4 @@
+/* packages/ecosystem/fireux-misebox/src/runtime/assets/styles/template-one-scene-one.css */
 
 .template-one-scene-one {
   position: relative;
@@ -11,7 +12,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: url('/img/template-one/charcoal-texture.webp') center / cover;
+  background: url('../../public/img/template-one/charcoal-texture.webp') center / cover;
   filter: grayscale(1);
   pointer-events: none;
 }
@@ -374,4 +375,30 @@
     margin-top: -18svh;
     transform: translateY(calc(var(--spacing) * 3));
   }
+}
+
+.template-one-scene-one__not-ready {
+  grid-column: 1 / -1;
+}
+
+.template-one-scene-one__method {
+  position: relative;
+  padding: clamp(1.5rem, 5vw, 5rem);
+  background: var(--template-one-surface);
+}
+
+.template-one-scene-one__method h2 {
+  margin-block-end: 1em;
+  font: 700 clamp(2rem, 5vw, 4rem) / 1 var(--template-one-display-family);
+}
+
+.template-one-scene-one__method ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: calc(var(--spacing) * 6);
+}
+
+.template-one-scene-one__method h3 {
+  color: var(--template-one-accent);
+  font-weight: var(--font-weight-bold);
 }

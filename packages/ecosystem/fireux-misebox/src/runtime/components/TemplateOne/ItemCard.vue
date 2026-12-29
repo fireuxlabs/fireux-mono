@@ -1,3 +1,4 @@
+<!-- packages/ecosystem/fireux-misebox/src/runtime/components/TemplateOne/ItemCard.vue -->
 <template>
   <article
     class="template-one-dish-card"
@@ -20,11 +21,11 @@
 </template>
 
 <script setup lang="ts">
-import type { PublicMenuItem } from 'fireux-kitchens/legacy/menu-detail'
+import type { TemplateOneMenuItem } from '../../models/template-one'
 
 withDefaults(
   defineProps<{
-    item: PublicMenuItem
+    item: TemplateOneMenuItem
     eyebrow?: string
     featured?: boolean
   }>(),

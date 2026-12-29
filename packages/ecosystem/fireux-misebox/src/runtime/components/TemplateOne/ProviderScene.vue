@@ -1,3 +1,4 @@
+<!-- packages/ecosystem/fireux-misebox/src/runtime/components/TemplateOne/ProviderScene.vue -->
 <template>
   <section
     id="misebox"
@@ -15,12 +16,7 @@
       :aria-label="`Visit ${content.name}`"
       data-landing-reveal="right"
     >
-      <AppBrandWordmark
-        :light-src="content.wordmarkLightSrc"
-        :dark-src="content.wordmarkDarkSrc"
-        :alt="content.name"
-        size="large"
-      />
+      {{ content.name }}
     </ULink>
   </section>
 </template>

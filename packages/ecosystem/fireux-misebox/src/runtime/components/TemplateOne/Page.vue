@@ -1,3 +1,4 @@
+<!-- packages/ecosystem/fireux-misebox/src/runtime/components/TemplateOne/Page.vue -->
 <template>
   <UPage class="template-one-page" :style="themeStyle">
     <div id="top" ref="landingRoot">
@@ -6,10 +7,11 @@
         :wordmark-src="projection.wordmarkSrc"
         :place-primary-color="projection.placePrimaryColor"
         :identity-alignment="projection.hero.identityAlignment"
+        :process="projection.process"
         :tagline="projection.hero.tagline"
         :palette="projection.palette"
         :typography="projection.typography"
-        :flagship-dish="projection.flagshipItem"
+        :flagship-item="projection.flagshipItem"
         :product-crop="projection.hero.productCrop"
         :requirements="projection.requirements"
         menu-to="#menu"
@@ -19,7 +21,7 @@
         :palette="projection.palette"
         :typography="projection.typography"
       />
-      <TemplateOneOrderingScene :content="projection.ordering" />
+      <TemplateOneOrderingScene v-if="projection.ordering.surfaces.length" :content="projection.ordering" />
       <TemplateOneFranchiseScene :content="projection.franchise" />
       <TemplateOneProviderScene :content="projection.provider" />
       <TemplateOneFooterScene

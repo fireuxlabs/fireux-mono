@@ -1,7 +1,8 @@
+/* packages/ecosystem/fireux-misebox/src/runtime/assets/styles/template-one-page.css */
 .template-one-page { color: var(--template-one-text); background: var(--template-one-canvas); font-family: var(--template-one-body-family); }
 .template-one-page :where(a):focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .template-one-page :where(h2, h3) { font-family: var(--template-one-display-family); }
-.template-one-lower { position: relative; display: grid; padding: clamp(calc(var(--spacing) * 10), 7vw, calc(var(--spacing) * 24)); color: var(--template-one-text); background: linear-gradient(rgb(0 0 0 / 24%), rgb(0 0 0 / 24%)), var(--template-one-canvas) url('/img/template-one/charcoal-texture.webp') center / cover; border-top: 1px solid color-mix(in srgb, var(--template-one-text) 14%, transparent); }
+.template-one-lower { position: relative; display: grid; padding: clamp(calc(var(--spacing) * 10), 7vw, calc(var(--spacing) * 24)); color: var(--template-one-text); background: linear-gradient(rgb(0 0 0 / 24%), rgb(0 0 0 / 24%)), var(--template-one-canvas) url('../../public/img/template-one/charcoal-texture.webp') center / cover; border-top: 1px solid color-mix(in srgb, var(--template-one-text) 14%, transparent); }
 .template-one-lower h2 { margin: 0; font-size: clamp(var(--text-4xl), 7vw, var(--text-7xl)); line-height: .9; letter-spacing: -.04em; text-transform: uppercase; }
 .template-one-lower p { max-width: 32rem; margin-top: calc(var(--spacing) * 4); color: var(--template-one-muted); font-size: clamp(var(--text-sm), 2vw, var(--text-lg)); line-height: 1.45; }
 .template-one-ordering { gap: clamp(calc(var(--spacing) * 10), 7vw, calc(var(--spacing) * 20)); }

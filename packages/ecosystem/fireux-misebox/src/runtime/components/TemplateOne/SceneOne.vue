@@ -1,3 +1,4 @@
+<!-- packages/ecosystem/fireux-misebox/src/runtime/components/TemplateOne/SceneOne.vue -->
 <template>
   <section
     class="template-one-scene-one"
@@ -22,14 +23,15 @@
         data-scene-layer="identity"
         data-landing-hero-part="heading"
       >
-        <h1 :id="titleId" class="sr-only">{{ name }}</h1>
-        <img
-          class="template-one-scene-one__wordmark"
-          :src="wordmarkSrc"
-          :alt="name"
-          loading="eager"
-          decoding="async"
-        />
+        <h1 :id="titleId">
+          <img
+            class="template-one-scene-one__wordmark"
+            :src="wordmarkSrc"
+            :alt="name"
+            loading="eager"
+            decoding="async"
+          />
+        </h1>
       </div>
       <div
         v-if="ready"
@@ -64,16 +66,17 @@
       </div>
       <div v-else class="template-one-scene-one__not-ready">
         <h1 class="fx-type-page-title" :id="titleId">{{ name }}</h1>
-        <p>Template One is not ready.</p>
-        <ul>
-          <li v-if="!requirements.wordmark">Canonical wordmark missing</li>
-          <li v-if="!requirements.palette">Effective palette missing</li>
-          <li v-if="!requirements.typography">Typography families missing</li>
-          <li v-if="!requirements.flagshipItem">
-            Unique flagship Item missing
-          </li>
-        </ul>
+        <p class="template-one-scene-one__tagline">{{ tagline.join(' ') }}</p>
       </div>
+    </div>
+    <div id="method" class="template-one-scene-one__method">
+      <h2>{{ process.title }}</h2>
+      <ol>
+        <li v-for="step in process.steps" :key="step.title">
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.body }}</p>
+        </li>
+      </ol>
     </div>
     <ULink
       v-if="showScrollCue"
@@ -95,6 +98,7 @@ import { computed } from 'vue'
 import type {
   AppPalette,
   AppTypography,
+  TemplateOneKitchenProjection,
   TemplateOneFlagshipItem,
   TemplateOneSceneOneRequirements,
 } from '../../models/template-one'
@@ -102,6 +106,7 @@ import type {
 const props = withDefaults(
   defineProps<{
     name: string
+    process: TemplateOneKitchenProjection['process']
     wordmarkSrc?: string
     placePrimaryColor: string
     present?: 'wordmark'

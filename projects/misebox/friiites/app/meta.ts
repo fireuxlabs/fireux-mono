@@ -1,6 +1,5 @@
-import { defineFireuxMeta } from 'fireux-core/runtime/app/literature/define-meta'
-
-export const metaContent = defineFireuxMeta({
+// projects/misebox/friiites/app/meta.ts
+export const metaContent = {
   app: {
     id: 'friiites',
     name: 'Friiites',
@@ -21,4 +20,4 @@ export const metaContent = defineFireuxMeta({
     description:
       'Hand-cut fries, brined and triple-fried in beef tallow. Developed in Switzerland.',
   },
-})
+} as const

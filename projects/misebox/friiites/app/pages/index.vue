@@ -1,57 +1,26 @@
+<!-- projects/misebox/friiites/app/pages/index.vue -->
 <template>
-  <TemplateOnePage v-if="projection" :projection="projection" />
+  <TemplateOnePage :projection="projection" />
 </template>
 
 <script setup lang="ts">
-import { useFetch } from 'nuxt/app'
-
 import TemplateOnePage from 'fireux-misebox/runtime/components/TemplateOne/Page.vue'
 import {
   createTemplateOneFixtureProjection,
   findLandingTemplateBrand,
 } from 'fireux-misebox/runtime/content/template-one-fixtures'
-import type { MenuDetailPayload } from 'fireux-kitchens/legacy/menu-detail'
-import type { KitchenFlagshipItemResult } from 'fireux-kitchens/runtime/kitchen/server/items/flagship-projection'
+import { metaContent } from '../meta'
 
-const kitchen = findLandingTemplateBrand('friiites')!
-const [{ data: menuResult }, { data: flagshipResult }] = await Promise.all([
-  useFetch<MenuDetailPayload>('/api/menus/friiites'),
-  useFetch<KitchenFlagshipItemResult>(
-    '/api/kitchens/5dGJgdjDv7Zi0tjva61O/flagship-dish',
-    {
-      query: { appId: 'friiites' },
-    }
-  ),
-])
-const projection = computed(() => {
-  if (menuResult.value?.kind !== 'manifest') return null
-  return createTemplateOneFixtureProjection({
-    kitchen,
-    flagshipItem: flagshipResult.value?.dish || null,
-    menu: {
-      menu: menuResult.value.manifest.content,
-      menuHref: '/menus',
-      menuActionLabel: 'Browse menu',
-    },
-    media: (path) => `/img/app/${path}`,
-  })
-})
+definePageMeta({ layout: 'landing' })
+useSeoMeta(metaContent.seo)
 
-definePageMeta({
-  layout: 'landing',
-  nav: {
-    key: 'home',
-    label: 'Home',
-    icon: 'i-lucide-home',
-    desktop: true,
-    mobile: true,
-    menus: ['landing'],
-  },
-})
-
-useSeoMeta({
-  title: 'Friiites · Hand-cut, brined and triple-fried',
-  description:
-    'A fries place developed in Switzerland. Hand-cut, brined and triple-fried in beef tallow.',
+const kitchen = findLandingTemplateBrand(metaContent.app.id)!
+const link = publishedMenuLink(useRuntimeConfig().public.menuUrl)
+const menuHref = link?.split('/')[4] === kitchen.appProps.kitchenId ? link : undefined
+const projection = createTemplateOneFixtureProjection({
+  kitchen,
+  flagshipItem: null,
+  menu: { menuHref, menuActionLabel: 'Browse menu' },
+  media: path => `/img/app/${path}`,
 })
 </script>

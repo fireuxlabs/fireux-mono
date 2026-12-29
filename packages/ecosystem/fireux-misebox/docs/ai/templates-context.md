@@ -69,11 +69,10 @@ injected owner data.
   order is never a fallback. Dish owns food imagery. Optional App Brand Asset
   roles such as marks and patterns remain unapproved until their owner records
   canonical role and usage metadata.
-  `kitchen/server/items/flagship-projection.ts` reads only identity and
-  presentation fields, so unrelated price validation stays with commercial
-  consumers. It validates the explicit Kitchen path and reads the canonical
-  root before projecting the saved flagship choice. App inputs remain request
-  context. Main App previews can read a tenant Kitchen by its explicit ID.
+  The native public Menu does not publish a flagship image. Friiites shows
+  its authored method with no featured dish. Only a configured customer link
+  for the recorded Kitchen can appear. The tenant has no ordering endpoints
+  or internal brand-asset reader. See [the tenant page](../../../../projects/misebox/friiites/app/pages/index.vue).
 - The `/templates` catalogue selects one Kitchen, displays its effective
   presentation inputs, checks Kitchen-level template readiness, and lists
   compatible presentations. The readiness check reports supplied values and

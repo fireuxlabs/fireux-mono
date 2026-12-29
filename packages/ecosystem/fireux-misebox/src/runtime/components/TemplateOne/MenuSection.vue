@@ -1,3 +1,4 @@
+<!-- packages/ecosystem/fireux-misebox/src/runtime/components/TemplateOne/MenuSection.vue -->
 <template>
   <section
     id="menu"
@@ -9,7 +10,8 @@
       <div>
         <h2 class="fx-type-section-title">Menu</h2>
         <span aria-hidden="true" />
-        <p v-if="content.menu.description">{{ content.menu.description }}</p>
+        <p v-if="content.menu?.description">{{ content.menu.description }}</p>
+        <p v-if="!content.menuHref && !items.length">Menu availability has not been confirmed.</p>
         <NuxtLink
           v-if="content.menuHref && content.menuActionLabel"
           :to="content.menuHref"
@@ -26,6 +28,7 @@
     </div>
 
     <div
+      v-if="dishes.length"
       class="template-one-menu__grid"
       data-landing-reveal="up"
       style="--landing-reveal-delay: 80ms"
@@ -63,7 +66,7 @@ const props = defineProps<{
 }>()
 
 const items = computed(() =>
-  props.content.menu.sections.flatMap((section) => section.items)
+  props.content.menu?.sections.flatMap(section => section.items) ?? []
 )
 const makeItYours = computed(
   () =>

@@ -1,9 +1,5 @@
-import { type TemplateOneKitchenSpecimen } from '../models/template-one'
-import {
-  compactAppPalette,
-  workspacePaletteFromApp,
-} from 'fireux-core/runtime/utils/theme-palette'
-import type { AppPalette } from 'fireux-core/types/theme'
+// packages/ecosystem/fireux-misebox/src/runtime/content/template-one-fixtures.ts
+import type { TemplateOneKitchenSpecimen } from '../models/template-one'
 export { createTemplateOneFixtureProjection } from '../utils/template-one-fixture-projection'
 
 const rootProps = (
@@ -38,18 +34,19 @@ const defaultMenuPageStyle = {
   title_font_source: 'system',
 } as const
 
-const friiitesAppPalette = {
+const friiitesWorkspacePalette = {
   canvas: '#181817',
   surface: '#242321',
-  canvas_inverted: '#f3e9d2',
   text: '#f3e9d2',
   text_muted: '#bdb6a5',
+} as const
+
+const friiitesAppPalette = {
+  canvas_inverted: '#f3e9d2',
   ink: '#181817',
   accent: '#d99a22',
   accent_contrast: '#181817',
-} as const satisfies AppPalette
-
-const friiitesWorkspacePalette = workspacePaletteFromApp(friiitesAppPalette)
+} as const
 
 export const landingTemplateBrands = [
   {
@@ -82,7 +79,7 @@ export const landingTemplateBrands = [
       kitchenId: '5dGJgdjDv7Zi0tjva61O',
       template: 'template-one',
       note: 'Real App consumer; template selection persistence remains to be modelled.',
-      palette: compactAppPalette(friiitesAppPalette, friiitesWorkspacePalette),
+      palette: friiitesAppPalette,
       typography: {
         display_family:
           "Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif",

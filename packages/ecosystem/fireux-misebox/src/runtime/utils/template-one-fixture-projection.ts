@@ -1,4 +1,4 @@
-import { resolveAppPalette } from 'fireux-core/runtime/utils/theme-palette'
+// packages/ecosystem/fireux-misebox/src/runtime/utils/template-one-fixture-projection.ts
 import {
   projectTemplateOneKitchen,
   type TemplateOneFlagshipItem,
@@ -19,12 +19,7 @@ export const createTemplateOneFixtureProjection = (input: {
   const { kitchen, media } = input
   if (!kitchen.workspaceProps || !kitchen.appProps)
     throw new Error(`${kitchen.name} is not configured for Template One`)
-  const palette = resolveAppPalette(
-    kitchen.workspaceProps.palette,
-    kitchen.appProps.palette
-  )
-  if (!palette)
-    throw new Error(`${kitchen.name} has no effective Template One palette`)
+  const palette = { ...kitchen.workspaceProps.palette, ...kitchen.appProps.palette }
   const isFriiites = kitchen.id === 'friiites'
   const asset = (friiites: string, deanos: string) =>
     media(isFriiites ? friiites : deanos)
@@ -37,6 +32,7 @@ export const createTemplateOneFixtureProjection = (input: {
     typography: kitchen.appProps.typography,
     flagshipItem: input.flagshipItem,
     hero: kitchen.appProps.sceneOne,
+    process: kitchen.appProps.process,
     menu: input.menu,
     ordering: {
       artifacts: [
@@ -56,43 +52,7 @@ export const createTemplateOneFixtureProjection = (input: {
           alt: `${kitchen.name} takeaway`,
         },
       ],
-      surfaces: [
-        {
-          label: 'Table',
-          icon: 'i-lucide-utensils',
-          description: 'Order from your table.',
-          action: 'Table menu',
-          to: isFriiites ? '/friiites.table' : '#menu',
-        },
-        {
-          label: 'Kiosk',
-          icon: 'i-lucide-monitor',
-          description: 'Build your order on the in-store screen.',
-          action: 'Kiosk menu',
-          to: isFriiites ? '/friiites.kiosk' : '#menu',
-        },
-        {
-          label: 'Delivery',
-          icon: 'i-lucide-bike',
-          description: 'Send your order to your door.',
-          action: 'Delivery menu',
-          to: isFriiites ? '/friiites.delivery' : '#menu',
-        },
-        {
-          label: 'Collection',
-          icon: 'i-lucide-shopping-bag',
-          description: 'Order ahead and collect.',
-          action: 'Collection menu',
-          to: isFriiites ? '/friiites.collection' : '#menu',
-        },
-        {
-          label: 'Counter',
-          icon: 'i-lucide-chef-hat',
-          description: 'Order with the team at the counter.',
-          action: 'Staff sign in',
-          to: isFriiites ? '/auth' : '#menu',
-        },
-      ],
+      surfaces: [],
     },
     franchise: {
       title: 'Franchise',
@@ -120,21 +80,13 @@ export const createTemplateOneFixtureProjection = (input: {
       title: 'Powered by Misebox',
       description: `The kitchen system behind ${kitchen.name}.`,
       href: 'https://misebox.app',
-      wordmarkLightSrc: '/img/ecosystem/wordmark-light.png',
-      wordmarkDarkSrc: '/img/ecosystem/wordmark-dark.png',
       name: 'Misebox',
     },
     footer: {
-      eyebrow: 'Kitchen operations',
-      title: `Manage ${kitchen.name} in Misebox.`,
-      description:
-        'Menus, dishes, recipes, preparation and orders stay connected in the Kitchen Workspace.',
-      workspaceTo: isFriiites ? '/' : '/get-started',
-      workspaceLabel: 'Enter Workspace',
       origin: `${kitchen.name} · Developed in Switzerland`,
       links: [
         { label: 'Menu', to: '#menu' },
-        { label: 'Order', to: '#order-now' },
+        { label: 'Our method', to: '#method' },
         { label: 'Franchise', to: '#franchise' },
       ],
     },

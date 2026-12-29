@@ -1,3 +1,4 @@
+<!-- packages/ecosystem/fireux-misebox/src/runtime/components/TemplateOne/FooterScene.vue -->
 <template>
   <footer id="footer" class="template-one-footer" data-landing-scene="footer">
     <div
@@ -11,17 +12,6 @@
         :alt="name"
         loading="lazy"
       />
-      <div>
-        <p class="template-one-footer__eyebrow">{{ content.eyebrow }}</p>
-        <h2 class="fx-type-section-title">{{ content.title }}</h2>
-        <p>{{ content.description }}</p>
-        <NuxtLink
-          class="template-one-footer__workspace"
-          :to="content.workspaceTo"
-          >{{ content.workspaceLabel }}
-          <span aria-hidden="true">→</span></NuxtLink
-        >
-      </div>
     </div>
     <ULink
       class="template-one-footer__provider"
@@ -30,13 +20,7 @@
       rel="noopener noreferrer"
       data-landing-reveal="up"
     >
-      <span>Powered by</span
-      ><AppBrandWordmark
-        :light-src="provider.wordmarkLightSrc"
-        :dark-src="provider.wordmarkDarkSrc"
-        :alt="provider.name"
-        size="small"
-      />
+      <span>Powered by</span> {{ provider.name }}
     </ULink>
     <div class="template-one-footer__base" data-landing-reveal="up">
       <nav aria-label="Footer navigation">

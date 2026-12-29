@@ -1,8 +1,9 @@
+<!-- projects/misebox/friiites/app/components/FriiitesOrderBanner.vue -->
 <template>
-  <aside class="friiites-order-banner" aria-label="Order Friiites">
+  <aside class="friiites-order-banner" aria-label="Friiites Interlaken">
     <p>Friiites Interlaken</p>
 
-    <NuxtLink to="/menus">Browse menu</NuxtLink>
+    <NuxtLink to="/#menu">Menu</NuxtLink>
   </aside>
 </template>
 

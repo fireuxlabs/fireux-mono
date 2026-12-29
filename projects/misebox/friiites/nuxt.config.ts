@@ -1,31 +1,20 @@
-import { defineFireuxApp } from 'fireux-app/config'
+// projects/misebox/friiites/nuxt.config.ts
+import { metaContent } from './app/meta'
 
-export default defineFireuxApp({
-  ecosystem: 'misebox',
-  projectId: 'misebox',
-  ecosystemId: 'misebox',
-  id: 'friiites',
-  context:
-    'Friiites presents a Swiss-developed fries concept centred on hand-cut, brined potatoes triple-fried in beef tallow. Brand storytelling and confirmed menu availability remain separate.',
-  name: 'Friiites',
-  shortName: 'Friiites',
-  role: 'tenant',
-  seo: {
-    siteUrl: 'https://friiites.web.app',
-  },
-  workspaceConfig: {
-    kitchen: {
-      canCreate: false,
+export default defineNuxtConfig({
+  extends: ['fireux-misebox/nuxt'],
+  css: ['~/assets/styles/main.css'],
+  app: {
+    head: {
+      title: metaContent.app.name,
+      link: [{ rel: 'icon', href: '/img/app/favicon.ico' }],
+      meta: [{ name: 'robots', content: 'noindex' }],
     },
   },
-  modules: [
-    'fireux-places',
-    'fireux-go-qr',
-    'fireux-sproochli',
-  ],
-  extends: [
-    'fireux-misebox/kitchen-layer',
-    'fireux-core',
-    'fireux-places/layer',
-  ],
+  runtimeConfig: {
+    public: {
+      fireux: { appId: metaContent.app.id, role: 'tenant', siteUrl: 'https://friiites.web.app' },
+      menuUrl: '',
+    },
+  },
 })
