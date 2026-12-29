@@ -9,5 +9,11 @@ The [FireUX App](../../../projects/fireux/fireux-app/nuxt.config.ts) selects
 the Project and Workspace layers. The App opts into guest Auth.
 The layer supplies the [Firebase binding](src/config/firebase/ecosystem.config.ts).
 
+[Lifeguard Community](../../../projects/fireux/lifeguard-community/nuxt.config.ts)
+uses registered sign-in through Core. Supply its Web App registration using
+`NUXT_FIREBASE_APP_ID` at build time or `NUXT_PUBLIC_FIREBASE_CLIENT_APP_ID`
+at runtime. The forum and programme demo uses session memory and clears
+participation on sign-out or account change. It issues no credentials.
+
 The [historical module](src/module.ts) depends on retired Core wiring.
 [Projects](../../extensions/fireux-projects/README.md) owns Project operations.

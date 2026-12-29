@@ -1,7 +1,7 @@
+// projects/werkbox/richies-reinigung/app/meta.ts
 // Concurrent edit — 2026-07-21 12:17 CEST — Cleanbox-to-Werkbox app migration: preserve Richies identity under Werkbox.
-import { defineFireuxMeta } from 'fireux-core/runtime/app/literature/define-meta'
 
-export const metaContent = defineFireuxMeta({
+export const metaContent = {
   app: {
     id: 'richies-reinigung',
     name: 'Richies',
@@ -22,4 +22,4 @@ export const metaContent = defineFireuxMeta({
     description:
       'Professional cleaning services for homes and businesses in Interlaken, Lauterbrunnen, and Wengen.',
   },
-})
+} as const

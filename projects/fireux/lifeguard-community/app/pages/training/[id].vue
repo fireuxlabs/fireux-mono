@@ -1,3 +1,4 @@
+<!-- projects/fireux/lifeguard-community/app/pages/training/[id].vue -->
 <template>
   <div class="community-page">
     <NuxtLink to="/training">← All programmes</NuxtLink>
@@ -11,7 +12,7 @@
           <strong>Recorded completion criterion:</strong>
           {{ programme.completion }}
         </p>
-        <p v-if="!isAuthenticated">
+        <p v-if="!member">
           Sign in to enrol. Demo participation stays in this browser session.
         </p>
         <template v-else
@@ -40,12 +41,10 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useAuth } from 'fireux-core/runtime/composables/fireux/firebase/useAuth'
 import { useCommunityDemo } from '../../composables/useCommunityDemo'
 definePageMeta({ layout: 'landing' })
 const route = useRoute()
-const { isAuthenticated } = useAuth()
-const { programmes, enrolments, enrol, complete } = useCommunityDemo()
+const { member, programmes, enrolments, enrol, complete } = useCommunityDemo()
 const programme = computed(() =>
   programmes.find((item) => item.id === String(route.params.id))
 )

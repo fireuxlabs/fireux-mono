@@ -1,3 +1,4 @@
+<!-- projects/werkbox/richies-reinigung/app/pages/index.vue -->
 <!-- Concurrent edit — 2026-07-21 12:17 CEST — Cleanbox-to-Werkbox app migration: preserve the Richies contact landing with consistent geography. -->
 <template>
   <div class="brand-landing">
@@ -32,7 +33,7 @@
           Hire Richie
         </NuxtLink>
         <NuxtLink class="btn outline" to="tel:+41789520500">
-          <Icon name="i-lucide-phone" />
+          <UIcon name="i-lucide-phone" />
           +41 78 952 05 00
         </NuxtLink>
       </div>
@@ -41,17 +42,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({
-  layout: 'landing',
-  nav: {
-    key: 'home',
-    label: 'Home',
-    icon: 'i-lucide-home',
-    desktop: true,
-    mobile: true,
-    menus: ['landing'],
-  },
-})
+definePageMeta({ layout: false })
 
 useSeoMeta({
   title: 'Richies Reinigung — Cleaning services around Interlaken',

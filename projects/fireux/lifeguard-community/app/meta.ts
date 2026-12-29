@@ -1,6 +1,5 @@
-import { defineFireuxMeta } from 'fireux-core/runtime/app/literature/define-meta'
-
-export const metaContent = defineFireuxMeta({
+// projects/fireux/lifeguard-community/app/meta.ts
+export const metaContent = {
   app: {
     id: 'lifeguard-community',
     name: 'Lifeguard Community',
@@ -21,4 +20,4 @@ export const metaContent = defineFireuxMeta({
     description:
       'A member community for lifeguard discussion and extracurricular learning.',
   },
-})
+} as const

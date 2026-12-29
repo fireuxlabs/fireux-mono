@@ -1,3 +1,4 @@
+<!-- projects/fireux/lifeguard-community/app/layouts/landing.vue -->
 <template>
   <div class="community-shell">
     <header class="community-header">
@@ -7,7 +8,7 @@
         <NuxtLink to="/training">Training</NuxtLink>
         <NuxtLink to="/merchandise">Merchandise</NuxtLink>
         <NuxtLink :to="memberTarget">{{
-          isAuthenticated ? 'My community' : 'Join'
+          member ? 'My community' : 'Join'
         }}</NuxtLink>
       </nav>
     </header>
@@ -26,11 +27,10 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useAuth } from 'fireux-core/runtime/composables/fireux/firebase/useAuth'
 
-const { isAuthenticated } = useAuth()
+const { member } = useCommunityDemo()
 const memberTarget = computed(() =>
-  isAuthenticated.value ? '/member' : '/auth'
+  member.value ? '/member' : '/account'
 )
 </script>
 

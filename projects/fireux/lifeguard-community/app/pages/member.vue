@@ -1,5 +1,6 @@
+<!-- projects/fireux/lifeguard-community/app/pages/member.vue -->
 <template>
-  <div class="community-page">
+  <div v-if="member" class="community-page">
     <p class="community-kicker">Member area · Demo</p>
     <h1>Your community participation.</h1>
     <p class="community-intro">
@@ -29,14 +30,16 @@
       </article>
     </section>
   </div>
+  <div v-else class="community-page">
+    <h1>My community</h1>
+    <UButton to="/account" label="Sign in to view your participation" />
+  </div>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useAuthRedirect } from 'fireux-core/runtime/composables/fireux/firebase/useAuthRedirect'
 import { useCommunityDemo } from '../composables/useCommunityDemo'
 definePageMeta({ layout: 'landing' })
-useAuthRedirect()
-const { enrolments, eligibleForCap } = useCommunityDemo()
+const { member, enrolments, eligibleForCap } = useCommunityDemo()
 const enrolledCount = computed(() => Object.keys(enrolments.value).length)
 </script>

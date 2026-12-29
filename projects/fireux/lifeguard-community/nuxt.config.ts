@@ -1,18 +1,22 @@
-import { defineFireuxApp } from 'fireux-app/config'
+// projects/fireux/lifeguard-community/nuxt.config.ts
+import { metaContent } from './app/meta'
 
-export default defineFireuxApp({
-  ecosystem: 'fireux',
-  projectId: 'fireux',
-  ecosystemId: 'fireux',
-  id: 'lifeguard-community',
-  context:
-    'Lifeguard Community provides a place for member discussion and extracurricular learning. Community material should remain distinguishable from official qualifications or accredited training.',
-  name: 'Lifeguard Community',
-  shortName: 'Lifeguard Community',
-  databaseId: 'lifeguard-community',
-  role: 'standalone',
-  seo: {
-    staticPaths: ['/forum', '/training', '/merchandise'],
-    noindexPaths: ['/member', '/member/**'],
+export default defineNuxtConfig({
+  extends: ['fireux-fireux/nuxt'],
+  app: {
+    head: {
+      title: metaContent.app.name,
+      link: [{ rel: 'icon', href: '/img/app/favicon.ico' }],
+    },
+  },
+  routeRules: {
+    '/member': { headers: { 'X-Robots-Tag': 'noindex', 'Cache-Control': 'private, no-store' } },
+  },
+  runtimeConfig: {
+    firebase: { databaseId: 'lifeguard-community' },
+    public: {
+      fireux: { appId: metaContent.app.id, role: 'standalone' },
+      firebaseClient: { appId: process.env.NUXT_FIREBASE_APP_ID ?? '', anonymous: false },
+    },
   },
 })

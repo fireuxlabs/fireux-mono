@@ -1,3 +1,4 @@
+<!-- projects/fireux/lifeguard-community/app/pages/forum/index.vue -->
 <template>
   <div class="community-page">
     <p class="community-kicker">Member forum · Demo</p>
@@ -26,7 +27,7 @@
     </section>
     <section class="community-card">
       <h2>Start a Demo topic</h2>
-      <p v-if="!isAuthenticated">
+      <p v-if="!member">
         Sign in to post. Topics stay in this browser session.
       </p>
       <form v-else @submit.prevent="submit">
@@ -38,32 +39,27 @@
         />
         <UButton type="submit">Post topic in this browser session</UButton>
       </form>
-      <NuxtLink v-if="!isAuthenticated" to="/auth">Sign in to post</NuxtLink>
+      <NuxtLink v-if="!member" to="/account">Sign in to post</NuxtLink>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useAuth } from 'fireux-core/runtime/composables/fireux/firebase/useAuth'
 import { useCommunityDemo } from '../../composables/useCommunityDemo'
 
 definePageMeta({ layout: 'landing' })
-const { currentUser, isAuthenticated } = useAuth()
-const { topics, addTopic } = useCommunityDemo()
+const { member, topics, addTopic } = useCommunityDemo()
 const title = ref('')
 const body = ref('')
+watch(() => member.value?.uid, () => {
+  title.value = ''
+  body.value = ''
+}, { flush: 'sync' })
 function submit() {
-  if (!isAuthenticated.value || !title.value.trim() || !body.value.trim())
+  if (!member.value || !title.value.trim() || !body.value.trim())
     return
-  addTopic(
-    {
-      category: 'Daily practice',
-      title: title.value.trim(),
-      body: body.value.trim(),
-    },
-    currentUser.value?.displayName || 'Community member'
-  )
+  addTopic({ category: 'Daily practice', title: title.value.trim(), body: body.value.trim() })
   title.value = ''
   body.value = ''
 }

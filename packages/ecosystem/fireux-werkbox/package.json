@@ -6,6 +6,7 @@
   "type": "module",
   "exports": {
     ".": "./src/module.ts",
+    "./nuxt": "./nuxt.config.ts",
     "./layer": "./src/runtime/nuxt.config.ts",
     "./config/*": "./src/config/*",
     "./runtime/*.vue": "./src/runtime/*.vue",

@@ -1,3 +1,4 @@
+<!-- packages/ecosystem/fireux-werkbox/docs/ai/werkbox-context.md -->
 # Werkbox GPT Context
 
 Updated: 2026-11-02
@@ -19,6 +20,10 @@ This scope covers the Werkbox ecosystem package, Werkbox project apps, and the
 way shared work domains are composed into Werkbox. It does not transfer shared
 Job, Place, Company, profile, or other reusable domain authority into the
 ecosystem package.
+
+[Richies](../../../../../projects/werkbox/richies-reinigung/nuxt.config.ts) uses
+[the native Werkbox layer](../../nuxt.config.ts). Its phone and email links do
+not provision a Workspace, write Job data or confer access to the main App.
 
 ## Refresh and authority
 
