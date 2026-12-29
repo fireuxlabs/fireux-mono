@@ -20,7 +20,6 @@
     "fireux-fireux": "workspace:*",
     "fireux-go-qr": "workspace:*",
     "h3": "catalog:",
-    "modqr": "^1.0.4",
     "nuxt": "catalog:",
     "qrcode": "^1.5.4",
     "stripe": "catalog:",

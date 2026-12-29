@@ -1,15 +1,20 @@
-import { defineFireuxEcosystem } from 'fireux-ecosystem/config'
+// projects/sharer/sharer-app/nuxt.config.ts
+import { metaContent } from './app/meta'
 
-export default defineFireuxEcosystem({
-  ecosystem: 'sharer',
-  extends: ['fireux-core', 'fireux-sharer/layer'],
-  projectId: 'sharer-ecosystem',
-  ecosystemId: 'sharer',
-  id: 'sharer-app',
-  context:
-    'Sharer provides personal sharing profiles and branded public link pages. Each profile collects the links and content its owner chooses to share.',
-  name: 'Sharer',
-  shortName: 'Sharer',
-  role: 'global',
-  authEnabled: true,
+const appId = metaContent.app.id
+
+export default defineNuxtConfig({
+  extends: ['fireux-sharer/nuxt'],
+  ui: { fonts: false },
+  app: {
+    head: {
+      title: metaContent.app.name,
+      link: [{ rel: 'icon', href: '/img/app/favicon.ico' }],
+      meta: [{ name: 'robots', content: 'noindex' }],
+    },
+  },
+  runtimeConfig: {
+    fireux: { shareProfileAppId: appId },
+    public: { fireux: { appId, role: 'global' } },
+  },
 })

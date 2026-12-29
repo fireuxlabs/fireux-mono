@@ -1,3 +1,4 @@
+<!-- docs/concepts/sharer.md -->
 # Sharer ecosystem map
 
 Updated: 2026-08-27
@@ -33,45 +34,31 @@ product boundary.
 
 ## Product boundary
 
-Sharer owns one persistent Share Profile whose ordered links can be presented
-through the naked `/shared/:handle` public doorway. Every route beneath
-`/shared/**` renders without the ordinary App shell by default. The global App provides the free Sharer-branded
-experience. A premium customer receives a genuine tenant App with its own name,
-brand assets, installable PWA, Hosting target, and direct profile doorway.
+Sharer owns one persistent `share_profiles/{appId}` document per App.
+The global App exposes its links at `/shared`. Kjordi uses its tenant root.
+Both surfaces display the same ordered fields, independent of Firebase sign-in.
+Only the running App may supply the ID. The read-only transaction checks
+active App admission before reading the document and returns validated public
+links. It never lists profiles or returns audit fields.
 
-Public profile reading remains anonymous. A signed-in App admin or configured
-FireUX developer receives a management doorway from the otherwise public
-surface; Core-owned Auth and guarded dashboard routes remain the authority for
-that access.
-
-Kjordi is the first real tenant. It proves the tenant registration, brand
-boundary, and App-bound Share Profile path. The package owns one persisted
-`share_profiles/{appId}` document, a guarded social-links admin editor, and an
-anonymous public reader. The first tenant proves the social-link button and Go
-QR presentation path. Supported platforms may also derive optional public
-metadata from the saved social URL; YouTube channel statistics are the first
-proof. Enrichment flattens comparable follower, content, view, reaction,
-comment, share, and profile-view values without converting missing values to
-zero or claiming cross-platform followers are unique people. A failed or
-unconfigured enrichment never hides the underlying link.
-
-Go QR remains a provider. Sharer supplies a profile or link URL as the target
-and owns why that target is shared. The provider owns QR transport and
-rendering. Neither side copies the other's data authority.
+Each link opens its destination directly. A visitor can also display a code
+generated locally by Go QR. A rendering failure leaves the link available.
+The native Apps do not register the historical admin editor, write handlers
+or optional social statistics. Enable those capabilities only after verifying
+their respective authority and provider contracts. Dynamic handle routing
+and installable App packaging remain product targets.
 
 ## Current source and guards
 
-- `packages/ecosystem/fireux-sharer/src/module.ts`
-- `packages/ecosystem/fireux-sharer/src/runtime/share-profile`
-- `packages/ecosystem/fireux-sharer/src/runtime/pages/dashboard/admin/social-links.vue`
-- `packages/ecosystem/fireux-sharer/src/config/firebase/ecosystem.config.ts`
-- `packages/ecosystem/fireux-sharer/src/config/firebase/rules/share-profile.rules`
-- `packages/ecosystem/fireux-sharer/src/config/module/runtime-config.ts`
+- [Native layer](../../packages/ecosystem/fireux-sharer/nuxt.config.ts)
+- [Public projection](../../packages/ecosystem/fireux-sharer/server/api/share-profile.get.ts)
+- [Go QR renderer](../../packages/extensions/fireux-go-qr/src/runtime/utils/url-qr.ts)
+- [Emulator checks](../../tests/sharer.test.js)
 - `projects/sharer/sharer-app/nuxt.config.ts`
 - `projects/sharer/kjordi/nuxt.config.ts`
-- `scripts/firebase/sharer/firebase.json`
-- `scripts/firebase/sharer/firestore.rules`
-- `scripts/firebase/sharer/firestore.indexes.json`
+
+The [Rules template](../../packages/ecosystem/fireux-sharer/src/config/firebase/firestore.template.rules)
+names a historical output path. Verify deployed policy separately before release.
 
 ## Delta register
 
@@ -81,8 +68,8 @@ rendering. Neither side copies the other's data authority.
 | The free App uses `sharify.web.app`                                             | `accepted` | `sharer.web.app` is reserved by another Firebase project; Sharer remains the stable product and technical key                                            |
 | Kjordi owns a separate tenant App and Hosting site                              | `accepted` | The premium product is a customer-owned branded PWA, not a themed route in the global App                                                                |
 | Kjordi has no App-local profile content                                         | `accepted` | Tenant and non-tenant social links use the same persisted Share Profile model; the tenant App owns identity and presentation, not a parallel data source |
-| Kjordi sends each selected social URL to Go QR                                  | `accepted` | Sharer owns the social target and interaction; Go QR continues to own QR transport and rendering                                                         |
-| Share Profiles use one public App-keyed document with membership-guarded writes | `accepted` | Tenant and global Apps use the same persisted model while App identity remains the ownership and presentation boundary                                   |
+| Go QR renders the selected URL locally                                  | `accepted` | Sharer owns the social target and interaction; Go QR owns QR rendering                                                         |
+| Share Profiles use one App-keyed document with a read-only public projection | `accepted` | Tenant and global Apps use the same persisted model while App identity remains the ownership and presentation boundary                                   |
 
 ## Verification and maintenance
 

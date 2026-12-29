@@ -1,3 +1,4 @@
+<!-- projects/fireux/go-qr/app/components/GoQr/Provider/Tools/Url.vue -->
 <template>
   <div v-if="qrOnly" class="aspect-square w-full bg-white p-3">
     <img
@@ -72,7 +73,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { generateQR } from 'modqr'
+import { urlQr } from 'fireux-go-qr/runtime/utils/url-qr'
 
 type UrlToolConfig = {
   copy?: {
@@ -146,19 +147,7 @@ watch(
 
 async function createQr() {
   if (!import.meta.client || !validUrl.value) return
-  const { svg } = generateQR(normalizedUrl.value, {
-    renderer: 'svg',
-    size: 1024,
-    margin: 4,
-    errorCorrection: 'H',
-    style: 'liquid',
-    finderStyle: 'extra-rounded',
-    foreground: '#17132f',
-    finderColor: '#5b3df5',
-    background: '#ffffff',
-  })
-  if (!svg) throw new Error('QR SVG could not be created.')
-  qrDataUrl.value = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
+  qrDataUrl.value = urlQr(normalizedUrl.value)
 }
 
 function normalizeUrl(value: string) {

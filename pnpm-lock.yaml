@@ -325,6 +325,9 @@ importers:
       fireux-core:
         specifier: workspace:*
         version: link:../../core/fireux-core
+      fireux-go-qr:
+        specifier: workspace:*
+        version: link:../../extensions/fireux-go-qr
       h3:
         specifier: 'catalog:'
         version: 1.15.11
@@ -576,6 +579,9 @@ importers:
       fireux-core:
         specifier: workspace:*
         version: link:../../core/fireux-core
+      modqr:
+        specifier: ^1.0.4
+        version: 1.0.4
 
   packages/extensions/fireux-ignite:
     devDependencies:
@@ -1190,9 +1196,6 @@ importers:
       h3:
         specifier: 'catalog:'
         version: 1.15.11
-      modqr:
-        specifier: ^1.0.4
-        version: 1.0.4
       nuxt:
         specifier: 'catalog:'
         version: 4.7.1(@babel/plugin-syntax-jsx@7.27.1(@babel/core@7.29.0))(@babel/plugin-syntax-typescript@7.29.7(@babel/core@7.29.0))(@oxc-project/types@0.163.0)(@parcel/watcher@2.5.6)(@rollup/plugin-babel@6.1.0(@babel/core@7.29.0)(rollup@4.71.1))(@types/node@22.18.1)(@vue/compiler-sfc@3.5.48)(acorn@8.18.0)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(eslint@9.39.4(jiti@2.7.0))(giget@3.3.1)(idb-keyval@6.3.0)(lightningcss@1.33.0)(mlly@1.8.2)(optionator@0.9.4)(rolldown@1.5.1)(rollup-plugin-visualizer@7.3.0(rolldown@1.5.1)(rollup@4.71.1))(rollup@4.71.1)(sass@1.96.0)(srvx@1.0.11)(terser@5.51.4)(typescript@5.9.2)(vite@8.4.4(@types/node@22.18.1)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.96.0)(terser@5.51.4))(vue-tsc@3.3.0(typescript@5.9.2))
@@ -1844,9 +1847,6 @@ importers:
       fireux-core:
         specifier: workspace:*
         version: link:../../../packages/core/fireux-core
-      fireux-go-qr:
-        specifier: workspace:*
-        version: link:../../../packages/extensions/fireux-go-qr
       fireux-sharer:
         specifier: workspace:*
         version: link:../../../packages/ecosystem/fireux-sharer

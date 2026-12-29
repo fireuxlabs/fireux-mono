@@ -1,26 +1,15 @@
+<!-- projects/sharer/sharer-app/app/pages/index.vue -->
 <template>
-  <UContainer>
-    <div class="pagebody">
-      <UBadge color="primary" variant="subtle">Sharer</UBadge>
-      <div class="pagebody">
-        <h1 class="fx-type-page-title">Your links, ready to share.</h1>
-        <p class="fx-type-description">
-          Save your social and contact links. Open one screen when somebody
-          wants to follow you, then show your profile QR or one direct link.
-        </p>
-      </div>
-      <div class="fx-card__actions">
-        <UButton :to="kjordiUrl" size="lg"> Try it with Kjordy </UButton>
-        <UButton size="lg" variant="outline" disabled
-          >Create yours soon</UButton
-        >
-      </div>
-      <p class="fx-type-caption">
-        Free Shares carry Sharer branding. Businesses can get their own branded,
-        installable App.
-      </p>
-    </div>
-  </UContainer>
+  <UPageHero
+    headline="Sharer"
+    title="Your links, ready to share."
+    description="Open your social and contact links on one screen. Show a QR code when someone wants to follow you."
+  >
+    <template #links>
+      <UButton :href="kjordiUrl" size="lg">Try it with Kjordy</UButton>
+      <UButton to="/shared" size="lg" variant="outline">Sharer links</UButton>
+    </template>
+  </UPageHero>
 </template>
 
 <script setup lang="ts">
@@ -31,6 +20,6 @@ const requestUrl = useRequestURL({
 const kjordiUrl = ['localhost', '127.0.0.1', '::1'].includes(
   requestUrl.hostname
 )
-  ? 'http://localhost:3034'
+  ? 'http://127.0.0.1:3034'
   : 'https://kjordi.web.app'
 </script>

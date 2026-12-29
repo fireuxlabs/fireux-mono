@@ -1,12 +1,12 @@
+<!-- projects/sharer/sharer-app/app/error.vue -->
 <template>
-  <FireuxAppErrorPage :error="error" />
+  <UApp>
+    <UError :error="error" @clear="clearError({ redirect: '/' })" />
+  </UApp>
 </template>
 
 <script setup lang="ts">
-import type { NuxtError } from 'nuxt/app'
-import FireuxAppErrorPage from 'fireux-core/runtime/app/components/ErrorPage'
+import type { NuxtError } from '#app'
 
-defineProps<{
-  error: NuxtError
-}>()
+defineProps<{ error: NuxtError }>()
 </script>

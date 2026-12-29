@@ -1,17 +1,20 @@
-import { defineFireuxApp } from 'fireux-app/config'
+// projects/sharer/kjordi/nuxt.config.ts
+import { metaContent } from './app/meta'
 
-export default defineFireuxApp({
-  ecosystem: 'sharer',
-  extends: ['fireux-core', 'fireux-sharer/layer'],
-  projectId: 'sharer-ecosystem',
-  ecosystemId: 'sharer',
-  id: 'kjordi',
-  context:
-    'This is a branded personal sharing App whose public page currently uses the name “Kjordy”. The intended spelling needs confirmation before standardising its identity.',
-  name: 'Kjordi',
-  shortName: 'Kjordi',
-  role: 'tenant',
-  authEnabled: true,
-  firebaseSecrets: ['NUXT_SHARER_YOUTUBE_API_KEY'],
-  modules: ['fireux-go-qr'],
+const appId = metaContent.app.id
+
+export default defineNuxtConfig({
+  extends: ['fireux-sharer/nuxt'],
+  ui: { fonts: false },
+  app: {
+    head: {
+      title: metaContent.app.name,
+      link: [{ rel: 'icon', href: '/img/app/favicon.ico' }],
+      meta: [{ name: 'robots', content: 'noindex' }],
+    },
+  },
+  runtimeConfig: {
+    fireux: { shareProfileAppId: appId },
+    public: { fireux: { appId, role: 'tenant' } },
+  },
 })

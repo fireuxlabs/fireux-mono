@@ -13,7 +13,8 @@
   },
   "dependencies": {
     "fireux-core": "workspace:*",
-    "@nuxt/kit": "catalog:"
+    "@nuxt/kit": "catalog:",
+    "modqr": "^1.0.4"
   },
   "peerDependencies": {
     "nuxt": "^4.4.0",

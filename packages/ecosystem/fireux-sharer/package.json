@@ -12,11 +12,13 @@
     "./runtime/*": "./src/runtime/*.ts",
     "./config/*": "./src/config/*",
     "./package.json": "./package.json",
+    "./nuxt": "./nuxt.config.ts",
     "./layer": "./src/runtime/nuxt.config.ts"
   },
   "dependencies": {
     "fireux-core": "workspace:*",
     "@nuxt/kit": "catalog:",
+    "fireux-go-qr": "workspace:*",
     "h3": "catalog:"
   },
   "peerDependencies": {

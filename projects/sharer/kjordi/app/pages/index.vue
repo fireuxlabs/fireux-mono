@@ -1,3 +1,4 @@
+<!-- projects/sharer/kjordi/app/pages/index.vue -->
 <template>
   <UMain>
     <UPageHero title="Kjordy">
@@ -10,6 +11,8 @@
 </template>
 
 <script setup lang="ts">
+import ShareProfilePublicLinks from 'fireux-sharer/runtime/share-profile/components/PublicLinks.vue'
+
 definePageMeta({ layout: false })
 
 useSeoMeta({

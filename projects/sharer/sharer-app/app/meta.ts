@@ -1,6 +1,5 @@
-import { defineFireuxMeta } from 'fireux-core/runtime/app/literature/define-meta'
-
-export const metaContent = defineFireuxMeta({
+// projects/sharer/sharer-app/app/meta.ts
+export const metaContent = {
   app: {
     id: 'sharer-app',
     name: 'Sharer',
@@ -20,4 +19,4 @@ export const metaContent = defineFireuxMeta({
     description:
       'Save your links and keep them ready to share from one installed App.',
   },
-})
+} as const

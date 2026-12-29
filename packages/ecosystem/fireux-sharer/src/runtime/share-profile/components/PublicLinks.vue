@@ -1,276 +1,83 @@
+<!-- packages/ecosystem/fireux-sharer/src/runtime/share-profile/components/PublicLinks.vue -->
 <template>
-  <div v-show="links.length">
-    <div>
-      <dl
-        v-if="combinedMetrics.length"
-        class="share-metrics"
-        aria-label="Reported social metrics"
-      >
-        <div
-          v-for="metric in combinedMetrics"
-          :key="metric.label"
-          class="share-metric"
+  <div>
+    <UAlert
+      v-if="error"
+      title="Links are unavailable right now."
+      color="neutral"
+      :actions="[{ label: 'Try again', onClick: () => refresh() }]"
+    />
+    <UProgress v-else-if="status === 'pending'" aria-label="Loading links" />
+    <p v-else-if="!links?.length">No links have been shared yet.</p>
+    <ul v-else class="profile-links">
+      <li v-for="(link, index) in links" :key="index">
+        <UButton
+          :href="destination(link)"
+          icon="i-lucide-external-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          size="lg"
         >
-          <dd>
-            {{ metric.value }}
-          </dd>
-          <dt>
-            {{ metric.label }}
-          </dt>
-        </div>
-      </dl>
-    </div>
+          {{ link.label }}
+        </UButton>
+        <UButton
+          icon="i-lucide-qr-code"
+          color="neutral"
+          variant="outline"
+          :aria-label="`Show ${link.label} QR code`"
+          @click="showCode(link)"
+        />
+      </li>
+    </ul>
 
-    <div class="share-apps">
-      <button
-        v-for="link in links"
-        :key="link.id"
-        type="button"
-        class="share-app-card"
-        :aria-label="`Show ${link.label} QR code`"
-        :title="link.label"
-        @click="openLink(link)"
-      >
-        <span
-          class="share-app-icon"
-          :style="{ background: platformMeta(link).background }"
-        >
-          <UIcon :name="platformMeta(link).icon" />
-        </span>
-      </button>
-    </div>
-
-    <UModal v-model:open="modalOpen">
+    <UModal v-model:open="open" :title="title">
       <template #body>
-        <div v-if="selectedLink">
-          <ProviderGoQrTools tool="url" :payload="qrPayload" bare />
-        </div>
+        <img v-if="image" :src="image" :alt="title" class="share-code">
+        <p v-else>QR code unavailable. Use the direct link instead.</p>
       </template>
     </UModal>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { doc, onSnapshot } from 'firebase/firestore'
-import { useRuntimeConfig } from '#imports'
-import { useFirestore } from 'fireux-core/runtime/composables/fireux/firestore/vuefire'
-import type {
-  ShareProfile,
-  ShareProfileLink,
-} from '../models/share-profile.model'
+import { urlQr } from 'fireux-go-qr/runtime/utils/url-qr'
+import type { ShareProfileLink } from '../models/share-profile.model'
 
-const runtime = useRuntimeConfig()
-const appId = String(runtime.public?.fireux?.id || '').trim()
-const links = ref<ShareProfileLink[]>([])
-const selectedLink = ref<ShareProfileLink | null>(null)
-const modalOpen = ref(false)
-const metricSources = ref<SocialMetrics[]>([])
-const db = useFirestore()
-let stopProfile: (() => void) | null = null
+if (import.meta.server) useResponseHeader('Cache-Control').value = 'private, no-store'
+const { data: links, error, status, refresh } = await useFetch<ShareProfileLink[]>('/api/share-profile')
+const open = ref(false)
+const title = ref('')
+const image = ref('')
 
-type SocialMetrics = {
-  platform: string
-  capturedAt: string
-  followers?: number
-  contentCount?: number
-  contentViews?: number
-  reactions?: number
-  comments?: number
-  shares?: number
-  profileViews?: number
+function destination(link: ShareProfileLink) {
+  return link.id === 'email' ? `mailto:${link.url}` : link.url
 }
 
-const compactNumber = new Intl.NumberFormat('en', {
-  notation: 'compact',
-  maximumFractionDigits: 1,
-})
-
-const combinedMetrics = computed(() => {
-  const definitions = [
-    { key: 'followers', label: 'Followers' },
-    { key: 'contentViews', label: 'Views' },
-    { key: 'reactions', label: 'Reactions' },
-    { key: 'contentCount', label: 'Content' },
-  ] as const
-  return definitions.flatMap(({ key, label }) => {
-    const values = metricSources.value
-      .map((source) => source[key])
-      .filter((value): value is number => typeof value === 'number')
-    if (!values.length) return []
-    return [
-      {
-        label,
-        value: formatCount(values.reduce((sum, value) => sum + value, 0)),
-      },
-    ]
-  })
-})
-
-const platformStyles: Record<string, { icon: string; background: string }> = {
-  youtube: {
-    icon: 'i-simple-icons-youtube',
-    background: '#ff0033',
-  },
-  instagram: {
-    icon: 'i-simple-icons-instagram',
-    background: 'linear-gradient(135deg, #833ab4, #fd1d1d 55%, #fcb045)',
-  },
-  threads: { icon: 'i-simple-icons-threads', background: '#000000' },
-  tiktok: { icon: 'i-simple-icons-tiktok', background: '#000000' },
-  snapchat: { icon: 'i-simple-icons-snapchat', background: '#fffc00' },
-  facebook: { icon: 'i-simple-icons-facebook', background: '#0866ff' },
-  x: { icon: 'i-simple-icons-x', background: '#000000' },
-  linkedin: { icon: 'i-simple-icons-linkedin', background: '#0a66c2' },
-  twitch: { icon: 'i-simple-icons-twitch', background: '#9146ff' },
-  discord: { icon: 'i-simple-icons-discord', background: '#5865f2' },
-  website: { icon: 'i-lucide-globe', background: '#52525b' },
-  email: { icon: 'i-lucide-mail', background: '#2563eb' },
-}
-
-const qrPayload = computed(() => ({
-  copy: {
-    title: '',
-    description: '',
-    ctaLabel: 'Show QR code',
-    downloadLabel: 'Download QR',
-    openTargetLabel: `Open ${selectedLink.value?.label || 'link'}`,
-  },
-  url: {
-    label: '',
-    placeholder: '',
-    initialValue: selectedQrTarget.value,
-    autoGenerate: true,
-    invalidMessage: 'This link is not valid.',
-  },
-  qr: {
-    centreLabel: '',
-  },
-  presentation: {
-    qrOnly: true,
-  },
-}))
-
-const selectedQrTarget = computed(() => {
-  const link = selectedLink.value
-  if (!link) return ''
-  return platformId(link) === 'email' ? `mailto:${link.url}` : link.url
-})
-
-function openLink(link: ShareProfileLink) {
-  selectedLink.value = link
-  modalOpen.value = true
-}
-
-onMounted(() => {
-  stopProfile = onSnapshot(
-    doc(db, 'share_profiles', appId),
-    (snapshot) => {
-      if (!snapshot.exists()) {
-        links.value = []
-        metricSources.value = []
-        return
-      }
-      const profile = snapshot.data() as Partial<ShareProfile>
-      links.value = Array.isArray(profile.links) ? profile.links : []
-      void enrichYouTube()
-    },
-    () => {
-      links.value = []
-      metricSources.value = []
-    }
-  )
-})
-
-onBeforeUnmount(() => {
-  stopProfile?.()
-})
-
-async function enrichYouTube() {
-  const youtube = links.value.find((link) => platformId(link) === 'youtube')
-  if (!youtube) {
-    metricSources.value = metricSources.value.filter(
-      (source) => source.platform !== 'youtube'
-    )
-    return
+function showCode(link: ShareProfileLink) {
+  title.value = `${link.label} QR code`
+  try {
+    image.value = urlQr(destination(link))
+  } catch {
+    image.value = ''
   }
-  const response = await $fetch<{ metrics?: SocialMetrics }>(
-    '/api/sharer/youtube-channel',
-    { query: { url: youtube.url } }
-  ).catch(() => null)
-  metricSources.value = [
-    ...metricSources.value.filter((source) => source.platform !== 'youtube'),
-    ...(response?.metrics ? [response.metrics] : []),
-  ]
-}
-
-function platformId(link: ShareProfileLink) {
-  const label = link.label.trim().toLowerCase()
-  if (label) return label.replace(/[^a-z0-9]+/g, '-')
-  return link.id
-}
-
-function platformMeta(link: ShareProfileLink) {
-  return (
-    platformStyles[platformId(link)] || {
-      icon: 'i-lucide-link',
-      background: '#3f3f46',
-    }
-  )
-}
-
-function formatCount(value: number) {
-  const number = Number(value)
-  return Number.isFinite(number) ? compactNumber.format(number) : value
+  open.value = true
 }
 </script>
 
 <style scoped>
-.share-metrics {
+.profile-links {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 3);
+  margin: auto;
+  max-width: 24rem;
+}
+.profile-links li {
+  display: grid;
+  grid-template-columns: 1fr auto;
   gap: calc(var(--spacing) * 2);
 }
-
-.share-metric {
-  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 2);
-  text-align: center;
-  border: 1px solid rgb(255 255 255 / 0.1);
-  border-radius: calc(var(--ui-radius) * 2);
-  background: rgb(255 255 255 / 0.05);
-}
-
-.share-apps {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: calc(var(--spacing) * 3);
-}
-
-.share-app-card {
-  display: block;
-  padding: 0;
-  border: 0;
-  border-radius: calc(var(--ui-radius) * 2);
-  background: transparent;
-  transition:
-    transform 160ms ease,
-    filter 160ms ease;
-}
-
-.share-app-card:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.08);
-}
-
-.share-app-icon {
-  display: grid;
-  width: 3.5rem;
-  height: 3.5rem;
-  flex: none;
-  place-items: center;
-  border-radius: calc(var(--ui-radius) * 2);
-  color: white;
-  box-shadow: 0 0.65rem 1.5rem rgb(0 0 0 / 0.2);
+.share-code {
+  width: 100%;
+  aspect-ratio: 1;
 }
 </style>

@@ -1,3 +1,4 @@
+<!-- packages/ecosystem/fireux-sharer/docs/ai/sharer-context.md -->
 # Sharer context
 
 Updated: 2026-11-06
@@ -57,25 +58,30 @@ or treating a tenant App as a cosmetic profile theme.
   separate.
 - App brand assets remain App-owned under `public/img/app/*`. A tenant supplies
   the complete standard App bundle, including favicon and 192/512 PWA icons;
-  Core assembles the versioned manifest from that bundle and the tenant's App
+  The intended manifest uses that bundle and the tenant's App
   identity and semantic palette. Tenant identity is not borrowed from the
   Sharer global App and tenants do not add project-local manifests.
 
 ## Native runtime composition
 
-Sharer Main App selects `fireux-ecosystem/config`; Kjordi selects
-`fireux-app/config`. Both receive Core, Blogs, Products and AI from the App bundle
-and select Sharer's native layer. Sharer exposes `./layer` for conventional
-Nuxt runtime discovery; its module retains configuration, domain registration and
-explicit server handler contracts. Kjordi alone enables the component/provider-only
-Go QR module; it does not require a fabricated runtime layer. Verify both Apps
-when changing discovery because their root pages and component composition differ.
+The [public layer](../../nuxt.config.ts) extends Core. Sharer presents its
+own links at `/shared`. Kjordi presents its links at `/`. The [reader](../../server/api/share-profile.get.ts)
+uses the running App, active App admission and the named `sharer` database.
+Set the approved server project at runtime. No project is selected by default.
+The [public component](../../src/runtime/share-profile/components/PublicLinks.vue)
+reads ordered display fields and sends the selected destination to
+[Go QR](../../../../extensions/fireux-go-qr/src/runtime/utils/url-qr.ts)
+for local rendering. It makes no provider iframe or platform enrichment request.
+
+Management, dynamic handles, platform statistics and installable App packaging
+remain separate release work. The historical module and its internal writer
+are outside the two native Apps. Keep the public reader independent of sign-in.
 
 ## Authority and current source
 
 Use this order:
 
-1. `packages/ecosystem/fireux-sharer/src/module.ts` and `src/config/**`.
+1. The public layer, reader and component above.
 2. `projects/sharer/sharer-app` and `projects/sharer/kjordi` App source.
 3. `packages/ecosystem/fireux-sharer/src/config/firebase/ecosystem.config.ts`,
    its sibling `firestore.template.rules`, and App-owned manifests and
@@ -96,9 +102,11 @@ out of living context.
 
 - Build or type-check `fireux-sharer` after package contract changes.
 - Inspect affected module/layer registration and run relevant source-owned tests.
-- Run focused smoke checks for the Sharer and Kjordi root routes.
+- Build both Apps, then run [the public profile check](../../../../../tests/sharer.test.js)
+  using an isolated Firestore emulator at `127.0.0.1:28192` with project
+  `demo-fireux-sharer`. Check both root routes and Sharer’s `/shared` page.
 - Verify remote Firebase Auth before enabling a private management or member
-  capability. Both Apps bind to the declared `sharer-ecosystem` Firebase
+  capability. Both Apps require the approved `sharer-ecosystem` Firebase
   project; Kjordi does not own a second Auth backend. An Identity Toolkit
   `CONFIGURATION_NOT_FOUND` response means that project Authentication is not
   initialized and cannot be repaired in tenant UI or Firestore Rules. Verify
