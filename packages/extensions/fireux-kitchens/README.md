@@ -140,14 +140,14 @@ binds selection. `useKitchen().read(id)` supplies reactive Detail
 and `update(id, changes)` returns the saved Kitchen. [Item](entities/Item/composables/useItem.ts)
 and [Menu](entities/Menu/composables/useMenu.ts) accept Kitchen scope independently
 of Workspace. Use `read()` for Collection and `read(id)` for Detail.
-The host disallows Kitchen creation and all three deletions.
+The host admits explicit first Kitchen creation and denies deletion.
 Item and Menu operations
 remain scoped to the selected Kitchen. The [identity reader](entities/Kitchen/server/identity.ts)
 still accepts historical root `logo_image`, `currency` and `visible` values.
 The Kitchen response includes `menus.hello` and `menus.translation`. It omits
 the empty `items` placeholder. Existing stored fields remain intact.
-Entry never creates a Kitchen. The existing Workspace home still requests
-bodyless creation. The base endpoint does not provision a first Kitchen.
+Entry never creates a Kitchen. The Create Kitchen action requests a bodyless
+POST. Workspace attaches the new Kitchen reference in the same transaction.
 Existing references continue to support reads and edits.
 
 The Kitchen Item catalogue stores name, description and category under

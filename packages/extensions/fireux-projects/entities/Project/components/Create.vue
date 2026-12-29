@@ -19,6 +19,7 @@
 
 <script setup lang="ts">
 const { create } = useProject()
+const { refresh } = useWorkspace()
 const submitting = ref(false)
 const controller = new AbortController()
 onScopeDispose(() => controller.abort())
@@ -39,6 +40,8 @@ async function submit() {
 
   try {
     const project = await create(form, controller.signal)
+    if (!project) throw new Error('Project unavailable')
+    await refresh()
     if (!controller.signal.aborted) emit('created', project.id)
   } catch {
     if (!controller.signal.aborted) failed.value = true

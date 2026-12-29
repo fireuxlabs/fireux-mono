@@ -110,22 +110,22 @@ test('FairTrace Client admission, private Detail and edits', async t => {
   await api(null, 'POST', 'client', 401)
   assert.deepEqual(await api(uid, 'GET', 'workspace', 200), empty)
   await api(uid, 'GET', 'client/unassigned', 404)
-  await api(uid, 'POST', 'client', 403, { name: 'Unexpected' })
+  await api(uid, 'POST', 'client', 400, { name: 'Unexpected' })
   assert.equal(documents.size, 1)
 
   assert.deepEqual(await api(uid, 'GET', 'client', 200), [])
-  // The host supplies existing access. Client CRUD must never provision membership.
-  const id = 'fictional-client'
   const initial = { name: 'My Client', description: '' }
-  documents.set('clients/' + id, initial)
-  documents.set('apps/fairtrace-app/users/' + uid, { myWorkspaces: [{ type: 'client', id }] })
-  const created = { id, ...initial }
+  const created = await api(uid, 'POST', 'client', 201)
+  const { id } = created
+  assert.deepEqual(created, { id, ...initial })
+  assert.deepEqual(documents.get('clients/' + id), initial)
+  assert.deepEqual(documents.get('apps/fairtrace-app/users/' + uid), { myWorkspaces: [{ type: 'client', id }] })
   const path = 'client/' + id
   assert.deepEqual(await api(uid, 'GET', 'client', 200), [created])
   assert.deepEqual(await api('other', 'GET', 'client', 200), [])
   await api(uid, 'DELETE', path, 403)
   assert.deepEqual(documents.get('clients/' + id), initial)
-  await api(uid, 'POST', 'client', 403)
+  await api(uid, 'POST', 'client', 204)
   assert.equal(documents.size, 3)
   assert.deepEqual(await api(uid, 'GET', 'workspace', 200), {
     ...empty, participating: true, myWorkspaces: [{ type: 'client', id }],
@@ -136,7 +136,7 @@ test('FairTrace Client admission, private Detail and edits', async t => {
   documents.set('apps/fairtrace-app/users/other', { myWorkspaces: [{ type: 'agency', id }] })
   await api('other', 'GET', path, 404)
   await api('other', 'PATCH', path, 404, { name: 'Denied' })
-  await api('other', 'POST', 'client', 403)
+  await api('other', 'POST', 'client', 204)
   for (const changes of [{}, { id }, { name: ' ' }, { name: 'x'.repeat(81) }, { description: 'x'.repeat(501) }]) {
     await api(uid, 'PATCH', path, 400, changes)
   }

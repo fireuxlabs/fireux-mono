@@ -1,13 +1,12 @@
 // packages/extensions/fireux-projects/entities/Project/composables/useProjectWorkspace.ts
 export function useProjectWorkspace() {
   const { entityId } = useWorkspace()
-  const { $firebaseFetch } = useNuxtApp()
   const entity = useProject()
   const detail = entity.read(entityId)
 
   async function create(signal: AbortSignal) {
     if (entityId.value || signal.aborted) return false
-    await $firebaseFetch('/api/project', { method: 'POST', signal })
+    await entity.create(undefined, signal)
     return !signal.aborted
   }
 

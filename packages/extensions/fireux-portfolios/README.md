@@ -20,8 +20,8 @@ binds Detail to the first matching reference. [Granite](../../../projects/granit
 owns routes and branding. The [entrance](../../../projects/granite/granite-app/app/pages/workspace/index.vue)
 edits existing referenced Portfolios.
 
-The existing [Workspace test](../../../tests/portfolio.test.js) assumes bodyless
-initial provisioning and stops at that step. Run it after building the App
+The existing [Workspace test](../../../tests/portfolio.test.js) checks bodyless
+initial provisioning and private edits. Run it after building the App
 from the repository root with the Auth and Firestore emulators.
 
 ```sh
@@ -31,6 +31,7 @@ firebase emulators:exec --config firebase.test.json --only auth,firestore --proj
 
 `usePortfolio().read()` lists authorised records. `create(input)` takes a name
 and optional description. [Server admission](../../../docs/concepts/entities.md)
-currently withholds creation and deletion in this App. The
+allows a bodyless first creation through Workspace only when the reference
+list is empty and creation is enabled. Deletion remains denied. The
 [isolated test](../../../tests/entities.test.js) exercises both operations
 without creating membership or references.

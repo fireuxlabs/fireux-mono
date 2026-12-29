@@ -1,5 +1,5 @@
 // packages/extensions/fireux-portfolios/server/api/portfolio/index.post.ts
-import { readBody, setResponseStatus, defineEventHandler } from 'h3'
+import { readBody, sendNoContent, setResponseStatus, defineEventHandler } from 'h3'
 import { createPortfolio } from '../../../entities/Portfolio/server/create'
 
 export default defineEventHandler(async (event) => {
@@ -7,9 +7,13 @@ export default defineEventHandler(async (event) => {
   const input = await readBody(event)
   const db = useFirestoreServer(event)
   const saved = await db.runTransaction(async transaction => {
-    await access.ids(transaction)
-    return createPortfolio(db, transaction, input)
+    const grant = await access.prepare(transaction, input)
+    if (!grant) return
+    const record = createPortfolio(db, transaction, grant.input)
+    grant.attach?.(record.id)
+    return record
   })
+  if (!saved) return sendNoContent(event)
   setResponseStatus(event, 201)
   return saved
 })

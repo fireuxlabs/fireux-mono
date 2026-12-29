@@ -15,8 +15,8 @@ for acquisition and [useProject](entities/Project/composables/useProject.ts) for
   reads Detail for the Project selected by Workspace. Entry never creates one.
 - `useProject().read()` reads Projects. [Creation](entities/Project/server/create.ts)
   accepts a name and optional description without writing participation or references.
-  The existing host admits neither Project creation nor deletion. The Workspace
-  adapter still requests initial creation with an empty body.
+  Workspace admits bodyless initial creation and named Projects for existing
+  participants. It commits the reference with the Project and denies deletion.
   New Projects use the [Project model](entities/Project/shared/project.model.ts)
   for name and description. Firestore generates the ID.
 

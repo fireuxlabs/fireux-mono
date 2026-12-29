@@ -92,10 +92,16 @@ test('Local Entity CRUD', { timeout: 60000 }, async t => {
       // Tokens, App scope, routes and persistence use the normal server functions.
       async function request(url, method, body, auth = token, settings = config) {
         const context = { config: settings }
-        context.authorizeEntity = (actor, resource) => {
+        context.authorizeEntity = (actor, resource, action) => {
           if (settings.firebase !== firebase) throw createError({ statusCode: 403 })
           if (actor !== uid || resource !== binding || settings.public.fireux.appId !== appId) {
             throw createError({ statusCode: 404 })
+          }
+          if (action === 'create') {
+            return async (transaction, input) => {
+              await requireActiveApp({ context }, transaction)
+              return { input }
+            }
           }
           return async transaction => {
             await requireActiveApp({ context }, transaction)

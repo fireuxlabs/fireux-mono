@@ -28,7 +28,7 @@ export function useKitchen() {
     return args.length ? detail(args[0]) : collection()
   }
 
-  async function create(input: { name: string; description?: string }, signal?: AbortSignal) {
+  async function create(input?: { name: string; description?: string }, signal?: AbortSignal) {
     const saved = await $firebaseFetch('/api/kitchen', { method: 'POST', body: input, signal })
     void refreshNuxtData(collectionKey())
     return saved

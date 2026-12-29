@@ -17,8 +17,8 @@ use the verified caller’s exact `property` reference in the admitted App for p
 reads in `properties`. [PATCH](entities/Property/server/update.ts) rechecks that
 reference in the transaction before editing name or description.
 
-The existing [Workspace test](../../../tests/property.test.js) assumes bodyless
-initial provisioning and stops at that step. Run it after building the App
+The existing [Workspace test](../../../tests/property.test.js) checks bodyless
+initial provisioning and private edits. Run it after building the App
 from the repository root with the Auth and Firestore emulators.
 
 ```sh
@@ -36,6 +36,7 @@ Preserve existing relationships for capability review.
 
 `useProperty().read()` lists authorised records. `create(input)` takes a name
 and optional description. [Server admission](../../../docs/concepts/entities.md)
-currently withholds creation and deletion in this App. The
+allows a bodyless first creation through Workspace only when the reference
+list is empty and creation is enabled. Deletion remains denied. The
 [isolated test](../../../tests/entities.test.js) exercises both operations
 without creating membership or references.

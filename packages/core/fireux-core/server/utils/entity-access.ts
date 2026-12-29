@@ -2,16 +2,23 @@
 import type { Transaction } from 'firebase-admin/firestore'
 import { createError, getRouterParam, setResponseHeader, type H3Event } from 'h3'
 
-type Action = 'list' | 'read' | 'edit' | 'create' | 'delete' | 'author'
+type Action = 'list' | 'read' | 'edit' | 'delete' | 'author'
 type AllowedIds = (transaction?: Transaction) => Promise<string[]>
 
+type Creation = { input: unknown; attach?: (id: string) => void }
+type PrepareCreation = (transaction: Transaction, input: unknown) => Promise<Creation | undefined>
+
 // Only server middleware can supply admission. Never infer access from a valid login.
-export async function requireEntityAccess(event: H3Event, type: string, action: Action) {
+export function requireEntityAccess(event: H3Event, type: string, action: 'create'): Promise<{ prepare: PrepareCreation }>
+export function requireEntityAccess(event: H3Event, type: string, action: Action): Promise<{ ids: AllowedIds; signInProvider: string }>
+export async function requireEntityAccess(event: H3Event, type: string, action: Action | 'create') {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
-  const authorize: (uid: string, type: string, action: Action) => AllowedIds = event.context.authorizeEntity
+  const authorize = event.context.authorizeEntity
   if (typeof authorize !== 'function') throw createError({ statusCode: 403 })
   const { uid, signInProvider } = await requireFirebaseUser(event)
-  return { ids: authorize(uid, type, action), signInProvider }
+  const grant = authorize(uid, type, action)
+  if (action === 'create') return { prepare: grant }
+  return { ids: grant, signInProvider }
 }
 
 export async function requireEntityDocument(

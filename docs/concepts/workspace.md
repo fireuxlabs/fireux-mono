@@ -21,7 +21,9 @@ presents the dashboard independently of membership. Sign-in belongs to Account.
 ## Workspace creation
 [Core](../../packages/core/fireux-core/README.md#auth-and-appuser) restores Firebase identity
 or starts an anonymous session. [useWorkspace()](../../packages/extensions/fireux-workspace/app/composables/useWorkspace.ts)
-reads existing participation and selects the first reference matching `app.workspace`.
+reads participation and selects the first reference matching `app.workspace`.
+Overview can switch to another matching reference. A `workspaceId` query
+selects only an ID present in that user's current App references.
 Account can link a guest to a provider without changing UID.
 Entry never creates an AppUser, Entity or reference. Failed reads and inaccessible
 references never authorise replacement. Discard stale results on account changes.

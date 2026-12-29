@@ -109,7 +109,10 @@ a reference or a selection. Product's public catalogue remains read-only.
 verifies the caller for private operations. The
 [Workspace host](../../packages/extensions/fireux-workspace/server/middleware/entity-access.ts)
 permits reads and edits against existing references, rechecked in write
-transactions. It grants neither initial creation nor deletion. Item and Menu
+transactions. For an explicit first creation, the host checks the App's
+creation setting and empty reference list, then attaches the ID in the
+same transaction. Existing Project participants may also create named
+Projects. The host grants no standalone Entity deletion. Item and Menu
 creation requires edit access to the parent Kitchen. No catalogue host
 grants Product authoring.
 

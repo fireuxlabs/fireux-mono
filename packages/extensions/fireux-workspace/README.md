@@ -28,15 +28,17 @@ A destination stays active on its descendants.
 [useWorkspace()](app/composables/useWorkspace.ts) takes no arguments.
 It uses the Core identity to read
 [participation and references](server/api/workspace/index.get.ts) by App and UID.
-It restores the first reference matching the Entity type in `app.workspace`.
+It selects a matching reference for `app.workspace`. Overview can open another
+authorised ID via `workspaceId`. Selection lasts for the current account and
+falls back to the first matching reference after revocation.
 Each domain’s `useXWorkspace()` binds `entityId` to `useX().read(entityId)`.
 A missing ID leaves Detail idle. All five domains support scoped `read()`
 collections. Project also has standalone Collection and Detail pages.
 Selection stays with Workspace.
 
 The shared [Workspace Detail](app/components/Workspace/Detail.vue) still
-requests initial creation through a bodyless POST. Base Entity handlers
-no longer provision membership or references. That request is denied.
+requests initial creation through the selected Entity's bodyless POST.
+The Workspace host supplies defaults and links the new ID in that transaction.
 [`fireux-workspace/entity`](shared/entity.ts)
 exports `WorkspaceEntity` and `readWorkspaceChanges` for name and description.
 Kitchen retains its capability fields and domain validation.
@@ -55,6 +57,8 @@ Entry and reads never create an AppUser, Entity or reference.
 The separate [provisioning helper](server/create.ts) requires
 `canCreate === true`. Initial creation requires an empty reference list
 and writes the Entity, reference and any missing
-participation atomically. Base Entity handlers do not invoke this helper.
+participation atomically. The domain operation writes only its own record.
+Existing Project participants may also submit a named Project explicitly.
+This host does not grant standalone Entity deletion.
 A null environment override does not clear a compiled Nuxt setting.
 See [Workspace home and creation](../../../docs/concepts/workspace.md#workspace-creation).

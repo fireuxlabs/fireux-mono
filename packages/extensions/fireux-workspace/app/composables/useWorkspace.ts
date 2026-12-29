@@ -14,7 +14,24 @@ export function useWorkspace() {
     if (value?.uid !== user.value.uid || value.appId !== appId) return
     return { canCreate: value.canCreate, myWorkspaces: value.myWorkspaces, participating: value.participating }
   })
-  const entityId = computed(() => current.value?.myWorkspaces.find(ref => ref.type === workspace)?.id)
+  const selection = useState<string | undefined>('workspace:selection')
+  const route = useRoute()
+  const available = computed(() => current.value?.myWorkspaces.filter(ref => ref.type === workspace))
+  const entityId = computed(() => {
+    const id = selection.value
+    return available.value?.find(ref => ref.id === id)?.id ?? available.value?.[0]?.id
+  })
 
-  return { entityId, current, status, error, refresh }
+  function select(id: string) {
+    if (!available.value?.some(ref => ref.id === id)) return false
+    selection.value = id
+    return true
+  }
+
+  watch(() => user.value?.uid, () => { selection.value = undefined }, { flush: 'sync' })
+  watch([available, () => route.query.workspaceId], ([refs, id]) => {
+    if (refs && typeof id === 'string') select(id)
+  }, { immediate: true })
+
+  return { entityId, current, status, error, refresh, select }
 }

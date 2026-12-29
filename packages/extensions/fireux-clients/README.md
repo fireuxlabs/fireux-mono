@@ -24,6 +24,7 @@ fictional identities and in-memory documents. It requires no Firebase connection
 
 `useClient().read()` lists authorised records. `create(input)` takes a name
 and optional description. [Server admission](../../../docs/concepts/entities.md)
-currently withholds creation and deletion in this App. The
+allows a bodyless first creation through Workspace only when the reference
+list is empty and creation is enabled. Deletion remains denied. The
 [isolated test](../../../tests/entities.test.js) exercises both operations
 without creating membership or references.

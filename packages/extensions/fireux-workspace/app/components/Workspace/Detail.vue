@@ -1,7 +1,10 @@
 <!-- packages/extensions/fireux-workspace/app/components/Workspace/Detail.vue -->
 <template>
-  <UProgress v-if="membership === 'pending'" aria-label="Loading Workspace" />
-  <UAlert v-else-if="membershipError || (user && !current)" color="error" title="Could not load your Workspace.">
+  <UProgress v-if="user === undefined || (user && membership === 'pending')" aria-label="Loading Workspace" />
+  <UEmpty v-else-if="!user" title="Sign in to open your Workspace">
+    <template #actions><UButton to="/account" label="Account" /></template>
+  </UEmpty>
+  <UAlert v-else-if="membershipError || !current" color="error" title="Could not load your Workspace.">
     <template #actions><UButton label="Retry" @click="reload()" /></template>
   </UAlert>
   <UEmpty v-else-if="current && !entityId" :title="`No ${label} selected`">
@@ -13,14 +16,14 @@
   <UAlert v-else-if="entityId && !entity" color="error" :title="`Could not load your ${label}.`">
     <template #actions><UButton label="Retry" @click="refresh()" /></template>
   </UAlert>
-  <UForm v-else-if="entity && draft" :state="draft" :disabled="!!busy" class="max-w-xl space-y-4" @submit="save">
+  <UForm v-else-if="entity && draft" :state="draft" :disabled="!!busy" class="entity-form" @submit="save">
     <UFormField label="Name" name="name" required>
-      <UInput v-model="draft.name" class="w-full" required :maxlength="workspaceNameLimit" />
+      <UInput v-model="draft.name" class="field" required :maxlength="workspaceNameLimit" />
     </UFormField>
     <UFormField label="Description" name="description">
-      <UTextarea v-model="draft.description" class="w-full" :rows="4" :maxlength="workspaceDescriptionLimit" />
+      <UTextarea v-model="draft.description" class="field" :rows="4" :maxlength="workspaceDescriptionLimit" />
     </UFormField>
-    <div class="flex gap-2">
+    <div class="actions">
       <UButton type="submit" label="Save" :loading="!!busy" :disabled="!draft.name.trim()" />
       <UButton label="Cancel" color="neutral" variant="outline" :disabled="!!busy" @click="reset" />
     </div>
@@ -30,7 +33,7 @@
       <UButton label="Edit" icon="i-lucide-pencil" @click="draft = { name: entity.name, description: entity.description }" />
     </template>
   </UPageHeader>
-  <UAlert v-if="failure" class="mt-4" color="error" :title="failure" />
+  <UAlert v-if="failure" class="feedback" color="error" :title="failure" />
 </template>
 
 <script setup lang="ts">
@@ -100,3 +103,14 @@ async function save() {
   }
 }
 </script>
+
+<style scoped>
+.entity-form {
+  display: grid;
+  gap: calc(4 * var(--spacing));
+  max-inline-size: var(--container-xl);
+}
+.field { inline-size: 100%; }
+.actions { display: flex; gap: calc(2 * var(--spacing)); }
+.feedback { margin-block-start: calc(4 * var(--spacing)); }
+</style>

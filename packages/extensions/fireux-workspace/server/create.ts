@@ -1,31 +1,36 @@
 // packages/extensions/fireux-workspace/server/create.ts
+import type { Transaction } from 'firebase-admin/firestore'
 import { createAppUser } from 'fireux-core/server/app-user/create'
-import { createError } from 'h3'
-import { readWorkspace, type WorkspaceEntityScope } from './read'
+import { createError, type H3Event } from 'h3'
+import { readWorkspace, requireWorkspaceBinding } from './read'
 
-export async function createWorkspaceEntity(
-  scope: WorkspaceEntityScope,
-  document: Record<string, unknown>,
-  mode: 'initial' | 'explicit' = 'initial',
-) {
-  if (scope.canCreate !== true) {
-    throw createError({ statusCode: 403, statusMessage: 'Entity creation is unavailable' })
-  }
-  const { event, uid, type, collection } = scope
-  const entity = collection.doc()
+export function prepareCreation(event: H3Event, uid: string, type: string) {
+  const binding = requireWorkspaceBinding(event)
+  if (binding.type !== type || !binding.canCreate) throw createError({ statusCode: 403 })
 
-  return collection.firestore.runTransaction(async (transaction) => {
+  return async (transaction: Transaction, input: unknown) => {
     const { app, member, refs } = await readWorkspace(event, uid, transaction)
-    if (mode === 'initial' && refs.length) return
-    if (!member && mode === 'explicit') {
-      throw createError({ statusCode: 403, statusMessage: 'App membership is required' })
+    let fields
+    if (input === undefined) {
+      // A second first-use request sees the committed reference when Firestore retries.
+      if (refs.length) return
+      fields = { name: 'My ' + type[0]!.toUpperCase() + type.slice(1), description: '' }
+    } else {
+      // Only Project already supports additional named records for participants.
+      if (type !== 'project') throw createError({ statusCode: 400 })
+      const body = input as { name?: unknown; description?: unknown } | null
+      if (!body?.name) throw createError({ statusCode: 400 })
+      if (!member) throw createError({ statusCode: 403 })
+      fields = { name: body.name, description: body.description ?? '' }
     }
 
-    const myWorkspaces = [...refs, { type, id: entity.id }]
-    transaction.create(entity, document)
-    if (member) transaction.update(member.ref, { myWorkspaces })
-    else createAppUser(transaction, app, uid, { myWorkspaces })
-
-    return entity.id
-  })
+    return {
+      input: fields,
+      attach(id: string) {
+        const myWorkspaces = [...refs, { type, id }]
+        if (member) transaction.update(member.ref, { myWorkspaces })
+        else createAppUser(transaction, app, uid, { myWorkspaces })
+      },
+    }
+  }
 }

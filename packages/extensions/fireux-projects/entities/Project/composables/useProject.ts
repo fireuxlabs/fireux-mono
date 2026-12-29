@@ -28,7 +28,7 @@ export function useProject() {
     return args.length ? detail(args[0]) : collection()
   }
 
-  async function create(input: ProjectCreationInput, signal?: AbortSignal) {
+  async function create(input?: ProjectCreationInput, signal?: AbortSignal) {
     const saved = await $firebaseFetch('/api/project', { method: 'POST', body: input, signal })
     void refreshNuxtData(collectionKey())
     return saved

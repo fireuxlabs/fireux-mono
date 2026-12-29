@@ -78,11 +78,12 @@ inside an ordinary record update.
 The [Workspace host](../../packages/extensions/fireux-workspace/server/middleware/entity-access.ts)
 checks the configured binding and the AppUser’s exact type and document ID
 in `myWorkspaces`. Recheck App admission and the reference inside write
-transactions. The host allows existing reads and edits only. Base Entity
-creation never provisions an AppUser or writes a reference. A separately
-authorised Workspace provisioning transaction must check creation permission
-and commit the Entity and reference atomically. Initial provisioning requires
-an empty reference list in that transaction.
+transactions. The host admits existing reads and edits. The base Entity
+operation writes only its own record. On an explicit create request, the
+[Workspace host](../../packages/extensions/fireux-workspace/server/create.ts)
+checks creation permission and attaches the new ID in that transaction.
+Initial provisioning requires an empty reference list. Only an existing
+Project participant can request an additional named Project.
 Preserve historical owner, identity and
 relationship data as evidence. Reconcile it capability by capability before
 reusing it. See [release considerations](../roadmaps/fireux-priorities.md#appuser-reference-validation).

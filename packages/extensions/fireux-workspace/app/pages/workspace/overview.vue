@@ -10,7 +10,14 @@
           :title="reference.type"
           :description="reference.id"
           variant="ghost"
-        />
+        >
+          <template v-if="reference.type === workspace" #footer>
+            <UButton
+              :label="reference.id === entityId ? 'Open current' : 'Open'"
+              :to="{ path: '/workspace', query: { workspaceId: reference.id } }"
+            />
+          </template>
+        </UPageCard>
       </UPageList>
     </UPageBody>
   </UPage>
@@ -21,5 +28,6 @@ definePageMeta({
   navigation: { label: 'Overview', icon: 'i-lucide-layout-dashboard', order: 0 },
 })
 
-const { current } = useWorkspace()
+const { workspace } = useAppConfig().app
+const { current, entityId } = useWorkspace()
 </script>
