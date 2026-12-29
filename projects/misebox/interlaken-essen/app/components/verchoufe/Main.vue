@@ -1,3 +1,4 @@
+<!-- projects/misebox/interlaken-essen/app/components/verchoufe/Main.vue -->
 <template>
   <div class="market-sell-start">
     <p class="market-eyebrow">{{ copy('sell_eyebrow') }}</p>
@@ -19,40 +20,16 @@
       </li>
     </ul>
 
-    <ClientOnly>
-      <NuxtLink
-        :to="isSignedIn ? '/mis/stores' : '/auth?mode=sign-up&redirect=/mis'"
-        class="market-action market-action--light market-sell-start__action"
-      >
-        <UIcon
-          :name="
-            isSignedIn
-              ? 'i-lucide-layout-dashboard'
-              : 'i-lucide-user-round-plus'
-          "
-          aria-hidden="true"
-        />
-        <strong>
-          {{ copy(isSignedIn ? 'market_manage_stores' : 'sell_register') }}
-        </strong>
-        <UIcon name="i-lucide-arrow-right" aria-hidden="true" />
-      </NuxtLink>
-
-      <template #fallback>
-        <USkeleton class="market-sell-start__skeleton" />
-      </template>
-    </ClientOnly>
+    <p role="status">{{ copy('register_business') }} · {{ copy('market_offer_unavailable') }}</p>
   </div>
 </template>
 
 <script setup lang="ts">
 import { useInterlakenCopy } from '@/composables/useInterlakenCopy'
-import { useAuthPhase } from 'fireux-core/runtime/composables/fireux/firebase/useAuthPhase'
 
 defineProps<{
   id?: string
 }>()
 
-const { isSignedIn } = useAuthPhase()
 const { copy } = useInterlakenCopy()
 </script>

@@ -1,3 +1,4 @@
+<!-- projects/misebox/interlaken-essen/app/pages/index.vue -->
 <template>
   <div class="market-home">
     <section class="market-page market-landing" aria-labelledby="market-title">
@@ -7,9 +8,7 @@
           <span>Interlaken</span>
           <span>Essen</span>
         </h1>
-        <p class="market-intro">{{ copy('home_market_intro') }}</p>
-
-        <MarketLaunchNotice />
+        <p class="market-intro">{{ copy('marketplace_intro') }}</p>
 
         <nav class="market-actions" :aria-label="copy('home_actions_label')">
           <NuxtLink to="/choufe" class="market-action market-action--light">
@@ -24,40 +23,21 @@
             <UIcon name="i-lucide-arrow-right" aria-hidden="true" />
           </NuxtLink>
 
-          <NuxtLink
-            to="/jobs"
-            class="market-action market-action--quiet market-action--jobs"
-          >
-            <UIcon name="i-lucide-briefcase-business" aria-hidden="true" />
-            <strong>{{ copy('jobs') }}</strong>
-            <UIcon name="i-lucide-arrow-right" aria-hidden="true" />
-          </NuxtLink>
         </nav>
       </div>
     </section>
 
-    <section class="market-home__feed-wrap" :aria-label="copy('feed')">
-      <MarketplaceShared class="market-home__feed" />
-    </section>
   </div>
 </template>
 
 <script setup lang="ts">
-import { useAppLandingSeo } from 'fireux-core/runtime/composables/fireux/seo/useSeo'
 import { useInterlakenCopy } from '@/composables/useInterlakenCopy'
 
-definePageMeta({
-  layout: 'marketplace',
-})
-
-const { copy, locale } = useInterlakenCopy()
-
-useAppLandingSeo({
+definePageMeta({ layout: 'marketplace' })
+const { copy } = useInterlakenCopy()
+useSeoMeta({
   title: () => copy('home_seo_title'),
-  description: () => copy('home_seo_description'),
-  path: '/',
-  image: '/img/app/cover.png',
-  logo: '/img/app/logo.png',
-  language: locale,
+  description: () => copy('marketplace_intro'),
+  ogImage: '/img/app/cover.png',
 })
 </script>

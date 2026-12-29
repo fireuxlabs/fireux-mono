@@ -1,3 +1,4 @@
+<!-- projects/misebox/interlaken-essen/app/pages/choufe/index.vue -->
 <template>
   <section
     class="market-page market-landing market-browse market-browse--feed"
@@ -6,7 +7,6 @@
     <div class="market-landing__content">
       <div class="market-browse__columns">
         <ChoufeMain id="buy-title" />
-        <MarketplaceShared />
       </div>
     </div>
   </section>

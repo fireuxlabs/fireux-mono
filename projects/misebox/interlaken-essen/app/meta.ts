@@ -1,4 +1,4 @@
-import { defineFireuxMeta } from 'fireux-core/runtime/app/literature/define-meta'
+// projects/misebox/interlaken-essen/app/meta.ts
 import { interlakenPublicCopyEntries } from './content/sproochli-copy-public.ts'
 
 const defaultCopy = (
@@ -17,7 +17,7 @@ const defaultCopy = (
   return copy.text
 }
 
-export const metaContent = defineFireuxMeta({
+export const metaContent = {
   app: {
     id: 'interlaken-essen',
     name: 'Interlaken Essen',
@@ -34,4 +34,4 @@ export const metaContent = defineFireuxMeta({
     title: 'Interlaken Essen',
     description: defaultCopy('app_meta_seo_description'),
   },
-})
+} as const

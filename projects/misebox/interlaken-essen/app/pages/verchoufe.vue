@@ -1,3 +1,4 @@
+<!-- projects/misebox/interlaken-essen/app/pages/verchoufe.vue -->
 <template>
   <section
     id="betrieb-registriere"
@@ -7,7 +8,6 @@
     <div class="market-landing__content">
       <div class="market-browse__columns">
         <VerchoufeMain id="sell-title" />
-        <MarketplaceShared />
       </div>
     </div>
   </section>

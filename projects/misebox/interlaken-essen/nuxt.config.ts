@@ -1,47 +1,27 @@
 // projects/misebox/interlaken-essen/nuxt.config.ts
-import { defineFireuxApp } from 'fireux-app/config'
+import { metaContent } from './app/meta'
 
-export default defineFireuxApp({
-  ecosystem: 'misebox',
-  projectId: 'misebox',
-  ecosystemId: 'misebox',
-  id: 'interlaken-essen',
-  context:
-    'Interlaken Essen is a local food-discovery App. Its experience centres on locality, food offers and introductions that help people find relevant places to eat.',
-  name: 'Interlaken Essen',
-  shortName: 'Interlaken Essen',
-  role: 'tenant',
-  domains: ['jobs'],
-  profiles: ['agent', 'professional'],
-  modules: [
-    [
-      'fireux-blogs',
-      {
-        languages: ['gsw', 'de', 'en'],
-        defaultLanguage: 'gsw',
-        selectionCookie: 'interlaken-essen.sproochli',
-        queryParameter: 'sproochli',
-      },
-    ],
-    'fireux-sproochli',
-    'fireux-marketplace',
-    'fireux-places',
-    'fireux-businesses',
-    [
-      'fireux-jobs',
-      {
-        categories: ['hospitality'],
-      },
-    ],
+export default defineNuxtConfig({
+  extends: ['fireux-misebox/nuxt'],
+  css: ['~/assets/styles/main.css'],
+  // The category guide has no authenticated store, account or moderation provider.
+  ignore: [
+    '**/app/pages/admin/**',
+    '**/app/pages/mis.vue',
+    '**/app/pages/mis/**',
+    '**/app/pages/marktplatz/*sellerId*.vue',
   ],
-  seo: {
-    siteUrl: 'https://interlaken-essen.misebox.app',
-    noindexPaths: ['/mis', '/mis/**'],
+  nitro: { ignore: ['api/marketplace/**'] },
+  app: {
+    head: {
+      title: metaContent.app.name,
+      link: [{ rel: 'icon', href: '/img/app/favicon.ico' }],
+      meta: [{ name: 'robots', content: 'noindex' }],
+    },
   },
-  extends: [
-    'fireux-core',
-    'fireux-places/layer',
-    'fireux-businesses/layer',
-    'fireux-jobs/layer',
-  ],
+  runtimeConfig: {
+    public: {
+      fireux: { appId: metaContent.app.id, role: 'tenant', siteUrl: 'https://interlaken-essen.misebox.app' },
+    },
+  },
 })

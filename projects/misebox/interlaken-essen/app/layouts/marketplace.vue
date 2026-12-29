@@ -1,3 +1,4 @@
+<!-- projects/misebox/interlaken-essen/app/layouts/marketplace.vue -->
 <template>
   <div class="market-app">
     <div class="market-backdrop" aria-hidden="true">
@@ -38,14 +39,6 @@
             <UIcon name="i-lucide-circle-plus" aria-hidden="true" />
             <span class="market-nav__label">{{ copy('sell') }}</span>
           </NuxtLink>
-          <NuxtLink
-            to="/jobs"
-            exact-active-class="market-nav__link--active"
-            :aria-label="copy('jobs')"
-          >
-            <UIcon name="i-lucide-briefcase-business" aria-hidden="true" />
-            <span class="market-nav__label">{{ copy('jobs') }}</span>
-          </NuxtLink>
         </nav>
 
         <ClientOnly>
@@ -72,39 +65,6 @@
           </template>
         </ClientOnly>
 
-        <ClientOnly>
-          <NuxtLink
-            v-if="authPhase === 'guest'"
-            :to="`/auth?redirect=${encodeURIComponent(route.fullPath)}`"
-            class="market-account market-account--signin"
-          >
-            <UIcon name="i-lucide-user-round" aria-hidden="true" />
-            <span class="market-account__label">{{ copy('sign_in') }}</span>
-          </NuxtLink>
-
-          <UTooltip v-else-if="isSignedIn" :text="copy('my_interlaken_essen')">
-            <NuxtLink
-              to="/mis"
-              class="market-account market-account--avatar"
-              active-class="market-account--active"
-              :aria-label="
-                headerAvatarName
-                  ? copy('account_named', { name: headerAvatarName })
-                  : copy('my_interlaken_essen')
-              "
-            >
-              <UAvatar
-                :src="headerAvatarSrc"
-                :alt="headerAvatarName || copy('profile_picture')"
-                :text="headerAvatarText"
-                size="sm"
-                class="market-account__avatar-image"
-              />
-            </NuxtLink>
-          </UTooltip>
-
-          <USkeleton v-else class="market-account__skeleton" />
-        </ClientOnly>
       </div>
     </header>
 
@@ -113,49 +73,17 @@
     </div>
 
     <footer class="market-footer">
-      <img
-        src="/img/ecosystem/wordmark-light.png"
-        alt="Misebox"
-        class="market-footer__wordmark"
-      />
+      <span>Misebox</span>
       <span>{{ copy('footer_tagline') }}</span>
     </footer>
   </div>
 </template>
 
 <script setup lang="ts">
-const route = useRoute()
-import { computed } from '#imports'
 import { useInterlakenCopy } from '@/composables/useInterlakenCopy'
 import SproochliLanguageTrigger from 'fireux-sproochli/runtime/components/Sproochli/LanguageTrigger.vue'
-import { useAuthPhase } from 'fireux-core/runtime/composables/fireux/firebase/useAuthPhase'
-import { useAvatarProxy } from 'fireux-core/runtime/composables/media/useAvatarProxy'
-import { useAuth } from 'fireux-core/runtime/composables/fireux/firebase/useAuth'
-import { useUserSession } from 'fireux-core/runtime/user/composables/session/useUserSession'
 
-const { authPhase, isSignedIn } = useAuthPhase()
-const { user, avatarSrc } = useUserSession()
-const { currentUser: authUser } = useAuth()
-const { getProxiedAvatarUrl } = useAvatarProxy()
 const siteSproochli = useInterlakenCopy()
-const { copy } = siteSproochli
-
-const headerAvatarName = computed(() =>
-  String(user.value?.display_name || authUser.value?.displayName || '').trim()
-)
-
-const headerAvatarText = computed(() => {
-  const parts = headerAvatarName.value.split(/\s+/).filter(Boolean)
-  if (!parts.length) return 'U'
-  if (parts.length === 1) return (parts[0] || '').slice(0, 2).toUpperCase()
-  return `${parts[0]?.[0] ?? ''}${parts[1]?.[0] ?? ''}`.toUpperCase() || 'U'
-})
-
-const headerAvatarSrc = computed(() => {
-  const authAvatar =
-    typeof authUser.value?.photoURL === 'string'
-      ? authUser.value.photoURL.trim()
-      : ''
-  return getProxiedAvatarUrl(avatarSrc.value || authAvatar || undefined)
-})
+const { copy, locale } = siteSproochli
+useHead(() => ({ htmlAttrs: { lang: locale.value } }))
 </script>

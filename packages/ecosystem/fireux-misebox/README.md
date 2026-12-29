@@ -22,3 +22,9 @@ The consuming App can compose production or procurement through Detail's
 default slot. Record identity, storage and commands belong to their domain
 owners. The [Misebox study](../../../projects/misebox/misebox-app/README.md#development-studies)
 supplies the examples for this contract.
+
+[Interlaken Essen](../../../projects/misebox/interlaken-essen/nuxt.config.ts)
+uses the existing language catalogue for category discovery. The public preview
+has no verified seller directory, feed, account registration or store administration.
+Check `/choufe` and its seven category links separately from historical Marketplace
+access and transaction code. The latter must be verified before reconnecting it.
