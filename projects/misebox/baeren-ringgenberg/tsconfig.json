@@ -1,27 +1,9 @@
 {
-  // App-local TypeScript config. Mirror the Nuxt app aliases explicitly for editor resolution.
-  "extends": "../../tsconfig.projects.json",
   "files": [],
-  "compilerOptions": {
-    "paths": {
-      "#components": ["./.nuxt/components.d.ts", "./app/.nuxt/components.d.ts"],
-      "#imports": ["./.nuxt/imports.d.ts", "./app/.nuxt/imports.d.ts"],
-      "#build/*": ["./.nuxt/*", "./app/.nuxt/*"],
-      "~": ["./app"],
-      "~/*": ["./app/*"],
-      "@": ["./app"],
-      "@/*": ["./app/*"]
-    }
-  },
-  "include": [
-    "./.nuxt/nuxt.d.ts",
-    "./app/.nuxt/nuxt.d.ts",
-    "./**/*",
-    "../../../types/**/*.d.ts"
-  ],
-  "exclude": [
-    "../../../types/nuxt-shims.d.ts",
-    "node_modules",
-    "**/node_modules/**/@vite-pwa/nuxt/dist/runtime/components/*.vue"
+  "references": [
+    { "path": "./.nuxt/tsconfig.app.json" },
+    { "path": "./.nuxt/tsconfig.server.json" },
+    { "path": "./.nuxt/tsconfig.shared.json" },
+    { "path": "./.nuxt/tsconfig.node.json" }
   ]
 }

@@ -1,3 +1,4 @@
+<!-- projects/misebox/baeren-ringgenberg/app/pages/about.vue -->
 <template>
   <UPage>
     <UPageHeader :title="page.title" :description="page.subtitle" />
@@ -76,7 +77,7 @@ const page = baerenRinggenbergContent.pages.about
 const contacts = Object.values(baerenRinggenbergContent.contacts)
 
 definePageMeta({
-  layout: 'default',
+  layout: 'venue',
   nav: {
     key: 'about',
     label: 'About & Contact',

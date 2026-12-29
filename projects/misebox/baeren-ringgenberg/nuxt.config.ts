@@ -1,46 +1,20 @@
-import { defineFireuxApp } from 'fireux-app/config'
+// projects/misebox/baeren-ringgenberg/nuxt.config.ts
+import { metaContent } from './app/meta'
 
-export default defineFireuxApp({
-  ecosystem: 'misebox',
-  projectId: 'misebox',
-  ecosystemId: 'misebox',
-  id: 'baeren-ringgenberg',
-  context:
-    'This App represents Hotel Bären Ringgenberg and its hotel, restaurant and bar. It brings together venue information, menus and hospitality content; operational details require owner confirmation.',
-  name: 'Hotel Bären Ringgenberg',
-  shortName: 'Bären Ringgenberg',
-  role: 'tenant',
-  seo: {
-    siteUrl: 'https://baeren-ringgenberg.web.app',
-  },
-  domains: ['jobs'],
-  profiles: ['agent', 'professional'],
-  workspaceConfig: {
-    kitchen: {
-      canCreate: false,
+export default defineNuxtConfig({
+  extends: ['fireux-misebox/nuxt'],
+  css: ['~/assets/styles/main.css'],
+  app: {
+    head: {
+      title: metaContent.app.name,
+      link: [{ rel: 'icon', href: '/img/app/favicon.ico' }],
+      meta: [{ name: 'robots', content: 'noindex' }],
     },
   },
-  modules: [
-    [
-      'fireux-kitchens',
-      { ordering: { channels: ['pos', 'kiosk', 'website'] } },
-    ],
-    'fireux-places',
-    'fireux-businesses',
-    'fireux-go-qr',
-    'fireux-sproochli',
-    [
-      'fireux-jobs',
-      {
-        categories: ['hospitality'],
-      },
-    ],
-  ],
-  extends: [
-    'fireux-misebox/kitchen-layer',
-    'fireux-core',
-    'fireux-places/layer',
-    'fireux-businesses/layer',
-    'fireux-jobs/layer',
-  ],
+  runtimeConfig: {
+    public: {
+      fireux: { appId: metaContent.app.id, role: 'tenant', siteUrl: 'https://baeren-ringgenberg.web.app' },
+      menuUrl: '',
+    },
+  },
 })

@@ -1,6 +1,7 @@
+<!-- projects/misebox/baeren-ringgenberg/app/layouts/landing.vue -->
 <template>
   <div class="baeren-default-layout">
-    <LayoutsMiseboxTenantHeader v-if="!chromeHidden" />
+    <NuxtLink to="/" class="hotel-link">Hotel Bären Ringgenberg</NuxtLink>
 
     <section
       class="baeren-default-layout__body"
@@ -9,17 +10,9 @@
       <UMain><slot /></UMain>
     </section>
 
-    <BaerenNav v-if="!chromeHidden" />
-    <LayoutsMiseboxTenantFooter v-if="!chromeHidden" />
+    <BaerenNav />
   </div>
 </template>
-
-<script setup lang="ts">
-import { useMiseboxTenantChrome } from 'fireux-misebox/runtime/composables/fireux/app/useMiseboxTenantChrome'
-
-
-const { chromeHidden } = useMiseboxTenantChrome()
-</script>
 
 <style scoped>
 .baeren-default-layout {
@@ -33,11 +26,11 @@ const { chromeHidden } = useMiseboxTenantChrome()
   min-height: 100svh;
 }
 
-:global(.baeren-default-layout .misebox-tenant-header) {
-  background: transparent;
-}
-
-:global(.baeren-default-layout .misebox-tenant-footer) {
-  bottom: calc(5.5rem + env(safe-area-inset-bottom));
+.hotel-link {
+  position: absolute;
+  inset: 1rem auto auto 1rem;
+  z-index: 2;
+  color: var(--baeren-canvas);
+  font-weight: 700;
 }
 </style>

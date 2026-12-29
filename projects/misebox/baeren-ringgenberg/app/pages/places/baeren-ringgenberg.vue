@@ -1,27 +1,4 @@
-<template>
-  <UPage>
-    <UPageBody>
-      <PlaceDetail v-if="place" :place="place" />
-    </UPageBody>
-  </UPage>
-</template>
-
+<!-- projects/misebox/baeren-ringgenberg/app/pages/places/baeren-ringgenberg.vue -->
 <script setup lang="ts">
-import { usePlaceDetail } from 'fireux-places/runtime/place/composables/usePlaceDetail'
-
-const { place, ready } = usePlaceDetail('ChIJE-GP3-Kjj0cRzAv0WviwcsY')
-await ready
-
-definePageMeta({
-  layout: 'default',
-  title: 'Hotel Bären Ringgenberg',
-  description: 'Public place information for Hotel Bären Ringgenberg.',
-  name: 'BaerenRinggenbergPlacePage',
-})
-
-useSeoMeta({
-  title: 'Hotel Bären Ringgenberg | Place',
-  description:
-    'Public place information, location, and links for Hotel Bären Ringgenberg.',
-})
+await navigateTo('/location', { replace: true })
 </script>

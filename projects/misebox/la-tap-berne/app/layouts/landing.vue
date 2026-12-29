@@ -1,14 +1,12 @@
+<!-- projects/misebox/la-tap-berne/app/layouts/landing.vue -->
 <template>
   <div class="latap-default-layout">
-    <LayoutsMiseboxTenantHeader v-if="!chromeHidden" />
 
     <section class="latap-default-layout__body" aria-label="La Tap Berne">
       <UMain><slot /></UMain>
     </section>
 
     <LaTapBerneNav v-if="!chromeHidden" />
-    <LayoutsMiseboxTenantFooter v-if="!chromeHidden" />
-    <FireLayoutsSharedRoleBadge />
   </div>
 </template>
 

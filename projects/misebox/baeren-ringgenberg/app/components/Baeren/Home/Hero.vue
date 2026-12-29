@@ -1,3 +1,4 @@
+<!-- projects/misebox/baeren-ringgenberg/app/components/Baeren/Home/Hero.vue -->
 <template>
   <div class="baeren-home">
     <section class="baeren-home__hero" aria-labelledby="baeren-home-title">
@@ -29,9 +30,9 @@
             class="baeren-home__action baeren-home__action--secondary"
           />
           <UButton
-            :to="deliveryMenuPath"
-            label="Lieferung bestellen"
-            icon="i-lucide-bike"
+            :to="restaurantPhoneHref"
+            label="Restaurant anrufen"
+            icon="i-lucide-utensils-crossed"
             color="primary"
             size="lg"
             block
@@ -49,7 +50,7 @@
           />
           <UButton
             :to="hotelPhoneHref"
-            label="Anrufen"
+            label="Hotel anrufen"
             icon="i-lucide-phone"
             color="neutral"
             variant="outline"
@@ -66,20 +67,12 @@
 </template>
 
 <script setup lang="ts">
-import {
-  menuRoutePath,
-  tenantMenuRouteScope,
-} from 'fireux-kitchens/legacy/menu-route'
 import { baerenRinggenbergContent } from '../../../content/site'
 
 defineOptions({ name: 'BaerenHomeHero' })
 
 const content = baerenRinggenbergContent
-const deliveryMenuPath = menuRoutePath({
-  scope: tenantMenuRouteScope(),
-  menuId: baerenRinggenbergContent.primaryMenuId,
-  context: 'delivery',
-})
+const restaurantPhoneHref = 'tel:' + content.contacts.restaurant.phone.replace(/\s/g, '')
 const hotelPhoneHref = `tel:${content.contacts.hotel.phone.replace(/\s/g, '')}`
 </script>
 

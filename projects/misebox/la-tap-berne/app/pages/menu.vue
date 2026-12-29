@@ -1,10 +1,13 @@
+<!-- projects/misebox/la-tap-berne/app/pages/menu.vue -->
 <template>
-  <div />
+  <LaTapBernePage>
+    <LaTapBerneHero title="Menu" subtitle="La Tap Berne">
+      <LaTapBerneMenuAccess />
+    </LaTapBerneHero>
+  </LaTapBernePage>
 </template>
 
 <script setup lang="ts">
-await navigateTo('/menus', {
-  redirectCode: 301,
-  replace: true,
-})
+definePageMeta({ layout: 'landing', alias: ['/menus', '/menus/food'] })
+useSeoMeta({ title: 'Menu | La Tap Berne' })
 </script>

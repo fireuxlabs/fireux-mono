@@ -1,31 +1,23 @@
+<!-- projects/misebox/baeren-ringgenberg/app/pages/menu.vue -->
 <template>
-  <div />
+  <UPage>
+    <UPageHeader title="Restaurant & Bar" :description="content.brand.address" />
+    <UPageBody>
+      <UPageCard title="Speisekarte" :description="menu ? 'Die aktuelle Karte auf Misebox ansehen.' : 'Bitte fragen Sie im Restaurant nach der aktuellen Karte.'">
+        <template #footer>
+          <UButton v-if="menu" :to="menu" external label="Speisekarte öffnen" />
+          <UButton :to="phone" :label="content.contacts.restaurant.phone" icon="i-lucide-phone" variant="outline" />
+        </template>
+      </UPageCard>
+    </UPageBody>
+  </UPage>
 </template>
 
 <script setup lang="ts">
-import {
-  menuRouteIndexPath,
-  menuRoutePath,
-  tenantMenuRouteScope,
-} from 'fireux-kitchens/legacy/menu-route'
-import { normalizeMenuRouteContext } from 'fireux-kitchens/runtime/menu/utils/navigation/context'
+import { baerenRinggenbergContent as content } from '../content/site'
 
-import { baerenRinggenbergContent } from '../content/site'
-
-const route = useRoute()
-const context = normalizeMenuRouteContext(route.query.context)
-const scope = tenantMenuRouteScope()
-const target =
-  context === 'generic'
-    ? menuRouteIndexPath(scope)
-    : menuRoutePath({
-        scope,
-        menuId: baerenRinggenbergContent.primaryMenuId,
-        context,
-      })
-
-await navigateTo(target, {
-  redirectCode: 301,
-  replace: true,
-})
+definePageMeta({ layout: 'venue', alias: ['/menus', '/menus/food'] })
+const menu = publishedMenuLink(useRuntimeConfig().public.menuUrl)
+const phone = 'tel:' + content.contacts.restaurant.phone.replace(/\s/g, '')
+useSeoMeta({ title: 'Restaurant & Bar | Hotel Bären Ringgenberg' })
 </script>

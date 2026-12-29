@@ -1,27 +1,4 @@
-<template>
-  <UPage>
-    <UPageBody>
-      <PlaceDetail v-if="place" :place="place" />
-    </UPageBody>
-  </UPage>
-</template>
-
+<!-- projects/misebox/la-tap-berne/app/pages/places/la-tapberne.vue -->
 <script setup lang="ts">
-import { usePlaceDetail } from 'fireux-places/runtime/place/composables/usePlaceDetail'
-
-const { place, ready } = usePlaceDetail('ChIJ08WSgYSjj0cRD6oE3RwUFk0')
-await ready
-
-definePageMeta({
-  layout: 'default',
-  title: 'La Tap Berne',
-  description: 'Public place information for La Tap Berne.',
-  name: 'LaTapBernePlacePage',
-})
-
-useSeoMeta({
-  title: 'La Tap Berne | Place',
-  description:
-    'Public place information, location, and links for La Tap Berne.',
-})
+await navigateTo('/info', { replace: true })
 </script>

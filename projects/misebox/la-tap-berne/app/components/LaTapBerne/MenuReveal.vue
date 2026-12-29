@@ -1,3 +1,4 @@
+<!-- projects/misebox/la-tap-berne/app/components/LaTapBerne/MenuReveal.vue -->
 <template>
   <UButton
     v-if="!isOpen"
@@ -15,18 +16,16 @@
     @update:open="(value) => (value ? openMenu() : closeMenu())"
   >
     <template #body>
-      <MenuDetail menu-id="food" :menu-route-scope="menuRouteScope" />
+      <LaTapBerneMenuAccess />
     </template>
   </UModal>
 </template>
 
 <script setup lang="ts">
 import { useMiseboxTenantChrome } from 'fireux-misebox/runtime/composables/fireux/app/useMiseboxTenantChrome'
-import { rootMenuRouteScope } from 'fireux-kitchens/legacy/menu-route'
 import { onBeforeUnmount, ref } from 'vue'
 
 const { setChromeHidden } = useMiseboxTenantChrome()
-const menuRouteScope = rootMenuRouteScope()
 const isOpen = ref(false)
 
 const openMenu = () => {

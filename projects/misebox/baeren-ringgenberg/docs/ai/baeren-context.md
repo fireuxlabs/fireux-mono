@@ -1,7 +1,6 @@
+<!-- projects/misebox/baeren-ringgenberg/docs/ai/baeren-context.md -->
 # Bären context
 
-Updated: 2026-10-19
-Ref: 50e51eb5a
 Role: living context
 Scope: Bären tenant App and venue-specific operational decisions
 
@@ -25,11 +24,19 @@ The App owns its brand and deployment configuration in
 retain their existing domain ownership and commands; Bären-specific hours must
 not become defaults or branches in shared runtime code.
 
+The parent App serves the public hotel, contact, restaurant, events and
+location routes. It inherits the native Misebox layer. The separate
+[deferred preview](../../native/README.md) is outside this site.
+Use the [Misebox link contract](../../../../../packages/ecosystem/fireux-misebox/docs/ai/misebox-context.md)
+for a confirmed Menu. Without it, guests can call the restaurant.
+Historical delivery, Jobs, Blog and Product links require their own verified
+operations before they can return to the visitor navigation.
+
 ## Owner confirmation
 
 The open Breakfast question and its provisional background are saved against
 Bären's linked venue, in the `context` string on its `places/{placeId}` document.
-Open Identity & brand → Venue context to read or update it. KitchenAI
+The public site has no Venue context editor. KitchenAI
 and MenuAI consume that saved knowledge through the authorized context reader;
 this repository file is not automatically injected into either agent.
 

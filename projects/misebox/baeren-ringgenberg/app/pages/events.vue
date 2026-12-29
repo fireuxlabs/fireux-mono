@@ -1,3 +1,4 @@
+<!-- projects/misebox/baeren-ringgenberg/app/pages/events.vue -->
 <template>
   <UPage>
     <UPageHeader :title="page.title" :description="page.subtitle">
@@ -53,7 +54,7 @@ const page = baerenRinggenbergContent.pages.events
 const eventsContact = baerenRinggenbergContent.contacts.events
 
 definePageMeta({
-  layout: 'default',
+  layout: 'venue',
   nav: {
     key: 'events',
     label: 'Events',

@@ -1,3 +1,4 @@
+<!-- projects/misebox/baeren-ringgenberg/app/pages/location.vue -->
 <template>
   <div class="pagebody">
     <div class="pagebody">
@@ -10,7 +11,7 @@
         v-if="mapRequested"
         title="Map to Hotel Bären Ringgenberg"
         :src="baerenRinggenbergContent.links.googleMapEmbed"
-        class="aspect-video w-full"
+        class="location-map"
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
       />
@@ -40,7 +41,7 @@ const pageTitle = page.title
 const pageSubtitle = baerenRinggenbergContent.brand.address
 
 definePageMeta({
-  layout: 'default',
+  layout: 'venue',
   nav: {
     key: 'location',
     label: 'Location',
@@ -56,3 +57,7 @@ useSeoMeta({
   description: page.seoDescription,
 })
 </script>
+
+<style scoped>
+.location-map { aspect-ratio: 16 / 9; inline-size: 100%; }
+</style>

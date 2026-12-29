@@ -1,27 +1,20 @@
-import { defineFireuxApp } from 'fireux-app/config'
+// projects/misebox/la-tap-berne/nuxt.config.ts
+import { metaContent } from './app/meta'
 
-export default defineFireuxApp({
-  ecosystem: 'misebox',
-  projectId: 'misebox',
-  ecosystemId: 'misebox',
-  id: 'la-tap-berne',
-  context:
-    'La Tap Berne presents Spanish plates and venue information in Matten bei Interlaken. Its public experience includes food, atmosphere, gallery and visit information.',
-  name: 'La Tap Berne',
-  shortName: 'La Tap Berne',
-  role: 'tenant',
-  seo: {
-    siteUrl: 'https://tapberne.misebox.app',
-  },
-  workspaceConfig: {
-    kitchen: {
-      canCreate: false,
+export default defineNuxtConfig({
+  extends: ['fireux-misebox/nuxt'],
+  css: ['~/assets/styles/main.css'],
+  app: {
+    head: {
+      title: metaContent.app.name,
+      link: [{ rel: 'icon', href: '/img/app/favicon.ico' }],
+      meta: [{ name: 'robots', content: 'noindex' }],
     },
   },
-  modules: ['fireux-places', 'fireux-go-qr'],
-  extends: [
-    'fireux-misebox/kitchen-layer',
-    'fireux-core',
-    'fireux-places/layer',
-  ],
+  runtimeConfig: {
+    public: {
+      fireux: { appId: metaContent.app.id, role: 'tenant', siteUrl: 'https://tapberne.misebox.app' },
+      menuUrl: '',
+    },
+  },
 })

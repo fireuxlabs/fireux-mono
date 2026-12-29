@@ -1,3 +1,4 @@
+<!-- projects/misebox/baeren-ringgenberg/app/components/Baeren/Home/Surfaces.vue -->
 <template>
   <section
     ref="sectionEl"
@@ -13,7 +14,7 @@
 
       <div class="baeren-home-surfaces__grid">
         <div
-          v-for="route in home.routes"
+          v-for="route in routes"
           :key="route.key"
           class="baeren-home-surfaces__item"
           :class="{ 'baeren-home-surfaces__item--featured': route.featured }"
@@ -35,6 +36,7 @@ import { baerenRinggenbergContent } from '../../../content/site'
 defineOptions({ name: 'BaerenHomeSurfaces' })
 
 const home = baerenRinggenbergContent.pages.home
+const routes = home.routes.filter(route => ['hotel', 'menu', 'events', 'about', 'location'].includes(route.key))
 const sectionEl = ref<HTMLElement | null>(null)
 
 let revealObserver: IntersectionObserver | null = null

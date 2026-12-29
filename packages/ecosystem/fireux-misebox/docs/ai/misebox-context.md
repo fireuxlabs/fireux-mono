@@ -30,6 +30,21 @@ particular product or capability are separate decisions.
 uses the native Misebox layer for a public enquiry site. It links to the
 operator's form without selecting Kitchen, Workspace or browser Auth.
 
+[Bären](../../../../../projects/misebox/baeren-ringgenberg/nuxt.config.ts)
+and [La Tap Berne](../../../../../projects/misebox/la-tap-berne/nuxt.config.ts)
+serve their own venue information through the native layer. The historical
+Place URLs lead to App-owned visitor details. These sites do not read live
+Place, staff, order or directory data. Bären retains the operator's external
+room reservation link. Confirm operations with the owner before release.
+
+The operator can supply a published customer link in `NUXT_PUBLIC_MENU_URL`.
+[Link validation](../../app/utils/publishedMenuLink.ts) accepts only the
+Misebox customer path `https://misebox.app/menu/<kitchenId>/<menuId>` with
+URL-safe identifiers. Verify the exact Kitchen and published Menu before
+configuring a site. Without a valid link the venue provides contact or
+directions. The destination enforces publication on each visit. An App ID,
+Place ID or template cannot establish a Kitchen binding.
+
 ## Native reset Workspace
 
 Start with the [Misebox App README](../../../../../projects/misebox/misebox-app/README.md),

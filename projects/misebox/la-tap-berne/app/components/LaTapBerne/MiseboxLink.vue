@@ -1,25 +1,16 @@
+<!-- projects/misebox/la-tap-berne/app/components/LaTapBerne/MiseboxLink.vue -->
 <!-- Tenant content-page component: docs/concepts/family-tenant-global.md -->
 <template>
   <a
     class="latap-misebox-link"
-    :href="laTapBerneContent.links.miseboxPlace"
+    href="https://misebox.app"
     target="_blank"
     rel="noopener"
-    :aria-label="`Find ${laTapBerneContent.brand.name} on Misebox`"
+    aria-label="Visit Misebox"
   >
-    <AppBrandWordmark
-      :light-src="laTapBerneContent.assets.miseboxWordmark.lightSrc"
-      :dark-src="laTapBerneContent.assets.miseboxWordmark.darkSrc"
-      alt="Misebox"
-      size="small"
-      class="latap-misebox-link__wordmark"
-    />
+    Misebox
   </a>
 </template>
-
-<script setup lang="ts">
-import { laTapBerneContent } from '../../content/site'
-</script>
 
 <style scoped>
 .latap-misebox-link {
@@ -43,11 +34,5 @@ import { laTapBerneContent } from '../../content/site'
 .latap-misebox-link:hover {
   opacity: 1;
   transform: translateY(-1px);
-}
-
-:global(.latap-misebox-link__wordmark) {
-  height: 1.35rem;
-  max-width: none;
-  filter: none;
 }
 </style>

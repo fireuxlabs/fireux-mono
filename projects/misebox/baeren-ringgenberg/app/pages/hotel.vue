@@ -1,3 +1,4 @@
+<!-- projects/misebox/baeren-ringgenberg/app/pages/hotel.vue -->
 <template>
   <UPage>
     <UPageHeader :title="page.title" :description="page.subtitle">
@@ -59,7 +60,7 @@ import { baerenRinggenbergContent } from '../content/site'
 const page = baerenRinggenbergContent.pages.hotel
 
 definePageMeta({
-  layout: 'default',
+  layout: 'venue',
   nav: {
     key: 'hotel',
     label: 'Hotel',
