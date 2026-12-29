@@ -1,8 +1,6 @@
 <!-- packages/ecosystem/fireux-slap/docs/ai/apps-that-slap-context.md -->
 # Apps That Slap context
 
-Updated: 2026-11-13
-Ref: 864d6c09b
 Role: living context
 Scope: Apps That Slap ecosystem identity, admission, routing, and reusable presentation boundary
 
@@ -73,8 +71,9 @@ booking API; shared domain authority stays in Bookings.
 Bike Tours retains a noindex preview. Verify its target and deployed Rules
 independently before any authorised release.
 
-Swiss Alpine Guides (`projects/slap/swiss-alpine-guides`) composes the ordinary
-`FireuxApp` root with an App-local branded layout and landing scenes. Its
+Swiss Alpine Guides inherits Core's shell. Its
+[home page](../../../../../projects/slap/swiss-alpine-guides/app/pages/index.vue)
+selects the App's `landing` layout and owns page metadata. Its
 server-validated enquiry prepares a visitor-sent email draft, without reservation,
 Calendar allocation, automatic delivery or customer persistence. See the
 [App context](../../../../../projects/slap/swiss-alpine-guides/docs/ai/swiss-alpine-guides-context.md).
@@ -86,7 +85,7 @@ presentation contract only when maintained App consumers prove the shared shape.
 Shared landing transitions remain `fireux-app`-owned; presentation does not change domain or
 infrastructure ownership.
 
-Each Slap App's root home route delegates its branded page to that App's
+The three tenant home routes each delegate their branded page to an App-owned
 `LandingHome` component. The route owns Nuxt route metadata and page SEO;
 `LandingHome` composes App-owned page sections, and each section owns its bounded
 presentation and any App-specific reads it needs. This is a common entrypoint
@@ -111,20 +110,19 @@ scene through focused Media, Introduction, Closing and Scroll children; see its
 App context for motion and style ownership. Similar content responsibilities do
 not require a common renderer for static and cinematic presentations.
 
-Style inheritance starts with Core's registered `main.css` and `main.scss` and
-native Nuxt UI component themes. Apps select native UI colors in `app.config.ts`.
-The separate eight-role `theme.palette` supplies App head/manifest colors; it
-does not automatically emit page CSS. Yellow Velo's `landing` and Swiss Alpine
-Guides' `alpine` layouts consume their App palettes directly through scoped Vue
-CSS bindings for shell colors. App semantic classes own brand-specific geometry,
+Core registers [main.css](../../../../core/fireux-core/app/assets/styles/main.css)
+and Nuxt UI. Yellow Velo and Swiss Alpine Guides each use their own `landing`
+layout with scoped Vue CSS bindings to `theme.palette` from `app.config.ts`.
+The palette alone does not emit page CSS. App semantic classes own brand-specific geometry,
 while shared tokens and native controls retain their lower owners. Scoped classes
 do not inherit one another; CSS properties and custom properties follow the DOM
 cascade. Inspect that chain before adding a new App styling mechanism.
 
-Yellow Velo keeps its shop presentation and filtering App-owned. Catalogue
-and optional price acquisition use Products' `useProductCollection`; detail
-lifecycle uses `useProductDetail`. Routes do not independently join price reads
-or reproduce Product acquisition state.
+Yellow Velo owns its shop presentation and filters. The landing page's featured
+section and [shop](../../../../../projects/slap/yellow-velo/app/pages/products/index.vue)
+call [`useProduct().read()`](../../../../extensions/fireux-products/entities/Product/composables/useProduct.ts).
+The [detail page](../../../../../projects/slap/yellow-velo/app/pages/products/[id].vue)
+passes a reactive ID to `read()`. The Product response includes the optional price.
 Its `LandingTours` section at `/#tours` presents guided tours, social rides and
 rental categories documented by the operator's
 [profile](https://www.instagram.com/yellow.velo.interlaken/) and
@@ -138,8 +136,9 @@ outcomes and does not turn an absent price into a zero-price offer.
 
 Use this order:
 
-1. App source, package manifests, selected App bundle, and source-owned tests.
-2. `packages/ecosystem/fireux-slap/src/module.ts` and `src/config/**`.
+1. App source, package manifests, Nuxt configuration and source-owned tests.
+2. [Native layer](../../nuxt.config.ts) for inheritance. Consult `src/module.ts`
+   and `src/config/**` for historical consumers.
 3. App-owned dev commands and deployment configuration, ecosystem Firebase
    templates, and current brand assets.
 4. This context and `docs/concepts/apps-that-slap.md`.
@@ -155,7 +154,7 @@ changes; keep candidate lists and migration plans out of living context.
 
 ## Verification expectations
 
-- Run the `fireux-slap` package build or type check after contract changes.
+- Prepare and typecheck affected Apps against the layer after contract changes.
 - Inspect affected module/layer registration and run relevant source-owned tests.
 - If an App changes ecosystem, separately verify its manifest, Nuxt config,
   Firebase/database authority, dependencies, brand assets, and affected routes.
