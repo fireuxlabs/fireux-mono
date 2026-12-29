@@ -384,9 +384,25 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
     assert.match(response.headers.get('cache-control'), status === 200 ? /no-store/ : /no-cache|no-store/)
     return response.json()
   }
+  // Exercise the customer URL without an operator session or a directory listing.
+  const customerPage = async status => {
+    const response = await fetch('http://127.0.0.1:28193/menu/' + kitchenId + '/' + foodId, { redirect: 'error' })
+    assert.equal(response.status, status)
+    assert.match(response.headers.get('cache-control'), /no-store/)
+    const html = await response.text()
+    if (status === 200) {
+      assert.ok(/<h1[^>]*>Food<\/h1>/.test(html))
+      assert.ok(/<strong[^>]*>Soup/.test(html) && html.includes('Seasonal'))
+      assert.ok(!html.includes(user.uid) && !html.includes(soupId))
+    } else {
+      assert.ok(html.includes('Menu unavailable'))
+      assert.ok(!html.includes('Seasonal'))
+    }
+  }
   await stored.update({ status: 'published', visible: true, public_menu_enabled: true })
   assert.equal((await api(menu)).published, false)
   await anonymousGet(404)
+  await customerPage(404)
   await stored.update({ published: 'true' })
   assert.equal((await api(menu)).published, false)
   await anonymousGet(404)
@@ -407,6 +423,7 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   await api(kitchen, 'PATCH', { visible: false })
   assert.equal(await listed(), undefined)
   assert.deepEqual(await anonymousGet(200), published)
+  await customerPage(200)
   assert.equal(published.currency, 'CHF')
   assert.deepEqual(published.items, [
     { name: 'Soup', description: 'Seasonal', available: true, price: 12.5, heading: 'Main' },
@@ -431,6 +448,7 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   await editMenu(price)
   await api(menu + '/actions', 'POST', { action: 'withdraw' })
   await anonymousGet(404)
+  await customerPage(404)
   assert.deepEqual((await api(menu)).items, placements)
   // Custom Menus retain mixed membership and use the same appearance and publication operations.
   const custom = kitchen + '/menus/lunch'
