@@ -1,3 +1,4 @@
+<!-- projects/fireux/go-qr/app/pages/tools/doc/[id].vue -->
 <template>
   <UPage ref="toolRoot">
     <GoQrProviderToolsDoc v-if="toolConfig" :tool="toolConfig" />
@@ -11,7 +12,6 @@ import { useAsyncData } from 'nuxt/app'
 import { computed, ref } from 'vue'
 
 import { useToolProviderHeight } from 'fireux-core/runtime/composables/fireux/tool-provider/useToolProviderHeight'
-import { readRouteParam } from 'fireux-core/runtime/composables/shared/useRouteParam'
 
 type DocToolConfig = {
   copy: {
@@ -45,9 +45,8 @@ type DocToolConfig = {
   }
 }
 
-const route = useRoute()
 const toolRoot = ref<HTMLElement | null>(null)
-const id = readRouteParam(route.params.id)
+const { id } = defineProps<{ id: string }>()
 const toolRead = useAsyncData<{ config: DocToolConfig } | null>(
   `go-qr-doc:${id}`,
   async (_nuxtApp, { signal }) => {
@@ -60,6 +59,8 @@ const toolRead = useAsyncData<{ config: DocToolConfig } | null>(
 const toolConfig = computed(() => toolRead.data.value?.config || null)
 
 definePageMeta({
+  props: true,
+  key: route => route.path,
   layout: false,
 })
 

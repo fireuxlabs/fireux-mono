@@ -1,3 +1,4 @@
+<!-- projects/fireux/go-qr/app/pages/doc/[slug]/qr.vue -->
 <template>
   <div class="bg-white text-slate-950">
     <div class="p-2">
@@ -56,7 +57,6 @@ import { useAsyncData, createError, useRuntimeConfig } from 'nuxt/app'
 
 import { computed, onMounted, ref } from 'vue'
 import { toDataURL } from 'qrcode'
-import { readRouteParam } from 'fireux-core/runtime/composables/shared/useRouteParam'
 
 type PublicGoQrRecord = {
   slug: string
@@ -66,12 +66,13 @@ type PublicGoQrRecord = {
   qr_centre_label?: string
 }
 
-const route = useRoute()
 const runtime = useRuntimeConfig()
-const slug = readRouteParam(route.params.slug)
+const { slug } = defineProps<{ slug: string }>()
 const qrDataUrl = ref('')
 
 definePageMeta({
+  props: true,
+  key: route => route.path,
   index: false,
   sitemap: false,
   robots: 'noindex, nofollow',

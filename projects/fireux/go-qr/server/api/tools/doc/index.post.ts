@@ -1,9 +1,10 @@
+// projects/fireux/go-qr/server/api/tools/doc/index.post.ts
 import {
   createError,
   defineEventHandler,
   readBody,
 } from 'h3'
-import { setToolProviderResponseHeaders } from 'fireux-core/runtime/server/utils/tool-provider'
+import { setGoQrToolHeaders } from '../../../utils/goQrTools'
 import {
   hasDocToolStorageEndpoints,
   normalizeDocToolConfig,
@@ -11,7 +12,7 @@ import {
 import { createToolConfig } from '../../../utils/tools/config-store'
 
 export default defineEventHandler(async (event) => {
-  setToolProviderResponseHeaders(event)
+  setGoQrToolHeaders(event)
 
   const body = await readBody(event).catch(() => ({}))
   if (!hasDocToolStorageEndpoints(body)) {

@@ -1,3 +1,4 @@
+<!-- projects/fireux/go-qr/app/pages/doc/[slug]/index.vue -->
 <template>
   <UPage>
     <UPageHeader :title="documentLabel">
@@ -50,7 +51,6 @@
 import { useAsyncData, createError } from 'nuxt/app'
 
 import { computed } from 'vue'
-import { readRouteParam } from 'fireux-core/runtime/composables/shared/useRouteParam'
 
 type PublicGoQrRecord = {
   slug: string
@@ -60,10 +60,11 @@ type PublicGoQrRecord = {
   display_label?: string
 }
 
-const route = useRoute()
-const slug = readRouteParam(route.params.slug)
+const { slug } = defineProps<{ slug: string }>()
 
 definePageMeta({
+  props: true,
+  key: route => route.path,
   index: false,
   sitemap: false,
   robots: 'noindex, nofollow',

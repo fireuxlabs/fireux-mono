@@ -1,11 +1,11 @@
+// projects/fireux/go-qr/server/api/tools/doc/[id].get.ts
 import {
   defineEventHandler,
-  setResponseHeader,
   createError,
   getRouterParam,
 } from 'h3'
 
-import { setToolProviderResponseHeaders } from 'fireux-core/runtime/server/utils/tool-provider'
+import { setGoQrToolHeaders } from '../../../utils/goQrTools'
 import {
   type GoQrDocToolConfig,
   hasDocToolStorageEndpoints,
@@ -14,9 +14,7 @@ import {
 import { readToolConfig } from '../../../utils/tools/config-store'
 
 export default defineEventHandler(async (event) => {
-  setResponseHeader(event, 'Cache-Control', 'no-store')
-
-  setToolProviderResponseHeaders(event)
+  setGoQrToolHeaders(event)
 
   const { id, config: rawConfig } = await readToolConfig(
     'doc',

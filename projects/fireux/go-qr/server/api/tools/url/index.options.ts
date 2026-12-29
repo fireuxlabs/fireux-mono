@@ -1,8 +1,9 @@
+// projects/fireux/go-qr/server/api/tools/url/index.options.ts
 import { defineEventHandler, setResponseStatus } from 'h3'
-import { setToolProviderResponseHeaders } from 'fireux-core/runtime/server/utils/tool-provider'
+import { setGoQrToolHeaders } from '../../../utils/goQrTools'
 
 export default defineEventHandler((event) => {
-  setToolProviderResponseHeaders(event)
+  setGoQrToolHeaders(event)
   setResponseStatus(event, 204)
   return null
 })
