@@ -103,8 +103,10 @@ path and database. These six GETs remain unavailable pending admission.
 Business and Place project directory identities. Shop and BlogPost use
 their own publication queries. The [Ingredient GETs](../../packages/extensions/fireux-kitchens/server/api/ingredient/)
 use Core’s configured read boundary for the independent culinary library.
-Supplier and Job have typed Collection and Detail contracts. Their GETs
-remain closed pending verified relationships.
+The [Job reader](../../packages/extensions/fireux-jobs/entities/Job/server/read.ts)
+limits open, public Jobs by category, tenant and Ecosystem and checks the
+linked Business, Place and source App. Both Supplier GETs remain closed
+pending verified Business and Place relationships.
 
 Core [App, User and AppUser](../../packages/core/fireux-core/README.md#collection-and-detail-reads)
 expose ordinary collections only. App admission and account participation

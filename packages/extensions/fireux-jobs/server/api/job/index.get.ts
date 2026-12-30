@@ -1,8 +1,9 @@
 // packages/extensions/fireux-jobs/server/api/job/index.get.ts
-import { createError, defineEventHandler } from 'h3'
-import type { JobRead } from '../../../entities/Job/shared/job.model'
+import { defineEventHandler } from 'h3'
+import { readJobCollection } from '../../../entities/Job/server/read'
+import { requireJobRead } from '../../../entities/Job/server/scope'
 
-// Job publication requires verified Business, Place and source App relationships.
-export default defineEventHandler((): JobRead[] => {
-  throw createError({ statusCode: 503 })
+export default defineEventHandler((event) => {
+  const { db, scope } = requireJobRead(event)
+  return readJobCollection(db, scope)
 })

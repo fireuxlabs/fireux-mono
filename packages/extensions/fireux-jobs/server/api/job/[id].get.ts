@@ -1,8 +1,11 @@
 // packages/extensions/fireux-jobs/server/api/job/[id].get.ts
-import { createError, defineEventHandler } from 'h3'
-import type { JobRead } from '../../../entities/Job/shared/job.model'
+import { createError, defineEventHandler, getRouterParam } from 'h3'
+import { readJobDetail } from '../../../entities/Job/server/read'
+import { requireJobRead } from '../../../entities/Job/server/scope'
 
-// Job publication requires verified Business, Place and source App relationships.
-export default defineEventHandler((): JobRead => {
-  throw createError({ statusCode: 503 })
+export default defineEventHandler((event) => {
+  const id = getRouterParam(event, 'id', { decode: true })
+  if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 404 })
+  const { db, scope } = requireJobRead(event)
+  return readJobDetail(db, id, scope)
 })
