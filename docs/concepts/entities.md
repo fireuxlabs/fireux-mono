@@ -105,8 +105,9 @@ their own publication queries. The [Ingredient GETs](../../packages/extensions/f
 use Core’s configured read boundary for the independent culinary library.
 The [Job reader](../../packages/extensions/fireux-jobs/entities/Job/server/read.ts)
 limits open, public Jobs by category, tenant and Ecosystem and checks the
-linked Business, Place and source App. Both Supplier GETs remain closed
-pending verified Business and Place relationships.
+linked Business, Place and source App. The [Supplier reader](../../packages/extensions/fireux-suppliers/entities/Supplier/server/read.ts)
+requires a visible, active nested identity and resolves display fields through
+the linked Business and its first Place. Bringli does not load the native layer.
 
 Core [App, User and AppUser](../../packages/core/fireux-core/README.md#collection-and-detail-reads)
 expose ordinary collections only. App admission and account participation

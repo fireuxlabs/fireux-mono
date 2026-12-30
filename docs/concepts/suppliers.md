@@ -54,10 +54,15 @@ MarketplaceOffer and MarketplaceOrder code left existing storage intact.
   and its [owned Record models](../../packages/extensions/fireux-suppliers/entities/Supplier/records/).
 - [Supplier access](../../packages/extensions/fireux-suppliers/entities/Supplier/composables/useSupplierAccess.ts)
   and [Workspace capabilities](../../packages/extensions/fireux-suppliers/entities/Supplier/shared/capabilities.ts).
-- [Bringli](../../projects/bringli/bringli-app/nuxt.config.ts) hosts the product.
+- [Bringli](../../projects/bringli/bringli-app/nuxt.config.ts) owns the product.
+  Its current configuration does not register the native Supplier layer.
 - [Collection](../../packages/extensions/fireux-suppliers/server/api/supplier/index.get.ts)
   and [Detail](../../packages/extensions/fireux-suppliers/server/api/supplier/%5Bid%5D.get.ts)
-  stay closed until the Business and Place links are verified.
+  use Core read admission. The [ordinary reader](../../packages/extensions/fireux-suppliers/entities/Supplier/server/read.ts)
+  accepts active, visible nested identities, excludes conflicting flat fields
+  and verifies the Business and its first Place. Both routes return the Supplier
+  ID, Place display name and description only. Collection examines up to 100
+  Supplier records and batches the linked reads.
   The [historical plural routes](../../packages/extensions/fireux-suppliers/src/runtime/server/api/suppliers/)
   are outside the native layer. The old Kitchen supply integration expects that
   plural response and cannot use the narrower ordinary projection.

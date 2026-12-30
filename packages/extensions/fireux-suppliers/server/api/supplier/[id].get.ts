@@ -1,8 +1,10 @@
 // packages/extensions/fireux-suppliers/server/api/supplier/[id].get.ts
-import { createError, defineEventHandler } from 'h3'
-import type { SupplierRead } from '../../../entities/Supplier/shared/supplier.model'
+import { createError, defineEventHandler, getRouterParam } from 'h3'
+import { readSupplierDetail } from '../../../entities/Supplier/server/read'
 
-// Supplier discovery requires a verified Business and Place.
-export default defineEventHandler((): SupplierRead => {
-  throw createError({ statusCode: 503 })
+export default defineEventHandler((event) => {
+  const id = getRouterParam(event, 'id', { decode: true })
+  if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 404 })
+  const { db } = useFirestoreRead(event)
+  return readSupplierDetail(db, id)
 })
