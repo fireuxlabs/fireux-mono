@@ -14,7 +14,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const { db, appId } = requireProductRead(event)
-  const product = await readProductDetail(db, appId, id)
+  const product = await readProductDetail(db, id, appId)
   if (!product) {
     throw createError({ statusCode: 404, statusMessage: 'Product not found' })
   }

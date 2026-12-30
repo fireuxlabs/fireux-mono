@@ -23,6 +23,7 @@ function productImage(value: unknown) {
 }
 
 function toProductRead(snapshot: DocumentSnapshot, appId: string) {
+  if (!isFirestoreDocumentId(snapshot.id)) return null
   const product = snapshot.data() as Partial<Product> | undefined
   if (product?.source_app_id !== appId || product.status !== 'published' ||
     (product.kind !== 'concept' && product.kind !== 'product') ||
@@ -67,7 +68,7 @@ export async function readProductCollection(db: Firestore, appId: string): Promi
   })
 }
 
-export async function readProductDetail(db: Firestore, appId: string, id: string, transaction?: Transaction) {
+export async function readProductDetail(db: Firestore, id: string, appId: string, transaction?: Transaction) {
   const reference = db.collection('products').doc(id)
   const snapshot = transaction
     ? await transaction.get(reference)

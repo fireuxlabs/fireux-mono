@@ -2,7 +2,8 @@
 import { FieldValue, type Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 import type { RecipeRead, RecipeUpdate } from '../shared/recipe.model'
-import { readRecipeChanges, readRecipeDetail, toRecipeRead } from './read'
+import { readRecipeChanges } from './input'
+import { readRecipeDetail, toRecipeRead } from './read'
 
 export async function updateRecipe(db: Firestore, id: string, input: RecipeUpdate): Promise<RecipeRead> {
   if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 400, statusMessage: 'Invalid Recipe ID' })
@@ -14,5 +15,5 @@ export async function updateRecipe(db: Firestore, id: string, input: RecipeUpdat
   const fields = Object.fromEntries(Object.entries(changes).map(([key, value]) =>
     [key, value === null ? FieldValue.delete() : value]))
   await reference.update(fields, { lastUpdateTime: snapshot.updateTime })
-  return readRecipeDetail(reference)
+  return readRecipeDetail(db, id)
 }
