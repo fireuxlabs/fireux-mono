@@ -26,15 +26,6 @@ export type KitchenCreate = {
 export type KitchenUpdate = {
   name?: string
   description?: string
-  identity?: {
-    currency?: string
-    visible?: boolean
-  }
-  menus?: {
-    settings: {
-      translation?: boolean
-    }
-  }
 }
 
 export type KitchenDetail = KitchenRead & Pick<Kitchen, 'identity'> & {

@@ -149,6 +149,12 @@ pattern. They accept `XCreate` on the server, use Firestore `add()` and return `
 the generated ID. Their POST routes remain closed. Workspace provisioning
 must write the Entity and participation together in its own transaction.
 
+For these five Entities, [Update](../../packages/extensions/fireux-projects/entities/Project/server/update.ts)
+accepts only `name` and `description`. Omitted fields stay unchanged and a
+blank description clears the text. Firestore updates an existing document,
+then the ordinary Detail reader returns `XRead`. The result can include a
+concurrent edit made before the read. The PATCH routes remain closed.
+
 ## Private Entity routes
 
 Private Entity handlers return HTTP 503 before accessing Firebase. This covers

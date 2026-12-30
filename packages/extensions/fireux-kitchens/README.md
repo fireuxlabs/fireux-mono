@@ -117,13 +117,14 @@ Workspace home and Misebox [Identity](../../../projects/misebox/misebox-app/app/
 share the [Kitchen editor](entities/Kitchen/components/Workspace/Detail.vue) for the saved name and description.
 The [Kitchen Card study](../../../projects/misebox/misebox-app/app/pages/docs/components/kitchen/index.vue) lives in Misebox documentation.
 [Workspace currency](entities/Kitchen/components/Workspace/Currency.vue) uses the shared currency selector in [Misebox settings](../../../projects/misebox/misebox-app/app/pages/workspace/settings.vue).
-Currency requires explicit confirmation. The [Kitchen update](entities/Kitchen/server/update.ts)
-prevents changing a configured currency. [Venue settings](entities/Kitchen/components/Workspace/MenuSettings.vue)
-use `identity.visible` for venue-wide discovery of published Menus. Enabling
-discovery requires a registered operator. PATCH accepts `identity.currency`,
-`identity.visible` and `menus.settings.translation`. The last maps to the
-existing Firestore field `menus.translation` and never initiates translation.
-Only the submitted fields are written.
+The ordinary [Kitchen update](entities/Kitchen/server/update.ts) accepts only
+name and description. The PATCH route remains closed. Currency and
+[venue settings](entities/Kitchen/components/Workspace/MenuSettings.vue)
+remain parked with the [settings reader](entities/Kitchen/server/parked.ts).
+When restoring settings, require explicit confirmation for initial currency,
+preserve a configured currency and require a registered operator to enable
+discovery through `identity.visible`. The translation preference maps to
+`menus.translation` in storage. Changing it must not trigger translation.
 [Menu publication](entities/Menu/server/public.ts) has its own flag.
 
 Misebox [Settings](../../../projects/misebox/misebox-app/app/pages/workspace/settings.vue)
