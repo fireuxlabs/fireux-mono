@@ -1,9 +1,17 @@
 <!-- projects/fireux/fireux-app/app/pages/projects/[id]/index.vue -->
 <template>
-  <ProjectDetail :id="id" />
+  <UContainer>
+    <ProjectDetail :id="id" />
+  </UContainer>
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'default', key: route => route.path, props: true })
+definePageMeta({ key: route => route.path, props: true })
 defineProps<{ id: string }>()
+
+if (import.meta.server) {
+  useResponseHeader('Cache-Control').value = 'private, no-store'
+  const { firebaseClient } = useRuntimeConfig().public
+  if (firebaseClient) firebaseClient.anonymous = false
+}
 </script>

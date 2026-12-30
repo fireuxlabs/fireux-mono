@@ -2,8 +2,8 @@
 # Workspace
 ## Context and capabilities
 [Workspace](../../packages/extensions/fireux-workspace/README.md) selects the first reference
-of the requested type. The server checks the App’s private binding for that
-domain. The admitted App's verified AppUser must have
+of the requested type. An App may manage several types. The trusted route
+specifies the type. The admitted App's verified AppUser must have
 the exact type and ID for private access. Client selection alone grants no authority.
 Anonymous and registered Firebase users have the same access to the basic
 Entity fields. Readers still validate the fields they return.
@@ -30,14 +30,20 @@ references never authorise replacement. Discard stale results on account changes
 
 Across the [five Apps](entities.md#workspace-entity-family), Workspace home
 offers **Create X** only after a successful `GET /api/workspace` returns
-`canCreate: true` and an empty `myWorkspaces` list. X is the App’s Entity.
-Any reference blocks initial creation, even if its type does not match.
-The [transaction](../../packages/extensions/fireux-workspace/server/create.ts)
-rechecks admission and references and commits the Entity, reference and any permitted
-missing participation together. Firestore supplies the ID. Capabilities supply
-defaults when configuration is absent.
+`canCreate: true` and no reference matching `app.workspace`. This display
+hint grants no access. A matching reference blocks first creation even
+if the referenced document is unavailable. Other types remain intact.
+Each `useXWorkspace()` passes `{ name: 'My X' }` to `useX().create(input)`.
+Any valid name and optional description follow the same initial creation rules.
+The [AppUser operation](../../packages/core/fireux-core/entities/AppUser/server/create.ts)
+rechecks the active global App and the caller’s references in the creation
+transaction. An existing reference of that type produces a 204 even when
+the submitted fields differ.
+That transaction commits the Entity, reference and any permitted missing
+participation together. Firestore supplies the ID.
 
 Workspace home shows the selected Entity and lets the user edit its name
 and description. The PATCH transaction rechecks the same exact reference.
-Kitchen retains Items and Menus. Existing participants can still explicitly
-create additional named Projects when creation is enabled.
+Kitchen retains Items and Menus. The [Project route](../../packages/extensions/fireux-projects/server/api/project/index.post.ts)
+reserves additional creation for existing participants. Its UI is deferred
+until Workspace handles that participation action.

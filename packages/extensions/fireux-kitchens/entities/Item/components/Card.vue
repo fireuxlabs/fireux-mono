@@ -12,9 +12,9 @@
 </template>
 
 <script setup lang="ts">
-import type { KitchenItem } from '../shared/item.model'
+import type { ItemRead } from '../shared/item.model'
 
-defineProps<{ item: KitchenItem; to: string }>()
+defineProps<{ item: ItemRead; to: string }>()
 </script>
 
 <style scoped>

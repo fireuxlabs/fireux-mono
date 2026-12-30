@@ -1,10 +1,10 @@
 // packages/extensions/fireux-kitchens/entities/Menu/shared/import.ts
-import type { ItemCategory, KitchenItem } from '../../Item/shared/item.model'
+import type { ItemCategory, ItemRead } from '../../Item/shared/item.model'
 
 export class MenuReadError extends Error {}
 
 export type ImportChoice = { name: string; price: string; description?: string }
-export type ImportRow = Pick<KitchenItem, 'name' | 'description'> & {
+export type ImportRow = Pick<ItemRead, 'name' | 'description'> & {
   category: ItemCategory
   price: string
   options: ImportChoice[]

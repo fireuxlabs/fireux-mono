@@ -8,8 +8,8 @@ import type {
 import { requireActiveApp } from 'fireux-core/server/app'
 import { createError, setResponseHeader, type H3Event } from 'h3'
 import { projectItem } from '../../Item/server/read'
-import type { KitchenItem } from '../../Item/shared/item.model'
-import { projectKitchen } from '../../Kitchen/server/read'
+import type { ItemRead } from '../../Item/shared/item.model'
+import { projectKitchen } from '../../Kitchen/server/parked'
 import { projectMenu } from './read'
 
 export function requireMenuHost(event: H3Event) {
@@ -67,7 +67,7 @@ export async function readCustomerItems(
   menu: Menu,
   currency?: string,
 ) {
-  const sources = new Map<string, KitchenItem>()
+  const sources = new Map<string, ItemRead>()
   const ids = new Set(menu.items.map(row => row.item_id))
   const docs = await transaction.getAll(
     ...Array.from(ids, id => kitchen.collection('items').doc(id)),

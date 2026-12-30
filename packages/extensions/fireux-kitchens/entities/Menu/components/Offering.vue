@@ -19,8 +19,8 @@
 
 <script setup lang="ts">
 import { formatPrice } from 'fireux-core/format-price'
-import type { KitchenItem } from '../../Item/shared/item.model'
+import type { ItemRead } from '../../Item/shared/item.model'
 import type { MenuItem } from '../shared/menu.model'
 
-defineProps<{ row: MenuItem; item?: KitchenItem; currency?: string }>()
+defineProps<{ row: MenuItem; item?: ItemRead; currency?: string }>()
 </script>

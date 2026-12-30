@@ -1,13 +1,13 @@
 // packages/extensions/fireux-products/entities/Product/server/input.ts
 import { createError } from 'h3'
-import type { ProductInput } from '../shared/product.model'
+import type { ProductUpdate } from '../shared/product.model'
 
-export function readProductInput(input: unknown): Partial<ProductInput> {
+export function readProductInput(input: unknown): ProductUpdate {
   if (!input || typeof input !== 'object' || Array.isArray(input) || !Object.keys(input).length ||
     Object.keys(input).some(key => !['name', 'kind', 'description'].includes(key))) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid Product fields.' })
   }
-  const fields: Partial<ProductInput> = {}
+  const fields: ProductUpdate = {}
   if ('name' in input) {
     if (typeof input.name !== 'string' || !input.name.trim()) throw createError({ statusCode: 400 })
     fields.name = input.name.trim()

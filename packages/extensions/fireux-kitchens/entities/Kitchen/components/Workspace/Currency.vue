@@ -1,4 +1,4 @@
-<!-- packages/extensions/fireux-kitchens/entities/Kitchen/components/Currency.vue -->
+<!-- packages/extensions/fireux-kitchens/entities/Kitchen/components/Workspace/Currency.vue -->
 <template>
   <UPageCard :orientation="orientation ?? 'horizontal'" icon="i-lucide-coins" variant="ghost">
     <template #title>{{ label ?? 'Kitchen currency' }}</template>
@@ -42,7 +42,7 @@ async function confirm() {
     signal.throwIfAborted()
     const owner = kitchen.value?.identity?.currency
       ? kitchen.value
-      : await update({ currency: selected.value }, signal)
+      : await update({ identity: { currency: selected.value } }, signal)
     signal.throwIfAborted()
     if (owner.identity?.currency !== selected.value) throw new Error('Currency unavailable')
     toast.add({ title: 'Currency saved', duration: 1800 })

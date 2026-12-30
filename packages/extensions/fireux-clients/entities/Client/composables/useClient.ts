@@ -1,24 +1,19 @@
 // packages/extensions/fireux-clients/entities/Client/composables/useClient.ts
 import type { MaybeRefOrGetter } from 'vue'
-import type { Client } from '../shared/client.model'
 
 export function useClient() {
-  const { user } = useAuth()
-  const { $firebaseFetch } = useNuxtApp()
-  const path = (id: string) => `/api/client/${encodeURIComponent(id)}` as const
-  const key = (id: string) => `client:detail:${user.value?.uid ?? ''}:${path(id)}`
-
-  const collectionKey = () => `client:collection:${user.value?.uid ?? ''}`
-
   function collection() {
-    return useFirebaseFetch('/api/client', { key: collectionKey })
+    return useFetch('/api/client', { key: 'client:collection', credentials: 'omit', retry: 0 })
   }
 
   function detail(source: MaybeRefOrGetter<string | undefined>) {
-    const id = toRef(source)
-    return useFirebaseFetch(() => path(id.value ?? ''), {
-      key: () => key(id.value ?? ''),
-      enabled: () => !!id.value && id.value !== '.' && id.value !== '..',
+    const id = computed(() => toValue(source))
+    const url = () => `/api/client/${encodeURIComponent(id.value ?? '')}` as const
+    return useFetch(url, {
+      key: () => `client:detail:${url()}`,
+      enabled: () => isFirestoreDocumentId(id.value),
+      credentials: 'omit',
+      retry: 0,
     })
   }
 
@@ -28,38 +23,5 @@ export function useClient() {
     return args.length ? detail(args[0]) : collection()
   }
 
-  async function create(input?: { name: string; description?: string }, signal?: AbortSignal) {
-    const saved = await $firebaseFetch('/api/client', { method: 'POST', body: input, signal })
-    void refreshNuxtData(collectionKey())
-    return saved
-  }
-
-  async function update(id: string, changes: Partial<Client>, signal?: AbortSignal) {
-    if (!id || id === '.' || id === '..') throw new Error('Invalid Client ID.')
-    const keys = [collectionKey(), key(id)]
-    try {
-      const saved = await $firebaseFetch(path(id), { method: 'PATCH', body: changes, signal })
-      if (saved.id !== id) throw new Error('Unexpected Client response.')
-      void refreshNuxtData(keys)
-      return saved
-    } catch (cause) {
-      const code = (cause as { statusCode?: number }).statusCode
-      if (!signal?.aborted && (code === 401 || code === 403 || code === 404)) {
-        clearNuxtData(keys)
-        void refreshNuxtData(keys)
-      }
-      throw cause
-    }
-  }
-
-  async function remove(id: string, signal?: AbortSignal): Promise<void> {
-    if (!id || id === '.' || id === '..') throw new Error('Invalid Client ID.')
-    const list = collectionKey()
-    const detail = key(id)
-    await $firebaseFetch(path(id), { method: 'DELETE', signal })
-    clearNuxtData(detail)
-    await refreshNuxtData(list)
-  }
-
-  return { read, create, update, delete: remove }
+  return { read }
 }

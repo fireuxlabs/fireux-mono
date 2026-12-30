@@ -1,8 +1,8 @@
 // packages/extensions/fireux-kitchens/server/api/recipe/index.get.ts
-import { defineEventHandler } from 'h3'
-import { readRecipeCollection } from '../../../entities/Recipe/server/read'
+import { createError, defineEventHandler } from 'h3'
+import type { RecipeRead } from '../../../entities/Recipe/shared/recipe.model'
 
-export default defineEventHandler(async (event) => {
-  const access = await requireEntityAccess(event, 'recipe', 'list')
-  return readRecipeCollection(useFirestoreServer(event), await access.ids())
+// Private admission is parked. Never fall back to an unrestricted read.
+export default defineEventHandler((): RecipeRead[] => {
+  throw createError({ statusCode: 503 })
 })

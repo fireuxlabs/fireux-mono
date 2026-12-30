@@ -17,7 +17,7 @@ test('Bike Tours allocates one date in the configured Business', async t => {
     },
   })
   t.after(() => hooks.deregister())
-  const { isFirestoreDocumentId } = await import('../packages/core/fireux-core/server/utils/firestore-document-id.ts')
+  const { isFirestoreDocumentId } = await import('../packages/core/fireux-core/shared/utils/firestore-document-id.ts')
   const { getFirebaseAdminApp, useFirestoreServer } = await import('../packages/core/fireux-core/server/utils/firebase.ts')
   const { createInterlakenTourBookingStore } = await import('../projects/slap/interlaken-bike-tours/server/utils/tour-booking-store.ts')
   const { createInterlakenTourBookingWorkflow } = await import('../projects/slap/interlaken-bike-tours/server/utils/tour-booking.ts')

@@ -17,14 +17,14 @@
 </template>
 
 <script setup lang="ts">
-import type { KitchenItem, KitchenItemFields } from '../../Item/shared/item.model'
+import type { ItemRead, ItemCreate } from '../../Item/shared/item.model'
 import type { MenuCommand } from '../shared/menu.command'
 import type { Menu } from '../shared/menu.model'
 
 const props = defineProps<{
   menu: Menu
-  catalogue: KitchenItem[]
-  create: (fields: KitchenItemFields, signal: AbortSignal) => Promise<void>
+  catalogue: ItemRead[]
+  create: (fields: ItemCreate, signal: AbortSignal) => Promise<void>
   save: (command: MenuCommand) => Promise<boolean>
 }>()
 const emit = defineEmits<{ close: [] }>()

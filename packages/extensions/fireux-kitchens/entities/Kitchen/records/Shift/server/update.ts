@@ -1,7 +1,7 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/records/Shift/server/update.ts
 import type { DocumentReference, Transaction } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import { readKitchenDetail } from '../../../server/read'
+import { readKitchenSettings } from '../../../server/parked'
 import { readShiftInput } from './input'
 
 export async function saveShiftEntry(
@@ -9,7 +9,7 @@ export async function saveShiftEntry(
   input: unknown
 ) {
   const entry = readShiftInput(input)
-  const { reference: kitchen, kitchen: venue } = await readKitchenDetail(kitchenRef, transaction)
+  const { reference: kitchen, kitchen: venue } = await readKitchenSettings(kitchenRef, transaction)
   const ref = kitchen.collection('shift-entries').doc(entry.id)
   if (entry.book === 'finance' && !venue.identity.currency) {
     throw createError({

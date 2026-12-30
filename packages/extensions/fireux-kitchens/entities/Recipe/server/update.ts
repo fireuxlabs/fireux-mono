@@ -1,11 +1,14 @@
 // packages/extensions/fireux-kitchens/entities/Recipe/server/update.ts
 import type { DocumentReference, Transaction } from 'firebase-admin/firestore'
-import { readRecipeChanges, readRecipeDetail, recipeDocument } from './read'
+import { createError } from 'h3'
+import { projectRecipe, readRecipeChanges, toRecipeRead } from './read'
 
 export async function updateRecipe(reference: DocumentReference, transaction: Transaction, input: unknown) {
-  const { snapshot, recipe } = await readRecipeDetail(reference, transaction)
+  const snapshot = await transaction.get(reference)
+  const recipe = toRecipeRead(snapshot)
+  if (!recipe) throw createError({ statusCode: 404, statusMessage: 'Recipe not found' })
   const changes = readRecipeChanges(input)
-  const saved = recipeDocument({ ...recipe, ...changes })
+  const saved = projectRecipe({ ...recipe, ...changes })
   if (Object.values(changes).includes(null)) {
     // A null optional field clears it. Preserve fields outside the editable projection.
     const document = snapshot.data()!

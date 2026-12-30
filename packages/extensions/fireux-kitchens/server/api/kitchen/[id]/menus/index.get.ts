@@ -1,11 +1,8 @@
 // packages/extensions/fireux-kitchens/server/api/kitchen/[id]/menus/index.get.ts
-import { defineEventHandler } from 'h3'
-import { readKitchenDetail } from '../../../../../entities/Kitchen/server/read'
-import { readMenuCollection } from '../../../../../entities/Menu/server/read'
+import { createError, defineEventHandler } from 'h3'
+import type { MenuRead } from '../../../../../entities/Menu/shared/menu.model'
 
-export default defineEventHandler(async (event) => {
-  const scope = await requireEntityDocument(event, 'kitchen', 'kitchens', 'read')
-  await scope.check()
-  const { reference } = await readKitchenDetail(scope.reference)
-  return readMenuCollection(reference)
+// Private admission is parked. Never fall back to an unrestricted read.
+export default defineEventHandler((): MenuRead[] => {
+  throw createError({ statusCode: 503 })
 })

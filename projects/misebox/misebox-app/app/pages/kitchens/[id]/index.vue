@@ -1,8 +1,17 @@
 <!-- projects/misebox/misebox-app/app/pages/kitchens/[id]/index.vue -->
 <template>
-  <UPageHeader title="Kitchen inspection" />
+  <UContainer>
+    <KitchenDetail :id="id" />
+  </UContainer>
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'workspace' })
+definePageMeta({ key: route => route.path, props: true })
+defineProps<{ id: string }>()
+
+if (import.meta.server) {
+  useResponseHeader('Cache-Control').value = 'private, no-store'
+  const { firebaseClient } = useRuntimeConfig().public
+  if (firebaseClient) firebaseClient.anonymous = false
+}
 </script>

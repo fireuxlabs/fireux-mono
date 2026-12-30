@@ -1,13 +1,13 @@
 // packages/core/fireux-core/shared/utils/entity-fields.ts
-export type NameAndDescription = { name: string; description: string }
+type Changes = { name?: string; description?: string }
 
 export const entityNameLimit = 80
 export const entityDescriptionLimit = 500
 
-export function readEntityFields(input: unknown): { changes: Partial<NameAndDescription> } | { error: string } {
+export function readEntityFields(input: unknown): { changes: Changes } | { error: string } {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return { error: 'Provide changes.' }
 
-  const changes: Partial<NameAndDescription> = {}
+  const changes: Changes = {}
   for (const [field, value] of Object.entries(input)) {
     if (field === 'name') {
       if (typeof value !== 'string' || !value.trim() || value.trim().length > entityNameLimit) {

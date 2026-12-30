@@ -1,23 +1,29 @@
 <!-- packages/extensions/fireux-projects/entities/Project/components/Detail.vue -->
 <template>
-  <WorkspaceDetail v-if="selection" label="Project" :entity="project" :status="status" :refresh="refresh" :create="selection.create" :update="selection.update" />
-  <UProgress v-else-if="mounted && status === 'pending'" />
-  <UAlert v-else-if="error" color="error" title="Could not load this project.">
-    <template #actions><UButton label="Retry" @click="refresh()" /></template>
-  </UAlert>
-  <UCard v-else-if="project">
-    <template #header>
-      <h2>{{ project.name }}</h2>
+  <UPageHeader v-if="project?.id === props.id" :title="project.name">
+    <template #title>
+      <ProjectPill :project="project" />
     </template>
-    <p v-if="project.description">{{ project.description }}</p>
-  </UCard>
-  <UEmpty v-else-if="status === 'success'" title="Project unavailable" />
+    <template #headline>
+      <UButton to="/projects" icon="i-lucide-arrow-left" color="neutral" variant="link" label="Projects" />
+    </template>
+    <template v-if="project.description" #description>
+      <p class="record-description">{{ project.description }}</p>
+    </template>
+  </UPageHeader>
 </template>
 
 <script setup lang="ts">
-const { id, workspace } = defineProps<{ id?: string, workspace?: boolean }>()
-const selection = workspace ? useProjectWorkspace() : undefined
-const { data: project, status, error, refresh } = selection ?? useProject().read(() => id)
-const mounted = ref(false)
-onMounted(() => { mounted.value = true })
+const props = defineProps<{ id: string }>()
+const { data: project, error } = await useProject().read(() => props.id)
+if (error.value) throw createError({ statusCode: error.value.statusCode ?? 500 })
+useHead({ title: () => project.value?.name })
 </script>
+
+<style scoped>
+.record-description {
+  max-inline-size: 65ch;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+</style>

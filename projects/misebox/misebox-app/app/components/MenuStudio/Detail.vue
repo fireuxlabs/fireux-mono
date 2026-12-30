@@ -2,7 +2,7 @@
 <template>
   <div>
     <ClientOnly>
-      <KitchenMenuDetail v-if="editing" :key="editing" :menu-id="menuId" back-to="/menus" :public-link="publicMenuLink" />
+      <KitchenMenuDetail v-if="editing && entityId" :key="editing" :kitchen-id="entityId" :id="menuId" />
       <div v-else class="space-y-5">
         <UButton to="/menus" label="Menu Studio" variant="link" color="neutral" icon="i-lucide-arrow-left" />
         <UProgress v-if="pending" aria-label="Opening Menu" />

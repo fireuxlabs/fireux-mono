@@ -11,13 +11,12 @@ for operations and the [runtime map](runtime-filesystem.md) for placement.
 | Term | Meaning |
 | --- | --- |
 | Entity | A first-class domain identity with a meaningful lifecycle |
-| Workspace Entity | An Entity with an operator management experience |
-| Record | Stored domain data managed as part of its owning Entity |
+| Workspace Entity | An Entity selected through Workspace to establish the operating context |
 | Shape | Embedded, calculated, or transport data with no independent lifecycle |
 | Primitive | A reusable low-level value type |
 | Bucket | An organizational folder or grouping |
-| Detail | Acquisition of one Entity or Record |
-| Collection | Acquisition of a set of Entities or Records |
+| Detail | Acquisition of one object |
+| Collection | Acquisition of a set of objects |
 | Data | The acquired result |
 | Fetch | The native technical acquisition mechanism |
 
@@ -25,7 +24,8 @@ Classify the domain responsibility before introducing an Entity contract.
 Ask what the concept owns, what is referenced, and where the lifecycle and
 authority belong. A document ID, route, or child collection alone does not
 answer those questions. A first-class Entity may be stored under another
-Entity's path. A Record can have a stable ID without an independent lifecycle.
+Entity's path. A record describes stored data. It requires no separate
+architectural classification or directory.
 
 Distinguish storage nesting, access authority, implementation ownership and
 operational identity. An Entity can depend on another for existence and
@@ -58,11 +58,11 @@ do not determine [Workspace access](workspace.md#context-and-capabilities).
 | App | Core admission using the configured App ID and Ecosystem scope |
 | Auth, AppUser | Core exposes Firebase identity and owns App-scoped membership |
 | Item | Kitchen-scoped catalogue Entity with reusable identity, classification and availability |
-| Menu | Kitchen-scoped Entity with name and description edits. Publication belongs to a separate capability |
+| Menu | Kitchen-scoped Entity, with its own acquisition, commands, and publication |
 | Place, Business | Independent venue/location and organization Entities |
 | Supplier | Workspace Entity for supplier operations |
 | MarketplaceStore | Commerce Entity that owns its offers and operational records |
-| Product | Commercial Entity, with owned price Records |
+| Product | Commercial Entity, with owned price records |
 | Ingredient | Canonical culinary Entity |
 | Recipe | Independent domain Entity. Final ownership remains under review |
 | KitchenOrder | Kitchen-scoped Entity with its own accepted Order and fulfilment lifecycle |
@@ -76,10 +76,29 @@ Under `entities/<Entity>/`, keep one model in `shared/`, the principal
 `composables/useX.ts` and `server/create.ts`, `read.ts`, `update.ts` and
 `delete.ts`. Place native [Nitro routes](fireux.md#nitro-routes) under the
 layer’s `server/api/`. Preserve parent IDs for scoped Entities.
-The principal composable exposes exactly `create`, `read`, `update` and
-`delete`. Keep interaction state and specialist commands with their owning
+The five Workspace Entity models declare `X`, `XCreate`, `XUpdate` and
+`XRead`. List editable fields explicitly. Creation accepts an optional
+description and defaults it to an empty string. The ordinary `XRead` contains
+the document ID, name and description. Use a distinct `XDetail` only for a
+richer projection. [Kitchen](../../packages/extensions/fireux-kitchens/entities/Kitchen/shared/kitchen.model.ts)
+groups each capability's settings and records in the model. Its private
+Detail can include settings without loading child records.
+
+The active read-only composables expose exactly `read()` and `read(id)`.
+Collection calls `read()` once and renders one Cell per `XRead` in a
+`UPageGrid`. It leaves the grid blank while loading, when no records match
+or when data is unavailable. Detail calls `read(id)` for one record.
+Cell and Detail share the Entity's Pill for compact identity or domain facts.
+Neither Cell nor Pill fetches records. The five Workspace Entities use
+[local reads](../../packages/core/fireux-core/README.md#local-collection-reads).
+Product reads require a published record for the configured App.
+Recipe is independent. Item and Menu take a Kitchen ID at acquisition.
+These three private endpoints remain unavailable pending admission.
+Keep interaction state and specialist commands with their owning
 capability, outside the composable and the CRUD routes.
-Run `node --test tests/entity-contract.test.js` to check the exact method set.
+Run `node --test tests/entity-contract.test.js` to verify the read surface,
+reactive IDs and parent scope. The table includes the write contracts
+to restore when private admission is available.
 
 | Operation | Route file | Result |
 | --- | --- | --- |
@@ -93,11 +112,14 @@ Only an omitted argument selects Collection. If the caller supplies an
 unresolved ID, wait without fetching. Fetch Detail when the ID resolves
 or changes. Expose native Nuxt `data`, `status`, `error` and `refresh`.
 
+When enabled, `create(input)` requires explicit Entity fields.
+The caller can pass an abort signal separately. Item and Menu capture their
+Kitchen at acquisition. Each Entity validates its own input on the server.
+
 The Entity owns its model, validation, domain rules, server operations and
 reconciliation of mounted reads. Return the server's saved result directly.
 Core owns authenticated transport and account isolation. A shared Entity
-supplies both client and server implementation. A route grants no permission.
-Each Entity must define who may delete it and
+supplies both client and server implementation. A route grants no permission. Each Entity must define who may delete it and
 what happens to dependent data before deletion can be enabled. Never infer a
 cascade from a collection path or a Workspace reference.
 
@@ -105,31 +127,25 @@ Each operation persists the Entity alone. Kitchen owns its document and
 scopes Item and Menu operations. No base operation creates participation,
 a reference or a selection. Product's public catalogue remains read-only.
 
-[Server admission](../../packages/core/fireux-core/server/utils/entity-access.ts)
-verifies the caller for private operations. The
-[Workspace host](../../packages/extensions/fireux-workspace/server/middleware/entity-access.ts)
-permits reads and edits against existing references, rechecked in write
-transactions. For an explicit first creation, the host checks the App's
-creation setting and empty reference list, then attaches the ID in the
-same transaction. Existing Project participants may also create named
-Projects. The host grants no standalone Entity deletion. Item and Menu
-creation requires edit access to the parent Kitchen. No catalogue host
-grants Product authoring.
+## Private Entity routes
 
-The [local CRUD test](../../tests/entities.test.js) supplies admission for
-one authenticated operator in a fresh named database on the loopback emulators.
-It exercises the same handlers and collections for two creations, collection
-and detail reads, an update and a clean deletion per Entity. It verifies the
-survivor and absence of AppUser writes. Configuring an emulator grants no access.
+Private Entity handlers return HTTP 503 before accessing Firebase. This covers
+all nine Entities' writes and the private Recipe, Item and Menu reads.
+The five local Collection and Detail pairs and the published Product catalogue
+have separate read boundaries.
 
-With fresh Auth and Firestore emulators for `demo-fireux-entities` running,
-use the following command from the repository root.
+Before enabling private access, verify the caller and active App, match
+the route's type and ID to the caller's references, and repeat checks in
+write transactions. Initial creation requires an active global App and no
+existing reference of that type. Any additional Project creation requires
+explicit intent and existing participation. Preserve other references and
+attach the new ID atomically through [AppUser](../../packages/core/fireux-core/entities/AppUser/server/create.ts).
+Item and Menu writes require access to the parent Kitchen.
 
-```sh
-NODE_ENV=test GCLOUD_PROJECT=demo-fireux-entities \
-  FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:28191 FIRESTORE_EMULATOR_HOST=127.0.0.1:28192 \
-  node --test tests/entities.test.js
-```
+The [CRUD emulator suite](../../tests/entities.test.js) is parked until private
+admission and its isolated test fixture return. Restore rollback and concurrent
+first-creation coverage before enabling writes. Emulator configuration alone
+grants no access.
 
 The active scope covers Project, Product, Kitchen, Item, Menu, Client,
 Portfolio, Property and Recipe. The other 21 reviewed candidates remain deferred
@@ -144,8 +160,9 @@ A relationship view can combine facts without becoming a persistence owner.
 ## Identity plus membership
 
 Firebase Auth owns identity and anonymous status. AppUser owns App participation.
-[Workspace](workspace.md#context-and-capabilities) owns the references stored
-on that membership. Membership does not substitute for a domain-specific access
+Core validates the typed references stored on that membership.
+[Workspace](workspace.md#context-and-capabilities) selects among them.
+Membership does not substitute for a domain-specific access
 grant. Domain commands enforce resource authority independently of what the
 Workspace shows.
 
@@ -159,13 +176,15 @@ changing it.
 
 Kitchen owns the catalogue and supplies scope and private access for both Item
 and Menu. They are sibling Entities. An Item can exist without a Menu.
-Menu owns publication and embeds MenuItems and sections. Each MenuItem
+Menu can be addressed by ID independently of Workspace. Its stored
+`kitchen_id` establishes which Kitchen controls access. Menu owns publication
+and embeds MenuItems and sections. Each MenuItem
 references a catalogue Item and carries its own selling terms. See the
 [Menu offering contract](family-menu.md#native-menu-contract).
 
 ## Parent-owned records
 
-| Record | Owner and responsibility |
+| Data | Owner and responsibility |
 | --- | --- |
 | Shift entry | Kitchen operational entry with revision checks |
 | KitchenStation and Preparation | Kitchen owns its operational records and associations |

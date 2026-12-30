@@ -6,7 +6,7 @@ export function usePortfolioWorkspace() {
 
   async function create(signal: AbortSignal) {
     if (entityId.value || signal.aborted) return false
-    await entity.create(undefined, signal)
+    await entity.create({ name: 'My Portfolio' }, signal)
     return !signal.aborted
   }
 

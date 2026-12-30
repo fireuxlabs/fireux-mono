@@ -100,6 +100,43 @@ The Ecosystem supplies the project and database. Core requires those
 settings, and Firebase handles target validation. The Admin SDK uses
 Application Default Credentials.
 
+### Local collection reads
+
+The [App](server/api/app/index.get.ts), [User](server/api/user/index.get.ts),
+[Client](../../extensions/fireux-clients/server/api/client/index.get.ts),
+[Kitchen](../../extensions/fireux-kitchens/server/api/kitchen/index.get.ts),
+[Portfolio](../../extensions/fireux-portfolios/server/api/portfolio/index.get.ts),
+[Project](../../extensions/fireux-projects/server/api/project/index.get.ts) and
+[Property](../../extensions/fireux-properties/server/api/property/index.get.ts)
+GET handlers admit local reads only in development on a loopback listener. Set
+`FIREUX_LOCAL_ENTITY_READS=<appId>/<projectId>/<databaseId>` for the dev
+process to opt in to its configured target. The value must match the App
+and its server configuration. It cannot select another database.
+Each Entity limits the fields it reads and returns. The five Workspace
+Entities allow the same ID, name and description on Collection and Detail
+under this opt-in. No write access follows. Direct page visits suppress
+automatic guest creation and keep the rendered response out of caches.
+
+The [FireUX](../../../projects/fireux/fireux-app/app/pages/apps/index.vue)
+and [Misebox](../../../projects/misebox/misebox-app/app/pages/apps/index.vue)
+`/apps` pages share [AppCollection](entities/App/components/Collection.vue).
+[useApp().read()](entities/App/composables/useApp.ts) calls `GET /api/app`.
+[readAppCollection](entities/App/server/read.ts) selects only name and
+description from the configured database’s `apps` collection and supplies
+the document ID. Listing an App grants no admission.
+
+The [FireUX](../../../projects/fireux/fireux-app/app/pages/users/index.vue)
+and [Misebox](../../../projects/misebox/misebox-app/app/pages/users/index.vue)
+`/users` pages use [UserCollection](entities/User/components/Collection.vue)
+for root `users` documents. The [Misebox tenant page](../../ecosystem/fireux-misebox/app/pages/users/index.vue)
+uses [AppUserCollection](entities/AppUser/components/Collection.vue).
+To enable only [AppUser reads](server/api/app-user/index.get.ts), set
+`FIREUX_LOCAL_ENTITY_READS=<appId>/<projectId>/<databaseId>/apps/<appId>/users`.
+The tenant target cannot enable the database-wide User collection.
+Both readers request document references without fields. Each card shows
+an opaque label that changes when the server restarts. Neither reader lists
+Auth accounts or returns real document IDs, profiles or membership data.
+
 ## Directory ownership
 
 Core keeps App admission and AppUser participation in [entities/](entities/).
@@ -177,14 +214,10 @@ in an admitted App. The App ID and UID come from the document path.
 
 The [server reader](entities/AppUser/server/read.ts) returns the snapshot
 or `undefined`. Keep snapshots server-side. Extensions own their fields.
-Workspace owns the meaning and validation of `myWorkspaces`.
-
-The [creation operation](entities/AppUser/server/create.ts) takes an authorised
-transaction, its admitted App, a verified UID and trusted initial fields.
-[Workspace](../../extensions/fireux-workspace/server/create.ts) reads membership
-in that transaction and calls Core for a missing participant only when the
-creation command permits it. Existing participants retain all independently owned fields.
-Authentication and reads never establish participation.
+Core validates typed `myWorkspaces` references. Workspace selects from them.
+[Private Entity routes](../../../docs/concepts/entities.md#private-entity-routes)
+return HTTP 503 before reading or changing any records. Authentication and
+reads never establish participation.
 
 Unexpected token verification failures log the Firebase operation and SDK
 code without tokens or account data. Unexpected exceptions reach Nitro's

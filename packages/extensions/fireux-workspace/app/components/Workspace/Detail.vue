@@ -8,7 +8,7 @@
     <template #actions><UButton label="Retry" @click="reload()" /></template>
   </UAlert>
   <UEmpty v-else-if="current && !entityId" :title="`No ${label} selected`">
-    <template v-if="current.canCreate && !current.myWorkspaces.length" #actions>
+    <template v-if="current.canCreate" #actions>
       <UButton :label="`Create ${label}`" :loading="!!busy" @click="create" />
     </template>
   </UEmpty>
@@ -64,7 +64,7 @@ watch([() => user.value?.uid, entityId], reset, { flush: 'sync' })
 onScopeDispose(reset)
 
 async function create() {
-  if (busy.value || !current.value?.canCreate || current.value.myWorkspaces.length) return
+  if (busy.value || !current.value?.canCreate || entityId.value) return
   const request = new AbortController()
   busy.value = request
   failure.value = ''

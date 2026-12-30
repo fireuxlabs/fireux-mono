@@ -1,4 +1,4 @@
-<!-- packages/extensions/fireux-kitchens/entities/Kitchen/components/MenuSettings.vue -->
+<!-- packages/extensions/fireux-kitchens/entities/Kitchen/components/Workspace/MenuSettings.vue -->
 <template>
   <UModal title="Venue settings" :dismissible="false" :close="false">
     <UButton label="Venue settings" color="neutral" variant="outline" />
@@ -35,13 +35,13 @@ function reset() {
   failed.value = false
   name.value = kitchen.value?.name ?? ''
   visible.value = !!kitchen.value?.identity?.visible
-  translation.value = !!kitchen.value?.menus?.translation
+  translation.value = !!kitchen.value?.menus?.settings.translation
 }
 watch(kitchen, reset, { immediate: true })
 const changes = computed(() => ({
   ...(name.value.trim() !== kitchen.value?.name && { name: name.value.trim() }),
-  ...(visible.value !== kitchen.value?.identity?.visible && { visible: visible.value }),
-  ...(translation.value !== kitchen.value?.menus?.translation && { translation: translation.value }),
+  ...(visible.value !== kitchen.value?.identity?.visible && { identity: { visible: visible.value } }),
+  ...(translation.value !== kitchen.value?.menus?.settings.translation && { menus: { settings: { translation: translation.value } } }),
 }))
 async function save(close: () => void) {
   if (busy.value) return

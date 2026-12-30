@@ -6,7 +6,7 @@ export function useProjectWorkspace() {
 
   async function create(signal: AbortSignal) {
     if (entityId.value || signal.aborted) return false
-    await entity.create(undefined, signal)
+    await entity.create({ name: 'My Project' }, signal)
     return !signal.aborted
   }
 

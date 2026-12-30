@@ -1,10 +1,16 @@
 // packages/extensions/fireux-projects/server/api/project/[id].get.ts
-import { defineEventHandler } from 'h3'
+import { createError, defineEventHandler, getRequestHeaders, getRouterParam, setResponseHeaders } from 'h3'
 import { readProjectDetail } from '../../../entities/Project/server/read'
 
-export default defineEventHandler(async (event) => {
-  const scope = await requireEntityDocument(event, 'project', 'projects', 'read')
-  await scope.check()
-  const { project } = await readProjectDetail(scope.reference)
-  return project
+export default defineEventHandler((event) => {
+  const { firebase, public: { fireux } } = useRuntimeConfig(event)
+  const { host, origin } = getRequestHeaders(event)
+  if (!import.meta.dev || !fireux?.appId ||
+    process.env.FIREUX_LOCAL_ENTITY_READS !== `${fireux.appId}/${firebase?.projectId}/${firebase?.databaseId}` ||
+    !/^(localhost|127\.0\.0\.1):\d+$/.test(host ?? '') ||
+    (origin && origin !== `http://${host}`)) throw createError({ statusCode: 404 })
+  setResponseHeaders(event, { 'Cache-Control': 'private, no-store', 'Cross-Origin-Resource-Policy': 'same-origin' })
+  const id = getRouterParam(event, 'id', { decode: true })
+  if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 404 })
+  return readProjectDetail(useFirestoreServer(event).collection('projects').doc(id))
 })

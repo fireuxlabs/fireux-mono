@@ -1,26 +1,17 @@
 <!-- projects/fireux/fireux-app/app/pages/projects/index.vue -->
 <template>
-  <UContainer class="workspace-collection">
+  <UContainer>
     <UPageHeader title="Projects" />
-    <nav aria-label="Account">
-      <UButton to="/account" label="Account" color="neutral" variant="outline" />
-    </nav>
-    <ProjectCollection :project-to="projectTo" />
+    <UPageBody>
+      <ProjectCollection />
+    </UPageBody>
   </UContainer>
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: false })
-
-function projectTo(id: string) {
-  return `/projects/${encodeURIComponent(id)}`
+if (import.meta.server) {
+  useResponseHeader('Cache-Control').value = 'private, no-store'
+  const { firebaseClient } = useRuntimeConfig().public
+  if (firebaseClient) firebaseClient.anonymous = false
 }
 </script>
-
-<style scoped>
-.workspace-collection {
-  display: grid;
-  gap: calc(var(--spacing) * 5);
-  padding-block-end: calc(var(--spacing) * 10);
-}
-</style>

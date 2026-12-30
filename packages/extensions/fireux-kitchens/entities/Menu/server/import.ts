@@ -2,7 +2,7 @@
 import type { DocumentReference, Transaction } from 'firebase-admin/firestore'
 import { randomUUID } from 'node:crypto'
 import { createError } from 'h3'
-import { readKitchenDetail } from '../../Kitchen/server/read'
+import { readKitchenSettings } from '../../Kitchen/server/parked'
 import { readItemInput } from '../../Item/server/input'
 import { projectMenu } from './read'
 import { projectItem, readScopedItem } from '../../Item/server/read'
@@ -49,7 +49,7 @@ export async function importMenu(kitchenRef: DocumentReference, transaction: Tra
   }
   check(input.sections.reduce((count, section) => count + section.rows.length, 0) <= 150, 'Import up to 150 offerings at a time.')
 
-  const { kitchen, reference } = await readKitchenDetail(kitchenRef, transaction)
+  const { kitchen, reference } = await readKitchenSettings(kitchenRef, transaction)
   check(kitchen.identity.currency && kitchen.identity.currency === input.currency, 'Check the Kitchen currency.', 409)
   const menus = reference.collection('menus')
   const existing = await transaction.get(menus.select('importSource'))

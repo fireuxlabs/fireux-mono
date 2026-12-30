@@ -6,9 +6,9 @@
     </UAlert>
     <div v-else-if="kitchen && kitchen.id === entityId" :key="kitchen.id" class="workspace-page">
       <UPageHeader title="Settings" :description="kitchen.name" />
-      <KitchenCurrency :currency="kitchen.identity?.currency" />
+      <KitchenWorkspaceCurrency :currency="kitchen.identity?.currency" />
       <UPageCard title="Public Menus" description="Manage the venue name, directory listing and translation preference.">
-        <template #footer><KitchenMenuSettings /></template>
+        <template #footer><KitchenWorkspaceMenuSettings /></template>
       </UPageCard>
     </div>
     <UProgress v-else aria-label="Loading Kitchen settings" />

@@ -58,11 +58,11 @@ test('Project Workspace authority', { timeout: 60000 }, async t => {
   const first = await guest()
   token = first.idToken
   const member = app.collection('users').doc(first.localId)
-  const create = () => api('project', 'POST', [201, 204])
+  const create = () => api('project', 'POST', [201, 204], { name: 'My Project' })
   assert.deepEqual(await api('workspace'), {
     appId: app.id, uid: first.localId, canCreate: true, participating: false, myWorkspaces: [],
   })
-  await api('project', 'POST', 403, { name: 'Denied' })
+  await api('project?intent=additional', 'POST', 403, { name: 'Denied' })
   await api('project', 'POST', 400, {})
   assert.equal((await member.get()).exists, false)
   const results = await Promise.all([create(), create()])
@@ -80,7 +80,8 @@ test('Project Workspace authority', { timeout: 60000 }, async t => {
     name: 'My Project', description: '',
   })
   assert.deepEqual(await api('project'), [project])
-  const second = await api('project', 'POST', 201, { name: 'Second', owner_id: 'other' })
+  await api('project?intent=additional', 'POST', 400, { name: 'Second', owner_id: 'other' })
+  const second = await api('project?intent=additional', 'POST', 201, { name: 'Second' })
   assert.deepEqual((await db.doc('projects/' + second.id).get()).data(), { name: 'Second', description: '' })
   const refs = [ref, { type: 'project', id: second.id }]
   assert.deepEqual((await member.get()).data(), { internal: true, myWorkspaces: refs })
@@ -100,11 +101,11 @@ test('Project Workspace authority', { timeout: 60000 }, async t => {
   }
   await member.update({ myWorkspaces: [ref, { type: 'project', id: 'bad/id' }] })
   await api('project', 'GET', 409)
-  await api('project', 'POST', 409, { name: 'Denied' })
+  await api('project?intent=additional', 'POST', 409, { name: 'Denied' })
   await member.update({ myWorkspaces: refs })
   await app.update({ status: 'inactive' })
   await api(path, 'GET', 404)
-  await api('project', 'POST', 404, { name: 'Denied' })
+  await api('project?intent=additional', 'POST', 404, { name: 'Denied' })
   await app.update({ status: 'active' })
   assert.equal((await db.collection('projects').get()).size, 2)
 
@@ -121,7 +122,7 @@ test('Project Workspace authority', { timeout: 60000 }, async t => {
   assert.deepEqual((await db.doc('projects/' + ref.id).get()).data(), {
     name: project.name, description: project.description, ...evidence,
   })
-  const named = await api('project', 'POST', 201, { name: 'First named' })
+  const named = await api('project?intent=additional', 'POST', 201, { name: 'First named' })
   assert.deepEqual((await api('workspace')).myWorkspaces, [{ type: 'project', id: named.id }])
   token = first.idToken
   assert.deepEqual(await api(path), project)

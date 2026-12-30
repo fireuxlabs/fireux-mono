@@ -4,7 +4,7 @@
   <UAlert v-else-if="error" color="error" title="Could not open your Workspace.">
     <template #actions><UButton label="Try again" @click="refresh()" /></template>
   </UAlert>
-  <slot v-else-if="entityId" />
+  <slot v-else-if="entityId" :kitchen-id="entityId" />
   <UEmpty v-else title="No Kitchen selected">
     <template #actions>
       <UButton v-if="user" to="/workspace" label="Open Workspace" />

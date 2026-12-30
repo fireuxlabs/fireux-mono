@@ -47,14 +47,14 @@
 </template>
 
 <script setup lang="ts">
-import type { KitchenItem } from '../../Item/shared/item.model'
+import type { ItemRead } from '../../Item/shared/item.model'
 import type { MenuCommand } from '../shared/menu.command'
 import type { Menu, MenuItem, MenuSection } from '../shared/menu.model'
 import { menuGroups } from '../shared/sections'
 
 const props = defineProps<{
   menu: Menu
-  catalogue: Map<string, KitchenItem>
+  catalogue: Map<string, ItemRead>
   currency?: string
   initialMenuItemId?: string
   busy: boolean

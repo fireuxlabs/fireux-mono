@@ -59,14 +59,14 @@ The owning App or ecosystem determines the named database for its domain.
 Separate bindings retain their own lifecycle and Rules authority.
 
 Firebase Auth establishes identity. For an admitted App, a trusted document
-at `apps/{appId}/users/{uid}` establishes participation. The
-[Workspace creation transaction](../../packages/extensions/fireux-workspace/server/create.ts)
-checks admission and membership. Entry never provisions. Only a separate
+at `apps/{appId}/users/{uid}` establishes participation.
+[Core](../../packages/core/fireux-core/entities/AppUser/server/read.ts)
+validates participation and typed references. Entry never provisions. Only a separate
 authorised initial creation operation can establish missing
 [Core participation](../../packages/core/fireux-core/entities/AppUser/server/create.ts)
 with trusted initial fields in the same commit as the Entity and reference.
 Preserve all existing fields, including profile, consent and extension data.
-Workspace owns `myWorkspaces`. Enforce resource access separately.
+Core AppUser validates `myWorkspaces`. Workspace selects from these references.
 See [Core Auth and AppUser](../../packages/core/fireux-core/README.md#auth-and-appuser).
 
 App's `ecosystem_id` owns its Ecosystem relationship. Reuse trusted App and
@@ -74,16 +74,17 @@ Project creation when relationships must be established together. A
 relationship move is a separately authorized operation. Do not hide it
 inside an ordinary record update.
 
-[Private Entity admission](../concepts/entities.md) verifies the caller.
-The [Workspace host](../../packages/extensions/fireux-workspace/server/middleware/entity-access.ts)
-checks the configured binding and the AppUser’s exact type and document ID
-in `myWorkspaces`. Recheck App admission and the reference inside write
-transactions. The host admits existing reads and edits. The base Entity
-operation writes only its own record. On an explicit create request, the
-[Workspace host](../../packages/extensions/fireux-workspace/server/create.ts)
-checks creation permission and attaches the new ID in that transaction.
-Initial provisioning requires an empty reference list. Only an existing
-Project participant can request an additional named Project.
+[Private Entity routes](../concepts/entities.md#private-entity-routes) return
+HTTP 503. Before enabling them, verify the caller and active App and match
+the route's type and ID to the caller's `myWorkspaces` references. Recheck App admission and the reference inside write
+transactions. Each Entity validates its supplied fields and persists only
+its own record. [AppUser](../../packages/core/fireux-core/entities/AppUser/server/create.ts)
+checks eligibility and attaches the new ID in that transaction. Failure of
+either write must leave both records unchanged.
+The five initial creation operations require an active global App and
+no existing reference of the requested type. Entity fields never determine
+admission. Additional Project creation requires explicit intent
+and verified App participation inside the transaction.
 Preserve historical owner, identity and
 relationship data as evidence. Reconcile it capability by capability before
 reusing it. See [release considerations](../roadmaps/fireux-priorities.md#appuser-reference-validation).
@@ -94,12 +95,18 @@ writes. Stored assignments, grant indexes and timestamps confer no Kitchen
 Workspace access. See the [Kitchen acquisition source](../../packages/extensions/fireux-kitchens/entities/Kitchen/server/read.ts)
 and its [Kitchen access contract](../../packages/extensions/fireux-kitchens/README.md#native-kitchen-and-its-records).
 
+The [native Menu contract](../concepts/family-menu.md#native-menu-contract)
+uses root Menus with a trusted Kitchen relationship in isolation. The
+candidate Rules for nested Menus do not grant root access. Keep writes
+behind trusted commands. Verify Rules, IAM, indexes, ownership and existing
+links before any separately approved data transition.
+
 ## Ownership boundaries and verification
 
 - Keep simple CRUD scoped to the record it owns. Model archive, cascading
   effects, grants, publication, and relationship updates as named operations
-  where they have distinct authority or invariants. Parent-owned Record
-  writes prove access to the exact parent.
+  where they have distinct authority or invariants. Writes to parent-owned
+  data prove access to the exact parent.
 - Commit related Firestore writes atomically where possible. Use explicit
   reconciliation for external effects or separate databases. Protect
   existing objects and records on failed or retried operations. For

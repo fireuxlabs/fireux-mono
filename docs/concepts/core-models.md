@@ -1,3 +1,4 @@
+<!-- docs/concepts/core-models.md -->
 # Core models
 
 Updated: 2026-12-06
@@ -6,11 +7,11 @@ Role: map, not canon
 
 ## Stored records
 
-Core owns App, Ecosystem, User and AppUser. Auth identifies the session.
-User owns personal identity and AppUser owns membership for the configured
-App. The [Core README](../../packages/core/fireux-core/README.md) documents
-the supported read and write contracts. Keep domain records with their
-owning extension.
+Firebase Auth supplies identity. Core checks the configured App and its
+Ecosystem scope. AppUser records participation in that App. See
+[Core Auth and AppUser](../../packages/core/fireux-core/README.md#auth-and-appuser).
+The native Account flow does not acquire a separate User profile.
+Preserve [historical records and consent](../roadmaps/fireux-priorities.md#workspace-mvp-progress).
 
 ## Entity model file shape
 

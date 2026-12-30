@@ -1,24 +1,24 @@
 // packages/extensions/fireux-properties/entities/Property/server/read.ts
 import type { DocumentReference, DocumentSnapshot, Firestore, Transaction } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import type { Property } from '../shared/property.model'
+import type { PropertyRead } from '../shared/property.model'
 
-function toPropertyResponse(snapshot: DocumentSnapshot) {
-  const { name, description } = snapshot.data() ?? {}
+function toPropertyRead(doc: DocumentSnapshot): PropertyRead | undefined {
+  const { name, description } = doc.data() ?? {}
   if (typeof name !== 'string' || !name.trim() || typeof description !== 'string') return
-  return { id: snapshot.id, name, description } satisfies Property & { id: string }
+  return { id: doc.id, name, description }
 }
 
-export async function readPropertyCollection(db: Firestore, ids: string[]) {
-  if (!ids.length) return []
-  const collection = db.collection('properties')
-  const docs = await db.getAll(...ids.map(id => collection.doc(id)))
-  return docs.flatMap(doc => toPropertyResponse(doc) ?? [])
+export async function readPropertyCollection(db: Firestore): Promise<PropertyRead[]> {
+  const { docs } = await db.collection('properties').select('name', 'description').get()
+  return docs.flatMap(doc => toPropertyRead(doc) ?? [])
 }
 
-export async function readPropertyDetail(reference: DocumentReference, transaction?: Transaction) {
-  const snapshot = transaction ? await transaction.get(reference) : await reference.get()
-  const property = toPropertyResponse(snapshot)
-  if (!property) throw createError({ statusCode: 404, statusMessage: 'Property not found' })
-  return { reference, property }
+export async function readPropertyDetail(reference: DocumentReference, transaction?: Transaction): Promise<PropertyRead> {
+  // Private operations stay parked even when ordinary Detail is available.
+  if (transaction) throw createError({ statusCode: 503 })
+  const [doc] = await reference.firestore.getAll(reference, { fieldMask: ['name', 'description'] })
+  const property = doc && toPropertyRead(doc)
+  if (!property) throw createError({ statusCode: 404 })
+  return property
 }

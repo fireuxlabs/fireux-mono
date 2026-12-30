@@ -4,7 +4,7 @@ import { registerHooks } from 'node:module'
 import { after, test } from 'node:test'
 
 const { readEntityFields } = await import('../packages/core/fireux-core/shared/utils/entity-fields.ts')
-const { isFirestoreDocumentId } = await import('../packages/core/fireux-core/server/utils/firestore-document-id.ts')
+const { isFirestoreDocumentId } = await import('../packages/core/fireux-core/shared/utils/firestore-document-id.ts')
 
 Object.assign(globalThis, { readEntityFields, isFirestoreDocumentId })
 after(() => {

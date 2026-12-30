@@ -9,13 +9,13 @@ export async function updateItem(
   kitchenRef: DocumentReference, transaction: Transaction,
   id: string, input: unknown,
 ) {
-  const { reference } = await readKitchenDetail(kitchenRef, transaction)
+  await readKitchenDetail(kitchenRef, transaction)
 
   const changes = readItemInput(input)
-  const item = reference.collection('items').doc(id)
+  const item = kitchenRef.collection('items').doc(id)
   const stored = (await transaction.get(item)).data()
   if (!stored) throw createError({ statusCode: 404, statusMessage: 'Item not found' })
-  if (stored.kitchen_id != null && stored.kitchen_id !== reference.id) {
+  if (stored.kitchen_id != null && stored.kitchen_id !== kitchenRef.id) {
     throw createError({ statusCode: 409, statusMessage: 'The stored Item belongs to another Kitchen.' })
   }
 

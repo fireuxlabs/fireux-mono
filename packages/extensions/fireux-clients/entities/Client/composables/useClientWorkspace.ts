@@ -6,7 +6,7 @@ export function useClientWorkspace() {
 
   async function create(signal: AbortSignal) {
     if (entityId.value || signal.aborted) return false
-    await entity.create(undefined, signal)
+    await entity.create({ name: 'My Client' }, signal)
     return !signal.aborted
   }
 

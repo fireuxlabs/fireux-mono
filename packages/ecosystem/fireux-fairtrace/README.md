@@ -14,5 +14,5 @@ only this named database. Protected operations use Nitro and Core Admin.
 The [App](../../../projects/fairtrace/fairtrace-app/README.md)
 owns its Web registration and runtime ID. Client uses reference type `client`
 and collection `clients`. There is no Agency alias or migration. Preserve
-old Agency references for later reconciliation. Like any existing reference,
-they block initial creation.
+old Agency references for later reconciliation. They neither grant Client
+access nor block first Client creation.

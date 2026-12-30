@@ -17,9 +17,6 @@ export default defineNuxtConfig({
   ],
 
   runtimeConfig: {
-    fireux: {
-      workspace: { appId, type: 'property', canCreate: true },
-    },
     public: {
       fireux: { appId },
       firebaseClient: { appId: process.env.NUXT_FIREBASE_APP_ID ?? '', anonymous: true },

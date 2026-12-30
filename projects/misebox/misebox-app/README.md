@@ -18,8 +18,8 @@ The selected Kitchen supplies reactive scope through `useKitchenWorkspace()`.
 membership recovery on the Identity, Settings, Item and Menu pages. Server operations enforce Kitchen authority.
 [Editor lifecycle isolation](../../../docs/roadmaps/fireux-priorities.md#release-and-verification-gates)
 remains a release requirement. Personal account
-content lives at `/account`. The old scoped Item and Menu pages direct operators
-to the Workspace.
+content lives at `/account`. The scoped Item and Menu pages require private reads.
+Their handlers return HTTP 503 until admission is restored.
 
 ## Kitchen operations
 
@@ -33,11 +33,20 @@ groups Menus and Items under **Menus**. Their independent URLs remain
 own Detail pages. Kitchen owns the catalogue. Misebox owns the
 [Workspace theme](app/assets/css/main.css) scoped to `.workspace-layout`.
 [Overview](../../../packages/extensions/fireux-workspace/app/pages/workspace/overview.vue)
-lists Workspace references. Menu Detail supports one-time currency setup.
+lists Workspace references. [Workspace settings](app/pages/workspace/settings.vue) hosts the one-time Kitchen currency form.
+
+### Local collections
+
+[`/apps`](app/pages/apps/index.vue) uses [Core’s App collection](../../../packages/core/fireux-core/entities/App/components/Collection.vue)
+with the Misebox database. It and [`/kitchens`](app/pages/kitchens/index.vue) show names and
+descriptions without signing in when [local collection reads](../../../packages/core/fireux-core/README.md#local-collection-reads)
+are enabled. [Kitchen Detail](app/pages/kitchens/%5Bid%5D/index.vue) reads the same fields.
+These views grant no management access.
+[`/users`](app/pages/users/index.vue) overrides the tenant page to show
+one opaque card per User document in the Misebox database.
 
 ### Deferred destinations
 
-The Kitchen directory, explicit Kitchen inspection,
 Team, Bookings, Prep & Production, Stock & Purchasing, Food Safety, Equipment,
 Finance and Reports render headings only. Shift components remain available
 in the Kitchen package. Before restoring a page,

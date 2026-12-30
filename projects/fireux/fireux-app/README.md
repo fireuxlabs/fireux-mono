@@ -9,28 +9,35 @@ establishes Firebase identity even on the landing page. Open `/workspace`
 to view an existing Project or `/account` to manage sign-in.
 Guests can link Google there to retain the same UID and Project access.
 Switching to a separate account does not transfer the Project.
-Explicit creation at `/projects` opens the new Detail without switching
-the selected Workspace.
+The [App](app/pages/apps/index.vue) and [Project](app/pages/projects/index.vue)
+collections show names and descriptions without signing in when
+[local collection reads](../../../packages/core/fireux-core/README.md#local-collection-reads)
+are enabled. The [Core App reader](../../../packages/core/fireux-core/entities/App/server/read.ts) projects only the
+document ID, name and description from `apps`. Listing a record grants no
+access to it and does not change [Core App admission](../../../packages/core/fireux-core/README.md#app-admission).
 FireUX is platform-first. The public Landing and individual Project details
 use Core's Default layout. Personal account content lives at `/account`.
 The [Workspace page](app/pages/workspace/index.vue) displays the selected Project.
-With no references, eligible users can create their first Project here. Workspace renders
+Eligible users without a Project reference can create their first Project here. Workspace renders
 the Project identity and Core UserPill in the shared dashboard Footer.
 [Core AppUser](../../../packages/core/fireux-core/README.md#auth-and-appuser)
-identifies the participant. [Workspace](../../../packages/extensions/fireux-workspace/server/read.ts)
-validates the references held on that membership document.
+identifies the participant and validates the references that
+[Workspace](../../../packages/extensions/fireux-workspace/server/read.ts) returns.
 See the [shared page convention](../../../docs/concepts/workspace.md#app-experiences-and-page-structure).
 
 | Route | Composition |
 | --- | --- |
 | `/` | Public landing with FireUX App identity |
+| `/daniel-watson` | [Public creator profile](app/pages/daniel-watson.vue) and [CV downloads](public/cv/) |
 | `/workspace` | Project Workspace entrance |
 | `/workspace/overview` | Shared AppUser Workspace references |
 | `/workspace/ecosystems` | Project navigation destination, currently empty |
 | `/account` | Sign-in |
 | `/docs/components` | Components entrance |
-| `/projects` | Referenced Projects and explicit creation |
-| `/projects/[id]` | Project detail with an exact Workspace reference check |
+| `/apps` | Local App collection |
+| [`/users`](app/pages/users/index.vue) | Local User grid with opaque labels |
+| `/projects` | Local Project collection |
+| `/projects/[id]` | Local Project Detail |
 
 ## Components
 

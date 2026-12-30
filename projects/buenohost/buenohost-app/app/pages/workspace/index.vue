@@ -1,6 +1,6 @@
 <!-- projects/buenohost/buenohost-app/app/pages/workspace/index.vue -->
 <template>
-  <PropertyDetail />
+  <PropertyWorkspaceDetail />
 </template>
 
 <script setup lang="ts">

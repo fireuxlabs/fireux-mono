@@ -1,8 +1,8 @@
 // packages/extensions/fireux-kitchens/entities/Item/server/input.ts
 import { createError } from 'h3'
-import { isItemCategory, type KitchenItemChanges } from '../shared/item.model'
+import { isItemCategory, type ItemUpdate } from '../shared/item.model'
 
-export function readItemInput(input: unknown): KitchenItemChanges {
+export function readItemInput(input: unknown): ItemUpdate {
   if (!input || typeof input !== 'object' || Array.isArray(input)) {
     throw createError({ statusCode: 400, statusMessage: 'Provide Item changes.' })
   }
@@ -11,7 +11,7 @@ export function readItemInput(input: unknown): KitchenItemChanges {
     throw createError({ statusCode: 400, statusMessage: 'Provide supported Item changes.' })
   }
 
-  const changes: KitchenItemChanges = {}
+  const changes: ItemUpdate = {}
   const { name, description, category, available } = input as Record<string, unknown>
   if (fields.includes('name')) {
     if (typeof name !== 'string' || !name.trim()) {

@@ -35,13 +35,12 @@ Publication slugs, Place links, assignments and
 audit metadata sit outside the active Kitchen contract. Existing stored
 fields are preserved.
 
-Private Kitchen reads expose [Menu configuration](entities/Menu/server/read.ts)
-as `kitchen.menus`. The demonstration value is `hello: 'world'` and
-`translation` defaults to false unless the stored value is exactly true.
-`kitchen.items` has no settings yet. Creation and edits leave both maps
-untouched. The separate `menus` and `items` returned by
-[useKitchenWorkspace](entities/Kitchen/composables/useKitchenWorkspace.ts)
-operate on records in the Kitchen's subcollections.
+The [Kitchen model](entities/Kitchen/shared/kitchen.model.ts) groups Menu and
+Item settings with their records when loaded. [Private reads](entities/Kitchen/server/read.ts)
+return `KitchenDetail` with `menus.settings.translation`, defaulting to false
+unless the stored value is exactly true. They omit the unconfigured Item group
+and never load or embed child arrays. [useKitchenWorkspace](entities/Kitchen/composables/useKitchenWorkspace.ts)
+acquires the records separately.
 
 A new Kitchen starts with no Menus.
 [Menu creation](entities/Menu/server/create.ts) accepts a name and optional description.
@@ -103,7 +102,7 @@ supplies the scope for both Item and Menu operations.
 [Recipe routes](server/api/recipe/) for `recipes/{id}`. The server validates
 instructions, inputs, expected yield and source. References do not activate
 Ingredient or Preparation workflows. Only the isolated test host grants
-Recipe access. There is no production binding or automatic migration.
+Recipe access. The native routes deny access even with a Recipe reference.
 
 Future branches use `orders`, `ingredients`, `prep`,
 `stations`, `team` and `integrations` when their capabilities are implemented.
@@ -113,14 +112,16 @@ their existing data.
 ## Kitchen identity
 
 Workspace home and Misebox [Identity](../../../projects/misebox/misebox-app/app/pages/workspace/identity.vue)
-share the [Kitchen editor](entities/Kitchen/components/Detail.vue) for the saved name and description.
+share the [Kitchen editor](entities/Kitchen/components/Workspace/Detail.vue) for the saved name and description.
 The [Kitchen Card study](../../../projects/misebox/misebox-app/app/pages/docs/components/kitchen/index.vue) lives in Misebox documentation.
-[Currency](entities/Kitchen/components/Currency.vue) remains available in Menu Detail.
+[Workspace currency](entities/Kitchen/components/Workspace/Currency.vue) uses the shared currency selector in [Misebox settings](../../../projects/misebox/misebox-app/app/pages/workspace/settings.vue).
 Currency requires explicit confirmation. The [Kitchen update](entities/Kitchen/server/update.ts)
-prevents changing a configured currency. [Venue settings](entities/Kitchen/components/MenuSettings.vue)
+prevents changing a configured currency. [Venue settings](entities/Kitchen/components/Workspace/MenuSettings.vue)
 use `identity.visible` for venue-wide discovery of published Menus. Enabling
-discovery requires a registered operator. The `menus.translation` preference
-does not run translation or replace other stored Menu settings.
+discovery requires a registered operator. PATCH accepts `identity.currency`,
+`identity.visible` and `menus.settings.translation`. The last maps to the
+existing Firestore field `menus.translation` and never initiates translation.
+Only the submitted fields are written.
 [Menu publication](entities/Menu/server/public.ts) has its own flag.
 
 Misebox [Settings](../../../projects/misebox/misebox-app/app/pages/workspace/settings.vue)
@@ -131,34 +132,25 @@ Logo editing, cover images and other branding controls remain deferred.
 
 The [native Kitchen layer](nuxt.config.ts) is consumed as `fireux-kitchens`
 by [Misebox](../../../projects/misebox/misebox-app/README.md).
-[Server admission](../fireux-workspace/server/middleware/entity-access.ts)
-checks the configured Kitchen binding. The verified caller’s
-AppUser at `apps/{appId}/users/{uid}` must contain the exact `{ type: 'kitchen', id }`
-in `myWorkspaces` for private reads and updates. The server owns the
-array and rechecks the reference in write transactions.
+[Private routes](../../../docs/concepts/entities.md#private-entity-routes)
+return HTTP 503, including creation, edits, Items, Menus, shifts
+and Recipe operations. Restoring private Kitchen access requires the
+verified AppUser’s exact `{ type: 'kitchen', id }` reference and transactional
+rechecks for writes.
+
+GET `/api/kitchen` and `/api/kitchen/[id]` require [local collection admission](../../core/fireux-core/README.md#local-collection-reads).
+The [reader](entities/Kitchen/server/read.ts) projects the document ID, name
+and description independently of Workspace membership and Menu publication.
 
 The [public Menu endpoint](server/api/public-menu/%5Bid%5D/%5BmenuId%5D.get.ts)
 uses separate [public delivery and publication checks](../../../docs/concepts/family-menu.md#publication-and-customer-access).
 
-See [Kitchen reads](entities/Kitchen/server/read.ts) and the
-[acquisition convention](../../../docs/concepts/fireux.md#server-acquisition).
-Keep [edits](entities/Kitchen/composables/useKitchen.ts) scoped to the same
-account and Kitchen. A denied edit clears that Detail.
-
-[`useKitchenWorkspace()`](entities/Kitchen/composables/useKitchenWorkspace.ts)
-binds selection. `useKitchen().read(id)` supplies reactive Detail
-and `update(id, changes)` returns the saved Kitchen. [Item](entities/Item/composables/useItem.ts)
-and [Menu](entities/Menu/composables/useMenu.ts) accept Kitchen scope independently
-of Workspace. Use `read()` for Collection and `read(id)` for Detail.
-The host admits explicit first Kitchen creation and denies deletion.
-Item and Menu operations
-remain scoped to the selected Kitchen. The [identity reader](entities/Kitchen/server/identity.ts)
+[useKitchen().read()](entities/Kitchen/composables/useKitchen.ts) acquires
+the collection and `read(id)` acquires the same fields for one Kitchen.
+Item and Menu reads take the Kitchen ID. Recipe has no Kitchen parent.
+All three retain authenticated acquisition and return no private records
+until admission is restored. The [identity reader](entities/Kitchen/server/identity.ts)
 still accepts historical root `logo_image`, `currency` and `visible` values.
-The Kitchen response includes `menus.hello` and `menus.translation`. It omits
-the empty `items` placeholder. Existing stored fields remain intact.
-Entry never creates a Kitchen. The Create Kitchen action requests a bodyless
-POST. Workspace attaches the new Kitchen reference in the same transaction.
-Existing references continue to support reads and edits.
 
 The Kitchen Item catalogue stores name, description and category under
 `kitchens/{id}/items/{itemId}`. New Items require one [Item category](entities/Item/shared/item.model.ts)

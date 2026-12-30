@@ -12,12 +12,12 @@ exact `source_app_id`. Each Product's ID comes from `products/{productId}`.
 
 Concepts can appear in a published catalogue with a clear concept label.
 Price is optional and displayed only with a supported currency. The native
-catalogue exposes no editing or checkout. Authoring requires separate
-server admission. The [isolated test](../../../tests/entities.test.js)
-admits an operator for synthetic Products in the normal collection.
+catalogue exposes no editing or checkout. [Authoring routes](server/api/product/)
+return HTTP 503 until private admission is restored.
 The layer discovers its
 [Product components](entities/Product/components/) under the entity. They use
-[useProduct().read() and read(id)](entities/Product/composables/useProduct.ts) with native `useFetch` and response types inferred from Nitro.
+[useProduct().read() and read(id)](entities/Product/composables/useProduct.ts) with native `useFetch`. Both return the [ProductRead](entities/Product/shared/product.model.ts)
+projection. App scope and publication status stay on the server.
 
 ## Historical runtime
 

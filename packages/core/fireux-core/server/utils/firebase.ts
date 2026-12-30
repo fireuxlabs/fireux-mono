@@ -3,7 +3,7 @@ import { getApps, initializeApp } from 'firebase-admin/app'
 import { getAuth } from 'firebase-admin/auth'
 import { getFirestore } from 'firebase-admin/firestore'
 import { createError, getHeader, type H3Event } from 'h3'
-import { isFirestoreDocumentId } from './firestore-document-id'
+import { isFirestoreDocumentId } from '../../shared/utils/firestore-document-id'
 
 export function getFirebaseAdminApp(event: H3Event) {
   const projectId = useRuntimeConfig(event).firebase?.projectId

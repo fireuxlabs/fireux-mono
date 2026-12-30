@@ -7,13 +7,14 @@ professionals. Each Workspace manages one Client. Use fictional data only.
 ## Launch
 
 Run `pnpm dev:fairtrace` from the repository root. VS Code uses the same native
-Nuxt command. The local App uses hosted Firebase. Opening any page can
-create a real anonymous account. Workspace entry never creates an AppUser or Client.
+Nuxt command. The local App uses hosted Firebase. [Client Collection](app/pages/clients/index.vue)
+and Detail suppress guest creation on direct visits and require
+[local read admission](../../../packages/core/fireux-core/README.md#local-collection-reads).
+Other pages can create an anonymous account.
 
 - [Home](http://127.0.0.1:3037/) and [Workspace](http://127.0.0.1:3037/workspace)
-  share one entrance. An eligible operator with no Workspace references can
-  choose **Create Client**. The selected Client's name and description can
-  be edited in Detail.
+  share one entrance. Client creation and edits are unavailable until private
+  admission is restored.
 - [Overview](http://127.0.0.1:3037/workspace/overview) uses the shared Workspace page.
 - [Account](http://127.0.0.1:3037/account) handles sign-in.
 
@@ -27,8 +28,8 @@ owns project `fairtrace-ecosystem`. The App reads its registered Web App ID
 from `NUXT_FIREBASE_APP_ID` in its [Nuxt configuration](nuxt.config.ts).
 Core uses Application Default Credentials for the named `fairtrace` database.
 FairTrace is registered as a global App. Its active `apps/fairtrace-app`
-record must match the configured `fairtrace` ecosystem. The server binding
-uses type `client` and permits explicit first creation.
+record must match the configured `fairtrace` ecosystem. The Client route
+uses type `client` and supports explicit first creation.
 
 ```sh
 pnpm --dir projects/fairtrace/fairtrace-app exec nuxt typecheck

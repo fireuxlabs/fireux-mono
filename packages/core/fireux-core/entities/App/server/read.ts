@@ -1,10 +1,28 @@
 // packages/core/fireux-core/entities/App/server/read.ts
-import type { Transaction } from 'firebase-admin/firestore'
+import type { Firestore, Transaction } from 'firebase-admin/firestore'
 import { createError, type H3Event } from 'h3'
-import { isFirestoreDocumentId } from '../../../server/utils/firestore-document-id'
+import { isFirestoreDocumentId } from '../../../shared/utils/firestore-document-id'
 import { useFirestoreServer } from '../../../server/utils/firebase'
+import type { AppRead } from '../shared/app.model'
+
+export async function readAppCollection(db: Firestore): Promise<AppRead[]> {
+  const { docs } = await db.collection('apps').select('name', 'description').get()
+  return docs.flatMap(doc => {
+    const { name, description } = doc.data()
+    if (typeof name !== 'string' || !name.trim() || typeof description !== 'string') return []
+    return [{ id: doc.id, name, description }]
+  })
+}
+
+export function isEntityType(value: unknown): value is string {
+  return typeof value === 'string' && /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(value)
+}
 
 export async function requireActiveApp(event: H3Event, transaction?: Transaction) {
+  return (await readActiveApp(event, transaction)).ref
+}
+
+export async function readActiveApp(event: H3Event, transaction?: Transaction) {
   const config = useRuntimeConfig(event)
   const appId = config.public.fireux?.appId
   if (!isFirestoreDocumentId(appId) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(appId)) {
@@ -17,8 +35,8 @@ export async function requireActiveApp(event: H3Event, transaction?: Transaction
   const data = snapshot.data()
 
   if (data?.status === 'active' && data.ecosystem_id === ecosystemId) {
-    if (data.role === 'standalone') return app
-    if (ecosystemId && (data.role === 'global' || data.role === 'tenant')) return app
+    if (data.role === 'standalone') return snapshot
+    if (ecosystemId && (data.role === 'global' || data.role === 'tenant')) return snapshot
   }
   throw createError({ statusCode: 404, statusMessage: 'App is unavailable' })
 }

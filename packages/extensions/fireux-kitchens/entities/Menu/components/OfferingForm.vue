@@ -2,10 +2,7 @@
 <template>
   <UModal open title="Edit offering" :description="item?.name" :dismissible="false" :close="false">
     <template #body>
-      <KitchenItemForm v-if="editingItem && item" :item="item" :submit="(values, signal) => update(row.item_id, values, signal)" @close="emit('close')" />
-      <UForm v-else class="workspace-form" :state="fields" @submit="submit">
-        <UButton v-if="item" label="Edit Item & availability" color="neutral" variant="outline"
-          :disabled="saving || !!Object.keys(changes).length" @click="editingItem = true" />
+      <UForm class="workspace-form" :state="fields" @submit="submit">
         <UFormField label="Name on this Menu" hint="Optional">
           <UInput v-model="fields.name" class="field" :placeholder="item?.name" maxlength="80" :disabled="saving" />
         </UFormField>
@@ -44,13 +41,13 @@
 
 <script setup lang="ts">
 import { parsePrice } from '../../Kitchen/shared/price'
-import type { KitchenItem } from '../../Item/shared/item.model'
+import type { ItemRead } from '../../Item/shared/item.model'
 import type { MenuCommand } from '../shared/menu.command'
 import type { MenuItem, MenuSection } from '../shared/menu.model'
 
 const props = defineProps<{
   row: MenuItem
-  item?: KitchenItem
+  item?: ItemRead
   sections: MenuSection[]
   currency?: string
   save: (command: MenuCommand) => Promise<boolean>
@@ -58,9 +55,6 @@ const props = defineProps<{
 const emit = defineEmits<{ close: [] }>()
 const { id, name = '', price } = props.row
 const assigned = props.sections.filter(section => section.menuItemIds.includes(id)).map(section => section.id)
-const { items } = useKitchenWorkspace()
-const { update } = items
-const editingItem = ref(false)
 const groups = [
   { key: 'options', title: 'Serving alternatives', label: 'alternative' },
   { key: 'extras', title: 'Extras', label: 'extra' },

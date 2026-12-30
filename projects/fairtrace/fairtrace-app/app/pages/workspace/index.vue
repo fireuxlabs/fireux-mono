@@ -1,6 +1,6 @@
 <!-- projects/fairtrace/fairtrace-app/app/pages/workspace/index.vue -->
 <template>
-  <ClientDetail />
+  <ClientWorkspaceDetail />
 </template>
 
 <script setup lang="ts">

@@ -51,7 +51,7 @@ test('Granite Portfolio Workspace', { timeout: 60000 }, async t => {
     if (res.status === 204) return
     return res.json()
   }
-  const create = (status = [201, 204]) => api('portfolio', 'POST', status)
+  const create = (status = [201, 204]) => api('portfolio', 'POST', status, { name: initial.name })
   await api('portfolio/missing', 'GET', 401)
   await create(401)
   headers.Authorization = 'Bearer ' + idToken
@@ -65,7 +65,7 @@ test('Granite Portfolio Workspace', { timeout: 60000 }, async t => {
     appId: app.id, uid: localId, canCreate: true, participating: false, myWorkspaces: [],
   })
   assert.deepEqual(await api('portfolio'), [])
-  await api('portfolio', 'POST', 400, { name: 'Denied' })
+  await api('portfolio', 'POST', 400, { name: ' ' })
   assert.equal((await member.get()).exists, false)
   await member.create({ profile: 'preserved' })
   const count = (await portfolios.get()).size

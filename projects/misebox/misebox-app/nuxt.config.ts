@@ -20,7 +20,6 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     fireux: {
-      workspace: { appId, type: 'kitchen', canCreate: true },
       publicMenuAppId: appId,
     },
     public: {

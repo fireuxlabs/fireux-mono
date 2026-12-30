@@ -51,7 +51,7 @@ test('BuenoHost Property Workspace', { timeout: 60000 }, async t => {
     if (res.status === 204) return
     return res.json()
   }
-  const create = (status = [201, 204]) => api('property', 'POST', status)
+  const create = (status = [201, 204]) => api('property', 'POST', status, { name: initial.name })
   await api('property/missing', 'GET', 401)
   await create(401)
   headers.Authorization = 'Bearer ' + idToken
@@ -62,7 +62,7 @@ test('BuenoHost Property Workspace', { timeout: 60000 }, async t => {
     appId: app.id, uid: localId, canCreate: true, participating: false, myWorkspaces: [],
   })
   assert.deepEqual(await api('property'), [])
-  await api('property', 'POST', 400, { name: 'Denied' })
+  await api('property', 'POST', 400, { name: ' ' })
   assert.equal((await member.get()).exists, false)
 
   const count = (await properties.get()).size

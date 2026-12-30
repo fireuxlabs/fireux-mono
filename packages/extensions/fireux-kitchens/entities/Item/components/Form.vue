@@ -29,11 +29,11 @@
 </template>
 
 <script setup lang="ts">
-import { itemCategories, type KitchenItem, type KitchenItemChanges, type KitchenItemFields } from '../shared/item.model'
+import { itemCategories, type ItemRead, type ItemUpdate, type ItemCreate } from '../shared/item.model'
 
 const props = defineProps<
-  | { item?: never; submit: (fields: KitchenItemFields, signal: AbortSignal) => Promise<unknown> }
-  | { item: KitchenItem; submit: (changes: KitchenItemChanges, signal: AbortSignal) => Promise<unknown> }
+  | { item?: never; submit: (fields: ItemCreate, signal: AbortSignal) => Promise<unknown> }
+  | { item: ItemRead; submit: (changes: ItemUpdate, signal: AbortSignal) => Promise<unknown> }
 >()
 
 const emit = defineEmits<{ close: [] }>()
@@ -44,7 +44,7 @@ const initial = {
   available: props.item?.available ?? true,
 }
 const fields = reactive({ ...initial })
-const changes = computed<KitchenItemChanges>(() => ({
+const changes = computed<ItemUpdate>(() => ({
   ...(fields.name.trim() !== initial.name.trim() && { name: fields.name.trim() }),
   ...(fields.description.trim() !== initial.description.trim() && { description: fields.description.trim() }),
   ...(fields.available !== initial.available && { available: fields.available }),
@@ -65,7 +65,7 @@ async function save() {
   try {
     const { name, description, category } = fields
     if (props.item) await props.submit(changes.value, signal)
-    else await props.submit({ name, description, category }, signal)
+    else if (category) await props.submit({ name, description, category }, signal)
     if (!signal.aborted) emit('close')
   } catch {
     error.value = 'Could not save the Item. Please try again.'

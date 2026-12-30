@@ -51,6 +51,13 @@ discovery for pages, layouts and middleware in the owning layer or App. Preserve
 Vue, shared and Nitro import boundaries independently of filesystem placement.
 Database nesting, navigation and source ownership can differ.
 
+For required single-segment page IDs, use `definePageMeta({ props: true })`
+and declare the matching string props with `defineProps`. Forward them directly.
+Nuxt keys pages by the matched path with parameters by default. Keep separate
+keys for state that must reset independently, such as a change of account.
+Handle query values, optional and repeating parameters according to their
+actual shapes. Server handlers still validate IDs and authorise access.
+
 Layer discovery must be reproducible from committed files. When a layer
 uses an optional `app/` alongside other source trees, declare `srcDir: 'app'`
 explicitly, as in [Kitchens](../../packages/extensions/fireux-kitchens/nuxt.config.ts).
@@ -104,6 +111,7 @@ See [server acquisition](fireux.md#server-acquisition) for reader conventions.
 The Kitchens layer implements these [resource routes](fireux.md#nitro-routes).
 
 ```text
+server/api/menu/[id].get.ts
 server/api/kitchen/[id]/
 ├── items/
 │   ├── index.get.ts
@@ -130,24 +138,32 @@ These paths illustrate ownership. Other capabilities need only the parts they us
 
 - [Menu Studio](../../projects/misebox/misebox-app/app/pages/menus/index.vue)
   and [Workspace](../../projects/misebox/misebox-app/app/pages/workspace/menus/index.vue)
-  compose the same operations. Misebox owns [Studio content, discovery and detail routing](../../projects/misebox/misebox-app/app/components/MenuStudio/)
+  compose the same operations. Misebox owns [Studio content and discovery](../../projects/misebox/misebox-app/app/components/MenuStudio/)
   and [destinations](../../projects/misebox/misebox-app/app/utils/menuLinks.ts).
 - In [Kitchens](../../packages/extensions/fireux-kitchens/entities/),
-  `Kitchen/`, `Item/` and `Menu/` are siblings. Kitchen owns `Currency.vue` and
-  `MenuSettings.vue`. Item owns catalogue identity, availability and
+  `Kitchen/`, `Item/` and `Menu/` are siblings. Kitchen owns `Workspace/Currency.vue` and
+  `Workspace/MenuSettings.vue`. Item owns catalogue identity, availability and
   [input validation](../../packages/extensions/fireux-kitchens/entities/Item/server/input.ts).
   Menu owns offerings. The discovery prefixes remain `KitchenItem` and `KitchenMenu`.
   [useKitchenWorkspace](../../packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
   supplies the selected scope to the domain composables.
 - [useItem(kitchenId)](../../packages/extensions/fireux-kitchens/entities/Item/composables/useItem.ts)
-  exposes `read()` and `read(id)`. Create and update reconcile mounted readers.
+  exposes `read()` and `read(id)` for reads. Call `create(fields)`
+  or `update(id, changes)` directly. The composable cancels writes on scope
+  changes and applies a saved Item to any open catalogue and Item Detail.
 - In [Menu components](../../packages/extensions/fireux-kitchens/entities/Menu/components/),
-  `Collection` lists Menus. `Create` offers a blank Menu or `Import`. Both
+  `Collection` lists Menus and exposes publication actions. `Create` combines
+  `Form` with optional `Import` without waiting for the list. Both
   entrances use `Detail`, where `Sections` arranges each `Offering`,
   `OfferingForm` edits commercial terms, `ItemPicker` selects catalogue
   Items and `Publishing` presents publication actions.
+- [useMenu().read(id)](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useMenu.ts)
+  resolves a Menu by ID. Only an authorised editor acquires its Kitchen
+  and catalogue. Workspace adds its current Kitchen as a constraint.
+  Use `addItem(itemId)` for a catalogue Item or `createItem(fields)` to create
+  the Item and its Offering together in one Menu transaction.
 - [useMenu](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useMenu.ts)
-  acquires data on demand and sends commands through the resource routes above.
+  lists Menus for a Kitchen, creates and imports them, and sends scoped commands.
   [Menu server operations](../../packages/extensions/fireux-kitchens/entities/Menu/server/)
   read and validate data and recheck Kitchen authority for transactional writes.
   The [public reader](../../packages/extensions/fireux-kitchens/entities/Menu/server/public.ts)

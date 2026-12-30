@@ -1,17 +1,18 @@
 // packages/extensions/fireux-kitchens/entities/Recipe/shared/recipe.model.ts
-export type RecipeInput = {
-  kind: 'ingredient' | 'preparation'
-  reference_id: string
-  quantity: number
-  unit: string
-  note?: string
-}
-
-/** Authored production instructions and expected yield, never actual stock. */
-export type Recipe = {
+export type RecipeRead = {
   id: string
   name: string
-  description?: string
+  description: string
+  output_preparation_id?: string
+  yield?: Recipe['yield']
+  inputs: RecipeInput[]
+  method: string[]
+  source?: Recipe['source']
+}
+
+export type Recipe = {
+  name: string
+  description: string
   output_preparation_id?: string
   yield?: { quantity: number; unit: string }
   inputs: RecipeInput[]
@@ -21,12 +22,30 @@ export type Recipe = {
   updated?: { at: { seconds: number; nanoseconds: number }; by?: string }
 }
 
-export type RecipeChanges = Partial<
-  Pick<Recipe, 'name' | 'description' | 'inputs' | 'method'>
-> & {
+export type RecipeCreate = {
+  name: string
+  description?: string
+  output_preparation_id?: string
+  yield?: Recipe['yield']
+  inputs?: RecipeInput[]
+  method?: string[]
+  source?: Recipe['source']
+}
+
+export type RecipeUpdate = {
+  name?: string
+  description?: string
   output_preparation_id?: string | null
   yield?: Recipe['yield'] | null
+  inputs?: RecipeInput[]
+  method?: string[]
   source?: Recipe['source'] | null
 }
 
-export type RecipeCreationInput = RecipeChanges & Pick<Recipe, 'name'>
+export type RecipeInput = {
+  kind: 'ingredient' | 'preparation'
+  reference_id: string
+  quantity: number
+  unit: string
+  note?: string
+}

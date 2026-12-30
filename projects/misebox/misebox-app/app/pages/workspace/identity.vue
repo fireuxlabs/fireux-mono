@@ -1,7 +1,7 @@
 <!-- projects/misebox/misebox-app/app/pages/workspace/identity.vue -->
 <template>
   <WorkspaceKitchen>
-    <KitchenDetail />
+    <KitchenWorkspaceDetail />
   </WorkspaceKitchen>
 </template>
 

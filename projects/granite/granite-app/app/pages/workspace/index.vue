@@ -1,6 +1,6 @@
 <!-- projects/granite/granite-app/app/pages/workspace/index.vue -->
 <template>
-  <PortfolioDetail />
+  <PortfolioWorkspaceDetail />
 </template>
 
 <script setup lang="ts">

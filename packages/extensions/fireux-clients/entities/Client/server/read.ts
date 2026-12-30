@@ -1,24 +1,24 @@
 // packages/extensions/fireux-clients/entities/Client/server/read.ts
 import type { DocumentReference, DocumentSnapshot, Firestore, Transaction } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import type { Client } from '../shared/client.model'
+import type { ClientRead } from '../shared/client.model'
 
-function toClientResponse(snapshot: DocumentSnapshot) {
-  const { name, description } = snapshot.data() ?? {}
+function toClientRead(doc: DocumentSnapshot): ClientRead | undefined {
+  const { name, description } = doc.data() ?? {}
   if (typeof name !== 'string' || !name.trim() || typeof description !== 'string') return
-  return { id: snapshot.id, name, description } satisfies Client & { id: string }
+  return { id: doc.id, name, description }
 }
 
-export async function readClientCollection(db: Firestore, ids: string[]) {
-  if (!ids.length) return []
-  const collection = db.collection('clients')
-  const docs = await db.getAll(...ids.map(id => collection.doc(id)))
-  return docs.flatMap(doc => toClientResponse(doc) ?? [])
+export async function readClientCollection(db: Firestore): Promise<ClientRead[]> {
+  const { docs } = await db.collection('clients').select('name', 'description').get()
+  return docs.flatMap(doc => toClientRead(doc) ?? [])
 }
 
-export async function readClientDetail(reference: DocumentReference, transaction?: Transaction) {
-  const snapshot = transaction ? await transaction.get(reference) : await reference.get()
-  const client = toClientResponse(snapshot)
-  if (!client) throw createError({ statusCode: 404, statusMessage: 'Client not found' })
-  return { reference, client }
+export async function readClientDetail(reference: DocumentReference, transaction?: Transaction): Promise<ClientRead> {
+  // Private operations stay parked even when ordinary Detail is available.
+  if (transaction) throw createError({ statusCode: 503 })
+  const [doc] = await reference.firestore.getAll(reference, { fieldMask: ['name', 'description'] })
+  const client = doc && toClientRead(doc)
+  if (!client) throw createError({ statusCode: 404 })
+  return client
 }

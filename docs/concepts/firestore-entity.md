@@ -1,3 +1,4 @@
+<!-- docs/concepts/firestore-entity.md -->
 # Firestore Entity map
 
 Updated: 2026-12-16
@@ -16,9 +17,9 @@ Inspect the owning sources and target environment before making a live claim.
 
 ## FireUX ownership contract
 
-A canonical Entity belongs to its domain owner. Records whose lifecycle belongs
-to that Entity live beneath it; an independently identified Entity keeps its own
-identity. A route, Workspace, Dashboard, App or Ecosystem is not a storage
+A canonical Entity belongs to its domain owner. Store data governed by its lifecycle
+with or beneath it. A scoped Entity retains its own identity even when stored
+under its parent. A route, Workspace, Dashboard, App or Ecosystem is not a storage
 owner merely because it presents the record.
 
 User is a person. AppUser is membership in one App. Profiles, memberships,

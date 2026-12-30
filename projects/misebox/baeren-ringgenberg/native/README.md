@@ -18,8 +18,8 @@ the placeholder only. The historical parent site has a separate release path.
 The [former wiring](https://github.com/fireuxlabs/fireux-mono/blob/40f272441e5abed35c7652bd7762c402113166d2/projects/misebox/baeren-ringgenberg/native/nuxt.config.ts)
 restricted reads to Kitchen `ChIJE-GP3-Kjj0cRzAv0WviwcsY` and required the
 verified user's matching Misebox AppUser reference. The inactive Kitchen
-directory and Detail pages have retired. Before restoration, verify the App’s
-private Workspace binding and enforce the approved venue and membership scope
+directory and Detail pages have retired. Before restoration, verify App
+admission and enforce the approved venue and membership scope
 on the server, including direct API requests. Keep creation disabled.
 Reverify the full consumer in CI before reopening it. Public Menu and venue
 parity and the historical builder's retired Core import remain separate work.

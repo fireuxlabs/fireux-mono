@@ -1,32 +1,24 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/server/read.ts
 import type { DocumentReference, DocumentSnapshot, Firestore, Transaction } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import type { Kitchen } from '../shared/kitchen.model'
-import { readKitchenIdentity } from './identity'
+import type { KitchenRead } from '../shared/kitchen.model'
 
-export function projectKitchen(snapshot: DocumentSnapshot) {
-  const kitchen = snapshot.data()
-  if (!kitchen) return null
-  const { name, description } = kitchen
-  if (typeof name !== 'string' || !name.trim() || typeof description !== 'string') return null
-
-  return {
-    id: snapshot.id, name, description,
-    identity: readKitchenIdentity(kitchen),
-    menus: { hello: 'world', translation: kitchen.menus?.translation === true },
-  } satisfies Kitchen & { id: string }
+function toKitchenRead(doc: DocumentSnapshot): KitchenRead | undefined {
+  const { name, description } = doc.data() ?? {}
+  if (typeof name !== 'string' || !name.trim() || typeof description !== 'string') return
+  return { id: doc.id, name, description }
 }
 
-export async function readKitchenCollection(db: Firestore, ids: string[]) {
-  if (!ids.length) return []
-  const collection = db.collection('kitchens')
-  const docs = await db.getAll(...ids.map(id => collection.doc(id)))
-  return docs.flatMap(doc => projectKitchen(doc) ?? [])
+export async function readKitchenCollection(db: Firestore): Promise<KitchenRead[]> {
+  const { docs } = await db.collection('kitchens').select('name', 'description').get()
+  return docs.flatMap(doc => toKitchenRead(doc) ?? [])
 }
 
-export async function readKitchenDetail(reference: DocumentReference, transaction?: Transaction) {
-  const snapshot = transaction ? await transaction.get(reference) : await reference.get()
-  const kitchen = projectKitchen(snapshot)
-  if (!kitchen) throw createError({ statusCode: 404, statusMessage: 'Kitchen not found' })
-  return { reference, kitchen }
+export async function readKitchenDetail(reference: DocumentReference, transaction?: Transaction): Promise<KitchenRead> {
+  // Private operations stay parked even when ordinary Detail is available.
+  if (transaction) throw createError({ statusCode: 503 })
+  const [doc] = await reference.firestore.getAll(reference, { fieldMask: ['name', 'description'] })
+  const kitchen = doc && toKitchenRead(doc)
+  if (!kitchen) throw createError({ statusCode: 404 })
+  return kitchen
 }

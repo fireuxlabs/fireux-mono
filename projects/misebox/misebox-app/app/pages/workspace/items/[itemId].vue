@@ -1,7 +1,7 @@
 <!-- projects/misebox/misebox-app/app/pages/workspace/items/[itemId].vue -->
 <template>
-  <WorkspaceKitchen>
-    <KitchenItemDetail :item-id="itemId" back-to="/workspace/items" menus-to="/workspace/menus" />
+  <WorkspaceKitchen v-slot="{ kitchenId }">
+    <KitchenItemDetail :kitchen-id="kitchenId" :id="itemId" />
   </WorkspaceKitchen>
 </template>
 

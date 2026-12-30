@@ -12,7 +12,7 @@ test('Go QR validates addresses before storage and only reads published Go QR do
     },
   })
   t.after(() => hooks.deregister())
-  const { isFirestoreDocumentId } = await import('../packages/core/fireux-core/server/utils/firestore-document-id.ts')
+  const { isFirestoreDocumentId } = await import('../packages/core/fireux-core/shared/utils/firestore-document-id.ts')
   const stored = { slug: 'baeren', status: 'draft', storage_owner: 'go-qr' }
   const reads = []
   const event = {}

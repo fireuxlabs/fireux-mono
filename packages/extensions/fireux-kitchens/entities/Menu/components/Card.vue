@@ -20,10 +20,10 @@
 </template>
 
 <script setup lang="ts">
-import type { MenuCard } from '../shared/menu.model'
+import type { MenuRead } from '../shared/menu.model'
 import { fonts, menuTheme } from '../shared/theme'
 
-const props = defineProps<{ menu: MenuCard; venue?: string }>()
+const props = defineProps<{ menu: MenuRead; venue?: string }>()
 const theme = computed(() => menuTheme(props.menu.theme))
 </script>
 

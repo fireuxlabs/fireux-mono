@@ -1,13 +1,8 @@
 <!-- projects/misebox/misebox-app/app/pages/workspace/menus/index.vue -->
 <template>
-  <WorkspaceKitchen>
-    <div class="workspace-page">
-      <header class="workspace-heading">
-        <h1 class="title">Menus</h1>
-        <KitchenMenuCreate :destination="workspaceMenuLink" />
-      </header>
-      <KitchenMenuCollection :destination="workspaceMenuLink" />
-    </div>
+  <WorkspaceKitchen v-slot="{ kitchenId }">
+    <UPageHeader title="Menus" />
+    <KitchenMenuCollection :kitchen-id="kitchenId" />
   </WorkspaceKitchen>
 </template>
 

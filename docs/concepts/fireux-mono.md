@@ -49,8 +49,9 @@ exception, not a reusable library.
 
 ## Dependency direction
 
-Apps own routes and compose named layouts around page content. Introduce a
-provider only for a demonstrated responsibility with actual consumers.
+Apps and their layers contribute routes and layouts. Core supplies Account.
+[Workspace](workspace.md#app-experiences-and-page-structure) supplies its parent
+page, Overview and dashboard layout. Each App supplies its Workspace homepage.
 
 Implementation remains with the lowest layer that owns its complete meaning
 and authority:

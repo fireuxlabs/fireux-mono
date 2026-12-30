@@ -1,3 +1,4 @@
+<!-- docs/concepts/family-workspace-capability-tool.md -->
 # Workspace, capability, and Tool
 
 Updated: 2026-12-13
@@ -12,7 +13,7 @@ Role: map, not canon
 | Capability | A coherent responsibility operating on shared context or the selected Entity. |
 | Tool | A bounded operation or experience with an explicit input and result. |
 
-Use a capability when an operator needs to manage Records, relationships,
+Use a capability when an operator needs to manage data, relationships,
 settings, or a workflow owned by the Entity. A Tool can also be offered
 through another authorized experience. Navigation, packaging, and commercial
 entitlement do not grant access to data or determine where records live.
@@ -33,7 +34,7 @@ does not mandate a page, navigation entry or shared implementation.
 ## Responsibility, persistence and server orchestration
 
 Use the [Canon](fireux.md#organisation-and-identity) for shared mechanics
-and [acquisition](fireux.md#client-acquisition). Apps own routing and layout.
+and [acquisition](fireux.md#client-acquisition). Apps and layers compose routes and layouts.
 Commands enforce domain policy and keep completion scoped to the verified
 account and resource.
 

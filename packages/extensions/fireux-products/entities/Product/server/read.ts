@@ -1,7 +1,8 @@
 // packages/extensions/fireux-products/entities/Product/server/read.ts
 import type { DocumentSnapshot, Firestore, Transaction } from 'firebase-admin/firestore'
+import { createError, setResponseHeader, type H3Event } from 'h3'
 import { isCurrency } from 'fireux-core/currency'
-import type { ProductDocument } from '../shared/product.model'
+import type { Product, ProductRead } from '../shared/product.model'
 
 function productImage(value: unknown) {
   if (typeof value !== 'string') return
@@ -16,8 +17,8 @@ function productImage(value: unknown) {
   }
 }
 
-function toPublicProduct(snapshot: DocumentSnapshot, appId: string) {
-  const product = snapshot.data() as Partial<ProductDocument> | undefined
+function toProductRead(snapshot: DocumentSnapshot, appId: string) {
+  const product = snapshot.data() as Partial<Product> | undefined
   if (product?.source_app_id !== appId || product.status !== 'published' ||
     (product.kind !== 'concept' && product.kind !== 'product') ||
     typeof product.name !== 'string' || !product.name.trim()) return null
@@ -28,7 +29,7 @@ function toPublicProduct(snapshot: DocumentSnapshot, appId: string) {
     id: snapshot.id,
     name: product.name.trim(),
     kind: product.kind,
-    ...(typeof product.description === 'string' && { description: product.description.trim() }),
+    description: typeof product.description === 'string' ? product.description.trim() : '',
     ...(typeof product.category === 'string' && { category: product.category.trim() }),
     ...(imageUrl && {
       image_url: imageUrl,
@@ -36,17 +37,26 @@ function toPublicProduct(snapshot: DocumentSnapshot, appId: string) {
     }),
     ...(typeof price === 'number' && Number.isFinite(price) && price >= 0 &&
       isCurrency(currency) && { price, currency }),
-  }
+  } satisfies ProductRead
 }
 
-export async function readProductCollection(db: Firestore, appId: string) {
+export function requireProductRead(event: H3Event) {
+  setResponseHeader(event, 'Cache-Control', 'no-store')
+  const appId = useRuntimeConfig(event).public.fireux?.appId
+  if (!appId?.trim()) {
+    throw createError({ statusCode: 503, statusMessage: 'App is not configured' })
+  }
+  return { db: useFirestoreServer(event), appId }
+}
+
+export async function readProductCollection({ db, appId }: ReturnType<typeof requireProductRead>): Promise<ProductRead[]> {
   const { docs } = await db.collection('products')
     .where('source_app_id', '==', appId)
     .where('status', '==', 'published')
     .get()
 
   return docs.flatMap((snapshot) => {
-    const product = toPublicProduct(snapshot, appId)
+    const product = toProductRead(snapshot, appId)
     return product ? [product] : []
   })
 }
@@ -54,5 +64,5 @@ export async function readProductCollection(db: Firestore, appId: string) {
 export async function readProductDetail(db: Firestore, appId: string, id: string, transaction?: Transaction) {
   const reference = db.collection('products').doc(id)
   const snapshot = transaction ? await transaction.get(reference) : await reference.get()
-  return toPublicProduct(snapshot, appId)
+  return toProductRead(snapshot, appId)
 }
