@@ -1,15 +1,4 @@
 // packages/extensions/fireux-kitchens/entities/Recipe/shared/recipe.model.ts
-export type RecipeRead = {
-  id: string
-  name: string
-  description: string
-  output_preparation_id?: string
-  yield?: Recipe['yield']
-  inputs: RecipeInput[]
-  method: string[]
-  source?: Recipe['source']
-}
-
 export type Recipe = {
   name: string
   description: string
@@ -29,6 +18,17 @@ export type RecipeCreate = {
   yield?: Recipe['yield']
   inputs?: RecipeInput[]
   method?: string[]
+  source?: Recipe['source']
+}
+
+export type RecipeRead = {
+  id: string
+  name: string
+  description: string
+  output_preparation_id?: string
+  yield?: Recipe['yield']
+  inputs: RecipeInput[]
+  method: string[]
   source?: Recipe['source']
 }
 

@@ -1,13 +1,4 @@
 // packages/extensions/fireux-kitchens/entities/Item/shared/item.model.ts
-export type ItemRead = {
-  id: string
-  name: string
-  description: string
-  available: boolean
-  category?: ItemCategory
-  image?: string
-}
-
 export type Item = {
   name: string
   description: string
@@ -21,6 +12,15 @@ export type ItemCreate = {
   description?: string
   category: ItemCategory
   available?: boolean
+}
+
+export type ItemRead = {
+  id: string
+  name: string
+  description: string
+  available: boolean
+  category?: ItemCategory
+  image?: string
 }
 
 export type ItemUpdate = {

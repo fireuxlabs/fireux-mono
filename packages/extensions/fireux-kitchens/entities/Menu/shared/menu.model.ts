@@ -1,16 +1,6 @@
 // packages/extensions/fireux-kitchens/entities/Menu/shared/menu.model.ts
 import type { MenuTheme } from './theme'
 
-export type MenuRead = {
-  id: string
-  name: string
-  description: string
-  published: boolean
-  theme?: MenuTheme
-  itemCount: number
-  sectionCount: number
-}
-
 export type Menu = {
   name: string
   description: string
@@ -23,6 +13,16 @@ export type Menu = {
 export type MenuCreate = {
   name: string
   description?: string
+}
+
+export type MenuRead = {
+  id: string
+  name: string
+  description: string
+  published: boolean
+  theme?: MenuTheme
+  itemCount: number
+  sectionCount: number
 }
 
 export type MenuUpdate = {

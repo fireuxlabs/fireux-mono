@@ -2,12 +2,6 @@
 import type { ItemRead } from '../../Item/shared/item.model'
 import type { Menu } from '../../Menu/shared/menu.model'
 
-export type KitchenRead = {
-  id: string
-  name: string
-  description: string
-}
-
 export type Kitchen = {
   name: string
   description: string
@@ -21,6 +15,12 @@ export type Kitchen = {
 export type KitchenCreate = {
   name: string
   description?: string
+}
+
+export type KitchenRead = {
+  id: string
+  name: string
+  description: string
 }
 
 export type KitchenUpdate = {

@@ -1,16 +1,4 @@
 // packages/extensions/fireux-products/entities/Product/shared/product.model.ts
-export type ProductRead = {
-  id: string
-  name: string
-  description: string
-  category?: string
-  image_url?: string
-  image_alt?: string
-  price?: number
-  currency?: string
-  kind: Product['kind']
-}
-
 export type Product = {
   name: string
   description: string
@@ -27,6 +15,18 @@ export type Product = {
 export type ProductCreate = {
   name: string
   description?: string
+  kind: Product['kind']
+}
+
+export type ProductRead = {
+  id: string
+  name: string
+  description: string
+  category?: string
+  image_url?: string
+  image_alt?: string
+  price?: number
+  currency?: string
   kind: Product['kind']
 }
 

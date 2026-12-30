@@ -1,10 +1,4 @@
 // packages/extensions/fireux-projects/entities/Project/shared/project.model.ts
-export type ProjectRead = {
-  id: string
-  name: string
-  description: string
-}
-
 export type Project = {
   name: string
   description: string
@@ -13,6 +7,12 @@ export type Project = {
 export type ProjectCreate = {
   name: string
   description?: string
+}
+
+export type ProjectRead = {
+  id: string
+  name: string
+  description: string
 }
 
 export type ProjectUpdate = {

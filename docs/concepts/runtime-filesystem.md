@@ -90,14 +90,17 @@ and domain lifecycle distinctions when migrating stored fields.
 is identified by the App ID and UID in the document path.
 
 Client, Project, Property and Portfolio own their name and description models.
-Their server operations reuse [field validation](../../packages/extensions/fireux-workspace/shared/entity.ts).
+Their server operations reuse Core’s [`readEntityFields`](../../packages/core/fireux-core/shared/utils/entity-fields.ts)
+for name and description validation.
 [Supplier](../../packages/extensions/fireux-suppliers/entities/Supplier/shared/supplier.model.ts)
 and [Business](../../packages/extensions/fireux-businesses/entities/Business/shared/business.model.ts)
 define their fields in each Entity’s `shared/` directory.
 [Kitchen](../../packages/extensions/fireux-kitchens/entities/Kitchen/shared/kitchen.model.ts)
 owns its identity, Menu preferences and catalogue scope.
 The [Kitchen reader](../../packages/extensions/fireux-kitchens/entities/Kitchen/server/read.ts)
-supplies Kitchen-wide Menu defaults independently of Menu records and operations.
+uses Core’s [`createEntityReader`](../../packages/core/fireux-core/server/utils/firebase-read.ts)
+to select `name` and `description` for Collection and Detail. The document ID
+supplies `id`. These reads omit capability settings and child records.
 
 Follow the [Canon](fireux.md#model-driven-file-organisation) when splitting
 operations or contracts. For example, a split update lives under the owner's
@@ -111,7 +114,6 @@ See [server acquisition](fireux.md#server-acquisition) for reader conventions.
 The Kitchens layer implements these [resource routes](fireux.md#nitro-routes).
 
 ```text
-server/api/menu/[id].get.ts
 server/api/kitchen/[id]/
 ├── items/
 │   ├── index.get.ts
@@ -125,49 +127,30 @@ server/api/kitchen/[id]/
     ├── index.post.ts
     ├── [menuId].get.ts
     ├── [menuId].patch.ts
-    └── [menuId].delete.ts
+    ├── [menuId].delete.ts
+    └── [menuId]/actions.post.ts
 ```
 
-For example, GET and POST share `/api/kitchen/:id/items`. GET, PATCH and DELETE
-share `/api/kitchen/:id/items/:itemId`. [Deletion is denied](entities.md#entity-operations).
+The listed private Item and Menu handlers return HTTP 503 while admission
+is parked. This includes Collection, Detail, writes, import and Menu actions.
+The separate [public Menu reader](../../packages/extensions/fireux-kitchens/entities/Menu/server/public.ts)
+owns the customer projection.
 
 ## Reference capability
 
-Trace [Menu](family-menu.md#native-menu-contract) from entrance to persistence.
-These paths illustrate ownership. Other capabilities need only the parts they use.
-
 - [Menu Studio](../../projects/misebox/misebox-app/app/pages/menus/index.vue)
   and [Workspace](../../projects/misebox/misebox-app/app/pages/workspace/menus/index.vue)
-  compose the same operations. Misebox owns [Studio content and discovery](../../projects/misebox/misebox-app/app/components/MenuStudio/)
+  pass the Kitchen ID to the same Menu Collection. Misebox owns [Studio content and discovery](../../projects/misebox/misebox-app/app/components/MenuStudio/)
   and [destinations](../../projects/misebox/misebox-app/app/utils/menuLinks.ts).
 - In [Kitchens](../../packages/extensions/fireux-kitchens/entities/),
   `Kitchen/`, `Item/` and `Menu/` are siblings. Kitchen owns `Workspace/Currency.vue` and
   `Workspace/MenuSettings.vue`. Item owns catalogue identity, availability and
   [input validation](../../packages/extensions/fireux-kitchens/entities/Item/server/input.ts).
   Menu owns offerings. The discovery prefixes remain `KitchenItem` and `KitchenMenu`.
-  [useKitchenWorkspace](../../packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
-  supplies the selected scope to the domain composables.
 - [useItem(kitchenId)](../../packages/extensions/fireux-kitchens/entities/Item/composables/useItem.ts)
-  exposes `read()` and `read(id)` for reads. Call `create(fields)`
-  or `update(id, changes)` directly. The composable cancels writes on scope
-  changes and applies a saved Item to any open catalogue and Item Detail.
-- In [Menu components](../../packages/extensions/fireux-kitchens/entities/Menu/components/),
-  `Collection` lists Menus and exposes publication actions. `Create` combines
-  `Form` with optional `Import` without waiting for the list. Both
-  entrances use `Detail`, where `Sections` arranges each `Offering`,
-  `OfferingForm` edits commercial terms, `ItemPicker` selects catalogue
-  Items and `Publishing` presents publication actions.
-- [useMenu().read(id)](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useMenu.ts)
-  resolves a Menu by ID. Only an authorised editor acquires its Kitchen
-  and catalogue. Workspace adds its current Kitchen as a constraint.
-  Use `addItem(itemId)` for a catalogue Item or `createItem(fields)` to create
-  the Item and its Offering together in one Menu transaction.
-- [useMenu](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useMenu.ts)
-  lists Menus for a Kitchen, creates and imports them, and sends scoped commands.
-  [Menu server operations](../../packages/extensions/fireux-kitchens/entities/Menu/server/)
-  read and validate data and recheck Kitchen authority for transactional writes.
-  The [public reader](../../packages/extensions/fireux-kitchens/entities/Menu/server/public.ts)
-  supplies the customer projection.
+  and [useMenu(kitchenId)](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useMenu.ts)
+  expose only `read()` for Collection and `read(id)` for Detail. Both reads
+  retain the parent Kitchen ID. Neither composable exposes writes.
 
 ## Other source locations
 
@@ -190,8 +173,10 @@ Use the discovery prefix plus a responsibility filename, such as
 
 | File | Responsibility |
 | --- | --- |
-| `Collection.vue` | Collection experience |
-| `Detail.vue` | Individual object experience |
+| `Collection.vue` | Call `read()` once and render a Cell per result in `UPageGrid` |
+| `Cell.vue` | Present supplied data in a ghost `UPageCard` without fetching |
+| `Detail.vue` | Call `read(id)` for the selected Entity |
+| `Pill.vue` | Display the supplied Entity’s identity without fetching |
 | `Card.vue` | Compact representation of supplied data |
 | `Form.vue` | Reusable editable fields, draft and interaction |
 | `Create.vue`, `Edit.vue` | Independent creation or editing workflows where justified |
