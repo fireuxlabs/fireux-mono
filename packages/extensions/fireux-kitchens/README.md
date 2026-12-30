@@ -9,7 +9,8 @@ from the independent `ingredients` collection and interprets legacy categories.
 [Create](entities/Ingredient/server/create.ts) derives the document ID from the
 name. [Update](entities/Ingredient/server/update.ts) keeps that ID and slug.
 Both check active names and aliases in the same transaction as the schema v3
-write. The library limit is 500 records. No authoring route is enabled.
+write. The library limit is 500 records. POST and PATCH require the
+Firebase emulators and an administrator of the active global App.
 
 Role: package landing map, not canon
 
@@ -133,7 +134,7 @@ share the [Kitchen editor](entities/Kitchen/components/Workspace/Detail.vue) for
 The [Kitchen Card study](../../../projects/misebox/misebox-app/app/pages/docs/components/kitchen/index.vue) lives in Misebox documentation.
 [Workspace currency](entities/Kitchen/components/Workspace/Currency.vue) uses the shared currency selector in [Misebox settings](../../../projects/misebox/misebox-app/app/pages/workspace/settings.vue).
 The ordinary [Kitchen update](entities/Kitchen/server/update.ts) accepts only
-name and description. The PATCH route remains closed. Currency and
+name and description through the emulator-only PATCH route. Currency and
 [venue settings](entities/Kitchen/components/Workspace/MenuSettings.vue)
 remain parked with the [settings reader](entities/Kitchen/server/parked.ts).
 When restoring settings, require explicit confirmation for initial currency,
@@ -153,8 +154,9 @@ by [Misebox](../../../projects/misebox/misebox-app/README.md).
 [Kitchen mutations](../../../docs/concepts/entities.md#private-entity-routes)
 are available only with the Auth and Firestore emulators. Creation attaches
 the Kitchen ID atomically. Edits and deletion recheck the verified AppUser’s
-exact `{ type: 'kitchen', id }` reference in the transaction. Hosted writes
-and the private Item, Menu, Shift and Recipe routes return HTTP 503.
+exact `{ type: 'kitchen', id }` reference in the transaction. Ordinary Item and
+Menu operations require both emulators and that same Kitchen reference.
+Hosted writes, hosted private child reads, Shift and Recipe return HTTP 503.
 
 GET `/api/kitchen` and `/api/kitchen/[id]` require [configured read admission](../../core/fireux-core/README.md#collection-and-detail-reads).
 The [reader](entities/Kitchen/server/read.ts) projects the document ID, name
@@ -165,9 +167,9 @@ uses separate [public delivery and publication checks](../../../docs/concepts/fa
 
 [useKitchen().read()](entities/Kitchen/composables/useKitchen.ts) acquires
 the collection and `read(id)` acquires the same fields for one Kitchen.
-Item and Menu reads take the Kitchen ID. Recipe has no Kitchen parent.
-All three retain authenticated acquisition and return no private records
-until admission is restored. The [identity reader](entities/Kitchen/server/identity.ts)
+Item and Menu reads take the Kitchen ID and verify participation in the
+same transaction. Recipe has no Kitchen parent and remains unavailable.
+The [identity reader](entities/Kitchen/server/identity.ts)
 still accepts historical root `logo_image`, `currency` and `visible` values.
 
 The Kitchen Item catalogue stores name, description and category under
@@ -178,16 +180,17 @@ the Item ID. Private reads omit Items whose historical `kitchen_id` contradicts
 the parent path. The field is optional and grants no access.
 [Item creation](entities/Item/server/create.ts) defaults availability to true.
 [Updates](entities/Item/server/update.ts) preserve omitted fields and reject
-conflicting parent IDs. [Deletion](entities/Item/server/delete.ts) remains
-unavailable. Assigning a saved Item to a Menu is a separate Menu action.
+conflicting parent IDs. [Deletion](entities/Item/server/delete.ts) requires
+sole participation and rejects Menu references, unresolved historical
+placements and child collections. Assigning a saved Item to a Menu is separate.
 
 [Menu creation](entities/Menu/server/create.ts) writes an empty, unpublished
 Menu under the Kitchen. [Updates](entities/Menu/server/update.ts) accept only
-name and description. The
+name and description. [Deletion](entities/Menu/server/delete.ts) requires
+sole participation and an empty unpublished draft without dependencies.
+Child deletion preserves the parent Kitchen reference. The
 [action endpoint](server/api/kitchen/%5Bid%5D/menus/%5BmenuId%5D/actions.post.ts)
-handles appearance, sections, offerings, pricing and publication. It rechecks
-access in the write transaction. The editor owns busy state and refreshes
-the scoped reads after a change.
+remains unavailable for appearance, sections, offerings, pricing and publication.
 See [publication](../../../docs/concepts/family-menu.md#publication-and-customer-access).
 
 ## Kitchen shift records

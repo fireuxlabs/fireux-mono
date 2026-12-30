@@ -1,5 +1,6 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/read.ts
 import type { DocumentData, DocumentReference, DocumentSnapshot, Transaction } from 'firebase-admin/firestore'
+import { requireKitchenParent } from '../../Kitchen/server/parent'
 import { readKitchenSettings } from '../../Kitchen/server/parked'
 import { readMenuItemFields } from './input'
 import { readMenuTheme } from '../shared/theme'
@@ -21,24 +22,29 @@ export function kitchenMenus(kitchen: DocumentReference) {
   return kitchen.collection('menus')
 }
 
-const menuFields = ['name', 'description', 'published', 'public_menu_enabled', 'theme', 'items', 'sections']
+export const menuFields = ['name', 'description', 'published', 'public_menu_enabled', 'theme', 'items', 'sections']
 
-function toMenuRead(doc: DocumentSnapshot): MenuRead | undefined {
+export function toMenuRead(doc: DocumentSnapshot): MenuRead | undefined {
   const fields = doc.data()
-  if (!fields) return
+  if (!fields || !isFirestoreDocumentId(doc.id)) return
   const header = menuHeader(doc.id, fields)
   if (!header) return
   return { ...header, itemCount: fields.items.length, sectionCount: fields.sections?.length ?? 0 }
 }
 
-export function readMenuCollection(kitchen: DocumentReference) {
-  const { readCollection } = createEntityReader(kitchenMenus(kitchen).path, menuFields, toMenuRead)
-  return readCollection(kitchen.firestore)
+export async function readMenuCollection(kitchen: DocumentReference, transaction: Transaction): Promise<MenuRead[]> {
+  await requireKitchenParent(kitchen, transaction)
+  const { docs } = await transaction.get(kitchenMenus(kitchen).select(...menuFields))
+  return docs.map(toMenuRead).filter(menu => menu !== undefined)
 }
 
-export function readMenuDetail(kitchen: DocumentReference, id: string) {
-  const { readDetail } = createEntityReader(kitchenMenus(kitchen).path, menuFields, toMenuRead)
-  return readDetail(kitchen.firestore, id)
+export async function readMenuDetail(kitchen: DocumentReference, transaction: Transaction, id: string): Promise<MenuRead> {
+  if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 400, statusMessage: 'Invalid Menu ID' })
+  await requireKitchenParent(kitchen, transaction)
+  const [snapshot] = await transaction.getAll(kitchenMenus(kitchen).doc(id), { fieldMask: menuFields })
+  const menu = snapshot && toMenuRead(snapshot)
+  if (!menu) throw createError({ statusCode: 404, statusMessage: 'Menu not found' })
+  return menu
 }
 
 export function projectMenu(id: string, fields: DocumentData | undefined): (Menu & { id: string }) | null {

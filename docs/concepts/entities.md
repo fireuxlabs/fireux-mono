@@ -97,8 +97,8 @@ heading. Neither Cell nor Pill fetches records. These Entities use
 Product filters by the configured App and publication status. Both ordinary
 Product reads use the same field list and validate the same projection.
 Recipe is independent and its reader takes an explicit list of permitted IDs.
-Item and Menu use the shared reader with the parent Kitchen’s collection
-path and database. These six GETs remain unavailable pending admission.
+Recipe GETs remain unavailable. Item and Menu read the parent Kitchen’s
+subcollections in the same transaction that checks participation.
 
 Business and Place project directory identities. Shop and BlogPost use
 their own publication queries. The [Ingredient GETs](../../packages/extensions/fireux-kitchens/server/api/ingredient/)
@@ -116,8 +116,9 @@ are independent of these lists. User and AppUser labels are opaque.
 Keep interaction state and specialist commands with their owning
 capability, outside the composable and the CRUD routes.
 Run `node --test tests/entity-contract.test.js` to verify the read surface,
-reactive IDs and parent scope. The five principal composables also expose
-`create`, `update` and `delete` for isolated use.
+reactive IDs and parent scope. The five principal composables, Item and Menu
+also expose `create`, `update` and `delete` for isolated use. Ingredient
+supports creation and updates in the active culinary library.
 
 | Operation | Route file | Result |
 | --- | --- | --- |
@@ -178,10 +179,12 @@ The five principal POST, PATCH and DELETE routes require the [isolated Firebase
 target](../../packages/core/fireux-core/README.md#firestore-foundation)
 before verifying identity. Run the registered handlers against that target
 with `firebase emulators:exec --config firebase.test.json --only auth,firestore --project demo-fireux-entities 'node --test tests/project-mutations.test.js'`.
-Hosted writes and the private reads listed above return HTTP 503.
-No additional native write routes are enabled. Product, Shop and BlogPost
+The same emulator boundary covers all ordinary Item and Menu routes.
+Hosted writes and private Item and Menu reads return HTTP 503.
+Product, Shop and BlogPost
 save drafts on the server. Job starts open with App visibility. Ingredient
-checks active library identities. Business and Place allow bounded identity
+POST and PATCH require the emulators and a global App administrator. They
+check active names and aliases transactionally. Business and Place allow bounded identity
 edits only. Supplier persistence remains deferred.
 The five Collection and Detail pairs and the published Product catalogue
 have separate read boundaries. The five ordinary Detail readers take the
@@ -195,7 +198,8 @@ write transactions. Initial creation requires an active global App and no
 existing reference of that type. Any additional Project creation requires
 explicit intent and existing participation. Preserve other references and
 attach the new ID atomically through [AppUser](../../packages/core/fireux-core/entities/AppUser/server/create.ts).
-Item and Menu writes require access to the parent Kitchen.
+Item and Menu deletion requires sole Kitchen participation and checks for
+dependencies. Deleting a child preserves the Kitchen and its AppUser reference.
 
 The [CRUD emulator suite](../../tests/entities.test.js) is parked until private
 admission and its isolated test fixture return. Emulator configuration alone

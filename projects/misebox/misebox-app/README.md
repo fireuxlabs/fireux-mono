@@ -12,14 +12,15 @@ stay as guest or try another account. Confirming a switch can permanently lose
 access to guest work. It does not transfer the Kitchen.
 Opening Workspace or a nested destination never creates a Kitchen.
 [Kitchen creation](../../../docs/concepts/workspace.md#workspace-creation)
-and editing are unavailable while the write routes are closed.
+and editing remain unavailable in Workspace.
 The selected Kitchen supplies reactive scope through `useKitchenWorkspace()`.
 [Workspace Kitchen](app/components/Workspace/Kitchen.vue) handles missing selection and
 membership recovery on the Identity, Settings, Item and Menu pages. Server operations enforce Kitchen authority.
 [Editor lifecycle isolation](../../../docs/roadmaps/fireux-priorities.md#release-and-verification-gates)
 remains a release requirement. Personal account
 content lives at `/account`. The scoped Item and Menu pages require private reads.
-Their handlers return HTTP 503 until admission is restored.
+Ordinary Item and Menu reads and writes require both Firebase emulators
+and the signed-in account’s Kitchen reference. Hosted private requests return HTTP 503.
 
 ## Kitchen operations
 
@@ -78,8 +79,7 @@ ID resolves only if it matches one card in the public showcase.
 
 ## Menu management and publication
 
-The following editing and publishing workflows are deferred while private
-Menu operations are closed.
+The following specialist editing and publishing workflows remain deferred.
 
 New Kitchens start without Menus. Choose **Create Menu**, enter a name and
 optionally a description, then **Save** to open an empty unpublished Menu.
