@@ -1,10 +1,15 @@
 <!-- packages/extensions/fireux-blogs/entities/BlogPost/components/Cell.vue -->
 <template>
   <UPageCard
-    variant="ghost"
-    :title="blogPost.name"
+    class="record-card"
+    variant="soft"
+    :as="{ title: 'h2' }"
     :description="blogPost.description"
-  />
+  >
+    <template #title>
+      <BlogPostPill :blog-post="blogPost" />
+    </template>
+  </UPageCard>
 </template>
 
 <script setup lang="ts">

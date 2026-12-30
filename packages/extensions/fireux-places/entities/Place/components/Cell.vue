@@ -1,10 +1,15 @@
 <!-- packages/extensions/fireux-places/entities/Place/components/Cell.vue -->
 <template>
   <UPageCard
-    variant="ghost"
-    :title="place.name"
+    class="record-card"
+    :as="{ title: 'h2' }"
+    variant="soft"
     :description="place.description"
-  />
+  >
+    <template #title>
+      <PlacePill :place="place" />
+    </template>
+  </UPageCard>
 </template>
 
 <script setup lang="ts">

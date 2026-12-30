@@ -1,7 +1,7 @@
 <!-- packages/extensions/fireux-businesses/app/pages/businesses/index.vue -->
 <template>
   <UContainer>
-    <UPageHeader title="Businesses" />
+    <UPageHeader title="Businesses" class="record-heading" />
     <UPageBody>
       <BusinessCollection />
     </UPageBody>

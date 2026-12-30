@@ -1,6 +1,6 @@
 <!-- packages/extensions/fireux-places/entities/Place/components/Detail.vue -->
 <template>
-  <UPageHeader v-if="place?.id === props.id" :description="place.description">
+  <UPageHeader v-if="place?.id === props.id" class="record-summary" :description="place.description">
     <template #title>
       <PlacePill :place="place" />
     </template>

@@ -1,7 +1,7 @@
 <!-- packages/extensions/fireux-suppliers/entities/Supplier/components/Pill.vue -->
 <template>
   <span class="record-identity">
-    <UAvatar :alt="supplier.name" size="sm" aria-hidden="true" />
+    <UAvatar :alt="supplier.name" size="xl" class="record-monogram" aria-hidden="true" />
     {{ supplier.name }}
   </span>
 </template>

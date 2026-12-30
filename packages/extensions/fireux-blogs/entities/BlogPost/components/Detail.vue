@@ -1,6 +1,6 @@
 <!-- packages/extensions/fireux-blogs/entities/BlogPost/components/Detail.vue -->
 <template>
-  <UPageHeader v-if="blogPost?.id === props.id" :description="blogPost.description">
+  <UPageHeader v-if="blogPost?.id === props.id" class="record-summary" :description="blogPost.description">
     <template #title>
       <BlogPostPill :blog-post="blogPost" />
     </template>

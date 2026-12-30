@@ -1,7 +1,7 @@
 <!-- packages/extensions/fireux-businesses/app/pages/businesses/[id]/index.vue -->
 <template>
-  <UContainer>
-    <UButton to="/businesses" icon="i-lucide-arrow-left" color="neutral" variant="link" label="Businesses" />
+  <UContainer class="record-detail">
+    <UButton to="/businesses" icon="i-lucide-arrow-left" color="neutral" variant="ghost" label="Businesses" size="lg" />
     <BusinessDetail :id="id" />
   </UContainer>
 </template>

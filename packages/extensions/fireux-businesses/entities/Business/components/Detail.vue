@@ -1,6 +1,6 @@
 <!-- packages/extensions/fireux-businesses/entities/Business/components/Detail.vue -->
 <template>
-  <UPageHeader v-if="business?.id === props.id" :description="business.description">
+  <UPageHeader v-if="business?.id === props.id" class="record-summary" :description="business.description">
     <template #title>
       <BusinessPill :business="business" />
     </template>

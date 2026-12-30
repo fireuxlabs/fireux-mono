@@ -1,6 +1,6 @@
 <!-- packages/extensions/fireux-jobs/entities/Job/components/Detail.vue -->
 <template>
-  <UPageHeader v-if="job?.id === props.id" :description="job.description">
+  <UPageHeader v-if="job?.id === props.id" class="record-summary" :description="job.description">
     <template #title>
       <JobPill :job="job" />
     </template>

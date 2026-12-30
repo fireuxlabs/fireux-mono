@@ -1,7 +1,7 @@
 <!-- packages/extensions/fireux-places/entities/Place/components/Pill.vue -->
 <template>
   <span class="record-identity">
-    <UAvatar :alt="place.name" size="sm" aria-hidden="true" />
+    <UAvatar :alt="place.name" size="xl" class="record-monogram" aria-hidden="true" />
     {{ place.name }}
   </span>
 </template>

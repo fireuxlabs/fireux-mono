@@ -1,6 +1,6 @@
 <!-- packages/extensions/fireux-suppliers/entities/Supplier/components/Detail.vue -->
 <template>
-  <UPageHeader v-if="supplier?.id === props.id" :description="supplier.description">
+  <UPageHeader v-if="supplier?.id === props.id" class="record-summary" :description="supplier.description">
     <template #title>
       <SupplierPill :supplier="supplier" />
     </template>
