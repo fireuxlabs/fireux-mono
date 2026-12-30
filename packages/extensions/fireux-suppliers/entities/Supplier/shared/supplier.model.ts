@@ -2,23 +2,19 @@
 import type { Timestamp } from 'firebase-admin/firestore'
 
 export type Supplier = {
-  name: string
-  description: string
-  slug?: string
+  id?: string
   context?: string
-  owner_id?: string
-  manager_id?: string
-  operator_ids?: string[]
-  business_id?: string
-  catalogue_mode?: 'integrated' | 'directory_only'
-  delivery_areas?: string[]
-  active?: boolean
-  archived?: boolean
-  visible?: boolean
-  created_at?: Timestamp
-  updated_at?: Timestamp
-  created_by?: string
-  updated_by?: string
+  business_id: string
+  management: { mode: 'root' | 'workspace' } | { mode: 'app'; app_id: string }
+  identity: {
+    slug: string
+    status: 'active' | 'inactive' | 'archived'
+    visibility: boolean
+  }
+  catalogue: { mode: 'integrated' | 'directory_only' }
+  delivery: { areas: string[] }
+  created: { at: Timestamp; by?: string; app_id?: string }
+  updated: { at: Timestamp; by?: string }
 }
 
 export type SupplierRead = {
