@@ -4,14 +4,14 @@
     <template #header>
       <h2>Create a project</h2>
     </template>
-    <UForm :state="form" :validate="validate" @submit="emit('submit', { ...form })">
+    <UForm :disabled="loading" :state="form" :validate="validate" @submit="emit('submit', { ...form })">
       <UFormField label="Name" name="name" required>
         <UInput v-model="form.name" :maxlength="entityNameLimit" />
       </UFormField>
       <UFormField label="Description (optional)" name="description">
         <UTextarea v-model="form.description" :maxlength="entityDescriptionLimit" />
       </UFormField>
-      <UButton type="submit" label="Create project" />
+      <UButton type="submit" :loading="loading" label="Create project" />
     </UForm>
   </UCard>
 </template>
@@ -19,12 +19,12 @@
 <script setup lang="ts">
 import type { ProjectCreate } from '../../shared/project.model'
 
-const emit = defineEmits<{ submit: [input: ProjectCreate] }>()
+defineProps<{ loading: boolean }>()
+const emit = defineEmits<{ submit: [input: Required<ProjectCreate>] }>()
 const form = reactive({ name: '', description: '' })
 
 function validate(state: typeof form) {
-  return !state.name.trim() || state.name.trim().length > entityNameLimit
-    ? [{ name: 'name', message: `Enter a project name of up to ${entityNameLimit} characters.` }]
-    : []
+  const result = readEntityFields(state)
+  return 'error' in result ? [{ name: 'name', message: result.error }] : []
 }
 </script>

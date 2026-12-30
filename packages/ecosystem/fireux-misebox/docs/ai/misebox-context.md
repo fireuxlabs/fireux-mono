@@ -61,8 +61,10 @@ is deferred. Its former single-venue restriction is historical. The preview
 loads no Kitchen layer or Firebase configuration.
 
 [Kitchen Workspace](../../../../extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
-uses the Kitchen selected by [Workspace](../../../../extensions/fireux-workspace/README.md)
-and exposes Items and Menus. Item creation and Menu assignment are distinct
+reads the selected Kitchen through its ordinary Entity operation.
+[Workspace Kitchen](../../../../../projects/misebox/misebox-app/app/components/Workspace/Kitchen.vue)
+passes the validated [Workspace](../../../../extensions/fireux-workspace/README.md)
+selection to Item and Menu pages. Item creation and Menu assignment are distinct
 writes. The [Menu editor](../../../../extensions/fireux-kitchens/entities/Menu/components/Detail.vue)
 coordinates them. Preserve UID and Kitchen
 isolation in navigation, acquisition and command completion. Direct entry never

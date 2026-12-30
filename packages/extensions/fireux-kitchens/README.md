@@ -130,11 +130,12 @@ their existing data.
 ## Kitchen identity
 
 Workspace home and Misebox [Identity](../../../projects/misebox/misebox-app/app/pages/workspace/identity.vue)
-share the [Kitchen editor](entities/Kitchen/components/Workspace/Detail.vue) for the saved name and description.
+share the [Kitchen Detail](entities/Kitchen/components/Workspace/Detail.vue) for the saved name and description.
+With both emulators connected, Workspace home offers first creation when no
+Kitchen reference exists. Both views allow editing the selected Kitchen.
 The [Kitchen Card study](../../../projects/misebox/misebox-app/app/pages/docs/components/kitchen/index.vue) lives in Misebox documentation.
-[Workspace currency](entities/Kitchen/components/Workspace/Currency.vue) uses the shared currency selector in [Misebox settings](../../../projects/misebox/misebox-app/app/pages/workspace/settings.vue).
 The ordinary [Kitchen update](entities/Kitchen/server/update.ts) accepts only
-name and description through the emulator-only PATCH route. Currency and
+name and description through the emulator-only PATCH route. [Currency](entities/Kitchen/components/Workspace/Currency.vue) and
 [venue settings](entities/Kitchen/components/Workspace/MenuSettings.vue)
 remain parked with the [settings reader](entities/Kitchen/server/parked.ts).
 When restoring settings, require explicit confirmation for initial currency,
@@ -144,7 +145,7 @@ discovery through `identity.visible`. The translation preference maps to
 [Menu publication](entities/Menu/server/public.ts) has its own flag.
 
 Misebox [Settings](../../../projects/misebox/misebox-app/app/pages/workspace/settings.vue)
-uses the same currency and venue controls for the selected Kitchen.
+shows their unavailable state for the selected Kitchen.
 Logo editing, cover images and other branding controls remain deferred.
 
 ## Native Kitchen layer

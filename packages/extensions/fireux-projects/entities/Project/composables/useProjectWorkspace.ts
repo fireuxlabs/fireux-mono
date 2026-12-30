@@ -1,14 +1,17 @@
 // packages/extensions/fireux-projects/entities/Project/composables/useProjectWorkspace.ts
 export function useProjectWorkspace() {
   const { entityId } = useWorkspace()
-  const detail = useProject().read(entityId)
+  const { read, create, update } = useProject()
+  const { data, status, refresh } = read(entityId)
+  const project = computed(() => status.value === 'success' && data.value?.id === entityId.value
+    ? data.value
+    : undefined)
 
-  return { ...detail, project: detail.data }
+  return { project, status, refresh, create, update }
 }
 
 export function useWorkspaceIdentity() {
-  const { entityId } = useWorkspace()
-  const { data: project } = useProject().read(entityId)
+  const { project } = useProjectWorkspace()
 
   return computed(() => project.value && {
     name: project.value.name,

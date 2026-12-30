@@ -23,7 +23,9 @@ presents the dashboard independently of membership. Sign-in belongs to Account.
 or starts an anonymous session. [useWorkspace()](../../packages/extensions/fireux-workspace/app/composables/useWorkspace.ts)
 reads participation and selects the first reference matching `app.workspace`.
 Overview can switch to another matching reference. A `workspaceId` query
-selects only an ID present in that user's current App references.
+selects only an ID present in that user's current App references of the
+configured type. Sidebar, wordmark and footer links retain the validated ID
+on navigation and reload. Revocation falls back to the first remaining match.
 Account can link a guest to a provider without changing UID.
 Entry never creates an AppUser, Entity or reference. Failed reads and inaccessible
 references never authorise replacement. Discard stale results on account changes.
@@ -32,11 +34,16 @@ Across the [five Apps](entities.md#workspace-entity-family), each
 `useXWorkspace()` reads the selected Entity with `useX().read(entityId)`.
 The shared [Detail](../../packages/extensions/fireux-workspace/app/components/Workspace/Detail.vue)
 shows its name and description, handles missing selection and offers retry
-on failed reads. Creation and editing are unavailable while the
-[write routes](entities.md#private-entity-routes) remain closed.
+on failed reads. Kitchen and Project use their ordinary Pills and derive the
+footer identity from a successful read matching the selected ID.
 
-`canCreate` grants no access. To restore user-initiated creation, the
-[AppUser operation](../../packages/core/fireux-core/entities/AppUser/server/create.ts)
-must recheck the active global App and typed references in the same
-transaction as the Entity insert and reference attachment. Additional
-Project creation requires explicit intent and existing participation.
+Kitchen and Project expose first creation and name/description edits only with
+the [isolated emulator connection](entities.md#private-entity-routes). A successful
+membership read with no matching references and `canCreate` enables the form.
+The [AppUser operation](../../packages/core/fireux-core/entities/AppUser/server/create.ts)
+rechecks the active global App and typed references in the same transaction
+as the Entity insert and reference attachment. Workspace refreshes participation
+and opens the attached Entity after 201 or a concurrent first creation (204).
+Editing uses the selected Entity's update operation. Additional Project creation
+requires explicit intent and existing participation and stays outside the first-create form.
+The Client, Portfolio and Property Workspace pages remain read-only.

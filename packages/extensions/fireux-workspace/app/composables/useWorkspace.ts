@@ -28,10 +28,14 @@ export function useWorkspace() {
     return true
   }
 
+  function workspaceTo(path: string) {
+    return { path, query: { workspaceId: entityId.value } }
+  }
+
   watch(() => user.value?.uid, () => { selection.value = undefined }, { flush: 'sync' })
   watch([available, () => route.query.workspaceId], ([refs, id]) => {
     if (refs && typeof id === 'string') select(id)
   }, { immediate: true })
 
-  return { entityId, current, status, error, refresh, select }
+  return { entityId, current, status, error, refresh, select, workspaceTo }
 }

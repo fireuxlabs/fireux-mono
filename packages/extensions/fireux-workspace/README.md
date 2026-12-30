@@ -29,13 +29,17 @@ A destination stays active on its descendants.
 It uses the Core identity to read
 [participation and references](server/api/workspace/index.get.ts) by App and UID.
 It selects a matching reference for `app.workspace`. Overview can open another
-authorised ID via `workspaceId`. Selection lasts for the current account and
-falls back to the first matching reference after revocation.
+authorised ID via `workspaceId`. Sidebar, wordmark and footer links carry the
+validated selection. After revocation, reacquisition falls back to the first
+remaining reference of the configured type.
 An AppUser can have references to multiple types in the same App.
 [Core](../../core/fireux-core/entities/AppUser/server/read.ts) validates
 participation and typed references. Selection grants no access.
 Entry and reads never create records.
 
-`canCreate` is a display hint. [Private Entity routes](../../../docs/concepts/entities.md#private-entity-routes)
-return HTTP 503, including first creation, Detail and edits.
+The selected Entity supplies its ordinary name and description through the
+configured Detail read. Kitchen and Project offer explicit first creation
+and basic editing when connected to the isolated Firebase emulators.
+`canCreate` indicates global App eligibility. The [Entity routes](../../../docs/concepts/entities.md#private-entity-routes)
+verify write authority in the transaction and reject hosted mutations.
 See [Workspace home and creation](../../../docs/concepts/workspace.md#workspace-creation).

@@ -7,6 +7,7 @@
 import type { NavigationMenuItem } from '@nuxt/ui'
 
 const route = useRoute()
+const { workspaceTo } = useWorkspace()
 const destinations = useRouter().getRoutes().flatMap(({ path, aliasOf, meta }) => {
   if (aliasOf || !meta.navigation || !path.startsWith('/workspace/') || path.includes(':')) return []
   return [{ ...meta.navigation, to: path }]
@@ -17,7 +18,7 @@ const items = computed(() => {
   const path = page?.aliasOf?.path ?? page?.path ?? route.path
   const entries: NavigationMenuItem[] = []
   for (const { label, icon, to, group } of destinations) {
-    const link = { label, icon, to, active: path === to || path.startsWith(to + '/') }
+    const link = { label, icon, to: workspaceTo(to), active: path === to || path.startsWith(to + '/') }
     if (!group) {
       entries.push(link)
       continue

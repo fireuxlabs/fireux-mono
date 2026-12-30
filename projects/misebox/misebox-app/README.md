@@ -11,9 +11,9 @@ If Google already belongs to another account,
 stay as guest or try another account. Confirming a switch can permanently lose
 access to guest work. It does not transfer the Kitchen.
 Opening Workspace or a nested destination never creates a Kitchen.
-[Kitchen creation](../../../docs/concepts/workspace.md#workspace-creation)
-and editing remain unavailable in Workspace.
-The selected Kitchen supplies reactive scope through `useKitchenWorkspace()`.
+With the isolated Firebase emulators, Workspace offers [first Kitchen creation](../../../docs/concepts/workspace.md#workspace-creation)
+and edits to the selected name and description. Hosted access remains read-only.
+`useKitchenWorkspace()` supplies the selected Kitchen and its basic operations.
 [Workspace Kitchen](app/components/Workspace/Kitchen.vue) handles missing selection and
 membership recovery on the Identity, Settings, Item and Menu pages. Server operations enforce Kitchen authority.
 [Editor lifecycle isolation](../../../docs/roadmaps/fireux-priorities.md#release-and-verification-gates)
