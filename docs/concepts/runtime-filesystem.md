@@ -175,9 +175,9 @@ Use the discovery prefix plus a responsibility filename, such as
 | File | Responsibility |
 | --- | --- |
 | `Collection.vue` | Call `read()` once and render a Cell per result in `UPageGrid` |
-| `Cell.vue` | Present supplied data in a ghost `UPageCard` without fetching |
+| `Cell.vue` | Present supplied data in a `UPageCard` and link only to an existing Detail destination |
 | `Detail.vue` | Call `read(id)` for the selected Entity |
-| `Pill.vue` | Display the supplied Entity’s identity without fetching |
+| `Pill.vue` | Display the supplied Entity’s identity or domain facts without fetching |
 | `Card.vue` | Compact representation of supplied data |
 | `Form.vue` | Reusable editable fields, draft and interaction |
 | `Create.vue`, `Edit.vue` | Independent creation or editing workflows where justified |

@@ -91,9 +91,10 @@ The ordinary read contract is `read()` and `read(id)`.
 Collection calls `read()` once and renders one Cell per `XRead` in a
 `UPageGrid`. It leaves the grid blank while loading, when no records match
 or when data is unavailable. Detail calls `read(id)` for one record.
-For the five Workspace Entities, Cell links to Detail with a ghost
-`UPageCard` showing the name and description. Detail uses Pill as its
-heading. Neither Cell nor Pill fetches records. These Entities use
+For the five Workspace Entities, Cell links to Detail with a `UPageCard`
+showing the identity, description and a directional icon. Cell and Detail
+share the same Pill. Informational cards use the soft variant without a link.
+Neither Cell nor Pill fetches records. The five Entities use
 [configured reads](../../packages/core/fireux-core/README.md#collection-and-detail-reads).
 Product filters by the configured App and publication status. Both ordinary
 Product reads use the same field list and validate the same projection.
