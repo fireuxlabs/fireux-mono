@@ -44,5 +44,13 @@ export function useProject() {
     return saved
   }
 
-  return { read, create, update }
+  async function remove(id: string, signal?: AbortSignal) {
+    if (!$firebaseFetch) throw createError({ statusCode: 401 })
+    if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 404 })
+    await $firebaseFetch(path(id), { method: 'DELETE', signal })
+    clearNuxtData(detailKey(id))
+    void refreshNuxtData(collectionKey)
+  }
+
+  return { read, create, update, delete: remove }
 }

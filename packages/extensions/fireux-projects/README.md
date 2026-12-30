@@ -17,5 +17,9 @@ for acquisition and [useProject](entities/Project/composables/useProject.ts) for
   and Core AppUser attachment in one transaction. The first Project requires
   an active global App and no existing Project reference. Additional creation
   requires explicit `intent=additional` and existing participation.
-- The [isolated test](../../../tests/project-mutations.test.js) exercises both handlers
-  with Firebase Auth and Firestore emulators. Hosted writes and DELETE return HTTP 503.
+- `useProject().delete(id)` requires exactly one matching reference across
+  Apps, held by the caller. [Delete](entities/Project/server/delete.ts) rejects
+  Projects linked to an Ecosystem or containing child records. It removes the
+  Project and its reference in one transaction and returns HTTP 204.
+- The [isolated test](../../../tests/project-mutations.test.js) exercises the
+  three mutation handlers with Auth and Firestore emulators. Hosted writes return HTTP 503.

@@ -163,6 +163,70 @@ test('Principal Entity creation and edits check participation inside the transac
     myWorkspaces: [...existing.myWorkspaces, ...ids.map(id => ({ type: 'project', id }))],
   })
 
+  await t.test('Delete requires an unshared, empty Project and removes only its exact reference', async () => {
+    const { default: deleteProject } = await import(base + 'server/api/project/[id].delete.ts')
+    const remove = toPlainHandler(createApp().use(createRouter().delete('/api/project/:id', deleteProject)))
+    const target = projects.doc(ids[1])
+    const ref = { type: 'project', id: target.id }
+    const otherType = { type: 'client', id: target.id }
+    const keep = [...existing.myWorkspaces, { type: 'project', id: ids[0] }, otherType]
+    const before = { profile: 'Keep', myWorkspaces: [...keep, ref] }
+    await participant.set(before)
+    const deletion = {
+      method: 'DELETE', path: '/api/project/' + target.id, headers: initial.headers,
+    }
+    const saved = config.firebase
+    config.firebase = { ...saved, projectId: 'example-hosted' }
+    try {
+      assert.equal((await remove({ ...deletion, headers: {} })).status, 503)
+    } finally {
+      config.firebase = saved
+    }
+    assert.equal((await remove({ ...deletion, headers: {} })).status, 401)
+    assert.equal((await remove({ ...deletion, headers: request().headers })).status, 404)
+    assert.equal((await remove({ ...deletion, path: invalid.path })).status, 404)
+    const missing = { type: 'project', id: 'missing' }
+    await participant.update({ myWorkspaces: [...before.myWorkspaces, missing] })
+    assert.equal((await remove({ ...deletion, path: '/api/project/missing' })).status, 404)
+    assert.deepEqual((await participant.get()).get('myWorkspaces'), [...before.myWorkspaces, missing])
+    await participant.update({ myWorkspaces: [...before.myWorkspaces, ref] })
+    assert.equal((await remove(deletion)).status, 409)
+    await participant.set(before)
+    const second = db.doc('apps/other-app/users/other-person')
+    await second.create({ myWorkspaces: [ref] })
+    assert.equal((await remove(deletion)).status, 409)
+    assert.deepEqual((await second.get()).data(), { myWorkspaces: [ref] })
+    await second.delete()
+    const ecosystem = db.doc('ecosystems/linked')
+    await ecosystem.create({ project_id: target.id })
+    assert.equal((await remove(deletion)).status, 409)
+    assert.deepEqual((await ecosystem.get()).data(), { project_id: target.id })
+    await ecosystem.delete()
+    const child = target.collection('notes').doc('one')
+    await child.create({ text: 'Keep' })
+    assert.equal((await remove(deletion)).status, 409)
+    assert.deepEqual((await child.get()).data(), { text: 'Keep' })
+    assert.deepEqual((await participant.get()).data(), before)
+    assert.equal((await target.get()).exists, true)
+    await child.delete()
+    const rollback = t.mock.method(db, 'runTransaction', fn => run(transaction => {
+      transaction.update = () => { throw createError({ statusCode: 409 }) }
+      return fn(transaction)
+    }))
+    try {
+      assert.equal((await remove(deletion)).status, 409)
+    } finally {
+      rollback.mock.restore()
+    }
+    assert.equal((await target.get()).exists, true)
+    assert.deepEqual((await participant.get()).data(), before)
+    assert.equal((await remove(deletion)).status, 204)
+    assert.equal((await target.get()).exists, false)
+    assert.deepEqual((await participant.get()).data(), { profile: 'Keep', myWorkspaces: keep })
+    assert.equal((await projects.doc(ids[0]).get()).exists, true)
+    assert.equal((await remove(deletion)).status, 404)
+  })
+
   const expected = [reference]
   for (const [entity, collection] of Object.entries({
     Client: 'clients', Kitchen: 'kitchens', Portfolio: 'portfolios', Property: 'properties',

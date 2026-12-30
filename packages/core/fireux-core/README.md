@@ -108,7 +108,9 @@ before Auth or Firestore. The configured project must match a `demo-` project
 in `GCLOUD_PROJECT`, use a named database and target both loopback endpoints
 in [firebase.test.json](../../../firebase.test.json). For these demo projects
 the server also supplies the Auth emulator URL to VueFire’s Firebase App.
-Hosted writes and all five DELETE routes remain unavailable.
+Project DELETE uses the same emulator check. [AppUser](entities/AppUser/server/delete.ts)
+confirms the caller holds the only matching reference across Apps and stages
+its removal alongside the Project deletion. Hosted writes remain unavailable.
 
 ### Collection and Detail reads
 

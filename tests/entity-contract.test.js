@@ -36,7 +36,9 @@ test('Ordinary Entity reads distinguish Collection from an unresolved or changin
     const parent = shallowRef('first')
     const api = nested ? module[name](parent) : module[name]()
     const principal = ['Project', 'Kitchen', 'Client', 'Portfolio', 'Property'].includes(entity)
-    assert.deepEqual(Reflect.ownKeys(api), principal ? ['read', 'create', 'update'] : ['read'], name)
+    const operations = principal ? ['read', 'create', 'update'] : ['read']
+    if (entity === 'Project') operations.push('delete')
+    assert.deepEqual(Reflect.ownKeys(api), operations, name)
 
     const resource = entity.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()
     const path = nested ? '/api/kitchen/first/' + resource + 's' : '/api/' + resource
