@@ -1,5 +1,5 @@
+import type { BlogAuthor } from '../../../../entities/BlogPost/shared/blog-post.model'
 import type {
-  BlogAuthor,
   BlogPost,
   BlogPostCreateInput,
   BlogPostUpdateInput,

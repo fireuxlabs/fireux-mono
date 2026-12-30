@@ -3,7 +3,6 @@ import type { IngredientCategory } from './ingredient-taxonomy'
 
 export type Ingredient = {
   name: string
-  description: string
   slug: string
   aliases: string[]
   category: IngredientCategory
@@ -19,6 +18,7 @@ export type IngredientCreate = {
 
 export type IngredientRead = Ingredient & {
   id: string
+  description: string
 }
 
 export type IngredientUpdate = {

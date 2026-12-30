@@ -3,7 +3,7 @@
 // Concurrent edit — 2026-07-21 15:26 CEST — Misebox Nitro startup fix: resolve server-loaded core model and Firebase type imports explicitly.
 // Concurrent edit — 2026-07-22 12:37 CEST — Shared Job spine alignment: make Agent authority, Place identity, scheduling, and compensation explicit.
 
-import type { FinancialMoney } from 'fireux-finance/runtime/models/money.model'
+import type { Job as AuthoredJob } from '../../../../entities/Job/shared/job.model'
 
 type FirebaseTimestamp = { seconds: number; nanoseconds: number }
 
@@ -40,13 +40,11 @@ export type JobManagementMode = (typeof JOB_MANAGEMENT_MODES)[number]
 export const JOB_PAY_UNITS = ['hour', 'shift', 'day'] as const
 export type JobPayUnit = (typeof JOB_PAY_UNITS)[number]
 
-export type JobCompensation = FinancialMoney & {
-  unit: JobPayUnit
-}
+export type JobCompensation = NonNullable<AuthoredJob['compensation']>
 
 export type JobVisibility = 'app' | 'public'
 
-export type Job = {
+export type Job = AuthoredJob & {
   id: string
   source_app_id: string
   source_ecosystem_id: string
@@ -54,28 +52,6 @@ export type Job = {
   owner_id: string
   visibility: JobVisibility
 
-  /** Employer represented in this posting. */
-  business_id: string
-
-  /** Canonical work location. Place owns all shared location truth. */
-  place_id: string
-
-  /** Product-neutral category configured by the consuming App. */
-  category_id: string
-
-  contract_type: JobContractType
-  management_mode: JobManagementMode
-  openings_count: number
-
-  /** Null means compensation is not publicly disclosed. */
-  compensation: JobCompensation | null
-
-  /** Optional scheduling window; fixed-term Jobs require both values. */
-  start_at: FirebaseTimestamp | null
-  end_at: FirebaseTimestamp | null
-
-  title: string
-  description: string
   status: JobStatus
 
   created: {
@@ -123,19 +99,7 @@ export const JobModel = {
 
 export const Job = JobModel
 
-export type JobCreateInput = Pick<
-  Job,
-  | 'business_id'
-  | 'place_id'
-  | 'category_id'
-  | 'contract_type'
-  | 'management_mode'
-  | 'openings_count'
-  | 'compensation'
-  | 'start_at'
-  | 'end_at'
-  | 'title'
-  | 'description'
->
-
-export type JobUpdateInput = Partial<JobCreateInput & Pick<Job, 'status'>>
+export type {
+  JobCreate as JobCreateInput,
+  JobUpdate as JobUpdateInput,
+} from '../../../../entities/Job/shared/job.model'

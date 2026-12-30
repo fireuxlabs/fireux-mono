@@ -1,4 +1,5 @@
-import type { BlogEditorialReview, BlogPost, BlogPostUpdateInput } from './blog-post'
+import type { BlogEditorialReview } from '../../../../entities/BlogPost/shared/blog-post.model'
+import type { BlogPost, BlogPostUpdateInput } from './blog-post'
 import { assertBlogEditorialApproval } from './editorial-review'
 
 export type BlogEditorialFields = Pick<BlogPost, 'title' | 'content' | 'metaDescription'>

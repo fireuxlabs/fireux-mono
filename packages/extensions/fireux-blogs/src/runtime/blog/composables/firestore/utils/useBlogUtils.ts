@@ -1,4 +1,4 @@
-import type { BlogAuthor } from '../../../utils/blog-post'
+import type { BlogAuthor } from '../../../../../../entities/BlogPost/shared/blog-post.model'
 import { normalizeSlug } from 'fireux-core/runtime/utils/slug/normalize-slug'
 
 function normalizeBlogSlug(title: string): string {

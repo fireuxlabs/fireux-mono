@@ -1,20 +1,18 @@
+// packages/extensions/fireux-jobs/src/runtime/job/models/job-author.model.ts
 // Concurrent edit — 2026-07-21 14:08 CEST — Trusted Jobs API: define caller-safe authoring intents without storage authority fields.
 // Concurrent edit — 2026-07-22 12:37 CEST — Shared Job spine alignment: derive caller intents from the canonical safe input contract.
-import type {
-  Job,
-  JobCreateInput,
-  JobUpdateInput,
-} from './job.model.ts'
+import type { JobCreate, JobUpdate } from '../../../../entities/Job/shared/job.model'
+import type { Job } from './job.model.ts'
 
-export type JobMutableField = keyof JobUpdateInput
+export type JobMutableField = keyof JobUpdate
 
 /**
  * Browser authoring intent. Storage scope, visibility, identity, and audit
  * stamps are always derived by the trusted server boundary.
  */
-export type JobCreateIntent = JobCreateInput
+export type JobCreateIntent = JobCreate
 
-export type JobPatchIntent = JobUpdateInput
+export type JobPatchIntent = JobUpdate
 
 export type AuthorJobListResponse = {
   items: Job[]

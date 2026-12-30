@@ -30,11 +30,6 @@ export type ItemUpdate = {
   available?: boolean
 }
 
-export function matchesItem(item: ItemRead, query: string) {
-  const fold = (text: string) => text.normalize('NFD').replace(/\p{Mark}/gu, '').toLowerCase()
-  return fold([item.name, item.description].join(' ')).includes(fold(query.trim()))
-}
-
 export const itemCategories = [
   { label: 'Food', value: 'food' },
   { label: 'Drinks', value: 'drink' },
