@@ -1,7 +1,7 @@
 <!-- projects/fireux/fireux-app/app/pages/projects/[id]/index.vue -->
 <template>
-  <UContainer>
-    <UButton to="/projects" icon="i-lucide-arrow-left" color="neutral" variant="link" label="Projects" />
+  <UContainer class="record-detail">
+    <UButton to="/projects" icon="i-lucide-arrow-left" color="neutral" variant="ghost" label="Projects" size="lg" />
     <ProjectDetail :id="id" />
   </UContainer>
 </template>

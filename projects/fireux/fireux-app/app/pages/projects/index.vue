@@ -1,7 +1,7 @@
 <!-- projects/fireux/fireux-app/app/pages/projects/index.vue -->
 <template>
   <UContainer>
-    <UPageHeader title="Projects" />
+    <UPageHeader title="Projects" class="record-heading" />
     <UPageBody>
       <ProjectCollection />
     </UPageBody>

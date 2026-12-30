@@ -1,7 +1,7 @@
 <!-- projects/fireux/fireux-app/app/pages/users/index.vue -->
 <template>
   <UContainer>
-    <UPageHeader title="Users" />
+    <UPageHeader title="Users" class="record-heading" />
     <UPageBody>
       <UserCollection />
     </UPageBody>

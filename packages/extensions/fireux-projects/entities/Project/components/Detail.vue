@@ -1,6 +1,6 @@
 <!-- packages/extensions/fireux-projects/entities/Project/components/Detail.vue -->
 <template>
-  <UPageHeader v-if="project?.id === props.id" :description="project.description">
+  <UPageHeader v-if="project?.id === props.id" class="record-summary" :description="project.description">
     <template #title>
       <ProjectPill :project="project" />
     </template>

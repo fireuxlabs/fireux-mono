@@ -1,7 +1,7 @@
 <!-- packages/extensions/fireux-projects/entities/Project/components/Pill.vue -->
 <template>
   <span class="record-identity">
-    <UAvatar :alt="project.name" size="sm" aria-hidden="true" />
+    <UAvatar :alt="project.name" size="xl" class="record-monogram" aria-hidden="true" />
     {{ project.name }}
   </span>
 </template>

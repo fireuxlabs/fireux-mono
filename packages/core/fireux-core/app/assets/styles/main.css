@@ -26,3 +26,94 @@
     color: var(--ui-text-muted);
   }
 }
+
+.record-heading {
+  padding-block: clamp(2rem, 5vw, 4rem) 0;
+  border: 0;
+}
+
+.record-heading::before {
+  content: '';
+  display: block;
+  inline-size: calc(9 * var(--spacing));
+  block-size: var(--spacing);
+  margin-block-end: calc(4 * var(--spacing));
+  background: var(--ui-primary);
+  border-radius: var(--ui-radius);
+}
+
+.record-heading h1,
+.record-summary h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.record-card {
+  border-radius: calc(3 * var(--ui-radius));
+  overflow-wrap: anywhere;
+}
+
+.record-card [data-slot="body"] { align-self: stretch; }
+
+.record-card h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(3 * var(--spacing));
+  letter-spacing: -0.02em;
+  font-size: var(--text-xl);
+}
+
+.record-card h2 + [data-slot="description"] {
+  margin-block-start: calc(4 * var(--spacing));
+  color: var(--ui-text-toned);
+  line-height: 1.6;
+}
+
+.record-monogram {
+  border-radius: calc(2 * var(--ui-radius));
+  background: color-mix(in srgb, var(--ui-primary) 18%, var(--ui-bg));
+  letter-spacing: normal;
+}
+
+.record-monogram [data-slot="fallback"] { color: var(--ui-text-highlighted); }
+
+.record-link {
+  flex-shrink: 0;
+  color: var(--ui-text-muted);
+}
+
+.record-card:has(> a:focus-visible) {
+  outline: 2px solid var(--ui-text-highlighted);
+  outline-offset: var(--spacing);
+  transition: none;
+}
+
+.record-card:is(:hover, :focus-within) .record-link { color: var(--ui-text-highlighted); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .record-link { transition: translate 160ms ease; }
+  .record-card:is(:hover, :focus-within) .record-link { translate: var(--spacing); }
+}
+
+.record-detail { padding-block-start: calc(8 * var(--spacing)); }
+
+.record-summary {
+  max-inline-size: 60ch;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+
+.record-summary .record-monogram {
+  inline-size: 2.2em;
+  block-size: 2.2em;
+  font-size: 0.65em;
+  border-radius: calc(3 * var(--ui-radius));
+}
+
+.record-summary [data-slot="description"] {
+  color: var(--ui-text-toned);
+  line-height: 1.65;
+  text-wrap: balance;
+}
