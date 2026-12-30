@@ -1,6 +1,14 @@
 <!-- packages/extensions/fireux-workspace/app/components/Workspace/Navigation.vue -->
 <template>
-  <UNavigationMenu :items="items" orientation="vertical" aria-label="Workspace" />
+  <UNavigationMenu
+    :ui="{ link: styles.link, childLink: styles.link }"
+    :items="items"
+    orientation="vertical"
+    color="neutral"
+    highlight
+    highlight-color="primary"
+    aria-label="Workspace"
+  />
 </template>
 
 <script setup lang="ts">
@@ -30,3 +38,14 @@ const items = computed(() => {
   return entries
 })
 </script>
+
+<style module="styles">
+.link {
+  min-block-size: calc(11 * var(--spacing));
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--ui-text-highlighted);
+  outline-offset: -2px;
+}
+</style>

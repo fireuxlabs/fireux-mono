@@ -27,7 +27,8 @@ and the signed-in account’s Kitchen reference. Hosted private requests return 
 Workspace home and [Identity](app/pages/workspace/identity.vue) show the
 selected Kitchen’s name and description. [Settings](app/pages/workspace/settings.vue)
 marks currency and venue controls as unavailable.
-The sidebar shows the Kitchen and account. [Shared navigation](../../../packages/extensions/fireux-workspace/README.md)
+The sidebar shows the selected Kitchen and the top bar links to the account.
+[Shared navigation](../../../packages/extensions/fireux-workspace/README.md)
 groups Menus and Items under **Menus**. Their independent URLs remain
 `/workspace/menus` and `/workspace/items`. Each link stays active on its
 own Detail pages. Kitchen owns the catalogue. Misebox owns the

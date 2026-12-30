@@ -1,16 +1,31 @@
 <!-- packages/extensions/fireux-workspace/app/components/Workspace/Edit.vue -->
 <template>
-  <UButton v-if="!draft" label="Edit" @click="draft = { name: entity.name, description: entity.description }" />
-  <UForm v-else :state="draft" :disabled="saving" @submit="save">
+  <template v-if="!draft">
+    <p v-if="entity.description" class="workspace-description">{{ entity.description }}</p>
+    <div class="workspace-buttons">
+      <UButton
+        ref="editButton"
+        color="neutral"
+        variant="outline"
+        size="xl"
+        icon="i-lucide-pencil"
+        label="Edit"
+        @click="draft = { name: entity.name, description: entity.description }"
+      />
+    </div>
+  </template>
+  <UForm v-else class="workspace-fields" :state="draft" :disabled="saving" @submit="save">
     <UFormField label="Name" name="name" required>
-      <UInput v-model="draft.name" :maxlength="entityNameLimit" />
+      <UInput v-model="draft.name" class="workspace-input" size="xl" color="neutral" autofocus :maxlength="entityNameLimit" />
     </UFormField>
-    <UFormField label="Description" name="description">
-      <UTextarea v-model="draft.description" :maxlength="entityDescriptionLimit" />
+    <UFormField label="Description" hint="Optional" name="description">
+      <UTextarea v-model="draft.description" class="workspace-input" size="xl" color="neutral" :rows="4" :maxlength="entityDescriptionLimit" />
     </UFormField>
     <UAlert v-if="error" color="error" :title="error" />
-    <UButton type="submit" label="Save" :loading="saving" />
-    <UButton label="Cancel" variant="ghost" @click="cancel" />
+    <div class="workspace-buttons">
+      <UButton type="submit" color="neutral" size="xl" icon="i-lucide-check" label="Save" :loading="saving" />
+      <UButton type="button" color="neutral" variant="outline" size="xl" label="Cancel" @click="cancel" />
+    </div>
   </UForm>
 </template>
 
@@ -22,6 +37,7 @@ const { id, entity, update } = defineProps<{
   entity: WorkspaceEntity
   update: (id: string, changes: Partial<WorkspaceEntity>, signal: AbortSignal) => Promise<unknown>
 }>()
+const editButton = useTemplateRef('editButton')
 const draft = ref<WorkspaceEntity>()
 const saving = ref(false)
 const error = ref('')
@@ -31,6 +47,7 @@ onScopeDispose(() => request.abort())
 function cancel() {
   draft.value = undefined
   error.value = ''
+  nextTick(() => editButton.value?.$el.focus())
 }
 
 async function save() {

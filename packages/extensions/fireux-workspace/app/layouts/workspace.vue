@@ -1,18 +1,37 @@
 <!-- packages/extensions/fireux-workspace/app/layouts/workspace.vue -->
 <template>
   <UDashboardGroup unit="rem">
-    <UDashboardSidebar class="workspace-sidebar" :ui="{ footer: 'flex-col items-stretch' }">
+    <UDashboardSidebar
+      class="workspace-sidebar"
+      :default-size="17"
+      :toggle="{ size: 'xl' }"
+      :ui="{ content: 'workspace-sidebar', toggle: styles.toggle }"
+    >
       <template #header>
-        <NuxtLink :to="home"><AppWordmark /></NuxtLink>
+        <NuxtLink class="workspace-brand" :to="home"><AppWordmark /></NuxtLink>
       </template>
       <WorkspaceNavigation />
-      <template #footer>
-        <UUser v-if="identity" :to="home" :name="identity.name" :avatar="{ ...identity.avatar, alt: '' }" size="sm" />
-        <UserPill />
+      <template v-if="identity" #footer>
+        <UUser
+          :to="home"
+          :name="identity.name"
+          :avatar="{ ...identity.avatar, alt: '' }"
+          :ui="{ root: styles.current, name: styles.name }"
+        />
       </template>
     </UDashboardSidebar>
-    <UDashboardPanel>
-      <template #header><UDashboardNavbar title="Workspace" /></template>
+    <UDashboardPanel :ui="{ body: styles.canvas }">
+      <template #header>
+        <UDashboardNavbar :as="{ title: 'div' }" :toggle="{ size: 'xl' }" :ui="{ toggle: styles.toggle }">
+          <template #title>
+            <span class="workspace-title">Workspace</span>
+            <NuxtLink :to="home" class="workspace-brand workspace-mobile"><AppWordmark /></NuxtLink>
+          </template>
+          <template #right>
+            <div class="workspace-account"><UserPill /></div>
+          </template>
+        </UDashboardNavbar>
+      </template>
       <template #body><main><slot /></main></template>
     </UDashboardPanel>
   </UDashboardGroup>
@@ -24,3 +43,68 @@ const { workspaceTo } = useWorkspace()
 const home = computed(() => workspaceTo('/workspace'))
 useHead({ bodyAttrs: { class: 'workspace-layout' } })
 </script>
+
+<style module="styles">
+.canvas {
+  background: color-mix(in srgb, var(--ui-bg-muted) 65%, var(--ui-bg));
+}
+
+.toggle {
+  justify-content: center;
+  min-inline-size: calc(11 * var(--spacing));
+  min-block-size: calc(11 * var(--spacing));
+}
+
+.current {
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: calc(3 * var(--spacing));
+  margin-block-end: max(env(safe-area-inset-bottom), calc(5 * var(--spacing)));
+  border-radius: calc(2 * var(--ui-radius));
+  background: color-mix(in srgb, var(--ui-primary) 10%, var(--ui-bg));
+}
+
+.name {
+  overflow-wrap: anywhere;
+}
+
+.toggle:focus-visible,
+.current:has(:focus-visible) {
+  outline: 2px solid var(--ui-text-highlighted);
+  outline-offset: 2px;
+}
+
+@media (width < 64rem) {
+  .current { margin-block-end: max(env(safe-area-inset-bottom), calc(12 * var(--spacing))); }
+}
+</style>
+
+<style scoped>
+.workspace-brand,
+.workspace-account {
+  display: flex;
+  align-items: center;
+  min-block-size: calc(11 * var(--spacing));
+  border-radius: calc(2 * var(--ui-radius));
+}
+
+.workspace-account {
+  align-items: stretch;
+  max-inline-size: min(34vw, 16rem);
+}
+
+.workspace-brand:focus-visible,
+.workspace-account:has(:focus-visible) {
+  outline: 2px solid var(--ui-text-highlighted);
+  outline-offset: var(--spacing);
+}
+
+@media (width < 64rem) {
+  .workspace-title { display: none; }
+  .workspace-mobile { max-inline-size: 34vw; }
+}
+
+@media (width >= 64rem) {
+  .workspace-mobile { display: none; }
+}
+</style>

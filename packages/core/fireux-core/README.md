@@ -22,7 +22,7 @@ footer. Apps can select their own layout or omit it. The header links the
 to the App home. Its [UserPill](app/components/User/Pill.client.vue) provides
 an account link once browser Auth has resolved. The
 [Workspace layout](../../extensions/fireux-workspace/app/layouts/workspace.vue)
-places the same link in its sidebar footer.
+places the same link in its top bar.
 
 ## Native App configuration
 
