@@ -1,7 +1,7 @@
 <!-- projects/granite/granite-app/app/pages/portfolios/[id]/index.vue -->
 <template>
-  <UContainer>
-    <UButton to="/portfolios" icon="i-lucide-arrow-left" color="neutral" variant="link" label="Portfolios" />
+  <UContainer class="record-detail">
+    <UButton to="/portfolios" icon="i-lucide-arrow-left" color="neutral" variant="ghost" label="Portfolios" size="lg" />
     <PortfolioDetail :id="id" />
   </UContainer>
 </template>

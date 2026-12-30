@@ -1,7 +1,7 @@
 <!-- projects/buenohost/buenohost-app/app/pages/properties/index.vue -->
 <template>
   <UContainer>
-    <UPageHeader title="Properties" />
+    <UPageHeader title="Properties" class="record-heading" />
     <UPageBody>
       <PropertyCollection />
     </UPageBody>

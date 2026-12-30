@@ -1,7 +1,7 @@
 <!-- projects/misebox/misebox-app/app/pages/kitchens/index.vue -->
 <template>
   <UContainer>
-    <UPageHeader title="Kitchens" />
+    <UPageHeader title="Kitchens" class="record-heading" />
     <UPageBody>
       <KitchenCollection />
     </UPageBody>

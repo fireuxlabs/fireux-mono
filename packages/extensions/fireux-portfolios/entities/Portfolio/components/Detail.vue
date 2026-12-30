@@ -1,6 +1,6 @@
 <!-- packages/extensions/fireux-portfolios/entities/Portfolio/components/Detail.vue -->
 <template>
-  <UPageHeader v-if="portfolio?.id === props.id" :description="portfolio.description">
+  <UPageHeader v-if="portfolio?.id === props.id" class="record-summary" :description="portfolio.description">
     <template #title>
       <PortfolioPill :portfolio="portfolio" />
     </template>

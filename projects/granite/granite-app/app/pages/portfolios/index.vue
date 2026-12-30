@@ -1,7 +1,7 @@
 <!-- projects/granite/granite-app/app/pages/portfolios/index.vue -->
 <template>
   <UContainer>
-    <UPageHeader title="Portfolios" />
+    <UPageHeader title="Portfolios" class="record-heading" />
     <UPageBody>
       <PortfolioCollection />
     </UPageBody>

@@ -1,12 +1,18 @@
 <!-- packages/extensions/fireux-properties/entities/Property/components/Cell.vue -->
 <template>
   <UPageCard
-    variant="ghost"
-    :title="property.name"
+    class="record-card"
+    :as="{ title: 'h2' }"
+    :aria-label="property.name"
     :description="property.description"
     :to="`/properties/${encodeURIComponent(property.id)}`"
     :prefetch="false"
-  />
+  >
+    <template #title>
+      <PropertyPill :property="property" />
+      <UIcon name="i-lucide-arrow-right" class="record-link" aria-hidden="true" />
+    </template>
+  </UPageCard>
 </template>
 
 <script setup lang="ts">

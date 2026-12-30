@@ -1,6 +1,6 @@
 <!-- packages/extensions/fireux-kitchens/entities/Kitchen/components/Detail.vue -->
 <template>
-  <UPageHeader v-if="kitchen?.id === props.id" :description="kitchen.description">
+  <UPageHeader v-if="kitchen?.id === props.id" class="record-summary" :description="kitchen.description">
     <template #title>
       <KitchenPill :kitchen="kitchen" />
     </template>

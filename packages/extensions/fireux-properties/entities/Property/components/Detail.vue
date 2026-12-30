@@ -1,6 +1,6 @@
 <!-- packages/extensions/fireux-properties/entities/Property/components/Detail.vue -->
 <template>
-  <UPageHeader v-if="property?.id === props.id" :description="property.description">
+  <UPageHeader v-if="property?.id === props.id" class="record-summary" :description="property.description">
     <template #title>
       <PropertyPill :property="property" />
     </template>
