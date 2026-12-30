@@ -1,5 +1,6 @@
 // tests/entity-contract.test.js
 import assert from 'node:assert/strict'
+import { registerHooks } from 'node:module'
 import { test } from 'node:test'
 import { computed, shallowRef, toValue } from 'vue'
 import { isFirestoreDocumentId } from '../packages/core/fireux-core/shared/utils/firestore-document-id.ts'
@@ -46,7 +47,7 @@ test('Ordinary Entity reads distinguish Collection from an unresolved or changin
     assert.equal(collection.path(), path)
     assert.equal(collection.enabled(), true)
     assert.equal(detail.enabled(), false)
-    for (const invalid of ['.', '..', 'a/b']) {
+    for (const invalid of ['.', '..', 'a/b', ' padded ']) {
       id.value = invalid
       assert.equal(detail.enabled(), false)
     }
@@ -63,4 +64,22 @@ test('Ordinary Entity reads distinguish Collection from an unresolved or changin
       assert.equal(detail.path(), '/api/kitchen/other%20kitchen/' + resource + 's/second')
     }
   }
+})
+
+test('Collection checks the projected ID against the Detail ID convention', async t => {
+  const hooks = registerHooks({
+    resolve(name, context, next) {
+      return next(context.parentURL?.endsWith('.ts') && name.startsWith('.') && !name.endsWith('.ts')
+        ? name + '.ts' : name, context)
+    },
+  })
+  t.after(() => hooks.deregister())
+  const { createEntityReader } = await import('../packages/core/fireux-core/server/utils/firebase-read.ts')
+  const docs = [{ id: ' padded ' }, { id: 'internal space' }, { id: 'excluded' }]
+  const db = { collection: () => ({ select: () => ({ get: async () => ({ docs }) }) }) }
+  const records = createEntityReader('projects', [], doc => doc.id === 'excluded' ? undefined : { id: doc.id })
+  assert.deepEqual(await records.readCollection(db), [{ id: 'internal space' }])
+
+  const labels = createEntityReader('users', [], doc => doc === docs[0] ? { id: 'opaque' } : undefined)
+  assert.deepEqual(await labels.readCollection(db), [{ id: 'opaque' }])
 })

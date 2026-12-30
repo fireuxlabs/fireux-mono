@@ -21,7 +21,7 @@ export function useFirestoreRead(event: H3Event, scope?: 'app-user') {
   return { appId, db: useFirestoreServer(event) }
 }
 
-export function createEntityReader<T>(
+export function createEntityReader<T extends { id: string }>(
   collection: string,
   fields: readonly string[],
   map: (doc: DocumentSnapshot) => T | undefined,
@@ -29,7 +29,7 @@ export function createEntityReader<T>(
   return {
     async readCollection(db: Firestore): Promise<T[]> {
       const { docs } = await db.collection(collection).select(...fields).get()
-      return docs.map(map).filter(record => record !== undefined)
+      return docs.map(map).filter((record): record is T => isFirestoreDocumentId(record?.id))
     },
 
     async readDetail(db: Firestore, id: string): Promise<T> {
