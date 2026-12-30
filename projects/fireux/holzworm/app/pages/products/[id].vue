@@ -1,8 +1,8 @@
 <!-- projects/fireux/holzworm/app/pages/products/[id].vue -->
 <template>
-  <UContainer class="product-page">
+  <UContainer class="product-page record-detail">
     <nav aria-label="Katalog">
-      <UButton to="/" label="Zurück zum Katalog" color="neutral" variant="outline" />
+      <UButton to="/" icon="i-lucide-arrow-left" color="neutral" variant="ghost" label="Zurück zum Katalog" size="lg" />
     </nav>
     <ProductDetail :id="id" />
   </UContainer>

@@ -1,3 +1,4 @@
+<!-- projects/fireux/tenant/app/pages/index.vue -->
 <template>
   <UContainer>
     <section class="metalbau" aria-labelledby="metalbau-title">
@@ -72,6 +73,7 @@
         </div>
       </section>
     </section>
+    <UPageHeader title="Katalog" class="record-heading" />
     <ProductCollection />
   </UContainer>
 </template>

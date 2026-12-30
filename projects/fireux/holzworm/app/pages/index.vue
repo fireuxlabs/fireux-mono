@@ -1,7 +1,7 @@
 <!-- projects/fireux/holzworm/app/pages/index.vue -->
 <template>
   <UContainer>
-    <UPageHeader title="Products" />
+    <UPageHeader title="Products" class="record-heading" />
     <UPageBody>
       <ProductCollection />
     </UPageBody>

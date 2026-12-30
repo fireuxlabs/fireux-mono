@@ -1,7 +1,7 @@
 <!-- packages/extensions/fireux-products/entities/Product/components/Detail.vue -->
 <template>
   <article v-if="product?.id === props.id">
-    <UPageHeader :title="product.name" :description="product.description">
+    <UPageHeader class="record-summary" :title="product.name" :description="product.description">
       <template #headline>
         <ProductPill :product="product" />
       </template>

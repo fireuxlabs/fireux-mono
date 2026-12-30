@@ -1,6 +1,6 @@
 <!-- packages/extensions/fireux-clients/entities/Client/components/Detail.vue -->
 <template>
-  <UPageHeader v-if="client?.id === props.id" :description="client.description">
+  <UPageHeader v-if="client?.id === props.id" class="record-summary" :description="client.description">
     <template #title>
       <ClientPill :client="client" />
     </template>

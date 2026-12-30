@@ -1,9 +1,9 @@
 <!-- packages/extensions/fireux-products/entities/Product/components/Cell.vue -->
 <template>
   <UPageCard
-    variant="ghost"
+    class="record-card"
     :as="{ title: 'h2' }"
-    :title="product.name"
+    :aria-label="product.name"
     :description="product.description"
     :to="`/products/${encodeURIComponent(product.id)}`"
     :prefetch="false"
@@ -16,6 +16,10 @@
         loading="lazy"
         referrerpolicy="no-referrer"
       >
+    </template>
+    <template #title>
+      {{ product.name }}
+      <UIcon name="i-lucide-arrow-right" class="record-link" aria-hidden="true" />
     </template>
     <template #footer>
       <ProductPill :product="product" />

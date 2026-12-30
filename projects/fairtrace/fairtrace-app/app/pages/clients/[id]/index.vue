@@ -1,7 +1,7 @@
 <!-- projects/fairtrace/fairtrace-app/app/pages/clients/[id]/index.vue -->
 <template>
-  <UContainer>
-    <UButton to="/clients" icon="i-lucide-arrow-left" color="neutral" variant="link" label="Clients" />
+  <UContainer class="record-detail">
+    <UButton to="/clients" icon="i-lucide-arrow-left" color="neutral" variant="ghost" label="Clients" size="lg" />
     <ClientDetail :id="id" />
   </UContainer>
 </template>

@@ -1,7 +1,7 @@
 <!-- projects/fairtrace/fairtrace-app/app/pages/clients/index.vue -->
 <template>
   <UContainer>
-    <UPageHeader title="Clients" />
+    <UPageHeader title="Clients" class="record-heading" />
     <UPageBody>
       <ClientCollection />
     </UPageBody>
