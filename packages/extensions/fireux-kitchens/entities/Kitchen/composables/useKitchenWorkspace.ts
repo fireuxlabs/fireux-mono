@@ -1,38 +1,10 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts
 export function useKitchenWorkspace() {
-  const { entityId, current, error, refresh } = useWorkspace()
-  const entity = useKitchen()
-  const detail = entity.read(entityId)
-
-  async function create(signal: AbortSignal) {
-    if (entityId.value || signal.aborted) return false
-    await entity.create({ name: 'My Kitchen' }, signal)
-    return !signal.aborted
-  }
-
-  function update(changes: Parameters<typeof entity.update>[1], signal: AbortSignal) {
-    if (!entityId.value || detail.data.value?.id !== entityId.value) throw new Error('Kitchen unavailable.')
-    return entity.update(entityId.value, changes, signal)
-  }
-
-  const canCreate = computed(() => !!current.value?.canCreate && !entityId.value)
-
-  // Called only on explicit submission. Retry a failed membership read before another POST.
-  async function ensureKitchen(signal: AbortSignal) {
-    if (error.value) await refresh()
-    signal.throwIfAborted()
-    if (!entityId.value) {
-      if (!canCreate.value || !await create(signal)) throw new Error('Kitchen unavailable')
-      await refresh()
-      signal.throwIfAborted()
-      if (!entityId.value) throw new Error('Kitchen unavailable')
-    }
-    await nextTick()
-    signal.throwIfAborted()
-  }
+  const { entityId } = useWorkspace()
+  const detail = useKitchen().read(entityId)
 
   return {
-    ...detail, kitchen: detail.data, create, update, entityId, canCreate, ensureKitchen,
+    ...detail, kitchen: detail.data, entityId,
     menus: useMenu(entityId),
     items: useItem(entityId),
   }
@@ -44,6 +16,6 @@ export function useWorkspaceIdentity() {
 
   return computed(() => kitchen.value && {
     name: kitchen.value.name,
-    avatar: { src: kitchen.value.identity?.logo, icon: 'i-lucide-chef-hat' },
+    avatar: { icon: 'i-lucide-chef-hat' },
   })
 }

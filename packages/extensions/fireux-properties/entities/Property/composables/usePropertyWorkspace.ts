@@ -1,21 +1,9 @@
 // packages/extensions/fireux-properties/entities/Property/composables/usePropertyWorkspace.ts
 export function usePropertyWorkspace() {
   const { entityId } = useWorkspace()
-  const entity = useProperty()
-  const detail = entity.read(entityId)
+  const detail = useProperty().read(entityId)
 
-  async function create(signal: AbortSignal) {
-    if (entityId.value || signal.aborted) return false
-    await entity.create({ name: 'My Property' }, signal)
-    return !signal.aborted
-  }
-
-  function update(changes: Parameters<typeof entity.update>[1], signal: AbortSignal) {
-    if (!entityId.value || detail.data.value?.id !== entityId.value) throw new Error('Property unavailable.')
-    return entity.update(entityId.value, changes, signal)
-  }
-
-  return { ...detail, property: detail.data, create, update }
+  return { ...detail, property: detail.data }
 }
 
 export function useWorkspaceIdentity() {

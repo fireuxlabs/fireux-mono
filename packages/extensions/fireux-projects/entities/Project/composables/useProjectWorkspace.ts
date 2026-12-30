@@ -1,21 +1,9 @@
 // packages/extensions/fireux-projects/entities/Project/composables/useProjectWorkspace.ts
 export function useProjectWorkspace() {
   const { entityId } = useWorkspace()
-  const entity = useProject()
-  const detail = entity.read(entityId)
+  const detail = useProject().read(entityId)
 
-  async function create(signal: AbortSignal) {
-    if (entityId.value || signal.aborted) return false
-    await entity.create({ name: 'My Project' }, signal)
-    return !signal.aborted
-  }
-
-  function update(changes: Parameters<typeof entity.update>[1], signal: AbortSignal) {
-    if (!entityId.value || detail.data.value?.id !== entityId.value) throw new Error('Project unavailable.')
-    return entity.update(entityId.value, changes, signal)
-  }
-
-  return { ...detail, project: detail.data, create, update }
+  return { ...detail, project: detail.data }
 }
 
 export function useWorkspaceIdentity() {

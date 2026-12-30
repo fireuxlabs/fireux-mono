@@ -1,8 +1,8 @@
 <!-- packages/extensions/fireux-kitchens/entities/Kitchen/components/Workspace/Detail.vue -->
 <template>
-  <WorkspaceDetail label="Kitchen" :entity="kitchen" :status="status" :refresh="refresh" :create="create" :update="update" />
+  <WorkspaceDetail label="Kitchen" :entity="kitchen" :status="status" :refresh="refresh" />
 </template>
 
 <script setup lang="ts">
-const { kitchen, status, refresh, create, update } = useKitchenWorkspace()
+const { kitchen, status, refresh } = useKitchenWorkspace()
 </script>

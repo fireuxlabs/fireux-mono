@@ -7,12 +7,12 @@ The [Workspace page](app/pages/workspace/index.vue) serves both `/` and `/worksp
 [Core](../../../packages/core/fireux-core/README.md#auth-and-appuser) establishes
 Firebase identity on startup. Workspace restores the selected Kitchen.
 Guests can save their Kitchen from Account by linking Google to the same UID.
-Registration enables publication. If Google already belongs to another account,
+If Google already belongs to another account,
 stay as guest or try another account. Confirming a switch can permanently lose
 access to guest work. It does not transfer the Kitchen.
 Opening Workspace or a nested destination never creates a Kitchen.
-Workspace home offers [Create Kitchen](../../../docs/concepts/workspace.md#workspace-creation)
-when initial creation is permitted.
+[Kitchen creation](../../../docs/concepts/workspace.md#workspace-creation)
+and editing are unavailable while the write routes are closed.
 The selected Kitchen supplies reactive scope through `useKitchenWorkspace()`.
 [Workspace Kitchen](app/components/Workspace/Kitchen.vue) handles missing selection and
 membership recovery on the Identity, Settings, Item and Menu pages. Server operations enforce Kitchen authority.
@@ -23,17 +23,16 @@ Their handlers return HTTP 503 until admission is restored.
 
 ## Kitchen operations
 
-Workspace home and [Identity](app/pages/workspace/identity.vue) share the
-Kitchen name and description editor. [Settings](app/pages/workspace/settings.vue)
-shows the selected Kitchen's currency and venue controls. A registered operator
-can enable directory listing for published Menus. Translation is a saved preference.
+Workspace home and [Identity](app/pages/workspace/identity.vue) show the
+selected Kitchen’s name and description. [Settings](app/pages/workspace/settings.vue)
+marks currency and venue controls as unavailable.
 The sidebar shows the Kitchen and account. [Shared navigation](../../../packages/extensions/fireux-workspace/README.md)
 groups Menus and Items under **Menus**. Their independent URLs remain
 `/workspace/menus` and `/workspace/items`. Each link stays active on its
 own Detail pages. Kitchen owns the catalogue. Misebox owns the
 [Workspace theme](app/assets/css/main.css) scoped to `.workspace-layout`.
 [Overview](../../../packages/extensions/fireux-workspace/app/pages/workspace/overview.vue)
-lists Workspace references. [Workspace settings](app/pages/workspace/settings.vue) hosts the one-time Kitchen currency form.
+lists Workspace references.
 
 ### Collections
 
@@ -67,12 +66,10 @@ as the dated, searchable books. Dates and times use the operator's local clock.
 ## Standalone Menu Studio
 
 [Menu Studio](app/pages/menus/index.vue) at `/menus` and Workspace share the
-[full Menu editor](../../../docs/concepts/runtime-filesystem.md#reference-capability).
+[Kitchen-scoped Menu Collection](../../../docs/concepts/runtime-filesystem.md#reference-capability).
 The App supplies Studio content, discovery and [links](app/utils/menuLinks.ts).
-Opening the page never creates records.
-For an eligible new operator, saving a named Menu or confirming the upload
-currency creates the first Kitchen and refreshes membership. Registration
-is required to publish or opt into public discovery.
+Studio uses the selected Kitchen. It cannot create one through Menu entry
+or upload.
 
 [Studio links](app/pages/menus/[id].vue) include `?kitchen=` because Menu IDs
 are scoped to a Kitchen. The selected authorised Kitchen opens the editor.
@@ -80,6 +77,9 @@ Other visitors can only read the published customer projection. An unqualified
 ID resolves only if it matches one card in the public showcase.
 
 ## Menu management and publication
+
+The following editing and publishing workflows are deferred while private
+Menu operations are closed.
 
 New Kitchens start without Menus. Choose **Create Menu**, enter a name and
 optionally a description, then **Save** to open an empty unpublished Menu.
