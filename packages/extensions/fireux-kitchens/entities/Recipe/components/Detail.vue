@@ -1,7 +1,7 @@
 <!-- packages/extensions/fireux-kitchens/entities/Recipe/components/Detail.vue -->
 <template>
   <article v-if="recipe?.id === props.id">
-    <UPageHeader :title="recipe.name" :description="recipe.description">
+    <UPageHeader class="record-summary" :title="recipe.name" :description="recipe.description">
       <template #headline>
         <RecipePill :recipe="recipe" />
       </template>

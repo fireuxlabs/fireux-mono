@@ -1,7 +1,7 @@
 <!-- packages/extensions/fireux-kitchens/entities/Ingredient/components/Pill.vue -->
 <template>
   <span class="record-identity">
-    <UAvatar :alt="ingredient.name" size="sm" aria-hidden="true" />
+    <UAvatar :alt="ingredient.name" size="xl" class="record-monogram" aria-hidden="true" />
     {{ ingredient.name }}
   </span>
 </template>

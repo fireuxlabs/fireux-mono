@@ -1,7 +1,7 @@
 <!-- projects/misebox/misebox-app/app/pages/kitchens/[id]/items/index.vue -->
 <template>
   <UContainer>
-    <UPageHeader title="Items" />
+    <UPageHeader title="Items" class="record-heading" />
     <UPageBody>
       <KitchenItemCollection :kitchen-id="id" />
     </UPageBody>

@@ -1,7 +1,7 @@
 <!-- projects/misebox/misebox-app/app/pages/kitchens/[id]/menus/[menuId].vue -->
 <template>
-  <UContainer>
-    <UButton :to="`/kitchens/${encodeURIComponent(id)}/menus`" icon="i-lucide-arrow-left" color="neutral" variant="link" label="Menus" />
+  <UContainer class="record-detail">
+    <UButton :to="`/kitchens/${encodeURIComponent(id)}/menus`" icon="i-lucide-arrow-left" color="neutral" variant="ghost" label="Menus" size="lg" />
     <KitchenMenuDetail :kitchen-id="id" :id="menuId" />
   </UContainer>
 </template>

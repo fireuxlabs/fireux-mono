@@ -1,7 +1,8 @@
 <!-- packages/extensions/fireux-kitchens/entities/Recipe/components/Cell.vue -->
 <template>
   <UPageCard
-    variant="ghost"
+    class="record-card"
+    variant="soft"
     :as="{ title: 'h2' }"
     :title="recipe.name"
     :description="recipe.description"

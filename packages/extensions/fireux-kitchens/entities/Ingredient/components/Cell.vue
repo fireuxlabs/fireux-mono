@@ -1,10 +1,15 @@
 <!-- packages/extensions/fireux-kitchens/entities/Ingredient/components/Cell.vue -->
 <template>
   <UPageCard
-    variant="ghost"
-    :title="ingredient.name"
+    class="record-card"
+    variant="soft"
+    :as="{ title: 'h2' }"
     :description="ingredient.description"
-  />
+  >
+    <template #title>
+      <IngredientPill :ingredient="ingredient" />
+    </template>
+  </UPageCard>
 </template>
 
 <script setup lang="ts">

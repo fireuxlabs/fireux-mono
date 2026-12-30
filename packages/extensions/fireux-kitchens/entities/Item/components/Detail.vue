@@ -1,7 +1,7 @@
 <!-- packages/extensions/fireux-kitchens/entities/Item/components/Detail.vue -->
 <template>
   <article v-if="item?.id === props.id">
-    <UPageHeader :title="item.name" :description="item.description">
+    <UPageHeader class="record-summary" :title="item.name" :description="item.description">
       <template #headline>
         <KitchenItemPill :item="item" />
       </template>

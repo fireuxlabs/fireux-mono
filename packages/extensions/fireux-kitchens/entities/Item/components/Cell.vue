@@ -1,15 +1,19 @@
 <!-- packages/extensions/fireux-kitchens/entities/Item/components/Cell.vue -->
 <template>
   <UPageCard
-    variant="ghost"
+    class="record-card"
     :as="{ title: 'h2' }"
-    :title="item.name"
+    :aria-label="item.name"
     :description="item.description"
     :to="`/kitchens/${encodeURIComponent(kitchenId)}/items/${encodeURIComponent(item.id)}`"
     :prefetch="false"
   >
     <template v-if="item.image" #header>
       <FirePhoto :src="item.image" />
+    </template>
+    <template #title>
+      {{ item.name }}
+      <UIcon name="i-lucide-arrow-right" class="record-link" aria-hidden="true" />
     </template>
     <template #footer>
       <KitchenItemPill :item="item" />

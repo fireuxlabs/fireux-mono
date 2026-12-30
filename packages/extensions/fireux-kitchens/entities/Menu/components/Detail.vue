@@ -1,7 +1,7 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Detail.vue -->
 <template>
   <article v-if="menu?.id === props.id">
-    <UPageHeader :title="menu.name" :description="menu.description">
+    <UPageHeader class="record-summary" :title="menu.name" :description="menu.description">
       <template #headline>
         <KitchenMenuPill :menu="menu" />
       </template>

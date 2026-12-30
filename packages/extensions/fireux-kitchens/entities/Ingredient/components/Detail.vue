@@ -1,6 +1,6 @@
 <!-- packages/extensions/fireux-kitchens/entities/Ingredient/components/Detail.vue -->
 <template>
-  <UPageHeader v-if="ingredient?.id === props.id" :description="ingredient.description">
+  <UPageHeader v-if="ingredient?.id === props.id" class="record-summary" :description="ingredient.description">
     <template #title>
       <IngredientPill :ingredient="ingredient" />
     </template>
