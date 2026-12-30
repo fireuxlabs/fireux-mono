@@ -154,9 +154,10 @@ For these five Entities, [Update](../../packages/extensions/fireux-projects/enti
 accepts only `name` and `description`. Omitted fields stay unchanged and a
 blank description clears the text. Update reads the existing document in
 the caller’s transaction, applies the ordinary read projection and stages
-only the validated fields. The [Project test](../../tests/project-mutations.test.js)
-checks participation, concurrent creation, rollback and edit retries in
-isolation. All five registered POST and PATCH routes remain closed.
+only the validated fields. The [emulator test](../../tests/project-mutations.test.js)
+exercises the POST and PATCH handlers for all five Entities, including
+concurrent creation, rollback and edit retries for Project. The registered
+routes still return HTTP 503 before Firebase access.
 
 For these five Entities, [Delete](../../packages/extensions/fireux-projects/entities/Project/server/delete.ts)
 removes only the named document. A repeated delete succeeds. HTTP DELETE

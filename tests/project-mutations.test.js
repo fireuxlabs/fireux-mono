@@ -8,7 +8,7 @@ import { GrpcStatus } from 'firebase-admin/firestore'
 import { createApp, createError, createRouter, toPlainHandler } from 'h3'
 
 const projectId = 'demo-fireux-entities'
-test('Project creation and edits check participation inside the transaction', {
+test('Principal Entity creation and edits check participation inside the transaction', {
   skip: process.env.GCLOUD_PROJECT !== projectId && 'Requires the isolated Entity emulators',
 }, async t => {
   assert.equal(process.env.FIRESTORE_EMULATOR_HOST, '127.0.0.1:28192')
@@ -155,4 +155,43 @@ test('Project creation and edits check participation inside the transaction', {
     profile: 'Keep',
     myWorkspaces: [...existing.myWorkspaces, ...ids.map(id => ({ type: 'project', id }))],
   })
+
+  const expected = [reference]
+  for (const [entity, collection] of Object.entries({
+    Client: 'clients', Kitchen: 'kitchens', Portfolio: 'portfolios', Property: 'properties',
+  })) {
+    await t.test(entity, async () => {
+      const type = entity.toLowerCase()
+      const root = `../packages/extensions/fireux-${collection}/server/api/${type}`
+      const insert = await import(root + '/index.post.ts')
+      const edit = await import(root + '/[id].patch.ts')
+      const path = '/api/' + type
+      const router = (post, patch) => toPlainHandler(createApp().use(
+        createRouter().post(path, post).patch(path + '/:id', patch),
+      ))
+      const registered = router(insert.default, edit.default)
+      const mutate = router(insert['post' + entity], edit['patch' + entity])
+      const start = { ...request(idToken, { name: ' First ' }), path, method: 'POST' }
+      assert.equal((await registered(start)).status, 503)
+      assert.equal((await registered({ ...request(), path: path + '/x' })).status, 503)
+      assert.equal((await mutate({ ...start, headers: {} })).status, 401)
+      assert.equal((await mutate({ ...start, path: path + '?intent=additional' })).status, 400)
+      const created = await mutate(start)
+      assert.equal(created.status, 201)
+      const { id } = JSON.parse(created.body)
+      assert.deepEqual(JSON.parse(created.body), { id, name: 'First', description: '' })
+      assert.equal((await mutate(start)).status, 204)
+      expected.push({ type, id })
+      assert.deepEqual((await member.get()).get('myWorkspaces'), expected)
+      const change = { ...request(), path: path + '/' + id }
+      assert.equal((await mutate({ ...request(caller.idToken), path: change.path })).status, 404)
+      const updated = await mutate(change)
+      assert.equal(updated.status, 200)
+      assert.deepEqual(JSON.parse(updated.body), { id, name: 'Edited', description: '' })
+      const records = await db.collection(collection).get()
+      assert.equal(records.size, 1)
+      assert.equal(records.docs[0].id, id)
+      assert.deepEqual(records.docs[0].data(), { name: 'Edited', description: '' })
+    })
+  }
 })
