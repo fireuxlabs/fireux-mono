@@ -1,17 +1,10 @@
 // packages/extensions/fireux-marketplace/src/runtime/marketplace-store/composables/useMarketplaceCommands.ts
 import { onScopeDispose, ref, watch, type WatchSource } from 'vue'
 import type {
-  MarketplaceOfferCreateIntent,
-  MarketplaceOfferPatchIntent,
-  MarketplaceOrderCreateIntent,
   MarketplaceStoreCreateIntent,
   MarketplaceStoreModerationIntent,
   MarketplaceStorePatchIntent,
 } from '../models/marketplace-api.model'
-import type {
-  MarketplaceOfferState,
-  MarketplaceOrderStatus,
-} from '../models/marketplace.model'
 
 export function useMarketplaceCommands(ownerSources: WatchSource[] = []) {
   const { user } = useAuth()
@@ -38,7 +31,7 @@ export function useMarketplaceCommands(ownerSources: WatchSource[] = []) {
   async function request(
     path: `/api/${string}`,
     options: { method: 'POST' | 'PATCH'; body?: Record<string, unknown> },
-    expected: { id?: string; storeId?: string; slug?: string } = {}
+    expected: { id?: string; slug?: string } = {}
   ) {
     if (!config.public.fireux?.appId || user.value?.isAnonymous !== false ||
         typeof $firebaseFetch !== 'function') {
@@ -57,7 +50,6 @@ export function useMarketplaceCommands(ownerSources: WatchSource[] = []) {
     if (
       !item || typeof item !== 'object' || !('id' in item) || typeof item.id !== 'string' || !item.id ||
       (expected.id && item.id !== expected.id) ||
-      (expected.storeId && (!('store_id' in item) || item.store_id !== expected.storeId)) ||
       (expected.slug && (!('slug' in item) || item.slug !== expected.slug))
     ) {
       throw new Error('Marketplace response did not match the requested record.')
@@ -97,70 +89,6 @@ export function useMarketplaceCommands(ownerSources: WatchSource[] = []) {
       { id: storeId }
     )
 
-  const createOffer = async (
-    storeId: string,
-    body: MarketplaceOfferCreateIntent
-  ) =>
-    request(
-      `/api/marketplace/stores/${encodeURIComponent(storeId)}/offers`,
-      {
-        method: 'POST',
-        body,
-      },
-      { storeId }
-    )
-
-  const patchOffer = async (
-    storeId: string,
-    offerId: string,
-    body: MarketplaceOfferPatchIntent
-  ) =>
-    request(
-      `/api/marketplace/stores/${encodeURIComponent(storeId)}/offers/${encodeURIComponent(offerId)}`,
-      {
-        method: 'PATCH',
-        body,
-      },
-      { id: offerId, storeId }
-    )
-
-  const transitionOffer = async (
-    storeId: string,
-    offerId: string,
-    state: MarketplaceOfferState
-  ) =>
-    request(
-      `/api/marketplace/stores/${encodeURIComponent(storeId)}/offers/${encodeURIComponent(offerId)}/transition`,
-      {
-        method: 'POST',
-        body: { state },
-      },
-      { id: offerId, storeId }
-    )
-
-  const createOrder = async (body: MarketplaceOrderCreateIntent) =>
-    request(
-      '/api/marketplace/orders',
-      {
-        method: 'POST',
-        body,
-      },
-      { storeId: body.store_id }
-    )
-
-  const transitionOrder = async (
-    orderId: string,
-    status: MarketplaceOrderStatus
-  ) =>
-    request(
-      `/api/marketplace/orders/${encodeURIComponent(orderId)}/transition`,
-      {
-        method: 'POST',
-        body: { status },
-      },
-      { id: orderId }
-    )
-
   const moderateStore = async (
     storeId: string,
     body: MarketplaceStoreModerationIntent
@@ -178,11 +106,6 @@ export function useMarketplaceCommands(ownerSources: WatchSource[] = []) {
     createStore,
     patchStore,
     submitStore,
-    createOffer,
-    patchOffer,
-    transitionOffer,
-    createOrder,
-    transitionOrder,
     moderateStore,
     captureIntent,
     scopeEpoch,

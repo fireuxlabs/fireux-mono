@@ -186,14 +186,13 @@ describe existing data, including where future ownership differs.
 | [SupplierItem](../../packages/extensions/fireux-suppliers/entities/Supplier/records/Item/shared/supplier-item.model.ts) | Supplier-scoped catalogue item under `suppliers/{id}/items`, analogous to Kitchen Item |
 | [Task](../../packages/extensions/fireux-tasks/src/runtime/portfolio/models/task.model.ts) | Scope to the owner. Preserve `portfolios/{id}/tasks` and defer any KitchenTask decision |
 | [TranslationDocument](../../packages/extensions/fireux-sproochli/src/runtime/models/translation.model.ts) | Sproochli only, at `translation_documents` |
-| [JobEngagement](../../packages/extensions/fireux-jobs/src/runtime/job/models/job-engagement.model.ts) | Retire historical code with application acceptance and hiring capacity |
-| [MarketplaceOffer](../../packages/extensions/fireux-marketplace/src/runtime/marketplace-store/models/marketplace.model.ts) | Retire historical code with Store moderation, offer commands and directory projections |
-| [MarketplaceOrder](../../packages/extensions/fireux-marketplace/src/runtime/marketplace-store/server/orders/commands.ts) | Retire historical code with ordering, Interlaken Essen consumers and tests |
+| JobEngagement | Retired from source along with acceptance and hiring capacity. Historical JobApplication status remains readable |
+| MarketplaceOffer | Retired from source, including Store joins, authoring and dependent moderation actions |
+| MarketplaceOrder | Retired from source, including buyer and seller actions in Interlaken Essen |
 
-Retirement is code-only. The last three have no role in native Job or
-Shop. Deal with their specialist callers together. Preserve
+The last three retirements affect code alone. Preserve the existing documents in
 `job-engagements`, `marketplace-stores/{id}/offers` and
-`marketplace-stores/{id}/orders` and all existing documents.
+`marketplace-stores/{id}/orders` and their access controls.
 
 ## Entity and Workspace patterns
 

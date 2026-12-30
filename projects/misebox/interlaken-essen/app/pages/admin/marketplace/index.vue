@@ -113,13 +113,6 @@
             >
               {{ copy('market_admin_pause') }}
             </button>
-            <button
-              v-if="store.publication_state === 'paused'"
-              type="button"
-              @click="moderate(store.id, 'resume')"
-            >
-              {{ copy('market_admin_resume') }}
-            </button>
           </div>
         </article>
       </div>

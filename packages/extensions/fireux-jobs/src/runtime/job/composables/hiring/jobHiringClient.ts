@@ -1,11 +1,11 @@
-import { type WatchSource } from 'vue'
+// packages/extensions/fireux-jobs/src/runtime/job/composables/hiring/jobHiringClient.ts
+import type { WatchSource } from 'vue'
 import { useJobCommand } from '../useJobCommand'
 import { useRequireUser } from 'fireux-core/runtime/composables/fireux/firebase/useRequireUser'
 import type {
   JobApplicationActionIntent,
   JobApplicationCreateIntent,
 } from '../../models/job-application.model.ts'
-import type { JobEngagementActionIntent } from '../../models/job-engagement.model.ts'
 import type {
   JobApplicationListResponse,
   JobApplicationListScope,
@@ -61,25 +61,9 @@ export function useJobHiringCommands(ownerSources: WatchSource[] = []) {
       )
     return result
   }
-  async function mutateJobEngagementRequest(
-    id: string,
-    input: JobEngagementActionIntent
-  ): Promise<JobApplicationResponse> {
-    const result = await command<JobApplicationResponse>(
-      `/api/internal/job-engagements/${encodeURIComponent(id)}`,
-      'PATCH',
-      input
-    )
-    if (result?.item?.engagement?.id !== id)
-      throw new Error(
-        'Engagement response did not match the requested engagement.'
-      )
-    return result
-  }
   return {
     applyToJobRequest,
     mutateJobApplicationRequest,
-    mutateJobEngagementRequest,
     captureIntent,
     scopeEpoch,
   }

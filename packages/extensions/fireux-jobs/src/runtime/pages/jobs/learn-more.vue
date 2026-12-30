@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-jobs/src/runtime/pages/jobs/learn-more.vue -->
 <!-- Concurrent edit — 2026-07-23 15:48 CEST — Keep the shared Jobs guide truthful about browse, profile, and employer capabilities. -->
 <template>
   <UPage>
@@ -36,9 +37,8 @@
             without duplicating their core User identity.
           </li>
           <li>
-            <strong>Applications and engagements</strong>
-            &nbsp;— professionals can apply, employers can make an offer, and an
-            accepted offer becomes a private engagement.
+            <strong>Applications</strong>
+            Professionals can apply and employers can respond with an offer.
           </li>
         </ul>
       </section>
@@ -46,9 +46,8 @@
       <section>
         <h3 class="fx-type-card-title">Direct employment</h3>
         <p>
-          The named employer—not the platform—employs and pays each person
-          directly. The platform records applications, offers, and engagement
-          progress without becoming the employer or moving wages.
+          The employer handles employment and payment directly. The platform
+          records applications and offers.
         </p>
       </section>
 

@@ -1,3 +1,4 @@
+// packages/extensions/fireux-marketplace/src/runtime/marketplace-store/server/stores/commands.ts
 import { FieldValue } from 'firebase-admin/firestore'
 import { createError, type H3Event } from 'h3'
 import { serverAuditStamp } from 'fireux-core/runtime/server/utils/records/stamps'
@@ -15,12 +16,10 @@ import {
   badRequest,
   canonicalGuardedStore,
   canonicalStore,
-  readStoreOffers,
   requireMarketplaceAdmin,
   requireMarketplaceMember,
   storeRef,
 } from '../core/authority'
-import { assertOfferMethods } from '../offers/commands'
 
 export async function createMarketplaceStore(
   event: H3Event,
@@ -81,24 +80,6 @@ export async function patchMarketplaceStore(
   const patch = badRequest(() => normalizeMarketplaceStorePatch(input))
   const ref = storeRef(current.db, current.appId, storeId)
   const stores = serverMarketplaceStoresTarget
-  if (patch.fulfilment_methods) {
-    const existing = canonicalStore(await ref.get())
-    assertCanManageStore(existing, current)
-    if (!['draft', 'paused'].includes(existing.publication_state)) {
-      throw createError({
-        statusCode: 409,
-        statusMessage:
-          'Fulfilment methods can only change while a Store is draft or paused.',
-      })
-    }
-    const publishedOffers = await readStoreOffers(ref, true)
-    publishedOffers.forEach((offer) =>
-      assertOfferMethods(
-        { ...existing, fulfilment_methods: patch.fulfilment_methods! },
-        offer
-      )
-    )
-  }
   await runGuardedServerTransaction({ kind: 'runtime' }, async (mutations) => {
     const snapshot = await mutations.read(stores, storeId)
     const store = canonicalGuardedStore(storeId, snapshot)

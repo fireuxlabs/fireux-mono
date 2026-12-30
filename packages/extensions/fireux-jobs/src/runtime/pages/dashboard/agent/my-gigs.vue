@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-jobs/src/runtime/pages/dashboard/agent/my-gigs.vue -->
 <template>
   <UDashboardPanel id="dashboard-agent-hiring">
     <template #header>
@@ -9,7 +10,7 @@
         icon="i-lucide-users-round"
         color="neutral"
         title="Hiring pipeline"
-        description="Review applications, make offers and finish temporary engagements."
+        description="Review applications and make offers."
       />
 
       <UAlert
@@ -106,48 +107,6 @@
               Withdraw offer
             </UButton>
           </div>
-
-          <div v-if="item.engagement">
-            <div class="card__header">
-              <div>
-                <p>Engagement</p>
-                <p>
-                  {{ label(item.engagement.status) }}
-                  · {{ label(item.engagement.contract_type) }}
-                </p>
-              </div>
-              <div>
-                <UButton
-                  v-if="item.engagement.status === 'accepted'"
-                  size="sm"
-                  :loading="busyId === item.engagement.id"
-                  @click="engagementAction(item.engagement.id, 'start')"
-                >
-                  Start
-                </UButton>
-                <UButton
-                  v-if="['accepted', 'active'].includes(item.engagement.status)"
-                  size="sm"
-                  color="neutral"
-                  variant="soft"
-                  :disabled="Boolean(busyId)"
-                  @click="engagementAction(item.engagement.id, 'complete')"
-                >
-                  Complete
-                </UButton>
-                <UButton
-                  v-if="['accepted', 'active'].includes(item.engagement.status)"
-                  size="sm"
-                  color="error"
-                  variant="soft"
-                  :disabled="Boolean(busyId)"
-                  @click="engagementAction(item.engagement.id, 'cancel')"
-                >
-                  Cancel
-                </UButton>
-              </div>
-            </div>
-          </div>
         </UCard>
       </UPageGrid>
     </template>
@@ -156,9 +115,7 @@
 
 <script setup lang="ts">
 import { useAsyncData } from 'nuxt/app'
-
 import { watch } from 'vue'
-
 import { useAuth } from 'fireux-core/runtime/composables/fireux/firebase/useAuth'
 import { onMounted, ref } from 'vue'
 import {
@@ -166,14 +123,12 @@ import {
   useJobHiringCommands,
 } from '../../../job/composables/hiring/jobHiringClient'
 import type { JobApplicationAction } from '../../../job/models/job-application.model.ts'
-import type { JobEngagementAction } from '../../../job/models/job-engagement.model.ts'
 import type { JobApplicationView } from '../../../job/models/job-hiring.model.ts'
 
 const items = ref<JobApplicationView[]>([])
 const pending = ref(true)
 const {
   mutateJobApplicationRequest,
-  mutateJobEngagementRequest,
   captureIntent,
   scopeEpoch,
 } = useJobHiringCommands()
@@ -253,21 +208,6 @@ async function applicationAction(id: string, action: JobApplicationAction) {
   errorMessage.value = ''
   try {
     await mutateJobApplicationRequest(id, { action })
-    if (isCurrent()) await load()
-  } catch (error) {
-    if (isCurrent()) errorMessage.value = requestError(error)
-  } finally {
-    if (isCurrent()) busyId.value = ''
-  }
-}
-
-async function engagementAction(id: string, action: JobEngagementAction) {
-  if (busyId.value) return
-  const isCurrent = captureIntent()
-  busyId.value = id
-  errorMessage.value = ''
-  try {
-    await mutateJobEngagementRequest(id, { action })
     if (isCurrent()) await load()
   } catch (error) {
     if (isCurrent()) errorMessage.value = requestError(error)

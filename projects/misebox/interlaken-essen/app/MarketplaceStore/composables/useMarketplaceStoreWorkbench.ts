@@ -6,15 +6,11 @@ import { computed, reactive, ref, watch } from 'vue'
 import { useInterlakenCopy } from '@/composables/useInterlakenCopy'
 import { marketSections } from '@/content/market-sections'
 import type {
-  MarketplaceFulfilmentMethod,
-  MarketplaceOffer,
-  MarketplaceOfferState,
-  MarketplaceOrderStatus,
   MarketplaceStoreState,
 } from 'fireux-marketplace/runtime/marketplace-store/models/marketplace.model'
 
 export function useMarketplaceStoreWorkbench() {
-  const { copy, locale } = useInterlakenCopy()
+  const { copy } = useInterlakenCopy()
   const route = useRoute()
   const storeId = computed(() => {
     const id = route.params.storeId
@@ -23,9 +19,7 @@ export function useMarketplaceStoreWorkbench() {
   const marketplace = useMarketplaceCommands([storeId])
   const client = useMarketplaceClient(useFirebaseFetch)
   const detail = client.managedStore(storeId)
-  const sales = client.orders('seller', storeId)
   const store = computed(() => detail.data.value?.store)
-  const orders = computed(() => sales.data.value?.items ?? [])
   const state = ref<'loading' | 'idle' | 'saving' | 'error'>('loading')
   const message = ref('')
   watch(
@@ -33,26 +27,16 @@ export function useMarketplaceStoreWorkbench() {
     () => {
       state.value = 'idle'
       message.value = ''
-      Object.assign(storeForm, { name: '', description: '', locality: '', postcode: '', sections: [], methods: [] })
-      Object.assign(offerForm, { title: '', description: '', unit: '', price: '' })
-      for (const id of Object.keys(offerPrices)) delete offerPrices[id]
+      Object.assign(storeForm, { name: '', description: '', locality: '', postcode: '', sections: [] })
     },
     { flush: 'sync' }
   )
-  const offerPrices = reactive<Record<string, string>>({})
   const storeForm = reactive({
     name: '',
     description: '',
     locality: '',
     postcode: '',
     sections: [] as string[],
-    methods: [] as MarketplaceFulfilmentMethod[],
-  })
-  const offerForm = reactive({
-    title: '',
-    description: '',
-    unit: '',
-    price: '',
   })
 
   function fillStoreForm() {
@@ -62,12 +46,6 @@ export function useMarketplaceStoreWorkbench() {
     storeForm.locality = store.value.locality.label
     storeForm.postcode = store.value.locality.postal_code
     storeForm.sections = [...store.value.section_ids]
-    storeForm.methods = [...store.value.fulfilment_methods]
-    for (const offer of store.value.offers) {
-      offerPrices[offer.id] = offer.price
-        ? (offer.price.amount_minor / 100).toFixed(2)
-        : ''
-    }
   }
 
   async function load() {
@@ -75,10 +53,9 @@ export function useMarketplaceStoreWorkbench() {
     state.value = 'loading'
     message.value = ''
     try {
-      await Promise.all([detail.refresh(), sales.refresh()])
+      await detail.refresh()
       if (!isCurrent()) return
       if (detail.error.value) throw detail.error.value
-      if (sales.error.value) throw sales.error.value
       fillStoreForm()
       state.value = 'idle'
     } catch {
@@ -86,37 +63,6 @@ export function useMarketplaceStoreWorkbench() {
       state.value = 'error'
       message.value = copy('market_generic_error')
     }
-  }
-
-  function chf(value: string) {
-    const normalized = value.trim().replace(',', '.')
-    if (!normalized) return null
-    if (!/^\d+(?:\.\d{1,2})?$/.test(normalized)) {
-      throw new Error('Invalid CHF price')
-    }
-    return {
-      amount_minor: Math.round(Number(normalized) * 100),
-      currency_code: 'CHF',
-    }
-  }
-
-  function formatMoney(money: { amount_minor: number; currency_code: string }) {
-    return new Intl.NumberFormat(locale.value, {
-      style: 'currency',
-      currency: money.currency_code,
-    }).format(money.amount_minor / 100)
-  }
-
-  function orderStatusLabel(status: MarketplaceOrderStatus) {
-    return copy(
-      `market_order_${status}` as
-        | 'market_order_requested'
-        | 'market_order_accepted'
-        | 'market_order_ready'
-        | 'market_order_completed'
-        | 'market_order_rejected'
-        | 'market_order_cancelled'
-    )
   }
 
   function storeStateLabel(state: MarketplaceStoreState) {
@@ -129,19 +75,9 @@ export function useMarketplaceStoreWorkbench() {
     )
   }
 
-  function offerStateLabel(state: MarketplaceOfferState) {
-    return copy(
-      `market_offer_${state}` as
-        | 'market_offer_draft'
-        | 'market_offer_published'
-        | 'market_offer_unavailable'
-        | 'market_offer_archived'
-    )
-  }
-
   async function saveStore() {
     const isCurrent = marketplace.captureIntent()
-    if (!store.value || !storeForm.methods.length) return
+    if (!store.value) return
     state.value = 'saving'
     try {
       await marketplace.patchStore(store.value.id, {
@@ -152,9 +88,6 @@ export function useMarketplaceStoreWorkbench() {
           postal_code: storeForm.postcode.trim(),
         },
         section_ids: storeForm.sections,
-        ...(store.value.publication_state !== 'published'
-          ? { fulfilment_methods: storeForm.methods }
-          : {}),
       })
       if (!isCurrent()) return
       message.value = copy('market_store_saved')
@@ -181,114 +114,27 @@ export function useMarketplaceStoreWorkbench() {
     }
   }
 
-  async function addOffer() {
-    const isCurrent = marketplace.captureIntent()
-    if (!store.value) return
-    state.value = 'saving'
-    try {
-      await marketplace.createOffer(store.value.id, {
-        title: offerForm.title.trim(),
-        description: offerForm.description.trim(),
-        unit_label: offerForm.unit.trim(),
-        price: chf(offerForm.price),
-        section_ids: store.value.section_ids,
-        fulfilment_methods: store.value.fulfilment_methods,
-      })
-      if (!isCurrent()) return
-      Object.assign(offerForm, {
-        title: '',
-        description: '',
-        unit: '',
-        price: '',
-      })
-      await load()
-    } catch {
-      if (!isCurrent()) return
-      state.value = 'error'
-      message.value = copy('market_generic_error')
-    }
-  }
-
-  async function saveOfferPrice(offer: MarketplaceOffer) {
-    const isCurrent = marketplace.captureIntent()
-    if (!store.value) return
-    state.value = 'saving'
-    try {
-      await marketplace.patchOffer(store.value.id, offer.id, {
-        price: chf(offerPrices[offer.id] || ''),
-      })
-      if (!isCurrent()) return
-      await load()
-    } catch {
-      if (!isCurrent()) return
-      state.value = 'error'
-      message.value = copy('market_generic_error')
-    }
-  }
-
-  async function transitionOffer(offerId: string, next: MarketplaceOfferState) {
-    const isCurrent = marketplace.captureIntent()
-    if (!store.value) return
-    state.value = 'saving'
-    try {
-      await marketplace.transitionOffer(store.value.id, offerId, next)
-      if (!isCurrent()) return
-      await load()
-    } catch {
-      if (!isCurrent()) return
-      state.value = 'error'
-      message.value = copy('market_generic_error')
-    }
-  }
-
-  async function transitionOrder(
-    orderId: string,
-    next: MarketplaceOrderStatus
-  ) {
-    const isCurrent = marketplace.captureIntent()
-    state.value = 'saving'
-    try {
-      await marketplace.transitionOrder(orderId, next)
-      if (!isCurrent()) return
-      await load()
-    } catch {
-      if (!isCurrent()) return
-      state.value = 'error'
-      message.value = copy('market_generic_error')
-    }
-  }
-
-  watch([detail.status, sales.status], (statuses) => {
+  watch(detail.status, (status) => {
     if (state.value === 'saving') return
-    if (statuses.includes('error')) {
+    if (status === 'error') {
       state.value = 'error'
       message.value = copy('market_generic_error')
     } else {
-      state.value = statuses.includes('pending') ? 'loading' : 'idle'
+      state.value = status === 'pending' ? 'loading' : 'idle'
       message.value = ''
     }
   }, { immediate: true })
   watch(() => store.value?.id, id => { if (id) fillStoreForm() })
 
   return {
-    addOffer,
     copy,
-    formatMoney,
     marketSections,
     message,
-    offerForm,
-    offerPrices,
-    offerStateLabel,
-    orderStatusLabel,
-    orders,
-    saveOfferPrice,
     saveStore,
     state,
     store,
     storeForm,
     storeStateLabel,
     submitStore,
-    transitionOffer,
-    transitionOrder,
   }
 }

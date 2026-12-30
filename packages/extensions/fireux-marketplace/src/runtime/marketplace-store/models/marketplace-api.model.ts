@@ -1,12 +1,7 @@
 // packages/extensions/fireux-marketplace/src/runtime/marketplace-store/models/marketplace-api.model.ts
-import type { FinancialMoney } from 'fireux-finance/runtime/models/money.model'
 import type {
   MarketplaceFulfilmentMethod,
   MarketplaceLocality,
-  MarketplaceOffer,
-  MarketplaceOfferState,
-  MarketplaceOrder,
-  MarketplaceOrderStatus,
   MarketplaceStore,
   MarketplaceStoreState,
 } from './marketplace.model.ts'
@@ -24,38 +19,8 @@ export type MarketplaceStoreCreateIntent = Pick<
 >
 
 export type MarketplaceStorePatchIntent = Partial<
-  Omit<MarketplaceStoreCreateIntent, 'slug'>
+  Omit<MarketplaceStoreCreateIntent, 'slug' | 'fulfilment_methods'>
 >
-
-export type MarketplaceOfferCreateIntent = Pick<
-  MarketplaceOffer,
-  | 'title'
-  | 'description'
-  | 'unit_label'
-  | 'price'
-  | 'section_ids'
-  | 'fulfilment_methods'
->
-
-export type MarketplaceOfferPatchIntent = Partial<MarketplaceOfferCreateIntent>
-
-export type MarketplaceOrderCreateIntent = {
-  store_id: string
-  lines: Array<{ offer_id: string; quantity: number }>
-  fulfilment_method: MarketplaceFulfilmentMethod
-  delivery_address?: string
-  buyer_note?: string
-}
-
-export type MarketplaceOfferDirectoryEntry = {
-  id: string
-  title: string
-  description: string
-  unit_label: string
-  price: FinancialMoney
-  section_ids: string[]
-  fulfilment_methods: MarketplaceFulfilmentMethod[]
-}
 
 export type MarketplaceStoreDirectoryEntry = {
   id: string
@@ -68,7 +33,6 @@ export type MarketplaceStoreDirectoryEntry = {
   section_ids: string[]
   fulfilment_methods: MarketplaceFulfilmentMethod[]
   publication_state?: MarketplaceStoreState
-  offers?: MarketplaceOfferDirectoryEntry[]
 }
 
 export type MarketplaceStoreDirectoryPage = {
@@ -80,10 +44,6 @@ export type MarketplaceStoreDetailResponse = {
   store: MarketplaceStoreDirectoryEntry
 }
 
-export type ManagedMarketplaceStore = MarketplaceStore & {
-  offers: MarketplaceOffer[]
-}
-
 export type ManagedMarketplaceStoresResponse = {
   items: MarketplaceStore[]
   role: 'user' | 'admin' | 'dev'
@@ -91,25 +51,11 @@ export type ManagedMarketplaceStoresResponse = {
 }
 
 export type ManagedMarketplaceStoreResponse = {
-  store: ManagedMarketplaceStore
-}
-
-export type MarketplaceOrdersResponse = {
-  items: MarketplaceOrder[]
-  view: 'buyer' | 'seller'
-  truncated: boolean
+  store: MarketplaceStore
 }
 
 export type MarketplaceStoreModerationIntent = {
-  action: 'approve' | 'return' | 'pause' | 'resume'
-}
-
-export type MarketplaceOfferTransitionIntent = {
-  state: MarketplaceOfferState
-}
-
-export type MarketplaceOrderTransitionIntent = {
-  status: MarketplaceOrderStatus
+  action: 'approve' | 'return' | 'pause'
 }
 
 export type MarketplaceMutationResponse<T> = {

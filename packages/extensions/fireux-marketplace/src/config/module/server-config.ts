@@ -42,36 +42,6 @@ const serverHandlers = [
     handler: './runtime/server/api/marketplace/stores/[storeId]/submit.post',
   },
   {
-    route: '/api/marketplace/stores/:storeId/offers',
-    method: 'post',
-    handler: './runtime/server/api/marketplace/stores/[storeId]/offers.post',
-  },
-  {
-    route: '/api/marketplace/stores/:storeId/offers/:offerId',
-    method: 'patch',
-    handler: './runtime/server/api/marketplace/stores/[storeId]/offers/[offerId].patch',
-  },
-  {
-    route: '/api/marketplace/stores/:storeId/offers/:offerId/transition',
-    method: 'post',
-    handler: './runtime/server/api/marketplace/stores/[storeId]/offers/[offerId]/transition.post',
-  },
-  {
-    route: '/api/marketplace/orders',
-    method: 'get',
-    handler: './runtime/server/api/marketplace/orders.get',
-  },
-  {
-    route: '/api/marketplace/orders',
-    method: 'post',
-    handler: './runtime/server/api/marketplace/orders.post',
-  },
-  {
-    route: '/api/marketplace/orders/:orderId/transition',
-    method: 'post',
-    handler: './runtime/server/api/marketplace/orders/[orderId]/transition.post',
-  },
-  {
     route: '/api/admin/marketplace/stores',
     method: 'get',
     handler: './runtime/server/api/admin/marketplace/stores.get',

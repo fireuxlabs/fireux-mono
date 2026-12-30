@@ -1,22 +1,23 @@
+<!-- packages/extensions/fireux-jobs/src/runtime/pages/dashboard/professional/my-jobs.vue -->
 <template>
   <UDashboardPanel id="dashboard-professional-my-work">
     <template #header>
-      <FireLayoutsDashboardNavbar title="Applications & work" />
+      <FireLayoutsDashboardNavbar title="Applications" />
     </template>
 
     <template #body>
       <UAlert
         icon="i-lucide-briefcase"
         color="neutral"
-        title="Applications and work"
-        description="Track applications, accept direct-employment offers and follow active work."
+        title="Applications"
+        description="Track applications and employer offers."
       />
 
       <UAlert
         v-if="errorMessage"
         color="error"
         variant="soft"
-        title="Applications & work unavailable"
+        title="Applications unavailable"
         :description="errorMessage"
       />
 
@@ -64,37 +65,9 @@
             color="primary"
             variant="soft"
             title="The employer has made an offer"
-            description="Before accepting, review the job terms. The named employer—not the platform—will employ and pay you directly."
           />
 
-          <div v-if="item.application.status === 'offered'">
-            <UCheckbox
-              v-model="acceptedTerms[item.application.id]"
-              label="I understand that the employer will employ and pay me directly."
-            />
-            <div>
-              <UButton
-                size="sm"
-                icon="i-lucide-handshake"
-                :disabled="!acceptedTerms[item.application.id]"
-                :loading="busyId === item.application.id"
-                @click="act(item.application.id, 'accept')"
-              >
-                Accept offer
-              </UButton>
-              <UButton
-                size="sm"
-                color="neutral"
-                variant="soft"
-                :disabled="Boolean(busyId)"
-                @click="act(item.application.id, 'withdraw')"
-              >
-                Withdraw
-              </UButton>
-            </div>
-          </div>
-
-          <div v-else-if="item.application.status === 'submitted'">
+          <div v-if="['submitted', 'offered'].includes(item.application.status)">
             <UButton
               size="sm"
               color="neutral"
@@ -105,13 +78,6 @@
               Withdraw application
             </UButton>
           </div>
-
-          <div v-if="item.engagement">
-            <p>Engagement</p>
-            <p>
-              {{ statusLabel(item.engagement.status) }}
-            </p>
-          </div>
         </UCard>
       </UPageGrid>
     </template>
@@ -120,11 +86,8 @@
 
 <script setup lang="ts">
 import { useAsyncData } from 'nuxt/app'
-
-import { watch } from 'vue'
-
 import { useAuth } from 'fireux-core/runtime/composables/fireux/firebase/useAuth'
-import { onMounted, reactive, ref } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import {
   fetchJobApplications,
   useJobHiringCommands,
@@ -146,7 +109,6 @@ watch(
   },
   { flush: 'sync' }
 )
-const acceptedTerms = reactive<Record<string, boolean>>({})
 
 function label(value: string): string {
   return value
@@ -211,12 +173,7 @@ async function act(id: string, action: JobApplicationAction) {
   busyId.value = id
   errorMessage.value = ''
   try {
-    await mutateJobApplicationRequest(id, {
-      action,
-      ...(action === 'accept'
-        ? { accept_direct_employment_terms: acceptedTerms[id] === true }
-        : {}),
-    })
+    await mutateJobApplicationRequest(id, { action })
     if (isCurrent()) await load()
   } catch (error) {
     if (isCurrent()) errorMessage.value = requestError(error)
@@ -232,7 +189,7 @@ definePageMeta({
   nav: {
     visibility: { modules: ['fireux-jobs'], profiles: ['professional'] },
     key: 'dashboard-professional-my-work',
-    label: 'Applications & work',
+    label: 'Applications',
     icon: 'i-lucide-briefcase-business',
     position: 'middle',
     desktop: false,

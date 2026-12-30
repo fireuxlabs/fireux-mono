@@ -1,5 +1,4 @@
 // projects/misebox/interlaken-essen/app/composables/usePersonalMarketplace.ts
-
 import { useMarketplaceCommands } from 'fireux-marketplace/runtime/marketplace-store/composables/useMarketplaceCommands'
 import { useMarketplaceClient } from 'fireux-marketplace/runtime/marketplace-store/composables/useMarketplaceClient'
 
@@ -10,7 +9,6 @@ import type {
 import { useInterlakenCopy } from '@/composables/useInterlakenCopy'
 import { computed, ref, watch } from 'vue'
 import type {
-  MarketplaceOrderStatus,
   MarketplaceStoreState,
 } from 'fireux-marketplace/runtime/marketplace-store/models/marketplace.model'
 
@@ -22,7 +20,7 @@ type SettingsMessageKey =
   | 'account_settings_save_error'
 
 export function usePersonalMarketplace() {
-  const { copy, locale } = useInterlakenCopy()
+  const { copy } = useInterlakenCopy()
   const marketplace = useMarketplaceCommands()
 
   const { auth, user: authUser } = useAuth()
@@ -34,14 +32,6 @@ export function usePersonalMarketplace() {
   const registered = computed(() => authPhase.value === 'signed-in')
 
   const activeSurface = ref<PersonalSurface>('buyer')
-  const orderActionId = ref('')
-  watch(
-    marketplace.scopeEpoch,
-    () => {
-      orderActionId.value = ''
-    },
-    { flush: 'sync' }
-  )
   const deliveryAddress = ref('')
   const settingsState = ref<SettingsState>('idle')
   const settingsMessageKey = ref<SettingsMessageKey | null>(null)
@@ -55,9 +45,7 @@ export function usePersonalMarketplace() {
   const accountProfile = computed(() => account.data.value?.profile ?? null)
   const client = useMarketplaceClient(useFirebaseFetch)
   const stores = client.managedStores()
-  const orders = client.orders('buyer')
   const managedStores = computed(() => stores.data.value?.items ?? [])
-  const buyerOrders = computed(() => orders.data.value?.items ?? [])
   const sellerEnabled = computed(() => managedStores.value.length > 0)
 
   const surfaceTabsLabel = computed(() =>
@@ -98,10 +86,10 @@ export function usePersonalMarketplace() {
   )
 
   watch(
-    [account.data, account.pending, account.error, stores.error, orders.error],
+    [account.data, account.pending, account.error, stores.error],
     () => {
       if (!registered.value || settingsState.value === 'saving') return
-      if (account.error.value || stores.error.value || orders.error.value) {
+      if (account.error.value || stores.error.value) {
         settingsState.value = 'error'
         settingsMessageKey.value = 'account_settings_load_error'
         return
@@ -129,25 +117,6 @@ export function usePersonalMarketplace() {
     { immediate: true }
   )
 
-  function formatMoney(money: { amount_minor: number; currency_code: string }) {
-    return new Intl.NumberFormat(locale.value, {
-      style: 'currency',
-      currency: money.currency_code,
-    }).format(money.amount_minor / 100)
-  }
-
-  function orderStatusLabel(status: MarketplaceOrderStatus) {
-    return copy(
-      `market_order_${status}` as
-        | 'market_order_requested'
-        | 'market_order_accepted'
-        | 'market_order_ready'
-        | 'market_order_completed'
-        | 'market_order_rejected'
-        | 'market_order_cancelled'
-    )
-  }
-
   function storeStateLabel(state: MarketplaceStoreState) {
     return copy(
       `market_store_${state}` as
@@ -156,18 +125,6 @@ export function usePersonalMarketplace() {
         | 'market_store_published'
         | 'market_store_paused'
     )
-  }
-
-  async function cancelBuyerOrder(orderId: string) {
-    if (orderActionId.value) return
-    const isCurrent = marketplace.captureIntent()
-    orderActionId.value = orderId
-    try {
-      await marketplace.transitionOrder(orderId, 'cancelled')
-      if (isCurrent()) await orders.refresh()
-    } finally {
-      if (isCurrent()) orderActionId.value = ''
-    }
   }
 
   async function saveSettings() {
@@ -212,14 +169,9 @@ export function usePersonalMarketplace() {
     profileEditorOpen,
     activeSurface,
     authPhase,
-    buyerOrders,
-    cancelBuyerOrder,
     copy,
     deliveryAddress,
-    formatMoney,
     managedStores,
-    orderActionId,
-    orderStatusLabel,
     profileAvatarSrc,
     profileDisplayName,
     profileInitials,

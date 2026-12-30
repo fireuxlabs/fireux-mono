@@ -1,9 +1,9 @@
+// packages/extensions/fireux-jobs/src/runtime/job/server/hiring/views.ts
 import type { DocumentSnapshot } from 'firebase-admin/firestore'
 import {
   getRuntimeFirestore,
   getRuntimeIdentityFirestore,
 } from 'fireux-core/runtime/server/utils/getRuntimeFirestore'
-import { JobEngagementStorage } from '../../models/job-engagement.model.ts'
 import type {
   JobApplicationResponse,
   JobApplicationView,
@@ -13,13 +13,7 @@ import { JobStorage } from '../../models/job.model.ts'
 import { ProfessionalStorage } from '../../../user/utils/profiles/Professional/professional.ts'
 import type { JobApplication } from '../../models/job-application.model.ts'
 import type { JobServerScope } from '../core/runtime.ts'
-import {
-  canonicalEngagement,
-  canonicalJob,
-  fail,
-  record,
-  text,
-} from './records.ts'
+import { canonicalJob, fail, record, text } from './records.ts'
 
 function publicCandidate(
   id: string,
@@ -60,33 +54,22 @@ export async function hydrateViews(
   const candidateIds = includeCandidates
     ? Array.from(new Set(applications.map((item) => item.candidate_user_id)))
     : []
-  const [jobSnapshots, engagementSnapshots, candidateSnapshots] =
-    await Promise.all([
-      db.getAll(
-        ...jobIds.map((id) => db.collection(JobStorage.collection).doc(id))
-      ),
-      db.getAll(
-        ...applications.map((item) =>
-          db.collection(JobEngagementStorage.collection).doc(item.id)
-        )
-      ),
-      candidateIds.length
-        ? identityDb.getAll(
-            ...candidateIds.map((id) =>
-              identityDb.doc(
-                `users/${id}/profiles/${ProfessionalStorage.document}`
-              )
+  const [jobSnapshots, candidateSnapshots] = await Promise.all([
+    db.getAll(
+      ...jobIds.map((id) => db.collection(JobStorage.collection).doc(id))
+    ),
+    candidateIds.length
+      ? identityDb.getAll(
+          ...candidateIds.map((id) =>
+            identityDb.doc(
+              `users/${id}/profiles/${ProfessionalStorage.document}`
             )
           )
-        : Promise.resolve([] as DocumentSnapshot[]),
-    ])
+        )
+      : Promise.resolve([] as DocumentSnapshot[]),
+  ])
   const jobs = new Map(
     jobSnapshots.map((snapshot) => [snapshot.id, canonicalJob(snapshot)])
-  )
-  const engagements = new Map(
-    engagementSnapshots
-      .filter((snapshot) => snapshot.exists)
-      .map((snapshot) => [snapshot.id, canonicalEngagement(snapshot)])
   )
   const candidates = new Map(
     candidateSnapshots.map((snapshot) => [
@@ -112,7 +95,6 @@ export async function hydrateViews(
       candidate: includeCandidates
         ? (candidates.get(application.candidate_user_id) ?? null)
         : null,
-      engagement: engagements.get(application.id) ?? null,
     }
   })
 }

@@ -1,7 +1,7 @@
 {
   "name": "fireux-marketplace",
   "version": "0.1.0",
-  "description": "App-scoped multi-vendor marketplace and offline order requests for FireUX apps",
+  "description": "App-scoped multi-vendor marketplace for FireUX apps",
   "private": true,
   "type": "module",
   "exports": {
@@ -15,7 +15,6 @@
   },
   "dependencies": {
     "fireux-core": "workspace:*",
-    "fireux-finance": "workspace:*",
     "@nuxt/kit": "catalog:",
     "h3": "catalog:"
   },

@@ -5,7 +5,6 @@ import type {
   ManagedMarketplaceStoreResponse,
   ManagedMarketplaceStoresResponse,
   MarketplaceAdminStoresResponse,
-  MarketplaceOrdersResponse,
   MarketplaceStoreDetailResponse,
   MarketplaceStoreDirectoryPage,
 } from '../models/marketplace-api.model.ts'
@@ -37,17 +36,6 @@ export function useMarketplaceClient(useFirebaseFetch: typeof useFetch) {
       { enabled: () => enabled.value && !!toValue(storeId) }
     )
 
-  const orders = (view: 'buyer' | 'seller', storeId: MaybeRefOrGetter<string> = '') =>
-    useFirebaseFetch<MarketplaceOrdersResponse>(
-      () => {
-        const query = new URLSearchParams({ view })
-        const id = toValue(storeId)
-        if (id) query.set('storeId', id)
-        return `/api/marketplace/orders?${query}`
-      },
-      { enabled: () => enabled.value && (view === 'buyer' || !!toValue(storeId)) }
-    )
-
   const adminStores = () =>
     useFirebaseFetch<MarketplaceAdminStoresResponse>('/api/admin/marketplace/stores', { enabled })
 
@@ -57,7 +45,6 @@ export function useMarketplaceClient(useFirebaseFetch: typeof useFetch) {
     previewStore,
     managedStores,
     managedStore,
-    orders,
     adminStores,
   }
 }

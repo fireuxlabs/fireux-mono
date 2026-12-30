@@ -1,3 +1,4 @@
+// projects/misebox/interlaken-essen/app/content/sproochli-copy-account.ts
 import { defineInterlakenCopyEntries } from './sproochli-copy-entry.ts'
 
 export const interlakenAccountCopyEntries =
@@ -18,9 +19,9 @@ export const interlakenAccountCopyEntries =
       gsw: 'Mis Interlaken Essen',
     },
     account_guest_intro: {
-      en: 'Sign in to keep your orders and offers together in one place.',
-      de: 'Melden Sie sich an, um Ihre Bestellungen und Angebote an einem Ort im Blick zu behalten.',
-      gsw: 'Mäld di aa, de hesch dini Bestellige und Agebot a eim Ort.',
+      en: 'Sign in to manage your account.',
+      de: 'Melden Sie sich an, um Ihr Konto zu verwalten.',
+      gsw: 'Mäld di aa, für dis Konto z verwalte.',
     },
     account_sign_in: {
       en: 'Sign in',
@@ -41,21 +42,6 @@ export const interlakenAccountCopyEntries =
       en: 'For you',
       de: 'Für Sie',
       gsw: 'Für di',
-    },
-    account_orders_title: {
-      en: 'Orders',
-      de: 'Bestellungen',
-      gsw: 'Bestellige',
-    },
-    account_orders_empty: {
-      en: 'No orders yet.',
-      de: 'Noch keine Bestellungen.',
-      gsw: 'No kei Bestellige.',
-    },
-    account_browse_offers: {
-      en: 'Browse offers',
-      de: 'Angebote ansehen',
-      gsw: 'Zum Agebot',
     },
     account_settings_kicker: {
       en: 'Settings',
@@ -92,26 +78,6 @@ export const interlakenAccountCopyEntries =
       de: 'Von Ihnen',
       gsw: 'Vo dir',
     },
-    account_offer_kicker: {
-      en: 'Your offer',
-      de: 'Ihr Angebot',
-      gsw: 'Dis Agebot',
-    },
-    account_products_title: {
-      en: 'Products',
-      de: 'Produkte',
-      gsw: 'Produkte',
-    },
-    account_products_empty: {
-      en: 'No products yet.',
-      de: 'Noch keine Produkte.',
-      gsw: 'No kei Produkt.',
-    },
-    account_offer_something: {
-      en: 'Offer something',
-      de: 'Etwas anbieten',
-      gsw: 'Öppis aabüte',
-    },
     account_settings_load_error: {
       en: 'Your settings could not be loaded.',
       de: 'Ihre Einstellungen konnten nicht geladen werden.',
@@ -133,8 +99,8 @@ export const interlakenAccountCopyEntries =
       gsw: 'Lokals Profil bearbeite',
     },
     account_seo_description: {
-      en: 'Your orders, products and settings at Interlaken Essen.',
-      de: 'Ihre Bestellungen, Produkte und Einstellungen bei Interlaken Essen.',
-      gsw: 'Dini Bestellige, Produkte und Istellige bi Interlaken Essen.',
+      en: 'Your account settings at Interlaken Essen.',
+      de: 'Ihre Kontoeinstellungen bei Interlaken Essen.',
+      gsw: 'Dini Kontoistellige bi Interlaken Essen.',
     },
   })

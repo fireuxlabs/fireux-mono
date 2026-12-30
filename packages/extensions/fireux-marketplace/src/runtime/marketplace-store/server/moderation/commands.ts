@@ -17,14 +17,12 @@ import {
   canonicalStore,
   canonicalGuardedStore,
   privateRead,
-  readStoreOffers,
   requireMarketplaceAdmin,
   sortRecent,
   storeRef,
   storesRef,
   text,
 } from '../core/authority'
-import { assertOfferMethods } from '../offers/commands'
 
 export async function listAdminMarketplaceStores(
   event: H3Event
@@ -51,7 +49,6 @@ export const MODERATION_TRANSITIONS: Record<
   approve: { from: 'pending_review', to: 'published' },
   return: { from: 'pending_review', to: 'draft' },
   pause: { from: 'published', to: 'paused' },
-  resume: { from: 'paused', to: 'published' },
 }
 
 export async function moderateMarketplaceStore(
@@ -82,10 +79,6 @@ export async function moderateMarketplaceStore(
         statusMessage:
           'Choose collection or local delivery before publishing the Store.',
       })
-    }
-    if (transition.from === 'paused') {
-      const publishedOffers = await readStoreOffers(ref, true)
-      publishedOffers.forEach((offer) => assertOfferMethods(store, offer))
     }
   }
   const stores = serverMarketplaceStoresTarget

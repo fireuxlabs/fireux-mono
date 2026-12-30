@@ -1,9 +1,6 @@
+// packages/extensions/fireux-jobs/src/runtime/job/models/job-hiring.model.ts
 import type { JobApplication } from './job-application.model.ts'
-import type { JobEngagement } from './job-engagement.model.ts'
-import type {
-  JobContractType,
-  JobManagementMode,
-} from './job.model.ts'
+import type { JobContractType, JobManagementMode } from './job.model.ts'
 
 export type JobHiringJobSummary = {
   id: string
@@ -25,7 +22,6 @@ export type JobApplicationView = {
   application: JobApplication
   job: JobHiringJobSummary
   candidate: JobHiringCandidateSummary | null
-  engagement: JobEngagement | null
 }
 
 export type JobApplicationListScope = 'candidate' | 'employer'
@@ -39,4 +35,3 @@ export type JobApplicationListResponse = {
 export type JobApplicationResponse = {
   item: JobApplicationView
 }
-

@@ -1,3 +1,4 @@
+// packages/extensions/fireux-jobs/src/config/module/server-config.ts
 // Concurrent edit — 2026-07-20 13:42 CEST — Public profile projection: register bounded Agent and Professional routes.
 // Concurrent edit — 2026-07-20 17:44 CEST — Repo Efficiency Pass 2 of 6: register trusted Jobs profile provisioners.
 // Concurrent edit — 2026-07-21 12:53 CEST — Job reads: register bounded Directory and exact detail routes.
@@ -64,11 +65,6 @@ const serverHandlers = [
     route: '/api/internal/job-applications/:id',
     method: 'patch',
     handler: './runtime/server/api/internal/job-applications/[id].patch',
-  },
-  {
-    route: '/api/internal/job-engagements/:id',
-    method: 'patch',
-    handler: './runtime/server/api/internal/job-engagements/[id].patch',
   },
   {
     route: '/api/jobs',

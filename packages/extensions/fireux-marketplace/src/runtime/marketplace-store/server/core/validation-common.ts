@@ -1,5 +1,4 @@
-import type { FinancialMoney } from 'fireux-finance/runtime/models/money.model'
-import { requireFinancialMoney } from 'fireux-finance/runtime/utils/money'
+// packages/extensions/fireux-marketplace/src/runtime/marketplace-store/server/core/validation-common.ts
 import {
   MARKETPLACE_FULFILMENT_METHODS,
   type MarketplaceFulfilmentMethod,
@@ -116,20 +115,5 @@ export const locality = (value: unknown) => {
   return {
     label: marketplaceText(data.label, 'Locality', 1, 80),
     postal_code: postalCode,
-  }
-}
-
-export const price = (value: unknown): FinancialMoney | null => {
-  if (value === null || value === undefined) return null
-  try {
-    const money = requireFinancialMoney(value, {
-      allowNegative: false,
-      allowZero: false,
-      label: 'Offer price',
-    })
-    if (money.currency_code !== 'CHF') fail('Offer price must use CHF.')
-    return money
-  } catch (error) {
-    fail(error instanceof Error ? error.message : 'Offer price is invalid.')
   }
 }

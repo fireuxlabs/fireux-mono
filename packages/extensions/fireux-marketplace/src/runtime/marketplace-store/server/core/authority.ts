@@ -1,3 +1,4 @@
+// packages/extensions/fireux-marketplace/src/runtime/marketplace-store/server/core/authority.ts
 import type {
   DocumentReference,
   DocumentSnapshot,
@@ -7,27 +8,17 @@ import { createError, setHeader, setResponseHeaders, type H3Event } from 'h3'
 import { requireFirebaseBearerUser } from 'fireux-core/runtime/server/utils/auth/bearer'
 import { getRuntimeFirestore } from 'fireux-core/runtime/server/utils/getRuntimeFirestore'
 import {
-  MarketplaceOfferStorage,
-  MarketplaceOrderStorage,
   MarketplaceStoreStorage,
   MarketplaceStoreTeamStorage,
-  type MarketplaceOffer,
-  type MarketplaceOrder,
   type MarketplaceStore,
 } from '../../models/marketplace.model.ts'
 import { readMarketplaceServerScope } from './runtime'
 import {
-  canonicalMarketplaceOffer as validateOffer,
-  canonicalMarketplaceOrder as validateOrder,
   canonicalMarketplaceStore as validateStore,
   MarketplaceValidationError,
 } from './validation'
 
 export const STORE_LIMIT = 100
-
-export const OFFER_LIMIT = 100
-
-export const ORDER_LIMIT = 100
 
 export type MemberRole = 'user' | 'admin' | 'dev'
 
@@ -83,32 +74,6 @@ export function canonicalGuardedStore(
   } as DocumentSnapshot)
 }
 
-export function canonicalOffer(
-  snapshot: DocumentSnapshot | undefined
-): MarketplaceOffer {
-  if (!snapshot?.exists) {
-    throw createError({ statusCode: 404, statusMessage: 'Offer not found.' })
-  }
-  try {
-    return validateOffer(snapshot.id, snapshot.data())
-  } catch {
-    return invalidStored('Offer')
-  }
-}
-
-export function canonicalOrder(
-  snapshot: DocumentSnapshot | undefined
-): MarketplaceOrder {
-  if (!snapshot?.exists) {
-    throw createError({ statusCode: 404, statusMessage: 'Order not found.' })
-  }
-  try {
-    return validateOrder(snapshot.id, snapshot.data())
-  } catch {
-    return invalidStored('Order')
-  }
-}
-
 export function appRef(db: Firestore, appId: string) {
   return db.doc(`apps/${appId}`)
 }
@@ -131,14 +96,6 @@ export function storeTeamRef(store: DocumentReference) {
 
 export function storeAppId(store: MarketplaceStore) {
   return store.management.mode === 'app' ? store.management.app_id : ''
-}
-
-export function offersRef(store: DocumentReference) {
-  return store.collection(MarketplaceOfferStorage.collection)
-}
-
-export function ordersRef(store: DocumentReference) {
-  return store.collection(MarketplaceOrderStorage.collection)
 }
 
 export function validMemberRole(
@@ -249,23 +206,4 @@ export function sortRecent<T extends { updated: unknown; id: string }>(
       stampMillis(right.updated) - stampMillis(left.updated) ||
       left.id.localeCompare(right.id)
   )
-}
-
-export async function readStoreOffers(
-  ref: DocumentReference,
-  publishedOnly = false
-): Promise<MarketplaceOffer[]> {
-  let query = offersRef(ref).limit(OFFER_LIMIT + 1)
-  if (publishedOnly)
-    query = offersRef(ref)
-      .where('state', '==', 'published')
-      .limit(OFFER_LIMIT + 1)
-  const snapshot = await query.get()
-  if (snapshot.size > OFFER_LIMIT) {
-    throw createError({
-      statusCode: 503,
-      statusMessage: 'Store has too many offers to project safely.',
-    })
-  }
-  return snapshot.docs.map(canonicalOffer)
 }

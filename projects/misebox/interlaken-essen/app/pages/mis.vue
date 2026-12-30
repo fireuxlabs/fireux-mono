@@ -111,45 +111,6 @@
               <article class="market-personal__section">
                 <header class="market-personal__section-header">
                   <span class="market-personal__section-icon">
-                    <UIcon name="i-lucide-receipt-text" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p class="market-personal__section-kicker">
-                      {{ copy('buy') }}
-                    </p>
-                    <h3>{{ copy('account_orders_title') }}</h3>
-                  </div>
-                </header>
-
-                <div v-if="buyerOrders.length" class="market-personal__records">
-                  <article v-for="order in buyerOrders" :key="order.id">
-                    <div>
-                      <strong>{{ order.store_name }}</strong>
-                      <span>{{ orderStatusLabel(order.status) }}</span>
-                    </div>
-                    <strong>{{ formatMoney(order.total) }}</strong>
-                    <button
-                      v-if="order.status === 'requested'"
-                      type="button"
-                      :disabled="orderActionId === order.id"
-                      @click="cancelBuyerOrder(order.id)"
-                    >
-                      {{ copy('market_cancel_order') }}
-                    </button>
-                  </article>
-                </div>
-                <div v-else class="market-personal__empty">
-                  <p>{{ copy('account_orders_empty') }}</p>
-                  <NuxtLink to="/choufe">
-                    {{ copy('account_browse_offers') }}
-                    <UIcon name="i-lucide-arrow-right" aria-hidden="true" />
-                  </NuxtLink>
-                </div>
-              </article>
-
-              <article class="market-personal__section">
-                <header class="market-personal__section-header">
-                  <span class="market-personal__section-icon">
                     <UIcon name="i-lucide-map-pin-house" aria-hidden="true" />
                   </span>
                   <div>
@@ -241,10 +202,7 @@
                     <UIcon name="i-lucide-package-open" aria-hidden="true" />
                   </span>
                   <div>
-                    <p class="market-personal__section-kicker">
-                      {{ copy('account_offer_kicker') }}
-                    </p>
-                    <h3>{{ copy('account_products_title') }}</h3>
+                    <h3>{{ copy('market_my_stores') }}</h3>
                   </div>
                 </header>
 
@@ -264,28 +222,6 @@
                   </NuxtLink>
                   <NuxtLink to="/mis/stores">
                     <strong>{{ copy('market_manage_stores') }}</strong>
-                    <UIcon name="i-lucide-arrow-right" aria-hidden="true" />
-                  </NuxtLink>
-                </div>
-              </article>
-
-              <article class="market-personal__section">
-                <header class="market-personal__section-header">
-                  <span class="market-personal__section-icon">
-                    <UIcon name="i-lucide-clipboard-list" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p class="market-personal__section-kicker">
-                      {{ copy('sell') }}
-                    </p>
-                    <h3>{{ copy('account_orders_title') }}</h3>
-                  </div>
-                </header>
-
-                <div class="market-personal__empty">
-                  <p>{{ copy('market_manage_stores') }}</p>
-                  <NuxtLink to="/mis/stores">
-                    {{ copy('market_orders') }}
                     <UIcon name="i-lucide-arrow-right" aria-hidden="true" />
                   </NuxtLink>
                 </div>
@@ -331,14 +267,9 @@ const {
   profileEditorOpen,
   activeSurface,
   authPhase,
-  buyerOrders,
-  cancelBuyerOrder,
   copy,
   deliveryAddress,
-  formatMoney,
   managedStores,
-  orderActionId,
-  orderStatusLabel,
   profileAvatarSrc,
   profileDisplayName,
   profileInitials,

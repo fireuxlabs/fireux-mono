@@ -40,27 +40,13 @@ server handlers, Firestore Rules, and executable guards remain authority.
 
 ## Marketplace boundary
 
-A marketplace is a publication and customer-order channel, not Supplier
-authority.
+Supplier owns the source catalogue, including Items, pack terms, availability,
+lead times and minimum quantities. A Supplier can appear in multiple
+marketplaces with one identity.
 
-- Supplier composes organization identity and media from its canonical Business
-  and explicitly linked Place. Supplier owns Items, pack terms, availability, lead times
-  and minimum quantities.
-- A marketplace-owned listing references one `supplier_id` and selects which
-  Supplier Items it publishes. It may add App-local sections, editorial copy,
-  publication state, and supported customer fulfilment choices.
-- Customer baskets and Orders remain marketplace-owned and are partitioned by
-  Supplier. They reference `supplier_id` and `supplier_item_id`; they do not
-  copy Supplier or Item authority.
-- A Supplier may be listed in more than one marketplace without acquiring a
-  second identity or Workspace.
-
-Marketplace Store is a separate root Workspace Entity. It owns Store Team,
-offers, customer baskets, and marketplace Orders beneath
-`marketplace-stores/{storeId}`. A Store may reference Suppliers and Supplier
-Items for publication without becoming their authority. The App-nested Store
-prototype is migration input only; do not preserve it through a compatibility
-adapter.
+[Shop](marketplace.md) reads published listings from `marketplace-stores`.
+It does not join Supplier Items or own their source data. The removal of
+MarketplaceOffer and MarketplaceOrder code left existing storage intact.
 
 ## Current source
 

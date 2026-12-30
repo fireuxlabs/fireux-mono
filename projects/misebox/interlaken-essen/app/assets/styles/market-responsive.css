@@ -1,3 +1,4 @@
+/* projects/misebox/interlaken-essen/app/assets/styles/market-responsive.css */
 @media (max-width: 64rem) {
   .market-app {
     overflow: visible;
@@ -284,8 +285,6 @@
     font-size: clamp(3.4rem, 17vw, 5.2rem);
   }
 
-  .market-storefront__offers > header,
-  .market-storefront__offer-grid,
   .market-storefront__interest {
     grid-template-columns: 1fr;
   }
@@ -312,7 +311,6 @@
   .market-action,
   .market-section-link,
   .market-seller-card,
-  .market-storefront__offer,
   .market-account--avatar {
     transition: none;
   }

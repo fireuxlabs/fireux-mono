@@ -1,3 +1,4 @@
+// packages/extensions/fireux-marketplace/src/runtime/marketplace-store/server/directory/read.ts
 import type { Query } from 'firebase-admin/firestore'
 import { createError, getQuery, type H3Event } from 'h3'
 import { useFireUXConfig } from 'fireux-core/runtime/app/composables/config/FireUXConfig'
@@ -12,7 +13,6 @@ import type {
 } from '../../models/marketplace-api.model.ts'
 import {
   projectMarketplaceStoreDirectoryPreview,
-  projectMarketplaceStorePreview,
   projectMarketplaceStoreDirectoryEntry,
 } from './projection'
 import { readMarketplaceServerScope } from '../core/runtime'
@@ -24,7 +24,6 @@ import {
   canonicalStore,
   privateRead,
   cacheMarketplaceDirectoryRead,
-  readStoreOffers,
   requireMarketplaceMember,
   sortRecent,
   storeRef,
@@ -154,11 +153,8 @@ export async function readMarketplaceStoreDetail(
     throw createError({ statusCode: 404, statusMessage: 'Store not found.' })
   }
   const projected = includeAll
-    ? projectMarketplaceStorePreview(store, await readStoreOffers(ref))
-    : projectMarketplaceStoreDirectoryEntry(
-        store,
-        await readStoreOffers(ref, true)
-      )
+    ? projectMarketplaceStoreDirectoryPreview(store)
+    : projectMarketplaceStoreDirectoryEntry(store)
   if (!projected) {
     throw createError({ statusCode: 404, statusMessage: 'Store not found.' })
   }
@@ -196,10 +192,5 @@ export async function getManagedMarketplaceStore(
   const ref = storeRef(current.db, current.appId, storeId)
   const store = canonicalStore(await ref.get())
   assertCanManageStore(store, current)
-  return {
-    store: {
-      ...store,
-      offers: sortRecent(await readStoreOffers(ref)),
-    },
-  }
+  return { store }
 }

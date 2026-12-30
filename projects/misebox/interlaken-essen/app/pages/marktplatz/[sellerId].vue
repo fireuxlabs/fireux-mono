@@ -14,7 +14,7 @@
       launcher
       include-route
       title="Marketplace Store detail (JSON)"
-      context="marketplace detail · Store projection with published Offers as joined child transport"
+      context="marketplace detail · Store directory projection"
       :objects="[canonicalStore]"
       :derived="{ sellerId }"
       :default-open="false"

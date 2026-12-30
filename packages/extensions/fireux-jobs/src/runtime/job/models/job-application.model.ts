@@ -1,3 +1,4 @@
+// packages/extensions/fireux-jobs/src/runtime/job/models/job-application.model.ts
 import type { FireuxStamps } from 'fireux-core/runtime/models/utils/stamps.model'
 import type { FirebaseTimestamp } from 'fireux-core/types/firebase'
 
@@ -10,14 +11,12 @@ export const JobApplicationStorage = {
 export const JOB_APPLICATION_STATUSES = [
   'submitted',
   'offered',
-  'engaged',
+  'engaged', // Historical application status, read only.
   'rejected',
   'withdrawn',
 ] as const
 
 export type JobApplicationStatus = (typeof JOB_APPLICATION_STATUSES)[number]
-
-export const DIRECT_EMPLOYMENT_TERMS_VERSION = '2026-07-26' as const
 
 export type JobApplication = {
   id: string
@@ -48,9 +47,8 @@ export type JobApplicationCreateIntent = {
   message?: string
 }
 
-export type JobApplicationAction = 'offer' | 'reject' | 'withdraw' | 'accept'
+export type JobApplicationAction = 'offer' | 'reject' | 'withdraw'
 
 export type JobApplicationActionIntent = {
   action: JobApplicationAction
-  accept_direct_employment_terms?: boolean
 }
