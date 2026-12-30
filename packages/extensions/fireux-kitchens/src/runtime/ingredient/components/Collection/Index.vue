@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-kitchens/src/runtime/ingredient/components/Collection/Index.vue -->
 <template>
   <section class="entity-collection ingredient-collection">
     <FireCollectionHeader :title="title" :description="description">
@@ -107,7 +108,7 @@ import {
   useIngredientInterface,
   type IngredientInterfaceItem,
 } from '../../composables/useIngredientInterface'
-import { INGREDIENT_CATEGORY_OPTIONS } from '../../models/ingredient-taxonomy'
+import { INGREDIENT_CATEGORY_OPTIONS } from '../../../../../entities/Ingredient/shared/ingredient-taxonomy'
 
 const props = withDefaults(
   defineProps<{

@@ -17,9 +17,8 @@ operations and shared contracts. Pages and API handlers live under `app/pages/` 
 
 Jobs and Supplier selection can contribute a Business directory identity from a Place. That command grants no Team or operator access.
 
-The [public Business detail route](app/pages/businesses/%5Bid%5D/index.vue)
-is a placeholder for existing directory links. Jobs previews display the
-selected Business ID. Public Business self-claims require verified ownership
-proof before any claim controls can be offered.
-The Business directory uses its existing paginated reader and displays
-Business names as links.
+The [Collection](app/pages/businesses/index.vue) and
+[Detail](app/pages/businesses/%5Bid%5D/index.vue) use `useBusiness().read`
+and `/api/business`. The configured projection contains only ID, name and
+description. Historical paged directory and profile integrations depend on
+retired contracts. A directory entry grants no operator rights.

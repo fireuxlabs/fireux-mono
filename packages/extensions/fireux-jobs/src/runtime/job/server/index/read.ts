@@ -1,3 +1,5 @@
+// packages/extensions/fireux-jobs/src/runtime/job/server/index/read.ts
+import { isJobDirectoryCandidate } from '../../../../../entities/Job/server/scope'
 import { FieldPath } from 'firebase-admin/firestore'
 import { createError, type H3Event } from 'h3'
 import { getRuntimeFirestore } from 'fireux-core/runtime/server/utils/getRuntimeFirestore'
@@ -11,7 +13,6 @@ import {
   type JobDirectoryPage,
 } from '../../models/job-collection.model.ts'
 import {
-  isJobDirectoryCandidate,
   projectJobDirectoryEntry,
   readJobReadScope,
 } from '../identity/read.ts'

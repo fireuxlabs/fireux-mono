@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-kitchens/src/runtime/ingredient/components/Edit/Index.vue -->
 <template>
   <UCard>
     <template #header>
@@ -112,7 +113,7 @@ import { useIngredientImageGeneration } from '../../composables/useIngredientIma
 import {
   INGREDIENT_CATEGORY_OPTIONS,
   type IngredientCategory,
-} from '../../models/ingredient-taxonomy'
+} from '../../../../../entities/Ingredient/shared/ingredient-taxonomy'
 import type {
   Ingredient,
   IngredientUpdateInput,

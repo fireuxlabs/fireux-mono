@@ -1,6 +1,9 @@
 <!-- packages/extensions/fireux-kitchens/README.md -->
 # FireUX Kitchens
 
+The [native Ingredient](entities/Ingredient/) belongs to the [Nuxt layer](nuxt.config.ts).
+The independent library retains category migration and active-record checks. Both ordinary GETs remain closed pending library access.
+
 Role: package landing map, not canon
 
 `fireux-kitchens` owns reusable Kitchen domain contracts, Workspace surfaces,

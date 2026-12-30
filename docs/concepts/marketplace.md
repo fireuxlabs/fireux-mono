@@ -13,9 +13,12 @@ Firestore Rules remain authority.
 
 ## Classification and storage
 
-Marketplace Store is a root Workspace Entity because it has independent
-identity, Team, operations, and a future Dashboard/Console lifecycle. The
-current App-nested prototype is migration input, not a compatibility contract.
+[Shop](../../packages/extensions/fireux-marketplace/entities/Shop/)
+is the native customer-facing Entity. Its reader selects published shops
+managed by the configured App. Supplier owns source catalogue facts.
+The historical Store, Offer and Order sections below record dependencies
+for [code retirement](entities.md#deferred-ownership-and-retirement).
+No data moves with the name change.
 
 - `marketplace-stores/{storeId}` owns Store identity and management.
 - The Store reader supplies `storeId`; root writers do not duplicate it as a

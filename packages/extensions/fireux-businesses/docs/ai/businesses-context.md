@@ -28,10 +28,12 @@ management scope. Business profile fields do not confer a Business subscription.
 
 - `nuxt.config.ts` registers Entity discovery at the package root. `src/module.ts`
   owns App settings. Nitro discovers native API entry points in `server/api/`.
-- `entities/Business/server/business.model.ts` defines the persisted Business.
+- `entities/Business/shared/business.model.ts` defines Business and its narrow read projection.
   `entities/Business/shared/` contains browser-safe validation and response contracts.
 - `entities/Business/server/update.ts` and `input.ts` own profile updates and validation.
-- [Business Collection](../../entities/Business/composables/useBusinessCollection.ts) owns directory acquisition.
+- [useBusiness](../../entities/Business/composables/useBusiness.ts) acquires
+  the ordinary directory and Detail via `/api/business`. The older plural
+  endpoints, paged manager and relationship projections use historical contracts.
 
 ## Migration boundary
 

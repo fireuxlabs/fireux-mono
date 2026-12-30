@@ -1,21 +1,21 @@
+// packages/extensions/fireux-kitchens/src/runtime/ingredient/server/curation-storage.ts
 import { createError } from 'h3'
 import type { GuardedServerTransaction } from 'fireux-core/runtime/server/utils/firestore-mutations/server-transaction'
 import type { FirestoreMutationTarget } from 'fireux-core/runtime/types/firestore-mutations'
 import {
   INGREDIENT_CATEGORIES,
   type IngredientCategory,
-} from '../models/ingredient-taxonomy.ts'
+} from '../../../../entities/Ingredient/shared/ingredient-taxonomy.ts'
 import {
   aliases,
   enumValue,
   foldIdentity,
   imageUrl,
-  MAX_LIBRARY_SIZE,
   requiredName,
   type StoredRecord,
   text,
 } from './curation-input'
-import { normalizeIngredientAliases, isActiveIngredient } from './normalize.ts'
+import { isActiveIngredient, MAX_LIBRARY_SIZE, normalizeIngredientAliases } from '../../../../entities/Ingredient/server/normalize'
 
 export function canonicalStoredIngredient(
   id: string,

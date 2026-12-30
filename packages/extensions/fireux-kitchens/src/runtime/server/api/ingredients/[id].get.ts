@@ -1,3 +1,4 @@
+// packages/extensions/fireux-kitchens/src/runtime/server/api/ingredients/[id].get.ts
 import {
   defineEventHandler,
   setResponseHeader,
@@ -9,10 +10,8 @@ import {
 import { getRuntimeFirestore } from 'fireux-core/runtime/server/utils/getRuntimeFirestore'
 import { requireFirestoreDocumentId } from 'fireux-core/runtime/server/utils/ids/path'
 import type { IngredientDetailResponse } from '../../../ingredient/models/ingredient-directory.model.ts'
-import {
-  normalizeIngredient,
-  isActiveIngredient,
-} from '../../../ingredient/server/normalize.ts'
+import { normalizeIngredient } from '../../../ingredient/server/normalize.ts'
+import { isActiveIngredient } from '../../../../../entities/Ingredient/server/normalize'
 
 export default defineEventHandler(
   async (event): Promise<IngredientDetailResponse> => {

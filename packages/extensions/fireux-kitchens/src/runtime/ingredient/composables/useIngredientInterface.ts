@@ -1,6 +1,7 @@
+// packages/extensions/fireux-kitchens/src/runtime/ingredient/composables/useIngredientInterface.ts
 import { safeString } from 'fireux-core/runtime/composables/shared/useInterfaceUtils'
 import type { Ingredient } from '../models/ingredient.model.ts'
-import { ingredientCategoryLabel } from '../models/ingredient-taxonomy'
+import { ingredientCategoryLabel } from '../../../../entities/Ingredient/shared/ingredient-taxonomy'
 import type { KitchenIngredient } from '../../kitchen/utils/kitchen-ingredient.ts'
 
 const formatPackPrice = (costMinor?: number | null, currencyCode?: string) => {

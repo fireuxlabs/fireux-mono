@@ -1,4 +1,4 @@
-// packages/extensions/fireux-businesses/entities/Business/server/business.model.ts
+// packages/extensions/fireux-businesses/entities/Business/shared/business.model.ts
 import type { Timestamp } from 'firebase-admin/firestore'
 
 export type Business = {
@@ -15,4 +15,10 @@ export type Business = {
   updated_at?: Timestamp
   created_by?: string
   updated_by?: string
+}
+
+export type BusinessRead = {
+  id: string
+  name: string
+  description: string
 }

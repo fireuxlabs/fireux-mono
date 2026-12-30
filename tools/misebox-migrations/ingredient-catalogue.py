@@ -1,3 +1,4 @@
+# tools/misebox-migrations/ingredient-catalogue.py
 """Bounded Misebox Ingredient category migration and Bären food-input seed.
 
 Preserves all existing IDs, unrelated fields and legacy retirement metadata.
@@ -24,7 +25,7 @@ KITCHEN = 'ChIJE-GP3-Kjj0cRzAv0WviwcsY'
 BACKUP = 'gs://misebox-78f9c-firestore-migrations/ingredient-catalogue-20260918'
 SOURCE_FILES = [Path(__file__), SPEC, HERE / 'kitchen_ordering_runner.py',
     EXTENSIONS / 'fireux-kitchens/src/runtime/ingredient/models/ingredient.model.ts',
-    EXTENSIONS / 'fireux-kitchens/src/runtime/ingredient/models/ingredient-taxonomy.ts',
+    EXTENSIONS / 'fireux-kitchens/entities/Ingredient/shared/ingredient-taxonomy.ts',
     EXTENSIONS / 'fireux-kitchens/src/runtime/ingredient/server/curation-storage.ts',
     EXTENSIONS / 'fireux-kitchens/src/runtime/ingredient/server/curation.ts']
 

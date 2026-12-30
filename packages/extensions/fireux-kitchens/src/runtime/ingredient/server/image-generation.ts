@@ -1,3 +1,4 @@
+// packages/extensions/fireux-kitchens/src/runtime/ingredient/server/image-generation.ts
 import { randomUUID } from 'node:crypto'
 import { createError, type H3Event } from 'h3'
 import { generateFireuxImage } from 'fireux-ai/runtime/server/utils/image-generation.server'
@@ -8,7 +9,7 @@ import { serverAppUsersTarget } from 'fireux-core/runtime/app/server/membership/
 import { isFirestoreDocumentId } from 'fireux-core/runtime/server/utils/ids/path'
 import { serverAuditStamp } from 'fireux-core/runtime/server/utils/records/stamps'
 import { assertCurator, curatorContext } from './curation-authority'
-import { isActiveIngredient } from './normalize'
+import { isActiveIngredient } from '../../../../entities/Ingredient/server/normalize'
 
 const LEASE_MS = 5 * 60_000
 

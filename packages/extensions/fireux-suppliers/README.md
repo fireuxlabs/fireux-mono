@@ -1,4 +1,8 @@
+<!-- packages/extensions/fireux-suppliers/README.md -->
 # FireUX Suppliers
+
+The [native Supplier](entities/Supplier/) belongs to the [Nuxt layer](nuxt.config.ts).
+The two ordinary GETs remain closed pending verified Business and Place links. Historical catalogue and operator tools have separate contracts.
 
 Suppliers owns Supplier records and procurement capabilities. See the [Supplier map](../../../docs/concepts/suppliers.md).
 

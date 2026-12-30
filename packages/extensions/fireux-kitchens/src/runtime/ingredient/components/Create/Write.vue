@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-kitchens/src/runtime/ingredient/components/Create/Write.vue -->
 <template>
   <div>
     <UFormField label="Name" required>
@@ -22,7 +23,7 @@
 
 <script setup lang="ts">
 import type { IngredientCreateForm } from '../../models/ingredient-create-form'
-import { INGREDIENT_CATEGORY_OPTIONS } from '../../models/ingredient-taxonomy'
+import { INGREDIENT_CATEGORY_OPTIONS } from '../../../../../entities/Ingredient/shared/ingredient-taxonomy'
 
 const form = defineModel<IngredientCreateForm>('form', { required: true })
 </script>

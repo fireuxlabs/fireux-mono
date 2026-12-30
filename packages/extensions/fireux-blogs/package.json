@@ -5,7 +5,7 @@
   "private": true,
   "exports": {
     ".": "./src/module.ts",
-    "./layer": "./src/runtime/nuxt.config.ts",
+    "./layer": "./nuxt.config.ts",
     "./runtime/*.vue": "./src/runtime/*.vue",
     "./runtime/*.css": "./src/runtime/*.css",
     "./runtime/*.scss": "./src/runtime/*.scss",

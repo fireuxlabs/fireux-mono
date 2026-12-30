@@ -91,9 +91,9 @@ is identified by the App ID and UID in the document path.
 
 Client, Project, Property and Portfolio own their name and description models.
 Their server operations reuse [field validation](../../packages/extensions/fireux-workspace/shared/entity.ts).
-[Supplier](../../packages/extensions/fireux-suppliers/entities/Supplier/server/supplier.model.ts)
-and [Business](../../packages/extensions/fireux-businesses/entities/Business/server/business.model.ts)
-define their persisted fields in their Entity's `server/` directory.
+[Supplier](../../packages/extensions/fireux-suppliers/entities/Supplier/shared/supplier.model.ts)
+and [Business](../../packages/extensions/fireux-businesses/entities/Business/shared/business.model.ts)
+define their fields in each Entity’s `shared/` directory.
 [Kitchen](../../packages/extensions/fireux-kitchens/entities/Kitchen/shared/kitchen.model.ts)
 owns its identity, Menu preferences and catalogue scope.
 The [Kitchen reader](../../packages/extensions/fireux-kitchens/entities/Kitchen/server/read.ts)

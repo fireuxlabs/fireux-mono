@@ -1,4 +1,4 @@
-// packages/extensions/fireux-suppliers/entities/Supplier/server/supplier.model.ts
+// packages/extensions/fireux-suppliers/entities/Supplier/shared/supplier.model.ts
 import type { Timestamp } from 'firebase-admin/firestore'
 
 export type Supplier = {
@@ -19,4 +19,10 @@ export type Supplier = {
   updated_at?: Timestamp
   created_by?: string
   updated_by?: string
+}
+
+export type SupplierRead = {
+  id: string
+  name: string
+  description: string
 }

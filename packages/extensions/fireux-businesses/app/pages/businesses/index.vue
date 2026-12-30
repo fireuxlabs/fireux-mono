@@ -1,35 +1,17 @@
+<!-- packages/extensions/fireux-businesses/app/pages/businesses/index.vue -->
 <template>
-  <UPage>
-    <UPageHeader :title="pageTitle" :description="pageDescription" />
+  <UContainer>
+    <UPageHeader title="Businesses" />
     <UPageBody>
-      <BusinessCollectionManager />
-      <BusinessCTA />
+      <BusinessCollection />
     </UPageBody>
-  </UPage>
+  </UContainer>
 </template>
 
 <script setup lang="ts">
-import { useHead } from '#imports'
-import { useFireUXConfig } from 'fireux-core/runtime/app/composables/config/FireUXConfig'
-
-definePageMeta({
-  layout: 'default',
-  title: 'Businesses',
-  description: 'Browse businesses.',
-  nav: {
-    key: 'businesses',
-    label: 'Businesses',
-    icon: 'i-lucide-building-2',
-    order: 55,
-    desktop: true,
-    mobile: true,
-  },
-  name: 'BusinessesIndexPage',
-})
-
-const pageTitle = 'Businesses'
-const pageDescription = 'Browse businesses and their business profiles.'
-
-const { appName } = useFireUXConfig()
-useHead({ title: `${appName} | ${pageTitle}` })
+if (import.meta.server) {
+  useResponseHeader('Cache-Control').value = 'private, no-store'
+  const { firebaseClient } = useRuntimeConfig().public
+  if (firebaseClient) firebaseClient.anonymous = false
+}
 </script>

@@ -1,10 +1,9 @@
+// packages/extensions/fireux-kitchens/src/runtime/ingredient/server/curation-input.ts
 import { createError } from 'h3'
-import { normalizeIngredientAliases } from './normalize.ts'
-import { INGREDIENT_CATEGORIES } from '../models/ingredient-taxonomy'
+import { normalizeIngredientAliases } from '../../../../entities/Ingredient/server/normalize'
+import { INGREDIENT_CATEGORIES } from '../../../../entities/Ingredient/shared/ingredient-taxonomy'
 
 export type StoredRecord = Record<string, unknown>
-
-export const MAX_LIBRARY_SIZE = 500
 
 export const CREATE_FIELDS = new Set([
   'name',

@@ -1,3 +1,4 @@
+// packages/extensions/fireux-kitchens/entities/Ingredient/shared/ingredient-taxonomy.ts
 /** Misebox culinary browsing categories, independent of supplier catalogues. */
 export const INGREDIENT_CATEGORIES = [
   'vegetables',

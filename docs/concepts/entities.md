@@ -59,13 +59,15 @@ do not determine [Workspace access](workspace.md#context-and-capabilities).
 | Auth, AppUser | Core exposes Firebase identity and owns App-scoped membership |
 | Item | Kitchen-scoped catalogue Entity with reusable identity, classification and availability |
 | Menu | Kitchen-scoped Entity, with its own acquisition, commands, and publication |
-| Place, Business | Independent venue/location and organization Entities |
-| Supplier | Workspace Entity for supplier operations |
-| MarketplaceStore | Commerce Entity that owns its offers and operational records |
+| [Business](../../packages/extensions/fireux-businesses/entities/Business/) | Organisation with optional Place links |
+| [Supplier](../../packages/extensions/fireux-suppliers/entities/Supplier/) | Source catalogue and delivery terms |
+| [Place](../../packages/extensions/fireux-places/entities/Place/) | Venue identity with description from `about` |
+| [Shop](../../packages/extensions/fireux-marketplace/entities/Shop/) | Customer-facing shopfront at `marketplace-stores`, scoped to the managing App |
+| [BlogPost](../../packages/extensions/fireux-blogs/entities/BlogPost/) | Public article or product post in `blogs`, addressed by slug |
+| [Job](../../packages/extensions/fireux-jobs/entities/Job/) | Opening in `jobs` scoped by publication, App, category and employer relationships |
 | Product | Commercial Entity, with owned price records |
-| Ingredient | Canonical culinary Entity |
+| [Ingredient](../../packages/extensions/fireux-kitchens/entities/Ingredient/) | Independent culinary library in `ingredients` |
 | Recipe | Independent domain Entity. Final ownership remains under review |
-| KitchenOrder | Kitchen-scoped Entity with its own accepted Order and fulfilment lifecycle |
 
 Use the [Firestore coverage map](firestore-entity.md) and owning package
 READMEs to verify storage and authority for a concrete feature.
@@ -73,8 +75,8 @@ READMEs to verify storage and authority for a concrete feature.
 ## Entity operations
 
 Under `entities/<Entity>/`, keep one model in `shared/`, the principal
-`composables/useX.ts` and `server/create.ts`, `read.ts`, `update.ts` and
-`delete.ts`. Place native [Nitro routes](fireux.md#nitro-routes) under the
+`composables/useX.ts` and `server/read.ts`. Add `create.ts`, `update.ts`
+and `delete.ts` only for supported operations. Place native [Nitro routes](fireux.md#nitro-routes) under the
 layer’s `server/api/`. Preserve parent IDs for scoped Entities.
 The five Workspace Entity models declare `X`, `XCreate`, `XUpdate` and
 `XRead`. List editable fields explicitly. Creation accepts an optional
@@ -96,7 +98,12 @@ Product filters by the configured App and publication status. Both ordinary
 Product reads use the same field list and validate the same projection.
 Recipe is independent and its reader takes an explicit list of permitted IDs.
 Item and Menu use the shared reader with the parent Kitchen’s collection
-path and database. All six private GETs remain unavailable pending admission.
+path and database. These six GETs remain unavailable pending admission.
+
+Business and Place project directory identities. Shop and BlogPost use
+their own publication queries. Supplier, Ingredient and Job each have a
+typed Collection and Detail with both GETs closed. Supplier and Job need
+verified relationships. Library access is independent of Kitchen access.
 
 Core [App, User and AppUser](../../packages/core/fireux-core/README.md#collection-and-detail-reads)
 expose ordinary collections only. App admission and account participation
@@ -138,7 +145,8 @@ a reference or a selection. Product's public catalogue remains read-only.
 ## Private Entity routes
 
 Private Entity handlers return HTTP 503 before accessing Firebase. This covers
-all nine Entities' writes and the private Recipe, Item and Menu reads.
+the original nine Entities' writes and the private reads listed above.
+The seven additional read contracts introduce no writes.
 The five Collection and Detail pairs and the published Product catalogue
 have separate read boundaries. The five ordinary Detail readers take the
 configured database and a validated document ID. Each reader uses its
@@ -158,9 +166,34 @@ admission and its isolated test fixture return. Restore rollback and concurrent
 first-creation coverage before enabling writes. Emulator configuration alone
 grants no access.
 
-The active scope covers Project, Product, Kitchen, Item, Menu, Client,
-Portfolio, Property and Recipe. The other 21 reviewed candidates remain deferred
-or owned by their existing capabilities and do not constrain this contract.
+## Deferred ownership and retirement
+
+The sixteen native domain read contracts are separate from Core identity.
+A contract does not imply that an App has installed a layer or authorised a
+query. The following fourteen have no new native API. Storage pointers
+describe existing data, including where future ownership differs.
+
+| Concept and source | Disposition |
+| --- | --- |
+| [KitchenOrder](../../packages/extensions/fireux-kitchens/src/runtime/server/api/ordering/submit.post.ts) | First-class Kitchen-scoped order and fulfilment lifecycle. The historical submission entry is incomplete |
+| [Reservation](../../packages/extensions/fireux-reservations/src/runtime/property/models/reservation.model.ts) | First-class scoped Entity under `properties/{id}/reservations`. Kitchen reservations would have their own context |
+| [Booking](../../packages/extensions/fireux-bookings/src/runtime/server/business/store.ts) | First-class scoped Entity under `businesses/{id}/bookings`. Kitchen booking remains a possible separate context |
+| [ComplianceRecord](../../packages/extensions/fireux-compliance/src/runtime/portfolio/models/compliance-record.model.ts) | First-class scoped Entity under `portfolios/{id}/compliance-records` |
+| [Document](../../packages/extensions/fireux-documents/src/runtime/portfolio/models/document.model.ts) | Independent identity. Preserve `portfolios/{id}/documents` |
+| [GoQrDocument](../../projects/fireux/go-qr/server/utils/goQrDocs.ts) | Go QR candidate addressed by slug in `docs` |
+| [JobApplication](../../packages/extensions/fireux-jobs/src/runtime/job/models/job-application.model.ts) | Jobs-specific candidate in `job-applications`. Review with the hiring lifecycle |
+| [ShareProfile](../../packages/ecosystem/fireux-sharer/src/runtime/share-profile/models/share-profile.model.ts) | Profile scoped to an App. Preserve the Sharer implementation |
+| [SupplierItem](../../packages/extensions/fireux-suppliers/entities/Supplier/records/Item/shared/supplier-item.model.ts) | Supplier-scoped catalogue item under `suppliers/{id}/items`, analogous to Kitchen Item |
+| [Task](../../packages/extensions/fireux-tasks/src/runtime/portfolio/models/task.model.ts) | Scope to the owner. Preserve `portfolios/{id}/tasks` and defer any KitchenTask decision |
+| [TranslationDocument](../../packages/extensions/fireux-sproochli/src/runtime/models/translation.model.ts) | Sproochli only, at `translation_documents` |
+| [JobEngagement](../../packages/extensions/fireux-jobs/src/runtime/job/models/job-engagement.model.ts) | Retire historical code with application acceptance and hiring capacity |
+| [MarketplaceOffer](../../packages/extensions/fireux-marketplace/src/runtime/marketplace-store/models/marketplace.model.ts) | Retire historical code with Store moderation, offer commands and directory projections |
+| [MarketplaceOrder](../../packages/extensions/fireux-marketplace/src/runtime/marketplace-store/server/orders/commands.ts) | Retire historical code with ordering, Interlaken Essen consumers and tests |
+
+Retirement is code-only. The last three have no role in native Job or
+Shop. Deal with their specialist callers together. Preserve
+`job-engagements`, `marketplace-stores/{id}/offers` and
+`marketplace-stores/{id}/orders` and all existing documents.
 
 ## Entity and Workspace patterns
 

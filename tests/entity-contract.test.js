@@ -7,6 +7,8 @@ import { isFirestoreDocumentId } from '../packages/core/fireux-core/shared/utils
 test('Ordinary Entity reads distinguish Collection from an unresolved or changing Detail ID', async t => {
   const entities = {
     Project: 'projects', Product: 'products', Kitchen: 'kitchens', Item: 'kitchens',
+    Business: 'businesses', Supplier: 'suppliers', Place: 'places', Ingredient: 'kitchens',
+    Shop: 'marketplace', BlogPost: 'blogs', Job: 'jobs',
     Menu: 'kitchens', Recipe: 'kitchens', Client: 'clients', Portfolio: 'portfolios', Property: 'properties',
   }
   const capture = transport => (url, options) => ({
@@ -33,7 +35,7 @@ test('Ordinary Entity reads distinguish Collection from an unresolved or changin
     const api = nested ? module[name](parent) : module[name]()
     assert.deepEqual(Reflect.ownKeys(api), ['read'], name)
 
-    const resource = entity.toLowerCase()
+    const resource = entity.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()
     const path = nested ? '/api/kitchen/first/' + resource + 's' : '/api/' + resource
     const collection = api.read()
     const id = shallowRef()

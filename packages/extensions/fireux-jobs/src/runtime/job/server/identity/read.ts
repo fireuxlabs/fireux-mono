@@ -1,3 +1,5 @@
+// packages/extensions/fireux-jobs/src/runtime/job/server/identity/read.ts
+import { isJobDirectoryCandidate, jobReadScope, type JobReadScope } from '../../../../../entities/Job/server/scope'
 import type { DocumentSnapshot } from 'firebase-admin/firestore'
 // Concurrent edit — 2026-07-21 13:09 CEST — Job reads: enforce source App and category scope.
 // Concurrent edit — 2026-07-22 12:37 CEST — Shared Job spine alignment: exact-validate Jobs and join bounded Business/Place display truth.
@@ -6,10 +8,7 @@ import type { DocumentSnapshot } from 'firebase-admin/firestore'
 import { useRuntimeConfig } from '#imports'
 import { createError, type H3Event } from 'h3'
 import { getRuntimeFirestore } from 'fireux-core/runtime/server/utils/getRuntimeFirestore'
-import {
-  isFirestoreDocumentId,
-  requireFirestoreDocumentId,
-} from 'fireux-core/runtime/server/utils/ids/path'
+import { requireFirestoreDocumentId } from 'fireux-core/runtime/server/utils/ids/path'
 import { BusinessStorage } from 'fireux-businesses/entities/Business/shared/business.entity'
 import { normalizeBusiness } from 'fireux-businesses/entities/Business/shared/normalize-business'
 import { normalizePlace } from 'fireux-places/runtime/place/utils/normalize-place'
@@ -26,19 +25,6 @@ const text = (value: unknown, maxLength: number) =>
     ? value.trim()
     : ''
 
-const identifiers = (value: unknown) =>
-  new Set(
-    Array.isArray(value)
-      ? value.map((entry) => text(entry, 120)).filter(Boolean)
-      : []
-  )
-
-export type JobReadScope = {
-  categoryScope: 'all' | 'allowlist'
-  categories: ReadonlySet<string>
-  tenantAppId: string | null
-}
-
 export type JobLinkedRoots = {
   business: Record<string, unknown>
   place: Record<string, unknown>
@@ -51,17 +37,7 @@ export function readJobReadScope(event: H3Event): JobReadScope {
   const jobs = (fireux.jobs ?? {}) as Record<string, unknown>
   const role = text(fireux.role, 40)
   const appId = text(fireux.id, 1_500)
-  const validRole =
-    role === 'global' || role === 'tenant' || role === 'standalone'
-  const eligible =
-    validRole && (role !== 'tenant' || isFirestoreDocumentId(appId))
-
-  return {
-    categoryScope:
-      eligible && jobs.categoryScope === 'all' ? 'all' : 'allowlist',
-    categories: eligible ? identifiers(jobs.categories) : new Set<string>(),
-    tenantAppId: eligible && role === 'tenant' ? appId : null,
-  }
+  return jobReadScope(role, appId, jobs)
 }
 
 function projectApplicationDoorway(
@@ -72,29 +48,6 @@ function projectApplicationDoorway(
 ) {
   if (scope.tenantAppId === sourceAppId) return null
   return projectSourceAppDoorway(jobId, sourceApp)
-}
-
-/** Cheap scope gate used before bounded linked-root hydration. */
-export function isJobDirectoryCandidate(
-  id: string,
-  data: Record<string, unknown>,
-  scope: JobReadScope
-): boolean {
-  if (
-    (scope.categoryScope === 'allowlist' && !scope.categories.size) ||
-    !isFirestoreDocumentId(id)
-  )
-    return false
-  if (data.status !== 'open' || data.visibility !== 'public') return false
-
-  const sourceAppId = text(data.source_app_id, 1_500)
-  const categoryId = text(data.category_id, 120)
-  return Boolean(
-    isFirestoreDocumentId(sourceAppId) &&
-      isFirestoreDocumentId(categoryId) &&
-      (scope.categoryScope === 'all' || scope.categories.has(categoryId)) &&
-      (scope.tenantAppId === null || sourceAppId === scope.tenantAppId)
-  )
 }
 
 function timestampIso(value: Job['start_at']): string | null {

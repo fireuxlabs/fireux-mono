@@ -1,30 +1,10 @@
+// packages/extensions/fireux-kitchens/src/runtime/ingredient/server/normalize.ts
 import { isFirestoreDocumentId } from 'fireux-core/runtime/server/utils/ids/path'
-import { readIngredientCategory } from './category-migration'
+import { readIngredientCategory } from '../../../../entities/Ingredient/server/category-migration'
+import { normalizeIngredientAliases } from '../../../../entities/Ingredient/server/normalize'
 import { IngredientDefaults, type Ingredient } from '../utils/ingredient.ts'
 
 const text = (value: unknown) => String(value ?? '').trim()
-
-/** Legacy retirement metadata remains authoritative but is not public identity. */
-export const isActiveIngredient = (
-  source: Record<string, unknown> | undefined
-) =>
-  Boolean(source) &&
-  (source!.status === undefined || source!.status === 'active')
-
-export const normalizeIngredientAliases = (value: unknown) => {
-  if (!Array.isArray(value)) return []
-
-  const seen = new Set<string>()
-  const aliases: string[] = []
-  for (const candidate of value) {
-    const alias = text(candidate).normalize('NFC')
-    const key = alias.toLocaleLowerCase()
-    if (!alias || seen.has(key)) continue
-    seen.add(key)
-    aliases.push(alias)
-  }
-  return aliases
-}
 
 export function normalizeIngredient(document: {
   id: string

@@ -1,3 +1,4 @@
+// packages/extensions/fireux-kitchens/src/runtime/server/api/ingredients/index.get.ts
 import {
   defineEventHandler,
   setResponseHeader,
@@ -12,12 +13,9 @@ import { getRuntimeFirestore } from 'fireux-core/runtime/server/utils/getRuntime
 import { isFirestoreDocumentId } from 'fireux-core/runtime/server/utils/ids/path'
 import type { IngredientDirectoryPage } from '../../../ingredient/models/ingredient-directory.model.ts'
 import type { Ingredient } from '../../../ingredient/utils/ingredient.ts'
-import {
-  normalizeIngredient,
-  isActiveIngredient,
-} from '../../../ingredient/server/normalize.ts'
+import { normalizeIngredient } from '../../../ingredient/server/normalize.ts'
+import { isActiveIngredient, MAX_LIBRARY_SIZE } from '../../../../../entities/Ingredient/server/normalize'
 
-import { MAX_LIBRARY_SIZE } from '../../../ingredient/server/curation-input'
 const MAX_EXACT_IDS = 100
 const text = (value: unknown) => String(value ?? '').trim()
 

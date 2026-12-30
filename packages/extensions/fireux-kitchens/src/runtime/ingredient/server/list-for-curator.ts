@@ -1,8 +1,9 @@
+// packages/extensions/fireux-kitchens/src/runtime/ingredient/server/list-for-curator.ts
 import { createError, type H3Event } from 'h3'
 import { getRuntimeFirestore } from 'fireux-core/runtime/server/utils/getRuntimeFirestore'
 import type { Ingredient } from '../models/ingredient.model'
 import { assertCurator, curatorContext } from './curation-authority'
-import { MAX_LIBRARY_SIZE } from './curation-input'
+import { MAX_LIBRARY_SIZE } from '../../../../entities/Ingredient/server/normalize'
 import { normalizeIngredient } from './normalize'
 
 export async function listIngredientsForCurator(

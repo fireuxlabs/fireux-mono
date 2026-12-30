@@ -64,7 +64,7 @@ adapter.
 
 ## Current source
 
-- [Supplier model](../../packages/extensions/fireux-suppliers/entities/Supplier/server/supplier.model.ts)
+- [Supplier model](../../packages/extensions/fireux-suppliers/entities/Supplier/shared/supplier.model.ts)
   and its [owned Record models](../../packages/extensions/fireux-suppliers/entities/Supplier/records/).
 - [Supplier access](../../packages/extensions/fireux-suppliers/entities/Supplier/composables/useSupplierAccess.ts)
   and [Workspace capabilities](../../packages/extensions/fireux-suppliers/entities/Supplier/shared/capabilities.ts).

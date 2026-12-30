@@ -1,4 +1,5 @@
-import { INGREDIENT_CATEGORIES, type IngredientCategory } from '../models/ingredient-taxonomy'
+// packages/extensions/fireux-kitchens/entities/Ingredient/server/category-migration.ts
+import { INGREDIENT_CATEGORIES, type IngredientCategory } from '../shared/ingredient-taxonomy'
 
 // Read bridge for the explicit v2 -> v3 category migration. This only interprets
 // old stored records; current writers accept the canonical categories exclusively.
