@@ -18,7 +18,7 @@ access to it and does not change [Core App admission](../../../packages/core/fir
 FireUX is platform-first. The public Landing and individual Project details
 use Core's Default layout. Personal account content lives at `/account`.
 The [Workspace page](app/pages/workspace/index.vue) displays the selected Project.
-Eligible users without a Project reference can create their first Project here. Workspace renders
+The page is read-only and does not support Project creation. Workspace renders
 the Project identity and Core UserPill in the shared dashboard Footer.
 [Core AppUser](../../../packages/core/fireux-core/README.md#auth-and-appuser)
 identifies the participant and validates the references that
