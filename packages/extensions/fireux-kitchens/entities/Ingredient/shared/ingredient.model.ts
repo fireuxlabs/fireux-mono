@@ -17,13 +17,13 @@ export type IngredientCreate = {
   image_url?: string
 }
 
+export type IngredientRead = Ingredient & {
+  id: string
+}
+
 export type IngredientUpdate = {
   name?: string
   aliases?: string[]
   category?: IngredientCategory
   image_url?: string
-}
-
-export type IngredientRead = Ingredient & {
-  id: string
 }

@@ -30,8 +30,8 @@ export type BlogPostCreate = {
   product_id?: string
 }
 
-export type BlogPostUpdate = Partial<Omit<BlogPostCreate, 'slug'>>
-
 export type BlogPostRead = BlogPost & {
   id: string
 }
+
+export type BlogPostUpdate = Partial<Omit<BlogPostCreate, 'slug'>>

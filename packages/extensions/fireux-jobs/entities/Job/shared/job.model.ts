@@ -13,8 +13,9 @@ export type Job = {
 }
 
 export type JobCreate = JobCreateInput
-export type JobUpdate = JobUpdateInput
 
 export type JobRead = Job & {
   id: string
 }
+
+export type JobUpdate = JobUpdateInput

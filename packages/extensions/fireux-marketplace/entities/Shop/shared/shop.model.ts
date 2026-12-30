@@ -19,13 +19,13 @@ export type ShopCreate = {
   image_alt?: string
 }
 
+export type ShopRead = Shop & {
+  id: string
+}
+
 export type ShopUpdate = {
   name?: string
   description?: string
   image_url?: string
   image_alt?: string
-}
-
-export type ShopRead = Shop & {
-  id: string
 }
