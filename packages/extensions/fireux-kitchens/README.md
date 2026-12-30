@@ -40,9 +40,10 @@ fields are preserved.
 
 The [Kitchen model](entities/Kitchen/shared/kitchen.model.ts) groups Menu and
 Item settings with their records when loaded. The [ordinary reader](entities/Kitchen/server/read.ts)
-returns only the Kitchen ID, name and description. [Private settings](entities/Kitchen/server/parked.ts),
-[Kitchen deletion](entities/Kitchen/server/delete.ts) and
-[Menu creation](entities/Menu/server/create.ts) return HTTP 503 before accessing data.
+returns only the Kitchen ID, name and description. [Private settings](entities/Kitchen/server/parked.ts)
+remain unavailable. [Kitchen deletion](entities/Kitchen/server/delete.ts)
+removes only the parent document. The HTTP route remains closed while
+retention of child records and references is unresolved.
 
 The following Menu workflows describe the intended behaviour when private
 operations are restored. Their [routes remain unavailable](#native-kitchen-layer).
@@ -90,7 +91,9 @@ For a partial pricing edit, the form supplies the values seen when it opened.
 The transaction compares price and alternatives together and extras separately.
 A conflicting edit returns 409. Reload before reapplying the change.
 Removing a section keeps its MenuItems. Removing a MenuItem keeps the Item.
-Creation and updates recheck the Kitchen reference in their transactions. The
+Ordinary Item and Menu creates and updates check for an
+[existing parent](entities/Kitchen/server/parent.ts) at `kitchens/{id}`.
+This check grants no access. The
 [customer projection](entities/Menu/server/public.ts) reads only explicitly
 published Menus and resolves Items within that Kitchen.
 
@@ -102,9 +105,12 @@ supplies the scope for both Item and Menu operations.
 [Recipe](entities/Recipe/shared/recipe.model.ts) is independent of Kitchen.
 [useRecipe()](entities/Recipe/composables/useRecipe.ts) calls the
 [Recipe routes](server/api/recipe/) for `recipes/{id}`. The server validates
-instructions, inputs, expected yield and source. References do not activate
-Ingredient or Preparation workflows. Only the isolated test host grants
-Recipe access. The native routes deny access even with a Recipe reference.
+instructions, inputs, expected yield and source. On [update](entities/Recipe/server/update.ts),
+an explicit null clears `output_preparation_id`, `yield` or `source`.
+Omitted fields remain intact. References do not activate Ingredient or
+Preparation workflows. The native routes deny access even with a Recipe reference.
+Recipe, Item and Menu updates use the checked document's update time as a
+write precondition. A concurrent edit requires a fresh read before retrying.
 
 Future branches use `orders`, `ingredients`, `prep`,
 `stations`, `team` and `integrations` when their capabilities are implemented.
@@ -161,11 +167,14 @@ in `category` (`food`, `drink` or `merchandise`). Existing Items can omit it.
 Only an explicit valid selection changes classification. Firestore supplies
 the Item ID. Private reads omit Items whose historical `kitchen_id` contradicts
 the parent path. The field is optional and grants no access.
-[Item creation](entities/Item/server/create.ts), [updates](entities/Item/server/update.ts)
-and [deletion](entities/Item/server/delete.ts) each return HTTP 503 before
-accessing data. Assigning a saved Item to a Menu is a separate Menu action.
+[Item creation](entities/Item/server/create.ts) defaults availability to true.
+[Updates](entities/Item/server/update.ts) preserve omitted fields and reject
+conflicting parent IDs. [Deletion](entities/Item/server/delete.ts) remains
+unavailable. Assigning a saved Item to a Menu is a separate Menu action.
 
-The parked Menu PATCH contract accepts name and description only. The
+[Menu creation](entities/Menu/server/create.ts) writes an empty, unpublished
+Menu under the Kitchen. [Updates](entities/Menu/server/update.ts) accept only
+name and description. The
 [action endpoint](server/api/kitchen/%5Bid%5D/menus/%5BmenuId%5D/actions.post.ts)
 handles appearance, sections, offerings, pricing and publication. It rechecks
 access in the write transaction. The editor owns busy state and refreshes
