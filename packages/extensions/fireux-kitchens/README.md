@@ -2,7 +2,10 @@
 # FireUX Kitchens
 
 The [native Ingredient](entities/Ingredient/) belongs to the [Nuxt layer](nuxt.config.ts).
-The independent library retains category migration and active-record checks. Both ordinary GETs remain closed pending library access.
+The [Ingredient GETs](server/api/ingredient/) use Core’s
+[configured read boundary](../../core/fireux-core/README.md#collection-and-detail-reads).
+The [reader](entities/Ingredient/server/read.ts) projects active culinary records
+from the independent `ingredients` collection and interprets legacy categories.
 [Create](entities/Ingredient/server/create.ts) derives the document ID from the
 name. [Update](entities/Ingredient/server/update.ts) keeps that ID and slug.
 Both check active names and aliases in the same transaction as the schema v3
@@ -117,7 +120,7 @@ Preparation workflows. The native routes deny access even with a Recipe referenc
 Recipe, Item and Menu updates use the checked document's update time as a
 write precondition. A concurrent edit requires a fresh read before retrying.
 
-Future branches use `orders`, `ingredients`, `prep`,
+Future branches use `orders`, `prep`,
 `stations`, `team` and `integrations` when their capabilities are implemented.
 The native preparation branch is `prep`. Stored historical branches retain
 their existing data.

@@ -1,8 +1,10 @@
 // packages/extensions/fireux-kitchens/server/api/ingredient/[id].get.ts
-import { createError, defineEventHandler } from 'h3'
-import type { IngredientRead } from '../../../entities/Ingredient/shared/ingredient.model'
+import { createError, defineEventHandler, getRouterParam } from 'h3'
+import { readIngredientDetail } from '../../../entities/Ingredient/server/read'
 
-// Ingredient library access is not enabled by a Kitchen directory grant.
-export default defineEventHandler((): IngredientRead => {
-  throw createError({ statusCode: 503 })
+export default defineEventHandler((event) => {
+  const id = getRouterParam(event, 'id', { decode: true })
+  if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 404 })
+  const { db } = useFirestoreRead(event)
+  return readIngredientDetail(db, id)
 })
