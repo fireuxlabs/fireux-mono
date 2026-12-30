@@ -1,4 +1,4 @@
-// tests/project-update.test.js
+// tests/project-mutations.test.js
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import { registerHooks } from 'node:module'
@@ -8,7 +8,7 @@ import { GrpcStatus } from 'firebase-admin/firestore'
 import { createApp, createError, createRouter, toPlainHandler } from 'h3'
 
 const projectId = 'demo-fireux-entities'
-test('Project update checks participation again on transaction retry', {
+test('Project creation and edits check participation inside the transaction', {
   skip: process.env.GCLOUD_PROJECT !== projectId && 'Requires the isolated Entity emulators',
 }, async t => {
   assert.equal(process.env.FIRESTORE_EMULATOR_HOST, '127.0.0.1:28192')
@@ -116,4 +116,61 @@ test('Project update checks participation again on transaction retry', {
   await app.update({ status: 'inactive' })
   assert.equal((await handle(request())).status, 404)
   assert.deepEqual((await project.get()).data(), { name: 'Changed', description: 'Keep', extra: true })
+
+  const { postProject, default: closed } = await import(base + 'server/api/project/index.post.ts')
+  const post = route => toPlainHandler(createApp().use(createRouter().post('/api/project', route)))
+  const create = post(postProject)
+  const caller = await guest()
+  const participant = app.collection('users').doc(caller.localId)
+  const initial = {
+    ...request(caller.idToken, { name: ' First ' }), method: 'POST', path: '/api/project',
+  }
+  const additional = { ...initial, path: '/api/project?intent=additional' }
+  assert.equal((await post(closed)(initial)).status, 503)
+  assert.equal((await create({ ...initial, headers: {} })).status, 401)
+  assert.equal((await create(initial)).status, 404)
+  await app.update({ status: 'active', role: 'tenant' })
+  assert.equal((await create(initial)).status, 403)
+  await app.update({ role: 'global' })
+  assert.equal((await create(additional)).status, 403)
+  assert.equal((await create({ ...initial, path: '/api/project?intent=unknown' })).status, 400)
+  assert.equal((await create({ ...initial, body: '{"name":"First","appId":"other"}' })).status, 400)
+  assert.equal((await participant.get()).exists, false)
+
+  const projects = db.collection('projects')
+  const results = await Promise.all([create(initial), create(initial)])
+  assert.deepEqual(results.map(r => r.status).sort(), [201, 204])
+  const first = JSON.parse(results.find(r => r.status === 201).body)
+  assert.deepEqual(first, { id: first.id, name: 'First', description: '' })
+  assert.deepEqual((await projects.doc(first.id).get()).data(), { name: 'First', description: '' })
+  const refs = [{ type: 'project', id: first.id }]
+  assert.deepEqual((await participant.get()).data(), { myWorkspaces: refs })
+  assert.equal((await projects.get()).size, 2)
+
+  const existing = { profile: 'Keep', myWorkspaces: [{ type: 'kitchen', id: 'unrelated' }] }
+  await participant.set(existing)
+  const failure = t.mock.method(db, 'runTransaction', fn => run(transaction => {
+    transaction.update = ref => {
+      assert.equal(ref.path, participant.path)
+      throw createError({ statusCode: 409 })
+    }
+    return fn(transaction)
+  }))
+  try {
+    assert.equal((await create(initial)).status, 409)
+  } finally {
+    failure.mock.restore()
+  }
+  assert.equal((await projects.get()).size, 2)
+  assert.deepEqual((await participant.get()).data(), existing)
+  const withOtherType = await create(initial)
+  assert.equal(withOtherType.status, 201)
+  const extra = await create(additional)
+  assert.equal(extra.status, 201)
+  const ids = [withOtherType, extra].map(r => JSON.parse(r.body).id)
+  assert.notEqual(ids[0], ids[1])
+  assert.deepEqual((await participant.get()).data(), {
+    profile: 'Keep',
+    myWorkspaces: [...existing.myWorkspaces, ...ids.map(id => ({ type: 'project', id }))],
+  })
 })

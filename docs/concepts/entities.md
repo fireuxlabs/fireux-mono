@@ -142,12 +142,12 @@ Each operation persists the Entity alone. Kitchen owns its document and
 scopes Item and Menu operations. No base operation creates participation,
 a reference or a selection. Product's public catalogue remains read-only.
 
-All [five Workspace Entities](#workspace-entity-family) follow the
-[Kitchen](../../packages/extensions/fireux-kitchens/entities/Kitchen/server/create.ts)
-and [Project](../../packages/extensions/fireux-projects/entities/Project/server/create.ts)
-pattern. They accept `XCreate` on the server, use Firestore `add()` and return `XRead` with
-the generated ID. Their POST routes remain closed. Workspace provisioning
-must write the Entity and participation together in its own transaction.
+The [five Workspace Entities](#workspace-entity-family) accept `XCreate`
+and return `XRead` with the generated ID. Client, Kitchen, Portfolio and
+Property use Firestore `add()`. The [Project insert](../../packages/extensions/fireux-projects/entities/Project/server/create.ts)
+uses the caller’s transaction so the [POST handler](../../packages/extensions/fireux-projects/server/api/project/index.post.ts)
+can attach the same ID through Core AppUser atomically. All five registered
+POST routes remain closed.
 
 For these five Entities, [Update](../../packages/extensions/fireux-projects/entities/Project/server/update.ts)
 accepts only `name` and `description`. Omitted fields stay unchanged and a
@@ -155,8 +155,8 @@ blank description clears the text. Client, Kitchen, Portfolio and Property
 update the document and read it back. A concurrent edit can enter that result.
 Project checks participation and updates the existing document in one
 transaction. It returns the projected record with the validated changes
-once the transaction commits. The [Project test](../../tests/project-update.test.js)
-connects `useProject().update()` to the handler in isolation. All five
+once the transaction commits. The [Project test](../../tests/project-mutations.test.js)
+checks concurrent creation, rollback and `useProject().update()` in isolation. All five
 registered PATCH routes remain closed pending trusted reference integrity.
 
 For these five Entities, [Delete](../../packages/extensions/fireux-projects/entities/Project/server/delete.ts)
