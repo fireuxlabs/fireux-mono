@@ -1,3 +1,4 @@
+// packages/extensions/fireux-businesses/src/runtime/server/api/businesses/[businessId].get.ts
 import {
   defineEventHandler,
   setResponseHeader,
@@ -5,8 +6,8 @@ import {
   setResponseHeaders,
 } from 'h3'
 
-import type { BusinessDetailResponse } from '../../../entities/Business/shared/business-collection.model.ts'
-import { readBusinessDetail } from '../../../entities/Business/server/business/projection'
+import type { BusinessDetailResponse } from '../../../../../entities/Business/shared/business-collection.model.ts'
+import { readBusinessDetail } from '../../../../../entities/Business/server/business/projection'
 
 export default defineEventHandler(
   async (event): Promise<BusinessDetailResponse> => {

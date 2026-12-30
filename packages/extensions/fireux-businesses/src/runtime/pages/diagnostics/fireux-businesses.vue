@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-businesses/src/runtime/pages/diagnostics/fireux-businesses.vue -->
 <template>
   <UPage>
     <UPageHeader

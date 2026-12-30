@@ -1,3 +1,4 @@
+// packages/extensions/fireux-businesses/src/runtime/business/composables/useBusinessCollection.ts
 import { useAsyncData } from 'nuxt/app'
 import { readPages } from 'fireux-core/runtime/composables/http/readPages'
 
@@ -10,9 +11,9 @@ import {
 import {
   BUSINESS_DIRECTORY_MAX_PAGE_SIZE,
   type BusinessDirectoryPage,
-} from '../shared/business-collection.model.ts'
-import { BusinessStorage } from '../shared/business.entity.ts'
-import type { Business } from '../shared/business.model.ts'
+} from '../../../../entities/Business/shared/business-collection.model.ts'
+import { BusinessStorage } from '../../../../entities/Business/shared/business.entity.ts'
+import type { Business } from '../../../../entities/Business/shared/business.model.ts'
 
 export type UseBusinessCollectionReturn = {
   collectionPath: ComputedRef<string>

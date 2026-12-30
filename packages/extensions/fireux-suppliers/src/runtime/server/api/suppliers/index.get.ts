@@ -1,6 +1,7 @@
+// packages/extensions/fireux-suppliers/src/runtime/server/api/suppliers/index.get.ts
 import { defineEventHandler, setResponseHeader, setResponseHeaders } from 'h3'
 
-import { readSuppliers } from '../../../entities/Supplier/server/identity/read.ts'
+import { readSuppliers } from '../../../supplier/server/identity/read.ts'
 
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Cache-Control', 'no-store')

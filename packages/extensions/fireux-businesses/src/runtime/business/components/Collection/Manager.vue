@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-businesses/src/runtime/business/components/Collection/Manager.vue -->
 <template>
   <section>
     <UAlert v-if="error" title="Could not load businesses." color="error" />

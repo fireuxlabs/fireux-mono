@@ -1,3 +1,4 @@
+// packages/extensions/fireux-businesses/src/runtime/server/api/businesses/index.get.ts
 import {
   defineEventHandler,
   setResponseHeader,
@@ -6,7 +7,7 @@ import {
   type H3Event,
 } from 'h3'
 
-import { readBusinessDirectoryPage } from '../../../entities/Business/server/business/directory'
+import { readBusinessDirectoryPage } from '../../../business/server/directory'
 
 export default defineEventHandler((event: H3Event) => {
   setResponseHeader(event, 'Cache-Control', 'no-store')

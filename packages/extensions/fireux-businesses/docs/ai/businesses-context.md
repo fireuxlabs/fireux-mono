@@ -32,8 +32,9 @@ management scope. Business profile fields do not confer a Business subscription.
   `entities/Business/shared/` contains browser-safe validation and response contracts.
 - `entities/Business/server/update.ts` and `input.ts` own profile updates and validation.
 - [useBusiness](../../entities/Business/composables/useBusiness.ts) acquires
-  the ordinary directory and Detail via `/api/business`. The older plural
-  endpoints, paged manager and relationship projections use historical contracts.
+  the ordinary directory and Detail via `/api/business`. The [plural GETs](../../src/runtime/server/api/businesses/),
+  paged manager and diagnostic page remain outside native discovery.
+  Historical relationship readers are separate from the ordinary directory.
 
 ## Migration boundary
 

@@ -1,11 +1,12 @@
+// packages/extensions/fireux-suppliers/src/runtime/supplier/server/identity/read.ts
 import { createError } from 'h3'
 import { getRuntimeFirestore } from 'fireux-core/runtime/server/utils/getRuntimeFirestore'
 import { requireFirestoreDocumentId } from 'fireux-core/runtime/server/utils/ids/path'
 import type { Business } from 'fireux-businesses/entities/Business/shared/business.model'
 import { readBusinessDetail } from 'fireux-businesses/entities/Business/server/business/projection'
 import type { Place } from 'fireux-places/runtime/place/models/place.model'
-import { SupplierStorage, type Supplier } from '../../shared/Supplier.model.ts'
-import { normalizeSupplier } from '../../shared/normalize-supplier'
+import { SupplierStorage, type Supplier } from '../../../../../entities/Supplier/shared/supplier.model.ts'
+import { normalizeSupplier } from '../../../../../entities/Supplier/shared/normalize-supplier'
 
 const text = (value: unknown) => String(value ?? '').trim()
 export async function readSuppliers(): Promise<{

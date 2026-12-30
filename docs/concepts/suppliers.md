@@ -69,10 +69,12 @@ adapter.
 - [Supplier access](../../packages/extensions/fireux-suppliers/entities/Supplier/composables/useSupplierAccess.ts)
   and [Workspace capabilities](../../packages/extensions/fireux-suppliers/entities/Supplier/shared/capabilities.ts).
 - [Bringli](../../projects/bringli/bringli-app/nuxt.config.ts) hosts the product.
-- [Supplier detail](../../packages/extensions/fireux-suppliers/server/api/suppliers/%5Bid%5D.get.ts)
-  uses the [identity reader](../../packages/extensions/fireux-suppliers/entities/Supplier/server/identity/read.ts).
-  Directory filtering and direct detail addressability are different current
-  contracts; visibility is not inferred to be a detail permission here.
+- [Collection](../../packages/extensions/fireux-suppliers/server/api/supplier/index.get.ts)
+  and [Detail](../../packages/extensions/fireux-suppliers/server/api/supplier/%5Bid%5D.get.ts)
+  stay closed until the Business and Place links are verified.
+  The [historical plural routes](../../packages/extensions/fireux-suppliers/src/runtime/server/api/suppliers/)
+  are outside the native layer. The old Kitchen supply integration expects that
+  plural response and cannot use the narrower ordinary projection.
 
 ## Supplier root and capability configuration
 
