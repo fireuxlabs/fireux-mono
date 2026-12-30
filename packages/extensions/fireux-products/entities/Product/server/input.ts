@@ -22,3 +22,9 @@ export function readProductInput(input: unknown): ProductUpdate {
   }
   return fields
 }
+
+export function readProductDraft(input: unknown) {
+  const { name, description = '', kind } = readProductInput(input)
+  if (!name || !kind) throw createError({ statusCode: 400 })
+  return { name, description, kind, status: 'draft' as const }
+}

@@ -22,6 +22,11 @@ The [reader](entities/Product/server/read.ts) uses one field list for
 the filtered collection and the ordinary single-document read. The mapper
 checks App scope and publication on both paths.
 
+[Create](entities/Product/server/create.ts) saves a draft for the trusted App.
+[Update](entities/Product/server/update.ts) checks the same App and draft
+status inside the write transaction. Both return the ID, name, description,
+kind and draft status. Publication, pricing and checkout are separate.
+
 ## Historical runtime
 
 The historical module and `fireux-products/legacy-layer` remain available to

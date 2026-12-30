@@ -1,13 +1,12 @@
 // packages/extensions/fireux-products/entities/Product/server/create.ts
-import type { Firestore, Transaction } from 'firebase-admin/firestore'
+import type { Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import { readProductInput } from './input'
+import type { ProductCreate } from '../shared/product.model'
+import { readProductDraft } from './input'
 
-export function createProduct(db: Firestore, transaction: Transaction, appId: string, input: unknown) {
-  const { name, description = '', kind } = readProductInput(input)
-  if (!name || !kind) throw createError({ statusCode: 400 })
-  const ref = db.collection('products').doc()
-  const product = { name, description, kind }
-  transaction.create(ref, { ...product, source_app_id: appId, status: 'published' })
-  return { id: ref.id, ...product }
+export async function createProduct(db: Firestore, appId: string, input: ProductCreate) {
+  if (!isFirestoreDocumentId(appId)) throw createError({ statusCode: 400 })
+  const draft = readProductDraft(input)
+  const reference = await db.collection('products').add({ ...draft, source_app_id: appId })
+  return { id: reference.id, ...draft }
 }
