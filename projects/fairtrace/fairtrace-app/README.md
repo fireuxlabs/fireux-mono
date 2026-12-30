@@ -13,8 +13,9 @@ and Detail suppress guest creation on direct visits and require
 Other pages can create an anonymous account.
 
 - [Home](http://127.0.0.1:3037/) and [Workspace](http://127.0.0.1:3037/workspace)
-  share one entrance. Client creation and edits are unavailable until private
-  admission is restored.
+  share one entrance. With the Auth and Firestore emulators connected, users
+  can create their first Client and edit its name and description. Hosted
+  writes remain blocked.
 - [Overview](http://127.0.0.1:3037/workspace/overview) uses the shared Workspace page.
 - [Account](http://127.0.0.1:3037/account) handles sign-in.
 

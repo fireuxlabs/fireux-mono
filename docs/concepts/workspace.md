@@ -34,16 +34,17 @@ Across the [five Apps](entities.md#workspace-entity-family), each
 `useXWorkspace()` reads the selected Entity with `useX().read(entityId)`.
 The shared [Detail](../../packages/extensions/fireux-workspace/app/components/Workspace/Detail.vue)
 shows its name and description, handles missing selection and offers retry
-on failed reads. Kitchen and Project use their ordinary Pills and derive the
+on failed reads. All five use their ordinary Pills and derive the
 footer identity from a successful read matching the selected ID.
 
-Kitchen and Project expose first creation and name/description edits only with
-the [isolated emulator connection](entities.md#private-entity-routes). A successful
-membership read with no matching references and `canCreate` enables the form.
+With the [Auth and Firestore emulators](entities.md#private-entity-routes),
+users can create their first Entity and edit its name and description in all
+five Apps. The form requires a successful membership read, `canCreate` and
+no references of the selected type.
 The [AppUser operation](../../packages/core/fireux-core/entities/AppUser/server/create.ts)
 rechecks the active global App and typed references in the same transaction
 as the Entity insert and reference attachment. Workspace refreshes participation
 and opens the attached Entity after 201 or a concurrent first creation (204).
-Editing uses the selected Entity's update operation. Additional Project creation
-requires explicit intent and existing participation and stays outside the first-create form.
-The Client, Portfolio and Property Workspace pages remain read-only.
+Only the Project API accepts `intent=additional` for existing participants.
+The form never sends it. Hosted writes remain blocked. Kitchen currency
+and Menu translation settings remain unavailable.
