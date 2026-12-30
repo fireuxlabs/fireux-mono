@@ -141,7 +141,7 @@ function rejectUnsupportedKeys(
   allowed: ReadonlySet<string>
 ): void {
   const unsupported = Object.keys(source).find((key) => !allowed.has(key))
-  if (unsupported) badJobRequest(`Unsupported Job field: ${unsupported}.`)
+  if (unsupported !== undefined) badJobRequest(`Unsupported Job field: ${unsupported}.`)
 }
 
 export function normalizeJobCreateIntent(

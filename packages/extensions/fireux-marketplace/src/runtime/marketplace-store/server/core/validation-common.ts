@@ -21,7 +21,7 @@ export const keysOnly = (
   label: string
 ) => {
   const extra = Object.keys(value).find((key) => !allowed.includes(key))
-  if (extra) fail(`${label} contains an unsupported field: ${extra}.`)
+  if (extra !== undefined) fail(`${label} contains an unsupported field: ${extra}.`)
 }
 
 export const marketplaceText = (
@@ -68,7 +68,11 @@ export const optionalText = (
 
 export const httpsUrl = (value: unknown, label: string): string => {
   const url = optionalText(value, label, 2048)
-  if (url && !/^https:\/\//.test(url)) fail(`${label} must use HTTPS.`)
+  if (!url) return ''
+  const parsed = URL.parse(url)
+  if (!/^https:\/\/[^/\\]/.test(url) || parsed?.protocol !== 'https:' || !parsed.hostname || parsed.username || parsed.password) {
+    fail(`${label} must be a valid HTTPS URL.`)
+  }
   return url
 }
 

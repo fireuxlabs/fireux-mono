@@ -98,9 +98,28 @@ test('Local Entity CRUD', { skip: 'Private routes return 503 until server admiss
         if (status === 200 || status === 201) return JSON.parse(res.body)
       }
       const input = { name: 'One', description: 'Example' }
-      if (type === 'product') input.kind = 'product'
       if (type === 'item') input.category = 'food'
       const changes = { name: 'Updated' }
+      if (type === 'product') {
+        const { createProduct } = await import('../packages/extensions/fireux-products/entities/Product/server/create.ts')
+        const { updateProduct } = await import('../packages/extensions/fireux-products/entities/Product/server/update.ts')
+        const draft = { ...input, kind: 'product' }
+        await api('', 'POST', 503, draft)
+        const first = await createProduct(db, appId, draft)
+        assert.deepEqual(first, { ...draft, id: first.id, status: 'draft' })
+        assert.deepEqual((await stored(first.id)).data(), { ...draft, status: 'draft', source_app_id: appId })
+        const second = await createProduct(db, appId, { name: 'Two', kind: 'concept' })
+        assert.equal(second.description, '')
+        await assert.rejects(createProduct(db, appId, { ...draft, source_app_id: 'other' }), { statusCode: 400 })
+        await assert.rejects(updateProduct(db, 'other', first.id, changes), { statusCode: 404 })
+        await assert.rejects(updateProduct(db, appId, first.id, { status: 'published' }), { statusCode: 400 })
+        const saved = await updateProduct(db, appId, first.id, changes)
+        assert.deepEqual(saved, { ...first, ...changes })
+        await api('/' + first.id, 'PATCH', 503, changes)
+        await api('/' + first.id, 'GET', 404)
+        assert.deepEqual(await api('', 'GET', 200), [])
+        return
+      }
       if (type === 'recipe') {
         input.inputs = [
           { kind: 'ingredient', reference_id: 'flour', quantity: 100, unit: 'g' },
@@ -114,9 +133,9 @@ test('Local Entity CRUD', { skip: 'Private routes return 503 until server admiss
         changes.source = null
         changes.output_preparation_id = null
       }
-      // Real admission cannot provision through a child, catalogue or dormant route.
+      // Real admission cannot provision through a child or dormant route.
       if (nested) await api('', 'POST', 404, input)
-      if (type === 'product' || type === 'recipe') await api('', 'POST', 403, input)
+      if (type === 'recipe') await api('', 'POST', 403, input)
 
       const unsafe = { ...config, firebase: { ...firebase, databaseId: 'other' } }
       if (type === 'recipe') {
@@ -127,13 +146,9 @@ test('Local Entity CRUD', { skip: 'Private routes return 503 until server admiss
       }
       assert.equal((await request(base + '/forbidden', 'DELETE', undefined, token, unsafe)).status, 403)
       await api('', 'POST', 401, input, '')
-      if (type === 'product') {
-        await api('', 'POST', 400, { ...input, source_app_id: 'another-app' })
-        assert.equal((await request(base, 'POST', JSON.stringify(input), token, unsafe)).status, 403)
-      }
       const first = await api('', 'POST', 201, input)
       const secondInput = { ...input, name: 'Two' }
-      const checkDescription = type === 'recipe' || type === 'product'
+      const checkDescription = type === 'recipe'
       if (checkDescription) delete secondInput.description
       const second = await api('', 'POST', 201, secondInput)
       if (checkDescription) {
@@ -149,15 +164,7 @@ test('Local Entity CRUD', { skip: 'Private routes return 503 until server admiss
       }
       assert.ok(first.id && second.id && first.id !== second.id)
       if (type === 'kitchen') kitchenId = first.id
-      if (type === 'product') {
-        await api('/' + first.id, 'PATCH', 404, changes, other)
-        await api('/' + first.id, 'PATCH', 400, { status: 'draft' })
-        assert.equal((await request(base + '/' + first.id, 'PATCH', JSON.stringify(changes), token, unsafe)).status, 403)
-        const product = (await stored(first.id)).data()
-        assert.deepEqual(product, { ...input, status: 'published', source_app_id: appId })
-      } else {
-        await api('/' + first.id, 'GET', 404, undefined, other)
-      }
+      await api('/' + first.id, 'GET', 404, undefined, other)
       const list = async () => (await api('', 'GET', 200)).map(row => row.id).sort()
       assert.deepEqual(await list(), [first.id, second.id].sort())
       for (const doc of [first, second]) {
@@ -220,7 +227,7 @@ test('Local Entity CRUD', { skip: 'Private routes return 503 until server admiss
         await api('/' + first.id, 'DELETE', 403)
         return
       }
-      if (nested || type === 'product') return
+      if (nested) return
 
       // Real Core admission, with the Entity handlers alone and no Workspace layer.
       const trustedId = 'native-' + appId

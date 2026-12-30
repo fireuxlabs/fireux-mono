@@ -38,7 +38,7 @@ export function validateObject(
   }
   const source = value as StoredRecord
   const unsupported = Object.keys(source).find((key) => !allowed.has(key))
-  if (unsupported)
+  if (unsupported !== undefined)
     badRequest(`${label} contains unsupported field: ${unsupported}.`)
   return source
 }
