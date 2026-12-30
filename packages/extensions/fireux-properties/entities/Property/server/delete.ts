@@ -1,7 +1,8 @@
 // packages/extensions/fireux-properties/entities/Property/server/delete.ts
-import type { DocumentReference, Transaction } from 'firebase-admin/firestore'
+import type { Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 
-export async function deleteProperty(_reference: DocumentReference, _transaction: Transaction): Promise<never> {
-  throw createError({ statusCode: 503 })
+export async function deleteProperty(db: Firestore, id: string): Promise<void> {
+  if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 400, statusMessage: 'Invalid Property ID' })
+  await db.collection('properties').doc(id).delete()
 }

@@ -155,6 +155,12 @@ blank description clears the text. Firestore updates an existing document,
 then the ordinary Detail reader returns `XRead`. The result can include a
 concurrent edit made before the read. The PATCH routes remain closed.
 
+For these five Entities, [Delete](../../packages/extensions/fireux-projects/entities/Project/server/delete.ts)
+removes only the named document. A repeated delete succeeds. HTTP DELETE
+remains closed until the ownership and retention rules cover AppUser
+references, Kitchen children, Portfolio documents and tasks, and Property
+reservations. Firestore leaves subcollections and external references intact.
+
 ## Private Entity routes
 
 Private Entity handlers return HTTP 503 before accessing Firebase. This covers

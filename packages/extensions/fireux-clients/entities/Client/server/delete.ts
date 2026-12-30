@@ -1,7 +1,8 @@
 // packages/extensions/fireux-clients/entities/Client/server/delete.ts
-import type { DocumentReference, Transaction } from 'firebase-admin/firestore'
+import type { Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 
-export async function deleteClient(_reference: DocumentReference, _transaction: Transaction): Promise<never> {
-  throw createError({ statusCode: 503 })
+export async function deleteClient(db: Firestore, id: string): Promise<void> {
+  if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 400, statusMessage: 'Invalid Client ID' })
+  await db.collection('clients').doc(id).delete()
 }
