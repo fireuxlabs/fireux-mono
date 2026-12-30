@@ -103,14 +103,15 @@ Application Default Credentials.
 The [five principal Entities](../../../docs/concepts/entities.md#workspace-entity-family)
 stage inserts and updates in the caller’s Firestore transaction. Each Entity
 validates its fields and returns HTTP 404 for a missing update target.
-Their POST and PATCH routes call [`requireFirebaseEmulators`](server/utils/firebase.ts)
+Their POST, PATCH and DELETE routes call [`requireFirebaseEmulators`](server/utils/firebase.ts)
 before Auth or Firestore. The configured project must match a `demo-` project
 in `GCLOUD_PROJECT`, use a named database and target both loopback endpoints
 in [firebase.test.json](../../../firebase.test.json). For these demo projects
 the server also supplies the Auth emulator URL to VueFire’s Firebase App.
-Project DELETE uses the same emulator check. [AppUser](entities/AppUser/server/delete.ts)
-confirms the caller holds the only matching reference across Apps and stages
-its removal alongside the Project deletion. Hosted writes remain unavailable.
+For deletion, [AppUser](entities/AppUser/server/delete.ts) confirms the caller
+holds the only matching reference across Apps. The Entity checks dependent
+records before the transaction removes the document and its reference.
+Hosted writes remain unavailable.
 
 ### Collection and Detail reads
 

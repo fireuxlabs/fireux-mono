@@ -9,9 +9,10 @@ description. Firestore supplies the ID.
 [Workspace](../fireux-workspace/README.md) owns selection.
 [Portfolio handlers](server/api/portfolio/) return ID, name and description for
 Collection and Detail under [configured read admission](../../core/fireux-core/README.md#collection-and-detail-reads).
-[Create and Update](../../../docs/concepts/entities.md#private-entity-routes)
-are available only with the Auth and Firestore emulators. Hosted writes and
-DELETE return HTTP 503.
+[Writes](../../../docs/concepts/entities.md#private-entity-routes) require the
+Auth and Firestore emulators. [Delete](entities/Portfolio/server/delete.ts)
+requires a sole participant and rejects child records and linked Properties
+or Clients. Hosted writes return HTTP 503.
 
 The [Workspace test](../../../tests/portfolio.test.js) requires restored
 private admission, initial provisioning and edits. Once available, run

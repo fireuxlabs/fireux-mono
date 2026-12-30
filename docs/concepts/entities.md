@@ -116,7 +116,7 @@ Keep interaction state and specialist commands with their owning
 capability, outside the composable and the CRUD routes.
 Run `node --test tests/entity-contract.test.js` to verify the read surface,
 reactive IDs and parent scope. The five principal composables also expose
-`create` and `update` for isolated use. Project also exposes `delete`.
+`create`, `update` and `delete` for isolated use.
 
 | Operation | Route file | Result |
 | --- | --- | --- |
@@ -155,26 +155,25 @@ accepts only `name` and `description`. Omitted fields stay unchanged and a
 blank description clears the text. Update reads the existing document in
 the caller’s transaction, applies the ordinary read projection and stages
 only the validated fields. The [emulator test](../../tests/project-mutations.test.js)
-exercises the POST and PATCH handlers for all five Entities, including
+exercises the POST, PATCH and DELETE handlers for all five Entities, including
 concurrent creation, rollback and edit retries for Project.
 
-[Project DELETE](../../packages/extensions/fireux-projects/server/api/project/%5Bid%5D.delete.ts)
+Each [DELETE handler](../../packages/extensions/fireux-projects/server/api/project/%5Bid%5D.delete.ts)
 requires one matching typed reference in the caller’s AppUser and one matching
 AppUser across the database. [AppUser](../../packages/core/fireux-core/entities/AppUser/server/delete.ts)
-checks both in the transaction. [Project](../../packages/extensions/fireux-projects/entities/Project/server/delete.ts)
-checks existence and queries `ecosystems.project_id` before staging deletion.
-The transaction removes only that Project and its reference. Missing access
-or a missing Project returns 404. Duplicate references, sharing and dependencies
-return 409. There is no cascade.
+checks both in the transaction. Each Entity checks existence and its own
+dependencies. For example, [Project](../../packages/extensions/fireux-projects/entities/Project/server/delete.ts)
+queries `ecosystems.project_id`. Missing access or a missing document returns
+404. Duplicate references, sharing and dependencies return 409. The transaction
+removes only the document and its reference. There is no cascade.
 
 Existing child collections also block deletion. Firestore cannot enumerate
 unknown subcollections transactionally, so this check cannot rule out a
 concurrent child insertion. Keep deletion isolated to controlled fixtures.
-Client, Kitchen, Portfolio and Property DELETE remain closed.
 
 ## Private Entity routes
 
-The five principal POST and PATCH routes and Project DELETE require the [isolated Firebase
+The five principal POST, PATCH and DELETE routes require the [isolated Firebase
 target](../../packages/core/fireux-core/README.md#firestore-foundation)
 before verifying identity. Run the registered handlers against that target
 with `firebase emulators:exec --config firebase.test.json --only auth,firestore --project demo-fireux-entities 'node --test tests/project-mutations.test.js'`.

@@ -49,8 +49,9 @@ The [Kitchen model](entities/Kitchen/shared/kitchen.model.ts) groups Menu and
 Item settings with their records when loaded. The [ordinary reader](entities/Kitchen/server/read.ts)
 returns only the Kitchen ID, name and description. [Private settings](entities/Kitchen/server/parked.ts)
 remain unavailable. [Kitchen deletion](entities/Kitchen/server/delete.ts)
-removes only the parent document. The HTTP route remains closed while
-retention of child records and references is unresolved.
+requires a sole participant and rejects child records and Driver links
+in the configured emulator database. Separate identity databases are
+outside this check. Deletion never cascades.
 
 The following Menu workflows describe the intended behaviour when private
 operations are restored. Their [routes remain unavailable](#native-kitchen-layer).
@@ -149,10 +150,10 @@ Logo editing, cover images and other branding controls remain deferred.
 
 The [native Kitchen layer](nuxt.config.ts) is consumed as `fireux-kitchens`
 by [Misebox](../../../projects/misebox/misebox-app/README.md).
-[Kitchen Create and Update](../../../docs/concepts/entities.md#private-entity-routes)
+[Kitchen mutations](../../../docs/concepts/entities.md#private-entity-routes)
 are available only with the Auth and Firestore emulators. Creation attaches
-the Kitchen ID atomically. Update rechecks the verified AppUser’s exact
-`{ type: 'kitchen', id }` reference in the transaction. Hosted writes, DELETE
+the Kitchen ID atomically. Edits and deletion recheck the verified AppUser’s
+exact `{ type: 'kitchen', id }` reference in the transaction. Hosted writes
 and the private Item, Menu, Shift and Recipe routes return HTTP 503.
 
 GET `/api/kitchen` and `/api/kitchen/[id]` require [configured read admission](../../core/fireux-core/README.md#collection-and-detail-reads).

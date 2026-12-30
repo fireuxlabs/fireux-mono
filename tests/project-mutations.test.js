@@ -8,7 +8,7 @@ import { GrpcStatus } from 'firebase-admin/firestore'
 import { createApp, createError, createRouter, toPlainHandler } from 'h3'
 
 const projectId = 'demo-fireux-entities'
-test('Principal Entity creation and edits check participation inside the transaction', {
+test('Principal Entity mutations check participation inside the transaction', {
   skip: process.env.GCLOUD_PROJECT !== projectId && 'Requires the isolated Entity emulators',
 }, async t => {
   assert.equal(process.env.FIRESTORE_EMULATOR_HOST, '127.0.0.1:28192')
@@ -45,12 +45,13 @@ test('Principal Entity creation and edits check participation inside the transac
   const base = '../packages/extensions/fireux-projects/'
   const { default: patchProject } = await import(base + 'server/api/project/[id].patch.ts')
   const handle = toPlainHandler(createApp().use(createRouter().patch('/api/project/:id', patchProject)))
-  async function checkClosed(post, patch, path) {
+  async function checkClosed(post, patch, remove, path) {
     const saved = config.firebase
     config.firebase = { ...saved, projectId: 'demo-mismatched' }
     try {
       assert.equal((await post({ method: 'POST', path })).status, 503)
       assert.equal((await patch({ method: 'PATCH', path: path + '/example' })).status, 503)
+      assert.equal((await remove({ method: 'DELETE', path: path + '/example' })).status, 503)
     } finally {
       config.firebase = saved
     }
@@ -109,7 +110,9 @@ test('Principal Entity creation and edits check participation inside the transac
 
   const { default: postProject } = await import(base + 'server/api/project/index.post.ts')
   const create = toPlainHandler(createApp().use(createRouter().post('/api/project', postProject)))
-  await checkClosed(create, handle, '/api/project')
+  const { default: deleteProject } = await import(base + 'server/api/project/[id].delete.ts')
+  const remove = toPlainHandler(createApp().use(createRouter().delete('/api/project/:id', deleteProject)))
+  await checkClosed(create, handle, remove, '/api/project')
   const caller = await guest()
   const participant = app.collection('users').doc(caller.localId)
   const initial = {
@@ -164,8 +167,6 @@ test('Principal Entity creation and edits check participation inside the transac
   })
 
   await t.test('Delete requires an unshared, empty Project and removes only its exact reference', async () => {
-    const { default: deleteProject } = await import(base + 'server/api/project/[id].delete.ts')
-    const remove = toPlainHandler(createApp().use(createRouter().delete('/api/project/:id', deleteProject)))
     const target = projects.doc(ids[1])
     const ref = { type: 'project', id: target.id }
     const otherType = { type: 'client', id: target.id }
@@ -174,13 +175,6 @@ test('Principal Entity creation and edits check participation inside the transac
     await participant.set(before)
     const deletion = {
       method: 'DELETE', path: '/api/project/' + target.id, headers: initial.headers,
-    }
-    const saved = config.firebase
-    config.firebase = { ...saved, projectId: 'example-hosted' }
-    try {
-      assert.equal((await remove({ ...deletion, headers: {} })).status, 503)
-    } finally {
-      config.firebase = saved
     }
     assert.equal((await remove({ ...deletion, headers: {} })).status, 401)
     assert.equal((await remove({ ...deletion, headers: request().headers })).status, 404)
@@ -227,7 +221,8 @@ test('Principal Entity creation and edits check participation inside the transac
     assert.equal((await remove(deletion)).status, 404)
   })
 
-  const expected = [reference]
+  let expected = [reference]
+  const createdEntities = []
   for (const [entity, collection] of Object.entries({
     Client: 'clients', Kitchen: 'kitchens', Portfolio: 'portfolios', Property: 'properties',
   })) {
@@ -236,11 +231,12 @@ test('Principal Entity creation and edits check participation inside the transac
       const root = `../packages/extensions/fireux-${collection}/server/api/${type}`
       const insert = await import(root + '/index.post.ts')
       const edit = await import(root + '/[id].patch.ts')
+      const destroy = await import(root + '/[id].delete.ts')
       const path = '/api/' + type
       const mutate = toPlainHandler(createApp().use(
-        createRouter().post(path, insert.default).patch(path + '/:id', edit.default),
+        createRouter().post(path, insert.default).patch(path + '/:id', edit.default).delete(path + '/:id', destroy.default),
       ))
-      await checkClosed(mutate, mutate, path)
+      await checkClosed(mutate, mutate, mutate, path)
       const start = { ...request(idToken, { name: ' First ' }), path, method: 'POST' }
       assert.equal((await mutate({ ...start, headers: {} })).status, 401)
       assert.equal((await mutate({ ...start, path: path + '?intent=additional' })).status, 400)
@@ -260,6 +256,55 @@ test('Principal Entity creation and edits check participation inside the transac
       assert.equal(records.size, 1)
       assert.equal(records.docs[0].id, id)
       assert.deepEqual(records.docs[0].data(), { name: 'Edited', description: '' })
+      createdEntities.push({ type, id, mutate, target: records.docs[0].ref })
     })
   }
+  for (const { type, id, mutate, target } of createdEntities) {
+    await t.test('Delete ' + type, async () => {
+      const deletion = { method: 'DELETE', path: '/api/' + type + '/' + id, headers: request().headers }
+      const ref = { type, id }
+      assert.equal((await mutate({ ...deletion, headers: {} })).status, 401)
+      assert.equal((await mutate({ ...deletion, headers: initial.headers })).status, 404)
+      const shared = db.doc('apps/other-app/users/other-person')
+      await shared.create({ myWorkspaces: [ref] })
+      assert.equal((await mutate(deletion)).status, 409)
+      assert.deepEqual((await shared.get()).data(), { myWorkspaces: [ref] })
+      await shared.delete()
+      const dependencies = {
+        client: [
+          ['portfolios/example/tasks/example', { linked_entity_type: type, linked_entity_id: id }],
+        ],
+        kitchen: [
+          ['drivers/example', { kitchen_links: [{ kitchen_id: id, active: false }] }],
+          ['users/example/app-state/example', { active_kitchen_ids: [id] }],
+          [target.path + '/items/example', { name: 'Item' }],
+        ],
+        portfolio: [
+          ['properties/example', { portfolio_id: id }],
+          ['clients/example', { portfolio_id: id }],
+          [target.path + '/tasks/example', { name: 'Task' }],
+        ],
+        property: [
+          ['portfolios/example/compliance-records/example', { property_id: id }],
+          ['portfolios/example/document-links/example', { target_type: type, target_id: id }],
+          ['portfolios/example/tasks/example', { linked_entity_type: type, linked_entity_id: id }],
+          [target.path + '/reservations/example', { name: 'Reservation' }],
+        ],
+      }
+      for (const [path, fields] of [...dependencies[type], [target.path + '/notes/example', { value: 'Keep' }]]) {
+        const dependent = db.doc(path)
+        await dependent.create(fields)
+        assert.equal((await mutate(deletion)).status, 409, path)
+        assert.deepEqual((await dependent.get()).data(), fields)
+        await dependent.delete()
+      }
+      assert.deepEqual((await member.get()).get('myWorkspaces'), expected)
+      assert.equal((await target.get()).exists, true)
+      assert.equal((await mutate(deletion)).status, 204)
+      expected = expected.filter(entry => entry.type !== type || entry.id !== id)
+      assert.equal((await target.get()).exists, false)
+      assert.deepEqual((await member.get()).get('myWorkspaces'), expected)
+    })
+  }
+  assert.deepEqual(expected, [reference])
 })
