@@ -2,8 +2,8 @@
 <template>
   <UPageCard
     class="record-card"
-    :as="{ title: 'h2' }"
     variant="soft"
+    :as="{ title: 'h2' }"
     :description="place.description"
   >
     <template #title>

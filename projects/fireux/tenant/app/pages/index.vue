@@ -74,7 +74,9 @@
       </section>
     </section>
     <UPageHeader title="Katalog" class="record-heading" />
-    <ProductCollection />
+    <UPageBody>
+      <ProductCollection />
+    </UPageBody>
   </UContainer>
 </template>
 
