@@ -142,9 +142,10 @@ Each operation persists the Entity alone. Kitchen owns its document and
 scopes Item and Menu operations. No base operation creates participation,
 a reference or a selection. Product's public catalogue remains read-only.
 
+All [five Workspace Entities](#workspace-entity-family) follow the
 [Kitchen](../../packages/extensions/fireux-kitchens/entities/Kitchen/server/create.ts)
 and [Project](../../packages/extensions/fireux-projects/entities/Project/server/create.ts)
-accept `XCreate` on the server, use Firestore `add()` and return `XRead` with
+pattern. They accept `XCreate` on the server, use Firestore `add()` and return `XRead` with
 the generated ID. Their POST routes remain closed. Workspace provisioning
 must write the Entity and participation together in its own transaction.
 

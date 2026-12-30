@@ -1,15 +1,14 @@
 // packages/extensions/fireux-properties/entities/Property/server/create.ts
-import type { Firestore, Transaction } from 'firebase-admin/firestore'
+import type { Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import type { Property } from '../shared/property.model'
+import type { PropertyCreate, PropertyRead } from '../shared/property.model'
 
-export function createProperty(db: Firestore, transaction: Transaction, input: unknown) {
+export async function createProperty(db: Firestore, input: PropertyCreate): Promise<PropertyRead> {
   const result = readEntityFields(input)
   if ('error' in result || !result.changes.name) {
     throw createError({ statusCode: 400, statusMessage: 'Enter a valid Property name and description.' })
   }
-  const document: Property = { name: result.changes.name, description: result.changes.description ?? '' }
-  const reference = db.collection('properties').doc()
-  transaction.create(reference, document)
+  const document = { name: result.changes.name, description: result.changes.description ?? '' }
+  const reference = await db.collection('properties').add(document)
   return { id: reference.id, ...document }
 }

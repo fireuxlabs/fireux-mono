@@ -1,15 +1,14 @@
 // packages/extensions/fireux-portfolios/entities/Portfolio/server/create.ts
-import type { Firestore, Transaction } from 'firebase-admin/firestore'
+import type { Firestore } from 'firebase-admin/firestore'
 import { createError } from 'h3'
-import type { Portfolio } from '../shared/portfolio.model'
+import type { PortfolioCreate, PortfolioRead } from '../shared/portfolio.model'
 
-export function createPortfolio(db: Firestore, transaction: Transaction, input: unknown) {
+export async function createPortfolio(db: Firestore, input: PortfolioCreate): Promise<PortfolioRead> {
   const result = readEntityFields(input)
   if ('error' in result || !result.changes.name) {
     throw createError({ statusCode: 400, statusMessage: 'Enter a valid Portfolio name and description.' })
   }
-  const document: Portfolio = { name: result.changes.name, description: result.changes.description ?? '' }
-  const reference = db.collection('portfolios').doc()
-  transaction.create(reference, document)
+  const document = { name: result.changes.name, description: result.changes.description ?? '' }
+  const reference = await db.collection('portfolios').add(document)
   return { id: reference.id, ...document }
 }
