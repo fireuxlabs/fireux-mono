@@ -1,4 +1,6 @@
 // packages/extensions/fireux-jobs/entities/Job/shared/job.model.ts
+import type { JobCreateInput, JobUpdateInput } from '../../../src/runtime/job/models/job.model'
+
 export type Job = {
   name: string
   description: string
@@ -9,6 +11,9 @@ export type Job = {
   management_mode: 'direct' | 'managed'
   openings_count: number
 }
+
+export type JobCreate = JobCreateInput
+export type JobUpdate = JobUpdateInput
 
 export type JobRead = Job & {
   id: string

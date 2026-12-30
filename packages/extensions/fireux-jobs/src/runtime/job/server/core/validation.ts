@@ -1,5 +1,5 @@
+// packages/extensions/fireux-jobs/src/runtime/job/server/core/validation.ts
 import { createError } from 'h3'
-import { isFirestoreDocumentId } from 'fireux-core/runtime/server/utils/ids/path'
 import { requireFinancialMoney } from 'fireux-finance/runtime/utils/money'
 import type {
   JobCreateIntent,
@@ -18,7 +18,7 @@ import {
   type JobPayUnit,
   type JobStatus,
 } from '../../models/job.model.ts'
-import type { JobServerScope } from './runtime.ts'
+import type { JobReadScope } from '../../../../../entities/Job/server/scope'
 import {
   assertJobSchedule,
   assertJobSchedule as assertSchedule,
@@ -37,6 +37,7 @@ import {
   requireJobSchemaRecord as schemaRecord,
 } from './validation-primitives.ts'
 
+type CategoryScope = Pick<JobReadScope, 'categoryScope' | 'categories'>
 type JobCreateField = keyof JobCreateIntent
 
 export const JOB_CREATE_FIELDS = [
@@ -77,7 +78,7 @@ const storedJobKeys = [
 
 function configuredCategoryIdentifier(
   value: unknown,
-  scope: JobServerScope
+  scope: CategoryScope
 ): string {
   const id = readJobText(value, 'Job category', 120, true)
   if (!isFirestoreDocumentId(id)) badJobRequest('Job category is invalid.')
@@ -107,7 +108,7 @@ function enumValue<T extends string>(
 function normalizeCreateField(
   key: JobCreateField,
   value: unknown,
-  scope: JobServerScope
+  scope: CategoryScope
 ): JobCreateIntent[JobCreateField] {
   switch (key) {
     case 'business_id':
@@ -145,7 +146,7 @@ function rejectUnsupportedKeys(
 
 export function normalizeJobCreateIntent(
   value: unknown,
-  scope: JobServerScope
+  scope: CategoryScope
 ): JobCreateIntent {
   const source = requireJobInputRecord(value)
   rejectUnsupportedKeys(source, createFieldSet)
@@ -166,7 +167,7 @@ export function normalizeJobCreateIntent(
 
 export function normalizeJobPatchIntent(
   value: unknown,
-  scope: JobServerScope
+  scope: CategoryScope
 ): JobPatchIntent {
   const source = requireJobInputRecord(value)
   rejectUnsupportedKeys(source, patchFieldSet)

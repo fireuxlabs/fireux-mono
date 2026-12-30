@@ -1,11 +1,11 @@
-// FILE: packages/extensions/fireux-jobs/src/runtime/job/models/job.model.ts
+// packages/extensions/fireux-jobs/src/runtime/job/models/job.model.ts
 // Concurrent edit — 2026-07-21 12:25 CEST — Neutral Jobs migration seam: add categories and managed job type.
 // Concurrent edit — 2026-07-21 15:26 CEST — Misebox Nitro startup fix: resolve server-loaded core model and Firebase type imports explicitly.
 // Concurrent edit — 2026-07-22 12:37 CEST — Shared Job spine alignment: make Agent authority, Place identity, scheduling, and compensation explicit.
 
-import type { FireuxStamps } from 'fireux-core/runtime/models/utils/stamps.model'
-import type { FirebaseTimestamp } from 'fireux-core/types/firebase'
 import type { FinancialMoney } from 'fireux-finance/runtime/models/money.model'
+
+type FirebaseTimestamp = { seconds: number; nanoseconds: number }
 
 /**
  * Current entity map: docs/concepts/entities.md
@@ -78,12 +78,12 @@ export type Job = {
   description: string
   status: JobStatus
 
-  created: FireuxStamps['created'] & {
+  created: {
     at: FirebaseTimestamp
     by: string
     app_id: string
   }
-  updated: FireuxStamps['updated'] & {
+  updated: {
     at: FirebaseTimestamp
     by: string
   }

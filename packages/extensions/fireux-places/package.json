@@ -6,6 +6,7 @@
   "exports": {
     ".": "./src/module.ts",
     "./layer": "./nuxt.config.ts",
+    "./entities/Place/server/read": "./entities/Place/server/read.ts",
     "./runtime/*.vue": "./src/runtime/*.vue",
     "./runtime/*.css": "./src/runtime/*.css",
     "./runtime/*.scss": "./src/runtime/*.scss",

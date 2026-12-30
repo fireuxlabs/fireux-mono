@@ -165,7 +165,10 @@ reservations. Firestore leaves subcollections and external references intact.
 
 Private Entity handlers return HTTP 503 before accessing Firebase. This covers
 the original nine Entities' writes and the private reads listed above.
-The seven additional read contracts introduce no writes.
+No additional native write routes are enabled. Product, Shop and BlogPost
+save drafts on the server. Job starts open with App visibility. Ingredient
+checks active library identities. Business and Place allow bounded identity
+edits only. Supplier persistence remains deferred.
 The five Collection and Detail pairs and the published Product catalogue
 have separate read boundaries. The five ordinary Detail readers take the
 configured database and a validated document ID. Each reader uses its
