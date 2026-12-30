@@ -156,7 +156,7 @@ update the document and read it back. A concurrent edit can enter that result.
 Project checks participation and updates the existing document in one
 transaction. It returns the projected record with the validated changes
 once the transaction commits. The [Project test](../../tests/project-mutations.test.js)
-checks concurrent creation, rollback and `useProject().update()` in isolation. All five
+checks concurrent creation, rollback and edit retries in isolation. All five
 registered PATCH routes remain closed pending trusted reference integrity.
 
 For these five Entities, [Delete](../../packages/extensions/fireux-projects/entities/Project/server/delete.ts)

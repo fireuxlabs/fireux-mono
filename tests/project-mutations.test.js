@@ -30,12 +30,9 @@ test('Project creation and edits check participation inside the transaction', {
     firebase: { projectId, databaseId: 'update-' + randomUUID().slice(0, 12) },
     public: { fireux: { appId: 'test-app' } }, fireux: { ecosystemId: 'test' },
   }
-  let refreshed, cleared
-  const nuxt = { runWithContext: fn => fn() }
   const globals = {
     createError, createEntityReader, isFirestoreDocumentId, readEntityFields, requireFirebaseUser, useFirestoreServer,
-    useRuntimeConfig: () => config, useNuxtApp: () => nuxt, refreshNuxtData: async keys => { refreshed = keys },
-    clearNuxtData: keys => { cleared = keys },
+    useRuntimeConfig: () => config,
   }
   for (const [key, value] of Object.entries(globals)) {
     assert.equal(Object.hasOwn(globalThis, key), false)
@@ -47,7 +44,6 @@ test('Project creation and edits check participation inside the transaction', {
   t.after(async () => { await db.terminate(); await deleteApp(admin) })
   const base = '../packages/extensions/fireux-projects/'
   const { patchProject, default: parked } = await import(base + 'server/api/project/[id].patch.ts')
-  const { useProject } = await import(base + 'entities/Project/composables/useProject.ts')
   const handler = route => toPlainHandler(createApp().use(createRouter().patch('/api/project/:id', route)))
   const handle = handler(patchProject)
   async function guest() {
@@ -80,25 +76,11 @@ test('Project creation and edits check participation inside the transaction', {
   assert.equal((await handle(request((await guest()).idToken))).status, 404)
   assert.equal((await handle(request(idToken, { owner_id: localId }))).status, 400)
   assert.equal((await project.get()).get('name'), 'Before')
-  nuxt.$firebaseFetch = async (path, { method, body, signal }) => {
-    signal?.throwIfAborted()
-    assert.equal(path, request().path)
-    assert.equal(method, 'PATCH')
-    const response = await handle(request(idToken, body))
-    assert.equal(response.status, 200)
-    return JSON.parse(response.body)
-  }
-  const api = useProject()
-  await assert.rejects(api.update('a/b', { name: 'Bad' }), { statusCode: 400 })
-  await assert.rejects(api.update(project.id, { name: 'Stop' }, AbortSignal.abort()), { name: 'AbortError' })
-  const saved = await api.update(project.id, { name: ' Changed ' })
-  assert.deepEqual(saved, { id: project.id, name: 'Changed', description: 'Keep' })
-  assert.deepEqual(refreshed, ['project:collection', 'project:detail:my project'])
-  globalThis.refreshNuxtData = async () => { throw new Error('Refresh failed') }
-  assert.deepEqual(await api.update(project.id, { description: 'Keep' }), saved)
-  assert.deepEqual(cleared, refreshed)
-  nuxt.$firebaseFetch = async () => ({ ...saved, id: 'different' })
-  await assert.rejects(api.update(project.id, { name: 'Mismatch' }), { statusCode: 502 })
+  const invalid = { ...request(), path: '/api/project/invalid%2Fid' }
+  assert.equal((await handle(invalid)).status, 404)
+  const response = await handle(request(idToken, { name: ' Changed ' }))
+  assert.equal(response.status, 200)
+  assert.deepEqual(JSON.parse(response.body), { id: project.id, name: 'Changed', description: 'Keep' })
 
   // Force a transaction retry after staging the write, then revoke before the next attempt.
   const run = db.runTransaction.bind(db)

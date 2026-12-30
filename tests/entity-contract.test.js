@@ -3,9 +3,9 @@ import assert from 'node:assert/strict'
 import { registerHooks } from 'node:module'
 import { test } from 'node:test'
 import { computed, shallowRef, toValue } from 'vue'
-import { isFirestoreDocumentId } from '../packages/core/fireux-core/shared/utils/firestore-document-id.ts'
 
 test('Ordinary Entity reads distinguish Collection from an unresolved or changing Detail ID', async t => {
+  const { isFirestoreDocumentId } = await import('../packages/core/fireux-core/shared/utils/firestore-document-id.ts')
   const entities = {
     Project: 'projects', Product: 'products', Kitchen: 'kitchens', Item: 'kitchens',
     Business: 'businesses', Supplier: 'suppliers', Place: 'places', Ingredient: 'kitchens',
@@ -18,7 +18,7 @@ test('Ordinary Entity reads distinguish Collection from an unresolved or changin
     enabled: () => toValue(options.enabled ?? true),
   })
   const imports = {
-    computed, toValue, isFirestoreDocumentId, useNuxtApp: () => ({}),
+    computed, toValue, isFirestoreDocumentId,
     useFetch: capture('ordinary'), useFirebaseFetch: capture('private'),
   }
   for (const [key, value] of Object.entries(imports)) {
@@ -34,7 +34,7 @@ test('Ordinary Entity reads distinguish Collection from an unresolved or changin
     const nested = entity === 'Item' || entity === 'Menu'
     const parent = shallowRef('first')
     const api = nested ? module[name](parent) : module[name]()
-    assert.deepEqual(Reflect.ownKeys(api), entity === 'Project' ? ['read', 'update'] : ['read'], name)
+    assert.deepEqual(Reflect.ownKeys(api), ['read'], name)
 
     const resource = entity.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()
     const path = nested ? '/api/kitchen/first/' + resource + 's' : '/api/' + resource
