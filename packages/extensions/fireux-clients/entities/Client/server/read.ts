@@ -2,7 +2,7 @@
 import type { DocumentSnapshot } from 'firebase-admin/firestore'
 import type { ClientRead } from '../shared/client.model'
 
-function toClientRead(doc: DocumentSnapshot): ClientRead | undefined {
+export function toClientRead(doc: DocumentSnapshot): ClientRead | undefined {
   const { name, description } = doc.data() ?? {}
   if (typeof name !== 'string' || !name.trim() || typeof description !== 'string') return
   return { id: doc.id, name, description }

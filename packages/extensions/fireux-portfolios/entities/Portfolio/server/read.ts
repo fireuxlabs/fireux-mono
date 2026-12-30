@@ -2,7 +2,7 @@
 import type { DocumentSnapshot } from 'firebase-admin/firestore'
 import type { PortfolioRead } from '../shared/portfolio.model'
 
-function toPortfolioRead(doc: DocumentSnapshot): PortfolioRead | undefined {
+export function toPortfolioRead(doc: DocumentSnapshot): PortfolioRead | undefined {
   const { name, description } = doc.data() ?? {}
   if (typeof name !== 'string' || !name.trim() || typeof description !== 'string') return
   return { id: doc.id, name, description }

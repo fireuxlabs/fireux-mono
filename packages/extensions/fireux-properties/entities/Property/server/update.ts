@@ -1,14 +1,17 @@
 // packages/extensions/fireux-properties/entities/Property/server/update.ts
-import type { Firestore } from 'firebase-admin/firestore'
+import type { Firestore, Transaction } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 import type { PropertyRead, PropertyUpdate } from '../shared/property.model'
-import { readPropertyDetail } from './read'
+import { toPropertyRead } from './read'
 
-export async function updateProperty(db: Firestore, id: string, input: PropertyUpdate): Promise<PropertyRead> {
+export async function updateProperty(db: Firestore, transaction: Transaction, id: string, input: PropertyUpdate): Promise<PropertyRead> {
   if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 400, statusMessage: 'Invalid Property ID' })
   const result = readEntityFields(input)
   if ('error' in result) throw createError({ statusCode: 400, statusMessage: result.error })
 
-  await updateEntityDocument(db.collection('properties').doc(id), result.changes)
-  return readPropertyDetail(db, id)
+  const reference = db.collection('properties').doc(id)
+  const current = toPropertyRead(await transaction.get(reference))
+  if (!current) throw createError({ statusCode: 404 })
+  transaction.update(reference, result.changes)
+  return { ...current, ...result.changes }
 }

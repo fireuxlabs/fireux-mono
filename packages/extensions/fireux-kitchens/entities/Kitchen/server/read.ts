@@ -2,7 +2,7 @@
 import type { DocumentSnapshot } from 'firebase-admin/firestore'
 import type { KitchenRead } from '../shared/kitchen.model'
 
-function toKitchenRead(doc: DocumentSnapshot): KitchenRead | undefined {
+export function toKitchenRead(doc: DocumentSnapshot): KitchenRead | undefined {
   const { name, description } = doc.data() ?? {}
   if (typeof name !== 'string' || !name.trim() || typeof description !== 'string') return
   return { id: doc.id, name, description }
