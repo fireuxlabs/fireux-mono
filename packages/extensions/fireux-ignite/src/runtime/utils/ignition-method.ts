@@ -1,3 +1,4 @@
+// packages/extensions/fireux-ignite/src/runtime/utils/ignition-method.ts
 export const ignitionMethod = [
   {
     id: 'brief',
@@ -45,7 +46,7 @@ export const ignitionMethod = [
     id: 'build',
     title: 'Implement a bounded journey',
     instruction:
-      'Build FireUX Apps on the actual framework from the first implementation: consume defineFireuxApp or defineFireuxEcosystem for a Main App, the owning native runtime layers and Core FireuxApp, selecting Workspace routes through native layout metadata. Reuse shared platform attribution and legal/account entrances, Core SEO metadata and indexing policy, and the Core App manifest with the owning brand assets. A prototype still uses the framework; an Ignite brief or type dependency alone does not establish a FireUX App. Compose in FireUX style from the first implementation: map named user responsibilities to a readable parent, a clear state/lifecycle owner and focused controls. Reuse supported Core and domain primitives and commands without duplicating reads or authority. Keep cohesive controls local; avoid forwarding wrappers and premature abstractions. Record consequential decisions and their evidence rather than storing chat history. Supply the reviewed context to the owning App creation command. For a configured App, declare context in its App bundle config; Core passes this seed through server-only runtime configuration and persists it only on first creation. Project-owned App creation accepts context directly. Never overwrite subsequently edited context on initialization or retry.',
+      'Start with the owning App’s nuxt.config.ts. Use defineNuxtConfig and extend the native Ecosystem layer, which extends Core. Add only the domain layers the App uses. Select Workspace layouts on the relevant pages. Keep App identity and Firebase scope in their existing configuration owners, presentation in app.config.ts and brand assets in the App. Compose focused controls around one state owner and reuse existing commands. Supply reviewed context to the owning creation operation and preserve later edits on retry.',
   },
   {
     id: 'development-task',

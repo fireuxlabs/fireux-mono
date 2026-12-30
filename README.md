@@ -43,14 +43,14 @@ Extensions add reusable domains, integrations, and App capabilities.
 | ---------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | `fireux-clients`        | Native Client Workspace for FairTrace.                      | [README](packages/extensions/fireux-clients/README.md)        |
 | `fireux-ai`            | Shared AI providers, execution, and presentation.            | [README](packages/extensions/fireux-ai/README.md)            |
-| `fireux-app` | Historical App builder and shared public surfaces. | [README](packages/extensions/fireux-app/README.md) |
+| `fireux-app` | Shared pricing, landing and public presentation. | [README](packages/extensions/fireux-app/README.md) |
 | `fireux-blogs`         | Blog authoring and publishing.                               | [README](packages/extensions/fireux-blogs/README.md)         |
 | `fireux-bookings`      | Server-side booking and calendar integrations.               | [README](packages/extensions/fireux-bookings/README.md)      |
 | `fireux-businesses`    | Business identity, locations and Workspace access.          | [README](packages/extensions/fireux-businesses/README.md)    |
 | `fireux-compliance`    | Portfolio compliance records and expiry tracking.            | [README](packages/extensions/fireux-compliance/README.md)    |
 | `fireux-docs`          | Public FireUX developer reference.                           | [README](packages/extensions/fireux-docs/README.md)          |
 | `fireux-documents`     | Portfolio document storage and record links.                 | [README](packages/extensions/fireux-documents/README.md)     |
-| `fireux-ecosystem` | Historical Main App composition and child-App discovery. | [README](packages/extensions/fireux-ecosystem/README.md) |
+| `fireux-ecosystem` | Shared Main App presentation and child-App discovery. | [README](packages/extensions/fireux-ecosystem/README.md) |
 | `fireux-finance`       | Money primitives, financial facts, and report presentation.  | [README](packages/extensions/fireux-finance/README.md)       |
 | `fireux-go-qr`         | Go QR provider integration and UI.                           | [README](packages/extensions/fireux-go-qr/README.md)         |
 | `fireux-ignite`        | Evidence-led App assembly and reconciliation.                | [Directory](packages/extensions/fireux-ignite/)              |

@@ -1,3 +1,4 @@
+<!-- packages/extensions/fireux-docs/src/runtime/pages/docs/configuration.vue -->
 <template>
   <UPage>
     <UPageHeader
@@ -8,50 +9,25 @@
     <UPageBody>
       <UPageSection title="Configure FireUX">
         <p>
-          In <code>nuxt.config.ts</code>, <code>defineFireuxApp</code> composes
-          Core, Blogs, Products and AI with your selected Ecosystem’s Firebase
-          setup. Your App declares its identity and any extra packages it uses.
+          Use <code>defineNuxtConfig</code> in <code>nuxt.config.ts</code>.
+          Extend the native Ecosystem layer, which brings in Core, and list
+          only the additional layers your App uses.
         </p>
         <UCard variant="subtle">
           <pre><code>{{ example }}</code></pre>
         </UCard>
-        <p>
-          The <ULink to="/getting-started#starter">starter App</ULink> includes
-          the standard App bundle. There is no need to repeat its Blogs and
-          Products modules or layers.
-        </p>
-        <p>
-          For an Ecosystem Main App, use <code>defineFireuxEcosystem</code> from
-          <code>fireux-ecosystem/config</code>. It includes the App bundle and
-          adds shared Main App pages. Core can also be used on its own.
-        </p>
-      </UPageSection>
-
-      <UPageSection title="Select capabilities">
-        <p>
-          Declare Workspaces and select their ecosystem-owned native layer.
-          Misebox uses <code>fireux-misebox/kitchen-layer</code>; ordinary Apps
-          omit it. Extra packages remain explicit.
-        </p>
-        <p>
-          Configure a package through its <code>modules</code> tuple. Kitchens
-          owns optional ordering channels; Core owns the optional component
-          catalogue. Keep these options out of manual runtime-config patches.
-        </p>
       </UPageSection>
 
       <UPageSection title="Set your App’s identity">
-        <ul class="fx-list-stack">
-          <li>
-            <code>ecosystem</code> selects the Ecosystem package and Firebase
-            setup. <code>ecosystemId</code> identifies the Ecosystem record.
-          </li>
-          <li>
-            <code>projectId</code> and <code>id</code> identify the Project and
-            App. Set <code>role</code> to <code>global</code>,
-            <code>tenant</code>, or <code>standalone</code>.
-          </li>
-        </ul>
+        <p>
+          Set <code>runtimeConfig.public.fireux.appId</code> to the configured
+          App ID. Core checks the active App record against the Ecosystem.
+          Keep the database selection in server configuration.
+        </p>
+        <p>
+          Main Apps and tenants use the same Nuxt configuration mechanism.
+          Add Workspace only when the App provides a management surface.
+        </p>
       </UPageSection>
 
       <UPageSection id="app-assets" title="Add your artwork">
@@ -135,16 +111,10 @@ useSeo({
   image: '/img/app/cover.png',
 })
 
-const example = `import { defineFireuxApp } from 'fireux-app/config'
-
-export default defineFireuxApp({
-  ecosystem: 'fireux',
-  projectId: 'fireux',
-  ecosystemId: 'fireux',
-  id: 'fireux-template',
-  name: 'FireUX Template',
-  shortName: 'Starter',
-  context: 'A starter App built with FireUX.',
-  role: 'tenant',
+const example = `export default defineNuxtConfig({
+  extends: ['fireux-fireux/nuxt'],
+  runtimeConfig: {
+    public: { fireux: { appId: 'fireux-blank' } },
+  },
 })`
 </script>

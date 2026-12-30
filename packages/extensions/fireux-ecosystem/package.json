@@ -3,9 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Shared FireUX ecosystem Main App composition",
+  "description": "Shared Main App presentation and child-App discovery",
   "exports": {
-    "./config": "./src/config.ts",
     "./package.json": "./package.json",
     "./layer": "./src/runtime/nuxt.config.ts",
     "./runtime/*.vue": "./src/runtime/*.vue",

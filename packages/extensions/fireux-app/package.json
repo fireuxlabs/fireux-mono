@@ -3,9 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Standard FireUX App composition",
+  "description": "Shared FireUX pricing, landing and public presentation",
   "exports": {
-    "./config": "./src/config.ts",
     "./package.json": "./package.json",
     "./layer": "./src/runtime/nuxt.config.ts",
     "./runtime/*.vue": "./src/runtime/*.vue",
@@ -18,10 +17,6 @@
   },
   "dependencies": {
     "fireux-core": "workspace:*",
-    "fireux-blogs": "workspace:*",
-    "fireux-products": "workspace:*",
-    "@nuxt/eslint": "^1.12.1",
-    "fireux-ai": "workspace:*",
     "h3": "catalog:",
     "gsap": "^3.15.0"
   },
