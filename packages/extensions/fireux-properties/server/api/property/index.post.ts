@@ -4,7 +4,8 @@ import { prepareEntityAttachment } from 'fireux-core/server/app-user/create'
 import { createProperty } from '../../../entities/Property/server/create'
 import type { PropertyCreate } from '../../../entities/Property/shared/property.model'
 
-export const postProperty = defineEventHandler(async event => {
+export default defineEventHandler(async event => {
+  requireFirebaseEmulators(event)
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
   const { uid } = await requireFirebaseUser(event)
   const { intent } = getQuery(event)
@@ -21,9 +22,4 @@ export const postProperty = defineEventHandler(async event => {
   if (!saved) return sendNoContent(event)
   setResponseStatus(event, 201)
   return saved
-})
-
-// Keep Nitro closed until the configured database protects App and AppUser references.
-export default defineEventHandler(() => {
-  throw createError({ statusCode: 503 })
 })

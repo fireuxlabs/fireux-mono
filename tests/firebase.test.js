@@ -6,13 +6,16 @@ import { loadNuxtConfig } from '@nuxt/kit'
 import { shallowRef, toRaw, watch } from 'vue'
 
 test('Only participating Apps receive the browser fields of the inherited Firebase target', async t => {
+  const { requireFirebaseEmulators } = await import('../packages/core/fireux-core/server/utils/firebase.ts')
   const originalId = process.env.NUXT_FIREBASE_APP_ID
+  globalThis.requireFirebaseEmulators = requireFirebaseEmulators
   globalThis.defineNitroPlugin = setup => setup
   globalThis.useRuntimeConfig = event => event.config
   t.after(() => {
     if (originalId === undefined) delete process.env.NUXT_FIREBASE_APP_ID
     else process.env.NUXT_FIREBASE_APP_ID = originalId
     delete globalThis.defineNitroPlugin
+    delete globalThis.requireFirebaseEmulators
     delete globalThis.useRuntimeConfig
   })
   const { default: plugin } = await import('../packages/core/fireux-core/server/plugins/firebase.ts')
@@ -34,12 +37,12 @@ test('Only participating Apps receive the browser fields of the inherited Fireba
     assert.equal(firebase.databaseId, name)
     assert.ok(firebase.projectId && firebase.apiKey && firebase.authDomain)
     assert.equal(browser.fireux.appId, name + '-app')
-    firebase.projectId = 'demo-runtime'
+    firebase.projectId = 'example-runtime'
     firebase.databaseId = 'private-database'
     firebase.privateKey = 'server-only'
     applyConfig({ config })
     assert.deepEqual(browser.firebaseClient, {
-      projectId: 'demo-runtime', apiKey: firebase.apiKey, authDomain: firebase.authDomain,
+      projectId: 'example-runtime', apiKey: firebase.apiKey, authDomain: firebase.authDomain,
       appId, anonymous: true,
     })
   }
@@ -54,6 +57,41 @@ test('Only participating Apps receive the browser fields of the inherited Fireba
   }
 })
 
+test('Both SDKs must use the isolated demo target before a mutation', async t => {
+  const { requireFirebaseEmulators } = await import('../packages/core/fireux-core/server/utils/firebase.ts')
+  const env = {
+    GCLOUD_PROJECT: 'demo-fireux-entities',
+    FIREBASE_AUTH_EMULATOR_HOST: '127.0.0.1:28191',
+    FIRESTORE_EMULATOR_HOST: '127.0.0.1:28192',
+  }
+  const firebase = { projectId: env.GCLOUD_PROJECT, databaseId: 'fireux' }
+  const original = Object.fromEntries(Object.keys(env).map(key => [key, process.env[key]]))
+  globalThis.useRuntimeConfig = () => ({ firebase })
+  t.after(() => {
+    delete globalThis.useRuntimeConfig
+    for (const key in env) {
+      if (original[key] === undefined) delete process.env[key]
+      else process.env[key] = original[key]
+    }
+  })
+  Object.assign(process.env, env)
+  assert.equal(requireFirebaseEmulators({}), 'http://' + env.FIREBASE_AUTH_EMULATOR_HOST)
+  for (const key in env) {
+    delete process.env[key]
+    assert.throws(() => requireFirebaseEmulators({}), { statusCode: 503 })
+    process.env[key] = 'example.invalid:1234'
+    assert.throws(() => requireFirebaseEmulators({}), { statusCode: 503 })
+    process.env[key] = env[key]
+  }
+  firebase.projectId = 'demo-different'
+  assert.throws(() => requireFirebaseEmulators({}), { statusCode: 503 })
+  process.env.GCLOUD_PROJECT = firebase.projectId = 'example-hosted'
+  assert.throws(() => requireFirebaseEmulators({}), { statusCode: 503 })
+  process.env.GCLOUD_PROJECT = firebase.projectId = env.GCLOUD_PROJECT
+  firebase.databaseId = '(default)'
+  assert.throws(() => requireFirebaseEmulators({}), { statusCode: 503 })
+})
+
 test('Firebase browser registration and session isolation', async t => {
   const hooks = registerHooks({
     resolve(name, context, next) {
@@ -61,6 +99,7 @@ test('Firebase browser registration and session isolation', async t => {
         return { shortCircuit: true, url: 'data:text/javascript,' + encodeURIComponent(`
           export const initializeApp = globalThis.initializeApp
           export const getAuth = () => globalThis.auth
+          export const connectAuthEmulator = globalThis.connectAuthEmulator
           export const signInAnonymously = () => { throw Error('Unexpected guest sign-in') }
           export const VueFire = {}, VueFireAuth = () => ({}), useCurrentUser = () => globalThis.user
         `) }
@@ -76,6 +115,7 @@ test('Firebase browser registration and session isolation', async t => {
   let dispatched, complete
   const globals = {
     initializeApp: t.mock.fn(() => ({ name: 'test' })),
+    connectAuthEmulator: t.mock.fn(),
     user, watch, toRaw, window: { location: { origin: 'http://localhost' } },
     auth: { authStateReady: async () => {}, get currentUser() { return user.value } },
     defineNuxtPlugin: setup => setup,
@@ -108,6 +148,7 @@ test('Firebase browser registration and session isolation', async t => {
   })
   browser.firebaseClient = { ...config, appId: '1:123:web:abcd' }
   const { provide } = await start()
+  assert.equal(globals.connectAuthEmulator.mock.callCount(), 0)
   assert.equal(globals.initializeApp.mock.callCount(), 1)
   assert.equal(globals.initializeApp.mock.calls[0].arguments[0].appId, '1:123:web:abcd')
   const send = provide.firebaseFetch

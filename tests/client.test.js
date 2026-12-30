@@ -20,6 +20,7 @@ test('FairTrace Workspace participation, scoped Client reads and parked writes',
   })
   t.after(() => hooks.deregister())
 
+  const { requireFirebaseEmulators } = await import('../packages/core/fireux-core/server/utils/firebase.ts')
   const { createEntityReader, useFirestoreRead } = await import('../packages/core/fireux-core/server/utils/firebase-read.ts')
   const globals = {
     defineNuxtConfig: config => config,
@@ -27,6 +28,7 @@ test('FairTrace Workspace participation, scoped Client reads and parked writes',
     useRuntimeConfig: event => event.context.config,
     createEntityReader,
     useFirestoreRead,
+    requireFirebaseEmulators,
     requireFirebaseUser(event) {
       if (!event.context.uid) throw createError({ statusCode: 401 })
       return { uid: event.context.uid }

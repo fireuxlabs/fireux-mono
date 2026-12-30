@@ -21,7 +21,7 @@ test('Principal Entity creation and edits check participation inside the transac
   })
   t.after(() => hooks.deregister())
   const core = '../packages/core/fireux-core/'
-  const { getFirebaseAdminApp, useFirestoreServer } = await import(core + 'server/utils/firebase.ts')
+  const { getFirebaseAdminApp, requireFirebaseEmulators, useFirestoreServer } = await import(core + 'server/utils/firebase.ts')
   const { requireFirebaseUser } = await import(core + 'server/utils/firebase-auth.ts')
   const { createEntityReader } = await import(core + 'server/utils/firebase-read.ts')
   const { isFirestoreDocumentId } = await import(core + 'shared/utils/firestore-document-id.ts')
@@ -31,7 +31,7 @@ test('Principal Entity creation and edits check participation inside the transac
     public: { fireux: { appId: 'test-app' } }, fireux: { ecosystemId: 'test' },
   }
   const globals = {
-    createError, createEntityReader, isFirestoreDocumentId, readEntityFields, requireFirebaseUser, useFirestoreServer,
+    createError, createEntityReader, isFirestoreDocumentId, readEntityFields, requireFirebaseEmulators, requireFirebaseUser, useFirestoreServer,
     useRuntimeConfig: () => config,
   }
   for (const [key, value] of Object.entries(globals)) {
@@ -43,9 +43,18 @@ test('Principal Entity creation and edits check participation inside the transac
   const admin = getFirebaseAdminApp({})
   t.after(async () => { await db.terminate(); await deleteApp(admin) })
   const base = '../packages/extensions/fireux-projects/'
-  const { patchProject, default: parked } = await import(base + 'server/api/project/[id].patch.ts')
-  const handler = route => toPlainHandler(createApp().use(createRouter().patch('/api/project/:id', route)))
-  const handle = handler(patchProject)
+  const { default: patchProject } = await import(base + 'server/api/project/[id].patch.ts')
+  const handle = toPlainHandler(createApp().use(createRouter().patch('/api/project/:id', patchProject)))
+  async function checkClosed(post, patch, path) {
+    const saved = config.firebase
+    config.firebase = { ...saved, projectId: 'demo-mismatched' }
+    try {
+      assert.equal((await post({ method: 'POST', path })).status, 503)
+      assert.equal((await patch({ method: 'PATCH', path: path + '/example' })).status, 503)
+    } finally {
+      config.firebase = saved
+    }
+  }
   async function guest() {
     const response = await fetch('http://127.0.0.1:28191/identitytoolkit.googleapis.com/v1/accounts:signUp?key=demo', {
       method: 'POST', redirect: 'error', headers: { 'content-type': 'application/json' }, body: '{"returnSecureToken":true}',
@@ -72,7 +81,6 @@ test('Principal Entity creation and edits check participation inside the transac
     assert.equal((await handle(request())).status, 404)
   }
   await member.set({ myWorkspaces: [reference] })
-  assert.equal((await handler(parked)(request())).status, 503)
   assert.equal((await handle(request((await guest()).idToken))).status, 404)
   assert.equal((await handle(request(idToken, { owner_id: localId }))).status, 400)
   assert.equal((await project.get()).get('name'), 'Before')
@@ -99,16 +107,15 @@ test('Principal Entity creation and edits check participation inside the transac
   assert.equal((await handle(request())).status, 404)
   assert.deepEqual((await project.get()).data(), { name: 'Changed', description: 'Keep', extra: true })
 
-  const { postProject, default: closed } = await import(base + 'server/api/project/index.post.ts')
-  const post = route => toPlainHandler(createApp().use(createRouter().post('/api/project', route)))
-  const create = post(postProject)
+  const { default: postProject } = await import(base + 'server/api/project/index.post.ts')
+  const create = toPlainHandler(createApp().use(createRouter().post('/api/project', postProject)))
+  await checkClosed(create, handle, '/api/project')
   const caller = await guest()
   const participant = app.collection('users').doc(caller.localId)
   const initial = {
     ...request(caller.idToken, { name: ' First ' }), method: 'POST', path: '/api/project',
   }
   const additional = { ...initial, path: '/api/project?intent=additional' }
-  assert.equal((await post(closed)(initial)).status, 503)
   assert.equal((await create({ ...initial, headers: {} })).status, 401)
   assert.equal((await create(initial)).status, 404)
   await app.update({ status: 'active', role: 'tenant' })
@@ -166,14 +173,11 @@ test('Principal Entity creation and edits check participation inside the transac
       const insert = await import(root + '/index.post.ts')
       const edit = await import(root + '/[id].patch.ts')
       const path = '/api/' + type
-      const router = (post, patch) => toPlainHandler(createApp().use(
-        createRouter().post(path, post).patch(path + '/:id', patch),
+      const mutate = toPlainHandler(createApp().use(
+        createRouter().post(path, insert.default).patch(path + '/:id', edit.default),
       ))
-      const registered = router(insert.default, edit.default)
-      const mutate = router(insert['post' + entity], edit['patch' + entity])
+      await checkClosed(mutate, mutate, path)
       const start = { ...request(idToken, { name: ' First ' }), path, method: 'POST' }
-      assert.equal((await registered(start)).status, 503)
-      assert.equal((await registered({ ...request(), path: path + '/x' })).status, 503)
       assert.equal((await mutate({ ...start, headers: {} })).status, 401)
       assert.equal((await mutate({ ...start, path: path + '?intent=additional' })).status, 400)
       const created = await mutate(start)

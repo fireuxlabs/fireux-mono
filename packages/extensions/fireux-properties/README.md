@@ -10,9 +10,9 @@ description. Firestore supplies the ID.
 [Workspace](../fireux-workspace/README.md) owns selection.
 [Property handlers](server/api/property/) return ID, name and description for
 Collection and Detail under [configured read admission](../../core/fireux-core/README.md#collection-and-detail-reads).
-Writes return HTTP 503 before accessing Firebase.
-See [private Entity routes](../../../docs/concepts/entities.md#private-entity-routes)
-for the conditions to restore access.
+[Create and Update](../../../docs/concepts/entities.md#private-entity-routes)
+are available only with the Auth and Firestore emulators. Hosted writes and
+DELETE return HTTP 503.
 
 The [Workspace test](../../../tests/property.test.js) requires restored
 private admission, initial provisioning and edits. Once available, run

@@ -1,12 +1,12 @@
 // packages/core/fireux-core/app/plugins/firebase.client.ts
 import type { FetchResult, TypedFetchOptions } from 'nuxt/app'
 import { initializeApp, type FirebaseOptions } from 'firebase/app'
-import { getAuth, signInAnonymously } from 'firebase/auth'
+import { connectAuthEmulator, getAuth, signInAnonymously } from 'firebase/auth'
 import { useCurrentUser, VueFire, VueFireAuth } from 'vuefire'
 
 export default defineNuxtPlugin(async ({ vueApp }) => {
   const { firebaseClient: config } = useRuntimeConfig().public as {
-    firebaseClient?: FirebaseOptions & { anonymous: boolean }
+    firebaseClient?: FirebaseOptions & { anonymous: boolean; authEmulator?: string }
   }
   if (!config) return {}
 
@@ -23,8 +23,9 @@ export default defineNuxtPlugin(async ({ vueApp }) => {
 
   // VueFire's Auth listener resolves the default App outside component setup.
   const app = initializeApp({ projectId, apiKey, authDomain, appId })
-  vueApp.use(VueFire, { firebaseApp: app, modules: [VueFireAuth()] })
   const auth = getAuth(app)
+  if (config.authEmulator) connectAuthEmulator(auth, config.authEmulator)
+  vueApp.use(VueFire, { firebaseApp: app, modules: [VueFireAuth()] })
   const user = useCurrentUser(app.name)
 
   await auth.authStateReady()

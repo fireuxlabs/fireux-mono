@@ -9,13 +9,13 @@ for acquisition and [useProject](entities/Project/composables/useProject.ts) for
   The [reader](entities/Project/server/read.ts) projects the document ID,
   name and description independently of Workspace membership.
 - `useProject().read()` acquires the collection. `read(id)` acquires one Project.
-- The prepared PATCH handler checks
+- `useProject().create(input)` and `update(id, changes)` use the authenticated
+  [emulator-only mutation routes](../../../docs/concepts/entities.md#private-entity-routes).
+  PATCH checks
   the active App, the caller’s typed reference and the Project in one transaction.
 - [Creation](server/api/project/index.post.ts) combines the [Project insert](entities/Project/server/create.ts)
   and Core AppUser attachment in one transaction. The first Project requires
   an active global App and no existing Project reference. Additional creation
   requires explicit `intent=additional` and existing participation.
 - The [isolated test](../../../tests/project-mutations.test.js) exercises both handlers
-  with Firebase Auth and Firestore emulators. Registered mutations return HTTP 503.
-  Keep the client read-only until [reference integrity](../../../docs/concepts/entities.md#private-entity-routes)
-  has been verified.
+  with Firebase Auth and Firestore emulators. Hosted writes and DELETE return HTTP 503.

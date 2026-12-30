@@ -1,15 +1,21 @@
 // packages/extensions/fireux-portfolios/entities/Portfolio/composables/usePortfolio.ts
 import type { MaybeRefOrGetter } from 'vue'
+import type { PortfolioCreate, PortfolioUpdate } from '../shared/portfolio.model'
 
 export function usePortfolio() {
+  const { $firebaseFetch } = useNuxtApp()
+  const collectionKey = 'portfolio:collection'
+  const detailKey = (id: string) => `portfolio:detail:${id}`
+  const path = (id: string) => `/api/portfolio/${encodeURIComponent(id)}` as const
+
   function collection() {
-    return useFetch('/api/portfolio', { key: 'portfolio:collection', credentials: 'omit', retry: 0 })
+    return useFetch('/api/portfolio', { key: collectionKey, credentials: 'omit', retry: 0 })
   }
 
   function detail(source: MaybeRefOrGetter<string | undefined>) {
     const id = computed(() => toValue(source))
-    const url = () => `/api/portfolio/${encodeURIComponent(id.value ?? '')}` as const
-    return useFetch(url, {
+    return useFetch(() => path(id.value ?? ''), {
+      key: () => detailKey(id.value ?? ''),
       enabled: () => isFirestoreDocumentId(id.value),
       credentials: 'omit',
       retry: 0,
@@ -22,5 +28,21 @@ export function usePortfolio() {
     return args.length ? detail(args[0]) : collection()
   }
 
-  return { read }
+  async function create(input: PortfolioCreate, signal?: AbortSignal) {
+    if (!$firebaseFetch) throw createError({ statusCode: 401 })
+    const saved = await $firebaseFetch('/api/portfolio', { method: 'POST', body: input, signal })
+    void refreshNuxtData(collectionKey)
+    return saved
+  }
+
+  async function update(id: string, changes: PortfolioUpdate, signal?: AbortSignal) {
+    if (!$firebaseFetch) throw createError({ statusCode: 401 })
+    if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 404 })
+    const saved = await $firebaseFetch(path(id), { method: 'PATCH', body: changes, signal })
+    if (saved.id !== id) throw new Error('Unexpected Portfolio response.')
+    void refreshNuxtData([collectionKey, detailKey(id)])
+    return saved
+  }
+
+  return { read, create, update }
 }

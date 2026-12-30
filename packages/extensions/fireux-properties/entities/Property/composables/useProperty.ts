@@ -1,15 +1,21 @@
 // packages/extensions/fireux-properties/entities/Property/composables/useProperty.ts
 import type { MaybeRefOrGetter } from 'vue'
+import type { PropertyCreate, PropertyUpdate } from '../shared/property.model'
 
 export function useProperty() {
+  const { $firebaseFetch } = useNuxtApp()
+  const collectionKey = 'property:collection'
+  const detailKey = (id: string) => `property:detail:${id}`
+  const path = (id: string) => `/api/property/${encodeURIComponent(id)}` as const
+
   function collection() {
-    return useFetch('/api/property', { key: 'property:collection', credentials: 'omit', retry: 0 })
+    return useFetch('/api/property', { key: collectionKey, credentials: 'omit', retry: 0 })
   }
 
   function detail(source: MaybeRefOrGetter<string | undefined>) {
     const id = computed(() => toValue(source))
-    const url = () => `/api/property/${encodeURIComponent(id.value ?? '')}` as const
-    return useFetch(url, {
+    return useFetch(() => path(id.value ?? ''), {
+      key: () => detailKey(id.value ?? ''),
       enabled: () => isFirestoreDocumentId(id.value),
       credentials: 'omit',
       retry: 0,
@@ -22,5 +28,21 @@ export function useProperty() {
     return args.length ? detail(args[0]) : collection()
   }
 
-  return { read }
+  async function create(input: PropertyCreate, signal?: AbortSignal) {
+    if (!$firebaseFetch) throw createError({ statusCode: 401 })
+    const saved = await $firebaseFetch('/api/property', { method: 'POST', body: input, signal })
+    void refreshNuxtData(collectionKey)
+    return saved
+  }
+
+  async function update(id: string, changes: PropertyUpdate, signal?: AbortSignal) {
+    if (!$firebaseFetch) throw createError({ statusCode: 401 })
+    if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 404 })
+    const saved = await $firebaseFetch(path(id), { method: 'PATCH', body: changes, signal })
+    if (saved.id !== id) throw new Error('Unexpected Property response.')
+    void refreshNuxtData([collectionKey, detailKey(id)])
+    return saved
+  }
+
+  return { read, create, update }
 }

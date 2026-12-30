@@ -149,11 +149,11 @@ Logo editing, cover images and other branding controls remain deferred.
 
 The [native Kitchen layer](nuxt.config.ts) is consumed as `fireux-kitchens`
 by [Misebox](../../../projects/misebox/misebox-app/README.md).
-[Private routes](../../../docs/concepts/entities.md#private-entity-routes)
-return HTTP 503, including creation, edits, Items, Menus, shifts
-and Recipe operations. Restoring private Kitchen access requires the
-verified AppUser’s exact `{ type: 'kitchen', id }` reference and transactional
-rechecks for writes.
+[Kitchen Create and Update](../../../docs/concepts/entities.md#private-entity-routes)
+are available only with the Auth and Firestore emulators. Creation attaches
+the Kitchen ID atomically. Update rechecks the verified AppUser’s exact
+`{ type: 'kitchen', id }` reference in the transaction. Hosted writes, DELETE
+and the private Item, Menu, Shift and Recipe routes return HTTP 503.
 
 GET `/api/kitchen` and `/api/kitchen/[id]` require [configured read admission](../../core/fireux-core/README.md#collection-and-detail-reads).
 The [reader](entities/Kitchen/server/read.ts) projects the document ID, name

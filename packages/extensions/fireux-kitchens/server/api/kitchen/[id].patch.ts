@@ -2,9 +2,10 @@
 import { createError, defineEventHandler, getRouterParam, readBody, setResponseHeader } from 'h3'
 import { readAppParticipation } from 'fireux-core/server/app-user'
 import { updateKitchen } from '../../../entities/Kitchen/server/update'
-import type { KitchenRead, KitchenUpdate } from '../../../entities/Kitchen/shared/kitchen.model'
+import type { KitchenUpdate } from '../../../entities/Kitchen/shared/kitchen.model'
 
-export const patchKitchen = defineEventHandler(async event => {
+export default defineEventHandler(async event => {
+  requireFirebaseEmulators(event)
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
   const { uid } = await requireFirebaseUser(event)
   const id = getRouterParam(event, 'id', { decode: true })
@@ -17,9 +18,4 @@ export const patchKitchen = defineEventHandler(async event => {
     if (!refs.some(ref => ref.type === 'kitchen' && ref.id === id)) throw createError({ statusCode: 404 })
     return updateKitchen(db, transaction, id, input)
   })
-})
-
-// Keep Nitro closed until the configured database protects App and AppUser references.
-export default defineEventHandler(async (): Promise<KitchenRead> => {
-  throw createError({ statusCode: 503 })
 })

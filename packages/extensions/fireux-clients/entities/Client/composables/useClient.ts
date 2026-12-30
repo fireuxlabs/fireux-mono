@@ -1,15 +1,21 @@
 // packages/extensions/fireux-clients/entities/Client/composables/useClient.ts
 import type { MaybeRefOrGetter } from 'vue'
+import type { ClientCreate, ClientUpdate } from '../shared/client.model'
 
 export function useClient() {
+  const { $firebaseFetch } = useNuxtApp()
+  const collectionKey = 'client:collection'
+  const detailKey = (id: string) => `client:detail:${id}`
+  const path = (id: string) => `/api/client/${encodeURIComponent(id)}` as const
+
   function collection() {
-    return useFetch('/api/client', { key: 'client:collection', credentials: 'omit', retry: 0 })
+    return useFetch('/api/client', { key: collectionKey, credentials: 'omit', retry: 0 })
   }
 
   function detail(source: MaybeRefOrGetter<string | undefined>) {
     const id = computed(() => toValue(source))
-    const url = () => `/api/client/${encodeURIComponent(id.value ?? '')}` as const
-    return useFetch(url, {
+    return useFetch(() => path(id.value ?? ''), {
+      key: () => detailKey(id.value ?? ''),
       enabled: () => isFirestoreDocumentId(id.value),
       credentials: 'omit',
       retry: 0,
@@ -22,5 +28,21 @@ export function useClient() {
     return args.length ? detail(args[0]) : collection()
   }
 
-  return { read }
+  async function create(input: ClientCreate, signal?: AbortSignal) {
+    if (!$firebaseFetch) throw createError({ statusCode: 401 })
+    const saved = await $firebaseFetch('/api/client', { method: 'POST', body: input, signal })
+    void refreshNuxtData(collectionKey)
+    return saved
+  }
+
+  async function update(id: string, changes: ClientUpdate, signal?: AbortSignal) {
+    if (!$firebaseFetch) throw createError({ statusCode: 401 })
+    if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 404 })
+    const saved = await $firebaseFetch(path(id), { method: 'PATCH', body: changes, signal })
+    if (saved.id !== id) throw new Error('Unexpected Client response.')
+    void refreshNuxtData([collectionKey, detailKey(id)])
+    return saved
+  }
+
+  return { read, create, update }
 }

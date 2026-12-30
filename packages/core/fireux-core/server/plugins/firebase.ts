@@ -6,6 +6,9 @@ export default defineNitroPlugin((nitro) => {
 
     // Project runtime overrides apply to both SDKs. Only browser settings cross the boundary.
     const { projectId, apiKey, authDomain } = firebase
+    if (projectId?.startsWith('demo-')) {
+      Object.assign(firebaseClient, { authEmulator: requireFirebaseEmulators(event) })
+    }
     Object.assign(firebaseClient, { projectId, apiKey, authDomain })
   })
 })

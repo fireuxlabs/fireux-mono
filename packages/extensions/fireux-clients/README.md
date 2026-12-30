@@ -6,9 +6,9 @@ for [FairTrace](../../../projects/fairtrace/fairtrace-app/README.md).
 The [layer](nuxt.config.ts) registers its components and composables.
 [Client handlers](server/api/client/) return ID, name and description for
 Collection and Detail under [configured read admission](../../core/fireux-core/README.md#collection-and-detail-reads).
-Writes return HTTP 503 before accessing Firebase. [Workspace](../fireux-workspace/README.md) still reads participation.
-See [private Entity routes](../../../docs/concepts/entities.md#private-entity-routes)
-for the conditions to restore access.
+[Create and Update](../../../docs/concepts/entities.md#private-entity-routes)
+are available only with the Auth and Firestore emulators. Hosted writes and
+DELETE return HTTP 503. [Workspace](../fireux-workspace/README.md) still reads participation.
 
 Run `node --test tests/client.test.js` from the repository root. The
 [Client test](../../../tests/client.test.js) exercises the handlers with

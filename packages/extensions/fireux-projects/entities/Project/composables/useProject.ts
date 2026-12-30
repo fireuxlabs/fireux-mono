@@ -1,15 +1,21 @@
 // packages/extensions/fireux-projects/entities/Project/composables/useProject.ts
 import type { MaybeRefOrGetter } from 'vue'
+import type { ProjectCreate, ProjectUpdate } from '../shared/project.model'
 
 export function useProject() {
+  const { $firebaseFetch } = useNuxtApp()
+  const collectionKey = 'project:collection'
+  const detailKey = (id: string) => `project:detail:${id}`
+  const path = (id: string) => `/api/project/${encodeURIComponent(id)}` as const
+
   function collection() {
-    return useFetch('/api/project', { key: 'project:collection', credentials: 'omit', retry: 0 })
+    return useFetch('/api/project', { key: collectionKey, credentials: 'omit', retry: 0 })
   }
 
   function detail(source: MaybeRefOrGetter<string | undefined>) {
     const id = computed(() => toValue(source))
-    const url = () => `/api/project/${encodeURIComponent(id.value ?? '')}` as const
-    return useFetch(url, {
+    return useFetch(() => path(id.value ?? ''), {
+      key: () => detailKey(id.value ?? ''),
       enabled: () => isFirestoreDocumentId(id.value),
       credentials: 'omit',
       retry: 0,
@@ -22,5 +28,21 @@ export function useProject() {
     return args.length ? detail(args[0]) : collection()
   }
 
-  return { read }
+  async function create(input: ProjectCreate, signal?: AbortSignal) {
+    if (!$firebaseFetch) throw createError({ statusCode: 401 })
+    const saved = await $firebaseFetch('/api/project', { method: 'POST', body: input, signal })
+    void refreshNuxtData(collectionKey)
+    return saved
+  }
+
+  async function update(id: string, changes: ProjectUpdate, signal?: AbortSignal) {
+    if (!$firebaseFetch) throw createError({ statusCode: 401 })
+    if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 404 })
+    const saved = await $firebaseFetch(path(id), { method: 'PATCH', body: changes, signal })
+    if (saved.id !== id) throw new Error('Unexpected Project response.')
+    void refreshNuxtData([collectionKey, detailKey(id)])
+    return saved
+  }
+
+  return { read, create, update }
 }

@@ -115,14 +115,14 @@ are independent of these lists. User and AppUser labels are opaque.
 Keep interaction state and specialist commands with their owning
 capability, outside the composable and the CRUD routes.
 Run `node --test tests/entity-contract.test.js` to verify the read surface,
-reactive IDs and parent scope. The table includes the write contracts
-to restore when private admission is available.
+reactive IDs and parent scope. The five principal composables also expose
+`create` and `update` for isolated use. Delete remains deferred.
 
 | Operation | Route file | Result |
 | --- | --- | --- |
 | `read()` | `index.get.ts` | Reactive Collection |
 | `read(id)` | `[id].get.ts` | Reactive Detail |
-| `create(input)` | `index.post.ts` | Saved Entity including its ID |
+| `create(input)` | `index.post.ts` | Saved Entity including its ID, or HTTP 204 for a repeated initial creation |
 | `update(id, changes)` | `[id].patch.ts` | Saved Entity including its ID |
 | `delete(id)` | `[id].delete.ts` | `void` |
 
@@ -156,8 +156,7 @@ blank description clears the text. Update reads the existing document in
 the caller’s transaction, applies the ordinary read projection and stages
 only the validated fields. The [emulator test](../../tests/project-mutations.test.js)
 exercises the POST and PATCH handlers for all five Entities, including
-concurrent creation, rollback and edit retries for Project. The registered
-routes still return HTTP 503 before Firebase access.
+concurrent creation, rollback and edit retries for Project.
 
 For these five Entities, [Delete](../../packages/extensions/fireux-projects/entities/Project/server/delete.ts)
 removes only the named document. A repeated delete succeeds. HTTP DELETE
@@ -167,8 +166,11 @@ reservations. Firestore leaves subcollections and external references intact.
 
 ## Private Entity routes
 
-Private Entity handlers return HTTP 503 before accessing Firebase. This covers
-the original nine Entities' writes and the private reads listed above.
+The five principal POST and PATCH routes require the [isolated Firebase
+target](../../packages/core/fireux-core/README.md#firestore-foundation)
+before verifying identity. Run the registered handlers against that target
+with `firebase emulators:exec --config firebase.test.json --only auth,firestore --project demo-fireux-entities 'node --test tests/project-mutations.test.js'`.
+Hosted writes, DELETE and the private reads listed above return HTTP 503.
 No additional native write routes are enabled. Product, Shop and BlogPost
 save drafts on the server. Job starts open with App visibility. Ingredient
 checks active library identities. Business and Place allow bounded identity
@@ -179,7 +181,7 @@ configured database and a validated document ID. Each reader uses its
 Entity’s collection and field list. Parked writes must fail at their own
 operation boundary before accessing data.
 
-Before enabling private access, verify the caller and active App, match
+Verify the caller and active App, match
 the route's type and ID to the caller's references, and repeat checks in
 write transactions. Initial creation requires an active global App and no
 existing reference of that type. Any additional Project creation requires
@@ -188,8 +190,7 @@ attach the new ID atomically through [AppUser](../../packages/core/fireux-core/e
 Item and Menu writes require access to the parent Kitchen.
 
 The [CRUD emulator suite](../../tests/entities.test.js) is parked until private
-admission and its isolated test fixture return. Restore rollback and concurrent
-first-creation coverage before enabling writes. Emulator configuration alone
+admission and its isolated test fixture return. Emulator configuration alone
 grants no access.
 
 ## Deferred ownership and retirement

@@ -103,6 +103,12 @@ Application Default Credentials.
 The [five principal Entities](../../../docs/concepts/entities.md#workspace-entity-family)
 stage inserts and updates in the caller’s Firestore transaction. Each Entity
 validates its fields and returns HTTP 404 for a missing update target.
+Their POST and PATCH routes call [`requireFirebaseEmulators`](server/utils/firebase.ts)
+before Auth or Firestore. The configured project must match a `demo-` project
+in `GCLOUD_PROJECT`, use a named database and target both loopback endpoints
+in [firebase.test.json](../../../firebase.test.json). For these demo projects
+the server also supplies the Auth emulator URL to VueFire’s Firebase App.
+Hosted writes and all five DELETE routes remain unavailable.
 
 ### Collection and Detail reads
 
@@ -239,9 +245,9 @@ in an admitted App. The App ID and UID come from the document path.
 The [server reader](entities/AppUser/server/read.ts) returns the snapshot
 or `undefined`. Keep snapshots server-side. Extensions own their fields.
 Core validates typed `myWorkspaces` references. Workspace selects from them.
-[Private Entity routes](../../../docs/concepts/entities.md#private-entity-routes)
-return HTTP 503 before reading or changing any records. Authentication and
-reads never establish participation.
+[Initial Entity creation](../../../docs/concepts/entities.md#private-entity-routes)
+attaches the new reference atomically in the emulators. Authentication
+and reads never establish participation.
 
 Unexpected token verification failures log the Firebase operation and SDK
 code without tokens or account data. Unexpected exceptions reach Nitro's
