@@ -1,6 +1,5 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/server/read.ts
-import type { DocumentReference, DocumentSnapshot, Firestore, Transaction } from 'firebase-admin/firestore'
-import { createError } from 'h3'
+import type { DocumentSnapshot } from 'firebase-admin/firestore'
 import type { KitchenRead } from '../shared/kitchen.model'
 
 function toKitchenRead(doc: DocumentSnapshot): KitchenRead | undefined {
@@ -9,16 +8,7 @@ function toKitchenRead(doc: DocumentSnapshot): KitchenRead | undefined {
   return { id: doc.id, name, description }
 }
 
-export async function readKitchenCollection(db: Firestore): Promise<KitchenRead[]> {
-  const { docs } = await db.collection('kitchens').select('name', 'description').get()
-  return docs.flatMap(doc => toKitchenRead(doc) ?? [])
-}
-
-export async function readKitchenDetail(reference: DocumentReference, transaction?: Transaction): Promise<KitchenRead> {
-  // Private operations stay parked even when ordinary Detail is available.
-  if (transaction) throw createError({ statusCode: 503 })
-  const [doc] = await reference.firestore.getAll(reference, { fieldMask: ['name', 'description'] })
-  const kitchen = doc && toKitchenRead(doc)
-  if (!kitchen) throw createError({ statusCode: 404 })
-  return kitchen
-}
+export const {
+  readCollection: readKitchenCollection,
+  readDetail: readKitchenDetail,
+} = createEntityReader('kitchens', ['name', 'description'], toKitchenRead)

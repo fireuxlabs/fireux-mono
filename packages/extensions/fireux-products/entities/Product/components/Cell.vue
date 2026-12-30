@@ -1,11 +1,12 @@
 <!-- packages/extensions/fireux-products/entities/Product/components/Cell.vue -->
 <template>
   <UPageCard
-    :to="`/products/${encodeURIComponent(product.id)}`"
-    :prefetch="false"
+    variant="ghost"
     :as="{ title: 'h2' }"
     :title="product.name"
     :description="product.description"
+    :to="`/products/${encodeURIComponent(product.id)}`"
+    :prefetch="false"
   >
     <template v-if="product.image_url" #header>
       <img

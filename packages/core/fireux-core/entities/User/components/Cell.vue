@@ -9,7 +9,5 @@
 <script setup lang="ts">
 import type { UserRead } from '../shared/user.model'
 
-defineProps<{
-  user: UserRead
-}>()
+defineProps<{ user: UserRead }>()
 </script>

@@ -1,8 +1,7 @@
 // packages/extensions/fireux-properties/entities/Property/server/delete.ts
 import type { DocumentReference, Transaction } from 'firebase-admin/firestore'
-import { readPropertyDetail } from './read'
+import { createError } from 'h3'
 
-export async function deleteProperty(reference: DocumentReference, transaction: Transaction) {
-  await readPropertyDetail(reference, transaction)
-  transaction.delete(reference)
+export async function deleteProperty(_reference: DocumentReference, _transaction: Transaction): Promise<never> {
+  throw createError({ statusCode: 503 })
 }

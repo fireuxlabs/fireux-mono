@@ -10,10 +10,9 @@
       <FirePhoto :src="item.image" />
     </UPageBody>
   </article>
-  <UEmpty v-else-if="status !== 'pending'" icon="i-lucide-lock-keyhole" title="Item unavailable" />
 </template>
 
 <script setup lang="ts">
 const props = defineProps<{ kitchenId: string; id: string }>()
-const { data: item, status } = await useItem(() => props.kitchenId).read(() => props.id)
+const { data: item } = await useItem(() => props.kitchenId).read(() => props.id)
 </script>

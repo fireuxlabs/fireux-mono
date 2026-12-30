@@ -1,12 +1,13 @@
 <!-- projects/fairtrace/fairtrace-app/app/pages/clients/[id]/index.vue -->
 <template>
   <UContainer>
+    <UButton to="/clients" icon="i-lucide-arrow-left" color="neutral" variant="link" label="Clients" />
     <ClientDetail :id="id" />
   </UContainer>
 </template>
 
 <script setup lang="ts">
-definePageMeta({ key: route => route.path, props: true })
+definePageMeta({ props: true })
 defineProps<{ id: string }>()
 
 if (import.meta.server) {

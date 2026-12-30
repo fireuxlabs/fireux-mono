@@ -18,6 +18,9 @@ The layer discovers its
 [Product components](entities/Product/components/) under the entity. They use
 [useProduct().read() and read(id)](entities/Product/composables/useProduct.ts) with native `useFetch`. Both return the [ProductRead](entities/Product/shared/product.model.ts)
 projection. App scope and publication status stay on the server.
+The [reader](entities/Product/server/read.ts) uses one field list for
+the filtered collection and the ordinary single-document read. The mapper
+checks App scope and publication on both paths.
 
 ## Historical runtime
 

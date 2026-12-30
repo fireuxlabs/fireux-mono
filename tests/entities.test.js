@@ -24,7 +24,8 @@ test('Local Entity CRUD', { skip: 'Private routes return 503 until server admiss
   })
   t.after(() => hooks.deregister())
   const { isFirestoreDocumentId } = await import('../packages/core/fireux-core/shared/utils/firestore-document-id.ts')
-  const { getFirebaseAdminApp, requireFirebaseUser, useFirestoreServer } = await import('../packages/core/fireux-core/server/utils/firebase.ts')
+  const { getFirebaseAdminApp, useFirestoreServer } = await import('../packages/core/fireux-core/server/utils/firebase.ts')
+  const { requireFirebaseUser } = await import('../packages/core/fireux-core/server/utils/firebase-auth.ts')
   const { readEntityFields } = await import('../packages/core/fireux-core/shared/utils/entity-fields.ts')
 
   const globals = {

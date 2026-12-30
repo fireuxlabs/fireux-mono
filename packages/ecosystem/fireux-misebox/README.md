@@ -9,9 +9,9 @@ The [historical module](src/module.ts) depends on retired Core wiring.
 Use the [Template One context](docs/ai/templates-context.md) for storefront work.
 
 The inherited [`/users` page](app/pages/users/index.vue) uses Core’s
-[AppUser collection](../../core/fireux-core/README.md#local-collection-reads)
+[AppUser collection](../../core/fireux-core/README.md#collection-and-detail-reads)
 for the configured tenant. The [Misebox App page](../../../projects/misebox/misebox-app/app/pages/users/index.vue)
-overrides it with the ecosystem User collection. Both are local development views.
+overrides it with the ecosystem User collection. Each requires its own approved target and origin.
 
 ## Misebox Item
 

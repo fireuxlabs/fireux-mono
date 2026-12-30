@@ -10,7 +10,5 @@
 <script setup lang="ts">
 import type { AppRead } from '../shared/app.model'
 
-defineProps<{
-  app: AppRead
-}>()
+defineProps<{ app: AppRead }>()
 </script>

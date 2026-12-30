@@ -9,7 +9,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ key: route => route.path, props: true })
+definePageMeta({ props: true })
 defineProps<{ id: string }>()
 
 if (import.meta.server) {

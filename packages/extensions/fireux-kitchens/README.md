@@ -36,16 +36,15 @@ audit metadata sit outside the active Kitchen contract. Existing stored
 fields are preserved.
 
 The [Kitchen model](entities/Kitchen/shared/kitchen.model.ts) groups Menu and
-Item settings with their records when loaded. [Private reads](entities/Kitchen/server/read.ts)
-return `KitchenDetail` with `menus.settings.translation`, defaulting to false
-unless the stored value is exactly true. They omit the unconfigured Item group
-and never load or embed child arrays. [useKitchenWorkspace](entities/Kitchen/composables/useKitchenWorkspace.ts)
-acquires the records separately.
+Item settings with their records when loaded. The [ordinary reader](entities/Kitchen/server/read.ts)
+returns only the Kitchen ID, name and description. [Private settings](entities/Kitchen/server/parked.ts),
+[Kitchen deletion](entities/Kitchen/server/delete.ts) and
+[Menu creation](entities/Menu/server/create.ts) return HTTP 503 before accessing data.
 
-A new Kitchen starts with no Menus.
-[Menu creation](entities/Menu/server/create.ts) accepts a name and optional description.
-Each request creates a separate, empty, unpublished Linen Menu with a generated ID.
-A name is required. Kitchen creation and imports never add default Menus.
+The following Menu workflows describe the intended behaviour when private
+operations are restored. Their [routes remain unavailable](#native-kitchen-layer).
+A new Kitchen starts with no Menus. Each Menu requires a name and can have
+a description. It starts empty and unpublished with its own ID and Linen theme.
 
 The [import endpoint](server/api/kitchen/%5Bid%5D/menu-import.post.ts) checks
 Kitchen access in the same transaction as the import. Repeating a source
@@ -138,7 +137,7 @@ and Recipe operations. Restoring private Kitchen access requires the
 verified AppUser’s exact `{ type: 'kitchen', id }` reference and transactional
 rechecks for writes.
 
-GET `/api/kitchen` and `/api/kitchen/[id]` require [local collection admission](../../core/fireux-core/README.md#local-collection-reads).
+GET `/api/kitchen` and `/api/kitchen/[id]` require [configured read admission](../../core/fireux-core/README.md#collection-and-detail-reads).
 The [reader](entities/Kitchen/server/read.ts) projects the document ID, name
 and description independently of Workspace membership and Menu publication.
 
@@ -157,15 +156,12 @@ The Kitchen Item catalogue stores name, description and category under
 in `category` (`food`, `drink` or `merchandise`). Existing Items can omit it.
 Only an explicit valid selection changes classification. Firestore supplies
 the Item ID. Private reads omit Items whose historical `kitchen_id` contradicts
-the parent path. The field is optional and grants no access. Creation and updates
-recheck the Kitchen reference in their transactions. Updates patch the
-submitted fields and preserve stored data outside the catalogue contract.
+the parent path. The field is optional and grants no access.
+[Item creation](entities/Item/server/create.ts), [updates](entities/Item/server/update.ts)
+and [deletion](entities/Item/server/delete.ts) each return HTTP 503 before
+accessing data. Assigning a saved Item to a Menu is a separate Menu action.
 
-Item creation writes only to the Kitchen catalogue. [Menu Detail](entities/Menu/components/Detail.vue)
-then assigns the saved Item through a [Menu action](entities/Menu/server/manage.ts).
-If assignment fails the Item remains available for selection.
-
-Menu PATCH accepts name and description only. The
+The parked Menu PATCH contract accepts name and description only. The
 [action endpoint](server/api/kitchen/%5Bid%5D/menus/%5BmenuId%5D/actions.post.ts)
 handles appearance, sections, offerings, pricing and publication. It rechecks
 access in the write transaction. The editor owns busy state and refreshes

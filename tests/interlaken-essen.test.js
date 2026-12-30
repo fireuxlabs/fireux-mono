@@ -26,7 +26,8 @@ test('Interlaken Essen handlers enforce the registered account and exact App mem
     public: { fireux: { appId } }, fireux: { ecosystemId: 'misebox' },
     firebase: { projectId, databaseId: 'essen-' + randomUUID().slice(0, 8) },
   }
-  const { getFirebaseAdminApp, requireFirebaseUser, useFirestoreServer } = await import('../packages/core/fireux-core/server/utils/firebase.ts')
+  const { getFirebaseAdminApp, useFirestoreServer } = await import('../packages/core/fireux-core/server/utils/firebase.ts')
+  const { requireFirebaseUser } = await import('../packages/core/fireux-core/server/utils/firebase-auth.ts')
   Object.assign(globalThis, { requireFirebaseUser, useFirestoreServer, useRuntimeConfig: () => config })
   const db = useFirestoreServer({})
   const client = initializeApp({ projectId, apiKey: 'demo-key' })

@@ -10,7 +10,6 @@ export function useKitchen() {
     const id = computed(() => toValue(source))
     const url = () => `/api/kitchen/${encodeURIComponent(id.value ?? '')}` as const
     return useFetch(url, {
-      key: () => `kitchen:detail:${url()}`,
       enabled: () => isFirestoreDocumentId(id.value),
       credentials: 'omit',
       retry: 0,

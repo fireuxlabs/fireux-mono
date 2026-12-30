@@ -10,7 +10,6 @@ export function useClient() {
     const id = computed(() => toValue(source))
     const url = () => `/api/client/${encodeURIComponent(id.value ?? '')}` as const
     return useFetch(url, {
-      key: () => `client:detail:${url()}`,
       enabled: () => isFirestoreDocumentId(id.value),
       credentials: 'omit',
       retry: 0,

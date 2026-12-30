@@ -5,8 +5,8 @@ import { test } from 'node:test'
 import { loadNuxtConfig } from '@nuxt/kit'
 import { createApp, createError, createRouter, toPlainHandler } from 'h3'
 
-test('FairTrace Workspace participation, development-only Client reads and parked writes', async t => {
-  // Resolve Nuxt's local TypeScript imports and keep Core's Admin SDK out of this test.
+test('FairTrace Workspace participation, scoped Client reads and parked writes', async t => {
+  // Resolve Nuxt's TypeScript imports and use the fixture database for App admission.
   const hooks = registerHooks({
     resolve(specifier, context, next) {
       if (specifier === '../../../server/utils/firebase') {
@@ -20,11 +20,13 @@ test('FairTrace Workspace participation, development-only Client reads and parke
   })
   t.after(() => hooks.deregister())
 
+  const { createEntityReader, useFirestoreRead } = await import('../packages/core/fireux-core/server/utils/firebase-read.ts')
   const globals = {
     defineNuxtConfig: config => config,
     defineAppConfig: config => config,
     useRuntimeConfig: event => event.context.config,
-    useFirestoreServer: event => event.context.db,
+    createEntityReader,
+    useFirestoreRead,
     requireFirebaseUser(event) {
       if (!event.context.uid) throw createError({ statusCode: 401 })
       return { uid: event.context.uid }

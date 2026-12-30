@@ -3,6 +3,13 @@
 @import '@nuxt/ui';
 
 @layer components {
+  .record-identity {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+    overflow-wrap: anywhere;
+  }
+
   .photo {
     width: 100%;
     max-width: 36rem;

@@ -10,7 +10,6 @@ export function useProject() {
     const id = computed(() => toValue(source))
     const url = () => `/api/project/${encodeURIComponent(id.value ?? '')}` as const
     return useFetch(url, {
-      key: () => `project:detail:${url()}`,
       enabled: () => isFirestoreDocumentId(id.value),
       credentials: 'omit',
       retry: 0,

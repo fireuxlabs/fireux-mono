@@ -1,6 +1,7 @@
 <!-- packages/extensions/fireux-kitchens/entities/Recipe/components/Cell.vue -->
 <template>
   <UPageCard
+    variant="ghost"
     :as="{ title: 'h2' }"
     :title="recipe.name"
     :description="recipe.description"
@@ -14,7 +15,5 @@
 <script setup lang="ts">
 import type { RecipeRead } from '../shared/recipe.model'
 
-defineProps<{
-  recipe: RecipeRead
-}>()
+defineProps<{ recipe: RecipeRead }>()
 </script>

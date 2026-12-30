@@ -35,11 +35,11 @@ own Detail pages. Kitchen owns the catalogue. Misebox owns the
 [Overview](../../../packages/extensions/fireux-workspace/app/pages/workspace/overview.vue)
 lists Workspace references. [Workspace settings](app/pages/workspace/settings.vue) hosts the one-time Kitchen currency form.
 
-### Local collections
+### Collections
 
 [`/apps`](app/pages/apps/index.vue) uses [Core’s App collection](../../../packages/core/fireux-core/entities/App/components/Collection.vue)
 with the Misebox database. It and [`/kitchens`](app/pages/kitchens/index.vue) show names and
-descriptions without signing in when [local collection reads](../../../packages/core/fireux-core/README.md#local-collection-reads)
+descriptions without signing in when [configured collection reads](../../../packages/core/fireux-core/README.md#collection-and-detail-reads)
 are enabled. [Kitchen Detail](app/pages/kitchens/%5Bid%5D/index.vue) reads the same fields.
 These views grant no management access.
 [`/users`](app/pages/users/index.vue) overrides the tenant page to show

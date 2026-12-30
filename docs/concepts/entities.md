@@ -88,12 +88,20 @@ The active read-only composables expose exactly `read()` and `read(id)`.
 Collection calls `read()` once and renders one Cell per `XRead` in a
 `UPageGrid`. It leaves the grid blank while loading, when no records match
 or when data is unavailable. Detail calls `read(id)` for one record.
-Cell and Detail share the Entity's Pill for compact identity or domain facts.
-Neither Cell nor Pill fetches records. The five Workspace Entities use
-[local reads](../../packages/core/fireux-core/README.md#local-collection-reads).
-Product reads require a published record for the configured App.
-Recipe is independent. Item and Menu take a Kitchen ID at acquisition.
-These three private endpoints remain unavailable pending admission.
+For the five Workspace Entities, Cell links to Detail with a ghost
+`UPageCard` showing the name and description. Detail uses Pill as its
+heading. Neither Cell nor Pill fetches records. These Entities use
+[configured reads](../../packages/core/fireux-core/README.md#collection-and-detail-reads).
+Product filters by the configured App and publication status. Both ordinary
+Product reads use the same field list and validate the same projection.
+Recipe is independent and its reader takes an explicit list of permitted IDs.
+Item and Menu use the shared reader with the parent Kitchen’s collection
+path and database. All six private GETs remain unavailable pending admission.
+
+Core [App, User and AppUser](../../packages/core/fireux-core/README.md#collection-and-detail-reads)
+expose ordinary collections only. App admission and account participation
+are independent of these lists. User and AppUser labels are opaque.
+
 Keep interaction state and specialist commands with their owning
 capability, outside the composable and the CRUD routes.
 Run `node --test tests/entity-contract.test.js` to verify the read surface,
@@ -131,8 +139,11 @@ a reference or a selection. Product's public catalogue remains read-only.
 
 Private Entity handlers return HTTP 503 before accessing Firebase. This covers
 all nine Entities' writes and the private Recipe, Item and Menu reads.
-The five local Collection and Detail pairs and the published Product catalogue
-have separate read boundaries.
+The five Collection and Detail pairs and the published Product catalogue
+have separate read boundaries. The five ordinary Detail readers take the
+configured database and a validated document ID. Each reader uses its
+Entity’s collection and field list. Parked writes must fail at their own
+operation boundary before accessing data.
 
 Before enabling private access, verify the caller and active App, match
 the route's type and ID to the caller's references, and repeat checks in
@@ -176,8 +187,8 @@ changing it.
 
 Kitchen owns the catalogue and supplies scope and private access for both Item
 and Menu. They are sibling Entities. An Item can exist without a Menu.
-Menu can be addressed by ID independently of Workspace. Its stored
-`kitchen_id` establishes which Kitchen controls access. Menu owns publication
+The ordinary Menu reader uses `kitchens/{kitchenId}/menus/{menuId}`
+independently of Workspace. Menu owns publication
 and embeds MenuItems and sections. Each MenuItem
 references a catalogue Item and carries its own selling terms. See the
 [Menu offering contract](family-menu.md#native-menu-contract).

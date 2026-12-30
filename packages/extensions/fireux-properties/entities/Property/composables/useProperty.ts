@@ -10,7 +10,6 @@ export function useProperty() {
     const id = computed(() => toValue(source))
     const url = () => `/api/property/${encodeURIComponent(id.value ?? '')}` as const
     return useFetch(url, {
-      key: () => `property:detail:${url()}`,
       enabled: () => isFirestoreDocumentId(id.value),
       credentials: 'omit',
       retry: 0,

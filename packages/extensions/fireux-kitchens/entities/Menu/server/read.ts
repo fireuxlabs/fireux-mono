@@ -1,5 +1,5 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/read.ts
-import type { DocumentData, DocumentReference, Transaction } from 'firebase-admin/firestore'
+import type { DocumentData, DocumentReference, DocumentSnapshot, Transaction } from 'firebase-admin/firestore'
 import { readKitchenSettings } from '../../Kitchen/server/parked'
 import { readMenuItemFields } from './input'
 import { readMenuTheme } from '../shared/theme'
@@ -23,16 +23,22 @@ export function kitchenMenus(kitchen: DocumentReference) {
 
 const menuFields = ['name', 'description', 'published', 'public_menu_enabled', 'theme', 'items', 'sections']
 
-function toMenuRead(id: string, fields: DocumentData | undefined): MenuRead | undefined {
+function toMenuRead(doc: DocumentSnapshot): MenuRead | undefined {
+  const fields = doc.data()
   if (!fields) return
-  const header = menuHeader(id, fields)
+  const header = menuHeader(doc.id, fields)
   if (!header) return
   return { ...header, itemCount: fields.items.length, sectionCount: fields.sections?.length ?? 0 }
 }
 
-export async function readMenuCollection(kitchen: DocumentReference): Promise<MenuRead[]> {
-  const { docs } = await kitchenMenus(kitchen).select(...menuFields).get()
-  return docs.flatMap(doc => toMenuRead(doc.id, doc.data()) ?? [])
+export function readMenuCollection(kitchen: DocumentReference) {
+  const { readCollection } = createEntityReader(kitchenMenus(kitchen).path, menuFields, toMenuRead)
+  return readCollection(kitchen.firestore)
+}
+
+export function readMenuDetail(kitchen: DocumentReference, id: string) {
+  const { readDetail } = createEntityReader(kitchenMenus(kitchen).path, menuFields, toMenuRead)
+  return readDetail(kitchen.firestore, id)
 }
 
 export function projectMenu(id: string, fields: DocumentData | undefined): (Menu & { id: string }) | null {
@@ -88,12 +94,4 @@ export async function readScopedMenu(kitchenRef: DocumentReference, id: string, 
   const menu = projectMenu(id, snapshot.data())
   if (!menu) throw createError({ statusCode: 404, statusMessage: 'Menu not found.' })
   return { snapshot, menu, kitchen, venue }
-}
-
-export async function readMenuDetail(kitchen: DocumentReference, id: string) {
-  const reference = kitchenMenus(kitchen).doc(id)
-  const [snapshot] = await kitchen.firestore.getAll(reference, { fieldMask: menuFields })
-  const menu = snapshot && toMenuRead(snapshot.id, snapshot.data())
-  if (!menu) throw createError({ statusCode: 404, statusMessage: 'Menu not found.' })
-  return menu
 }

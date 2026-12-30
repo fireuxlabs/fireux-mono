@@ -5,7 +5,7 @@ The [FireUX App](../../../projects/fireux/fireux-app/README.md) uses
 `fireux-projects`. See the [Canon](../../../docs/concepts/fireux.md#client-acquisition)
 for acquisition and [useProject](entities/Project/composables/useProject.ts) for implementation.
 
-- GET `/api/project` and `/api/project/[id]` require [local collection admission](../../core/fireux-core/README.md#local-collection-reads).
+- GET `/api/project` and `/api/project/[id]` require [configured read admission](../../core/fireux-core/README.md#collection-and-detail-reads).
   The [reader](entities/Project/server/read.ts) projects the document ID,
   name and description independently of Workspace membership.
 - `useProject().read()` acquires the collection. `read(id)` acquires one Project.

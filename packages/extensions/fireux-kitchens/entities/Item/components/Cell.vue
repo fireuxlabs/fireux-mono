@@ -1,11 +1,12 @@
 <!-- packages/extensions/fireux-kitchens/entities/Item/components/Cell.vue -->
 <template>
   <UPageCard
-    :to="`/kitchens/${encodeURIComponent(kitchenId)}/items/${encodeURIComponent(item.id)}`"
-    :prefetch="false"
+    variant="ghost"
     :as="{ title: 'h2' }"
     :title="item.name"
     :description="item.description"
+    :to="`/kitchens/${encodeURIComponent(kitchenId)}/items/${encodeURIComponent(item.id)}`"
+    :prefetch="false"
   >
     <template v-if="item.image" #header>
       <FirePhoto :src="item.image" />
@@ -19,8 +20,5 @@
 <script setup lang="ts">
 import type { ItemRead } from '../shared/item.model'
 
-defineProps<{
-  kitchenId: string
-  item: ItemRead
-}>()
+defineProps<{ kitchenId: string; item: ItemRead }>()
 </script>

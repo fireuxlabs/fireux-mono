@@ -9,7 +9,7 @@ professionals. Each Workspace manages one Client. Use fictional data only.
 Run `pnpm dev:fairtrace` from the repository root. VS Code uses the same native
 Nuxt command. The local App uses hosted Firebase. [Client Collection](app/pages/clients/index.vue)
 and Detail suppress guest creation on direct visits and require
-[local read admission](../../../packages/core/fireux-core/README.md#local-collection-reads).
+[configured read admission](../../../packages/core/fireux-core/README.md#collection-and-detail-reads).
 Other pages can create an anonymous account.
 
 - [Home](http://127.0.0.1:3037/) and [Workspace](http://127.0.0.1:3037/workspace)

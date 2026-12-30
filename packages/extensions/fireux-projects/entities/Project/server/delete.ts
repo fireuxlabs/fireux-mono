@@ -1,8 +1,7 @@
 // packages/extensions/fireux-projects/entities/Project/server/delete.ts
 import type { DocumentReference, Transaction } from 'firebase-admin/firestore'
-import { readProjectDetail } from './read'
+import { createError } from 'h3'
 
-export async function deleteProject(reference: DocumentReference, transaction: Transaction) {
-  await readProjectDetail(reference, transaction)
-  transaction.delete(reference)
+export async function deleteProject(_reference: DocumentReference, _transaction: Transaction): Promise<never> {
+  throw createError({ statusCode: 503 })
 }

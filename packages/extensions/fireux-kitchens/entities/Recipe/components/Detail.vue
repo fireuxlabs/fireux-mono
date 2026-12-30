@@ -14,12 +14,11 @@
       <ULink v-if="recipe.source" :to="recipe.source.url" target="_blank" rel="noopener noreferrer">{{ recipe.source.title }}</ULink>
     </UPageBody>
   </article>
-  <UEmpty v-else-if="status !== 'pending'" icon="i-lucide-lock-keyhole" title="Recipe unavailable" />
 </template>
 
 <script setup lang="ts">
 const props = defineProps<{ id: string }>()
-const { data: recipe, status } = await useRecipe().read(() => props.id)
+const { data: recipe } = await useRecipe().read(() => props.id)
 </script>
 
 <style scoped>

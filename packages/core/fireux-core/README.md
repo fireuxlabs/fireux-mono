@@ -93,14 +93,32 @@ Use `useFetch` for public reads.
 
 [`useFirestoreServer(event)`](server/utils/firebase.ts) returns the
 Admin SDK instance for the private configured target. Protected routes verify
-the caller with [`requireFirebaseUser(event)`](server/utils/firebase.ts)
+the caller with [`requireFirebaseUser(event)`](server/utils/firebase-auth.ts)
 and enforce domain permissions separately. The SDKs own CRUD and
 transactions. The owning Entity defines paths, validation and access policy.
 The Ecosystem supplies the project and database. Core requires those
 settings, and Firebase handles target validation. The Admin SDK uses
 Application Default Credentials.
 
-### Local collection reads
+### Collection and Detail reads
+
+[`useFirestoreRead(event)`](server/utils/firebase-read.ts) checks the
+configured target and origin for Collection and Detail.
+Detail handlers validate the document ID before accessing `db`. Only the
+AppUser handler uses the `'app-user'` scope and the configured `appId`.
+
+Reads are disabled by default. Set the private Nuxt runtime option
+`firebaseRead` with `NUXT_FIREBASE_READ` as a JSON object. Its `target`
+must equal `<appId>/<projectId>/<databaseId>` from the App configuration.
+Its `origins` list must include the exact request origin. Any supplied
+`Origin` header must match it. For example, a local process can use
+
+```json
+{"target":"example-app/demo-example/example","origins":["http://localhost:3000"]}
+```
+
+Enabling an origin permits reads without sign-in. Keep local processes
+bound to loopback. This setting cannot select another database.
 
 The [App](server/api/app/index.get.ts), [User](server/api/user/index.get.ts),
 [Client](../../extensions/fireux-clients/server/api/client/index.get.ts),
@@ -108,13 +126,12 @@ The [App](server/api/app/index.get.ts), [User](server/api/user/index.get.ts),
 [Portfolio](../../extensions/fireux-portfolios/server/api/portfolio/index.get.ts),
 [Project](../../extensions/fireux-projects/server/api/project/index.get.ts) and
 [Property](../../extensions/fireux-properties/server/api/property/index.get.ts)
-GET handlers admit local reads only in development on a loopback listener. Set
-`FIREUX_LOCAL_ENTITY_READS=<appId>/<projectId>/<databaseId>` for the dev
-process to opt in to its configured target. The value must match the App
-and its server configuration. It cannot select another database.
+GET handlers use this target.
 Each Entity limits the fields it reads and returns. The five Workspace
-Entities allow the same ID, name and description on Collection and Detail
-under this opt-in. No write access follows. Direct page visits suppress
+Entities pass their collection name, field list and document mapper to
+[`createEntityReader`](server/utils/firebase-read.ts). Collection and Detail
+use the same field list and return the same ID, name and description.
+No write access follows. Direct page visits suppress
 automatic guest creation and keep the rendered response out of caches.
 
 The [FireUX](../../../projects/fireux/fireux-app/app/pages/apps/index.vue)
@@ -123,7 +140,8 @@ and [Misebox](../../../projects/misebox/misebox-app/app/pages/apps/index.vue)
 [useApp().read()](entities/App/composables/useApp.ts) calls `GET /api/app`.
 [readAppCollection](entities/App/server/read.ts) selects only name and
 description from the configured database’s `apps` collection and supplies
-the document ID. Listing an App grants no admission.
+the document ID. Listing an App grants no admission. App has no ordinary
+Single route. The configured active App is read separately for admission.
 
 The [FireUX](../../../projects/fireux/fireux-app/app/pages/users/index.vue)
 and [Misebox](../../../projects/misebox/misebox-app/app/pages/users/index.vue)
@@ -131,11 +149,13 @@ and [Misebox](../../../projects/misebox/misebox-app/app/pages/users/index.vue)
 for root `users` documents. The [Misebox tenant page](../../ecosystem/fireux-misebox/app/pages/users/index.vue)
 uses [AppUserCollection](entities/AppUser/components/Collection.vue).
 To enable only [AppUser reads](server/api/app-user/index.get.ts), set
-`FIREUX_LOCAL_ENTITY_READS=<appId>/<projectId>/<databaseId>/apps/<appId>/users`.
-The tenant target cannot enable the database-wide User collection.
+`target` to `<appId>/<projectId>/<databaseId>/apps/<appId>/users`.
+The two targets are mutually exclusive.
 Both readers request document references without fields. Each card shows
 an opaque label that changes when the server restarts. Neither reader lists
 Auth accounts or returns real document IDs, profiles or membership data.
+These labels cannot address individual documents. User and AppUser expose
+Collection only. The current account and participation use their own contracts.
 
 ## Directory ownership
 

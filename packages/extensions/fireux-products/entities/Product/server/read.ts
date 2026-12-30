@@ -4,6 +4,11 @@ import { createError, setResponseHeader, type H3Event } from 'h3'
 import { isCurrency } from 'fireux-core/currency'
 import type { Product, ProductRead } from '../shared/product.model'
 
+const productFields = [
+  'source_app_id', 'status', 'kind', 'name', 'description',
+  'category', 'image_url', 'image_alt', 'price', 'currency',
+] satisfies (keyof Product)[]
+
 function productImage(value: unknown) {
   if (typeof value !== 'string') return
 
@@ -49,10 +54,11 @@ export function requireProductRead(event: H3Event) {
   return { db: useFirestoreServer(event), appId }
 }
 
-export async function readProductCollection({ db, appId }: ReturnType<typeof requireProductRead>): Promise<ProductRead[]> {
+export async function readProductCollection(db: Firestore, appId: string): Promise<ProductRead[]> {
   const { docs } = await db.collection('products')
     .where('source_app_id', '==', appId)
     .where('status', '==', 'published')
+    .select(...productFields)
     .get()
 
   return docs.flatMap((snapshot) => {
@@ -63,6 +69,8 @@ export async function readProductCollection({ db, appId }: ReturnType<typeof req
 
 export async function readProductDetail(db: Firestore, appId: string, id: string, transaction?: Transaction) {
   const reference = db.collection('products').doc(id)
-  const snapshot = transaction ? await transaction.get(reference) : await reference.get()
-  return toProductRead(snapshot, appId)
+  const snapshot = transaction
+    ? await transaction.get(reference)
+    : (await db.getAll(reference, { fieldMask: productFields }))[0]
+  return snapshot ? toProductRead(snapshot, appId) : null
 }

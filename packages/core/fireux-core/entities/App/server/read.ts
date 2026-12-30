@@ -1,18 +1,20 @@
 // packages/core/fireux-core/entities/App/server/read.ts
-import type { Firestore, Transaction } from 'firebase-admin/firestore'
+import type { DocumentSnapshot, Transaction } from 'firebase-admin/firestore'
 import { createError, type H3Event } from 'h3'
 import { isFirestoreDocumentId } from '../../../shared/utils/firestore-document-id'
 import { useFirestoreServer } from '../../../server/utils/firebase'
+import { createEntityReader } from '../../../server/utils/firebase-read'
 import type { AppRead } from '../shared/app.model'
 
-export async function readAppCollection(db: Firestore): Promise<AppRead[]> {
-  const { docs } = await db.collection('apps').select('name', 'description').get()
-  return docs.flatMap(doc => {
-    const { name, description } = doc.data()
-    if (typeof name !== 'string' || !name.trim() || typeof description !== 'string') return []
-    return [{ id: doc.id, name, description }]
-  })
+function toAppRead(doc: DocumentSnapshot): AppRead | undefined {
+  const { name, description } = doc.data() ?? {}
+  if (typeof name !== 'string' || !name.trim() || typeof description !== 'string') return
+  return { id: doc.id, name, description }
 }
+
+export const {
+  readCollection: readAppCollection,
+} = createEntityReader('apps', ['name', 'description'], toAppRead)
 
 export function isEntityType(value: unknown): value is string {
   return typeof value === 'string' && /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(value)

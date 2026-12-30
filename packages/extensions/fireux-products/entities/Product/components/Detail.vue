@@ -21,6 +21,7 @@
 const props = defineProps<{ id: string }>()
 const { data: product, error } = await useProduct().read(() => props.id)
 if (error.value) throw createError({ statusCode: error.value.statusCode ?? 500 })
+if (!product.value) throw createError({ statusCode: 404 })
 useHead({ title: () => product.value?.name })
 </script>
 

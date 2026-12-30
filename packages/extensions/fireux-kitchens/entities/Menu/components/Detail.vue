@@ -7,10 +7,9 @@
       </template>
     </UPageHeader>
   </article>
-  <UEmpty v-else-if="status !== 'pending'" icon="i-lucide-lock-keyhole" title="Menu unavailable" />
 </template>
 
 <script setup lang="ts">
 const props = defineProps<{ kitchenId: string; id: string }>()
-const { data: menu, status } = await useMenu(() => props.kitchenId).read(() => props.id)
+const { data: menu } = await useMenu(() => props.kitchenId).read(() => props.id)
 </script>

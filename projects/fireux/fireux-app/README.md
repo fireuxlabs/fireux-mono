@@ -11,7 +11,7 @@ Guests can link Google there to retain the same UID and Project access.
 Switching to a separate account does not transfer the Project.
 The [App](app/pages/apps/index.vue) and [Project](app/pages/projects/index.vue)
 collections show names and descriptions without signing in when
-[local collection reads](../../../packages/core/fireux-core/README.md#local-collection-reads)
+[configured collection reads](../../../packages/core/fireux-core/README.md#collection-and-detail-reads)
 are enabled. The [Core App reader](../../../packages/core/fireux-core/entities/App/server/read.ts) projects only the
 document ID, name and description from `apps`. Listing a record grants no
 access to it and does not change [Core App admission](../../../packages/core/fireux-core/README.md#app-admission).

@@ -10,7 +10,6 @@ export function useProduct() {
     const id = computed(() => toValue(source))
     const url = () => `/api/product/${encodeURIComponent(id.value ?? '')}` as const
     return useFetch(url, {
-      key: () => `product:detail:${url()}`,
       enabled: () => isFirestoreDocumentId(id.value),
       credentials: 'omit',
       retry: 0,

@@ -1,12 +1,13 @@
 <!-- projects/fireux/fireux-app/app/pages/projects/[id]/index.vue -->
 <template>
   <UContainer>
+    <UButton to="/projects" icon="i-lucide-arrow-left" color="neutral" variant="link" label="Projects" />
     <ProjectDetail :id="id" />
   </UContainer>
 </template>
 
 <script setup lang="ts">
-definePageMeta({ key: route => route.path, props: true })
+definePageMeta({ props: true })
 defineProps<{ id: string }>()
 
 if (import.meta.server) {
