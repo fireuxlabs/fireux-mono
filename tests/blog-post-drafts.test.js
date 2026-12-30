@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto'
 import { registerHooks } from 'node:module'
 import { test } from 'node:test'
 import { deleteApp } from 'firebase-admin/app'
+import { GrpcStatus } from 'firebase-admin/firestore'
 import { createApp, createRouter, toPlainHandler } from 'h3'
 
 const projectId = 'demo-fireux-entities'
@@ -101,8 +102,18 @@ test('BlogPost draft authoring is emulator-only and requires the current App adm
   assert.equal(list.status, 200)
   assert.deepEqual(JSON.parse(list.body), [])
   assert.equal((await get(path)).status, 404)
-  await member.update({ role: 'member' })
+  const run = db.runTransaction.bind(db)
+  let attempts = 0
+  const retry = t.mock.method(db, 'runTransaction', fn => run(async transaction => {
+    if (++attempts === 2) await member.update({ role: 'member' })
+    const result = await fn(transaction)
+    if (attempts === 1) throw Object.assign(new Error('Retry'), { code: GrpcStatus.ABORTED })
+    return result
+  }))
   assert.equal((await write('PATCH', { title: 'Denied' })).status, 403)
+  assert.equal(attempts, 2)
+  retry.mock.restore()
+  assert.deepEqual((await ref.get()).data(), after)
   await member.update({ role: 'admin' })
   await ref.update({ source_app_id: 'other' })
   assert.equal((await write('PATCH', { title: 'Denied' })).status, 404)
