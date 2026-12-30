@@ -10,11 +10,14 @@ export async function updateMenu(kitchen: DocumentReference, id: string, input: 
   const result = readEntityFields(input)
   if ('error' in result) throw createError({ statusCode: 400, statusMessage: result.error })
 
-  await requireKitchenParent(kitchen)
   const reference = kitchenMenus(kitchen).doc(id)
-  const snapshot = await reference.get()
-  if (!projectMenu(id, snapshot.data())) throw createError({ statusCode: 404, statusMessage: 'Menu not found' })
 
-  await reference.update(result.changes, { lastUpdateTime: snapshot.updateTime })
+  await kitchen.firestore.runTransaction(async transaction => {
+    await requireKitchenParent(kitchen, transaction)
+    const snapshot = await transaction.get(reference)
+    if (!projectMenu(id, snapshot.data())) throw createError({ statusCode: 404, statusMessage: 'Menu not found' })
+
+    transaction.update(reference, result.changes, { lastUpdateTime: snapshot.updateTime })
+  }, { maxAttempts: 1 })
   return readMenuDetail(kitchen, id)
 }

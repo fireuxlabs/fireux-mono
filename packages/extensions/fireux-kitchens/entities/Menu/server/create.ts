@@ -12,8 +12,11 @@ export async function createMenu(kitchen: DocumentReference, input: MenuCreate):
     throw createError({ statusCode: 400, statusMessage: 'Enter a valid Menu name and description.' })
   }
 
-  await requireKitchenParent(kitchen)
   const fields = { name: result.changes.name, description: result.changes.description ?? '', published: false, theme: menuTheme() }
-  const reference = await kitchenMenus(kitchen).add({ ...fields, items: [], sections: [] })
+  const reference = kitchenMenus(kitchen).doc()
+  await kitchen.firestore.runTransaction(async transaction => {
+    await requireKitchenParent(kitchen, transaction)
+    transaction.create(reference, { ...fields, items: [], sections: [] })
+  })
   return { id: reference.id, ...fields, itemCount: 0, sectionCount: 0 }
 }

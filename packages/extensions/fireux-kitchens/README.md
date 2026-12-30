@@ -96,8 +96,9 @@ The transaction compares price and alternatives together and extras separately.
 A conflicting edit returns 409. Reload before reapplying the change.
 Removing a section keeps its MenuItems. Removing a MenuItem keeps the Item.
 Ordinary Item and Menu creates and updates check for an
-[existing parent](entities/Kitchen/server/parent.ts) at `kitchens/{id}`.
-This check grants no access. The
+[existing parent](entities/Kitchen/server/parent.ts) at `kitchens/{id}` in the
+same transaction as the child write. Updates retain the validated child
+version and do not retry against a newer version. This check grants no access. The
 [customer projection](entities/Menu/server/public.ts) reads only explicitly
 published Menus and resolves Items within that Kitchen.
 

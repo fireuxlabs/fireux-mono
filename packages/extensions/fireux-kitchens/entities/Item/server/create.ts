@@ -9,8 +9,11 @@ export async function createItem(kitchen: DocumentReference, input: ItemCreate):
   const { name, description = '', category, available = true } = readItemInput(input)
   if (!name || !category) throw createError({ statusCode: 400, statusMessage: 'Enter an Item name and category.' })
 
-  await requireKitchenParent(kitchen)
   const document = { name, description, category, available }
-  const reference = await kitchen.collection('items').add(document)
+  const reference = kitchen.collection('items').doc()
+  await kitchen.firestore.runTransaction(async transaction => {
+    await requireKitchenParent(kitchen, transaction)
+    transaction.create(reference, document)
+  })
   return { id: reference.id, ...document }
 }

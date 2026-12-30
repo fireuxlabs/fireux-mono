@@ -9,11 +9,14 @@ import { readItemDetail, readScopedItem } from './read'
 export async function updateItem(kitchen: DocumentReference, id: string, input: ItemUpdate): Promise<ItemRead> {
   if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 400, statusMessage: 'Invalid Item ID' })
   const changes = readItemInput(input)
-  await requireKitchenParent(kitchen)
   const reference = kitchen.collection('items').doc(id)
-  const snapshot = await reference.get()
-  if (!readScopedItem(snapshot, kitchen.id)) throw createError({ statusCode: 404, statusMessage: 'Item not found' })
 
-  await reference.update(changes, { lastUpdateTime: snapshot.updateTime })
+  await kitchen.firestore.runTransaction(async transaction => {
+    await requireKitchenParent(kitchen, transaction)
+    const snapshot = await transaction.get(reference)
+    if (!readScopedItem(snapshot, kitchen.id)) throw createError({ statusCode: 404, statusMessage: 'Item not found' })
+
+    transaction.update(reference, changes, { lastUpdateTime: snapshot.updateTime })
+  }, { maxAttempts: 1 })
   return readItemDetail(kitchen, id)
 }
