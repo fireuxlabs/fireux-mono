@@ -2,7 +2,7 @@
 import type { DocumentSnapshot } from 'firebase-admin/firestore'
 import type { ProjectRead } from '../shared/project.model'
 
-function toProjectRead(doc: DocumentSnapshot): ProjectRead | undefined {
+export function toProjectRead(doc: DocumentSnapshot): ProjectRead | undefined {
   const { name, description } = doc.data() ?? {}
   if (typeof name !== 'string' || !name.trim() || typeof description !== 'string') return
   return { id: doc.id, name, description }

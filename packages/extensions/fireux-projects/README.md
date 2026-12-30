@@ -9,7 +9,13 @@ for acquisition and [useProject](entities/Project/composables/useProject.ts) for
   The [reader](entities/Project/server/read.ts) projects the document ID,
   name and description independently of Workspace membership.
 - `useProject().read()` acquires the collection. `read(id)` acquires one Project.
-  Mutations return HTTP 503, including [initial and additional creation](server/api/project/index.post.ts).
+- `update(id, changes, signal?)` uses authenticated PATCH. The
+  [isolated test](../../../tests/project-update.test.js) exercises the handler
+  with Firebase Auth and Firestore emulators. It checks the active App,
+  the caller’s typed Project reference and the Project in one transaction.
+  Nitro keeps PATCH closed until the database protects these references
+  and their integrity has been verified.
+- Live mutations return HTTP 503, including [initial and additional creation](server/api/project/index.post.ts).
   See [private Entity routes](../../../docs/concepts/entities.md#private-entity-routes)
   for the requirements to restore them. The [Project model](entities/Project/shared/project.model.ts)
   and [creation operation](entities/Project/server/create.ts) remain independent of participation.

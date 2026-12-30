@@ -86,7 +86,7 @@ richer projection. [Kitchen](../../packages/extensions/fireux-kitchens/entities/
 groups each capability's settings and records in the model. Its private
 Detail can include settings without loading child records.
 
-The active read-only composables expose exactly `read()` and `read(id)`.
+The ordinary read contract is `read()` and `read(id)`.
 Collection calls `read()` once and renders one Cell per `XRead` in a
 `UPageGrid`. It leaves the grid blank while loading, when no records match
 or when data is unavailable. Detail calls `read(id)` for one record.
@@ -151,9 +151,13 @@ must write the Entity and participation together in its own transaction.
 
 For these five Entities, [Update](../../packages/extensions/fireux-projects/entities/Project/server/update.ts)
 accepts only `name` and `description`. Omitted fields stay unchanged and a
-blank description clears the text. Firestore updates an existing document,
-then the ordinary Detail reader returns `XRead`. The result can include a
-concurrent edit made before the read. The PATCH routes remain closed.
+blank description clears the text. Client, Kitchen, Portfolio and Property
+update the document and read it back. A concurrent edit can enter that result.
+Project checks participation and updates the existing document in one
+transaction. It returns the projected record with the validated changes
+once the transaction commits. The [Project test](../../tests/project-update.test.js)
+connects `useProject().update()` to the handler in isolation. All five
+registered PATCH routes remain closed pending trusted reference integrity.
 
 For these five Entities, [Delete](../../packages/extensions/fireux-projects/entities/Project/server/delete.ts)
 removes only the named document. A repeated delete succeeds. HTTP DELETE

@@ -1,0 +1,119 @@
+// tests/project-update.test.js
+import assert from 'node:assert/strict'
+import { randomUUID } from 'node:crypto'
+import { registerHooks } from 'node:module'
+import { test } from 'node:test'
+import { deleteApp } from 'firebase-admin/app'
+import { GrpcStatus } from 'firebase-admin/firestore'
+import { createApp, createError, createRouter, toPlainHandler } from 'h3'
+
+const projectId = 'demo-fireux-entities'
+test('Project update checks participation again on transaction retry', {
+  skip: process.env.GCLOUD_PROJECT !== projectId && 'Requires the isolated Entity emulators',
+}, async t => {
+  assert.equal(process.env.FIRESTORE_EMULATOR_HOST, '127.0.0.1:28192')
+  assert.equal(process.env.FIREBASE_AUTH_EMULATOR_HOST, '127.0.0.1:28191')
+  const hooks = registerHooks({
+    resolve(name, context, next) {
+      return next(context.parentURL?.endsWith('.ts') && name.startsWith('.') && !name.endsWith('.ts')
+        ? name + '.ts' : name, context)
+    },
+  })
+  t.after(() => hooks.deregister())
+  const core = '../packages/core/fireux-core/'
+  const { getFirebaseAdminApp, useFirestoreServer } = await import(core + 'server/utils/firebase.ts')
+  const { requireFirebaseUser } = await import(core + 'server/utils/firebase-auth.ts')
+  const { createEntityReader } = await import(core + 'server/utils/firebase-read.ts')
+  const { isFirestoreDocumentId } = await import(core + 'shared/utils/firestore-document-id.ts')
+  const { readEntityFields } = await import(core + 'shared/utils/entity-fields.ts')
+  const config = {
+    firebase: { projectId, databaseId: 'update-' + randomUUID().slice(0, 12) },
+    public: { fireux: { appId: 'test-app' } }, fireux: { ecosystemId: 'test' },
+  }
+  let refreshed, cleared
+  const nuxt = { runWithContext: fn => fn() }
+  const globals = {
+    createError, createEntityReader, isFirestoreDocumentId, readEntityFields, requireFirebaseUser, useFirestoreServer,
+    useRuntimeConfig: () => config, useNuxtApp: () => nuxt, refreshNuxtData: async keys => { refreshed = keys },
+    clearNuxtData: keys => { cleared = keys },
+  }
+  for (const [key, value] of Object.entries(globals)) {
+    assert.equal(Object.hasOwn(globalThis, key), false)
+    globalThis[key] = value
+    t.after(() => { delete globalThis[key] })
+  }
+  const db = useFirestoreServer({})
+  const admin = getFirebaseAdminApp({})
+  t.after(async () => { await db.terminate(); await deleteApp(admin) })
+  const base = '../packages/extensions/fireux-projects/'
+  const { patchProject, default: parked } = await import(base + 'server/api/project/[id].patch.ts')
+  const { useProject } = await import(base + 'entities/Project/composables/useProject.ts')
+  const handler = route => toPlainHandler(createApp().use(createRouter().patch('/api/project/:id', route)))
+  const handle = handler(patchProject)
+  async function guest() {
+    const response = await fetch('http://127.0.0.1:28191/identitytoolkit.googleapis.com/v1/accounts:signUp?key=demo', {
+      method: 'POST', redirect: 'error', headers: { 'content-type': 'application/json' }, body: '{"returnSecureToken":true}',
+    })
+    assert.equal(response.status, 200)
+    return response.json()
+  }
+  const { localId, idToken } = await guest()
+  const app = db.doc('apps/test-app')
+  const member = app.collection('users').doc(localId)
+  const project = db.doc('projects/my project')
+  const reference = { type: 'project', id: project.id }
+  const request = (token = idToken, changes = { name: 'Edited' }) => ({
+    method: 'PATCH', path: '/api/project/my%20project', body: JSON.stringify(changes),
+    headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' },
+  })
+  await project.create({ name: 'Before', description: 'Keep', extra: true })
+  assert.equal((await handle(request(''))).status, 401)
+  assert.equal((await handle(request())).status, 404)
+  await app.create({ ecosystem_id: 'test', status: 'active', role: 'global' })
+  assert.equal((await handle(request())).status, 404)
+  for (const refs of [[], [{ type: 'kitchen', id: project.id }], [{ type: 'project', id: 'other' }]]) {
+    await member.set({ myWorkspaces: refs })
+    assert.equal((await handle(request())).status, 404)
+  }
+  await member.set({ myWorkspaces: [reference] })
+  assert.equal((await handler(parked)(request())).status, 503)
+  assert.equal((await handle(request((await guest()).idToken))).status, 404)
+  assert.equal((await handle(request(idToken, { owner_id: localId }))).status, 400)
+  assert.equal((await project.get()).get('name'), 'Before')
+  nuxt.$firebaseFetch = async (path, { method, body, signal }) => {
+    signal?.throwIfAborted()
+    assert.equal(path, request().path)
+    assert.equal(method, 'PATCH')
+    const response = await handle(request(idToken, body))
+    assert.equal(response.status, 200)
+    return JSON.parse(response.body)
+  }
+  const api = useProject()
+  await assert.rejects(api.update('a/b', { name: 'Bad' }), { statusCode: 400 })
+  await assert.rejects(api.update(project.id, { name: 'Stop' }, AbortSignal.abort()), { name: 'AbortError' })
+  const saved = await api.update(project.id, { name: ' Changed ' })
+  assert.deepEqual(saved, { id: project.id, name: 'Changed', description: 'Keep' })
+  assert.deepEqual(refreshed, ['project:collection', 'project:detail:my project'])
+  globalThis.refreshNuxtData = async () => { throw new Error('Refresh failed') }
+  assert.deepEqual(await api.update(project.id, { description: 'Keep' }), saved)
+  assert.deepEqual(cleared, refreshed)
+  nuxt.$firebaseFetch = async () => ({ ...saved, id: 'different' })
+  await assert.rejects(api.update(project.id, { name: 'Mismatch' }), { statusCode: 502 })
+
+  // Force a transaction retry after staging the write, then revoke before the next attempt.
+  const run = db.runTransaction.bind(db)
+  let attempts = 0
+  db.runTransaction = fn => run(async transaction => {
+    if (++attempts === 2) await member.update({ myWorkspaces: [] })
+    const result = await fn(transaction)
+    if (attempts === 1) throw Object.assign(new Error('Retry'), { code: GrpcStatus.ABORTED })
+    return result
+  })
+  assert.equal((await handle(request())).status, 404)
+  assert.equal(attempts, 2)
+  db.runTransaction = run
+  await member.update({ myWorkspaces: [reference] })
+  await app.update({ status: 'inactive' })
+  assert.equal((await handle(request())).status, 404)
+  assert.deepEqual((await project.get()).data(), { name: 'Changed', description: 'Keep', extra: true })
+})

@@ -17,7 +17,7 @@ test('Ordinary Entity reads distinguish Collection from an unresolved or changin
     enabled: () => toValue(options.enabled ?? true),
   })
   const imports = {
-    computed, toValue, isFirestoreDocumentId,
+    computed, toValue, isFirestoreDocumentId, useNuxtApp: () => ({}),
     useFetch: capture('ordinary'), useFirebaseFetch: capture('private'),
   }
   for (const [key, value] of Object.entries(imports)) {
@@ -33,7 +33,7 @@ test('Ordinary Entity reads distinguish Collection from an unresolved or changin
     const nested = entity === 'Item' || entity === 'Menu'
     const parent = shallowRef('first')
     const api = nested ? module[name](parent) : module[name]()
-    assert.deepEqual(Reflect.ownKeys(api), ['read'], name)
+    assert.deepEqual(Reflect.ownKeys(api), entity === 'Project' ? ['read', 'update'] : ['read'], name)
 
     const resource = entity.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()
     const path = nested ? '/api/kitchen/first/' + resource + 's' : '/api/' + resource

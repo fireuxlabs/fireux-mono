@@ -716,6 +716,9 @@ importers:
 
   packages/extensions/fireux-projects:
     dependencies:
+      fireux-core:
+        specifier: workspace:*
+        version: link:../../core/fireux-core
       fireux-workspace:
         specifier: workspace:*
         version: link:../fireux-workspace
