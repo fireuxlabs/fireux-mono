@@ -1,9 +1,10 @@
+// packages/extensions/fireux-kitchens/src/runtime/ingredient/server/curation-authority.ts
 import { useRuntimeConfig } from '#imports'
 import type { DocumentData } from 'firebase-admin/firestore'
 import { createError, type H3Event } from 'h3'
 import { requireFirebaseBearerUser } from 'fireux-core/runtime/server/utils/auth/bearer'
 import { isFirestoreDocumentId } from 'fireux-core/runtime/server/utils/ids/path'
-import { text } from './curation-input'
+import { text } from '../../../../entities/Ingredient/server/input'
 
 export async function curatorContext(event: H3Event) {
   const runtime = useRuntimeConfig(event)

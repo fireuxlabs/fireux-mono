@@ -24,3 +24,10 @@ export const normalizeIngredientAliases = (value: unknown) => {
   }
   return aliases
 }
+
+export function ingredientSlug(name: string) {
+  return name.toLowerCase()
+    .replace(/[äæ]/g, 'ae').replace(/[öœ]/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+    .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-/, '').slice(0, 120).replace(/-$/, '')
+}

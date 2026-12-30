@@ -10,6 +10,20 @@ export type Ingredient = {
   image_url?: string
 }
 
+export type IngredientCreate = {
+  name: string
+  aliases?: string[]
+  category: IngredientCategory
+  image_url?: string
+}
+
+export type IngredientUpdate = {
+  name?: string
+  aliases?: string[]
+  category?: IngredientCategory
+  image_url?: string
+}
+
 export type IngredientRead = Ingredient & {
   id: string
 }

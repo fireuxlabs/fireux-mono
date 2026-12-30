@@ -1,3 +1,4 @@
+// packages/extensions/fireux-kitchens/src/runtime/ingredient/server/update.ts
 import { createError, type H3Event } from 'h3'
 import { runGuardedServerTransaction } from 'fireux-core/runtime/server/utils/firestore-mutations/server-transaction'
 import { isFirestoreDocumentId } from 'fireux-core/runtime/server/utils/ids/path'
@@ -6,7 +7,7 @@ import { INGREDIENT_MUTATION_TARGETS } from './mutation-targets'
 import { serverAppUsersTarget } from 'fireux-core/runtime/app/server/membership/mutation-targets'
 import type { Ingredient } from '../models/ingredient.model'
 import { assertCurator, curatorContext } from './curation-authority'
-import { badRequest, normalizeIngredientInput } from './curation-input'
+import { badRequest, normalizeIngredientInput, record, text } from '../../../../entities/Ingredient/server/input'
 import {
   assertUniqueActiveIngredientIdentity,
   canonicalStoredIngredient,
@@ -14,7 +15,6 @@ import {
 import { normalizeIngredient } from './normalize'
 
 import type { DocumentData } from 'firebase-admin/firestore'
-import { record, text } from './curation-input'
 
 export async function updateIngredient(
   event: H3Event,

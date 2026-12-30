@@ -1,7 +1,7 @@
-// packages/extensions/fireux-kitchens/src/runtime/ingredient/server/curation-input.ts
+// packages/extensions/fireux-kitchens/entities/Ingredient/server/input.ts
 import { createError } from 'h3'
-import { normalizeIngredientAliases } from '../../../../entities/Ingredient/server/normalize'
-import { INGREDIENT_CATEGORIES } from '../../../../entities/Ingredient/shared/ingredient-taxonomy'
+import { normalizeIngredientAliases } from './normalize'
+import { INGREDIENT_CATEGORIES } from '../shared/ingredient-taxonomy'
 
 export type StoredRecord = Record<string, unknown>
 

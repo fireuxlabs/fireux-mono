@@ -14,7 +14,7 @@ import {
   requiredName,
   type StoredRecord,
   text,
-} from './curation-input'
+} from '../../../../entities/Ingredient/server/input'
 import { isActiveIngredient, MAX_LIBRARY_SIZE, normalizeIngredientAliases } from '../../../../entities/Ingredient/server/normalize'
 
 export function canonicalStoredIngredient(

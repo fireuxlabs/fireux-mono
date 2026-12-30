@@ -3,6 +3,10 @@
 
 The [native Ingredient](entities/Ingredient/) belongs to the [Nuxt layer](nuxt.config.ts).
 The independent library retains category migration and active-record checks. Both ordinary GETs remain closed pending library access.
+[Create](entities/Ingredient/server/create.ts) derives the document ID from the
+name. [Update](entities/Ingredient/server/update.ts) keeps that ID and slug.
+Both check active names and aliases in the same transaction as the schema v3
+write. The library limit is 500 records. No authoring route is enabled.
 
 Role: package landing map, not canon
 
