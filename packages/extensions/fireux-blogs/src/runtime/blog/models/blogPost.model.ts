@@ -1,8 +1,6 @@
 // packages/extensions/fireux-blogs/src/runtime/blog/models/blogPost.model.ts
 import type { BlogPost as AuthoredBlogPost } from '../../../../entities/BlogPost/shared/blog-post.model'
 
-export type { BlogAuthor, BlogEditorialReview } from '../../../../entities/BlogPost/shared/blog-post.model'
-
 type BlogTimestamp = { seconds: number; nanoseconds: number }
 type BlogAudit = {
   created: { at: BlogTimestamp; by?: string; app_id?: string }

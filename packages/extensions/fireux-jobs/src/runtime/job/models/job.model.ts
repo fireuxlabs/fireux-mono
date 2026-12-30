@@ -98,8 +98,3 @@ export const JobModel = {
 } as const satisfies Job
 
 export const Job = JobModel
-
-export type {
-  JobCreate as JobCreateInput,
-  JobUpdate as JobUpdateInput,
-} from '../../../../entities/Job/shared/job.model'
