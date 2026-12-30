@@ -2,7 +2,7 @@
 import type { DocumentSnapshot } from 'firebase-admin/firestore'
 import type { BusinessRead } from '../shared/business.model'
 
-function toBusinessRead(doc: DocumentSnapshot): BusinessRead | undefined {
+export function toBusinessRead(doc: DocumentSnapshot): BusinessRead | undefined {
   const { name, description } = doc.data() ?? {}
   if (typeof name !== 'string' || !name.trim() || typeof description !== 'string') return
   return { id: doc.id, name, description }

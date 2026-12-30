@@ -30,7 +30,9 @@ management scope. Business profile fields do not confer a Business subscription.
   owns App settings. Nitro discovers native API entry points in `server/api/`.
 - `entities/Business/shared/business.model.ts` defines Business and its narrow read projection.
   `entities/Business/shared/` contains browser-safe validation and response contracts.
-- `entities/Business/server/update.ts` and `input.ts` own profile updates and validation.
+- `entities/Business/server/update.ts` and `input.ts` own name and description edits.
+  The historical Workspace profile PATCH is closed. Contact and Place links
+  are outside ordinary edits.
 - [useBusiness](../../entities/Business/composables/useBusiness.ts) acquires
   the ordinary directory and Detail via `/api/business`. The [plural GETs](../../src/runtime/server/api/businesses/),
   paged manager and diagnostic page remain outside native discovery.

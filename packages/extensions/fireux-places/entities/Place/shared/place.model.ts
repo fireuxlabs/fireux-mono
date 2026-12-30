@@ -9,6 +9,13 @@ export type Place = {
   tagline?: string
 }
 
+export type PlaceUpdate = {
+  name?: string
+  description?: string
+  short_name?: string
+  tagline?: string
+}
+
 export type PlaceRead = Place & {
   id: string
 }

@@ -17,6 +17,11 @@ export type Business = {
   updated_by?: string
 }
 
+export type BusinessUpdate = {
+  name?: string
+  description?: string
+}
+
 export type BusinessRead = {
   id: string
   name: string

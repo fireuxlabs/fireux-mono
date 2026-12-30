@@ -1,5 +1,6 @@
-import { updateBusiness } from '../../../../entities/Business/server/update'
-export default defineEventHandler(async (event) => {
-  setResponseHeader(event, 'Cache-Control', 'no-store')
-  return updateBusiness(event, await readBody(event))
+// packages/extensions/fireux-businesses/server/api/workspace/business/index.patch.ts
+import { createError, defineEventHandler } from 'h3'
+
+export default defineEventHandler(() => {
+  throw createError({ statusCode: 503 })
 })

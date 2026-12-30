@@ -4,7 +4,7 @@ import type { PlaceRead } from '../shared/place.model'
 
 const fields = ['name', 'about', 'place_type', 'slug', 'short_name', 'short_address', 'tagline']
 
-function toPlaceRead(doc: DocumentSnapshot): PlaceRead | undefined {
+export function toPlaceRead(doc: DocumentSnapshot): PlaceRead | undefined {
   const { name, about, place_type, slug, short_name, short_address, tagline } = doc.data() ?? {}
   if (!isFirestoreDocumentId(doc.id) || typeof name !== 'string' || !name.trim() ||
     (place_type !== 'physical' && place_type !== 'non_physical')) return

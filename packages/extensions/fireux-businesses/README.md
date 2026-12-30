@@ -5,7 +5,9 @@ Reusable Business identity and Workspace. A Business owns its organisation profi
 optional Place links and Team roster. Its account access is membership-bound and
 separate from the roster and from subscription entitlement.
 
-Authorised operators can edit an existing Business profile and link Places.
+The [server update](entities/Business/server/update.ts) edits only name and
+description. Contact details and Place links remain intact. The historical
+[Workspace profile route](server/api/workspace/business/index.patch.ts) returns HTTP 503.
 Managed Business creation and Team editing have been retired. Bookings is an
 optional capability supplied by its own package. Interlaken Bike Tours is the
 first App registration for these tools.
