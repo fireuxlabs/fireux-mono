@@ -1,14 +1,17 @@
 // packages/extensions/fireux-portfolios/entities/Portfolio/composables/usePortfolioWorkspace.ts
 export function usePortfolioWorkspace() {
   const { entityId } = useWorkspace()
-  const detail = usePortfolio().read(entityId)
+  const { read, create, update } = usePortfolio()
+  const { data, status, refresh } = read(entityId)
+  const portfolio = computed(() => status.value === 'success' && data.value?.id === entityId.value
+    ? data.value
+    : undefined)
 
-  return { ...detail, portfolio: detail.data }
+  return { portfolio, status, refresh, create, update }
 }
 
 export function useWorkspaceIdentity() {
-  const { entityId } = useWorkspace()
-  const { data: portfolio } = usePortfolio().read(entityId)
+  const { portfolio } = usePortfolioWorkspace()
 
   return computed(() => portfolio.value && {
     name: portfolio.value.name,
