@@ -143,22 +143,18 @@ Each operation persists the Entity alone. Kitchen owns its document and
 scopes Item and Menu operations. No base operation creates participation,
 a reference or a selection. Product's public catalogue remains read-only.
 
-The [five Workspace Entities](#workspace-entity-family) accept `XCreate`
-and return `XRead` with the generated ID. Client, Kitchen, Portfolio and
-Property use Firestore `add()`. The [Project insert](../../packages/extensions/fireux-projects/entities/Project/server/create.ts)
-uses the caller’s transaction so the [POST handler](../../packages/extensions/fireux-projects/server/api/project/index.post.ts)
-can attach the same ID through Core AppUser atomically. All five registered
-POST routes remain closed.
+For the [five Workspace Entities](#workspace-entity-family), [Create](../../packages/extensions/fireux-projects/entities/Project/server/create.ts)
+accepts `XCreate`, allocates a document ID and stages the insert in the
+caller’s transaction. A caller can attach that ID through Core AppUser
+in the same transaction. Return `XRead` only once the transaction commits.
 
 For these five Entities, [Update](../../packages/extensions/fireux-projects/entities/Project/server/update.ts)
 accepts only `name` and `description`. Omitted fields stay unchanged and a
-blank description clears the text. Client, Kitchen, Portfolio and Property
-update the document and read it back. A concurrent edit can enter that result.
-Project checks participation and updates the existing document in one
-transaction. It returns the projected record with the validated changes
-once the transaction commits. The [Project test](../../tests/project-mutations.test.js)
-checks concurrent creation, rollback and edit retries in isolation. All five
-registered PATCH routes remain closed pending trusted reference integrity.
+blank description clears the text. Update reads the existing document in
+the caller’s transaction, applies the ordinary read projection and stages
+only the validated fields. The [Project test](../../tests/project-mutations.test.js)
+checks participation, concurrent creation, rollback and edit retries in
+isolation. All five registered POST and PATCH routes remain closed.
 
 For these five Entities, [Delete](../../packages/extensions/fireux-projects/entities/Project/server/delete.ts)
 removes only the named document. A repeated delete succeeds. HTTP DELETE

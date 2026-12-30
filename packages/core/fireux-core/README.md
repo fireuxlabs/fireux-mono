@@ -100,10 +100,9 @@ The Ecosystem supplies the project and database. Core requires those
 settings, and Firebase handles target validation. The Admin SDK uses
 Application Default Credentials.
 
-[Ordinary updates](server/utils/firebase-update.ts) translate a missing
-Firestore document into HTTP 404 and propagate other failures. Entities
-validate changes, choose the document and read the saved result. Versioned
-writes and transactions stay with their owners.
+The [five principal Entities](../../../docs/concepts/entities.md#workspace-entity-family)
+stage inserts and updates in the caller’s Firestore transaction. Each Entity
+validates its fields and returns HTTP 404 for a missing update target.
 
 ### Collection and Detail reads
 
