@@ -56,7 +56,8 @@ do not determine [Workspace access](workspace.md#context-and-capabilities).
 | Concept | Role and ownership |
 | --- | --- |
 | App | Core admission using the configured App ID and Ecosystem scope |
-| Auth, AppUser | Core exposes Firebase identity and owns App-scoped membership |
+| User | Core projects opaque labels from the configured database’s users |
+| AppUser | Core owns App-scoped participation and projects opaque labels from the configured App’s users |
 | Item | Kitchen-scoped catalogue Entity with reusable identity, classification and availability |
 | Menu | Kitchen-scoped Entity, with its own acquisition, commands, and publication |
 | [Business](../../packages/extensions/fireux-businesses/entities/Business/) | Organisation with optional Place links |
@@ -210,9 +211,13 @@ attach the new ID atomically through [AppUser](../../packages/core/fireux-core/e
 Item and Menu deletion requires sole Kitchen participation and checks for
 dependencies. Deleting a child preserves the Kitchen and its AppUser reference.
 
-The [CRUD emulator suite](../../tests/entities.test.js) is parked until private
-admission and its isolated test fixture return. Emulator configuration alone
-grants no access.
+The [Product](../../tests/product-draft-mutations.test.js) and
+[BlogPost](../../tests/blog-post-drafts.test.js) suites exercise draft
+authoring and exclusion from published reads. Run them with the same emulator
+command as the principal suite, substituting the test paths.
+The [older combined fixture](../../tests/entities.test.js) remains skipped.
+It assumes uniform routes and superseded provider signatures. Emulator
+configuration alone grants no access.
 
 ## Deferred ownership and retirement
 

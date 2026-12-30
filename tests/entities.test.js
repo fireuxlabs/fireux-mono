@@ -8,7 +8,7 @@ import { createApp, createError, createRouter, toPlainHandler } from 'h3'
 import { deleteApp } from 'firebase-admin/app'
 
 // Load the native API handlers with Nuxt's local TS resolution and real Core utilities.
-test('Local Entity CRUD', { skip: 'Private routes return 503 until server admission is restored.', timeout: 60000 }, async t => {
+test('Local Entity CRUD', { skip: 'Legacy fixture assumes uniform CRUD routes and pre-transaction provider signatures.', timeout: 60000 }, async t => {
   const projectId = 'demo-fireux-entities'
   assert.equal(process.env.GCLOUD_PROJECT, projectId)
   assert.equal(process.env.FIRESTORE_EMULATOR_HOST, '127.0.0.1:28192')
