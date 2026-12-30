@@ -1,9 +1,10 @@
 <!-- packages/core/fireux-core/entities/AppUser/components/Cell.vue -->
 <template>
-  <UPageCard
-    variant="ghost"
-    :title="`App user ${appUser.id}`"
-  />
+  <UPageCard class="record-card" variant="soft">
+    <UUser name="App user" :avatar="{ icon: 'i-lucide-user', alt: '' }" size="xl">
+      <template #description><code>{{ appUser.id }}</code></template>
+    </UUser>
+  </UPageCard>
 </template>
 
 <script setup lang="ts">
