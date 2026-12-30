@@ -117,8 +117,8 @@ Keep interaction state and specialist commands with their owning
 capability, outside the composable and the CRUD routes.
 Run `node --test tests/entity-contract.test.js` to verify the read surface,
 reactive IDs and parent scope. The five principal composables, Item and Menu
-also expose `create`, `update` and `delete` for isolated use. Ingredient
-supports creation and updates in the active culinary library.
+also expose `create`, `update` and `delete` for isolated use. Ingredient,
+Product, Shop and BlogPost expose `create` and `update` alongside `read`.
 
 | Operation | Route file | Result |
 | --- | --- | --- |
@@ -181,11 +181,20 @@ before verifying identity. Run the registered handlers against that target
 with `firebase emulators:exec --config firebase.test.json --only auth,firestore --project demo-fireux-entities 'node --test tests/project-mutations.test.js'`.
 The same emulator boundary covers all ordinary Item and Menu routes.
 Hosted writes and private Item and Menu reads return HTTP 503.
-Product, Shop and BlogPost
-save drafts on the server. Job starts open with App visibility. Ingredient
-POST and PATCH require the emulators and a global App administrator. They
-check active names and aliases transactionally. Business and Place allow bounded identity
-edits only. Supplier persistence remains deferred.
+
+The following POST and PATCH routes also require both emulators. Each
+transaction checks the active App and the caller’s AppUser record.
+
+| Entity | Required AppUser | Write scope |
+| --- | --- | --- |
+| [Ingredient](../../packages/extensions/fireux-kitchens/server/api/ingredient/) | Global App admin | Active library, unique names and aliases |
+| [Product](../../packages/extensions/fireux-products/server/api/product/) | Admin or `canManageProducts` | Current App’s drafts |
+| [Shop](../../packages/extensions/fireux-marketplace/server/api/shop/) | Admin or dev | App-managed drafts |
+| [BlogPost](../../packages/extensions/fireux-blogs/server/api/blog-post/) | Admin | Current App’s private drafts |
+
+Drafts stay outside published reads. Job starts open with App visibility.
+Business and Place allow bounded identity edits only. Supplier persistence
+remains deferred.
 The five Collection and Detail pairs and the published Product catalogue
 have separate read boundaries. The five ordinary Detail readers take the
 configured database and a validated document ID. Each reader uses its

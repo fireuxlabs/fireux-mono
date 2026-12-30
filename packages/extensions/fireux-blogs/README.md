@@ -6,8 +6,9 @@ The configured reader uses public, slug-keyed `blogs` and approved translations.
 
 [Create](entities/BlogPost/server/create.ts) and [Update](entities/BlogPost/server/update.ts)
 validate editorial content and review confirmations. Drafts use an immutable
-slug, App visibility and server-written audit stamps. The native layer exposes
-no authoring endpoint. Admin admission remains a prerequisite for activation.
+slug, App visibility and server-written audit stamps. [POST and PATCH](server/api/blog-post/)
+require the Auth and Firestore emulators and verify the current AppUser’s
+`admin` role inside each transaction. Hosted authoring returns HTTP 503.
 
 Blogs owns reusable editorial records and publishing integration.
 

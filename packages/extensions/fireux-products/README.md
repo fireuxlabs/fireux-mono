@@ -12,8 +12,10 @@ exact `source_app_id`. Each Product's ID comes from `products/{productId}`.
 
 Concepts can appear in a published catalogue with a clear concept label.
 Price is optional and displayed only with a supported currency. The native
-catalogue exposes no editing or checkout. [Authoring routes](server/api/product/)
-return HTTP 503 until private admission is restored.
+catalogue exposes no editing or checkout. [Draft POST and PATCH](server/api/product/)
+require the Auth and Firestore emulators. Each transaction verifies an active
+App and an AppUser with role `admin` or `canManageProducts: true`.
+Hosted authoring returns HTTP 503.
 The layer discovers its
 [Product components](entities/Product/components/) under the entity. They use
 [useProduct().read() and read(id)](entities/Product/composables/useProduct.ts) with native `useFetch`. Both return the [ProductRead](entities/Product/shared/product.model.ts)
