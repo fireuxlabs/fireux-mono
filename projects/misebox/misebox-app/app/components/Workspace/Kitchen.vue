@@ -4,7 +4,12 @@
   <UAlert v-else-if="error" color="error" title="Could not open your Workspace.">
     <template #actions><UButton label="Try again" @click="refresh()" /></template>
   </UAlert>
-  <slot v-else-if="entityId" :kitchen-id="entityId" />
+  <slot
+    v-else-if="entityId"
+    :key="JSON.stringify([user?.uid, entityId])"
+    :kitchen-id="entityId"
+    :workspace-to="workspaceTo"
+  />
   <UEmpty v-else title="No Kitchen selected">
     <template #actions>
       <UButton v-if="user" to="/workspace" label="Open Workspace" />
@@ -15,5 +20,5 @@
 
 <script setup lang="ts">
 const { user } = useAuth()
-const { entityId, status, error, refresh } = useWorkspace()
+const { entityId, status, error, refresh, workspaceTo } = useWorkspace()
 </script>

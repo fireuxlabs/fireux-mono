@@ -222,6 +222,13 @@ runtime code from earlier implementations.
 
 ## Workspace Kitchen and Items
 
+The [Item Workspace components](entities/Item/components/Workspace/) use
+[`useItem(kitchenId)`](entities/Item/composables/useItem.ts) for the catalogue
+and individual Items. The App supplies the selected Kitchen and destinations.
+The [Cell](entities/Item/components/Cell.vue) keeps its ordinary Kitchen link
+unless the caller supplies a destination. [Form](entities/Item/components/Form.vue)
+submits only changed fields on edit. Images are read-only.
+
 Use the native reference above for current Kitchen management. The
 [Item and Service source review](../../../docs/audits/2026-11-29-misebox-item-and-service-review.md)
 records earlier consumers and compatibility evidence. It does not authorize

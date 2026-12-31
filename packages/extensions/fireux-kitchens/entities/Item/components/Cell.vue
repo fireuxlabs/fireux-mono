@@ -5,7 +5,7 @@
     :as="{ title: 'h2' }"
     :aria-label="item.name"
     :description="item.description"
-    :to="`/kitchens/${encodeURIComponent(kitchenId)}/items/${encodeURIComponent(item.id)}`"
+    :to="to ?? `/kitchens/${encodeURIComponent(kitchenId)}/items/${encodeURIComponent(item.id)}`"
     :prefetch="false"
   >
     <template v-if="item.image" #header>
@@ -22,7 +22,8 @@
 </template>
 
 <script setup lang="ts">
+import type { RouteLocationRaw } from 'vue-router'
 import type { ItemRead } from '../shared/item.model'
 
-defineProps<{ kitchenId: string; item: ItemRead }>()
+defineProps<{ kitchenId: string; item: ItemRead; to?: RouteLocationRaw }>()
 </script>

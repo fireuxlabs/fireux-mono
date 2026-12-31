@@ -36,6 +36,13 @@ own Detail pages. Kitchen owns the catalogue. Misebox owns the
 [Overview](../../../packages/extensions/fireux-workspace/app/pages/workspace/overview.vue)
 lists Workspace references.
 
+With both emulators connected, [Items](app/pages/workspace/items/index.vue)
+opens the selected Kitchen’s catalogue. Creating an Item opens its
+[Detail](app/pages/workspace/items/%5BitemId%5D.vue). The card, return link
+and reload retain the selected `workspaceId`. Editing availability leaves
+Menu placements intact. Deletion requires confirmation and is limited to
+unlinked Items in a Kitchen with one participant.
+
 ### Collections
 
 [`/apps`](app/pages/apps/index.vue) uses [Core’s App collection](../../../packages/core/fireux-core/entities/App/components/Collection.vue)

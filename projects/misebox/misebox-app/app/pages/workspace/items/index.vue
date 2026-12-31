@@ -1,8 +1,10 @@
 <!-- projects/misebox/misebox-app/app/pages/workspace/items/index.vue -->
 <template>
-  <WorkspaceKitchen v-slot="{ kitchenId }">
-    <UPageHeader title="Items" />
-    <KitchenItemCollection :kitchen-id="kitchenId" />
+  <WorkspaceKitchen v-slot="{ kitchenId, workspaceTo }">
+    <KitchenItemWorkspaceCollection
+      :kitchen-id="kitchenId"
+      :item-to="id => workspaceTo(`/workspace/items/${encodeURIComponent(id)}`)"
+    />
   </WorkspaceKitchen>
 </template>
 

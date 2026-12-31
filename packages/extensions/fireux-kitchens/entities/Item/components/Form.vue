@@ -1,14 +1,14 @@
 <!-- packages/extensions/fireux-kitchens/entities/Item/components/Form.vue -->
 <template>
-  <UForm class="workspace-form" :state="fields" @submit="save">
+  <UForm class="workspace-form item-form" :state="fields" @submit="save">
     <UFormField label="Name" name="name" required>
-      <UInput v-model="fields.name" class="field" size="xl" :disabled="saving" required autofocus />
+      <UInput v-model="fields.name" class="field" size="xl" color="neutral" :disabled="saving" required autofocus />
     </UFormField>
-    <UFormField label="Description" name="description">
-      <UTextarea v-model="fields.description" class="field" size="xl" :disabled="saving" autoresize />
+    <UFormField label="Description" name="description" hint="Optional">
+      <UTextarea v-model="fields.description" class="field" size="xl" color="neutral" :disabled="saving" :rows="3" autoresize />
     </UFormField>
     <fieldset :disabled="saving">
-      <legend>Category</legend>
+      <legend>Category{{ !item ? ' (required)' : '' }}</legend>
       <div class="workspace-actions">
         <UButton
           v-for="{ value } in itemCategories" :key="value" type="button" size="xl" color="neutral"
@@ -19,11 +19,11 @@
         </UButton>
       </div>
     </fieldset>
-    <USwitch v-if="item" v-model="fields.available" label="Available on all Menus" :disabled="saving" />
+    <USwitch v-if="item" v-model="fields.available" size="xl" label="Available" :disabled="saving" />
     <UAlert v-if="error" color="error" :title="error" />
     <div class="workspace-actions">
-      <UButton type="submit" size="xl" color="neutral" :label="item ? 'Save' : 'Create Item'" :loading="saving" :disabled="!canSave" />
-      <UButton size="xl" label="Cancel" variant="outline" color="neutral" :disabled="saving" @click="emit('close')" />
+      <UButton type="submit" size="xl" color="neutral" :label="item ? 'Save' : 'Create item'" :loading="saving" :disabled="!canSave" />
+      <UButton type="button" size="xl" label="Cancel" variant="outline" color="neutral" :disabled="saving" @click="emit('close')" />
     </div>
   </UForm>
 </template>
@@ -53,6 +53,7 @@ const changes = computed<ItemUpdate>(() => ({
 const canSave = computed(() => !!fields.name.trim() &&
   (props.item ? Object.keys(changes.value).length > 0 : !!fields.category))
 const saving = ref(false)
+defineExpose({ saving })
 const error = ref('')
 const controller = new AbortController()
 onScopeDispose(() => controller.abort())
@@ -76,7 +77,11 @@ async function save() {
 </script>
 
 <style scoped>
-fieldset button { min-height: 2.5rem; }
-legend, p { font-size: .875rem; color: var(--ui-text-toned); }
-legend { margin-bottom: .4rem; font-weight: 500; }
+.item-form { gap: calc(5 * var(--spacing)); }
+.field :is(input, textarea), .workspace-actions button {
+  min-block-size: calc(11 * var(--spacing));
+  font-size: var(--text-base);
+}
+.workspace-actions button { justify-content: center; flex: 1 1 auto; }
+legend { margin-block-end: calc(2 * var(--spacing)); font-size: var(--text-sm); font-weight: var(--font-weight-medium); }
 </style>
