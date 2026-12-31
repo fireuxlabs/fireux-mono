@@ -1,15 +1,15 @@
 <!-- packages/extensions/fireux-projects/entities/Project/components/Cell.vue -->
 <template>
   <UPageCard
-    class="record-card"
+    class="record-card record-cell"
     :as="{ title: 'h2' }"
     :aria-label="project.name"
     :description="project.description"
-    :to="`/projects/${encodeURIComponent(project.id)}`"
+    :to="to ?? `/projects/${encodeURIComponent(project.id)}`"
     :prefetch="false"
   >
     <template #title>
-      <ProjectPill :project="project" />
+      <ProjectPill :project="project" :public-logo-src="publicLogoSrc" />
       <UIcon name="i-lucide-arrow-right" class="record-link" aria-hidden="true" />
     </template>
   </UPageCard>
@@ -18,5 +18,5 @@
 <script setup lang="ts">
 import type { ProjectRead } from '../shared/project.model'
 
-defineProps<{ project: ProjectRead }>()
+defineProps<{ project: ProjectRead; publicLogoSrc?: string; to?: string }>()
 </script>
