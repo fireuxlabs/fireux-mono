@@ -16,6 +16,7 @@ export function useProject() {
     const id = computed(() => toValue(source))
     return useFetch(() => path(id.value ?? ''), {
       key: () => detailKey(id.value ?? ''),
+      dedupe: 'defer',
       enabled: () => isFirestoreDocumentId(id.value),
       credentials: 'omit',
       retry: 0,
