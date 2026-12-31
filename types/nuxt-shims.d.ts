@@ -71,7 +71,6 @@ declare global {
   const useRuntimeConfig: typeof import('nuxt/app')['useRuntimeConfig']
   const useState: typeof import('nuxt/app')['useState']
   const useAuth: typeof import('../packages/core/fireux-core/app/composables/useAuth')['useAuth']
-  const useWorkspace: typeof import('../packages/extensions/fireux-workspace/app/composables/useWorkspace')['useWorkspace']
   const createError: typeof import('h3')['createError']
   const setResponseStatus: typeof import('h3')['setResponseStatus']
 }
