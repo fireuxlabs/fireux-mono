@@ -12,9 +12,9 @@ The [parent page](app/pages/workspace.vue) selects the Workspace layout and
 renders `NuxtPage` inside `ClientOnly` for the App’s Workspace homepage and
 nested destinations, including the shared [Overview](app/pages/workspace/overview.vue).
 The [layout](app/layouts/workspace.vue) links the wordmark and sidebar footer
-to `/workspace`. The navbar links the selected Entity’s name to Overview with
-the validated `workspaceId`. Both the navbar and footer use the same resolved
-`useWorkspaceIdentity()` from the domain’s `useXWorkspace.ts`.
+to `/workspace`. The navbar links the selected Entity’s name to `/workspace/overview`.
+The navbar, footer and Overview share the layout’s reactive identity from
+`useWorkspaceIdentity()` in the domain’s `useXWorkspace.ts`.
 The layout sets `workspace-layout` on the document body for App-owned styling.
 
 All five Apps use [Navigation](app/components/Workspace/Navigation.vue) without
@@ -29,10 +29,11 @@ A destination stays active on its descendants.
 [useWorkspace()](app/composables/useWorkspace.ts) takes no arguments.
 It uses the Core identity to read
 [participation and references](server/api/workspace/index.get.ts) by App and UID.
-It selects a matching reference for `app.workspace`. Overview can open another
-authorised ID via `workspaceId`. Sidebar, wordmark and footer links carry the
-validated selection. After revocation, reacquisition falls back to the first
-remaining reference of the configured type.
+Overview selects a reference matching `app.workspace` before navigating.
+The tab remembers that choice in `sessionStorage` for the App, UID and Entity
+type. On reload, Workspace checks it against current references before reading
+the Entity. A revoked choice is cleared and the first remaining match opens.
+If storage is unavailable, selection lasts in memory until reload.
 An AppUser can have references to multiple types in the same App.
 [Core](../../core/fireux-core/entities/AppUser/server/read.ts) validates
 participation and typed references. Selection grants no access.

@@ -1,11 +1,11 @@
 <!-- projects/misebox/misebox-app/app/pages/workspace/menus/[menuId].vue -->
 <template>
-  <WorkspaceKitchen v-slot="{ kitchenId, workspaceTo }">
+  <WorkspaceKitchen v-slot="{ kitchenId }">
     <KitchenMenuWorkspaceDetail
       :key="menuId"
       :kitchen-id="kitchenId"
       :id="menuId"
-      :back-to="workspaceTo('/workspace/menus')"
+      back-to="/workspace/menus"
     />
   </WorkspaceKitchen>
 </template>

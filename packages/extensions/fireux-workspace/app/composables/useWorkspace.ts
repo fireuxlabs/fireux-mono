@@ -14,28 +14,41 @@ export function useWorkspace() {
     if (value?.uid !== user.value.uid || value.appId !== appId) return
     return { canCreate: value.canCreate, myWorkspaces: value.myWorkspaces, participating: value.participating }
   })
-  const selection = useState<string | undefined>('workspace:selection')
-  const route = useRoute()
+  const scope = computed(() => JSON.stringify(['workspace', appId, user.value?.uid, workspace]))
+  const selection = useState<{ key: string; id: string } | undefined>('workspace:selection')
   const available = computed(() => current.value?.myWorkspaces.filter(ref => ref.type === workspace))
+
+  watch([scope, available], ([key, refs]) => {
+    if (selection.value?.key !== key) selection.value = undefined
+    if (!refs || !import.meta.client) return
+    const selected = selection.value?.id
+    if (selected && refs.some(ref => ref.id === selected)) return
+    selection.value = undefined
+    try {
+      const id = sessionStorage.getItem(key)
+      if (id && refs.some(ref => ref.id === id)) selection.value = { key, id }
+      else if (id !== null) sessionStorage.removeItem(key)
+    } catch {
+      // Storage may be unavailable in this tab.
+    }
+  }, { immediate: true, flush: 'sync' })
+
   const entityId = computed(() => {
-    const id = selection.value
+    const id = selection.value?.key === scope.value ? selection.value.id : undefined
     return available.value?.find(ref => ref.id === id)?.id ?? available.value?.[0]?.id
   })
 
   function select(id: string) {
     if (!available.value?.some(ref => ref.id === id)) return false
-    selection.value = id
+    const key = scope.value
+    selection.value = { key, id }
+    try {
+      sessionStorage.setItem(key, id)
+    } catch {
+      // Keep the in-memory selection.
+    }
     return true
   }
 
-  function workspaceTo(path: string) {
-    return { path, query: { workspaceId: entityId.value } }
-  }
-
-  watch(() => user.value?.uid, () => { selection.value = undefined }, { flush: 'sync' })
-  watch([available, () => route.query.workspaceId], ([refs, id]) => {
-    if (refs && typeof id === 'string') select(id)
-  }, { immediate: true })
-
-  return { entityId, current, status, error, refresh, select, workspaceTo }
+  return { entityId, current, status, error, refresh, select }
 }

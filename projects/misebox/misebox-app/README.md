@@ -40,8 +40,9 @@ lists Workspace references.
 
 With both emulators connected, [Items](app/pages/workspace/items/index.vue)
 opens the selected Kitchen’s catalogue. Creating an Item opens its
-[Detail](app/pages/workspace/items/%5BitemId%5D.vue). The card, return link
-and reload retain the selected `workspaceId`. Editing availability leaves
+[Detail](app/pages/workspace/items/%5BitemId%5D.vue). The card and return link
+use the selected Kitchen. The tab restores that selection on
+reload when session storage is available. Editing availability leaves
 Menu placements intact. Deletion requires confirmation and is limited to
 unlinked Items in a Kitchen with one participant.
 

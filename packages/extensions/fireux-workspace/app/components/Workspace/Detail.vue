@@ -61,7 +61,7 @@ const { label, entity, status, refresh, create, update } = defineProps<{
 const { auth, user } = useAuth()
 const editor = useTemplateRef('editor')
 const writable = !!auth?.emulatorConfig
-const { current, entityId, status: membership, error: membershipError, refresh: reload, select, workspaceTo } = useWorkspace()
+const { current, entityId, status: membership, error: membershipError, refresh: reload, select } = useWorkspace()
 const creating = shallowRef<AbortController>()
 const failed = ref(false)
 
@@ -85,7 +85,7 @@ async function createFirst(input: WorkspaceEntity) {
     await reload()
     if (request.signal.aborted || !current.value) return
     const id = saved?.id ?? entityId.value
-    if (id && select(id)) await navigateTo(workspaceTo('/workspace'), { replace: true })
+    if (id && select(id)) await navigateTo('/workspace', { replace: true })
   } catch {
     if (!request.signal.aborted) failed.value = true
   } finally {

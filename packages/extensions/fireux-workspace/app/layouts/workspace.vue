@@ -8,12 +8,12 @@
       :ui="{ content: 'workspace-sidebar', toggle: styles.toggle }"
     >
       <template #header>
-        <NuxtLink class="workspace-brand" :to="home"><AppWordmark /></NuxtLink>
+        <NuxtLink class="workspace-brand" to="/workspace"><AppWordmark /></NuxtLink>
       </template>
       <WorkspaceNavigation />
       <template v-if="identity" #footer>
         <UUser
-          :to="home"
+          to="/workspace"
           :name="identity.name"
           :avatar="{ ...identity.avatar, alt: '' }"
           :ui="{ root: styles.current, name: styles.name }"
@@ -25,12 +25,12 @@
         <UDashboardNavbar :as="{ title: 'div' }" :toggle="{ size: 'xl' }" :ui="{ toggle: styles.toggle, title: styles.title }">
           <template #title>
             <span class="workspace-title">Workspace</span>
-            <NuxtLink :to="home" class="workspace-brand workspace-mobile"><AppWordmark /></NuxtLink>
+            <NuxtLink to="/workspace" class="workspace-brand workspace-mobile"><AppWordmark /></NuxtLink>
           </template>
           <template v-if="identity" #trailing>
             <UButton
               class="workspace-context"
-              :to="workspaceTo('/workspace/overview')"
+              to="/workspace/overview"
               :label="identity.name"
               :aria-label="`${identity.name} – Workspace overview`"
               :title="identity.name"
@@ -49,8 +49,7 @@
 
 <script setup lang="ts">
 const identity = useWorkspaceIdentity()
-const { workspaceTo } = useWorkspace()
-const home = computed(() => workspaceTo('/workspace'))
+provide('workspaceIdentity', identity)
 useHead({ bodyAttrs: { class: 'workspace-layout' } })
 </script>
 

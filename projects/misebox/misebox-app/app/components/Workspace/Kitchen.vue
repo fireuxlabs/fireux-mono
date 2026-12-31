@@ -8,7 +8,6 @@
     v-else-if="entityId"
     :key="JSON.stringify([user?.uid, entityId])"
     :kitchen-id="entityId"
-    :workspace-to="workspaceTo"
   />
   <UEmpty v-else title="No Kitchen selected">
     <template #actions>
@@ -20,5 +19,5 @@
 
 <script setup lang="ts">
 const { user } = useAuth()
-const { entityId, status, error, refresh, workspaceTo } = useWorkspace()
+const { entityId, status, error, refresh } = useWorkspace()
 </script>

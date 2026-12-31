@@ -1,9 +1,9 @@
 <!-- projects/misebox/misebox-app/app/pages/workspace/menus/index.vue -->
 <template>
-  <WorkspaceKitchen v-slot="{ kitchenId, workspaceTo }">
+  <WorkspaceKitchen v-slot="{ kitchenId }">
     <KitchenMenuWorkspaceCollection
       :kitchen-id="kitchenId"
-      :menu-to="id => workspaceTo(workspaceMenuLink(id))"
+      :menu-to="workspaceMenuLink"
     />
   </WorkspaceKitchen>
 </template>

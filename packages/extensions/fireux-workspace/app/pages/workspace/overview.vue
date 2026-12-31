@@ -20,7 +20,7 @@
         </h2>
         <template #footer>
           <UButton
-            :to="workspaceTo('/workspace')" color="neutral" size="xl"
+            to="/workspace" color="neutral" size="xl"
             label="Open workspace" trailing-icon="i-lucide-arrow-right"
           />
         </template>
@@ -40,9 +40,9 @@
             </div>
             <UButton
               v-if="ref.type === workspace"
-              :to="{ path: '/workspace', query: { workspaceId: ref.id } }"
               :aria-label="`Open ${ref.type} ${ref.id}`"
               color="neutral" variant="outline" size="xl" label="Open" trailing-icon="i-lucide-arrow-right"
+              @click="select(ref.id) && navigateTo('/workspace')"
             />
           </div>
         </UPageList>
@@ -58,8 +58,8 @@ definePageMeta({
 
 const { workspace } = useAppConfig().app
 const { auth, user } = useAuth()
-const { current, entityId, status, error, refresh, workspaceTo } = useWorkspace()
-const identity = useWorkspaceIdentity()
+const { current, entityId, status, error, refresh, select } = useWorkspace()
+const identity = inject<ReturnType<typeof useWorkspaceIdentity>>('workspaceIdentity')
 const others = computed(() => current.value?.myWorkspaces.filter(
   ref => ref.type !== workspace || ref.id !== entityId.value,
 ) ?? [])
