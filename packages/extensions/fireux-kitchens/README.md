@@ -54,10 +54,11 @@ requires a sole participant and rejects child records and Driver links
 in the configured emulator database. Separate identity databases are
 outside this check. Deletion never cascades.
 
-The following Menu workflows describe the intended behaviour when private
-operations are restored. Their [routes remain unavailable](#native-kitchen-layer).
 A new Kitchen starts with no Menus. Each Menu requires a name and can have
 a description. It starts empty and unpublished with its own ID and Linen theme.
+
+The following import and specialist Menu workflows describe intended behaviour.
+Their [routes remain unavailable](#native-kitchen-layer).
 
 The [import endpoint](server/api/kitchen/%5Bid%5D/menu-import.post.ts) checks
 Kitchen access in the same transaction as the import. Repeating a source
@@ -228,6 +229,12 @@ and individual Items. The App supplies the selected Kitchen and destinations.
 The [Cell](entities/Item/components/Cell.vue) keeps its ordinary Kitchen link
 unless the caller supplies a destination. [Form](entities/Item/components/Form.vue)
 submits only changed fields on edit. Images are read-only.
+
+The [Menu Workspace components](entities/Menu/components/Workspace/) use
+[`useMenu(kitchenId)`](entities/Menu/composables/useMenu.ts) and the same
+destination convention. The [Menu form](entities/Menu/components/Form.vue)
+still submits a name and description for section callers. Workspace Detail
+sends only changed fields and leaves publication, contents and theme intact.
 
 Use the native reference above for current Kitchen management. The
 [Item and Service source review](../../../docs/audits/2026-11-29-misebox-item-and-service-review.md)

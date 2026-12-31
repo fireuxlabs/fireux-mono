@@ -140,8 +140,9 @@ owns the customer projection.
 ## Reference capability
 
 - [Menu Studio](../../projects/misebox/misebox-app/app/pages/menus/index.vue)
-  and [Workspace](../../projects/misebox/misebox-app/app/pages/workspace/menus/index.vue)
-  pass the Kitchen ID to the same Menu Collection. Misebox owns [Studio content and discovery](../../projects/misebox/misebox-app/app/components/MenuStudio/)
+  uses the ordinary Menu Collection. [Workspace](../../projects/misebox/misebox-app/app/pages/workspace/menus/index.vue)
+  supplies the selected Kitchen and links to the [Workspace Menu components](../../packages/extensions/fireux-kitchens/entities/Menu/components/Workspace/).
+  Both use the same Menu reader and Cell. Misebox owns [Studio content and discovery](../../projects/misebox/misebox-app/app/components/MenuStudio/)
   and [destinations](../../projects/misebox/misebox-app/app/utils/menuLinks.ts).
 - In [Kitchens](../../packages/extensions/fireux-kitchens/entities/),
   `Kitchen/`, `Item/` and `Menu/` are siblings. Kitchen owns `Workspace/Currency.vue` and
@@ -150,8 +151,8 @@ owns the customer projection.
   Menu owns offerings. The discovery prefixes remain `KitchenItem` and `KitchenMenu`.
 - [useItem(kitchenId)](../../packages/extensions/fireux-kitchens/entities/Item/composables/useItem.ts)
   and [useMenu(kitchenId)](../../packages/extensions/fireux-kitchens/entities/Menu/composables/useMenu.ts)
-  expose only `read()` for Collection and `read(id)` for Detail. Both reads
-  retain the parent Kitchen ID. Neither composable exposes writes.
+  expose `read()` for Collection, `read(id)` for Detail, and Kitchen-scoped
+  `create`, `update` and `delete` through the guarded routes above.
 
 ## Other source locations
 

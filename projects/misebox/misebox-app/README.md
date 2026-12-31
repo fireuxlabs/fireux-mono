@@ -43,6 +43,12 @@ and reload retain the selected `workspaceId`. Editing availability leaves
 Menu placements intact. Deletion requires confirmation and is limited to
 unlinked Items in a Kitchen with one participant.
 
+[Menus](app/pages/workspace/menus/index.vue) uses the same Kitchen selection.
+Choose **New menu**, enter a name and optional description, then **Save** to
+open an empty unpublished draft. [Detail](app/pages/workspace/menus/%5BmenuId%5D.vue)
+edits only the changed name or description. The server permits deletion only
+for empty, unlinked drafts in a Kitchen with one participant.
+
 ### Collections
 
 [`/apps`](app/pages/apps/index.vue) uses [Core’s App collection](../../../packages/core/fireux-core/entities/App/components/Collection.vue)
@@ -74,8 +80,9 @@ as the dated, searchable books. Dates and times use the operator's local clock.
 
 ## Standalone Menu Studio
 
-[Menu Studio](app/pages/menus/index.vue) at `/menus` and Workspace share the
-[Kitchen-scoped Menu Collection](../../../docs/concepts/runtime-filesystem.md#reference-capability).
+[Menu Studio](app/pages/menus/index.vue) at `/menus` uses the ordinary Menu Collection.
+Workspace shares its [Kitchen-scoped reader and Cell](../../../docs/concepts/runtime-filesystem.md#reference-capability)
+and supplies its own destinations.
 The App supplies Studio content, discovery and [links](app/utils/menuLinks.ts).
 Studio uses the selected Kitchen. It cannot create one through Menu entry
 or upload.
@@ -89,9 +96,6 @@ ID resolves only if it matches one card in the public showcase.
 
 The following specialist editing and publishing workflows remain deferred.
 
-New Kitchens start without Menus. Choose **Create Menu**, enter a name and
-optionally a description, then **Save** to open an empty unpublished Menu.
-
 Choose **Upload Menu** to select PDFs and photos. Add files in order, up to
 eight pages total and 12 MB per file. **Take photo** adds a page on touch
 devices. Remove unwanted files before importing. Files stay on the device.
@@ -100,10 +104,8 @@ Confirm flagged details against the original or go back to the files.
 New imports are unpublished. Importing the same files in the same order reopens that Menu.
 Other Menus remain untouched.
 
-The [Menus page](app/pages/workspace/menus/index.vue) shows published Menus
-first, followed by populated drafts and empty Menus. Each cover opens
-[Menu Detail](../../../packages/extensions/fireux-kitchens/entities/Menu/components/Detail.vue)
-using the full document ID. Detail acquires the Menu and catalogue independently.
+Publication ordering and catalogue acquisition for the specialist editor
+remain deferred. The Workspace page reads Menu summaries only.
 
 Choose **Add Item** to select a catalogue Item or create one. Creating an
 Item here saves it in the Kitchen catalogue, then adds an offering

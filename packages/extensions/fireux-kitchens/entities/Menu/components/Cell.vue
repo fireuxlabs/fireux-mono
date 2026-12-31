@@ -5,7 +5,7 @@
     :as="{ title: 'h2' }"
     :aria-label="menu.name"
     :description="menu.description"
-    :to="`/kitchens/${encodeURIComponent(kitchenId)}/menus/${encodeURIComponent(menu.id)}`"
+    :to="to ?? `/kitchens/${encodeURIComponent(kitchenId)}/menus/${encodeURIComponent(menu.id)}`"
     :prefetch="false"
   >
     <template #title>
@@ -19,7 +19,8 @@
 </template>
 
 <script setup lang="ts">
+import type { RouteLocationRaw } from 'vue-router'
 import type { MenuRead } from '../shared/menu.model'
 
-defineProps<{ kitchenId: string; menu: MenuRead }>()
+defineProps<{ kitchenId: string; menu: MenuRead; to?: RouteLocationRaw }>()
 </script>
