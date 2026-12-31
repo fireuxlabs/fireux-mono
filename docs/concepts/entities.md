@@ -84,8 +84,8 @@ The five Workspace Entity models declare `X`, `XCreate`, `XUpdate` and
 description and defaults it to an empty string. The ordinary `XRead` contains
 the document ID, name and description. Use a distinct `XDetail` only for a
 richer projection. [Kitchen](../../packages/extensions/fireux-kitchens/entities/Kitchen/shared/kitchen.model.ts)
-groups each capability's settings and records in the model. Its private
-Detail can include settings without loading child records.
+keeps optional identity and Menu settings on the root. Its Menus and Items
+are separate Entities read from Kitchen subcollections.
 
 The ordinary read contract is `read()` and `read(id)`.
 Collection calls `read()` once and renders one Cell per `XRead` in a

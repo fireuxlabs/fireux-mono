@@ -46,8 +46,9 @@ Publication slugs, Place links, assignments and
 audit metadata sit outside the active Kitchen contract. Existing stored
 fields are preserved.
 
-The [Kitchen model](entities/Kitchen/shared/kitchen.model.ts) groups Menu and
-Item settings with their records when loaded. The [ordinary reader](entities/Kitchen/server/read.ts)
+The [Kitchen model](entities/Kitchen/shared/kitchen.model.ts) holds optional
+identity and Menu settings. Menus and Items live in their own Kitchen subcollections.
+The [ordinary reader](entities/Kitchen/server/read.ts)
 returns only the Kitchen ID, name and description. [Private settings](entities/Kitchen/server/parked.ts)
 remain unavailable. [Kitchen deletion](entities/Kitchen/server/delete.ts)
 requires a sole participant and rejects child records and Driver links
