@@ -15,7 +15,7 @@ With the isolated Firebase emulators, Workspace offers [first Kitchen creation](
 and edits to the selected name and description. Hosted access remains read-only.
 `useKitchenWorkspace()` supplies the selected Kitchen and its basic operations.
 [Workspace Kitchen](app/components/Workspace/Kitchen.vue) handles missing selection and
-membership recovery on the Identity, Settings, Item and Menu pages. Server operations enforce Kitchen authority.
+membership recovery on the Settings, Item and Menu pages. Server operations enforce Kitchen authority.
 [Editor lifecycle isolation](../../../docs/roadmaps/fireux-priorities.md#release-and-verification-gates)
 remains a release requirement. Personal account
 content lives at `/account`. The scoped Item and Menu pages require private reads.
@@ -24,8 +24,9 @@ and the signed-in account’s Kitchen reference. Hosted private requests return 
 
 ## Kitchen operations
 
-Workspace home and [Identity](app/pages/workspace/identity.vue) show the
-selected Kitchen’s name and description. With the Storage emulator, Edit also
+Workspace home and [Identity](app/pages/workspace/identity.vue) share
+[Kitchen Workspace Detail](../../../packages/extensions/fireux-kitchens/entities/Kitchen/components/Workspace/Detail.vue)
+for first creation and the selected Kitchen’s name and description. With the Storage emulator, Edit also
 supports a [private logo](../../../packages/extensions/fireux-workspace/README.md#private-logos).
 [Settings](app/pages/workspace/settings.vue)
 marks currency and venue controls as unavailable.

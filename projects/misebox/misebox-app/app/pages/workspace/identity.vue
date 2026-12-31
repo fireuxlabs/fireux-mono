@@ -1,8 +1,6 @@
 <!-- projects/misebox/misebox-app/app/pages/workspace/identity.vue -->
 <template>
-  <WorkspaceKitchen>
-    <KitchenWorkspaceDetail />
-  </WorkspaceKitchen>
+  <KitchenWorkspaceDetail />
 </template>
 
 <script setup lang="ts">
