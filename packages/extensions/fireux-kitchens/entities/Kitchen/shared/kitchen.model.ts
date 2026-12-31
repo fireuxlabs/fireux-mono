@@ -36,7 +36,7 @@ export type KitchenDetail = KitchenRead & Pick<Kitchen, 'identity'> & {
 export type KitchenIdentity = {
   logo?: string
   currency?: string
-  visible: boolean
+  visible?: boolean
 }
 
 export type KitchenMenus = {

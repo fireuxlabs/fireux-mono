@@ -47,3 +47,17 @@ typed creation operation through its Workspace adapter.
 `canCreate` indicates global App eligibility. The [Entity routes](../../../docs/concepts/entities.md#private-entity-routes)
 verify write authority in the transaction and reject hosted mutations.
 See [Workspace home and creation](../../../docs/concepts/workspace.md#workspace-creation).
+
+## Private logos
+
+Kitchen and Project pass a fixed logo endpoint to the [editor](app/components/Workspace/Edit.vue)
+for an existing record. The [server](server/logo.ts) checks the signed-in AppUser’s
+exact reference. It decodes PNGs up to 1 MiB and 1024 × 1024 pixels, then stores
+the pixels under a new object path. Attachment rechecks participation and the
+expected revision in Firestore. Only the private response carries the image.
+Remove the logo before deleting the record.
+
+The [isolated test](../../../tests/workspace-logo.test.js) uses the Auth, Firestore
+and Storage emulators in [firebase.test.json](../../../firebase.test.json) with
+`demo-fireux-entities`. Without Storage, name and description still work.
+The emulator does not prove cloud generation preconditions or failure recovery.

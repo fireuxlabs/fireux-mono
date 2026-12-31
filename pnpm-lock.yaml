@@ -831,6 +831,9 @@ importers:
 
   packages/extensions/fireux-workspace:
     dependencies:
+      '@napi-rs/canvas':
+        specifier: 0.1.100
+        version: 0.1.100
       firebase-admin:
         specifier: 'catalog:'
         version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
@@ -10907,7 +10910,6 @@ snapshots:
       '@napi-rs/canvas-linux-x64-musl': 0.1.100
       '@napi-rs/canvas-win32-arm64-msvc': 0.1.100
       '@napi-rs/canvas-win32-x64-msvc': 0.1.100
-    optional: true
 
   '@nodable/entities@3.1.0':
     optional: true

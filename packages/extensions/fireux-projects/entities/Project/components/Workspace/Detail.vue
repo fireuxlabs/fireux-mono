@@ -2,6 +2,7 @@
 <template>
   <WorkspaceDetail
     label="Project"
+    :logo-path="project && `/api/project/${encodeURIComponent(project.id)}/logo`"
     :entity="project"
     :status="status"
     :refresh="refresh"

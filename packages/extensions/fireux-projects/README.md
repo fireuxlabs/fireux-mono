@@ -17,6 +17,8 @@ for acquisition and [useProject](entities/Project/composables/useProject.ts) for
   and Core AppUser attachment in one transaction. The first Project requires
   an active global App and no existing Project reference. Additional creation
   requires explicit `intent=additional` and existing participation.
+- [Private Workspace logos](../fireux-workspace/README.md#private-logos) require
+  the Storage emulator. Remove an attached logo before deleting the Project.
 - `useProject().delete(id)` requires exactly one matching reference across
   Apps, held by the caller. [Delete](entities/Project/server/delete.ts) rejects
   Projects linked to an Ecosystem or containing child records. It removes the

@@ -2,6 +2,7 @@
 export type Project = {
   name: string
   description: string
+  identity?: { logo?: string }
 }
 
 export type ProjectCreate = {

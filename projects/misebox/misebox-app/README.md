@@ -25,7 +25,9 @@ and the signed-in account’s Kitchen reference. Hosted private requests return 
 ## Kitchen operations
 
 Workspace home and [Identity](app/pages/workspace/identity.vue) show the
-selected Kitchen’s name and description. [Settings](app/pages/workspace/settings.vue)
+selected Kitchen’s name and description. With the Storage emulator, Edit also
+supports a [private logo](../../../packages/extensions/fireux-workspace/README.md#private-logos).
+[Settings](app/pages/workspace/settings.vue)
 marks currency and venue controls as unavailable.
 The sidebar shows the selected Kitchen and the top bar links to the account.
 [Shared navigation](../../../packages/extensions/fireux-workspace/README.md)

@@ -6,9 +6,11 @@
   "exports": {
     ".": "./nuxt.config.ts",
     "./entity": "./shared/entity.ts",
-    "./server/read": "./server/read.ts"
+    "./server/read": "./server/read.ts",
+    "./server/logo": "./server/logo.ts"
   },
   "dependencies": {
+    "@napi-rs/canvas": "0.1.100",
     "firebase-admin": "catalog:",
     "fireux-core": "workspace:*",
     "h3": "catalog:"

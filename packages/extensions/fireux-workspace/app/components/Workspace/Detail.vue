@@ -23,12 +23,20 @@
       <div class="workspace-stack">
         <header class="record-summary">
           <p class="workspace-eyebrow">{{ label }}</p>
-          <h1 class="workspace-name"><slot name="title">{{ entity.name }}</slot></h1>
+          <h1 class="workspace-name">
+            <span v-if="editor?.image" class="record-identity">
+              <UAvatar :src="editor.image" :alt="entity.name" size="xl" class="record-monogram" aria-hidden="true" />
+              {{ entity.name }}
+            </span>
+            <slot v-else name="title">{{ entity.name }}</slot>
+          </h1>
         </header>
         <WorkspaceEdit
           v-if="writable && update"
+          ref="editor"
           :key="`${user.uid}:${entityId}`"
           :id="entityId"
+          :logo-path="logoPath"
           :entity="entity"
           :update="update"
         />
@@ -43,6 +51,7 @@ import type { WorkspaceEntity } from '../../../shared/entity'
 
 const { label, entity, status, refresh, create, update } = defineProps<{
   label: string
+  logoPath?: `/api/${string}`
   entity?: WorkspaceEntity
   status: string
   refresh: () => Promise<unknown>
@@ -50,6 +59,7 @@ const { label, entity, status, refresh, create, update } = defineProps<{
   update?: (id: string, changes: Partial<WorkspaceEntity>, signal: AbortSignal) => Promise<unknown>
 }>()
 const { auth, user } = useAuth()
+const editor = useTemplateRef('editor')
 const writable = !!auth?.emulatorConfig
 const { current, entityId, status: membership, error: membershipError, refresh: reload, select, workspaceTo } = useWorkspace()
 const creating = shallowRef<AbortController>()

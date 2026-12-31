@@ -5,9 +5,13 @@
       "rules": "packages/ecosystem/fireux-misebox/src/config/firebase/firestore.production.rules"
     }
   ],
+  "storage": {
+    "rules": "packages/ecosystem/fireux-misebox/src/config/firebase/storage.production.rules"
+  },
   "emulators": {
     "auth": { "host": "127.0.0.1", "port": 28191 },
     "firestore": { "host": "127.0.0.1", "port": 28192, "websocketPort": 28194 },
+    "storage": { "host": "127.0.0.1", "port": 28193 },
     "hub": { "host": "127.0.0.1", "port": 28195 },
     "logging": { "host": "127.0.0.1", "port": 28196 },
     "ui": { "enabled": false }

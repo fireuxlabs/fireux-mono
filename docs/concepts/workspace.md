@@ -34,8 +34,10 @@ Across the [five Apps](entities.md#workspace-entity-family), each
 `useXWorkspace()` reads the selected Entity with `useX().read(entityId)`.
 The shared [Detail](../../packages/extensions/fireux-workspace/app/components/Workspace/Detail.vue)
 shows its name and description, handles missing selection and offers retry
-on failed reads. All five use their ordinary Pills and derive the
-footer identity from a successful read matching the selected ID.
+on failed reads. All five derive the footer identity from a successful read
+matching the selected ID. Kitchen and Project can display a
+[private logo](../../packages/extensions/fireux-workspace/README.md#private-logos)
+in the Workspace card. The ordinary Pill provides the initials fallback.
 
 With the [Auth and Firestore emulators](entities.md#private-entity-routes),
 users can create their first Entity and edit its name and description in all

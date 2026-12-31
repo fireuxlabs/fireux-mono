@@ -147,7 +147,9 @@ discovery through `identity.visible`. The translation preference maps to
 
 Misebox [Settings](../../../projects/misebox/misebox-app/app/pages/workspace/settings.vue)
 shows their unavailable state for the selected Kitchen.
-Logo editing, cover images and other branding controls remain deferred.
+With the Storage emulator connected, the [private Workspace logo](../fireux-workspace/README.md#private-logos)
+uses a server-managed `identity.logo` path. Historical artwork remains read-only.
+Cover images and other branding controls remain deferred.
 
 ## Native Kitchen layer
 
