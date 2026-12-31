@@ -33,6 +33,7 @@ See the [shared page convention](../../../docs/concepts/workspace.md#app-experie
 | `/daniel-watson` | [Public creator profile](app/pages/daniel-watson.vue) and [CV downloads](public/cv/) |
 | `/workspace` | Project Workspace entrance |
 | `/workspace/overview` | Shared AppUser Workspace references |
+| [`/workspace/identity`](app/pages/workspace/identity.vue) | Selected Project name, initials and description, with editing on the isolated emulators |
 | `/workspace/ecosystems` | Project navigation destination, currently empty |
 | `/account` | Sign-in |
 | `/docs/components` | Components entrance |
