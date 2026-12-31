@@ -8,7 +8,10 @@ export async function deleteClient(db: Firestore, transaction: Transaction, id: 
   const data = (await transaction.get(client)).data()
   if (!data) throw createError({ statusCode: 404 })
   if (typeof data.name !== 'string' || !data.name.trim() || typeof data.description !== 'string' ||
-    Object.keys(data).some(key => key !== 'name' && key !== 'description')) throw createError({ statusCode: 409 })
+    Object.keys(data).some(key => !['name', 'description', 'identity'].includes(key)) ||
+    (data.identity !== undefined && (data.identity?.constructor !== Object || Object.keys(data.identity).length > 0))) {
+    throw createError({ statusCode: 409 })
+  }
 
   const linked = await transaction.get(db.collectionGroup('tasks')
     .where('linked_entity_type', '==', 'client').where('linked_entity_id', '==', id).select().limit(1))

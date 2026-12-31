@@ -45,15 +45,16 @@ async function readPng(event: H3Event) {
   return png
 }
 
-export async function workspaceLogo(event: H3Event, type: 'kitchen' | 'project'): Promise<WorkspaceLogo> {
+export async function workspaceLogo(event: H3Event, type: 'client' | 'kitchen' | 'portfolio' | 'project' | 'property'): Promise<WorkspaceLogo> {
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
   const bucket = logoBucket(event)
   const { uid } = await requireFirebaseUser(event)
   const id = getRouterParam(event, 'id', { decode: true })
   if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 404 })
   const db = useFirestoreServer(event)
-  const reference = db.collection(`${type}s`).doc(id)
-  const prefix = `${encodeURIComponent(db.databaseId)}/${type}s/${encodeURIComponent(id)}/identity/`
+  const collection = type === 'property' ? 'properties' : `${type}s`
+  const reference = db.collection(collection).doc(id)
+  const prefix = `${encodeURIComponent(db.databaseId)}/${collection}/${encodeURIComponent(id)}/identity/`
 
   async function current(transaction: Transaction) {
     const { refs } = await readAppParticipation(event, uid, transaction)

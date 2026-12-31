@@ -53,8 +53,9 @@ test('Workspace logos belong to one authorised record and revision', {
   const app = db.doc('apps/test-app')
   await app.create({ status: 'active', role: 'global', ecosystem_id: 'test' })
   const member = app.collection('users').doc(localId)
-  for (const type of ['kitchen', 'project']) {
-    const api = `../packages/extensions/fireux-${type}s/server/api/${type}/[id]`
+  const collections = { client: 'clients', kitchen: 'kitchens', portfolio: 'portfolios', project: 'projects', property: 'properties' }
+  for (const [type, collection] of Object.entries(collections)) {
+    const api = `../packages/extensions/fireux-${collection}/server/api/${type}/[id]`
     const router = createRouter()
     for (const method of ['get', 'post', 'delete']) {
       router[method]('/:id/logo', (await import(`${api}/logo.${method}.ts`)).default)
@@ -66,7 +67,8 @@ test('Workspace logos belong to one authorised record and revision', {
       headers: { authorization: 'Bearer ' + idToken, 'content-type': mime, 'content-length': String(body.length) },
       body: method === 'POST' ? body : undefined,
     })
-    const doc = db.doc(type + 's/record')
+    const deleteRecord = () => handle({ method: 'DELETE', path: '/record', headers: { authorization: 'Bearer ' + idToken } })
+    const doc = db.doc(collection + '/record')
     const identity = type === 'kitchen' ? { currency: 'CHF', visible: false } : {}
     await doc.create({ name: 'Test', description: '', identity })
     const refs = [{ type, id: doc.id }]
@@ -123,7 +125,7 @@ test('Workspace logos belong to one authorised record and revision', {
     const stored = (await bucket.file(key).download())[0]
     const saved = JSON.parse((await request()).body)
     assert.deepEqual(saved, { revision, image: 'data:image/png;base64,' + stored.toString('base64') })
-    assert.equal((await handle({ method: 'DELETE', path: '/record', headers: { authorization: 'Bearer ' + idToken } })).status, 409)
+    assert.equal((await deleteRecord()).status, 409)
 
     // Force both writers to complete their initial reads before either can attach.
     const bothRead = Promise.withResolvers()
@@ -154,6 +156,20 @@ test('Workspace logos belong to one authorised record and revision', {
       assert.equal((await request()).status, 409)
       assert.equal((await request('POST')).status, 409)
       assert.deepEqual(await objects(), [])
+      continue
     }
+    if (type === 'client' || type === 'property') {
+      const original = (await doc.get()).data()
+      for (const extra of [{ identity: null }, { identity: [] }, { identity: { other: true } }, { other: true }]) {
+        await doc.set({ ...original, ...extra })
+        assert.equal((await deleteRecord()).status, 409)
+        assert.deepEqual((await doc.get()).data(), { ...original, ...extra })
+        assert.deepEqual((await member.get()).get('myWorkspaces'), refs)
+      }
+      await doc.set(original)
+    }
+    assert.equal((await deleteRecord()).status, 204)
+    assert.equal((await doc.get()).exists, false)
+    assert.deepEqual((await member.get()).get('myWorkspaces'), [])
   }
 })

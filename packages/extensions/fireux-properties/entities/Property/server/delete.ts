@@ -8,7 +8,10 @@ export async function deleteProperty(db: Firestore, transaction: Transaction, id
   const data = (await transaction.get(property)).data()
   if (!data) throw createError({ statusCode: 404 })
   if (typeof data.name !== 'string' || !data.name.trim() || typeof data.description !== 'string' ||
-    Object.keys(data).some(key => key !== 'name' && key !== 'description')) throw createError({ statusCode: 409 })
+    Object.keys(data).some(key => !['name', 'description', 'identity'].includes(key)) ||
+    (data.identity !== undefined && (data.identity?.constructor !== Object || Object.keys(data.identity).length > 0))) {
+    throw createError({ statusCode: 409 })
+  }
 
   const dependencies = [
     property.collection('reservations'),

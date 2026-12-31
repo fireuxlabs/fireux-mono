@@ -5,7 +5,9 @@ import { createError } from 'h3'
 export async function deletePortfolio(db: Firestore, transaction: Transaction, id: string): Promise<void> {
   if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 400, statusMessage: 'Invalid Portfolio ID' })
   const portfolio = db.collection('portfolios').doc(id)
-  if (!(await transaction.get(portfolio)).exists) throw createError({ statusCode: 404 })
+  const current = await transaction.get(portfolio)
+  if (!current.exists) throw createError({ statusCode: 404 })
+  if (current.get('identity.logo') != null) throw createError({ statusCode: 409 })
 
   for (const child of ['compliance-records', 'documents', 'document-links', 'tasks']) {
     const linked = await transaction.get(portfolio.collection(child).select().limit(1))

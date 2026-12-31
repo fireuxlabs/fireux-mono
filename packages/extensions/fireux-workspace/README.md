@@ -50,8 +50,9 @@ See [Workspace home and creation](../../../docs/concepts/workspace.md#workspace-
 
 ## Private logos
 
-Kitchen and Project pass a fixed logo endpoint to the [editor](app/components/Workspace/Edit.vue)
-for an existing record. The [server](server/logo.ts) checks the signed-in AppUser’s
+Client, Kitchen, Portfolio, Project and Property pass a fixed logo endpoint
+to the [editor](app/components/Workspace/Edit.vue) for an existing record.
+The [server](server/logo.ts) checks the signed-in AppUser’s
 exact reference. It decodes PNGs up to 1 MiB and 1024 × 1024 pixels, then stores
 the pixels under a new object path. Attachment rechecks participation and the
 expected revision in Firestore. Only the private response carries the image.

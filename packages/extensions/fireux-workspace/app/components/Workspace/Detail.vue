@@ -111,6 +111,10 @@ async function createFirst(input: WorkspaceEntity) {
   box-shadow: var(--shadow-sm), 0 0 0 1px var(--ui-border);
 }
 
+.workspace-sheet .record-monogram img {
+  object-fit: contain;
+}
+
 .workspace-stack,
 .workspace-fields {
   display: grid;

@@ -3,8 +3,9 @@
 
 The [native layer](nuxt.config.ts) owns [Property](entities/Property/) for
 [BuenoHost](../../../projects/buenohost/buenohost-app/nuxt.config.ts).
-The [Property model](entities/Property/shared/property.model.ts) holds a name and
-description. Firestore supplies the ID.
+The [Property model](entities/Property/shared/property.model.ts) holds a name,
+description and optional [private logo](../fireux-workspace/README.md#private-logos).
+Firestore supplies the ID.
 
 [Core](../../core/fireux-core/README.md) validates AppUser references.
 [Workspace](../fireux-workspace/README.md) owns selection.
@@ -14,7 +15,8 @@ Collection and Detail under [configured read admission](../../core/fireux-core/R
 Auth and Firestore emulators. [Delete](entities/Property/server/delete.ts)
 requires a sole participant and a valid name and description. Unexpected fields,
 reservations, reservation nights, other child records and linked compliance
-records, documents or tasks block deletion.
+records, documents or tasks block deletion. Only an empty `identity` map
+is allowed after removing a logo.
 Hosted writes return HTTP 503.
 
 The [Workspace test](../../../tests/property.test.js) requires restored

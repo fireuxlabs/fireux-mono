@@ -2,6 +2,7 @@
 export type Portfolio = {
   name: string
   description: string
+  identity?: { logo?: string }
 }
 
 export type PortfolioCreate = {

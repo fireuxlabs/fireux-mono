@@ -2,6 +2,7 @@
 export type Client = {
   name: string
   description: string
+  identity?: { logo?: string }
 }
 
 export type ClientCreate = {
