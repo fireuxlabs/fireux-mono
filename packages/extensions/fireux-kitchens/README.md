@@ -134,7 +134,8 @@ Workspace home and Misebox [Identity](../../../projects/misebox/misebox-app/app/
 share the [Kitchen Detail](entities/Kitchen/components/Workspace/Detail.vue) for the saved name and description.
 With both emulators connected, Workspace home offers first creation when no
 Kitchen reference exists. Both views allow editing the selected Kitchen.
-The [Kitchen Card study](../../../projects/misebox/misebox-app/app/pages/docs/components/kitchen/index.vue) lives in Misebox documentation.
+The [Kitchen Cell and Pill study](../../../projects/misebox/misebox-app/app/pages/docs/components/kitchen/index.vue)
+supplies an illustrative icon. Both components use initials when no public image is available.
 The ordinary [Kitchen update](entities/Kitchen/server/update.ts) accepts only
 name and description through the emulator-only PATCH route. [Currency](entities/Kitchen/components/Workspace/Currency.vue) and
 [venue settings](entities/Kitchen/components/Workspace/MenuSettings.vue)

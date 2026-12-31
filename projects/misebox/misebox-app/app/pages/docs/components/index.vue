@@ -12,8 +12,8 @@
         to="/docs/components/misebox-item"
       />
       <UPageCard
-        title="Kitchen"
-        description="Kitchen identity and its owned KitchenItem records."
+        title="Kitchen Cell and Pill"
+        description="Compare a logo, initials and a long Kitchen name without a description."
         to="/docs/components/kitchen"
       />
       <UPageCard

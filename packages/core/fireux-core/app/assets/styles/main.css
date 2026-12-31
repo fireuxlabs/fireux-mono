@@ -92,6 +92,32 @@
 
 .record-card:is(:hover, :focus-within) .record-link { color: var(--ui-text-highlighted); }
 
+.record-cell [data-slot="body"] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-block-size: calc(11 * var(--spacing));
+  padding-inline: calc(14 * var(--spacing)) calc(8 * var(--spacing));
+}
+
+.record-cell .record-monogram,
+.record-cell .record-link {
+  position: absolute;
+  inset-block: 0;
+  margin-block: auto;
+}
+
+.record-cell .record-monogram {
+  inset-inline-start: 0;
+  inline-size: calc(11 * var(--spacing));
+  block-size: calc(11 * var(--spacing));
+}
+
+.record-cell .record-monogram img { object-fit: contain; }
+.record-cell .record-link { inset-inline-end: 0; }
+.record-cell h2 + [data-slot="description"] { margin-block-start: var(--spacing); }
+
 @media (prefers-reduced-motion: no-preference) {
   .record-link { transition: translate 160ms ease; }
   .record-card:is(:hover, :focus-within) .record-link { translate: var(--spacing); }
