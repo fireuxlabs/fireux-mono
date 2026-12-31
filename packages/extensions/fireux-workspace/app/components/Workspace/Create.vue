@@ -1,8 +1,8 @@
-<!-- packages/extensions/fireux-clients/entities/Client/components/Workspace/Create.vue -->
+<!-- packages/extensions/fireux-workspace/app/components/Workspace/Create.vue -->
 <template>
   <UCard class="workspace-sheet">
     <div class="workspace-stack">
-      <h1 class="workspace-new">Create a client</h1>
+      <h1 class="workspace-new">Create a {{ label }}</h1>
       <UForm class="workspace-fields" :disabled="loading" :state="form" :validate="validate" @submit="emit('submit', { ...form })">
         <UFormField label="Name" name="name" required :help="`Up to ${entityNameLimit} characters`">
           <UInput v-model="form.name" class="workspace-input" size="xl" color="neutral" :maxlength="entityNameLimit" />
@@ -11,7 +11,7 @@
           <UTextarea v-model="form.description" class="workspace-input" size="xl" color="neutral" :rows="4" :maxlength="entityDescriptionLimit" />
         </UFormField>
         <div class="workspace-buttons">
-          <UButton type="submit" color="neutral" size="xl" icon="i-lucide-plus" :loading="loading" label="Create client" />
+          <UButton type="submit" color="neutral" size="xl" icon="i-lucide-plus" :loading="loading" :label="`Create ${label}`" />
         </div>
       </UForm>
     </div>
@@ -19,10 +19,10 @@
 </template>
 
 <script setup lang="ts">
-import type { ClientCreate } from '../../shared/client.model'
+import type { WorkspaceEntity } from '../../../shared/entity'
 
-defineProps<{ loading: boolean }>()
-const emit = defineEmits<{ submit: [input: Required<ClientCreate>] }>()
+defineProps<{ label: string; loading: boolean }>()
+const emit = defineEmits<{ submit: [input: WorkspaceEntity] }>()
 const form = reactive({ name: '', description: '' })
 
 function validate(state: typeof form) {

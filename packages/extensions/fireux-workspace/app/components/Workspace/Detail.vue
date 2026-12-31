@@ -11,7 +11,7 @@
       <template #actions><UButton label="Retry" color="neutral" size="xl" @click="reload()" /></template>
     </UAlert>
     <template v-else-if="!entityId && current.canCreate && writable && create">
-      <slot :key="user.uid" name="create" :submit="createFirst" :loading="!!creating" />
+      <WorkspaceCreate :key="user.uid" :label="label.toLowerCase()" :loading="!!creating" @submit="createFirst" />
       <UAlert v-if="failed" color="error" :title="`Could not create your ${label}.`" />
     </template>
     <UEmpty v-else-if="!entityId" icon="i-lucide-folder-open" :title="`No ${label} selected`" />

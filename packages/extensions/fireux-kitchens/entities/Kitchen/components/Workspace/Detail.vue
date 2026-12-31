@@ -11,9 +11,6 @@
     <template #title>
       <KitchenPill v-if="kitchen" :kitchen="kitchen" />
     </template>
-    <template #create="{ submit, loading }">
-      <KitchenWorkspaceCreate :loading="loading" @submit="submit" />
-    </template>
   </WorkspaceDetail>
 </template>
 

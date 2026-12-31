@@ -11,9 +11,6 @@
     <template #title>
       <PropertyPill v-if="property" :property="property" />
     </template>
-    <template #create="{ submit, loading }">
-      <PropertyWorkspaceCreate :loading="loading" @submit="submit" />
-    </template>
   </WorkspaceDetail>
 </template>
 

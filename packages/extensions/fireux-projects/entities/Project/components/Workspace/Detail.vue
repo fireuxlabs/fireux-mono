@@ -11,9 +11,6 @@
     <template #title>
       <ProjectPill v-if="project" :project="project" />
     </template>
-    <template #create="{ submit, loading }">
-      <ProjectWorkspaceCreate :loading="loading" @submit="submit" />
-    </template>
   </WorkspaceDetail>
 </template>
 

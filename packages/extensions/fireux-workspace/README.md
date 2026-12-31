@@ -40,6 +40,9 @@ Entry and reads never create records.
 The selected Entity supplies its ordinary name and description through the
 configured Detail read. With the Auth and Firestore emulators connected,
 all five Apps let users create their first Entity and edit its name and description.
+[Workspace Detail](app/components/Workspace/Detail.vue) renders the shared
+[Create form](app/components/Workspace/Create.vue). Each Entity supplies its
+typed creation operation through its Workspace adapter.
 `canCreate` indicates global App eligibility. The [Entity routes](../../../docs/concepts/entities.md#private-entity-routes)
 verify write authority in the transaction and reject hosted mutations.
 See [Workspace home and creation](../../../docs/concepts/workspace.md#workspace-creation).

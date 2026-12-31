@@ -11,9 +11,6 @@
     <template #title>
       <ClientPill v-if="client" :client="client" />
     </template>
-    <template #create="{ submit, loading }">
-      <ClientWorkspaceCreate :loading="loading" @submit="submit" />
-    </template>
   </WorkspaceDetail>
 </template>
 

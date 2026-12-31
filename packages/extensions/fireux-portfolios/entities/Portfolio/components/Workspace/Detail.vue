@@ -11,9 +11,6 @@
     <template #title>
       <PortfolioPill v-if="portfolio" :portfolio="portfolio" />
     </template>
-    <template #create="{ submit, loading }">
-      <PortfolioWorkspaceCreate :loading="loading" @submit="submit" />
-    </template>
   </WorkspaceDetail>
 </template>
 
