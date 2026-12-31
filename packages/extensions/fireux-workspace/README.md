@@ -11,9 +11,10 @@ Core’s App admission and AppUser participation.
 The [parent page](app/pages/workspace.vue) selects the Workspace layout and
 renders `NuxtPage` inside `ClientOnly` for the App’s Workspace homepage and
 nested destinations, including the shared [Overview](app/pages/workspace/overview.vue).
-The [layout](app/layouts/workspace.vue) links the wordmark to `/workspace`
-and displays the selected Entity with `UUser`. Each domain exposes
-`useWorkspaceIdentity()` from its `useXWorkspace.ts`.
+The [layout](app/layouts/workspace.vue) links the wordmark and sidebar footer
+to `/workspace`. The navbar links the selected Entity’s name to Overview with
+the validated `workspaceId`. Both the navbar and footer use the same resolved
+`useWorkspaceIdentity()` from the domain’s `useXWorkspace.ts`.
 The layout sets `workspace-layout` on the document body for App-owned styling.
 
 All five Apps use [Navigation](app/components/Workspace/Navigation.vue) without

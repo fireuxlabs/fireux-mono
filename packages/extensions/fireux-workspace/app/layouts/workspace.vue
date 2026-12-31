@@ -22,10 +22,20 @@
     </UDashboardSidebar>
     <UDashboardPanel :ui="{ body: styles.canvas }">
       <template #header>
-        <UDashboardNavbar :as="{ title: 'div' }" :toggle="{ size: 'xl' }" :ui="{ toggle: styles.toggle }">
+        <UDashboardNavbar :as="{ title: 'div' }" :toggle="{ size: 'xl' }" :ui="{ toggle: styles.toggle, title: styles.title }">
           <template #title>
             <span class="workspace-title">Workspace</span>
             <NuxtLink :to="home" class="workspace-brand workspace-mobile"><AppWordmark /></NuxtLink>
+          </template>
+          <template v-if="identity" #trailing>
+            <UButton
+              class="workspace-context"
+              :to="workspaceTo('/workspace/overview')"
+              :label="identity.name"
+              :aria-label="`${identity.name} – Workspace overview`"
+              :title="identity.name"
+              color="neutral" variant="soft"
+            />
           </template>
           <template #right>
             <div class="workspace-account"><UserPill /></div>
@@ -47,6 +57,10 @@ useHead({ bodyAttrs: { class: 'workspace-layout' } })
 <style module="styles">
 .canvas {
   background: color-mix(in srgb, var(--ui-bg-muted) 65%, var(--ui-bg));
+}
+
+.title {
+  min-inline-size: min(21vw, 5.5rem);
 }
 
 .toggle {
@@ -81,11 +95,17 @@ useHead({ bodyAttrs: { class: 'workspace-layout' } })
 
 <style scoped>
 .workspace-brand,
+.workspace-context,
 .workspace-account {
   display: flex;
   align-items: center;
   min-block-size: calc(11 * var(--spacing));
   border-radius: calc(2 * var(--ui-radius));
+}
+
+.workspace-context {
+  min-inline-size: 0;
+  max-inline-size: 18rem;
 }
 
 .workspace-account {
@@ -94,6 +114,7 @@ useHead({ bodyAttrs: { class: 'workspace-layout' } })
 }
 
 .workspace-brand:focus-visible,
+.workspace-context:focus-visible,
 .workspace-account:has(:focus-visible) {
   outline: 2px solid var(--ui-text-highlighted);
   outline-offset: var(--spacing);
