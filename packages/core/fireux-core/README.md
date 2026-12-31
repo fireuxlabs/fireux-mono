@@ -100,6 +100,11 @@ The Ecosystem supplies the project and database. Core requires those
 settings, and Firebase handles target validation. The Admin SDK uses
 Application Default Credentials.
 
+[`useStorageBucket(event)`](server/utils/firebase-storage.ts) connects the
+same Admin App to its demo bucket. It requires the Auth, Firestore and Storage
+emulators in [firebase.test.json](../../../firebase.test.json). The caller
+owns the object path, file validation and authorisation.
+
 The [five principal Entities](../../../docs/concepts/entities.md#workspace-entity-family)
 stage inserts and updates in the caller’s Firestore transaction. Each Entity
 validates its fields and returns HTTP 404 for a missing update target.

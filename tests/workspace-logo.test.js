@@ -27,6 +27,7 @@ test('Workspace logos belong to one authorised record and revision', {
   t.after(() => hooks.deregister())
   const core = '../packages/core/fireux-core/'
   const firebase = await import(core + 'server/utils/firebase.ts')
+  const { useStorageBucket } = await import(core + 'server/utils/firebase-storage.ts')
   const { requireFirebaseUser } = await import(core + 'server/utils/firebase-auth.ts')
   const { createEntityReader } = await import(core + 'server/utils/firebase-read.ts')
   const { isFirestoreDocumentId } = await import(core + 'shared/utils/firestore-document-id.ts')
@@ -34,7 +35,7 @@ test('Workspace logos belong to one authorised record and revision', {
     firebase: { projectId, databaseId: 'logo-' + randomUUID().slice(0, 12) },
     public: { fireux: { appId: 'test-app' } }, fireux: { ecosystemId: 'test' },
   }
-  const globals = { ...firebase, requireFirebaseUser, createEntityReader, isFirestoreDocumentId, useRuntimeConfig: () => config }
+  const globals = { ...firebase, useStorageBucket, requireFirebaseUser, createEntityReader, isFirestoreDocumentId, useRuntimeConfig: () => config }
   for (const [key, value] of Object.entries(globals)) {
     assert.equal(Object.hasOwn(globalThis, key), false)
     globalThis[key] = value
