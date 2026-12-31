@@ -16,7 +16,11 @@
   </template>
   <UForm v-else class="workspace-fields" :state="draft" :disabled="saving" @submit="save">
     <UFormField label="Name" name="name" required>
-      <UInput v-model="draft.name" class="workspace-input" size="xl" color="neutral" autofocus :maxlength="entityNameLimit" />
+      <UInput v-model="draft.name" class="workspace-input" size="xl" color="neutral" autofocus :maxlength="entityNameLimit">
+        <template #trailing>
+          <UAvatar v-if="draft.name.trim()" :alt="draft.name" size="xs" class="record-monogram" aria-hidden="true" />
+        </template>
+      </UInput>
     </UFormField>
     <UFormField label="Description" hint="Optional" name="description">
       <UTextarea v-model="draft.description" class="workspace-input" size="xl" color="neutral" :rows="4" :maxlength="entityDescriptionLimit" />

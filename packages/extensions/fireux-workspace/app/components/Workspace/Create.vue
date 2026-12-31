@@ -5,7 +5,11 @@
       <h1 class="workspace-new">Create a {{ label }}</h1>
       <UForm class="workspace-fields" :disabled="loading" :state="form" :validate="validate" @submit="emit('submit', { ...form })">
         <UFormField label="Name" name="name" required :help="`Up to ${entityNameLimit} characters`">
-          <UInput v-model="form.name" class="workspace-input" size="xl" color="neutral" :maxlength="entityNameLimit" />
+          <UInput v-model="form.name" class="workspace-input" size="xl" color="neutral" :maxlength="entityNameLimit">
+            <template #trailing>
+              <UAvatar v-if="form.name.trim()" :alt="form.name" size="xs" class="record-monogram" aria-hidden="true" />
+            </template>
+          </UInput>
         </UFormField>
         <UFormField label="Description" hint="Optional" name="description">
           <UTextarea v-model="form.description" class="workspace-input" size="xl" color="neutral" :rows="4" :maxlength="entityDescriptionLimit" />
