@@ -32,6 +32,14 @@
   color: var(--ui-text);
 }
 
+.light .workspace-layout :is(.record-card, .record-summary) {
+  --ui-success: var(--ui-color-success-800);
+}
+
+.light .workspace-layout :is(.record-card, [role="dialog"]) button {
+  --ui-error: var(--ui-color-error-800);
+}
+
 .workspace-layout .workspace-sidebar {
   --ui-bg: #1d332b;
   --ui-bg-elevated: #354c40;
