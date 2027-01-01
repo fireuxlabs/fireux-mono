@@ -1,26 +1,6 @@
 <!-- packages/extensions/fireux-workspace/app/components/Workspace/Identity/Edit.vue -->
 <template>
-  <template v-if="!draft">
-    <p v-if="entity.description" class="workspace-description">{{ entity.description }}</p>
-    <dl v-if="savedFields.length" class="identity-grid">
-      <div v-for="[name, title] in savedFields" :key="name">
-        <dt>{{ title }}</dt>
-        <dd>{{ entity.identity?.[name] }}</dd>
-      </div>
-    </dl>
-    <div class="workspace-buttons">
-      <UButton
-        ref="editButton"
-        color="neutral"
-        variant="outline"
-        size="xl"
-        icon="i-lucide-pencil"
-        label="Edit"
-        @click="edit"
-      />
-    </div>
-  </template>
-  <UForm v-else class="workspace-fields" :state="draft" :disabled="saving" @submit="save">
+  <UForm class="workspace-fields" :state="draft" :disabled="saving" @submit="save">
     <UFormField v-if="logo" label="Logo" hint="Private" help="PNG up to 1 MiB and 1024 × 1024 pixels" :error="fileError">
       <div class="workspace-logo">
         <UAvatar :src="preview || (removing ? undefined : logo.image)" :alt="draft.name" size="xl" class="record-monogram" />
@@ -67,7 +47,7 @@
     <UAlert v-if="error" color="error" :title="error" />
     <div class="workspace-buttons">
       <UButton type="submit" color="neutral" size="xl" icon="i-lucide-check" label="Save" :loading="saving" />
-      <UButton type="button" color="neutral" variant="outline" size="xl" label="Cancel" @click="cancel" />
+      <UButton type="button" color="neutral" variant="outline" size="xl" label="Cancel" @click="emit('close')" />
     </div>
   </UForm>
 </template>
@@ -76,49 +56,32 @@
 import type { WorkspaceEntity, WorkspaceLogo } from '../../../../shared/entity'
 import { contactFields, identityError, type IdentityFields } from '../../../../shared/identity'
 
-const { id, entity, update, logoPath, label, fields } = defineProps<{
-  id: string
+const { entity, update, label, fields, logo, saveLogo } = defineProps<{
+  entity: WorkspaceEntity & { id: string }
   label: string
   fields?: IdentityFields
-  logoPath?: `/api/${string}`
-  entity: WorkspaceEntity
+  logo?: WorkspaceLogo
+  notice: string
+  saveLogo: (file: File | null) => Promise<boolean>
   update: (id: string, changes: Partial<WorkspaceEntity>, signal: AbortSignal) => Promise<unknown>
 }>()
-const editButton = useTemplateRef('editButton')
+const emit = defineEmits<{ close: [] }>()
 const groups = computed(() => fields
   ? [{ title: 'Contact', fields: contactFields }, { title: label + ' details', fields }]
       .filter(group => Object.keys(group.fields).length)
   : [])
-const savedFields = computed(() => groups.value.flatMap(group => Object.entries(group.fields))
-  .filter(([name]) => entity.identity?.[name]))
-const draft = ref<WorkspaceEntity & { identity: IdentityFields }>()
+// A live snapshot must never turn untouched inputs into edits.
+const original = entity
+const draft = reactive({ name: original.name, description: original.description, identity: { ...original.identity } })
 const saving = ref(false)
 const error = ref('')
 const request = new AbortController()
 onScopeDispose(() => request.abort())
 
-const { $firebaseFetch } = useNuxtApp()
-const logo = shallowRef<WorkspaceLogo>()
 const file = shallowRef<File | null>(null)
 const removing = ref(false)
 const preview = ref('')
 const fileError = ref('')
-const notice = ref('')
-defineExpose({ image: computed(() => logo.value?.image) })
-
-function setLogo(response: unknown) {
-  const { revision, image } = response as WorkspaceLogo
-  if (typeof revision !== 'string' || (image !== undefined && !image.startsWith('data:image/png;base64,'))) {
-    throw new Error('Invalid logo response')
-  }
-  if (!request.signal.aborted) logo.value = { revision, image }
-}
-
-if (logoPath && $firebaseFetch) {
-  $firebaseFetch(logoPath, { signal: request.signal }).then(setLogo).catch(cause => {
-    notice.value = cause?.statusCode === 409 ? 'Existing artwork is read-only.' : 'Logo editing is unavailable.'
-  })
-}
 
 watch(file, (selected, _, cleanup) => {
   preview.value = fileError.value = ''
@@ -139,23 +102,9 @@ function resetLogo() {
   fileError.value = ''
 }
 
-// Compare to the values shown when editing began, so a snapshot cannot turn untouched inputs into edits.
-let original = entity
-function edit() {
-  original = entity
-  draft.value = { name: original.name, description: original.description, identity: { ...original.identity } }
-}
-
-function cancel() {
-  draft.value = undefined
-  resetLogo()
-  error.value = ''
-  nextTick(() => editButton.value?.$el.focus())
-}
-
 async function save() {
-  if (!draft.value || saving.value || fileError.value) return
-  const { name, description, identity } = draft.value
+  if (saving.value || fileError.value) return
+  const { name, description, identity } = draft
   const result = readEntityFields({ name, description })
   if ('error' in result) {
     error.value = result.error
@@ -181,25 +130,17 @@ async function save() {
   error.value = ''
   let logoSaved = false
   try {
-    if (logoPath && logo.value && (file.value || removing.value)) {
-      const path = `${logoPath}?revision=${encodeURIComponent(logo.value.revision)}` as const
-      setLogo(await $firebaseFetch(path, {
-        method: file.value ? 'POST' : 'DELETE', body: file.value ?? undefined, signal: request.signal,
-      }))
-      if (request.signal.aborted) return
-      logoSaved = true
+    if (logo && (file.value || removing.value)) {
+      logoSaved = await saveLogo(file.value)
       resetLogo()
+      if (!logoSaved || request.signal.aborted) return
     }
-    if (Object.keys(changes).length) await update(id, changes, request.signal)
-    cancel()
+    if (Object.keys(changes).length) await update(original.id, changes, request.signal)
+    if (!request.signal.aborted) emit('close')
   } catch (cause) {
     if (request.signal.aborted) return
     const code = cause instanceof Error && 'statusCode' in cause ? cause.statusCode : undefined
-    if ((file.value || removing.value) && (code === 404 || code === 409 || code === 503)) {
-      resetLogo()
-      logo.value = undefined
-      notice.value = code === 409 ? 'The logo changed. Reload before editing it again.' : 'Logo editing is unavailable.'
-    } else if (file.value && [400, 413, 415].includes(Number(code))) {
+    if (file.value && [400, 413, 415].includes(Number(code))) {
       fileError.value = 'Choose a valid PNG within the size limits.'
     } else {
       error.value = logoSaved ? 'Logo saved. Could not save the text.' : 'Could not save your changes.'
@@ -211,16 +152,6 @@ async function save() {
 </script>
 
 <style scoped lang="scss">
-.identity-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: calc(5 * var(--spacing));
-
-  > * { min-inline-size: 0; }
-  dt { color: var(--ui-text-muted); font-size: var(--text-sm); }
-  dd { white-space: pre-wrap; }
-}
-
 fieldset {
   min-inline-size: 0;
   border-block-start: 1px solid var(--ui-border);
@@ -232,7 +163,6 @@ fieldset {
     color: var(--ui-text-highlighted);
   }
 }
-
 
 .workspace-logo {
   display: flex;

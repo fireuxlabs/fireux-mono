@@ -1,4 +1,5 @@
 // packages/extensions/fireux-portfolios/entities/Portfolio/composables/usePortfolioWorkspace.ts
+import PortfolioCell from '../components/Cell.vue'
 import { portfolioIdentityFields } from '../shared/portfolio.model'
 
 export function usePortfolioWorkspace() {
@@ -17,5 +18,6 @@ export function useWorkspaceIdentity() {
     name: portfolio.value.name,
     avatar: { icon: 'i-lucide-house' },
   })
-  return { identity, entity: portfolio, label: 'Portfolio', ...actions }
+  const Cell = (props: { logoSrc?: string }) => portfolio.value && h(PortfolioCell, { ...props, portfolio: portfolio.value, to: false })
+  return { identity, Cell, entity: portfolio, label: 'Portfolio', ...actions }
 }

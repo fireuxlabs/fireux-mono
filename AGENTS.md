@@ -91,14 +91,16 @@ and exact scope or plan. Do not ask him to repeat it in another chat.
 
 ## Authority and Git
 
-Check Git status before editing. Work on primary `main` and preserve concurrent
-edits. Inspect incoming changes and conflicts before safely fast-forwarding.
-Codex may synchronise local and GitHub `main` within scope. Branches, worktrees
-and destructive actions require Daniel’s explicit approval.
+Check Git status before editing. Keep one linear history on primary `main`.
+Inspect incoming changes and conflicts before safely fast-forwarding.
+Branches, worktrees and destructive actions require Daniel’s explicit approval.
 
-For authorised checkpoints, `pnpm gitsave` stages the entire worktree. Use it
-only when all pending changes belong to the verified checkpoint. Verify HEAD
-against GitHub `main` and report failures promptly.
+When Daniel requests a save, checkpoint all intended development work together
+on local `main`, including unfinished slices. A save does not verify the work.
+Preserve concurrent edits and exclude credentials and unintended personal files.
+Push only when Daniel authorises it. `pnpm gitsave` stages the entire worktree,
+commits and pushes. After a push, verify HEAD against GitHub `main` and report
+failures promptly.
 
 Protect credentials, access controls and persisted data. Before changing Firestore
 writes, storage scope or Rules, read the [mutation and release boundaries](docs/ai/firestore-mutations-context.md).

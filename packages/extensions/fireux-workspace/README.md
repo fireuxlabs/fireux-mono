@@ -54,9 +54,13 @@ Selection and reads never create records. Explicit [Identity](app/pages/workspac
 entry uses the existing first-creation operation with “My” and the Entity label
 when permitted and no matching reference exists. It stays on Identity.
 FireUX also requests its first Project on explicit Project Workspace entry.
-[Detail](app/components/Workspace/Identity/Detail.vue) uses [Edit](app/components/Workspace/Identity/Edit.vue)
-for the selected record. Pages without a starter name can still supply the
-[Create form](app/components/Workspace/Create.vue).
+[Entry](app/components/Workspace/Entry.vue) handles sign-in, acquisition, first
+creation and recovery. With no starter name, it offers the
+[Create form](app/components/Workspace/Create.vue) when creation is enabled.
+[Identity Detail](app/components/Workspace/Identity/Detail.vue) shows the Entity
+adapter’s unlinked Cell with the managed logo and populated fields, or the
+[Edit form](app/components/Workspace/Identity/Edit.vue). The layout supplies
+the same selected record to both views.
 Each model names its optional domain fields. The [private projection](shared/identity.ts)
 and [update](server/identity.ts) allow those fields, common contact fields and
 [regional preferences](shared/settings.ts) under `identity`.

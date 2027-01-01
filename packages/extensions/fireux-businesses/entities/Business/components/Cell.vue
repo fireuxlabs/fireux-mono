@@ -5,12 +5,12 @@
     :as="{ title: 'h2' }"
     :aria-label="business.name"
     :description="business.description"
-    :to="to ?? `/businesses/${encodeURIComponent(business.id)}`"
+    :to="to === false ? undefined : to ?? `/businesses/${encodeURIComponent(business.id)}`"
     :prefetch="false"
   >
     <template #title>
-      <BusinessPill :business="business" :public-logo-src="publicLogoSrc" />
-      <span class="record-link" aria-hidden="true"><UIcon name="i-lucide-arrow-up-right" /></span>
+      <BusinessPill :business="business" :logo-src="logoSrc" />
+      <span v-if="to !== false" class="record-link" aria-hidden="true"><UIcon name="i-lucide-arrow-up-right" /></span>
     </template>
   </UPageCard>
 </template>
@@ -18,5 +18,5 @@
 <script setup lang="ts">
 import type { BusinessRead } from '../shared/business.model'
 
-defineProps<{ business: BusinessRead; publicLogoSrc?: string; to?: string }>()
+const { to = undefined } = defineProps<{ business: BusinessRead; logoSrc?: string; to?: string | false }>()
 </script>

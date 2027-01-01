@@ -5,12 +5,12 @@
     :as="{ title: 'h2' }"
     :aria-label="kitchen.name"
     :description="kitchen.description"
-    :to="to ?? `/kitchens/${encodeURIComponent(kitchen.id)}`"
+    :to="to === false ? undefined : to ?? `/kitchens/${encodeURIComponent(kitchen.id)}`"
     :prefetch="false"
   >
     <template #title>
-      <KitchenPill :kitchen="kitchen" :public-logo-src="publicLogoSrc" />
-      <span class="record-link" aria-hidden="true"><UIcon name="i-lucide-arrow-up-right" /></span>
+      <KitchenPill :kitchen="kitchen" :logo-src="logoSrc" />
+      <span v-if="to !== false" class="record-link" aria-hidden="true"><UIcon name="i-lucide-arrow-up-right" /></span>
     </template>
   </UPageCard>
 </template>
@@ -18,5 +18,5 @@
 <script setup lang="ts">
 import type { KitchenRead } from '../shared/kitchen.model'
 
-defineProps<{ kitchen: KitchenRead; publicLogoSrc?: string; to?: string }>()
+const { to = undefined } = defineProps<{ kitchen: KitchenRead; logoSrc?: string; to?: string | false }>()
 </script>

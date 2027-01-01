@@ -1,4 +1,5 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts
+import KitchenCell from '../components/Cell.vue'
 import { kitchenIdentityFields } from '../shared/kitchen.model'
 
 export function useKitchenWorkspace() {
@@ -17,5 +18,6 @@ export function useWorkspaceIdentity() {
     name: kitchen.value.name,
     avatar: { icon: 'i-lucide-chef-hat' },
   })
-  return { identity, entity: kitchen, label: 'Kitchen', ...actions }
+  const Cell = (props: { logoSrc?: string }) => kitchen.value && h(KitchenCell, { ...props, kitchen: kitchen.value, to: false })
+  return { identity, Cell, entity: kitchen, label: 'Kitchen', ...actions }
 }

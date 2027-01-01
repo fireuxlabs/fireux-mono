@@ -1,4 +1,5 @@
 // packages/extensions/fireux-clients/entities/Client/composables/useClientWorkspace.ts
+import ClientCell from '../components/Cell.vue'
 import { clientIdentityFields } from '../shared/client.model'
 
 export function useClientWorkspace() {
@@ -17,5 +18,6 @@ export function useWorkspaceIdentity() {
     name: client.value.name,
     avatar: { icon: 'i-lucide-building-2' },
   })
-  return { identity, entity: client, label: 'Client', ...actions }
+  const Cell = (props: { logoSrc?: string }) => client.value && h(ClientCell, { ...props, client: client.value, to: false })
+  return { identity, Cell, entity: client, label: 'Client', ...actions }
 }

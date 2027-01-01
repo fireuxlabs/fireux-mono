@@ -1,4 +1,5 @@
 // packages/extensions/fireux-suppliers/entities/Supplier/composables/useSupplierWorkspace.ts
+import SupplierCell from '../components/Cell.vue'
 import { supplierIdentityFields } from '../shared/supplier.model'
 
 export function useSupplierWorkspace() {
@@ -17,5 +18,6 @@ export function useWorkspaceIdentity() {
     name: supplier.value.name,
     avatar: { icon: 'i-lucide-building-2' },
   })
-  return { identity, entity: supplier, label: 'Supplier', ...actions }
+  const Cell = (props: { logoSrc?: string }) => supplier.value && h(SupplierCell, { ...props, supplier: supplier.value, to: false })
+  return { identity, Cell, entity: supplier, label: 'Supplier', ...actions }
 }

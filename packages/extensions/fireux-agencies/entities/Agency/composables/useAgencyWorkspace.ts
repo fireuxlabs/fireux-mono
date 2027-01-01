@@ -1,4 +1,5 @@
 // packages/extensions/fireux-agencies/entities/Agency/composables/useAgencyWorkspace.ts
+import AgencyCell from '../components/Cell.vue'
 import { agencyIdentityFields } from '../shared/agency.model'
 
 export function useAgencyWorkspace() {
@@ -17,5 +18,6 @@ export function useWorkspaceIdentity() {
     name: agency.value.name,
     avatar: { icon: 'i-lucide-building-2' },
   })
-  return { identity, entity: agency, label: 'Agency', ...actions }
+  const Cell = (props: { logoSrc?: string }) => agency.value && h(AgencyCell, { ...props, agency: agency.value, to: false })
+  return { identity, Cell, entity: agency, label: 'Agency', ...actions }
 }

@@ -1,21 +1,19 @@
 <!-- packages/extensions/fireux-projects/entities/Project/components/Workspace/Detail.vue -->
 <template>
-  <WorkspaceIdentityDetail
-    label="Project"
-    :logo-path="project && `/api/project/${encodeURIComponent(project.id)}/logo`"
-    :entity="project"
-    :fields="fields"
-    :status="status"
-    :refresh="refresh"
-    :create="create"
-    :update="update"
+  <WorkspaceEntry
+    v-slot="{ record }" :label="label" :initial-name="initialName"
+    :entity="entity" :status="status" :refresh="refresh" :create="create"
   >
-    <template #title>
-      <ProjectPill v-if="project" :project="project" />
-    </template>
-  </WorkspaceIdentityDetail>
+    <WorkspaceIdentityDetail
+      v-slot="logo" :entity="record" :label="label" :fields="fields" :update="update"
+      :logo-path="`/api/project/${encodeURIComponent(record.id)}/logo`"
+    >
+      <Cell v-bind="logo" />
+    </WorkspaceIdentityDetail>
+  </WorkspaceEntry>
 </template>
 
 <script setup lang="ts">
-const { entity: project, fields, status, refresh, create, update } = inject<ReturnType<typeof useWorkspaceIdentity>>('workspaceIdentity')!
+defineProps<{ initialName?: string }>()
+const { Cell, label, entity, fields, status, refresh, create, update } = inject<ReturnType<typeof useWorkspaceIdentity>>('workspaceIdentity')!
 </script>

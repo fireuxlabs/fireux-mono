@@ -1,16 +1,16 @@
 <!-- packages/extensions/fireux-workspace/app/pages/workspace/identity.vue -->
 <template>
-  <WorkspaceIdentityDetail
-    :label="label"
-    :initial-name="`My ${label}`"
-    :entity="entity"
-    :logo-path="entity && `/api/${workspace}/${encodeURIComponent(entity.id)}/logo`"
-    :fields="fields"
-    :status="status"
-    :refresh="refresh"
-    :create="create"
-    :update="update"
-  />
+  <WorkspaceEntry
+    v-slot="{ record }" :label="label" :initial-name="`My ${label}`"
+    :entity="entity" :status="status" :refresh="refresh" :create="create"
+  >
+    <WorkspaceIdentityDetail
+      v-slot="logo" :entity="record" :label="label" :fields="fields" :update="update"
+      :logo-path="`/api/${workspace}/${encodeURIComponent(record.id)}/logo`"
+    >
+      <Cell v-bind="logo" />
+    </WorkspaceIdentityDetail>
+  </WorkspaceEntry>
 </template>
 
 <script setup lang="ts">
@@ -19,5 +19,5 @@ definePageMeta({
 })
 
 const { workspace } = useWorkspaceRoute()
-const { label, entity, fields, status, refresh, create, update } = inject<ReturnType<typeof useWorkspaceIdentity>>('workspaceIdentity')!
+const { Cell, label, entity, fields, status, refresh, create, update } = inject<ReturnType<typeof useWorkspaceIdentity>>('workspaceIdentity')!
 </script>

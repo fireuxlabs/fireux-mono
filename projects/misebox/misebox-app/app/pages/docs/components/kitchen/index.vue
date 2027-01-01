@@ -11,29 +11,29 @@
     </UPageHeader>
     <UPageBody>
       <DocsSection title="KitchenCell">
-        <p>Pass a <code>KitchenRead</code> as <code>kitchen</code>. Set <code>to</code> to override the Kitchen detail link.</p>
+        <p>Pass a <code>KitchenRead</code> as <code>kitchen</code>. Set <code>to</code> to override the detail link or <code>:to="false"</code> to remove it.</p>
         <DocsExample :code="cellCode">
           <UPageGrid class="example-grid">
             <KitchenCell
-              v-for="{ kitchen, publicLogoSrc } in examples"
+              v-for="{ kitchen, logoSrc } in examples"
               :key="kitchen.id"
               :kitchen="kitchen"
-              :public-logo-src="publicLogoSrc"
+              :logo-src="logoSrc"
               :to="`#${kitchen.id}`"
             />
           </UPageGrid>
         </DocsExample>
       </DocsSection>
       <DocsSection title="KitchenPill">
-        <p>Both components use <code>publicLogoSrc</code> for approved public artwork. Without a logo, they show initials.</p>
+        <p>Both components use <code>logoSrc</code> for approved public artwork. Without a logo, they show initials.</p>
         <DocsExample :code="pillCode">
           <UPageGrid class="example-grid">
             <KitchenPill
-              v-for="{ kitchen, publicLogoSrc } in examples"
+              v-for="{ kitchen, logoSrc } in examples"
               :id="kitchen.id"
               :key="kitchen.id"
               :kitchen="kitchen"
-              :public-logo-src="publicLogoSrc"
+              :logo-src="logoSrc"
             />
           </UPageGrid>
         </DocsExample>
@@ -48,19 +48,19 @@ useHead({ title: 'Kitchen Cell and Pill · Misebox Components' })
 
 const cellCode = `<KitchenCell
   :kitchen="kitchen"
-  :public-logo-src="publicLogoSrc"
+  :logo-src="logoSrc"
   :to="\`#\${kitchen.id}\`"
 />`
 const pillCode = `<KitchenPill
   :id="kitchen.id"
   :kitchen="kitchen"
-  :public-logo-src="publicLogoSrc"
+  :logo-src="logoSrc"
 />`
 
 const examples = [
   {
     kitchen: { id: 'logo', name: 'Garden Café', description: 'Seasonal lunches in the courtyard.' },
-    publicLogoSrc: '/img/app/pwa/icon-192.png',
+    logoSrc: '/img/app/pwa/icon-192.png',
   },
   {
     kitchen: { id: 'initials', name: 'Lakeside Bakery', description: 'Sourdough loaves and morning pastries.' },

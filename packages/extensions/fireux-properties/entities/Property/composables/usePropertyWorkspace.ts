@@ -1,4 +1,5 @@
 // packages/extensions/fireux-properties/entities/Property/composables/usePropertyWorkspace.ts
+import PropertyCell from '../components/Cell.vue'
 import { propertyIdentityFields } from '../shared/property.model'
 
 export function usePropertyWorkspace() {
@@ -17,5 +18,6 @@ export function useWorkspaceIdentity() {
     name: property.value.name,
     avatar: { icon: 'i-lucide-house' },
   })
-  return { identity, entity: property, label: 'Property', ...actions }
+  const Cell = (props: { logoSrc?: string }) => property.value && h(PropertyCell, { ...props, property: property.value, to: false })
+  return { identity, Cell, entity: property, label: 'Property', ...actions }
 }

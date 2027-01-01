@@ -14,7 +14,7 @@
       <DocsSection title="Project Cell and Pill">
         <p>The card uses a sample logo. Select it to find the same project with initials.</p>
         <DocsExample :code="projectCode">
-          <ProjectCell :project="project" public-logo-src="/img/app/pwa/icon-192.png" to="#project-pill" />
+          <ProjectCell :project="project" logo-src="/img/app/pwa/icon-192.png" to="#project-pill" />
           <ProjectPill id="project-pill" :project="project" />
         </DocsExample>
       </DocsSection>
@@ -31,6 +31,6 @@ if (import.meta.server) {
 }
 
 const project = { id: 'trail-map', name: 'Trail Map', description: 'Walking routes around the lake.' }
-const projectCode = `<ProjectCell :project="project" public-logo-src="/img/app/pwa/icon-192.png" to="#project-pill" />
+const projectCode = `<ProjectCell :project="project" logo-src="/img/app/pwa/icon-192.png" to="#project-pill" />
 <ProjectPill id="project-pill" :project="project" />`
 </script>
