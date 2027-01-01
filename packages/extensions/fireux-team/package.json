@@ -1,0 +1,18 @@
+{
+  "name": "fireux-team",
+  "description": "Workspace team roster",
+  "private": true,
+  "type": "module",
+  "exports": "./nuxt.config.ts",
+  "dependencies": {
+    "firebase": "catalog:",
+    "firebase-admin": "catalog:",
+    "fireux-core": "workspace:*",
+    "fireux-workspace": "workspace:*",
+    "h3": "catalog:"
+  },
+  "peerDependencies": {
+    "nuxt": "^4.6.1",
+    "vue": "^3.5.43"
+  }
+}

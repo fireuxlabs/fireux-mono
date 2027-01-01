@@ -21,6 +21,8 @@ defineProps<{ menu: MenuRead }>()
   flex-wrap: wrap;
   align-items: center;
   gap: calc(var(--spacing) * 2);
-  color: var(--ui-text-muted);
+  color: var(--ui-text-toned);
+  font-size: var(--text-sm);
 }
+.menu-facts > span { white-space: nowrap; }
 </style>

@@ -1,4 +1,5 @@
 // packages/extensions/fireux-kitchens/entities/Menu/shared/menu.model.ts
+import type { ItemRead } from '../../Item/shared/item.model'
 import type { MenuTheme } from './theme'
 
 export type Menu = {
@@ -6,6 +7,9 @@ export type Menu = {
   description: string
   published: boolean
   theme?: MenuTheme
+  // Private Storage object paths, in source page order.
+  sourceFiles?: string[]
+  importSource?: string
   sections?: MenuSection[]
   items: MenuItem[]
 }
@@ -23,6 +27,14 @@ export type MenuRead = {
   theme?: MenuTheme
   itemCount: number
   sectionCount: number
+}
+
+export type MenuDetail = MenuRead & Pick<Menu, 'items' | 'sections'> & {
+  currency?: string
+  // Historical menus without an explicit published flag are read-only.
+  draft: boolean
+  catalogue: ItemRead[]
+  sourceFileCount: number
 }
 
 export type MenuUpdate = {

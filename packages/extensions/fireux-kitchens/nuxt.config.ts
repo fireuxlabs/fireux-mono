@@ -1,6 +1,10 @@
 // packages/extensions/fireux-kitchens/nuxt.config.ts
 export default defineNuxtConfig({
   srcDir: 'app',
+  // Avoid a Vite reload mid-import when the lazy document reader first opens.
+  vite: {
+    optimizeDeps: { include: ['fireux-kitchens > pdfjs-dist', 'fireux-kitchens > tesseract.js'] },
+  },
   nitro: {
     publicAssets: [{
       dir: import.meta.dirname + '/node_modules/@tesseract.js-data/eng/4.0.0_best_int',

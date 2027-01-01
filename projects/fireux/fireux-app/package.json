@@ -16,6 +16,7 @@
     "fireux-fireux": "workspace:*",
     "fireux-projects": "workspace:*",
     "fireux-tasks": "workspace:*",
+    "fireux-team": "workspace:*",
     "fireux-workspace": "workspace:*",
     "nuxt": "catalog:",
     "tailwindcss": "catalog:",

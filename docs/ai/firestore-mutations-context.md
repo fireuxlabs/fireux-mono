@@ -45,8 +45,9 @@ Keep actor, resource, operation, and runtime target explicit.
 [Core Firestore foundation](../../packages/core/fireux-core/README.md#firestore-foundation)
 owns native client and Admin bindings. The
 [server Firebase module](../../packages/core/fireux-core/server/utils/firebase.ts)
-initializes Admin, acquires the configured Firestore database and verifies
-the caller for protected requests. Domain operations enforce permissions
+initializes Admin and acquires the configured Firestore database.
+[Firebase Auth](../../packages/core/fireux-core/server/utils/firebase-auth.ts)
+verifies the caller for protected requests. Domain operations enforce permissions
 and publication independently of connectivity.
 
 ## Targets and identity
@@ -118,9 +119,10 @@ links before any separately approved data transition.
 - Verify ordinary use through the authorized application workflow on its
   configured target. Routine interactions within approved scope need no
   repeated approval. Choose isolated data when an operation would otherwise
-  risk real records or access. Live repairs, migrations and deployments require
-  separate authorization. Source tests, authored Rules, deployed Rules, stored
-  data and production access are separate evidence. Report what was exercised.
+  risk real records or access. Authority to edit source alone does not cover
+  live repairs, migrations or deployments. Source tests, authored Rules,
+  deployed Rules, stored data and production access are separate evidence.
+  Report what was exercised.
 
 ## Explicit open development Rules
 
@@ -155,10 +157,12 @@ independently before any authorised upload.
   or Storage bucket and reviewed source. Preserve the current deployed
   source and rollback inputs. Test the exact policy, apply only to the
   authorized target, and read back and compare the deployed source.
-- For a data migration, keep an exact-target read-only plan, a confirmation
-  bound to the reviewed source and plan, relevant backup/export and protected
-  preimages. Verify the expected values or versions before writing and
-  read back the result. Copy and retirement require separate authority.
+- For a migration, review a read-only plan with the exact source, target and
+  changes. Link the owner’s authorization to that plan and retain the backup
+  and protected preimages. For create-only copies, Daniel’s explicit request
+  suffices, including a verified Fire Dot message with its original reference.
+  Check versions and enforce destination absence for creates. Stop on a
+  mismatch and read back the result. Copy and retirement require separate authority.
   Retire only after the canonical target and consuming runtime are verified.
 - A development hostname, real records in a preview, a failure, or a
   priority label cannot authorize a release or a live repair.

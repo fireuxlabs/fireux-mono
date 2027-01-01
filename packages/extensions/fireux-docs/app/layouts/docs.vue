@@ -21,6 +21,10 @@ const navigation: NavigationMenuItem[] = [
 if (router.hasRoute('docs-components')) {
   navigation.push({ label: 'Components', to: '/docs/components', exact: true })
 }
+for (const label of ['Business', 'Working Index']) {
+  const name = label.toLowerCase().replace(' ', '-')
+  if (router.hasRoute(`docs-components-${name}`)) navigation.push({ label, to: `/docs/components/${name}` })
+}
 if (router.hasRoute('docs-components-misebox-item')) {
   navigation.push({ label: 'Misebox Item', to: '/docs/components/misebox-item' })
 }

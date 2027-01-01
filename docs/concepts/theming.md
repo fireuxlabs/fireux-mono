@@ -1,3 +1,4 @@
+<!-- docs/concepts/theming.md -->
 # Theming and branded presentation
 
 Updated: 2026-12-06

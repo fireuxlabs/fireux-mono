@@ -2,9 +2,9 @@
 import type { DocumentReference, Transaction } from 'firebase-admin/firestore'
 import { randomUUID } from 'node:crypto'
 import { createError } from 'h3'
-import { readKitchenSettings } from '../../Kitchen/server/parked'
+import { readKitchenCurrency } from '../../Kitchen/server/currency'
 import { readItemInput } from '../../Item/server/input'
-import { projectMenu } from './read'
+import { kitchenMenus, projectMenu } from './read'
 import { projectItem, readScopedItem } from '../../Item/server/read'
 import { isPrice, parsePrice } from '../../Kitchen/shared/price'
 import type { ImportChoice, MenuImport } from '../shared/import'
@@ -49,9 +49,9 @@ export async function importMenu(kitchenRef: DocumentReference, transaction: Tra
   }
   check(input.sections.reduce((count, section) => count + section.rows.length, 0) <= 150, 'Import up to 150 offerings at a time.')
 
-  const { kitchen, reference } = await readKitchenSettings(kitchenRef, transaction)
-  check(kitchen.identity.currency && kitchen.identity.currency === input.currency, 'Check the Kitchen currency.', 409)
-  const menus = reference.collection('menus')
+  const currency = await readKitchenCurrency(kitchenRef, transaction)
+  check(currency && currency === input.currency, 'Check the Kitchen currency.', 409)
+  const menus = kitchenMenus(kitchenRef)
   const existing = await transaction.get(menus.select('importSource'))
   const previous = existing.docs.find(doc => doc.get('importSource') === input.source)
   if (previous) {
@@ -60,7 +60,7 @@ export async function importMenu(kitchenRef: DocumentReference, transaction: Tra
     return { id: previous.id, existing: true }
   }
 
-  const catalogue = reference.collection('items')
+  const catalogue = kitchenRef.collection('items')
   const snapshot = await transaction.get(catalogue.select('name', 'description', 'category', 'kitchen_id'))
   const records = snapshot.docs.map(doc => projectItem(doc.id, doc.data())).filter(item => !!item)
   const stored = records.length
@@ -75,13 +75,15 @@ export async function importMenu(kitchenRef: DocumentReference, transaction: Tra
       check(name && name.length <= 80 && description !== undefined && description.length <= 500 && category)
       const label = normal(name)
       const base = description && label.replace(/ (?:to share|para compartir)$/, '')
-      const candidates = records.filter(item => item.category === category && normal(item.name) === label)
+      const sameName = (value: string) => records.filter(item =>
+        (item.category === category || item.category === undefined) && normal(item.name) === value)
+      const candidates = sameName(label)
       const matches = (candidates.length || !base || base === label ? candidates
-        : records.filter(item => item.category === category && normal(item.name) === base))
+        : sameName(base))
         .filter(item => normal(item.description) === normal(description))
       let item = matches[0]
       const previousItem = item && snapshot.docs.find(doc => doc.id === item?.id)
-      if (previousItem) check(readScopedItem(previousItem, reference.id), 'Check the matched Item in the Kitchen catalogue.', 409)
+      if (previousItem) check(readScopedItem(previousItem, kitchenRef.id), 'Check the matched Item in the Kitchen catalogue.', 409)
       const nameOnly = previousItem && !description
       if (nameOnly || matches.length > 1 || (!matches.length && candidates.some(item => !description || !item.description))) {
         throw createError({ statusCode: 409, statusMessage: 'Check the catalogue for ambiguous Items.', data: { item: name } })

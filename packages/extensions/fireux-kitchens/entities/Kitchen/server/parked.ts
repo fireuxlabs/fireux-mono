@@ -1,5 +1,5 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/server/parked.ts
-import type { DocumentReference, DocumentSnapshot, Transaction } from 'firebase-admin/firestore'
+import type { DocumentReference, Transaction } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 import type { Kitchen, KitchenRead } from '../shared/kitchen.model'
 
@@ -10,9 +10,5 @@ export async function readKitchenSettings(_reference: DocumentReference, _transa
   reference: DocumentReference
   kitchen: KitchenWithSettings
 }> {
-  throw createError({ statusCode: 503 })
-}
-
-export function projectKitchen(_snapshot: DocumentSnapshot): KitchenWithSettings | undefined {
   throw createError({ statusCode: 503 })
 }

@@ -1,3 +1,4 @@
+<!-- docs/concepts/privacy-measurement.md -->
 # Privacy-first measurement
 
 Updated: 2026-11-04
@@ -11,23 +12,24 @@ health without tracking people. This map inherits `AGENTS.md` and
 `docs/ai/gpt-context.md`. Current source and source-owned tests remain stronger
 authority.
 
-## Current release
+## Privacy boundary
 
-No analytics collection is active. FireUX Core does not accept a Firebase
-measurement id. Feature storage must not introduce behavioural analytics,
+The native [Core Firebase integration](../../packages/core/fireux-core/app/plugins/firebase.client.ts)
+does not initialise Analytics. Keep analytics collection disabled and Firebase
+measurement IDs out of Core. Feature storage must not introduce behavioural analytics,
 advertising identifiers or browser tracking.
 
-The single `/legal` page composes App-specific notices with three legal
-sections. Privacy opens by default; Terms and browser storage open from their
-section links. Core splits public authority without duplicating it:
+## Historical feature inventory
 
-- `/legal#privacy` owns personal-data handling, providers, rights, and the
-  no-tracking boundary;
-- `/legal#browser-storage` owns the exact cookies-and-browser-storage inventory;
-- `packages/core/fireux-core/src/config/privacy/browser-storage.json` is the
-  machine-readable feature-storage inventory.
+The following inventory describes earlier Apps. Check the actual App’s
+legal notices, enabled features and browser storage before making a release
+claim. The Core storage inventory and PWA controller cited in the earlier
+design have retired.
 
-The current essential feature storage includes:
+Keep the no-tracking boundary and the requirement to disclose providers,
+rights and actual browser storage in the App’s privacy and storage notices.
+
+Earlier feature storage included:
 
 - authentication and security state;
 - a remembered language choice;
@@ -66,9 +68,6 @@ conversation/message creation is atomic. Direct browser Firestore access stays
 closed. New-session abuse control keeps only an ephemeral salted IP hash in
 process memory; it never persists or logs a raw address.
 
-The PWA policy and verification entrypoints are Core `src/config/app/pwa.ts`,
-`src/runtime/composables/pwa/controller.ts`, `src/runtime/components/Pwa`,
-`src/runtime/components/Legal/BrowserStorage.vue`.
 Browser checks must separately confirm fresh-visit storage, opt-in, cache
 contents, removal and deliberate update/reload behavior.
 

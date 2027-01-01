@@ -1,3 +1,4 @@
+<!-- docs/concepts/firestore-rules.md -->
 # Firestore Rules source map
 
 Updated: 2026-10-25
@@ -17,18 +18,19 @@ and database and read back deployed Rules before making a live-state claim.
 
 ## Source ownership
 
-- Core owns shared Rules composition. The
-  [release tooling checkpoint](../roadmaps/fireux-priorities.md#release-and-verification-gates)
-  records the outstanding checks after preflight retirement.
-- Each opted-in Ecosystem owns its firestore.template.rules file and named
-  policy fragments beside its Firebase configuration.
+- Ecosystems own their Firebase configuration and policy sources. The
+  historical Core Rules renderer and generated `scripts/firebase/` tree
+  are absent. See the [release gates](../roadmaps/fireux-priorities.md#release-and-verification-gates).
 - [BuenoHost](../../packages/ecosystem/fireux-buenohost/src/config/firebase/firebase.json)
   and [FairTrace](../../packages/ecosystem/fireux-fairtrace/src/config/firebase/firebase.json)
-  each select a complete deny-all policy for their named database.
-  Their native Apps use authenticated Nitro handlers for protected data.
-- A template declares how Core fragments and the Ecosystem policy compose. The
-  Ecosystem policy remains explicit; similar syntax does not make two policies
-  interchangeable.
+  allow an authenticated participant to get one Property or Client by its exact
+  typed reference in the active App’s server-owned `myWorkspaces`. They can
+  get and list its immediate Tasks while the parent exists. Parent listing,
+  direct writes and all other client access remain denied.
+- The FireUX, Granite and Misebox templates declare development-open policy.
+  A separate fragment or production candidate does not change that declaration.
+  The [Misebox test configuration](../../firebase.test.json) selects the
+  candidate for its named local database.
 - App-owned release code selects and verifies the exact artifact for its target.
   Do not infer a deployment command from a template path or this map.
 

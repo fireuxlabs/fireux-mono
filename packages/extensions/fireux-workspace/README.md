@@ -29,7 +29,7 @@ A destination stays active on its descendants.
 
 The [Working Index](app/components/Workspace/WorkingIndex.vue) receives records
 and renders the selected record beside the list or in a drawer. Item, Menu,
-Customer and Enquiry supply their cells, focused content and optional
+Customer, Enquiry, Task and TeamMember supply their cells, focused content and optional
 `searchText(record)`. Search filters only the supplied records, in order,
 after any domain filters. It makes no requests. Contained examples omit
 search. Enquiry locks selection during a quick edit until Save or Cancel.
@@ -87,6 +87,10 @@ use the [Task layer](../fireux-tasks/README.md) installed by each App.
 The App pairs `app.workspace` with its fixed `app.workspaceCollection` for both
 the selected document and the child Tasks. Project can include Enquiry
 follow-ups. Other default families read only their own tasks.
+
+The seven Apps install [Team](../fireux-team/README.md) alongside Tasks.
+Its roster uses the same selected parent and a separate `team-members`
+collection. Changing a work role or status never changes account access.
 
 ## Settings
 

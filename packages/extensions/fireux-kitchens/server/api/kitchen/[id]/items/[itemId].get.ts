@@ -2,6 +2,8 @@
 import { createError, defineEventHandler, getRouterParam } from 'h3'
 import { readAppParticipation } from 'fireux-core/server/app-user'
 import { readItemDetail } from '../../../../../entities/Item/server/read'
+import { readPortrait } from '../../../../../entities/Item/server/photo'
+import { readItemMenus } from '../../../../../entities/Menu/server/read'
 
 export default defineEventHandler(async event => {
   const { db } = useFirestoreRead(event)
@@ -11,9 +13,16 @@ export default defineEventHandler(async event => {
   if (!isFirestoreDocumentId(id) || !isFirestoreDocumentId(itemId)) throw createError({ statusCode: 404 })
   const kitchen = db.collection('kitchens').doc(id)
 
-  return db.runTransaction(async transaction => {
+  const result = await db.runTransaction(async transaction => {
     const { refs } = await readAppParticipation(event, uid, transaction)
     if (!refs.some(ref => ref.type === 'kitchen' && ref.id === id)) throw createError({ statusCode: 404 })
-    return readItemDetail(kitchen, transaction, itemId)
+    const item = await readItemDetail(kitchen, transaction, itemId)
+    const appearsOn = await readItemMenus(kitchen, transaction, item.id)
+    return { ...item, appearsOn }
   }, { readOnly: true })
+  if (result.imageRevision) {
+    result.image = await readPortrait(event, kitchen.collection('items').doc(itemId), result.imageRevision)
+      .catch(() => result.image)
+  }
+  return result
 })

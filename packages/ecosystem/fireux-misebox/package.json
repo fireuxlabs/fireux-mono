@@ -9,6 +9,7 @@
     ".": "./src/module.ts",
     "./item": "./shared/Item/item.ts",
     "./item/Detail.vue": "./app/Item/components/Detail.vue",
+    "./workspace/Presentation.vue": "./app/Workspace/components/Presentation.vue",
     "./layer": "./src/runtime/nuxt.config.ts",
     "./ecosystem": "./src/config/firebase/ecosystem.config.ts",
     "./runtime/*.vue": "./src/runtime/*.vue",

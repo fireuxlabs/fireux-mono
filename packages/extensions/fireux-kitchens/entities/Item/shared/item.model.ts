@@ -4,8 +4,12 @@ export type Item = {
   description: string
   available: boolean
   category?: ItemCategory
-  image?: string
+  image?: string | ItemPhoto
 }
+
+export type ItemPhoto = { revision: string; thumbnail: string }
+
+export const itemPortrait = { width: 1080, height: 1350 } as const
 
 export type ItemCreate = {
   name: string
@@ -21,9 +25,11 @@ export type ItemRead = {
   available: boolean
   category?: ItemCategory
   image?: string
+  imageRevision?: string
 }
 
 export type ItemUpdate = {
+  photo?: { expected: string | null; png: string | null }
   name?: string
   description?: string
   category?: ItemCategory

@@ -25,13 +25,16 @@ hooks.deregister()
 function kitchen(records = [], currency = 'CHF') {
   const items = new Map(records)
   const menus = new Map([['existing', { name: 'Food', items: [], published: false }]])
-  const reference = { id: 'A', collection: name => {
+  const reference = { id: 'A', parent: { path: 'kitchens' }, collection: name => {
     const store = name === 'items' ? items : menus
     return { select: () => store, doc: (id = crypto.randomUUID()) => ({ store, id }) }
   } }
   const transaction = {
+    getAll: async parent => {
+      assert.equal(parent, reference)
+      return [{ exists: true, data: () => ({ identity: { currency } }) }]
+    },
     get: async store => {
-      if (store === reference) return { id: reference.id, data: () => ({ name: 'Kitchen', description: '', identity: { currency } }) }
       if (store.store) return { data: () => store.store.get(store.id) }
       return { docs: [...store].map(([id, data]) => ({ id, data: () => data, get: key => data[key] })) }
     },
@@ -45,7 +48,7 @@ const request = draft => ({ source: 'a'.repeat(64), description: '', ...draft })
 
 test('Menu import preserves serving prices, extras, sections and shared preparations', async () => {
   const document = [
-    ['Friday Tapas', 20], ['Hot tapas', 15], ['Patatas Bravas', 11, '9.50'],
+    ['Friday Tapas', 20], ['House favourites'], ['Hot tapas', 15], ['Patatas Bravas', 11, '9.50'],
     ['Potatoes and aioli'], ['Extra aioli +1.50'], ['Sharing dishes', 15],
     ['Patatas Bravas to share', 11, '18.00'], ['Potatoes and aioli'],
     ['Wines', 15], ['Rioja', 11], ['Glass 7,50 / Bottle 48.00'], ['Prices in CHF'],
@@ -61,6 +64,7 @@ test('Menu import preserves serving prices, extras, sections and shared preparat
   assert.deepEqual(combined.sections.flatMap(s => s.rows.map(r => r.name)), ['Patatas Bravas', 'Patatas Bravas to share', 'Rioja'])
   assert.throws(() => parseMenu([...pages, { text: 'Prices in EUR', size: 9 }]), /more than one currency/)
   assert.equal(draft.name, 'Friday Tapas')
+  assert.equal(draft.description, 'House favourites')
   assert.equal(draft.currency, 'CHF')
   assert.deepEqual(draft.sections.map(s => s.name), ['Hot tapas', 'Sharing dishes', 'Wines'])
   const [small, large, wine] = draft.sections.flatMap(s => s.rows)
@@ -74,6 +78,7 @@ test('Menu import preserves serving prices, extras, sections and shared preparat
   assert.equal(result.itemCount, 2)
   const menu = fixture.menus.get(result.id)
   assert.equal(menu.published, false)
+  assert.equal(menu.description, 'House favourites')
   assert.equal(menu.items[0].item_id, menu.items[1].item_id)
   assert.notEqual(menu.items[0].id, menu.items[1].id)
   assert.equal(menu.items[1].name, large.name)
@@ -113,6 +118,10 @@ test('catalogue matching uses complete identities and rejects stale or ambiguous
   const { id } = await importMenu(fixture.reference, fixture.transaction, body)
   assert.equal(fixture.menus.get(id).items[0].item_id, 'same-prefix-2')
   assert.equal(fixture.items.size, 2)
+  const legacy = kitchen([['original', { name: 'Pâté', description: 'with mushrooms' }]])
+  const reused = await importMenu(legacy.reference, legacy.transaction, body)
+  assert.equal(legacy.menus.get(reused.id).items[0].item_id, 'original')
+  assert.equal(legacy.items.size, 1)
   const conflict = kitchen([['a', fields], ['b', fields]])
   const ambiguous = request(read('Lunch', 'Mains', 'Salad CHF 7', 'Pâté 12', 'with liver'))
   await assert.rejects(importMenu(conflict.reference, conflict.transaction, ambiguous), { statusCode: 409 })

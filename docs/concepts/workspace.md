@@ -10,6 +10,9 @@ Entity fields. Readers still validate the fields they return.
 Keep runtime operations separate from stored data.
 ## Capability conventions
 Follow the [Canon](fireux.md#native-source-conventions). Acquire capability records only when needed.
+The [Team roster](../../packages/extensions/fireux-team/README.md) belongs to
+the selected Entity. Roster entries describe people and their work.
+Adding or deactivating a roster entry leaves AppUser participation unchanged.
 ## App experiences and page structure
 The shared [parent page](../../packages/extensions/fireux-workspace/app/pages/workspace.vue)
 renders nested pages through `NuxtPage` inside `ClientOnly`, including

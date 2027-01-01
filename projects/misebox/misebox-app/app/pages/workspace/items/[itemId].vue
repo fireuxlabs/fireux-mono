@@ -5,6 +5,7 @@
       :key="itemId"
       :kitchen-id="kitchenId"
       :id="itemId"
+      :menu-to="workspaceMenuLink"
       back-to="/workspace/items"
     />
   </WorkspaceKitchen>

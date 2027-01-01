@@ -15,6 +15,7 @@
     "fireux-granite": "workspace:*",
     "fireux-portfolios": "workspace:*",
     "fireux-tasks": "workspace:*",
+    "fireux-team": "workspace:*",
     "fireux-workspace": "workspace:*",
     "nuxt": "catalog:",
     "tailwindcss": "catalog:",

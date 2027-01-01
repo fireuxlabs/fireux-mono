@@ -1,6 +1,6 @@
 // projects/bringli/bringli-app/nuxt.config.ts
 export default defineNuxtConfig({
-  extends: ['fireux-suppliers/layer', 'fireux-tasks/native', 'fireux-workspace', 'fireux-bringli/nuxt'],
+  extends: ['fireux-suppliers/layer', 'fireux-tasks/native', 'fireux-team', 'fireux-workspace', 'fireux-bringli/nuxt'],
   ui: { fonts: false },
   app: {
     head: {

@@ -1,8 +1,11 @@
+<!-- docs/concepts/finance.md -->
 # Finance map
 
 Updated: 2026-08-24
 Ref: d0caff27b
-Role: map, not canon
+Historical financial design and implementation evidence. Kitchen Order,
+Sale and report paths below describe the former runtime. For current scope
+see [Menu and Orders](menu-ordering.md) and [Finance primitives](../../packages/extensions/fireux-finance/README.md).
 
 ## Purpose
 
@@ -163,7 +166,7 @@ reports into one generic Finance workspace.
   generic cross-entity Finance Workspace Operation in this pass; Suppliers,
   Projects, and Portfolios keep their own future producer operations.
 
-## Current source
+## Source at the recorded checkpoint
 
 - `packages/extensions/fireux-finance/src/runtime/models/money.model.ts`
 - `packages/extensions/fireux-finance/src/runtime/models/financial-fact.model.ts`

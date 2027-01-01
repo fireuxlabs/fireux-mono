@@ -15,6 +15,10 @@ holds priorities. Component studies illustrate intent. Verify behaviour in the A
 | Consuming App | Routes, navigation composition, layouts, deployment, and App-specific composition |
 | Kitchen operator | Authorized management of their Kitchen, Items, and Menus |
 
+The [presentation frame](../../app/Workspace/components/Presentation.vue) receives
+identity, links and slotted content. The consuming App owns data access and
+navigation. Keep the authenticated component study private.
+
 The [Misebox Item contract and Detail](../../README.md#misebox-item) supply
 shared hospitality presentation. A name is sufficient. Unknown culinary data
 stays unknown. Explicit allergen statuses and a serving or quantity basis for
@@ -53,8 +57,7 @@ and [Kitchen layer README](../../../../extensions/fireux-kitchens/README.md).
 Misebox selects Kitchen, Workspace and `fireux-misebox/nuxt` in that order.
 The [Ecosystem layer](../../nuxt.config.ts) inherits Core. The App owns
 the Workspace homepage, direct Kitchen routes, standalone [Menu Studio](../../../../../projects/misebox/misebox-app/README.md#standalone-menu-studio)
-and the public customer Menu route. Studio reuses Kitchen operations and
-the Workspace editor. The selected Kitchen and trusted server checks govern
+and the public customer Menu route. Studio reuses the read-only Menu Detail. The selected Kitchen and trusted server checks govern
 editing. Discovery is separate from direct-link publication.
 The [Bären native Tenant preview](../../../../../projects/misebox/baeren-ringgenberg/native/README.md)
 is deferred. Its former single-venue restriction is historical. The preview
@@ -64,9 +67,9 @@ loads no Kitchen layer or Firebase configuration.
 reads the selected Kitchen through its ordinary Entity operation.
 [Workspace Kitchen](../../../../../projects/misebox/misebox-app/app/components/Workspace/Kitchen.vue)
 passes the validated [Workspace](../../../../extensions/fireux-workspace/README.md)
-selection to Item and Menu pages. Item creation and Menu assignment are distinct
-writes. The [Menu editor](../../../../extensions/fireux-kitchens/entities/Menu/components/Detail.vue)
-coordinates them. Preserve UID and Kitchen
+selection to Item and Menu pages. The [Workspace Menu editor](../../../../extensions/fireux-kitchens/entities/Menu/components/Workspace/Detail.vue)
+assigns existing Items or creates an Item and its placement atomically.
+Standalone Item creation leaves it unassigned. Preserve UID and Kitchen
 isolation in navigation, acquisition and command completion. Direct entry never
 creates a Kitchen. Deferred pages must not acquire their own capability records.
 

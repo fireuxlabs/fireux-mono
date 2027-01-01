@@ -1,11 +1,12 @@
 // packages/extensions/fireux-kitchens/entities/Menu/server/read.ts
 import type { DocumentData, DocumentReference, DocumentSnapshot, Transaction } from 'firebase-admin/firestore'
 import { requireKitchenParent } from '../../Kitchen/server/parent'
-import { readKitchenSettings } from '../../Kitchen/server/parked'
+import { readKitchenCurrency } from '../../Kitchen/server/currency'
+import { itemFields, readScopedItem } from '../../Item/server/read'
 import { readMenuItemFields } from './input'
 import { readMenuTheme } from '../shared/theme'
 import { createError } from 'h3'
-import type { Menu, MenuRead, MenuItem, MenuSection } from '../shared/menu.model'
+import type { Menu, MenuRead, MenuDetail, MenuItem, MenuSection } from '../shared/menu.model'
 
 export function menuHeader(id: string, fields: DocumentData | undefined) {
   if (!fields) return null
@@ -38,13 +39,19 @@ export async function readMenuCollection(kitchen: DocumentReference, transaction
   return docs.map(toMenuRead).filter(menu => menu !== undefined)
 }
 
-export async function readMenuDetail(kitchen: DocumentReference, transaction: Transaction, id: string): Promise<MenuRead> {
-  if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 400, statusMessage: 'Invalid Menu ID' })
-  await requireKitchenParent(kitchen, transaction)
-  const [snapshot] = await transaction.getAll(kitchenMenus(kitchen).doc(id), { fieldMask: menuFields })
-  const menu = snapshot && toMenuRead(snapshot)
-  if (!menu) throw createError({ statusCode: 404, statusMessage: 'Menu not found' })
-  return menu
+export async function readMenuDetail(kitchen: DocumentReference, transaction: Transaction, id: string): Promise<MenuDetail> {
+  const { snapshot, menu, currency, draft } = await readScopedMenu(kitchen, id, transaction)
+  const ids = [...new Set(menu.items.map(row => row.item_id))]
+  const refs = ids.map(itemId => kitchen.collection('items').doc(itemId))
+  const docs = refs.length ? await transaction.getAll(...refs, { fieldMask: itemFields }) : []
+  const catalogue = docs.map(doc => readScopedItem(doc, kitchen.id)).filter(item => item !== null)
+  const sources = snapshot.get('sourceFiles')
+  return {
+    ...menu, currency, catalogue, draft,
+    itemCount: menu.items.length,
+    sectionCount: menu.sections?.length ?? 0,
+    sourceFileCount: Array.isArray(sources) ? sources.length : 0,
+  }
 }
 
 export function projectMenu(id: string, fields: DocumentData | undefined): (Menu & { id: string }) | null {
@@ -78,26 +85,28 @@ export function projectMenu(id: string, fields: DocumentData | undefined): (Menu
   return { ...header, sections, items }
 }
 
-export async function readItemMenus(kitchen: DocumentReference, itemId: string) {
-  const { docs } = await kitchenMenus(kitchen).select('name', 'items').get()
-  return docs.flatMap((doc) => {
-    const { name, items } = doc.data()
-    if (typeof name !== 'string' || !name.trim() || !Array.isArray(items)) return []
-    return items.flatMap((row) => {
-      const menuItemId: unknown = row?.id
-      if (row?.item_id !== itemId || !isFirestoreDocumentId(menuItemId)) return []
-      const fields = readMenuItemFields(row)
-      if (!fields) return []
-      const { name: menuItemName, ...pricing } = fields
-      return { id: doc.id, name, menuItemId, menuItemName, ...pricing }
-    })
+export async function readItemMenus(kitchen: DocumentReference, transaction: Transaction, itemId: string) {
+  const { docs } = await transaction.get(kitchenMenus(kitchen).select('name', 'description', 'items', 'sections'))
+  return docs.flatMap(doc => {
+    if (!isFirestoreDocumentId(doc.id)) return []
+    const menu = projectMenu(doc.id, doc.data())
+    if (!menu?.items.some(row => row.item_id === itemId)) return []
+    return { id: menu.id, name: menu.name }
   })
 }
 
-export async function readScopedMenu(kitchenRef: DocumentReference, id: string, transaction: Transaction) {
-  const { reference: kitchen, kitchen: venue } = await readKitchenSettings(kitchenRef, transaction)
-  const snapshot = await transaction.get(kitchenMenus(kitchen).doc(id))
-  const menu = projectMenu(id, snapshot.data())
-  if (!menu) throw createError({ statusCode: 404, statusMessage: 'Menu not found.' })
-  return { snapshot, menu, kitchen, venue }
+async function readScopedMenu(kitchen: DocumentReference, id: string, transaction: Transaction) {
+  if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 400, statusMessage: 'Invalid Menu ID' })
+  const currency = await readKitchenCurrency(kitchen, transaction)
+  const [snapshot] = await transaction.getAll(kitchenMenus(kitchen).doc(id), { fieldMask: [...menuFields, 'sourceFiles'] })
+  const menu = snapshot && projectMenu(id, snapshot.data())
+  if (!snapshot || !menu) throw createError({ statusCode: 404, statusMessage: 'Menu not found.' })
+  const draft = !menu.published && snapshot.get('published') === false
+  return { snapshot, menu, kitchen, currency, draft }
+}
+
+export async function readMenuDraft(kitchen: DocumentReference, id: string, transaction: Transaction) {
+  const result = await readScopedMenu(kitchen, id, transaction)
+  if (!result.draft) throw createError({ statusCode: 409, statusMessage: 'Only drafts can be edited here.' })
+  return result
 }

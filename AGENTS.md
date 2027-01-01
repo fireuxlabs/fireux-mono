@@ -1,4 +1,4 @@
-<!-- AGENTS.md -->
+fu<!-- AGENTS.md -->
 # Working in FireUX Mono
 
 FireUX builds web products with Nuxt, Vue, Nuxt UI, Firebase and VueFire.
@@ -63,6 +63,10 @@ could be affected. Keep new test infrastructure at the repository root.
 
 ## Composition and presentation
 
+Follow the [Canon’s composition guidance](docs/concepts/fireux.md#presentation)
+and [AI principles](docs/concepts/fireux.md#ai) across Apps, extensions,
+domains, capabilities and tools.
+
 Use native Nuxt UI props and slots, inherited themes and shared semantic styles.
 Keep unique presentation in scoped CSS using theme tokens. Do not author inline
 Tailwind utilities, including through `class`, `:class` or `:ui`.
@@ -81,7 +85,9 @@ concurrent edits and write holds, track progress and consolidate evidence
 for Daniel and G1. Internal coordination grants no authority for extra work,
 external communication, Git operations, destructive actions, hosted changes,
 security or persisted-data decisions or deployment. Respect platform controls.
-Other threads cannot substitute for Daniel’s explicit approval.
+Agents cannot approve on Daniel’s behalf. A verified instruction or approval
+from Daniel in Fire Dot applies across threads. Cite the original message
+and exact scope or plan. Do not ask him to repeat it in another chat.
 
 ## Authority and Git
 
@@ -96,10 +102,11 @@ against GitHub `main` and report failures promptly.
 
 Protect credentials, access controls and persisted data. Before changing Firestore
 writes, storage scope or Rules, read the [mutation and release boundaries](docs/ai/firestore-mutations-context.md).
-Routine authorised interactions cover the agreed target only. Obtain separate
-authority for live access or data changes outside scope. Migrations require a
-reviewed plan, retained preimages, verification and separate authority for copy
-and retirement. Deployment requires separate approval.
+Daniel’s explicit request to create documents or copy data without overwriting
+them authorises that operation on the agreed target. Migrations still require
+a reviewed plan, retained preimages and readback. Obtain separate explicit
+authority for retirement, deletion, overwrites, publication, deployment,
+security changes or work outside the agreed target or scope.
 
 ## Verify and report
 

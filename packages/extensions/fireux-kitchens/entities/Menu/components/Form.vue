@@ -7,7 +7,7 @@
     <UFormField label="Description">
       <UTextarea v-model="fields.description" class="field" maxlength="500" autoresize :disabled="saving" />
     </UFormField>
-    <UAlert v-if="failed" color="error" title="Could not save. Please try again." />
+    <UAlert v-if="failure" color="error" :title="failure" />
     <div class="workspace-actions">
       <UButton type="submit" color="neutral" label="Save" :loading="saving" :disabled="!fields.name.trim() || unchanged" />
       <UButton type="button" color="neutral" label="Cancel" variant="ghost" :disabled="saving" @click="emit('close')" />
@@ -28,19 +28,21 @@ const fields = reactive({ ...initial })
 const unchanged = computed(() => fields.name.trim() === initial.name && fields.description.trim() === initial.description)
 const saving = ref(false)
 defineExpose({ saving })
-const failed = ref(false)
+const failure = ref('')
 const request = new AbortController()
 onScopeDispose(() => request.abort())
 
 async function save() {
   if (saving.value || unchanged.value || !fields.name.trim()) return
   saving.value = true
-  failed.value = false
+  failure.value = ''
   try {
     const saved = await props.submit({ name: fields.name.trim(), description: fields.description.trim() }, request.signal)
     if (saved && !request.signal.aborted) emit('close')
-  } catch {
-    if (!request.signal.aborted) failed.value = true
+  } catch (cause) {
+    if (request.signal.aborted) return
+    failure.value = cause instanceof Error && 'statusCode' in cause && cause.statusCode === 503
+      ? 'Saving is unavailable on this connection.' : 'Could not save. Please try again.'
   } finally {
     saving.value = false
   }

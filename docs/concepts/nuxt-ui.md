@@ -1,3 +1,4 @@
+<!-- docs/concepts/nuxt-ui.md -->
 # Nuxt UI
 
 Updated: 2026-12-06

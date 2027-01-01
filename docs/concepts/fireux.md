@@ -22,20 +22,21 @@ Judge a file or abstraction by the responsibility it earns, without size quotas.
 
 ## Organisation and identity
 
-- Core verifies identity and App admission. Each Workspace App declares its private
-  [Workspace binding](../../packages/extensions/fireux-workspace/README.md).
+- Core verifies identity and [App admission](../../packages/core/fireux-core/entities/App/server/read.ts).
+  One App may manage several Entity types. Each trusted route specifies its type.
 - [AppUser](../../packages/core/fireux-core/README.md#auth-and-appuser) owns participation
   in the admitted App for a verified UID.
-- [Workspace](workspace.md) owns reference validation, selection, access,
-  shared Collection and Detail acquisition, and atomic Workspace Entity creation.
-  Entry reads existing membership only.
-  Each Entity owns its reference type, collection, document, response fields,
+  Core validates the typed references and checks Entity access. On authorised
+  creation it attaches the reference in the Entity’s transaction.
+- [Workspace](workspace.md) selects and composes accessible Entities.
+  Entry reads existing participation only.
+  Each Workspace Entity owns its reference type, collection, document, response fields,
   capabilities and commands.
 - A Project is a domain Entity independent of Apps and Ecosystems.
   A Firebase project supplies infrastructure.
 
 An Ecosystem groups Apps. Global Apps define its product pattern and Tenant Apps
-adopt it. Both require membership. Standalone Apps define their own pattern
+adopt it. Both require Ecosystem membership. Standalone Apps define their own pattern
 and may belong to an Ecosystem. App role and selection grant no permissions.
 
 ## Configuration and acquisition
@@ -44,7 +45,7 @@ Apps declare layers, deployment settings and stable kebab-case App IDs in Nuxt.
 Core connects Firebase and validates the target. The server resolves its configured
 App against `apps/{appId}`, checking status, role and required Ecosystem scope.
 Private deployment restrictions are separate from stored membership.
-An unscoped Standalone App may omit membership. Preserve the stored
+An unscoped Standalone App may omit Ecosystem membership. Preserve the stored
 `ecosystem_id` until an approved migration.
 
 ## Active spine
@@ -58,6 +59,27 @@ Core authentication is a shared implementation. Collection and Detail naming
 is a shared convention that domains can follow independently. Workspace is an
 optional reusable capability. Kitchen owns the domain-specific implementation
 of Item validation.
+
+## AI
+
+Across all Ecosystems, design every capability to be AI-ready. Use AI in
+each tool where it adds value. Keep capabilities and tools independently
+usable. Readiness alone requires no AI implementation, placeholder or agent.
+
+Use [FireUX AI](../../packages/extensions/fireux-ai/README.md) for shared execution,
+provider communication and provider-specific behaviour. Avoid duplicating
+provider implementations. Keep knowledge alongside its owner.
+
+- **Domain AI** supplies domain knowledge.
+- **Capability AI** supplies capability-specific knowledge and semantics.
+- **Tool AI** defines task instructions and expected output.
+
+Compose only the context the task needs. These responsibilities can share
+one AI call.
+
+Use deterministic code wherever it reliably solves the task. AI may interpret
+input or propose actions. [Trusted operations](#trusted-operations) retain
+validation, authorisation, calculations, persistence and execution of mutations.
 
 ## Native source conventions
 

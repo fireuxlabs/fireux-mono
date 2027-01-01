@@ -61,6 +61,9 @@ do not determine [Workspace access](workspace.md#context-and-capabilities).
 | Item | Kitchen-scoped catalogue Entity with reusable identity, classification and availability |
 | Menu | Kitchen-scoped Entity, with its own acquisition, commands, and publication |
 | [Business](../../packages/extensions/fireux-businesses/entities/Business/) | Organisation with optional Place links |
+| [Customer](../../packages/extensions/fireux-businesses/entities/Customer/) | Private contact scoped to one Project or Business, separate from the User profile |
+| [Enquiry](../../packages/extensions/fireux-businesses/entities/Enquiry/) | Work request linked to a Customer in the same Project or Business, with its own stage and follow-up |
+| [Task](../../packages/extensions/fireux-tasks/entities/Task/) | Workspace-scoped action with an optional due date. Project alone supports a Customer or Enquiry link |
 | [Supplier](../../packages/extensions/fireux-suppliers/entities/Supplier/) | Source catalogue and delivery terms |
 | [Place](../../packages/extensions/fireux-places/entities/Place/) | Venue identity with description from `about` |
 | [Shop](../../packages/extensions/fireux-marketplace/entities/Shop/) | Customer-facing shopfront at `marketplace-stores`, scoped to the managing App |
@@ -177,12 +180,15 @@ concurrent child insertion. Keep deletion isolated to controlled fixtures.
 
 ## Private Entity routes
 
-The five principal POST, PATCH and DELETE routes require the [isolated Firebase
-target](../../packages/core/fireux-core/README.md#firestore-foundation)
+First creation verifies Firebase identity, global App eligibility and absence of an
+existing reference of that type. Identity PATCH requires the exact typed AppUser
+reference. Additional Project creation and parent DELETE still require the
+[isolated Firebase target](../../packages/core/fireux-core/README.md#firestore-foundation)
 before verifying identity. Run the registered handlers against that target
 with `firebase emulators:exec --config firebase.test.json --only auth,firestore --project demo-fireux-entities 'node --test tests/project-mutations.test.js'`.
-The same emulator boundary covers all ordinary Item and Menu routes.
-Hosted writes and private Item and Menu reads return HTTP 503.
+Item and Menu writes retain the emulator requirement. Their private GETs use
+the [Workspace read target](../../packages/core/fireux-core/README.md#collection-and-detail-reads)
+and verify the caller’s exact Kitchen reference in the read transaction.
 
 The following POST and PATCH routes also require both emulators. Each
 transaction checks the active App and the caller’s AppUser record.
@@ -195,7 +201,9 @@ transaction checks the active App and the caller’s AppUser record.
 | [BlogPost](../../packages/extensions/fireux-blogs/server/api/blog-post/) | Admin | Current App’s private drafts |
 
 Drafts stay outside published reads. Job starts open with App visibility.
-Business and Place allow bounded identity edits only. Supplier persistence
+Business also supports explicit first creation with atomic AppUser attachment
+in the isolated FireUX Workspace. Business and Place edits preserve unrelated
+fields. Supplier persistence
 remains deferred.
 The five Collection and Detail pairs and the published Product catalogue
 have separate read boundaries. The five ordinary Detail readers take the
@@ -238,7 +246,7 @@ describe existing data, including where future ownership differs.
 | [JobApplication](../../packages/extensions/fireux-jobs/src/runtime/job/models/job-application.model.ts) | Jobs-specific candidate in `job-applications`. Review with the hiring lifecycle |
 | [ShareProfile](../../packages/ecosystem/fireux-sharer/src/runtime/share-profile/models/share-profile.model.ts) | Profile scoped to an App. Preserve the Sharer implementation |
 | [SupplierItem](../../packages/extensions/fireux-suppliers/entities/Supplier/records/Item/shared/supplier-item.model.ts) | Supplier-scoped catalogue item under `suppliers/{id}/items`, analogous to Kitchen Item |
-| [Task](../../packages/extensions/fireux-tasks/src/runtime/portfolio/models/task.model.ts) | Scope to the owner. Preserve `portfolios/{id}/tasks` and defer any KitchenTask decision |
+| [Historical Portfolio Task](../../packages/extensions/fireux-tasks/src/runtime/portfolio/models/task.model.ts) | The native Task reader preserves the existing Portfolio path, legacy field names and in-progress status |
 | [TranslationDocument](../../packages/extensions/fireux-sproochli/src/runtime/models/translation.model.ts) | Sproochli only, at `translation_documents` |
 | JobEngagement | Retired from source along with acceptance and hiring capacity. Historical JobApplication status remains readable |
 | MarketplaceOffer | Retired from source, including Store joins, authoring and dependent moderation actions |

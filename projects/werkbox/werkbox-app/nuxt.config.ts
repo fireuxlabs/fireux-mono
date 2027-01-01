@@ -1,6 +1,6 @@
 // projects/werkbox/werkbox-app/nuxt.config.ts
 export default defineNuxtConfig({
-  extends: ['fireux-agencies', 'fireux-tasks/native', 'fireux-workspace', 'fireux-werkbox/nuxt'],
+  extends: ['fireux-agencies', 'fireux-tasks/native', 'fireux-team', 'fireux-workspace', 'fireux-werkbox/nuxt'],
   ui: { fonts: false },
   app: {
     head: {

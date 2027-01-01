@@ -1,3 +1,4 @@
+<!-- docs/concepts/blog.md -->
 # Blog literature
 
 Updated: 2026-10-21
@@ -150,7 +151,6 @@ or storage changes begin.
 - `projects/misebox/interlaken-essen/app/content/futter.ts`
 - `packages/extensions/fireux-blogs/src/runtime/blog/utils/editorial-review.ts`
 - `packages/extensions/fireux-blogs/src/runtime/blog/components/Create/Write.vue`
-- `packages/extensions/fireux-blogs/src/runtime/blog/components/Workspace/Identity/Edit/Index.vue`
 - `packages/extensions/fireux-blogs/src/runtime/blog/utils/blog-editor.ts`
 - `docs/concepts/product-language.md`
 - `packages/extensions/fireux-sproochli/README.md`

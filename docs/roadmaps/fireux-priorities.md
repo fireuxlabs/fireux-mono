@@ -6,7 +6,9 @@
 The current product focus is the [Misebox](../../projects/misebox/misebox-app/README.md)
 Kitchen, Item and Menu workflow. Use La Tap Berne as the reference. Keep its
 recovered Menu, ordering, pricing, appearance and original evidence intact.
-Retain `public_menu_enabled` until a coordinated reader and writer switch is approved.
+[Menu publication](../concepts/family-menu.md#publication-and-customer-access)
+writes `published`. Preserve the `public_menu_enabled` read fallback for
+unmigrated documents until separately approved.
 Commercial enforcement and hosted publication migration remain separate decisions.
 Defer SEO until marketing begins.
 
@@ -80,7 +82,7 @@ track outstanding retired Core imports and declaration portability separately.
 
 ## AppUser reference validation
 
-[Workspace](../../packages/extensions/fireux-workspace/server/read.ts) validates
+[Core AppUser](../../packages/core/fireux-core/entities/AppUser/server/read.ts) validates
 each reference's `type` and `id`. An absent field on an existing membership
 resolves to an empty list and grants no Kitchen access.
 
@@ -97,7 +99,7 @@ records the parked consumers, restoration checks and current CI scope.
 
 ## Outstanding Firebase configuration alignment
 
-Misebox and FireUX Platform follow the
+The five Workspace Apps follow the
 [Core configuration convention](../../packages/core/fireux-core/README.md#native-app-configuration).
 Blank, Holzworm, and the Michel catalogue use native Nuxt with inline
 server-only Firebase placeholders supplied by environment overrides. Move

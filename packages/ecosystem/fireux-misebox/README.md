@@ -28,6 +28,19 @@ default slot. Record identity, storage and commands belong to their domain
 owners. The [Misebox study](../../../projects/misebox/misebox-app/README.md#development-studies)
 supplies the examples for this contract.
 
+The [Misebox presentation](app/Workspace/components/Presentation.vue) exports
+`fireux-misebox/workspace/Presentation.vue`. It frames the [Workspace shell](../../extensions/fireux-workspace/app/components/Workspace/Shell.vue)
+with a supplied identity, permitted navigation links and a content slot.
+The [App study](../../../projects/misebox/misebox-app/app/pages/docs/components/presentation.vue)
+owns the fixed Kitchen read, signed-in Item and Menu reads and access states.
+Identity reuses the Kitchen record. The [shared index](../../extensions/fireux-workspace/app/components/Workspace/WorkingIndex.vue)
+and Menu detail stay inside the frame without editing controls.
+
+A future public embed belongs on a Misebox route that supplies only an explicitly
+approved, published customer Menu projection. It must never reconstruct a Kitchen
+catalogue from that Menu or load private records, photos or account state.
+No public embed is enabled.
+
 [Interlaken Essen](../../../projects/misebox/interlaken-essen/nuxt.config.ts)
 uses the existing language catalogue for category discovery. The public preview
 has no verified seller directory, feed, account registration or store administration.

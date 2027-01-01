@@ -11,7 +11,7 @@ For everyday development, open [FireUX Mono](fireux-mono.code-workspace) in VS C
 Start with the [contributor instructions](AGENTS.md).
 See the [architecture map](docs/concepts/fireux-mono.md),
 [current priorities](docs/roadmaps/fireux-priorities.md), and
-[App developer guide](https://fireux.app/getting-started) as needed.
+[FireUX getting started guide](projects/fireux/fireux-app/app/pages/getting-started.vue) as needed.
 
 [FireUX Ignite](docs/concepts/ignite.md) is the living development method.
 Its provisional v0.1 baseline will first be tested end to end with the sixth industry.

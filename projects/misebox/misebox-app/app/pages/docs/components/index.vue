@@ -7,6 +7,11 @@
     />
     <UPageBody>
       <UPageCard
+        title="Kitchen presentation"
+        description="Explore Identity and Items in a miniature Misebox Workspace."
+        to="/docs/components/presentation"
+      />
+      <UPageCard
         title="Misebox Item"
         description="Compare Kitchen and Supplier uses of the same hospitality presentation."
         to="/docs/components/misebox-item"
@@ -15,6 +20,11 @@
         title="Kitchen Cell and Pill"
         description="Compare a logo, initials and a long Kitchen name without a description."
         to="/docs/components/kitchen"
+      />
+      <UPageCard
+        title="Item Cell and Pill"
+        description="Compare photos, initials, long descriptions and availability in the Kitchen catalogue."
+        to="/docs/components/kitchen/item"
       />
       <UPageCard
         title="Menu"

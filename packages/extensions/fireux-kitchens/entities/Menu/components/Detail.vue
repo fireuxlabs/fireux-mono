@@ -6,10 +6,17 @@
         <KitchenMenuPill :menu="menu" />
       </template>
     </UPageHeader>
+    <UPageBody>
+      <KitchenMenuSections :menu="menu" />
+    </UPageBody>
   </article>
+  <ClientOnly v-else>
+    <UProgress v-if="status === 'pending'" aria-label="Loading menu" />
+    <UEmpty v-else title="Menu unavailable for this account" />
+  </ClientOnly>
 </template>
 
 <script setup lang="ts">
 const props = defineProps<{ kitchenId: string; id: string }>()
-const { data: menu } = await useMenu(() => props.kitchenId).read(() => props.id)
+const { data: menu, status } = await useMenu(() => props.kitchenId).read(() => props.id)
 </script>

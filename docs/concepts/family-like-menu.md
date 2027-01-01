@@ -1,8 +1,11 @@
+<!-- docs/concepts/family-like-menu.md -->
 # Like-menu operation family
 
 Updated: 2026-10-09
 Ref: d0caff27b
-Role: map, not canon
+Historical design study. The layout requirements and source paths below
+describe the former Menu and Dish screens. For current development see
+[Menu](family-menu.md) and [Collection pages](family-entity-collection-page.md).
 
 ## Purpose
 
@@ -19,7 +22,7 @@ members are Menu entities or inherit Menu data authority.
 - Horizontal: `../../packages/core/fireux-core/src/runtime/components/README.md`, `../../packages/core/fireux-core/src/runtime/pages/README.md`, `../../packages/extensions/fireux-kitchens/README.md#items-collection`
 - Reference member:
   `packages/extensions/fireux-kitchens/src/runtime/kitchen/components/Workspace/Menu/Menus`
-- Current composition: Kitchen-owned `Workspace/Menu/Index.vue` and
+- Former composition: Kitchen-owned `Workspace/Menu/Index.vue` and
   `Workspace/Menu/Overview/Collection/Index.vue`; retired script guards are not verification evidence.
 
 Current source and its focused tests outrank this map.

@@ -1,24 +1,17 @@
+<!-- projects/fireux/fireux-app/app/pages/index.vue -->
 <template>
-  <UContainer class="landing">
-    <nav aria-label="FireUX">
-      <UButton to="/workspace" label="Workspace" color="neutral" variant="outline" />
-      <UButton to="/account" label="My account" color="neutral" variant="outline" />
-      <UButton to="/projects" label="My projects" color="neutral" variant="outline" />
-      <UButton v-if="showLibrary" to="/docs/components" label="Components" color="neutral" variant="outline" />
-    </nav>
-  </UContainer>
+  <Workspace />
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'default' })
+definePageMeta({ layout: 'workspace' })
+useSeoMeta({
+  title: 'FireUX · Build your industry SaaS ecosystem',
+  description: 'Explore how FireUX workspaces support web apps for different industries, from customer management to kitchen menus.',
+})
 
-const showLibrary = import.meta.dev
-</script>
-
-<style scoped>
-.landing {
-  display: grid;
-  gap: calc(var(--spacing) * 5);
-  padding-block-end: calc(var(--spacing) * 10);
+if (import.meta.server) {
+  const { firebaseClient } = useRuntimeConfig().public
+  if (firebaseClient) firebaseClient.anonymous = false
 }
-</style>
+</script>

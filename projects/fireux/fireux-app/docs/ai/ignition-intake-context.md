@@ -2,7 +2,9 @@
 # FireUX App Ignition intake context
 
 Updated: 2026-12-22
-Role: living context
+Role: historical intake and delivery context. The native FireUX App does not
+currently register this workflow. See [Ignite](../../../../../docs/concepts/ignite.md)
+for the current development method.
 Scope: FireUX App Ignition requests and private delivery tracking
 
 ## Purpose and inheritance
@@ -57,10 +59,8 @@ at their owners. Record manual interventions and distinguish assisted assembly,
 repeatable execution and completed product journeys. Misebox remains a separate
 product-finishing track and reference source, not a product to rebuild for this proof.
 
-The current public intake offer remains sourced from `app/content/meta/source.ts`;
-the FireUX public platform explanation is App-owned
-`projects/fireux/fireux-app/shared/platform-context.ts`. Neither the
-family statements nor an intake status change authorize publication or deployment.
+The former intake copy and platform context are absent from the native App.
+An intake status change grants no publication or deployment authority.
 
 ## Current source and boundaries
 

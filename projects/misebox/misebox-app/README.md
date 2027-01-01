@@ -3,33 +3,34 @@
 
 Misebox composes native FireUX Core App admission, Auth and AppUser
 experiences. It adds `fireux-kitchens` for [Kitchen](../../../packages/extensions/fireux-kitchens/README.md).
-The [Workspace page](app/pages/workspace/index.vue) serves both `/` and `/workspace`.
+[Home](app/pages/index.vue) and [Workspace](app/pages/workspace/index.vue) both render `KitchenWorkspace`.
 [Core](../../../packages/core/fireux-core/README.md#auth-and-appuser) establishes
 Firebase identity on startup. Workspace restores the selected Kitchen.
 Guests can save their Kitchen from Account by linking Google to the same UID.
 If Google already belongs to another account,
 stay as guest or try another account. Confirming a switch can permanently lose
 access to guest work. It does not transfer the Kitchen.
-Opening Workspace or a nested destination never creates a Kitchen.
-With the isolated Firebase emulators, Workspace offers [first Kitchen creation](../../../docs/concepts/workspace.md#workspace-creation)
-and edits to the selected name and description. Hosted access remains read-only.
+Opening the homepage never creates a Kitchen.
+Entering Identity requests eligible [first Kitchen creation](../../../docs/concepts/workspace.md#workspace-creation)
+and edits to the selected name and description.
 `useKitchenWorkspace()` supplies the selected Kitchen and its basic operations.
 [Workspace Kitchen](app/components/Workspace/Kitchen.vue) handles missing selection and
 membership recovery on the Settings, Item and Menu pages. Server operations enforce Kitchen authority.
 [Editor lifecycle isolation](../../../docs/roadmaps/fireux-priorities.md#release-and-verification-gates)
 remains a release requirement. Personal account
 content lives at `/account`. The scoped Item and Menu pages require private reads.
-Ordinary Item and Menu reads and writes require both Firebase emulators
-and the signed-in account’s Kitchen reference. Hosted private requests return HTTP 503.
+Item and Menu GETs require the [Workspace read target](../../../packages/core/fireux-core/README.md#collection-and-detail-reads)
+and the signed-in account’s Kitchen reference. Keep the hosted target unset
+until membership integrity is verified. Writes still require both Firebase emulators.
 
 ## Kitchen operations
 
 [Identity](../../../packages/extensions/fireux-workspace/app/pages/workspace/identity.vue) uses the
 [shared editor](../../../packages/extensions/fireux-workspace/app/components/Workspace/Identity/Detail.vue)
-for first creation and the selected Kitchen’s name and description. With the Storage emulator, Edit also
+for first creation and the selected Kitchen’s name, description, contact details, cuisine and establishment type. Edit also
 supports a [private logo](../../../packages/extensions/fireux-workspace/README.md#private-logos).
-[Settings](app/pages/workspace/settings.vue)
-marks currency and venue controls as unavailable.
+[Settings](../../../packages/extensions/fireux-workspace/app/pages/workspace/settings.vue)
+shows the Kitchen currency. Confirm it once here or on first import. Venue controls remain unavailable.
 The sidebar shows the selected Kitchen and the top bar links to the account.
 [Shared navigation](../../../packages/extensions/fireux-workspace/README.md)
 groups Menus and Items under **Menus**. Their independent URLs remain
@@ -39,18 +40,23 @@ own Detail pages. Kitchen owns the catalogue. Misebox owns the
 [Overview](../../../packages/extensions/fireux-workspace/app/pages/workspace/overview.vue)
 lists Workspace references.
 
-With both emulators connected, [Items](app/pages/workspace/items/index.vue)
-opens the selected Kitchen’s catalogue. Creating an Item opens its
-[Detail](app/pages/workspace/items/%5BitemId%5D.vue). The card and return link
-use the selected Kitchen. The tab restores that selection on
-reload when session storage is available. Editing availability leaves
+With Workspace reads enabled, [Items](app/pages/workspace/items/index.vue)
+opens the selected Kitchen’s catalogue. Select an Item to preview it beside
+the list or in a mobile drawer. Select it again or choose **Open item** for
+[Detail](app/pages/workspace/items/%5BitemId%5D.vue). **Appears on** lists each linked
+Menu once, even when it has several placements of the same Item.
+Creating an Item opens its Detail page. Writable sessions can change availability
+from the preview. The tab restores the selected Kitchen on reload when session
+storage is available. Editing availability leaves
 Menu placements intact. Deletion requires confirmation and is limited to
 unlinked Items in a Kitchen with one participant.
 
 [Menus](app/pages/workspace/menus/index.vue) uses the same Kitchen selection.
-Choose **New menu**, enter a name and optional description, then **Save** to
+Select a Menu to preview its description, publication status and counts from the collection.
+Select it again or choose **Open menu** to load its contents.
+In a writable session, choose **New menu**, enter a name and optional description, then **Save** to
 open an empty unpublished draft. [Detail](app/pages/workspace/menus/%5BmenuId%5D.vue)
-edits only the changed name or description. The server permits deletion only
+shows the linked Items and their prices. The server permits deletion only
 for empty, unlinked drafts in a Kitchen with one participant.
 
 ### Collections
@@ -92,54 +98,46 @@ Studio uses the selected Kitchen. It cannot create one through Menu entry
 or upload.
 
 [Studio links](app/pages/menus/[id].vue) include `?kitchen=` because Menu IDs
-are scoped to a Kitchen. The selected authorised Kitchen opens the editor.
+are scoped to a Kitchen. The selected authorised Kitchen opens read-only Detail.
 Other visitors can only read the published customer projection. An unqualified
 ID resolves only if it matches one card in the public showcase.
 
 ## Menu management and publication
 
-The following specialist editing and publishing workflows remain deferred.
+With writes available, **New menu** opens a blank draft after saving.
+**Import menu** takes PDFs or photos in order, up to eight pages and 12 MB
+per file. The saved Kitchen currency applies to all menus. Select **Review menu**
+to correct names, sections, descriptions, categories and prices against the
+originals. **Confirm and import** saves an unpublished draft. Files stay on
+the device. Repeating the same import reopens the existing Menu without
+applying new corrections. Edit the saved Menu in Studio instead.
 
-Choose **Upload Menu** to select PDFs and photos. Add files in order, up to
-eight pages total and 12 MB per file. **Take photo** adds a page on touch
-devices. Remove unwanted files before importing. Files stay on the device.
-Confirm flagged details against the original or go back to the files.
-**Menu ready** links to the saved Menu through **View Menu**.
-New imports are unpublished. Importing the same files in the same order reopens that Menu.
-Other Menus remain untouched.
+In Workspace, **Add item** selects an existing Kitchen Item or creates one
+together with its placement. The [Items page](app/pages/workspace/items/index.vue)
+edits the catalogue independently. Availability affects every placement
+on the next read. Removing an offering keeps the catalogue Item.
 
-Publication ordering and catalogue acquisition for the specialist editor
-remain deferred. The Workspace page reads Menu summaries only.
+**New section** groups offerings. Select an offering to inspect it beside
+the list or in a phone drawer. In a writable draft, edit its Menu name,
+sections, price, options and extras, then choose **Save changes** or **Cancel**.
+A saved Kitchen currency is required
+for pricing. Removing the last section reference returns an offering to
+Unassigned with its price intact.
 
-Choose **Add Item** to select a catalogue Item or create one. Creating an
-Item here saves it in the Kitchen catalogue, then adds an offering
-(`MenuItem`). If assignment fails, select the saved Item to retry.
-Creating one on the
-[Items page](app/pages/workspace/items/index.vue) leaves it unassigned.
-Any Menu can include any category. Edit availability in the Item form.
-Marking an Item **Sold out** affects all its offerings on the next read.
-Reclassification preserves membership. [Item Detail](../../../packages/extensions/fireux-kitchens/entities/Item/components/Detail.vue)
-links to the matching offerings.
+**Preview** renders the saved Menu and linked Items privately in Workspace.
+Unsaved edits stay in the editor. The preview uses the same customer layout
+without visiting the public endpoint or changing publication status.
 
-Choose **New section** to organise the Menu. In either entrance, select an
-offering to edit its display name, sections, price, alternatives and extras.
-**Save** applies the changes and **Cancel** discards them. Choose a Kitchen
-currency before pricing. Zero is a price. Clearing the field removes it.
-If pricing changed elsewhere, reload before reapplying the edit.
-An offering can appear in several sections. Removing the
-last section reference returns it to Unassigned with its price intact.
-
-Preview and the public page share the
-[customer renderer](../../../packages/extensions/fireux-kitchens/entities/Menu/components/Customer.vue).
-Both show saved data. Changes to a published Menu are live on the next read.
-
-A signed-in operator can publish a populated Menu, open or copy
-`/menu/<kitchenId>/<menuId>`, and withdraw it. Kitchen visibility is separate.
-The customer page requires no sign-in. Each request reads current saved
-content. Withdrawal makes subsequent requests unavailable. See the
+Appearance and publication controls remain deferred. The public page uses
+the [customer renderer](../../../packages/extensions/fireux-kitchens/entities/Menu/components/Customer.vue)
+for explicitly published Menus. See the
 [Menu contract](../../../docs/concepts/family-menu.md#publication-and-customer-access).
 
 ## Development studies
+
+The [Workspace miniature](app/pages/docs/components/presentation.vue) uses
+the same authenticated Item and Menu reads for its fixed Kitchen. It exposes
+no editing controls or private Storage paths.
 
 The [Misebox Item study](app/pages/docs/components/misebox-item.vue) uses the
 [native ecosystem Detail and presentation contract](../../../packages/ecosystem/fireux-misebox/README.md#misebox-item).

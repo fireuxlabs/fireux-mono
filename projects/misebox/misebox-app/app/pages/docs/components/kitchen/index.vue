@@ -3,30 +3,40 @@
   <UPage>
     <UPageHeader
       title="Kitchen Cell and Pill"
-      description="Select a cell to see its standalone pill. Garden Café uses the Misebox icon as a sample logo."
+      description="Select a card to see its Kitchen as a Pill. Garden Café uses the Misebox icon as an illustrative logo."
     >
       <template #links>
-        <UButton to="/docs/components/kitchen/item" label="KitchenItem" color="neutral" variant="outline" />
+        <UButton to="/docs/components/kitchen/item" label="Item Cell and Pill" color="neutral" variant="outline" />
       </template>
     </UPageHeader>
     <UPageBody>
-      <DocsSection title="Kitchen Cell">
-        <KitchenCell
-          v-for="{ kitchen, publicLogoSrc } in examples"
-          :key="kitchen.id"
-          :kitchen="kitchen"
-          :public-logo-src="publicLogoSrc"
-          :to="`#${kitchen.id}`"
-        />
+      <DocsSection title="KitchenCell">
+        <p>Pass a <code>KitchenRead</code> as <code>kitchen</code>. Set <code>to</code> to override the Kitchen detail link.</p>
+        <DocsExample :code="cellCode">
+          <UPageGrid class="example-grid">
+            <KitchenCell
+              v-for="{ kitchen, publicLogoSrc } in examples"
+              :key="kitchen.id"
+              :kitchen="kitchen"
+              :public-logo-src="publicLogoSrc"
+              :to="`#${kitchen.id}`"
+            />
+          </UPageGrid>
+        </DocsExample>
       </DocsSection>
-      <DocsSection title="Kitchen Pill">
-        <KitchenPill
-          v-for="{ kitchen, publicLogoSrc } in examples"
-          :id="kitchen.id"
-          :key="kitchen.id"
-          :kitchen="kitchen"
-          :public-logo-src="publicLogoSrc"
-        />
+      <DocsSection title="KitchenPill">
+        <p>Both components use <code>publicLogoSrc</code> for approved public artwork. Without a logo, they show initials.</p>
+        <DocsExample :code="pillCode">
+          <UPageGrid class="example-grid">
+            <KitchenPill
+              v-for="{ kitchen, publicLogoSrc } in examples"
+              :id="kitchen.id"
+              :key="kitchen.id"
+              :kitchen="kitchen"
+              :public-logo-src="publicLogoSrc"
+            />
+          </UPageGrid>
+        </DocsExample>
       </DocsSection>
     </UPageBody>
   </UPage>
@@ -34,8 +44,18 @@
 
 <script setup lang="ts">
 definePageMeta({ layout: 'docs' })
+useHead({ title: 'Kitchen Cell and Pill · Misebox Components' })
 
-useHead({ title: 'Kitchen · Misebox Components' })
+const cellCode = `<KitchenCell
+  :kitchen="kitchen"
+  :public-logo-src="publicLogoSrc"
+  :to="\`#\${kitchen.id}\`"
+/>`
+const pillCode = `<KitchenPill
+  :id="kitchen.id"
+  :kitchen="kitchen"
+  :public-logo-src="publicLogoSrc"
+/>`
 
 const examples = [
   {
@@ -47,6 +67,9 @@ const examples = [
   },
   {
     kitchen: { id: 'long-name', name: 'The Old Mill Kitchen and Community Bakehouse by the Lake', description: '' },
+  },
+  {
+    kitchen: { id: 'no-description', name: 'Alpine Table', description: '' },
   },
 ]
 </script>

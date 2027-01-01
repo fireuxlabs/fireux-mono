@@ -119,7 +119,7 @@ export async function readMenuFiles(files: File[], currency: string, signal: Abo
   if (result.currency && result.currency !== currency) {
     throw new MenuReadError(`The Menu uses ${result.currency}. This Kitchen uses ${currency}. Check the file before importing.`)
   }
-  if (!result.currency) checks.push(`No currency was detected. Use the Kitchen currency, ${currency}.`)
+  if (!result.currency) checks.push(`No currency was detected. Check that the prices are in ${currency} before importing.`)
   const name = result.name || files[0]!.name.replace(/\.[^.]+$/, '')
   if (!result.name) checks.push(`Use the file name “${name}” as the Menu name.`)
   if (sections.length > 40 || sections.flatMap(s => s.rows).length > 150) {
@@ -127,5 +127,5 @@ export async function readMenuFiles(files: File[], currency: string, signal: Abo
   }
   // Preserve single-file imports. A multi-file Menu has one ordered fingerprint.
   const source = hashes.length === 1 ? hashes[0]! : await digest(new TextEncoder().encode(hashes.join('')).buffer)
-  return { draft: { name, description: '', currency, sections, source }, checks }
+  return { draft: { name, description: result.description, currency, sections, source }, checks }
 }

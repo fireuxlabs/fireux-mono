@@ -15,6 +15,7 @@ export default defineNuxtConfig({
     'fireux-businesses/layer',
     'fireux-projects',
     'fireux-tasks/native',
+    'fireux-team',
     'fireux-workspace',
     'fireux-fireux/nuxt',
   ],

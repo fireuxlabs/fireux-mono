@@ -10,7 +10,7 @@ const list = items => ({ type: 'array', items })
 const object = properties => ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false })
 const row = object({
   page, item: string, name: string, description: string,
-  category: { type: 'string', enum: ['food', 'drink'] }, price: string,
+  category: { type: 'string', enum: ['food', 'drink', 'merchandise'] }, price: string,
   options: list(object({ name: string, price: string, description: string })),
   extras: list(object({ name: string, price: string })), evidence: string,
 })
@@ -31,7 +31,7 @@ Keep section headings in print order, read columns top to bottom, deduplicate ov
 Include every dish even across folds.
 Use the printed menu title, not the restaurant brand.
 Use the printed currency or empty.
-Give offerings a 1-based source page, short verbatim evidence of name and printed charges, printed display name, underlying reusable item name, description and food/drink category.
+Give offerings a 1-based source page, short verbatim evidence of name and printed charges, printed display name, underlying reusable item name, description and food/drink/merchandise category.
 Reuse the same item label when explicitly the same preparation is sold under different sizes or display names; label only genuinely distinct preparations separately.
 No identifiers.
 Keep separate full dish names distinct.

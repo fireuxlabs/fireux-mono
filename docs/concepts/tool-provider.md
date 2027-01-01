@@ -1,8 +1,11 @@
+<!-- docs/concepts/tool-provider.md -->
 # Tool provider family
 
 Updated: 2026-07-22
 Ref: 796952bf0
-Role: map, not canon
+Historical integration map. The Core transport and Misebox paths below refer
+to the earlier implementation. Check the consuming App’s registered routes
+before relying on a provider. See [current server conventions](server-api.md).
 
 ## Purpose
 

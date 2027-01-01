@@ -352,7 +352,7 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   await api(itemPath, 'PATCH', { description: 'Seasonal' })
   assert.deepEqual((await api(menu)).items, [soup, breadRow])
   assert.deepEqual((await api(drinks)).items, [])
-  assert.deepEqual((await api(itemPath)).appearsOn, [{ id: foodId, name: 'Food', menuItemId: soupId, price: 12.5 }])
+  assert.deepEqual((await api(itemPath)).appearsOn, [{ id: foodId, name: 'Food' }])
   await editMenu({ action: 'removeSection', sectionId: starter.id })
   assert.deepEqual((await stored.get()).get('items'), [{ ...soup, note: 'private' }, breadRow])
   await api(menu + '/actions', 'POST', assignSoup, 409)
@@ -454,10 +454,10 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   // A published Menu serves the saved price, including zero, on the next read.
   await editMenu(editOffering(soupId, { price: 0 }, { price: 12.5 }))
   assert.equal((await anonymousGet(200)).items[0].price, 0)
-  assert.deepEqual((await api(itemPath)).appearsOn, [{ id: foodId, name: 'Food', menuItemId: soupId, price: 0 }])
+  assert.deepEqual((await api(itemPath)).appearsOn, [{ id: foodId, name: 'Food' }])
   await editMenu(editOffering(soupId, { price: null }, { price: 0 }))
   assert.equal('price' in (await anonymousGet(200)).items[0], false)
-  assert.deepEqual((await api(itemPath)).appearsOn, [{ id: foodId, name: 'Food', menuItemId: soupId }])
+  assert.deepEqual((await api(itemPath)).appearsOn, [{ id: foodId, name: 'Food' }])
   await editMenu(price)
   await api(menu + '/actions', 'POST', { action: 'withdraw' })
   await anonymousGet(404)
@@ -534,10 +534,10 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
   assert.deepEqual(renamed, await api(custom))
   assert.equal(renamed.name, 'Food')
   assert.equal(renamed.description, 'Lunch specials')
-  const restored = await api(custom + '/actions', 'POST', { action: 'add', itemId: item.id })
+  await api(custom + '/actions', 'POST', { action: 'add', itemId: item.id })
   assert.deepEqual(new Set((await api(itemPath)).appearsOn), new Set([
-    { id: foodId, name: 'Comida Casera', price: 12.5, menuItemId: soupId },
-    { id: 'lunch', name: 'Food', menuItemId: restored.items[1].id },
+    { id: foodId, name: 'Comida Casera' },
+    { id: 'lunch', name: 'Food' },
   ]))
   const drink = await api(kitchen + '/items', 'POST', { name: 'Water', category: 'drink' }, 201)
   assert.deepEqual((await api(drinks)).items, [])
@@ -693,9 +693,11 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
     assert.equal(food.items.length, 7)
     const path = kitchen + '/items/' + patatas.id
     const relationships = (await api(path)).appearsOn
-    assert.deepEqual(relationships.map(row => row.menuItemId), [tapa, side.id])
-    assert.deepEqual(relationships.map(row => row.menuItemName), [fields.name, side.name])
-    assert.deepEqual(relationships[0].options, fields.options)
+    assert.deepEqual(relationships, [{ id: foodId, name: food.name }])
+    const placements = food.items.filter(row => row.item_id === patatas.id)
+    assert.deepEqual(placements.map(row => row.id), [tapa, side.id])
+    assert.deepEqual(placements.map(row => row.name), [fields.name, side.name])
+    assert.deepEqual(placements[0].options, fields.options)
 
     const intact = (await stored.get()).data()
     for (const invalid of [

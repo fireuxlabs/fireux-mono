@@ -53,8 +53,7 @@ changes every appearance. Reordering one section changes only its list.
 
 Unassigned is derived from active MenuItems with no section reference, in
 Menu order. Removing a section keeps all MenuItems and other references.
-Preview and the guest page use the same groups. They omit empty headings,
-show Unassigned without a heading and exclude internal IDs from customer rows.
+Workspace Detail labels the Unassigned group. Customer rows omit internal IDs.
 
 The Kitchen's `menus` subcollection determines which Menus exist.
 [Create a Menu](../../packages/extensions/fireux-kitchens/entities/Menu/server/create.ts)
@@ -74,31 +73,33 @@ formats separately. Compare public output and verify rollback with a version
 precondition. Hosted cutover requires separate approval.
 
 The [server readers](../../packages/extensions/fireux-kitchens/entities/Menu/server/read.ts)
-project `MenuCard` summaries and validate the selected Menu. Studio and Workspace
-share one [editor](runtime-filesystem.md#reference-capability) for authorised operators.
+project `MenuRead` summaries. Private Detail resolves referenced Items in one
+batch. Optional `sourceFiles` preserves ordered private Storage paths on the
+Menu. The private projection returns only their count. Even an otherwise
+empty draft with source files is ineligible for deletion.
 The [base update](../../packages/extensions/fireux-kitchens/entities/Menu/server/update.ts)
 accepts name and description. The handler rechecks Kitchen access inside the
-write transaction. Appearance, publication, sections and MenuItems are
-[separate commands](../../packages/extensions/fireux-kitchens/entities/Menu/shared/menu.command.ts)
-handled by the [Menu action endpoint](../../packages/extensions/fireux-kitchens/server/api/kitchen/%5Bid%5D/menus/%5BmenuId%5D/actions.post.ts).
-The editor can save an Item and then add it to the Menu. A failed assignment
-leaves the saved Item in the catalogue.
-
-The [Menu reader](../../packages/extensions/fireux-kitchens/entities/Menu/server/read.ts)
-derives Item Detail's **Appears on** list from the acquired Item and one
-Kitchen-scoped query of stored MenuItems. Item links target a MenuItem ID.
+write transaction. The [Menu action endpoint](../../packages/extensions/fireux-kitchens/server/api/kitchen/%5Bid%5D/menus/%5BmenuId%5D/actions.post.ts)
+handles draft sections and offerings. The Workspace editor can create an
+Item and its placement in one transaction. Appearance and publication
+commands remain unavailable.
 
 ## Appearance and access
 
 An optional Menu-owned `theme` sets background, foreground, accent and two
 typefaces. Themes without an accent resolve the palette's default. The accent
-highlights section headings. Covers, previews and public pages resolve the same
+highlights section headings. The stored theme resolves against the
 [Menu defaults](../../packages/extensions/fireux-kitchens/entities/Menu/shared/theme.ts).
 Kitchen appearance is independent. The server validates supported choices and
 projects display fields only.
 
-The authorised Menu transaction validates appearance changes.
-Each Menu can be renamed and published independently.
+Workspace reads require an approved target and an authenticated operator with
+the selected Kitchen in their AppUser references. Item and Menu controls follow
+the shared Workspace editor and appear only with isolated Firebase Auth.
+The server requires both emulators and rechecks participation in the transaction.
+Renaming and composition share the same [draft check](../../packages/extensions/fireux-kitchens/entities/Menu/server/read.ts).
+Only an explicit `published: false` allows editing. Appearance changes,
+publication and withdrawal are deferred.
 
 ## Item offer denomination
 
@@ -108,11 +109,13 @@ are mutually exclusive. Equal totals are valid. Extras carry additional
 amounts. Zero is explicit. An absent price never supplies an option price.
 Require a configured currency for every amount.
 
-The Menu update operation validates denomination against the Kitchen. Changing a
-configured Kitchen currency is unavailable in the current native command.
-Currency transitions and advanced pricing remain later product work. The
+The [placement command](../../packages/extensions/fireux-kitchens/entities/Menu/server/update/items.ts)
+checks amounts against the saved Kitchen currency. The
 [Kitchen update command](../../packages/extensions/fireux-kitchens/entities/Kitchen/server/update.ts)
-owns configuration validation. The Menu command validates MenuItem amounts.
+edits name and description only. Settings and Import share the
+[initial currency confirmation](../../packages/extensions/fireux-kitchens/entities/Kitchen/server/currency.ts).
+A configured currency cannot be changed here. Existing Menu prices, orders
+or finance entries require review if the Kitchen has no saved currency.
 
 ## Publication and customer access
 
@@ -127,25 +130,22 @@ published links. Drafts remain private.
 declare private `runtimeConfig.fireux.publicMenuAppId`. The demo requires its
 own explicit server binding. The [public endpoint](../../packages/extensions/fireux-kitchens/server/api/public-menu/%5Bid%5D/%5BmenuId%5D.get.ts)
 requires it to match the running App ID. The [Menu reader](../../packages/extensions/fireux-kitchens/entities/Menu/server/public.ts)
-checks active App admission through Core in the read transaction. Guests need
+checks the [configured read target and origin](../../packages/core/fireux-core/README.md#collection-and-detail-reads)
+and verifies active App admission in the read transaction. Guests need
 no user identity or Workspace membership.
 
-A Menu starts private. Publish and Withdraw write `published`. Only an explicit
-`true` enables the public route. The reader checks `public_menu_enabled` only
-when `published` is absent on an unmigrated document. Publishing requires
-a non-anonymous Kitchen operator, a populated Menu, resolvable Items and
-currency for any prices. Withdraw a Menu before removing its last MenuItem.
+A new Menu starts as a private draft. The customer link requires
+`published: true` or, only when `published` is absent on a historical
+document, `public_menu_enabled: true`. Discovery requires explicit publication.
 The [guest projection](../../packages/extensions/fireux-kitchens/entities/Menu/server/public.ts)
 returns only display fields and current MenuItem amounts for a published
 native Menu. A private or unpublished Menu is unavailable at its guest link.
 The guest link uses the Kitchen and Menu IDs and remains the same across
 publication changes. Authenticated Kitchen management remains separate from that link.
 
-Published Menus reflect saved changes on the next request. The
+The
 [customer page](../../projects/misebox/misebox-app/app/pages/menu/%5BkitchenId%5D/%5BmenuId%5D.vue)
-uses a no-store response. The development emulator verifies the flow. Ordinary Menu actions use one
-saved record, with no separate public version to maintain. A future publication
-or release change must preserve the public projection boundary.
+uses a no-store response. Original photo references stay out of the guest projection.
 
 ## Catalogue and Order dependency direction
 
@@ -156,7 +156,7 @@ Orders map](menu-ordering.md) and [fulfilment map](order-processing-kitchen-fulf
 route work on existing Order consumers.
 
 KitchenItem `available` defaults to true. Only an explicit `false` marks all
-its offerings **Sold out** in Menu Detail, preview and published Menus.
+its offerings **Sold out** in Menu Detail and published Menus.
 No MenuItem, section, price, option or extra changes when availability changes.
 Submission must check current availability once ordering is in scope. The
 [roadmap](../roadmaps/fireux-priorities.md#current-checkpoint) tracks what is
@@ -179,16 +179,17 @@ use a [published customer URL](../../packages/ecosystem/fireux-misebox/app/utils
 Configure the complete approved link with `NUXT_PUBLIC_MENU_URL`. Neither venue
 discovers a Kitchen or publishes its own copy of the Menu.
 
-[Friiites](../../projects/misebox/friiites/app/pages/index.vue) and Template One
-still depend on the historical Menu payload. Reconcile that dependency and
-the missing Kitchen flagship projection before retiring the legacy source.
+[Friiites](../../projects/misebox/friiites/app/pages/index.vue) checks the Kitchen ID
+before passing the customer link to [Template One](../../packages/ecosystem/fireux-misebox/src/runtime/components/TemplateOne/MenuSection.vue).
+The [historical Menu model](../../packages/extensions/fireux-kitchens/src/runtime/menu/models/menu.model.ts)
+still serves dated dishes, document creation and legacy publication. Its status
+and document fields differ from the native Menu's publication flag and embedded
+placements. Retire those consumers before removing the model.
 
 ## Verification
 
-Use disposable data to prove the returning operator journey. Publish from
-Studio, reopen in a later session and change one offering price. Verify the
-original customer link shows the change, unrelated terms remain intact and
-Item availability applies across Menus. Open the same editor in Workspace,
-withdraw publication and confirm the link no longer exposes the Menu.
-Check both entrances enforce the same Kitchen and Menu authority.
+With isolated data, create a draft, place an existing Item, edit its price and
+reopen the Menu. Removing the placement must preserve the Item. Check that
+published and unmarked Menus reject renaming and composition, that read-only
+sessions hide write controls and that guest links exclude drafts.
 Verify retained consumers only when their registration, contracts or source change.

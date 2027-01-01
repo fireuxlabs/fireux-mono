@@ -1,48 +1,62 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/OfferingForm.vue -->
 <template>
-  <UModal open title="Edit offering" :description="item?.name" :dismissible="false" :close="false">
-    <template #body>
-      <UForm class="workspace-form" :state="fields" @submit="submit">
-        <UFormField label="Name on this Menu" hint="Optional">
-          <UInput v-model="fields.name" class="field" :placeholder="item?.name" maxlength="80" :disabled="saving" />
-        </UFormField>
-        <UFormField v-if="!fields.options.length && currency" label="Selling price" :hint="currency"
-          :error="Number.isNaN(amount) ? 'Enter zero or more with up to two decimals.' : undefined">
-          <UInput v-model="fields.price" class="field" inputmode="decimal" placeholder="Unpriced" :disabled="saving" />
-        </UFormField>
-        <template v-if="currency">
-          <fieldset v-for="group in groups" :key="group.key" class="grid gap-2 min-w-0" :disabled="saving">
-            <legend class="font-medium mb-1">{{ group.title }}</legend>
-            <p v-if="group.key === 'options' && fields.options.length" class="text-sm text-muted">Alternatives replace the single selling price.</p>
-            <div v-for="(choice, index) in fields[group.key]" :key="choice.id" class="grid gap-2">
-              <div class="flex gap-2">
-                <UInput v-model="choice.name" class="min-w-0 flex-1" placeholder="Name" :aria-label="group.label + ' name'" maxlength="80" required />
-                <UInput v-model="choice.price" class="w-24" inputmode="decimal" :placeholder="currency" :aria-label="group.label + ' price'" required />
-                <UButton icon="i-lucide-x" :aria-label="'Remove ' + group.label" variant="ghost" color="neutral" @click="fields[group.key].splice(index, 1)" />
-              </div>
-              <UInput v-if="group.key === 'options'" v-model="choice.description" placeholder="Description (optional)" aria-label="Alternative description" maxlength="500" />
-            </div>
-            <UButton :label="'Add ' + group.label" icon="i-lucide-plus" variant="link" class="justify-self-start" @click="add(group.key)" />
-          </fieldset>
-          <p v-if="invalid" role="alert">Enter a name and a valid price for each choice.</p>
-        </template>
-        <UFormField v-if="sections.length" label="Show in" help="Leave empty for Unassigned.">
-          <UCheckboxGroup v-model="fields.sections" :items="sections.map(s => ({ label: s.name, value: s.id }))" :disabled="saving" />
-        </UFormField>
-        <div class="workspace-actions">
-          <UButton type="submit" label="Save" color="neutral" :loading="saving" :disabled="invalid || !Object.keys(changes).length" />
-          <UButton label="Cancel" color="neutral" variant="ghost" :disabled="saving" @click="emit('close')" />
-          <UButton label="Remove from Menu" color="error" variant="ghost" :disabled="saving" @click="remove" />
+  <div v-if="!save" class="workspace-form">
+    <KitchenMenuOffering :row="row" :item="item" :currency="currency" />
+    <p>Shown in {{ sections.filter(s => assigned.includes(s.id)).map(s => s.name).join(', ') || 'Unassigned' }}</p>
+  </div>
+  <UForm v-else class="workspace-form editor" :state="fields" :disabled="saving" @submit="submit">
+    <div class="source">
+      <UAvatar :src="item?.image" :alt="item?.name" size="2xl" class="record-monogram" aria-hidden="true" />
+      <div>
+        <strong>{{ item?.name ?? 'Missing catalogue item' }}</strong>
+        <p v-if="item?.description">{{ item.description }}</p>
+      </div>
+    </div>
+    <UFormField label="Name on this menu" hint="Optional">
+      <UInput v-model="fields.name" class="field" size="lg" color="neutral" :placeholder="item?.name" maxlength="80" />
+    </UFormField>
+    <template v-if="currency">
+      <UFormField v-if="!fields.options.length" label="Selling price" :hint="currency"
+        :error="Number.isNaN(amount) ? 'Enter zero or more with up to two decimals.' : undefined">
+        <UInput v-model="fields.price" class="field" size="lg" color="neutral" inputmode="decimal" placeholder="Unpriced" />
+      </UFormField>
+      <fieldset v-for="group in groups" :key="group.key" class="choices" :disabled="saving">
+        <legend v-if="fields[group.key].length">
+          {{ group.title }} · {{ group.key === 'options' ? 'Total price' : 'Additional price' }} in {{ currency }}
+        </legend>
+        <div v-for="(choice, index) in fields[group.key]" :key="choice.id" class="choices">
+          <div class="choice">
+            <UInput v-model="choice.name" placeholder="Name" :aria-label="group.label + ' name'" maxlength="80" required />
+            <UInput v-model="choice.price" inputmode="decimal" :placeholder="currency" :aria-label="group.label + ' price'" required />
+            <UButton icon="i-lucide-x" :aria-label="'Remove ' + group.label" variant="ghost" color="neutral" @click="fields[group.key].splice(index, 1)" />
+          </div>
+          <UInput v-if="group.key === 'options'" v-model="choice.description" placeholder="Description (optional)" aria-label="Option description" maxlength="500" />
         </div>
-      </UForm>
+      </fieldset>
+      <div class="workspace-actions">
+        <UButton v-for="group in groups" :key="group.key" :label="'Add ' + group.label" icon="i-lucide-plus"
+          color="neutral" variant="ghost" @click="add(group.key)" />
+      </div>
+      <p v-if="fields.options.length">Option prices replace the single selling price.</p>
+      <p v-if="invalid" role="alert">Check the names and prices before saving.</p>
     </template>
-  </UModal>
+    <p v-else>No Kitchen currency is set. Pricing is unavailable.</p>
+    <UFormField v-if="sections.length" label="Show in" help="Leave empty for Unassigned.">
+      <UCheckboxGroup v-model="fields.sections" :items="sections.map(s => ({ label: s.name, value: s.id }))" />
+    </UFormField>
+    <UAlert v-if="failed" color="error" title="Could not save. Check your connection and reload the menu before retrying." />
+    <div class="workspace-heading actions">
+      <UButton label="Cancel" color="neutral" variant="ghost" size="lg" :disabled="saving" @click="emit('close')" />
+      <UButton type="submit" label="Save changes" color="neutral" size="lg" :loading="saving" :disabled="invalid || !dirty" />
+    </div>
+    <UButton label="Remove from menu" icon="i-lucide-trash-2" color="error" variant="ghost" class="remove" :disabled="saving" @click="remove" />
+  </UForm>
 </template>
 
 <script setup lang="ts">
 import { parsePrice } from '../../Kitchen/shared/price'
 import type { ItemRead } from '../../Item/shared/item.model'
-import type { MenuCommand } from '../shared/menu.command'
+import type { MenuComposition } from '../shared/menu.command'
 import type { MenuItem, MenuSection } from '../shared/menu.model'
 
 const props = defineProps<{
@@ -50,13 +64,13 @@ const props = defineProps<{
   item?: ItemRead
   sections: MenuSection[]
   currency?: string
-  save: (command: MenuCommand) => Promise<boolean>
+  save?: (command: MenuComposition) => Promise<boolean>
 }>()
 const emit = defineEmits<{ close: [] }>()
 const { id, name = '', price } = props.row
 const assigned = props.sections.filter(section => section.menuItemIds.includes(id)).map(section => section.id)
 const groups = [
-  { key: 'options', title: 'Serving alternatives', label: 'alternative' },
+  { key: 'options', title: 'Options', label: 'option' },
   { key: 'extras', title: 'Extras', label: 'extra' },
 ] as const
 type Choice = { id: string; name: string; price: number; description?: string }
@@ -83,6 +97,7 @@ const amount = computed(() => parsePrice(fields.price))
 const invalid = computed(() => (!fields.options.length && Number.isNaN(amount.value)) ||
   [...fields.options, ...fields.extras].some(row => !row.name.trim() || !Number.isFinite(parsePrice(row.price))))
 const saving = ref(false)
+const failed = ref(false)
 const changes = computed(() => ({
   ...(fields.name.trim() !== name && { name: fields.name.trim() || null }),
   ...changedChoices('options'),
@@ -92,10 +107,14 @@ const changes = computed(() => ({
     { sectionIds: fields.sections }),
 }))
 
-async function apply(command: MenuCommand) {
-  if (saving.value) return
+const dirty = computed(() => !!Object.keys(changes.value).length)
+defineExpose({ dirty })
+
+async function apply(command: MenuComposition) {
+  if (saving.value || !props.save) return
   saving.value = true
-  if (await props.save(command)) emit('close')
+  failed.value = !await props.save(command)
+  if (!failed.value) emit('close')
   saving.value = false
 }
 
@@ -112,3 +131,25 @@ function remove() {
   }
 }
 </script>
+
+<style scoped>
+.editor { overflow-wrap: anywhere; }
+.source { display: flex; align-items: start; gap: .75rem; }
+p { font-size: var(--text-sm); color: var(--ui-text-toned); white-space: pre-line; }
+.choices, .choice { display: grid; gap: .5rem; min-width: 0; }
+.choices:empty { display: none; }
+legend { margin-bottom: .5rem; font-size: var(--text-sm); font-weight: 600; }
+.choice { grid-template-columns: minmax(0, 1fr) 5.5rem auto; }
+.choice > * { min-width: 0; }
+.editor :deep(input:not([type=checkbox])) { min-height: 2.625rem; font-size: 1rem; }
+.actions {
+  position: sticky;
+  bottom: 0;
+  background: var(--ui-bg);
+  border-top: 1px solid var(--ui-border);
+  padding-block: .75rem;
+}
+[role="dialog"] .editor :deep(:is(input, [role="checkbox"])) { scroll-margin-block-end: 6rem; }
+.actions button { min-height: 2.75rem; }
+.remove { justify-self: start; }
+</style>

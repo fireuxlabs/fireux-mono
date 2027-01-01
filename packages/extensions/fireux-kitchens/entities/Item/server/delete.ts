@@ -10,6 +10,7 @@ export async function deleteItem(kitchen: DocumentReference, transaction: Transa
   const reference = kitchen.collection('items').doc(id)
   const snapshot = await transaction.get(reference)
   if (!readScopedItem(snapshot, kitchen.id)) throw createError({ statusCode: 404, statusMessage: 'Item not found' })
+  if (snapshot.get('image.revision') != null) throw createError({ statusCode: 409, statusMessage: 'Remove the Item photo first.' })
 
   const menus = await transaction.get(kitchen.collection('menus').select('items'))
   for (const menu of menus.docs) {

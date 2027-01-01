@@ -1,7 +1,7 @@
 <!-- packages/extensions/fireux-kitchens/entities/Menu/components/Publishing.vue -->
 <template>
   <UPopover v-model:open="open">
-    <UButton size="xl" color="neutral" :label="menu.published ? 'Live Menu' : 'Publish'" trailing-icon="i-lucide-chevron-down" />
+    <UButton size="xl" color="neutral" :label="menu.published ? 'Published' : 'Publish'" trailing-icon="i-lucide-chevron-down" />
     <template #content>
       <div class="publishing">
         <template v-if="menu.published">
@@ -9,7 +9,7 @@
           <p>Customers see saved changes when they open this link.</p>
           <UButton :to="url" target="_blank" label="Open public Menu" trailing-icon="i-lucide-arrow-up-right" color="neutral" />
           <UButton label="Copy link" icon="i-lucide-link" variant="outline" color="neutral" @click="copy" />
-          <UButton label="Withdraw Menu" color="error" variant="ghost" :disabled="busy" @click="publish('withdraw')" />
+          <UButton label="Unpublish" color="error" variant="ghost" :disabled="busy" @click="publish('withdraw')" />
         </template>
         <template v-else>
           <strong>Publish {{ menu.name }}?</strong>

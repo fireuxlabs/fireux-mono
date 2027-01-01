@@ -13,6 +13,7 @@ export default defineNuxtConfig({
     'fireux-docs/library',
     'fireux-properties',
     'fireux-tasks/native',
+    'fireux-team',
     'fireux-workspace',
     'fireux-buenohost/nuxt',
   ],

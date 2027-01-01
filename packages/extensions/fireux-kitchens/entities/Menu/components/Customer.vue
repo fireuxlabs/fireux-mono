@@ -24,11 +24,15 @@
         <p v-if="item.sectionDescription" class="intro">{{ item.sectionDescription }}</p>
         <div class="dish">
           <div class="line">
-            <strong>{{ item.name }} <small v-if="!item.available">Sold out</small></strong>
-            <span v-if="item.price !== undefined">{{ formatPrice(item.price, menu.currency, 'de-CH') }}</span>
+            <h3>{{ item.name }}</h3>
+            <div v-if="item.price !== undefined || !item.available" class="facts">
+              <span v-if="item.price !== undefined">{{ formatPrice(item.price, menu.currency, 'de-CH') }}</span>
+              <small v-if="!item.available">Sold out</small>
+            </div>
           </div>
           <p v-if="item.description">{{ item.description }}</p>
-          <div v-if="item.options || item.extras" class="choices">
+          <div v-if="item.options?.length" class="choices">
+            <h4>Options</h4>
             <div v-for="(option, i) in item.options" :key="i">
               <div class="line">
                 <b>{{ option.name }}</b>
@@ -36,7 +40,10 @@
               </div>
               <p v-if="option.description">{{ option.description }}</p>
             </div>
-            <div v-for="(extra, i) in item.extras" :key="'extra-' + i" class="line">
+          </div>
+          <div v-if="item.extras?.length" class="choices">
+            <h4>Extras</h4>
+            <div v-for="(extra, i) in item.extras" :key="i" class="line">
               <b>{{ extra.name }}</b>
               <span>+ {{ formatPrice(extra.price, menu.currency, 'de-CH') }}</span>
             </div>
@@ -54,6 +61,8 @@ import { menuTheme, fonts } from '../shared/theme'
 
 const props = defineProps<{ menu: CustomerMenu }>()
 const theme = computed(() => menuTheme(props.menu.theme))
+const bodyFont = computed(() => fonts[theme.value.fonts.body])
+const headingFont = computed(() => fonts[theme.value.fonts.heading])
 const edition = useTemplateRef<HTMLElement>('edition')
 const headings = computed(() => props.menu.items.flatMap((item, index) =>
   item.heading ? [{ title: item.heading, index }] : []))
@@ -79,7 +88,7 @@ function jump(event: Event) {
   min-height: 100%;
   background: var(--paper);
   color: v-bind('theme.colours.foreground');
-  font-family: v-bind('fonts[theme.fonts.body]');
+  font-family: v-bind(bodyFont);
   overflow-wrap: anywhere;
 }
 .edition {
@@ -111,7 +120,7 @@ header p::before, header p::after, h2::before, h2::after {
 }
 header p::before, header p::after { max-width: 2.5rem; }
 h1, h2 {
-  font-family: v-bind('fonts[theme.fonts.heading]');
+  font-family: v-bind(headingFont);
   line-height: 1.08;
   text-wrap: balance;
   font-weight: 600;
@@ -171,16 +180,18 @@ nav + h2 { margin-top: 1.5rem; }
   align-items: baseline;
   line-height: 1.35;
 }
-.line strong { font-weight: 650; }
-.line small {
-  display: inline-block;
+h3 { font-weight: 650; }
+.facts { display: grid; justify-items: end; gap: .35rem; }
+.facts small {
+  white-space: nowrap;
+  color: var(--accent);
   border: 1px solid currentColor;
   border-radius: .35em;
   padding: .15em .5em;
   font: 600 .75rem/1.4 system-ui, sans-serif;
-  vertical-align: middle;
 }
 .line span { white-space: nowrap; font-size: .92em; font-variant-numeric: tabular-nums; font-weight: 550; }
+header div, .intro, .dish p { white-space: pre-line; }
 .dish p { font-size: .91em; margin-top: .25rem; line-height: 1.45; }
 .choices {
   display: grid;
@@ -190,7 +201,13 @@ nav + h2 { margin-top: 1.5rem; }
   border-left: 2px solid var(--rule);
   font-size: .94em;
 }
-.choices b { color: var(--accent); font-weight: 600; }
+h4 {
+  color: var(--accent);
+  font: 650 .8rem/1.3 system-ui, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.choices b { font-weight: 600; }
 .empty { margin-top: 2.5rem; }
 @media print {
   nav { display: none; }

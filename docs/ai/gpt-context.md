@@ -23,6 +23,10 @@ The [Canon](../concepts/fireux.md#native-source-conventions) defines conventions
 [runtime map](../concepts/runtime-filesystem.md) explains placement. Verify
 discovery changes against the layer and consuming App’s Nuxt declarations.
 
+For capability and tool design, follow the [AI principles](../concepts/fireux.md#ai).
+See [Menu Reader](../../packages/extensions/fireux-ai/README.md#menu-reader)
+for an example of how to divide responsibilities.
+
 ## UI implementation references
 
 Check [presentation conventions](../concepts/fireux.md#presentation) and the

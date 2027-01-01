@@ -131,9 +131,9 @@ server/api/kitchen/[id]/
     └── [menuId]/actions.post.ts
 ```
 
-Ordinary Item and Menu reads and writes require both Firebase emulators
-and participation in the parent Kitchen. Import and Menu actions remain
-unavailable. Hosted private requests return HTTP 503.
+Item and Menu handlers check the caller’s exact Kitchen reference in the
+transaction. Reads require the configured Workspace target. Writes,
+including import and draft composition, still require both Firebase emulators.
 The separate [public Menu reader](../../packages/extensions/fireux-kitchens/entities/Menu/server/public.ts)
 owns the customer projection.
 
