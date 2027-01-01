@@ -5,7 +5,6 @@ import { createProperty } from '../../../entities/Property/server/create'
 import type { PropertyCreate } from '../../../entities/Property/shared/property.model'
 
 export default defineEventHandler(async event => {
-  requireFirebaseEmulators(event)
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
   const { uid } = await requireFirebaseUser(event)
   const { intent } = getQuery(event)

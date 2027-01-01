@@ -12,6 +12,7 @@
   "dependencies": {
     "fireux-core": "workspace:*",
     "fireux-places": "workspace:*",
+    "fireux-workspace": "workspace:*",
     "@nuxt/kit": "catalog:",
     "h3": "catalog:"
   },

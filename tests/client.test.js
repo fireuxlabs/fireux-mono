@@ -5,7 +5,7 @@ import { test } from 'node:test'
 import { loadNuxtConfig } from '@nuxt/kit'
 import { createApp, createError, createRouter, toPlainHandler } from 'h3'
 
-test('FairTrace Workspace participation, scoped Client reads and parked writes', async t => {
+test('FairTrace Workspace participation, scoped Client reads and authenticated Identity', async t => {
   // Resolve Nuxt's TypeScript imports and use the fixture database for App admission.
   const hooks = registerHooks({
     resolve(specifier, context, next) {
@@ -28,6 +28,7 @@ test('FairTrace Workspace participation, scoped Client reads and parked writes',
     useRuntimeConfig: event => event.context.config,
     createEntityReader,
     useFirestoreRead,
+    useFirestoreServer: event => event.context.db,
     requireFirebaseEmulators,
     requireFirebaseUser(event) {
       if (!event.context.uid) throw createError({ statusCode: 401 })
@@ -73,6 +74,7 @@ test('FairTrace Workspace participation, scoped Client reads and parked writes',
   }
   const db = {
     collection,
+    runTransaction: callback => callback({ get: ref => ref.get() }),
   }
 
   const router = createRouter()
@@ -103,9 +105,9 @@ test('FairTrace Workspace participation, scoped Client reads and parked writes',
 
   for (const actor of [null, uid]) {
     await api(actor, 'GET', 'client', 404)
-    await api(actor, 'POST', 'client', 503, { name: 'Example' })
+    await api(actor, 'POST', 'client', actor ? 204 : 401, { name: 'Example' })
     await api(actor, 'GET', 'client/' + id, 404)
-    await api(actor, 'PATCH', 'client/' + id, 503, { name: 'Example' })
+    await api(actor, 'PATCH', 'client/other', actor ? 404 : 401, { name: 'Example' })
     await api(actor, 'DELETE', 'client/' + id, 503)
   }
   assert.equal(documents.size, 2)

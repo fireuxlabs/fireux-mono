@@ -13,26 +13,41 @@ independent of subscription tier. A Business can use Free.
 
 ## Ownership and authority
 
-`fireux-businesses` owns the independent `businesses` root, profile commands,
-optional Place links, membership-bound Business access and the organisational
-Team roster. Place owns locations. App owns branding, deployment and membership.
-Bookings owns its reusable lifecycle, provider operations and Business-scoped availability and booking handlers. Business does not depend on Bookings.
-The [Business reader](../../entities/Business/server/workspace.ts) checks membership and Business access.
-Roster membership alone never grants account access. Jobs and Supplier selection
-can [materialise a directory identity](../../entities/Business/server/business/materialize.ts)
-from a Place without granting Team membership or operator access. Protected commands
-require current App membership and its exact Business access grant, and validate
-management scope. Business profile fields do not confer a Business subscription.
+`fireux-businesses` owns the independent `businesses` root and its optional
+Place links. Place owns locations. The [FireUX App](../../../../../projects/fireux/fireux-app/README.md)
+selects Business through route metadata. [Core AppUser](../../../../core/fireux-core/entities/AppUser/server/read.ts)
+owns typed participation. First creation attaches the Business in the insert
+transaction. Edits recheck the exact Business reference inside the transaction.
+The native layer excludes historical materialisation and membership routes.
+Roster entries, directory contributions and subscription tier grant no authority.
 
 ## Current sources
 
-- `nuxt.config.ts` registers Entity discovery at the package root. `src/module.ts`
-  owns App settings. Nitro discovers native API entry points in `server/api/`.
-- `entities/Business/shared/business.model.ts` defines Business and its narrow read projection.
-  `entities/Business/shared/` contains browser-safe validation and response contracts.
-- `entities/Business/server/update.ts` and `input.ts` own name and description edits.
-  The historical Workspace profile PATCH is closed. Contact and Place links
-  are outside ordinary edits.
+- [Native layer](../../nuxt.config.ts) registers Business components, composables
+  and the [ordinary handlers](../../server/api/business/).
+- [Customer](../../entities/Customer/) owns the private contacts of one Project or Business.
+  [useCustomer](../../entities/Customer/composables/useCustomer.ts) scopes reads by account,
+  parent type, parent ID and Customer. Verify identical IDs under different parents,
+  revocation and refusal to delete shared or linked records. Keep the parent attached.
+- [Enquiries](../../entities/Enquiry/) reference Customers in the same Workspace by
+  `customer_id`. Check that the transaction rejects invalid links, dates and stage
+  transitions. Verify the [Overview counts](../../entities/Enquiry/components/FollowUps.vue)
+  and [filtered collection](../../entities/Enquiry/components/Collection.vue) agree
+  for open and accepted work. A Customer rename must leave Enquiry records intact.
+- [Tasks](../../entities/Task/) currently belong to a Project. Check same-parent
+  links, linked deletion protection and independent task completion. Calendar
+  reads dated tasks and enquiries directly from the selected Project.
+- [Business model](../../entities/Business/shared/business.model.ts) defines the stored
+  record and the narrow Create, Read and Update contracts. The
+  [private Workspace logo](../../../fireux-workspace/README.md#private-logos)
+  uses the Business reference and `businesses` collection. Keep the locator
+  out of ordinary reads and verify isolation from a Project with the same ID.
+- [Creation](../../entities/Business/server/create.ts) and [update](../../entities/Business/server/update.ts)
+  validate name and description. Keep Place and contact fields outside these edits.
+- [Deletion](../../entities/Business/server/delete.ts) requires sole participation.
+  Reject child collections, Job and Supplier references, artwork and legacy fields.
+  The [historical directory](../../entities/Business/shared/business-collection.model.ts)
+  takes its richer shape from its own normalizer.
 - [useBusiness](../../entities/Business/composables/useBusiness.ts) acquires
   the ordinary directory and Detail via `/api/business`. The [plural GETs](../../src/runtime/server/api/businesses/),
   paged manager and diagnostic page remain outside native discovery.

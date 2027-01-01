@@ -10,9 +10,15 @@
     <UAlert v-else-if="membershipError || !current" color="error" title="Could not load your Workspace.">
       <template #actions><UButton label="Retry" color="neutral" size="xl" @click="reload()" /></template>
     </UAlert>
-    <template v-else-if="!entityId && current.canCreate && writable && create">
-      <WorkspaceCreate :key="user.uid" :label="label.toLowerCase()" :loading="!!creating" @submit="createFirst" />
-      <UAlert v-if="failed" color="error" :title="`Could not create your ${label}.`" />
+    <template v-else-if="!entityId && current.canCreate && create">
+      <WorkspaceCreate v-if="!initialName" :key="user.uid" :label="label.toLowerCase()" :loading="!!creating" @submit="createFirst" />
+      <UProgress v-else-if="creating" :aria-label="`Preparing your ${label}`" />
+      <UEmpty v-else-if="!failed" :title="`No ${label} selected`" />
+      <UAlert v-if="failed" color="error" :title="`Could not create your ${label}.`">
+        <template v-if="initialName" #actions>
+          <UButton label="Retry" color="neutral" @click="createFirst({ name: initialName, description: '' })" />
+        </template>
+      </UAlert>
     </template>
     <UEmpty v-else-if="!entityId" icon="i-lucide-folder-open" :title="`No ${label} selected`" />
     <UProgress v-else-if="status === 'pending'" :aria-label="`Loading ${label}`" />
@@ -24,20 +30,22 @@
         <header class="record-summary">
           <p class="workspace-eyebrow">{{ label }}</p>
           <h1 class="workspace-name">
-            <span v-if="editor?.image" class="record-identity">
-              <UAvatar :src="editor.image" :alt="entity.name" size="xl" class="record-monogram" aria-hidden="true" />
+            <span v-if="editor?.image || !$slots.title" class="record-identity">
+              <UAvatar :src="editor?.image" :alt="entity.name" size="xl" class="record-monogram" aria-hidden="true" />
               {{ entity.name }}
             </span>
             <slot v-else name="title">{{ entity.name }}</slot>
           </h1>
         </header>
         <WorkspaceEdit
-          v-if="writable && update"
+          v-if="update"
           ref="editor"
           :key="`${user.uid}:${entityId}`"
           :id="entityId"
           :logo-path="logoPath"
           :entity="entity"
+          :fields="fields"
+          :label="label"
           :update="update"
         />
         <p v-else-if="entity.description" class="workspace-description">{{ entity.description }}</p>
@@ -48,9 +56,12 @@
 
 <script setup lang="ts">
 import type { WorkspaceEntity } from '../../../shared/entity'
+import type { IdentityFields } from '../../../shared/identity'
 
-const { label, entity, status, refresh, create, update } = defineProps<{
+const { label, initialName, entity, fields, status, refresh, create, update } = defineProps<{
   label: string
+  fields?: IdentityFields
+  initialName?: string
   logoPath?: `/api/${string}`
   entity?: WorkspaceEntity
   status: string
@@ -58,23 +69,33 @@ const { label, entity, status, refresh, create, update } = defineProps<{
   create?: (input: WorkspaceEntity, signal: AbortSignal) => Promise<{ id: string } | void>
   update?: (id: string, changes: Partial<WorkspaceEntity>, signal: AbortSignal) => Promise<unknown>
 }>()
-const { auth, user } = useAuth()
+const { user } = useAuth()
 const editor = useTemplateRef('editor')
-const writable = !!auth?.emulatorConfig
-const { current, entityId, status: membership, error: membershipError, refresh: reload, select } = useWorkspace()
+const { current, entityId, workspace, status: membership, error: membershipError, refresh: reload, select } = useWorkspace()
 const creating = shallowRef<AbortController>()
 const failed = ref(false)
+let entered = false
 
 function reset() {
+  entered = false
   creating.value?.abort()
   creating.value = undefined
   failed.value = false
 }
-watch(() => user.value?.uid, reset, { flush: 'sync' })
+watch([() => user.value?.uid, workspace], reset, { flush: 'sync' })
 onScopeDispose(reset)
 
+// Only a page that supplies a starter name can initiate its first creation.
+if (initialName) {
+  watch(current, access => {
+    if (!access || entered) return
+    entered = true
+    if (access.canCreate && !entityId.value) void createFirst({ name: initialName, description: '' })
+  }, { immediate: true })
+}
+
 async function createFirst(input: WorkspaceEntity) {
-  if (!writable || !create || !current.value?.canCreate || entityId.value || creating.value) return
+  if (!create || !current.value?.canCreate || entityId.value || creating.value) return
   const request = new AbortController()
   creating.value = request
   failed.value = false
@@ -85,7 +106,7 @@ async function createFirst(input: WorkspaceEntity) {
     await reload()
     if (request.signal.aborted || !current.value) return
     const id = saved?.id ?? entityId.value
-    if (id && select(id)) await navigateTo('/workspace', { replace: true })
+    if (!id || !select(id)) failed.value = true
   } catch {
     if (!request.signal.aborted) failed.value = true
   } finally {
@@ -96,6 +117,7 @@ async function createFirst(input: WorkspaceEntity) {
 
 <style>
 /* Shared by the selected Entity, its first-create form and the basic editor. */
+.workspace-index,
 .workspace-surface {
   display: grid;
   gap: calc(4 * var(--spacing));
@@ -103,6 +125,11 @@ async function createFirst(input: WorkspaceEntity) {
   margin-inline: auto;
   padding-block: clamp(1rem, 4vw, 4rem);
   overflow-wrap: anywhere;
+}
+
+.workspace-index > .workspace-surface {
+  margin-inline: 0;
+  padding-block: 0;
 }
 
 .workspace-sheet {

@@ -21,32 +21,46 @@ presents the dashboard independently of membership. Sign-in belongs to Account.
 ## Workspace creation
 [Core](../../packages/core/fireux-core/README.md#auth-and-appuser) restores Firebase identity
 or starts an anonymous session. [useWorkspace()](../../packages/extensions/fireux-workspace/app/composables/useWorkspace.ts)
-reads participation and restores the tab’s selection for this App, UID and
-`app.workspace` type. Only current matching references are eligible. Overview
-can switch the selection without adding it to the URL. Reload restores the
-choice from `sessionStorage` when available. A missing or revoked choice
-falls back to the first remaining match.
+reads participation and keeps the selection in memory per App, UID and type.
+Additional families use page metadata `workspace`. The default remains
+`app.workspace`. Overview can select a matching reference without changing
+the URL. A full reload or revoked choice selects the first authorised match.
 Account can link a guest to a provider without changing UID.
-Entry never creates an AppUser, Entity or reference. Failed reads and inaccessible
+Workspace reads never create an AppUser, Entity or reference. Failed reads and inaccessible
 references never authorise replacement. Discard stale results on account changes.
 
-Across the [five Apps](entities.md#workspace-entity-family), each
-`useXWorkspace()` reads the selected Entity with `useX().read(entityId)`.
-The shared [Detail](../../packages/extensions/fireux-workspace/app/components/Workspace/Detail.vue)
-shows its name and description, handles missing selection and offers retry
-on failed reads. All five derive the footer identity from a successful read
-matching the selected ID. The Workspace card can display a
-[private logo](../../packages/extensions/fireux-workspace/README.md#private-logos)
-with initials from the ordinary Pill as a fallback.
+The shared [Identity page](../../packages/extensions/fireux-workspace/app/pages/workspace/identity.vue)
+uses the layout’s selected record and actions for Project, Kitchen, Property,
+Portfolio, Client, Supplier and Agency. [Live reads](../../packages/extensions/fireux-workspace/README.md#live-records-and-tasks)
+follow the authorised selection across all seven families. The
+[listener](../../packages/extensions/fireux-workspace/app/composables/useWorkspaceRecord.ts)
+uses the App’s named database and projects the selected record’s
+[Identity fields](../../packages/extensions/fireux-workspace/shared/identity.ts).
+The [editor](../../packages/extensions/fireux-workspace/app/components/Workspace/Edit.vue)
+supports website, email, telephone, address, the selected type’s details and
+a [private logo](../../packages/extensions/fireux-workspace/README.md#private-logos)
+with an initials fallback. Only a successful read matching the selected ID
+supplies the saved identity.
 
-With the [Auth and Firestore emulators](entities.md#private-entity-routes),
-users can create their first Entity and edit its name and description in all
-five Apps. The form requires a successful membership read, `canCreate` and
-no references of the selected type.
+Creation requires a successful membership read, `canCreate` and
+no references of the selected type. Entering Identity uses “My” and the Entity
+label for first creation and stays on Identity. The [FireUX Project entry](../../projects/fireux/fireux-app/app/pages/workspace/index.vue)
+supplies “My Project” on explicit Workspace entry instead of asking for a name.
+The public landing never requests creation.
 The [AppUser operation](../../packages/core/fireux-core/entities/AppUser/server/create.ts)
 rechecks the active global App and typed references in the same transaction
 as the Entity insert and reference attachment. Workspace refreshes participation
 and opens the attached Entity after 201 or a concurrent first creation (204).
 Only the Project API accepts `intent=additional` for existing participants.
-The form never sends it. Hosted writes remain blocked. Kitchen currency
-and Menu translation settings remain unavailable.
+The form never sends it. First creation and Identity edits use the authenticated SDK.
+Additional Project creation and parent deletion remain isolated.
+
+## Settings
+
+[Settings](../../packages/extensions/fireux-workspace/app/pages/workspace/settings.vue)
+does not provision a Workspace. The operator can set the selected Workspace’s
+[currency](../../packages/extensions/fireux-workspace/server/currency.ts) once. There is
+no default, conversion or change to existing prices. The [regional editor](../../packages/extensions/fireux-workspace/app/components/Workspace/Regional.vue)
+also supports an optional IANA time zone and English regional format.
+Only the selected Workspace receives these preferences. Date-only deadlines
+remain on the entered day regardless of time zone.

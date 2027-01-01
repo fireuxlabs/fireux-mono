@@ -5,7 +5,6 @@ import { updateProject } from '../../../entities/Project/server/update'
 import type { ProjectUpdate } from '../../../entities/Project/shared/project.model'
 
 export default defineEventHandler(async event => {
-  requireFirebaseEmulators(event)
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
   const { uid } = await requireFirebaseUser(event)
   const id = getRouterParam(event, 'id', { decode: true })

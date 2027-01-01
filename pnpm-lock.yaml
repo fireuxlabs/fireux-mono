@@ -362,6 +362,22 @@ importers:
         specifier: 'catalog:'
         version: 4.7.1
 
+  packages/extensions/fireux-agencies:
+    dependencies:
+      fireux-core:
+        specifier: workspace:*
+        version: link:../../core/fireux-core
+      fireux-workspace:
+        specifier: workspace:*
+        version: link:../fireux-workspace
+      h3:
+        specifier: 'catalog:'
+        version: 1.15.11
+    devDependencies:
+      firebase-admin:
+        specifier: 'catalog:'
+        version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
+
   packages/extensions/fireux-ai:
     dependencies:
       '@nuxt/kit':
@@ -458,6 +474,9 @@ importers:
       fireux-places:
         specifier: workspace:*
         version: link:../fireux-places
+      fireux-workspace:
+        specifier: workspace:*
+        version: link:../fireux-workspace
       h3:
         specifier: 'catalog:'
         version: 1.15.11
@@ -806,21 +825,37 @@ importers:
       fireux-products:
         specifier: workspace:*
         version: link:../fireux-products
+      fireux-workspace:
+        specifier: workspace:*
+        version: link:../fireux-workspace
       h3:
         specifier: 'catalog:'
         version: 1.15.11
+    devDependencies:
+      firebase-admin:
+        specifier: 'catalog:'
+        version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
 
   packages/extensions/fireux-tasks:
     dependencies:
       '@nuxt/kit':
         specifier: 'catalog:'
         version: 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@22.18.1)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.96.0)(terser@5.51.4)))
+      firebase:
+        specifier: 'catalog:'
+        version: 12.19.0
+      firebase-admin:
+        specifier: 'catalog:'
+        version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
       fireux-core:
         specifier: workspace:*
         version: link:../../core/fireux-core
       fireux-properties:
         specifier: workspace:*
         version: link:../fireux-properties
+      fireux-workspace:
+        specifier: workspace:*
+        version: link:../fireux-workspace
       h3:
         specifier: 'catalog:'
         version: 1.15.11
@@ -834,6 +869,9 @@ importers:
       '@napi-rs/canvas':
         specifier: 0.1.100
         version: 0.1.100
+      firebase:
+        specifier: 'catalog:'
+        version: 12.19.0
       firebase-admin:
         specifier: 'catalog:'
         version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
@@ -880,6 +918,12 @@ importers:
       fireux-suppliers:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-suppliers
+      fireux-tasks:
+        specifier: workspace:*
+        version: link:../../../packages/extensions/fireux-tasks
+      fireux-workspace:
+        specifier: workspace:*
+        version: link:../../../packages/extensions/fireux-workspace
       nuxt:
         specifier: 'catalog:'
         version: 4.7.1(@babel/plugin-syntax-jsx@7.27.1(@babel/core@7.29.0))(@babel/plugin-syntax-typescript@7.29.7(@babel/core@7.29.0))(@oxc-project/types@0.163.0)(@parcel/watcher@2.5.6)(@rollup/plugin-babel@6.1.0(@babel/core@7.29.0)(rollup@4.71.1))(@types/node@22.18.1)(@vue/compiler-sfc@3.5.48)(acorn@8.18.0)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(eslint@9.39.4(jiti@2.7.0))(giget@3.3.1)(idb-keyval@6.3.0)(lightningcss@1.33.0)(mlly@1.8.2)(optionator@0.9.4)(rolldown@1.5.1)(rollup-plugin-visualizer@7.3.0(rolldown@1.5.1)(rollup@4.71.1))(rollup@4.71.1)(sass@1.96.0)(srvx@1.0.11)(terser@5.51.4)(typescript@5.9.2)(vite@8.4.4(@types/node@22.18.1)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.96.0)(terser@5.51.4))(vue-tsc@3.3.0(typescript@5.9.2))
@@ -1012,6 +1056,9 @@ importers:
       fireux-properties:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-properties
+      fireux-tasks:
+        specifier: workspace:*
+        version: link:../../../packages/extensions/fireux-tasks
       fireux-workspace:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-workspace
@@ -1045,6 +1092,9 @@ importers:
       fireux-fairtrace:
         specifier: workspace:*
         version: link:../../../packages/ecosystem/fireux-fairtrace
+      fireux-tasks:
+        specifier: workspace:*
+        version: link:../../../packages/extensions/fireux-tasks
       fireux-workspace:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-workspace
@@ -1121,6 +1171,9 @@ importers:
       firebase-admin:
         specifier: 'catalog:'
         version: 13.10.0(@firebase/app-compat@0.5.18)(@firebase/app@0.16.2)
+      fireux-businesses:
+        specifier: workspace:*
+        version: link:../../../packages/extensions/fireux-businesses
       fireux-docs:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-docs
@@ -1130,6 +1183,9 @@ importers:
       fireux-projects:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-projects
+      fireux-tasks:
+        specifier: workspace:*
+        version: link:../../../packages/extensions/fireux-tasks
       fireux-workspace:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-workspace
@@ -1452,6 +1508,9 @@ importers:
       fireux-portfolios:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-portfolios
+      fireux-tasks:
+        specifier: workspace:*
+        version: link:../../../packages/extensions/fireux-tasks
       fireux-workspace:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-workspace
@@ -1817,6 +1876,9 @@ importers:
       fireux-misebox:
         specifier: workspace:*
         version: link:../../../packages/ecosystem/fireux-misebox
+      fireux-tasks:
+        specifier: workspace:*
+        version: link:../../../packages/extensions/fireux-tasks
       fireux-workspace:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-workspace
@@ -2177,6 +2239,9 @@ importers:
       firebase-functions:
         specifier: 'catalog:'
         version: 6.6.0(firebase-admin@12.7.0)
+      fireux-agencies:
+        specifier: workspace:*
+        version: link:../../../packages/extensions/fireux-agencies
       fireux-app:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-app
@@ -2195,9 +2260,15 @@ importers:
       fireux-places:
         specifier: workspace:*
         version: link:../../../packages/extensions/fireux-places
+      fireux-tasks:
+        specifier: workspace:*
+        version: link:../../../packages/extensions/fireux-tasks
       fireux-werkbox:
         specifier: workspace:*
         version: link:../../../packages/ecosystem/fireux-werkbox
+      fireux-workspace:
+        specifier: workspace:*
+        version: link:../../../packages/extensions/fireux-workspace
       nuxt:
         specifier: 'catalog:'
         version: 4.7.1(@babel/plugin-syntax-jsx@7.27.1(@babel/core@7.29.0))(@babel/plugin-syntax-typescript@7.29.7(@babel/core@7.29.0))(@oxc-project/types@0.163.0)(@parcel/watcher@2.5.6)(@rollup/plugin-babel@6.1.0(@babel/core@7.29.0)(rollup@4.71.1))(@types/node@22.18.1)(@vue/compiler-sfc@3.5.48)(acorn@8.18.0)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(eslint@9.39.4(jiti@2.7.0))(giget@3.3.1)(idb-keyval@6.3.0)(lightningcss@1.33.0)(mlly@1.8.2)(optionator@0.9.4)(rolldown@1.5.1)(rollup-plugin-visualizer@7.3.0(rolldown@1.5.1)(rollup@4.71.1))(rollup@4.71.1)(sass@1.96.0)(srvx@1.0.11)(terser@5.51.4)(typescript@5.9.2)(vite@8.4.4(@types/node@22.18.1)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.96.0)(terser@5.51.4))(vue-tsc@3.3.0(typescript@5.9.2))

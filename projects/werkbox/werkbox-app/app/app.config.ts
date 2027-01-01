@@ -1,7 +1,7 @@
 // projects/werkbox/werkbox-app/app/app.config.ts
 // Concurrent edit — 2026-07-21 12:17 CEST — Cleanbox-to-Werkbox app migration: establish the restrained Werkbox theme.
 export default defineAppConfig({
-  app: { name: 'Werkbox' },
+  app: { name: 'Werkbox', workspace: 'agency', workspaceCollection: 'agencies' },
   navigation: {
     hiddenKeys: ['operations'],
     overrides: {

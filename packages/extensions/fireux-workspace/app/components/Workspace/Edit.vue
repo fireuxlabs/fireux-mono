@@ -2,6 +2,12 @@
 <template>
   <template v-if="!draft">
     <p v-if="entity.description" class="workspace-description">{{ entity.description }}</p>
+    <dl v-if="savedFields.length" class="identity-grid">
+      <div v-for="[name, title] in savedFields" :key="name">
+        <dt>{{ title }}</dt>
+        <dd>{{ entity.identity?.[name] }}</dd>
+      </div>
+    </dl>
     <div class="workspace-buttons">
       <UButton
         ref="editButton"
@@ -10,7 +16,7 @@
         size="xl"
         icon="i-lucide-pencil"
         label="Edit"
-        @click="draft = { name: entity.name, description: entity.description }"
+        @click="edit"
       />
     </div>
   </template>
@@ -32,7 +38,7 @@
       </div>
     </UFormField>
     <p v-else-if="notice" class="workspace-description">{{ notice }}</p>
-    <UFormField label="Name" name="name" required>
+    <UFormField label="Name" name="name" required :help="`Up to ${entityNameLimit} characters`">
       <UInput v-model="draft.name" class="workspace-input" size="xl" color="neutral" autofocus :maxlength="entityNameLimit">
         <template #trailing>
           <UAvatar v-if="draft.name.trim()" :alt="draft.name" size="xs" class="record-monogram" aria-hidden="true" />
@@ -40,8 +46,24 @@
       </UInput>
     </UFormField>
     <UFormField label="Description" hint="Optional" name="description">
-      <UTextarea v-model="draft.description" class="workspace-input" size="xl" color="neutral" :rows="4" :maxlength="entityDescriptionLimit" />
+      <UTextarea v-model="draft.description" class="workspace-input" size="xl" color="neutral" :rows="4" autoresize :maxrows="12" :maxlength="entityDescriptionLimit" />
     </UFormField>
+    <fieldset v-for="group in groups" :key="group.title">
+      <legend>{{ group.title }}</legend>
+      <div class="identity-grid">
+        <UFormField v-for="(title, name) in group.fields" :key="name" :name="name" :label="title">
+          <UTextarea
+            v-if="name === 'address'" v-model="draft.identity[name]"
+            class="workspace-input" color="neutral" size="xl" :rows="2" autoresize :maxlength="500"
+          />
+          <UInput
+            v-else v-model="draft.identity[name]" class="workspace-input" color="neutral" size="xl"
+            :type="name === 'website' ? 'url' : name === 'email' ? 'email' : name === 'telephone' ? 'tel' : 'text'"
+            :maxlength="254"
+          />
+        </UFormField>
+      </div>
+    </fieldset>
     <UAlert v-if="error" color="error" :title="error" />
     <div class="workspace-buttons">
       <UButton type="submit" color="neutral" size="xl" icon="i-lucide-check" label="Save" :loading="saving" />
@@ -52,15 +74,24 @@
 
 <script setup lang="ts">
 import type { WorkspaceEntity, WorkspaceLogo } from '../../../shared/entity'
+import { contactFields, identityError, type IdentityFields } from '../../../shared/identity'
 
-const { id, entity, update, logoPath } = defineProps<{
+const { id, entity, update, logoPath, label, fields } = defineProps<{
   id: string
+  label: string
+  fields?: IdentityFields
   logoPath?: `/api/${string}`
   entity: WorkspaceEntity
   update: (id: string, changes: Partial<WorkspaceEntity>, signal: AbortSignal) => Promise<unknown>
 }>()
 const editButton = useTemplateRef('editButton')
-const draft = ref<WorkspaceEntity>()
+const groups = computed(() => fields
+  ? [{ title: 'Contact', fields: contactFields }, { title: label + ' details', fields }]
+      .filter(group => Object.keys(group.fields).length)
+  : [])
+const savedFields = computed(() => groups.value.flatMap(group => Object.entries(group.fields))
+  .filter(([name]) => entity.identity?.[name]))
+const draft = ref<WorkspaceEntity & { identity: IdentityFields }>()
 const saving = ref(false)
 const error = ref('')
 const request = new AbortController()
@@ -108,6 +139,13 @@ function resetLogo() {
   fileError.value = ''
 }
 
+// Compare to the values shown when editing began, so a snapshot cannot turn untouched inputs into edits.
+let original = entity
+function edit() {
+  original = entity
+  draft.value = { name: original.name, description: original.description, identity: { ...original.identity } }
+}
+
 function cancel() {
   draft.value = undefined
   resetLogo()
@@ -117,14 +155,28 @@ function cancel() {
 
 async function save() {
   if (!draft.value || saving.value || fileError.value) return
-  const result = readEntityFields(draft.value)
+  const { name, description, identity } = draft.value
+  const result = readEntityFields({ name, description })
   if ('error' in result) {
     error.value = result.error
     return
   }
-  const { changes } = result
-  if (changes.name === entity.name) delete changes.name
-  if (changes.description === entity.description) delete changes.description
+  const changes: Partial<WorkspaceEntity> = result.changes
+  if (changes.name === original.name) delete changes.name
+  if (changes.description === original.description) delete changes.description
+  for (const [key, raw] of Object.entries(identity)) {
+    if (!Object.hasOwn(contactFields, key) && !(fields && Object.hasOwn(fields, key))) continue
+    if (raw === original.identity?.[key]) continue
+    const value = raw.trim()
+    if (value === (original.identity?.[key] ?? '')) continue
+    const issue = identityError(key, value)
+    if (issue) {
+      error.value = issue
+      return
+    }
+    changes.identity ??= {}
+    changes.identity[key] = value
+  }
   saving.value = true
   error.value = ''
   let logoSaved = false
@@ -158,7 +210,30 @@ async function save() {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
+.identity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: calc(5 * var(--spacing));
+
+  > * { min-inline-size: 0; }
+  dt { color: var(--ui-text-muted); font-size: var(--text-sm); }
+  dd { white-space: pre-wrap; }
+}
+
+fieldset {
+  min-inline-size: 0;
+  border-block-start: 1px solid var(--ui-border);
+  padding-block-start: calc(4 * var(--spacing));
+
+  legend {
+    padding-inline-end: calc(3 * var(--spacing));
+    font-weight: var(--font-weight-semibold);
+    color: var(--ui-text-highlighted);
+  }
+}
+
+
 .workspace-logo {
   display: flex;
   flex-wrap: wrap;

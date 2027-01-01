@@ -12,6 +12,7 @@ export default defineNuxtConfig({
   extends: [
     'fireux-docs/library',
     'fireux-properties',
+    'fireux-tasks/native',
     'fireux-workspace',
     'fireux-buenohost/nuxt',
   ],

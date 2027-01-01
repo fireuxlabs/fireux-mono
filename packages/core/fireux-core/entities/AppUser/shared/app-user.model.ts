@@ -2,3 +2,5 @@
 export type AppUserRead = {
   id: string
 }
+
+export type EntityReference = { type: string; id: string }

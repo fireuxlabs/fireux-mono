@@ -1,8 +1,15 @@
 // packages/extensions/fireux-portfolios/entities/Portfolio/shared/portfolio.model.ts
+import type { IdentityText } from 'fireux-workspace/identity'
+
+export const portfolioIdentityFields = {
+  portfolio_type: 'Portfolio type',
+  investment_focus: 'Investment focus',
+}
+
 export type Portfolio = {
   name: string
   description: string
-  identity?: { logo?: string }
+  identity?: IdentityText<typeof portfolioIdentityFields> & { logo?: string; currency?: string }
 }
 
 export type PortfolioCreate = {
@@ -19,4 +26,5 @@ export type PortfolioRead = {
 export type PortfolioUpdate = {
   name?: string
   description?: string
+  identity?: IdentityText<typeof portfolioIdentityFields>
 }

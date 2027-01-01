@@ -12,6 +12,7 @@ export default defineNuxtConfig({
   extends: [
     'fireux-docs/library',
     'fireux-kitchens',
+    'fireux-tasks/native',
     'fireux-workspace',
     'fireux-misebox/nuxt',
   ],

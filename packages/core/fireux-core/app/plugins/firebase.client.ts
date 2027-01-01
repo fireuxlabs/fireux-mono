@@ -2,15 +2,16 @@
 import type { FetchResult, TypedFetchOptions } from 'nuxt/app'
 import { initializeApp, type FirebaseOptions } from 'firebase/app'
 import { connectAuthEmulator, getAuth, signInAnonymously } from 'firebase/auth'
+import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore'
 import { useCurrentUser, VueFire, VueFireAuth } from 'vuefire'
 
 export default defineNuxtPlugin(async ({ vueApp }) => {
   const { firebaseClient: config } = useRuntimeConfig().public as {
-    firebaseClient?: FirebaseOptions & { anonymous: boolean; authEmulator?: string }
+    firebaseClient?: FirebaseOptions & { anonymous: boolean; databaseId?: string; authEmulator?: string; firestoreEmulator?: string }
   }
   if (!config) return {}
 
-  const { projectId, apiKey, authDomain, appId, anonymous } = config
+  const { projectId, apiKey, authDomain, appId, anonymous, databaseId } = config
   const fields = [projectId, apiKey]
   if (authDomain !== undefined) fields.push(authDomain)
   if (fields.some(value => typeof value !== 'string' || !/^[^\s/\\?#]+$/.test(value))) {
@@ -23,6 +24,11 @@ export default defineNuxtPlugin(async ({ vueApp }) => {
 
   // VueFire's Auth listener resolves the default App outside component setup.
   const app = initializeApp({ projectId, apiKey, authDomain, appId })
+  const firestore = databaseId && databaseId !== '(default)' ? getFirestore(app, databaseId) : undefined
+  if (firestore && config.firestoreEmulator) {
+    const [host, port] = config.firestoreEmulator.split(':')
+    connectFirestoreEmulator(firestore, host!, Number(port))
+  }
   const auth = getAuth(app)
   if (config.authEmulator) connectAuthEmulator(auth, config.authEmulator)
   vueApp.use(VueFire, { firebaseApp: app, modules: [VueFireAuth()] })
@@ -79,5 +85,5 @@ export default defineNuxtPlugin(async ({ vueApp }) => {
     }
   }
 
-  return { provide: { firebaseFetch, firebaseReads: { user, keys: firebaseKeys } } }
+  return { provide: { firestore, firebaseFetch, firebaseReads: { user, keys: firebaseKeys } } }
 })

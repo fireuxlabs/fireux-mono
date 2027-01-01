@@ -13,9 +13,8 @@ and Detail suppress guest creation on direct visits and require
 Other pages can create an anonymous account.
 
 - [Home](http://127.0.0.1:3037/) and [Workspace](http://127.0.0.1:3037/workspace)
-  share one entrance. With the Auth and Firestore emulators connected, users
-  can create their first Client and edit its name and description. Hosted
-  writes remain blocked.
+  both render [ClientWorkspace](../../../packages/extensions/fireux-clients/entities/Client/components/Workspace/Index.vue).
+  [Identity](http://127.0.0.1:3037/workspace/identity) supports first creation and editing.
 - [Overview](http://127.0.0.1:3037/workspace/overview) uses the shared Workspace page.
 - [Account](http://127.0.0.1:3037/account) handles sign-in.
 
@@ -30,7 +29,7 @@ from `NUXT_FIREBASE_APP_ID` in its [Nuxt configuration](nuxt.config.ts).
 Core uses Application Default Credentials for the named `fairtrace` database.
 FairTrace is registered as a global App. Its active `apps/fairtrace-app`
 record must match the configured `fairtrace` ecosystem. The Client route
-uses type `client` and supports explicit first creation.
+uses type `client` and requests first creation on eligible Identity entry.
 
 ```sh
 pnpm --dir projects/fairtrace/fairtrace-app exec nuxt typecheck

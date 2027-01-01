@@ -20,6 +20,8 @@
     "fireux-ecosystem": "workspace:*",
     "fireux-places": "workspace:*",
     "fireux-suppliers": "workspace:*",
+    "fireux-tasks": "workspace:*",
+    "fireux-workspace": "workspace:*",
     "nuxt": "catalog:",
     "vue": "catalog:",
     "vue-router": "catalog:"

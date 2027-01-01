@@ -5,8 +5,9 @@ The [native Supplier](entities/Supplier/) belongs to the [Nuxt layer](nuxt.confi
 Both [ordinary GETs](server/api/supplier/) use configured Core read admission.
 The [reader](entities/Supplier/server/read.ts) requires an active, visible
 Supplier identity, a valid Business and its first Place. It projects only
-the Supplier ID, display name and description. Bringli does not currently
-load this native layer. Historical catalogue and operator tools have separate contracts.
+the Supplier ID, display name and description. Bringli’s [Workspace read](entities/Supplier/server/workspace.ts)
+accepts the private Workspace shape, including contact fields, supply categories, service area and managed logo.
+Historical directory documents cannot be edited as Workspace records. Historical catalogue and operator tools have separate contracts.
 
 Suppliers owns Supplier records and procurement capabilities. See the [Supplier map](../../../docs/concepts/suppliers.md).
 

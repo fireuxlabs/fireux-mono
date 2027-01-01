@@ -5,7 +5,6 @@ import { createKitchen } from '../../../entities/Kitchen/server/create'
 import type { KitchenCreate } from '../../../entities/Kitchen/shared/kitchen.model'
 
 export default defineEventHandler(async event => {
-  requireFirebaseEmulators(event)
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
   const { uid } = await requireFirebaseUser(event)
   const { intent } = getQuery(event)

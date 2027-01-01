@@ -5,7 +5,6 @@ import { updateKitchen } from '../../../entities/Kitchen/server/update'
 import type { KitchenUpdate } from '../../../entities/Kitchen/shared/kitchen.model'
 
 export default defineEventHandler(async event => {
-  requireFirebaseEmulators(event)
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
   const { uid } = await requireFirebaseUser(event)
   const id = getRouterParam(event, 'id', { decode: true })

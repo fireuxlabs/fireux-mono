@@ -5,7 +5,7 @@ import { createError, type H3Event } from 'h3'
 import { isFirestoreDocumentId } from '../../../shared/utils/firestore-document-id'
 import { createEntityReader } from '../../../server/utils/firebase-read'
 import { isEntityType, readActiveApp } from '../../App/server/read'
-import type { AppUserRead } from '../shared/app-user.model'
+import type { AppUserRead, EntityReference } from '../shared/app-user.model'
 
 // Keep document IDs private and labels stable for this server process.
 const labelKey = randomBytes(32)
@@ -26,8 +26,6 @@ export async function readAppUser(app: DocumentReference, uid: string, transacti
 
   return snapshot.exists ? snapshot : undefined
 }
-
-type EntityReference = { type: string; id: string }
 
 function isEntityReference(value: unknown): value is EntityReference {
   if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).length !== 2) return false

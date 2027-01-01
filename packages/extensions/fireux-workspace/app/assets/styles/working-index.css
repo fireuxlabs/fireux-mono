@@ -1,0 +1,21 @@
+/* packages/extensions/fireux-workspace/app/assets/styles/working-index.css */
+/* In a Workspace index the whole card selects a record. Directory cards remain links. */
+.working-cell > a { position: absolute; inset: 0; }
+.working-cell :is(button, .record-link) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  font-size: var(--text-base);
+  color: var(--ui-text-highlighted);
+  background: var(--ui-bg-muted);
+}
+
+.working-cell button { cursor: pointer; }
+.working-cell button::after { content: ''; position: absolute; inset: 0; }
+.working-cell:has(button[aria-pressed="true"]) { box-shadow: 0 0 0 2px var(--ui-primary); }
+.working-cell:has(button:focus-visible) { outline: 2px solid var(--ui-text-highlighted); outline-offset: 3px; }
+
+.working-drawer-body { padding-block-end: max(env(safe-area-inset-bottom), 3.5rem); }

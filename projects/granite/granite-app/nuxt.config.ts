@@ -12,6 +12,7 @@ export default defineNuxtConfig({
   extends: [
     'fireux-docs/library',
     'fireux-portfolios',
+    'fireux-tasks/native',
     'fireux-workspace',
     'fireux-granite/nuxt',
   ],

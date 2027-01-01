@@ -11,13 +11,12 @@ Firestore supplies the ID.
 [Workspace](../fireux-workspace/README.md) owns selection.
 [Property handlers](server/api/property/) return ID, name and description for
 Collection and Detail under [configured read admission](../../core/fireux-core/README.md#collection-and-detail-reads).
-[Writes](../../../docs/concepts/entities.md#private-entity-routes) require the
-Auth and Firestore emulators. [Delete](entities/Property/server/delete.ts)
+[Identity](../../../docs/concepts/entities.md#private-entity-routes) uses authenticated first creation and editing. [Delete](entities/Property/server/delete.ts)
 requires a sole participant and a valid name and description. Unexpected fields,
 reservations, reservation nights, other child records and linked compliance
 records, documents or tasks block deletion. Only an empty `identity` map
 is allowed after removing a logo.
-Hosted writes return HTTP 503.
+Deletion remains isolated.
 
 The [Workspace test](../../../tests/property.test.js) requires restored
 private admission, initial provisioning and edits. Once available, run

@@ -9,7 +9,8 @@
     "./server/app-user/create": "./entities/AppUser/server/create.ts",
     "./server/app-user/delete": "./entities/AppUser/server/delete.ts",
     "./currency": "./shared/utils/is-currency.ts",
-    "./format-price": "./shared/utils/format-price.ts"
+    "./format-price": "./shared/utils/format-price.ts",
+    "./app-user": "./entities/AppUser/shared/app-user.model.ts"
   },
   "dependencies": {
     "@nuxt/ui": "catalog:",

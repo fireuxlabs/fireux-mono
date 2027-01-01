@@ -5,12 +5,19 @@
   "type": "module",
   "exports": {
     ".": "./nuxt.config.ts",
+    "./date": "./shared/date.ts",
     "./entity": "./shared/entity.ts",
     "./server/read": "./server/read.ts",
-    "./server/logo": "./server/logo.ts"
+    "./server/image": "./server/image.ts",
+    "./server/currency": "./server/currency.ts",
+    "./server/identity": "./server/identity.ts",
+    "./server/logo": "./server/logo.ts",
+    "./identity": "./shared/identity.ts",
+    "./settings": "./shared/settings.ts"
   },
   "dependencies": {
     "@napi-rs/canvas": "0.1.100",
+    "firebase": "catalog:",
     "firebase-admin": "catalog:",
     "fireux-core": "workspace:*",
     "h3": "catalog:"

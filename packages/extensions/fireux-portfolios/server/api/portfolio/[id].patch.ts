@@ -5,7 +5,6 @@ import { updatePortfolio } from '../../../entities/Portfolio/server/update'
 import type { PortfolioUpdate } from '../../../entities/Portfolio/shared/portfolio.model'
 
 export default defineEventHandler(async event => {
-  requireFirebaseEmulators(event)
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
   const { uid } = await requireFirebaseUser(event)
   const id = getRouterParam(event, 'id', { decode: true })

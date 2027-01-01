@@ -1,8 +1,9 @@
 // packages/extensions/fireux-workspace/server/logo.ts
 import { randomUUID } from 'node:crypto'
-import { FieldValue, type Transaction } from 'firebase-admin/firestore'
+import { FieldValue, type DocumentSnapshot, type Transaction } from 'firebase-admin/firestore'
 import { readAppParticipation } from 'fireux-core/server/app-user'
 import { createError, defineEventHandler, getHeader, getQuery, getRouterParam, readRawBody, setResponseHeader, type H3Event } from 'h3'
+import { decodePng } from './image'
 import type { WorkspaceLogo } from '../shared/entity'
 
 async function readPng(event: H3Event) {
@@ -10,28 +11,22 @@ async function readPng(event: H3Event) {
   const size = Number(getHeader(event, 'content-length'))
   if (!Number.isInteger(size) || size < 45 || size > 1024 * 1024) throw createError({ statusCode: 413 })
   const input = await readRawBody(event, false)
-  if (input?.length !== size || input.subarray(0, 16).toString('hex') !== '89504e470d0a1a0a0000000d49484452' ||
-    input.subarray(-12).toString('hex') !== '0000000049454e44ae426082') throw createError({ statusCode: 400 })
-  const width = input.readUInt32BE(16)
-  const height = input.readUInt32BE(20)
-  if (!width || !height || width > 1024 || height > 1024) throw createError({ statusCode: 400 })
-
-  // Decode only bounded PNGs and keep the pixels, never embedded files or metadata.
-  const { createCanvas, loadImage } = await import('@napi-rs/canvas')
-  const image = await loadImage(input).catch(() => { throw createError({ statusCode: 400 }) })
-  if (image.width !== width || image.height !== height) throw createError({ statusCode: 400 })
-  const canvas = createCanvas(width, height)
-  canvas.getContext('2d').drawImage(image, 0, 0)
+  if (input?.length !== size) throw createError({ statusCode: 400 })
+  const { canvas } = await decodePng(input, 1024, 1024)
   const png = await canvas.encode('png')
   if (png.length > 1024 * 1024) throw createError({ statusCode: 413 })
   return png
 }
 
-export function workspaceLogo(type: string, collection: string) {
+export function workspaceLogo(type: string, collection: string, options?: {
+  isolated?: boolean
+  validate?: (record: DocumentSnapshot) => unknown
+}) {
   return defineEventHandler(async (event): Promise<WorkspaceLogo> => {
     setResponseHeader(event, 'Cache-Control', 'private, no-store')
-    const bucket = useStorageBucket(event)
     const { uid } = await requireFirebaseUser(event)
+    if (options?.isolated) requireFirebaseEmulators(event)
+    const bucket = useStorageBucket(event)
     const id = getRouterParam(event, 'id', { decode: true })
     if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 404 })
     const db = useFirestoreServer(event)
@@ -42,7 +37,7 @@ export function workspaceLogo(type: string, collection: string) {
       const { refs } = await readAppParticipation(event, uid, transaction)
       if (!refs.some(ref => ref.type === type && ref.id === id)) throw createError({ statusCode: 404 })
       const record = await transaction.get(reference)
-      if (!record.exists) throw createError({ statusCode: 404 })
+      if (!record.exists || (options?.validate && !options.validate(record))) throw createError({ statusCode: 404 })
       const identity = record.get('identity')
       if (record.get('logo_image') != null || (identity !== undefined && identity?.constructor !== Object)) {
         throw createError({ statusCode: 409 })
@@ -89,7 +84,11 @@ export function workspaceLogo(type: string, collection: string) {
       }
       throw cause
     }
-    await previous?.delete({ ignoreNotFound: true })
+    try {
+      await previous?.delete({ ignoreNotFound: true })
+    } catch {
+      console.warn('[Workspace] Previous logo cleanup failed after save')
+    }
     return { revision: next, image: png && `data:image/png;base64,${png.toString('base64')}` }
   })
 }

@@ -1,8 +1,15 @@
 // packages/extensions/fireux-clients/entities/Client/shared/client.model.ts
+import type { IdentityText } from 'fireux-workspace/identity'
+
+export const clientIdentityFields = {
+  organisation_type: 'Organisation type',
+  industry: 'Industry',
+}
+
 export type Client = {
   name: string
   description: string
-  identity?: { logo?: string }
+  identity?: IdentityText<typeof clientIdentityFields> & { logo?: string; currency?: string }
 }
 
 export type ClientCreate = {
@@ -19,4 +26,5 @@ export type ClientRead = {
 export type ClientUpdate = {
   name?: string
   description?: string
+  identity?: IdentityText<typeof clientIdentityFields>
 }

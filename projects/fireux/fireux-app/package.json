@@ -11,9 +11,11 @@
   "dependencies": {
     "@nuxt/ui": "catalog:",
     "firebase-admin": "catalog:",
+    "fireux-businesses": "workspace:*",
     "fireux-docs": "workspace:*",
     "fireux-fireux": "workspace:*",
     "fireux-projects": "workspace:*",
+    "fireux-tasks": "workspace:*",
     "fireux-workspace": "workspace:*",
     "nuxt": "catalog:",
     "tailwindcss": "catalog:",

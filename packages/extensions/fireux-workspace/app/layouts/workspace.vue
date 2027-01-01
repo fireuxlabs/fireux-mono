@@ -1,130 +1,25 @@
 <!-- packages/extensions/fireux-workspace/app/layouts/workspace.vue -->
 <template>
-  <UDashboardGroup unit="rem">
-    <UDashboardSidebar
-      class="workspace-sidebar"
-      :default-size="17"
-      :toggle="{ size: 'xl' }"
-      :ui="{ content: 'workspace-sidebar', toggle: styles.toggle }"
-    >
-      <template #header>
-        <NuxtLink class="workspace-brand" to="/workspace"><AppWordmark /></NuxtLink>
-      </template>
-      <WorkspaceNavigation />
-      <template v-if="identity" #footer>
-        <UUser
-          to="/workspace"
-          :name="identity.name"
-          :avatar="{ ...identity.avatar, alt: '' }"
-          :ui="{ root: styles.current, name: styles.name }"
-        />
-      </template>
-    </UDashboardSidebar>
-    <UDashboardPanel :ui="{ body: styles.canvas }">
-      <template #header>
-        <UDashboardNavbar :as="{ title: 'div' }" :toggle="{ size: 'xl' }" :ui="{ toggle: styles.toggle, title: styles.title }">
-          <template #title>
-            <span class="workspace-title">Workspace</span>
-            <NuxtLink to="/workspace" class="workspace-brand workspace-mobile"><AppWordmark /></NuxtLink>
-          </template>
-          <template v-if="identity" #trailing>
-            <UButton
-              class="workspace-context"
-              to="/workspace/overview"
-              :label="identity.name"
-              :aria-label="`${identity.name} – Workspace overview`"
-              :title="identity.name"
-              color="neutral" variant="soft"
-            />
-          </template>
-          <template #right>
-            <div class="workspace-account"><UserPill /></div>
-          </template>
-        </UDashboardNavbar>
-      </template>
-      <template #body><main><slot /></main></template>
-    </UDashboardPanel>
-  </UDashboardGroup>
+  <WorkspaceShell :identity="identity">
+    <template #account><UserPill /></template>
+    <slot />
+  </WorkspaceShell>
 </template>
 
 <script setup lang="ts">
-const identity = useWorkspaceIdentity()
-provide('workspaceIdentity', identity)
+const context = useWorkspaceIdentity()
+const { identity } = context
+provide('workspaceIdentity', context)
 useHead({ bodyAttrs: { class: 'workspace-layout' } })
 </script>
 
-<style module="styles">
-.canvas {
-  background: color-mix(in srgb, var(--ui-bg-muted) 65%, var(--ui-bg));
-}
-
-.title {
-  min-inline-size: min(21vw, 5.5rem);
-}
-
-.toggle {
-  justify-content: center;
-  min-inline-size: calc(11 * var(--spacing));
-  min-block-size: calc(11 * var(--spacing));
-}
-
-.current {
-  inline-size: 100%;
-  min-inline-size: 0;
-  padding: calc(3 * var(--spacing));
-  margin-block-end: max(env(safe-area-inset-bottom), calc(5 * var(--spacing)));
-  border-radius: calc(2 * var(--ui-radius));
-  background: color-mix(in srgb, var(--ui-primary) 10%, var(--ui-bg));
-}
-
-.name {
+<style>
+.workspace-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(6 * var(--spacing));
+  max-inline-size: 42rem;
+  margin-inline: auto;
   overflow-wrap: anywhere;
-}
-
-.toggle:focus-visible,
-.current:has(:focus-visible) {
-  outline: 2px solid var(--ui-text-highlighted);
-  outline-offset: 2px;
-}
-
-@media (width < 64rem) {
-  .current { margin-block-end: max(env(safe-area-inset-bottom), calc(12 * var(--spacing))); }
-}
-</style>
-
-<style scoped>
-.workspace-brand,
-.workspace-context,
-.workspace-account {
-  display: flex;
-  align-items: center;
-  min-block-size: calc(11 * var(--spacing));
-  border-radius: calc(2 * var(--ui-radius));
-}
-
-.workspace-context {
-  min-inline-size: 0;
-  max-inline-size: 18rem;
-}
-
-.workspace-account {
-  align-items: stretch;
-  max-inline-size: min(34vw, 16rem);
-}
-
-.workspace-brand:focus-visible,
-.workspace-context:focus-visible,
-.workspace-account:has(:focus-visible) {
-  outline: 2px solid var(--ui-text-highlighted);
-  outline-offset: var(--spacing);
-}
-
-@media (width < 64rem) {
-  .workspace-title { display: none; }
-  .workspace-mobile { max-inline-size: 34vw; }
-}
-
-@media (width >= 64rem) {
-  .workspace-mobile { display: none; }
 }
 </style>

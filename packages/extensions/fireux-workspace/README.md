@@ -11,13 +11,14 @@ Core’s App admission and AppUser participation.
 The [parent page](app/pages/workspace.vue) selects the Workspace layout and
 renders `NuxtPage` inside `ClientOnly` for the App’s Workspace homepage and
 nested destinations, including the shared [Overview](app/pages/workspace/overview.vue).
-The [layout](app/layouts/workspace.vue) links the wordmark and sidebar footer
-to `/workspace`. The navbar links the selected Entity’s name to `/workspace/overview`.
+The [layout](app/layouts/workspace.vue) supplies the current identity and account
+control to the [shell](app/components/Workspace/Shell.vue). The shell links the wordmark and sidebar footer
+to the active Workspace home. The navbar links to that home’s Overview.
 The navbar, footer and Overview share the layout’s reactive identity from
-`useWorkspaceIdentity()` in the domain’s `useXWorkspace.ts`.
+`useWorkspaceIdentity()` in the domain adapter or in the App when it owns multiple families.
 The layout sets `workspace-layout` on the document body for App-owned styling.
 
-All five Apps use [Navigation](app/components/Workspace/Navigation.vue) without
+All seven Apps use [Navigation](app/components/Workspace/Navigation.vue) without
 overrides. Static pages under `/workspace/` opt in with
 `definePageMeta({ navigation: { label, icon, order } })`. The shared component
 orders canonical routes by `order` then path. Pages with the same optional
@@ -26,32 +27,82 @@ top level. Grouping changes neither the route nor its authority.
 The inherited Overview has order 0. Aliases and dynamic routes add no entries.
 A destination stays active on its descendants.
 
+The [Working Index](app/components/Workspace/WorkingIndex.vue) receives records
+and renders the selected record beside the list or in a drawer. Item, Menu,
+Customer and Enquiry supply their cells, focused content and optional
+`searchText(record)`. Search filters only the supplied records, in order,
+after any domain filters. It makes no requests. Contained examples omit
+search. Enquiry locks selection during a quick edit until Save or Cancel.
+
 [useWorkspace()](app/composables/useWorkspace.ts) takes no arguments.
 It uses the Core identity to read
 [participation and references](server/api/workspace/index.get.ts) by App and UID.
-Overview selects a reference matching `app.workspace` before navigating.
-The tab remembers that choice in `sessionStorage` for the App, UID and Entity
-type. On reload, Workspace checks it against current references before reading
-the Entity. A revoked choice is cleared and the first remaining match opens.
-If storage is unavailable, selection lasts in memory until reload.
+[Overview](app/components/Workspace/Overview.vue) lists linked Workspaces and selects a matching reference.
+Nuxt discovers `Workspace/Index.vue` as `Workspace` with the Entity prefix when present.
+The three sections render in User, Entity, Landing order.
+Each App owns its copy, artwork and destinations in `app/components/Workspace/IndexLanding.vue`.
+The industry Apps share [landing styles](app/assets/styles/landing.scss) for the Nuxt UI hero and three steps.
+Page metadata `workspace` selects an additional family under `/workspace/{type}`.
+Unmarked pages retain `app.workspace` and `/workspace`. Navigation entries marked
+`entry` switch families. Other destinations belong to their own family.
+Nuxt keeps selection in memory per App, UID and Entity type. A full reload
+or an unavailable selection opens the first currently authorised match.
 An AppUser can have references to multiple types in the same App.
 [Core](../../core/fireux-core/entities/AppUser/server/read.ts) validates
 participation and typed references. Selection grants no access.
-Entry and reads never create records.
-
-The selected Entity supplies its ordinary name and description through the
-configured Detail read. With the Auth and Firestore emulators connected,
-all five Apps let users create their first Entity and edit its name and description.
-[Workspace Detail](app/components/Workspace/Detail.vue) renders the shared
-[Create form](app/components/Workspace/Create.vue). Each Entity supplies its
-typed creation operation through its Workspace adapter.
-`canCreate` indicates global App eligibility. The [Entity routes](../../../docs/concepts/entities.md#private-entity-routes)
-verify write authority in the transaction and reject hosted mutations.
+Selection and reads never create records. Explicit [Identity](app/pages/workspace/identity.vue)
+entry uses the existing first-creation operation with “My” and the Entity label
+when permitted and no matching reference exists. It stays on Identity.
+FireUX also requests its first Project on explicit Project Workspace entry.
+[Detail](app/components/Workspace/Detail.vue) uses [Edit](app/components/Workspace/Edit.vue)
+for the selected record. Pages without a starter name can still supply the
+[Create form](app/components/Workspace/Create.vue).
+Each model names its optional domain fields. The [private projection](shared/identity.ts)
+and [update](server/identity.ts) allow those fields, common contact fields and
+[regional preferences](shared/settings.ts) under `identity`.
+Name and description remain on the root. Only changed leaves are patched.
+Clearing an optional value removes that field. Public reads omit private details.
+The seven default families use authenticated Firebase. Each [Entity handler](../../../docs/concepts/entities.md#private-entity-routes)
+checks App authority and typed references in its transaction. Additional Project
+creation, parent deletion and the separate Business editor remain isolated.
 See [Workspace home and creation](../../../docs/concepts/workspace.md#workspace-creation).
+
+## Live records and Tasks
+
+[The selected record](app/composables/useWorkspaceRecord.ts) and [Task collection and detail](../fireux-tasks/entities/Task/composables/useTask.ts)
+subscribe to the configured named database after typed selection. Snapshot
+listeners discard cached emissions and close when the scope changes. Rules
+must permit reading entire documents. A field projection limits display only.
+All seven families use the same listeners. Errors clear the displayed data.
+Mutations still use Nitro. [Workspace settings](app/composables/useWorkspaceSettings.ts)
+supply the selected record’s locale and time zone to Calendar and deadlines.
+
+[Tasks](app/pages/workspace/tasks/index.vue) and [Calendar](app/pages/workspace/calendar.vue)
+use the [Task layer](../fireux-tasks/README.md) installed by each App.
+The App pairs `app.workspace` with its fixed `app.workspaceCollection` for both
+the selected document and the child Tasks. Project can include Enquiry
+follow-ups. Other default families read only their own tasks.
+
+## Settings
+
+[Settings](app/pages/workspace/settings.vue) shows the shared
+[Currency control](app/components/Workspace/Currency.vue). The
+[transaction](server/currency.ts) checks typed participation and records the first
+confirmed `identity.currency`. Existing root currencies remain authoritative when
+the nested value is absent. Conflicting denominations block changes. Kitchen
+also [checks existing prices and commercial records](../fireux-kitchens/entities/Kitchen/server/currency.ts).
+The same control is used in Menu Import.
+
+[Region & language](app/components/Workspace/Regional.vue) saves explicit
+`identity.time_zone` and `identity.locale` choices through the private Workspace
+read and PATCH. Without a choice, display uses the device time zone and UK
+regional formatting. Language is fixed to English. Units are examples only.
+Calendar, Task deadlines and Enquiry follow-ups keep their calendar
+dates. The selected time zone determines the current day.
 
 ## Private logos
 
-Client, Kitchen, Portfolio, Project and Property pass a fixed logo endpoint
+The seven default families and the isolated Business editor pass a fixed logo endpoint
 to the [editor](app/components/Workspace/Edit.vue) for an existing record.
 Each route binds its Entity type and Firestore collection. The
 [handler](server/logo.ts) uses the [Core bucket](../../core/fireux-core/server/utils/firebase-storage.ts)
@@ -59,7 +110,7 @@ and checks the signed-in AppUser’s exact reference.
 It decodes PNGs up to 1 MiB and 1024 × 1024 pixels, then stores
 the pixels under a new object path. Attachment rechecks participation and the
 expected revision in Firestore. Only the private response carries the image.
-Remove the logo before deleting the record.
+Where record deletion is supported, remove the logo first.
 
 The [isolated test](../../../tests/workspace-logo.test.js) uses the Auth, Firestore
 and Storage emulators in [firebase.test.json](../../../firebase.test.json) with

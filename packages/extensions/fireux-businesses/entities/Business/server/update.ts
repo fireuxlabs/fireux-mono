@@ -1,17 +1,17 @@
 // packages/extensions/fireux-businesses/entities/Business/server/update.ts
-import type { Firestore } from 'firebase-admin/firestore'
+import type { Firestore, Transaction } from 'firebase-admin/firestore'
 import { createError } from 'h3'
 import type { BusinessRead, BusinessUpdate } from '../shared/business.model'
-import { readBusinessChanges } from './input'
-import { readBusinessDetail, toBusinessRead } from './read'
+import { toBusinessRead } from './read'
 
-export async function updateBusiness(db: Firestore, id: string, input: BusinessUpdate): Promise<BusinessRead> {
-  if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 400 })
-  const changes = readBusinessChanges(input)
+export async function updateBusiness(db: Firestore, transaction: Transaction, id: string, input: BusinessUpdate): Promise<BusinessRead> {
+  if (!isFirestoreDocumentId(id)) throw createError({ statusCode: 400, statusMessage: 'Invalid Business ID' })
+  const result = readEntityFields(input)
+  if ('error' in result) throw createError({ statusCode: 400, statusMessage: result.error })
+
   const reference = db.collection('businesses').doc(id)
-  const snapshot = await reference.get()
-  if (!toBusinessRead(snapshot)) throw createError({ statusCode: 404 })
-
-  await reference.update(changes, { lastUpdateTime: snapshot.updateTime })
-  return readBusinessDetail(db, id)
+  const current = toBusinessRead(await transaction.get(reference))
+  if (!current) throw createError({ statusCode: 404 })
+  transaction.update(reference, result.changes)
+  return { ...current, ...result.changes }
 }

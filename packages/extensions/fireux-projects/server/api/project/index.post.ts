@@ -5,11 +5,11 @@ import { createProject } from '../../../entities/Project/server/create'
 import type { ProjectCreate } from '../../../entities/Project/shared/project.model'
 
 export default defineEventHandler(async event => {
-  requireFirebaseEmulators(event)
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
-  const { uid } = await requireFirebaseUser(event)
   const { intent } = getQuery(event)
   if (intent !== undefined && intent !== 'additional') throw createError({ statusCode: 400 })
+  if (intent === 'additional') requireFirebaseEmulators(event)
+  const { uid } = await requireFirebaseUser(event)
   const input = await readBody<ProjectCreate>(event)
   const db = useFirestoreServer(event)
   const saved = await db.runTransaction(async transaction => {

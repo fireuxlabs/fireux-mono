@@ -49,8 +49,11 @@ test('Principal Entity mutations check participation inside the transaction', {
     const saved = config.firebase
     config.firebase = { ...saved, projectId: 'demo-mismatched' }
     try {
-      assert.equal((await post({ method: 'POST', path })).status, 503)
-      assert.equal((await patch({ method: 'PATCH', path: path + '/example' })).status, 503)
+      assert.equal((await post({ method: 'POST', path })).status, 401)
+      if (path === '/api/project') {
+        assert.equal((await post({ method: 'POST', path: path + '?intent=additional' })).status, 503)
+      }
+      assert.equal((await patch({ method: 'PATCH', path: path + '/example' })).status, 401)
       assert.equal((await remove({ method: 'DELETE', path: path + '/example' })).status, 503)
     } finally {
       config.firebase = saved

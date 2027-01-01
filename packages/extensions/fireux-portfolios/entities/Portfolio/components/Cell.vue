@@ -10,7 +10,7 @@
   >
     <template #title>
       <PortfolioPill :portfolio="portfolio" :public-logo-src="publicLogoSrc" />
-      <UIcon name="i-lucide-arrow-right" class="record-link" aria-hidden="true" />
+      <span class="record-link" aria-hidden="true"><UIcon name="i-lucide-arrow-up-right" /></span>
     </template>
   </UPageCard>
 </template>

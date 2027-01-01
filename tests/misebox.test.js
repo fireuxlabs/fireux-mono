@@ -24,6 +24,10 @@ test('Misebox commercial workflow', { timeout: 60000 }, async t => {
       METADATA_SERVER_DETECTION: 'none',
       NITRO_HOST: '127.0.0.1', NITRO_PORT: '28193',
       NUXT_FIREBASE_PROJECT_ID: projectId, NUXT_FIREBASE_DATABASE_ID: databaseId,
+      NUXT_FIREBASE_READ: JSON.stringify({
+        target: `misebox-app/${projectId}/${databaseId}`,
+        origins: ['http://127.0.0.1:28193'],
+      }),
     },
     stdio: ['ignore', 'pipe', 'inherit'],
   })

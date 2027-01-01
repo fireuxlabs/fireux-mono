@@ -1,4 +1,10 @@
+<!-- projects/bringli/bringli-app/app/pages/index.vue -->
+<template>
+  <ClientOnly>
+    <SupplierWorkspace />
+  </ClientOnly>
+</template>
+
 <script setup lang="ts">
-const route = useRoute()
-await navigateTo({ path: '/home', query: route.query, hash: route.hash }, { redirectCode: 302 })
+definePageMeta({ layout: 'workspace' })
 </script>

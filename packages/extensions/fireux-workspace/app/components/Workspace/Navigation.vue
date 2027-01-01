@@ -14,18 +14,23 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
 
+const props = defineProps<{ links?: Record<string, string> }>()
 const route = useRoute()
 const destinations = useRouter().getRoutes().flatMap(({ path, aliasOf, meta }) => {
-  if (aliasOf || !meta.navigation || !path.startsWith('/workspace/') || path.includes(':')) return []
-  return [{ ...meta.navigation, to: path }]
+  if (aliasOf || !meta.navigation || (path !== '/workspace' && !path.startsWith('/workspace/')) || path.includes(':')) return []
+  return [{ ...meta.navigation, workspace: meta.workspace, to: path }]
 }).sort((a, b) => a.order - b.order || a.to.localeCompare(b.to))
 
 const items = computed(() => {
   const page = route.matched.at(-1)
   const path = page?.aliasOf?.path ?? page?.path ?? route.path
   const entries: NavigationMenuItem[] = []
-  for (const { label, icon, to, group } of destinations) {
-    const link = { label, icon, to, active: path === to || path.startsWith(to + '/') }
+  for (const { label, icon, to: destination, group, workspace, entry } of destinations) {
+    if (!entry && workspace !== route.meta.workspace) continue
+    const to = props.links ? props.links[destination] : destination
+    if (!to) continue
+    const active = props.links ? route.fullPath === to : path === to || (!entry && path.startsWith(to + '/'))
+    const link = { label, icon, to, active }
     if (!group) {
       entries.push(link)
       continue

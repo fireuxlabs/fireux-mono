@@ -13,11 +13,10 @@ import {
   type BusinessDirectoryPage,
 } from '../../../../entities/Business/shared/business-collection.model.ts'
 import { BusinessStorage } from '../../../../entities/Business/shared/business.entity.ts'
-import type { Business } from '../../../../entities/Business/shared/business.model.ts'
 
 export type UseBusinessCollectionReturn = {
   collectionPath: ComputedRef<string>
-  businesses: ComputedRef<Business[]>
+  businesses: ComputedRef<BusinessDirectoryPage['businesses']>
   places: ComputedRef<Place[]>
   count: ComputedRef<number>
   pending: ComputedRef<boolean>

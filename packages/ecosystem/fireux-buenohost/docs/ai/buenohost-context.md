@@ -69,8 +69,9 @@ Use current source and available tests above this document:
   `packages/extensions/fireux-reservations/src/runtime/property/server/reservations`
 - The [Firebase CLI configuration](../../src/config/firebase/firebase.json)
   targets the named `buenohost` database. Its [Rules](../../src/config/firebase/firestore.rules)
-  deny direct client reads and writes for all Apps, including tenants.
-  Use trusted Nitro handlers and verify the deployed release against source.
+  allow a signed-in user to get a Property referenced by their `buenohost-app`
+  AppUser and read its immediate Tasks while the Property exists. All other
+  client reads and all client writes are denied. Nitro owns mutations.
   The adjacent `rules/reservation-authority.rules` remains inactive.
 - Relevant maps: `docs/concepts/app-config.md`,
   `docs/concepts/runtime-filesystem.md` and `packages/core/fireux-core/README.md`
@@ -102,10 +103,8 @@ The brand renderer, former guard suite and Rules deployment wrappers remain
 removed. Verify App targets, build origins and runtime environments separately.
 This does not provision backend resources or deploy Rules. Before an authorized deployment, establish the exact Firebase target,
 compile/test the intended Rules, retain the current release and source, and
-read back the deployed source as required by the mutation context. The current
-Rules deliberately allow public reads and writes for development; Reservation data is therefore not protected from direct clients.
-Follow `docs/ai/firestore-mutations-context.md` for the shared development policy
-and replace it with verified product permissions before shipping.
+read back the deployed source as required by the mutation context. Reservation
+documents remain accessible only through trusted server operations.
 
 ## Living-context maintenance
 Refresh this context when BuenoHost ownership or working conventions change.

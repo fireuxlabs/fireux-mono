@@ -5,7 +5,6 @@ import { updateProperty } from '../../../entities/Property/server/update'
 import type { PropertyUpdate } from '../../../entities/Property/shared/property.model'
 
 export default defineEventHandler(async event => {
-  requireFirebaseEmulators(event)
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
   const { uid } = await requireFirebaseUser(event)
   const id = getRouterParam(event, 'id', { decode: true })

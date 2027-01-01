@@ -1,6 +1,5 @@
 import { readFireuxEntityManagement } from 'fireux-core/runtime/app/utils/entity-management'
 import { isFirestoreDocumentId } from 'fireux-core/runtime/utils/firestore-document-id'
-import type { Business } from './business.model.ts'
 
 const record = (value: unknown): Record<string, unknown> | null =>
   value && typeof value === 'object' && !Array.isArray(value)
@@ -36,7 +35,7 @@ const isTimestampLike = (value: unknown) => {
   )
 }
 
-const isCanonicalStamp = (value: unknown) => {
+const isCanonicalStamp = (value: unknown): value is { at: object; by?: unknown; app_id?: unknown } => {
   const stamp = record(value)
   return Boolean(
     stamp &&
@@ -51,7 +50,7 @@ const isCanonicalStamp = (value: unknown) => {
 export function normalizeBusiness(
   id: string,
   value: unknown
-): Business | null {
+) {
   const business = record(value)
   if (
     !isFirestoreDocumentId(id) ||
@@ -78,7 +77,7 @@ export function normalizeBusiness(
     website: business.website as string,
     place_ids: business.place_ids as string[],
     management: readFireuxEntityManagement(business.management)!,
-    created: business.created as Business['created'],
-    updated: business.updated as Business['updated'],
+    created: business.created,
+    updated: business.updated,
   }
 }

@@ -1,8 +1,4 @@
 <!-- projects/misebox/misebox-app/app/pages/workspace/index.vue -->
 <template>
-  <KitchenWorkspaceDetail />
+  <KitchenWorkspace />
 </template>
-
-<script setup lang="ts">
-definePageMeta({ alias: '/' })
-</script>

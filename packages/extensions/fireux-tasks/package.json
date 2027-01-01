@@ -1,7 +1,7 @@
 {
   "name": "fireux-tasks",
   "version": "0.1.0",
-  "description": "Granite cross-domain task projection and tracking extension",
+  "description": "Workspace Tasks and historical Granite task projection",
   "private": true,
   "exports": {
     ".": "./src/module.ts",
@@ -10,12 +10,17 @@
     "./runtime/*.scss": "./src/runtime/*.scss",
     "./runtime/*": "./src/runtime/*.ts",
     "./package.json": "./package.json",
-    "./layer": "./src/runtime/nuxt.config.ts"
+    "./layer": "./src/runtime/nuxt.config.ts",
+    "./native": "./nuxt.config.ts",
+    "./model": "./entities/Task/shared/task.model.ts"
   },
   "dependencies": {
+    "@nuxt/kit": "catalog:",
+    "firebase": "catalog:",
+    "firebase-admin": "catalog:",
     "fireux-core": "workspace:*",
     "fireux-properties": "workspace:*",
-    "@nuxt/kit": "catalog:",
+    "fireux-workspace": "workspace:*",
     "h3": "catalog:"
   },
   "peerDependencies": {

@@ -1,20 +1,18 @@
 // packages/extensions/fireux-portfolios/entities/Portfolio/composables/usePortfolioWorkspace.ts
-export function usePortfolioWorkspace() {
-  const { entityId } = useWorkspace()
-  const { read, create, update } = usePortfolio()
-  const { data, status, refresh } = read(entityId)
-  const portfolio = computed(() => status.value === 'success' && data.value?.id === entityId.value
-    ? data.value
-    : undefined)
+import { portfolioIdentityFields } from '../shared/portfolio.model'
 
-  return { portfolio, status, refresh, create, update }
+export function usePortfolioWorkspace() {
+  const { entity: portfolio, status, refresh } = useWorkspaceRecord('portfolio', portfolioIdentityFields)
+  const { create, update } = usePortfolio()
+  return { portfolio, fields: portfolioIdentityFields, status, refresh, create, update }
 }
 
 export function useWorkspaceIdentity() {
-  const { portfolio } = usePortfolioWorkspace()
+  const { portfolio, ...actions } = usePortfolioWorkspace()
 
-  return computed(() => portfolio.value && {
+  const identity = computed(() => portfolio.value && {
     name: portfolio.value.name,
     avatar: { icon: 'i-lucide-house' },
   })
+  return { identity, entity: portfolio, label: 'Portfolio', ...actions }
 }

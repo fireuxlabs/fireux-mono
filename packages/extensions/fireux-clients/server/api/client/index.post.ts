@@ -5,7 +5,6 @@ import { createClient } from '../../../entities/Client/server/create'
 import type { ClientCreate } from '../../../entities/Client/shared/client.model'
 
 export default defineEventHandler(async event => {
-  requireFirebaseEmulators(event)
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
   const { uid } = await requireFirebaseUser(event)
   const { intent } = getQuery(event)

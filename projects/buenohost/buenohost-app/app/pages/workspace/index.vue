@@ -1,8 +1,4 @@
 <!-- projects/buenohost/buenohost-app/app/pages/workspace/index.vue -->
 <template>
-  <PropertyWorkspaceDetail />
+  <PropertyWorkspace />
 </template>
-
-<script setup lang="ts">
-definePageMeta({ alias: '/' })
-</script>

@@ -9,9 +9,12 @@ export default defineNuxtConfig({
     },
   },
 
+  alias: { '#task-links': import.meta.dirname + '/task-links' },
   extends: [
     'fireux-docs/library',
+    'fireux-businesses/layer',
     'fireux-projects',
+    'fireux-tasks/native',
     'fireux-workspace',
     'fireux-fireux/nuxt',
   ],

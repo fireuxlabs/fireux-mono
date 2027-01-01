@@ -4,16 +4,15 @@ import { createError, getRequestHeaders, getRequestProtocol, setResponseHeaders,
 import { isFirestoreDocumentId } from '../../shared/utils/firestore-document-id'
 import { useFirestoreServer } from './firebase'
 
-export function useFirestoreRead(event: H3Event, scope?: 'app-user') {
-  const appUsersOnly = scope === 'app-user'
+export function useFirestoreRead(event: H3Event, collectionPath?: string) {
   const { firebase, firebaseRead, public: { fireux } } = useRuntimeConfig(event)
   const appId = fireux?.appId
-  const target = `${appId}/${firebase?.projectId}/${firebase?.databaseId}`
+  const database = `${appId}/${firebase?.projectId}/${firebase?.databaseId}`
+  const target = collectionPath ? `${database}/${collectionPath}` : database
   const { host, origin } = getRequestHeaders(event)
   const requestOrigin = `${getRequestProtocol(event, { xForwardedProto: false })}://${host}`
 
-  if (!appId || !firebase?.projectId || !firebase.databaseId || (appUsersOnly && !isFirestoreDocumentId(appId)) ||
-    firebaseRead?.target !== (appUsersOnly ? `${target}/apps/${appId}/users` : target) ||
+  if (!appId || !firebase?.projectId || !firebase.databaseId || firebaseRead?.target !== target ||
     !host || !Array.isArray(firebaseRead.origins) || !firebaseRead.origins.includes(requestOrigin) ||
     (origin && origin !== requestOrigin)) throw createError({ statusCode: 404 })
 

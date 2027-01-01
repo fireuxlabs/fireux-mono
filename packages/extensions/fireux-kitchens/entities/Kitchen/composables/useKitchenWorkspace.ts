@@ -1,20 +1,18 @@
 // packages/extensions/fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts
-export function useKitchenWorkspace() {
-  const { entityId } = useWorkspace()
-  const { read, create, update } = useKitchen()
-  const { data, status, refresh } = read(entityId)
-  const kitchen = computed(() => status.value === 'success' && data.value?.id === entityId.value
-    ? data.value
-    : undefined)
+import { kitchenIdentityFields } from '../shared/kitchen.model'
 
-  return { kitchen, status, refresh, create, update }
+export function useKitchenWorkspace() {
+  const { entity: kitchen, status, refresh } = useWorkspaceRecord('kitchen', kitchenIdentityFields)
+  const { create, update } = useKitchen()
+  return { kitchen, fields: kitchenIdentityFields, status, refresh, create, update }
 }
 
 export function useWorkspaceIdentity() {
-  const { kitchen } = useKitchenWorkspace()
+  const { kitchen, ...actions } = useKitchenWorkspace()
 
-  return computed(() => kitchen.value && {
+  const identity = computed(() => kitchen.value && {
     name: kitchen.value.name,
     avatar: { icon: 'i-lucide-chef-hat' },
   })
+  return { identity, entity: kitchen, label: 'Kitchen', ...actions }
 }

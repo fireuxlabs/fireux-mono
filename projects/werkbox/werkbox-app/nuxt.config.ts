@@ -1,6 +1,6 @@
 // projects/werkbox/werkbox-app/nuxt.config.ts
 export default defineNuxtConfig({
-  extends: ['fireux-werkbox/nuxt'],
+  extends: ['fireux-agencies', 'fireux-tasks/native', 'fireux-workspace', 'fireux-werkbox/nuxt'],
   ui: { fonts: false },
   app: {
     head: {
@@ -10,9 +10,9 @@ export default defineNuxtConfig({
     },
   },
   runtimeConfig: {
-    firebase: { projectId: '', databaseId: '', apiKey: '', authDomain: '' },
     public: {
       fireux: { appId: 'cleanbox-app', appName: 'Werkbox', role: 'global', siteUrl: '' },
+      firebaseClient: { appId: process.env.NUXT_FIREBASE_APP_ID ?? '', anonymous: false },
     },
   },
 })

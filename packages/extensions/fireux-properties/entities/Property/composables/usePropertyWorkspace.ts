@@ -1,20 +1,18 @@
 // packages/extensions/fireux-properties/entities/Property/composables/usePropertyWorkspace.ts
-export function usePropertyWorkspace() {
-  const { entityId } = useWorkspace()
-  const { read, create, update } = useProperty()
-  const { data, status, refresh } = read(entityId)
-  const property = computed(() => status.value === 'success' && data.value?.id === entityId.value
-    ? data.value
-    : undefined)
+import { propertyIdentityFields } from '../shared/property.model'
 
-  return { property, status, refresh, create, update }
+export function usePropertyWorkspace() {
+  const { entity: property, status, refresh } = useWorkspaceRecord('property', propertyIdentityFields)
+  const { create, update } = useProperty()
+  return { property, fields: propertyIdentityFields, status, refresh, create, update }
 }
 
 export function useWorkspaceIdentity() {
-  const { property } = usePropertyWorkspace()
+  const { property, ...actions } = usePropertyWorkspace()
 
-  return computed(() => property.value && {
+  const identity = computed(() => property.value && {
     name: property.value.name,
     avatar: { icon: 'i-lucide-house' },
   })
+  return { identity, entity: property, label: 'Property', ...actions }
 }

@@ -5,7 +5,6 @@ import { updateClient } from '../../../entities/Client/server/update'
 import type { ClientUpdate } from '../../../entities/Client/shared/client.model'
 
 export default defineEventHandler(async event => {
-  requireFirebaseEmulators(event)
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
   const { uid } = await requireFirebaseUser(event)
   const id = getRouterParam(event, 'id', { decode: true })

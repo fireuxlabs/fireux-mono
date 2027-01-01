@@ -12,7 +12,7 @@
           </UInput>
         </UFormField>
         <UFormField label="Description" hint="Optional" name="description">
-          <UTextarea v-model="form.description" class="workspace-input" size="xl" color="neutral" :rows="4" :maxlength="entityDescriptionLimit" />
+          <UTextarea v-model="form.description" class="workspace-input" size="xl" color="neutral" :rows="4" autoresize :maxrows="12" :maxlength="entityDescriptionLimit" />
         </UFormField>
         <div class="workspace-buttons">
           <UButton type="submit" color="neutral" size="xl" icon="i-lucide-plus" :loading="loading" :label="`Create ${label}`" />

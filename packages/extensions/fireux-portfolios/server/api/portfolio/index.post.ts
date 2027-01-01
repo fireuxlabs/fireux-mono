@@ -5,7 +5,6 @@ import { createPortfolio } from '../../../entities/Portfolio/server/create'
 import type { PortfolioCreate } from '../../../entities/Portfolio/shared/portfolio.model'
 
 export default defineEventHandler(async event => {
-  requireFirebaseEmulators(event)
   setResponseHeader(event, 'Cache-Control', 'private, no-store')
   const { uid } = await requireFirebaseUser(event)
   const { intent } = getQuery(event)

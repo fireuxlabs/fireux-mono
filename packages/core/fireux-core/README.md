@@ -51,9 +51,9 @@ export default defineNuxtConfig({
 The Ecosystem layer supplies the Firebase project, named database, browser
 API key and Auth domain in private `runtimeConfig.firebase`. Apps explicitly
 opt into browser Auth with `runtimeConfig.public.firebaseClient`. The
-[server plugin](server/plugins/firebase.ts) copies only the project ID, browser
+[server plugin](server/plugins/firebase.ts) copies the project ID, named database ID, browser
 API key and Auth domain from the request's resolved Firebase settings.
-The database ID and Admin credentials stay server-side.
+Admin credentials stay server-side.
 
 [Misebox](../../../projects/misebox/misebox-app/nuxt.config.ts) and
 [FireUX Platform](../../../projects/fireux/fireux-app/nuxt.config.ts) enable
@@ -64,7 +64,7 @@ The runtime value takes precedence. Core validates the resolved ID before
 initializing the browser SDK.
 `NUXT_FIREBASE_PROJECT_ID`, `NUXT_FIREBASE_API_KEY` and
 `NUXT_FIREBASE_AUTH_DOMAIN` must target the same project.
-`NUXT_FIREBASE_DATABASE_ID` selects the server database.
+`NUXT_FIREBASE_DATABASE_ID` selects the database for both SDKs.
 `runtimeConfig.public.fireux.appId` identifies the FireUX Application.
 Omitting `firebaseClient` leaves browser Auth off. A configured client
 requires a project and browser API key. Core has no development switch
@@ -76,7 +76,8 @@ in the [Misebox test](../../../tests/misebox.test.js).
 ## Firestore foundation
 
 The [Core client plugin](app/plugins/firebase.client.ts) installs VueFire and
-Auth on one Firebase App. Pass document and query
+Auth on one Firebase App. It exposes the named database as `$firestore`.
+Pass document and query
 references directly to VueFire where Security Rules authorize the operation
 and the full document. For authenticated Nitro reads, [useFirebaseFetch](app/composables/useFirebaseFetch.ts)
 uses the plugin's transport on the client, skips payload serialization and shares
@@ -101,29 +102,27 @@ settings, and Firebase handles target validation. The Admin SDK uses
 Application Default Credentials.
 
 [`useStorageBucket(event)`](server/utils/firebase-storage.ts) connects the
-same Admin App to its demo bucket. It requires the Auth, Firestore and Storage
+same Admin App to its project bucket. Demo targets require all three
 emulators in [firebase.test.json](../../../firebase.test.json). The caller
 owns the object path, file validation and authorisation.
 
-The [five principal Entities](../../../docs/concepts/entities.md#workspace-entity-family)
-stage inserts and updates in the caller’s Firestore transaction. Each Entity
+The [Workspace Entities](../../../docs/concepts/entities.md#workspace-entity-family)
+stage inserts and updates in the caller’s Firestore transaction. The seven
+default families support authenticated first creation and updates. Each Entity
 validates its fields and returns HTTP 404 for a missing update target.
-Their POST, PATCH and DELETE routes call [`requireFirebaseEmulators`](server/utils/firebase.ts)
-before Auth or Firestore. The configured project must match a `demo-` project
-in `GCLOUD_PROJECT`, use a named database and target both loopback endpoints
-in [firebase.test.json](../../../firebase.test.json). For these demo projects
-the server also supplies the Auth emulator URL to VueFire’s Firebase App.
+Additional Project creation and parent deletion still require
+[`requireFirebaseEmulators`](server/utils/firebase.ts) and the loopback targets
+in [firebase.test.json](../../../firebase.test.json).
 For deletion, [AppUser](entities/AppUser/server/delete.ts) confirms the caller
 holds the only matching reference across Apps. The Entity checks dependent
 records before the transaction removes the document and its reference.
-Hosted writes remain unavailable.
 
 ### Collection and Detail reads
 
 [`useFirestoreRead(event)`](server/utils/firebase-read.ts) checks the
 configured target and origin for Collection and Detail.
-Detail handlers validate the document ID before accessing `db`. Only the
-AppUser handler uses the `'app-user'` scope and the configured `appId`.
+Detail handlers validate the document ID before reading it. The AppUser
+handler validates the configured App ID and supplies its nested collection path.
 
 Reads are disabled by default. Set the private Nuxt runtime option
 `firebaseRead` with `NUXT_FIREBASE_READ` as a JSON object. Its `target`
@@ -135,8 +134,10 @@ Its `origins` list must include the exact request origin. Any supplied
 {"target":"example-app/demo-example/example","origins":["http://localhost:3000"]}
 ```
 
-Enabling an origin permits reads without sign-in. Keep local processes
-bound to loopback. This setting cannot select another database.
+The directory `target` permits reads without sign-in from approved origins.
+Private Item and Menu GETs use the same configured target and origin.
+Each handler also requires Firebase identity, the exact typed Kitchen
+reference and an existing parent.
 
 The [App](server/api/app/index.get.ts), [User](server/api/user/index.get.ts),
 [Client](../../extensions/fireux-clients/server/api/client/index.get.ts),
@@ -145,8 +146,8 @@ The [App](server/api/app/index.get.ts), [User](server/api/user/index.get.ts),
 [Project](../../extensions/fireux-projects/server/api/project/index.get.ts) and
 [Property](../../extensions/fireux-properties/server/api/property/index.get.ts)
 GET handlers use this target.
-Each Entity limits the fields it reads and returns. The five Workspace
-Entities pass their collection name, field list and document mapper to
+Each Entity limits the fields it reads and returns. The six flat directory
+Entities, including [Agency](../../extensions/fireux-agencies/entities/Agency/server/read.ts), pass their collection name, field list and document mapper to
 [`createEntityReader`](server/utils/firebase-read.ts). Collection and Detail
 use the same field list and return the same ID, name and description.
 No write access follows. Direct page visits suppress
@@ -254,7 +255,7 @@ The [server reader](entities/AppUser/server/read.ts) returns the snapshot
 or `undefined`. Keep snapshots server-side. Extensions own their fields.
 Core validates typed `myWorkspaces` references. Workspace selects from them.
 [Initial Entity creation](../../../docs/concepts/entities.md#private-entity-routes)
-attaches the new reference atomically in the emulators. Authentication
+attaches the new reference atomically. Authentication
 and reads never establish participation.
 
 Unexpected token verification failures log the Firebase operation and SDK

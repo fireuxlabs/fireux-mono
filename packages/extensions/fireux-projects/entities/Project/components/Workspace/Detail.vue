@@ -4,6 +4,7 @@
     label="Project"
     :logo-path="project && `/api/project/${encodeURIComponent(project.id)}/logo`"
     :entity="project"
+    :fields="fields"
     :status="status"
     :refresh="refresh"
     :create="create"
@@ -16,5 +17,5 @@
 </template>
 
 <script setup lang="ts">
-const { project, status, refresh, create, update } = useProjectWorkspace()
+const { entity: project, fields, status, refresh, create, update } = inject<ReturnType<typeof useWorkspaceIdentity>>('workspaceIdentity')!
 </script>

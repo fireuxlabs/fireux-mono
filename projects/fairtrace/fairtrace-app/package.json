@@ -14,6 +14,7 @@
     "fireux-clients": "workspace:*",
     "fireux-docs": "workspace:*",
     "fireux-fairtrace": "workspace:*",
+    "fireux-tasks": "workspace:*",
     "fireux-workspace": "workspace:*",
     "nuxt": "catalog:",
     "tailwindcss": "catalog:",

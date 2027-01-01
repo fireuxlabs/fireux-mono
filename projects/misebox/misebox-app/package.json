@@ -15,6 +15,7 @@
     "fireux-docs": "workspace:*",
     "fireux-kitchens": "workspace:*",
     "fireux-misebox": "workspace:*",
+    "fireux-tasks": "workspace:*",
     "fireux-workspace": "workspace:*",
     "nuxt": "catalog:",
     "tailwindcss": "catalog:",

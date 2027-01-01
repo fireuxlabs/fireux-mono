@@ -8,9 +8,9 @@ test('Ordinary Entity reads distinguish Collection from an unresolved or changin
   const { isFirestoreDocumentId } = await import('../packages/core/fireux-core/shared/utils/firestore-document-id.ts')
   const entities = {
     Project: 'projects', Product: 'products', Kitchen: 'kitchens', Item: 'kitchens',
-    Business: 'businesses', Supplier: 'suppliers', Place: 'places', Ingredient: 'kitchens',
+    Business: 'businesses', Customer: 'businesses', Enquiry: 'businesses', Supplier: 'suppliers', Place: 'places', Ingredient: 'kitchens',
     Shop: 'marketplace', BlogPost: 'blogs', Job: 'jobs',
-    Menu: 'kitchens', Recipe: 'kitchens', Client: 'clients', Portfolio: 'portfolios', Property: 'properties',
+    Menu: 'kitchens', Recipe: 'kitchens', Client: 'clients', Portfolio: 'portfolios', Property: 'properties', Agency: 'agencies',
   }
   const capture = transport => (url, options) => ({
     transport,
@@ -32,10 +32,11 @@ test('Ordinary Entity reads distinguish Collection from an unresolved or changin
     const name = 'use' + entity
     const layer = '../packages/extensions/fireux-' + owner
     const module = await import(layer + '/entities/' + entity + '/composables/' + name + '.ts')
-    const nested = entity === 'Item' || entity === 'Menu'
+    const nested = ['Item', 'Menu', 'Customer', 'Enquiry'].includes(entity)
+    const parentType = owner === 'businesses' ? 'business' : 'kitchen'
     const parent = shallowRef('first')
     const api = nested ? module[name](parent) : module[name]()
-    const principal = ['Project', 'Kitchen', 'Client', 'Portfolio', 'Property'].includes(entity)
+    const principal = ['Agency', 'Business', 'Project', 'Kitchen', 'Client', 'Portfolio', 'Property', 'Supplier'].includes(entity)
     const authoring = ['Ingredient', 'Product', 'Shop', 'BlogPost'].includes(entity)
     const operations = ['read']
     if (principal || nested || authoring) operations.push('create', 'update')
@@ -43,7 +44,8 @@ test('Ordinary Entity reads distinguish Collection from an unresolved or changin
     assert.deepEqual(Reflect.ownKeys(api), operations, name)
 
     const resource = entity.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()
-    const path = nested ? '/api/kitchen/first/' + resource + 's' : '/api/' + resource
+    const plural = entity === 'Enquiry' ? 'enquiries' : resource + 's'
+    const path = nested ? '/api/' + parentType + '/first/' + plural : '/api/' + resource
     const collection = api.read()
     const id = shallowRef()
     const detail = api.read(id)
@@ -66,8 +68,8 @@ test('Ordinary Entity reads distinguish Collection from an unresolved or changin
       parent.value = undefined
       assert.equal(collection.enabled(), false)
       assert.equal(detail.enabled(), false)
-      parent.value = 'other kitchen'
-      assert.equal(detail.path(), '/api/kitchen/other%20kitchen/' + resource + 's/second')
+      parent.value = 'other parent'
+      assert.equal(detail.path(), '/api/' + parentType + '/other%20parent/' + plural + '/second')
     }
   }
 })

@@ -1,20 +1,18 @@
 // packages/extensions/fireux-clients/entities/Client/composables/useClientWorkspace.ts
-export function useClientWorkspace() {
-  const { entityId } = useWorkspace()
-  const { read, create, update } = useClient()
-  const { data, status, refresh } = read(entityId)
-  const client = computed(() => status.value === 'success' && data.value?.id === entityId.value
-    ? data.value
-    : undefined)
+import { clientIdentityFields } from '../shared/client.model'
 
-  return { client, status, refresh, create, update }
+export function useClientWorkspace() {
+  const { entity: client, status, refresh } = useWorkspaceRecord('client', clientIdentityFields)
+  const { create, update } = useClient()
+  return { client, fields: clientIdentityFields, status, refresh, create, update }
 }
 
 export function useWorkspaceIdentity() {
-  const { client } = useClientWorkspace()
+  const { client, ...actions } = useClientWorkspace()
 
-  return computed(() => client.value && {
+  const identity = computed(() => client.value && {
     name: client.value.name,
     avatar: { icon: 'i-lucide-building-2' },
   })
+  return { identity, entity: client, label: 'Client', ...actions }
 }

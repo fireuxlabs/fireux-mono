@@ -1,6 +1,6 @@
 // projects/bringli/bringli-app/nuxt.config.ts
 export default defineNuxtConfig({
-  extends: ['fireux-bringli/nuxt'],
+  extends: ['fireux-suppliers/layer', 'fireux-tasks/native', 'fireux-workspace', 'fireux-bringli/nuxt'],
   ui: { fonts: false },
   app: {
     head: {
@@ -10,9 +10,9 @@ export default defineNuxtConfig({
     },
   },
   runtimeConfig: {
-    firebase: { projectId: '', databaseId: '', apiKey: '', authDomain: '' },
     public: {
       fireux: { appId: 'bringli-app', appName: 'Bringli', role: 'global', siteUrl: '' },
+      firebaseClient: { appId: process.env.NUXT_FIREBASE_APP_ID ?? '', anonymous: false },
     },
   },
 })

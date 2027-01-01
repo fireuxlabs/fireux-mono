@@ -1,7 +1,25 @@
 rules_version = '2';
-// App, AppUser and Property access goes through trusted Nitro handlers.
+// Nitro owns App status, AppUser myWorkspaces (exact type/id maps) and all writes.
+// Members may read their own property record and its immediate tasks.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function participates(id) {
+      let app = get(/databases/$(database)/documents/apps/buenohost-app).data;
+      let refs = get(/databases/$(database)/documents/apps/buenohost-app/users/$(request.auth.uid)).data.myWorkspaces;
+      return app.status == 'active' && app.ecosystem_id == 'buenohost'
+        && app.role in ['global', 'standalone', 'tenant']
+        && refs is list && {'type': 'property', 'id': id} in refs;
+    }
+
+    match /properties/{id} {
+      allow get: if request.auth != null && participates(id);
+
+      match /tasks/{taskId} {
+        allow get, list: if request.auth != null && participates(id)
+          && exists(/databases/$(database)/documents/properties/$(id));
+      }
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

@@ -54,14 +54,14 @@ test('Workspace logos belong to one authorised record and revision', {
   const app = db.doc('apps/test-app')
   await app.create({ status: 'active', role: 'global', ecosystem_id: 'test' })
   const member = app.collection('users').doc(localId)
-  const collections = { client: 'clients', kitchen: 'kitchens', portfolio: 'portfolios', project: 'projects', property: 'properties' }
+  const collections = { business: 'businesses', client: 'clients', kitchen: 'kitchens', portfolio: 'portfolios', project: 'projects', property: 'properties' }
   for (const [type, collection] of Object.entries(collections)) {
     const api = `../packages/extensions/fireux-${collection}/server/api/${type}/[id]`
     const router = createRouter()
     for (const method of ['get', 'post', 'delete']) {
       router[method]('/:id/logo', (await import(`${api}/logo.${method}.ts`)).default)
     }
-    router.delete('/:id', (await import(api + '.delete.ts')).default)
+    if (type !== 'business') router.delete('/:id', (await import(api + '.delete.ts')).default)
     const handle = toPlainHandler(createApp().use(router))
     const request = (method = 'GET', revision = 'none', body = png, mime = 'image/png') => handle({
       method, path: '/record/logo?revision=' + revision,
@@ -126,7 +126,7 @@ test('Workspace logos belong to one authorised record and revision', {
     const stored = (await bucket.file(key).download())[0]
     const saved = JSON.parse((await request()).body)
     assert.deepEqual(saved, { revision, image: 'data:image/png;base64,' + stored.toString('base64') })
-    assert.equal((await deleteRecord()).status, 409)
+    if (type !== 'business') assert.equal((await deleteRecord()).status, 409)
 
     // Force both writers to complete their initial reads before either can attach.
     const bothRead = Promise.withResolvers()
@@ -152,7 +152,7 @@ test('Workspace logos belong to one authorised record and revision', {
     assert.deepEqual(await objects(), [])
     assert.deepEqual((await doc.get()).get('identity'), identity)
     assert.deepEqual((await member.get()).get('myWorkspaces'), refs)
-    if (type === 'kitchen') {
+    if (type === 'business' || type === 'kitchen') {
       await doc.update({ logo_image: 'https://example.invalid/legacy.png' })
       assert.equal((await request()).status, 409)
       assert.equal((await request('POST')).status, 409)

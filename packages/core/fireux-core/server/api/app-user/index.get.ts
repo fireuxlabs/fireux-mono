@@ -1,8 +1,10 @@
 // packages/core/fireux-core/server/api/app-user/index.get.ts
-import { defineEventHandler } from 'h3'
+import { createError, defineEventHandler } from 'h3'
 import { readAppUserCollection } from '../../../entities/AppUser/server/read'
 
 export default defineEventHandler((event) => {
-  const { db, appId } = useFirestoreRead(event, 'app-user')
+  const appId = useRuntimeConfig(event).public.fireux?.appId
+  if (!isFirestoreDocumentId(appId)) throw createError({ statusCode: 404 })
+  const { db } = useFirestoreRead(event, `apps/${appId}/users`)
   return readAppUserCollection(db, appId)
 })

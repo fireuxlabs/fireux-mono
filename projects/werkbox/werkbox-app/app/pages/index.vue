@@ -1,25 +1,10 @@
+<!-- projects/werkbox/werkbox-app/app/pages/index.vue -->
 <template>
-  <LandingIndex />
+  <ClientOnly>
+    <AgencyWorkspace />
+  </ClientOnly>
 </template>
 
 <script setup lang="ts">
-import LandingIndex from '../components/Landing/Index.vue'
-
-definePageMeta({
-  layout: 'landing',
-  nav: {
-    key: 'home',
-    label: 'Home',
-    icon: 'i-lucide-home',
-    desktop: true,
-    mobile: true,
-    menus: ['landing'],
-  },
-})
-
-useSeoMeta({
-  title: 'Werkbox — Practical work, connected',
-  description:
-    'Find practical jobs, skilled professionals, and the organisations that keep places running.',
-})
+definePageMeta({ layout: 'workspace' })
 </script>
