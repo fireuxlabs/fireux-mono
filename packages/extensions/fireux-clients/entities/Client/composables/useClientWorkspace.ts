@@ -2,8 +2,11 @@
 import { clientIdentityFields } from '../shared/client.model'
 
 export function useClientWorkspace() {
-  const { entity: client, status, refresh } = useWorkspaceRecord('client', clientIdentityFields)
-  const { create, update } = useClient()
+  const { app } = useAppConfig()
+  const { workspace, entityId, refresh } = useWorkspace()
+  const { read, create, update } = useClient()
+  const id = () => app.workspace === 'client' && workspace.value === 'client' ? entityId.value : undefined
+  const { data: client, status } = read(id, 'live')
   return { client, fields: clientIdentityFields, status, refresh, create, update }
 }
 

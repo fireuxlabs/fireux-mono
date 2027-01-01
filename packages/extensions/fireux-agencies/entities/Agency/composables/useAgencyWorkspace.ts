@@ -2,8 +2,11 @@
 import { agencyIdentityFields } from '../shared/agency.model'
 
 export function useAgencyWorkspace() {
-  const { entity: agency, status, refresh } = useWorkspaceRecord('agency', agencyIdentityFields)
-  const { create, update } = useAgency()
+  const { app } = useAppConfig()
+  const { workspace, entityId, refresh } = useWorkspace()
+  const { read, create, update } = useAgency()
+  const id = () => app.workspace === 'agency' && workspace.value === 'agency' ? entityId.value : undefined
+  const { data: agency, status } = read(id, 'live')
   return { agency, fields: agencyIdentityFields, status, refresh, create, update }
 }
 

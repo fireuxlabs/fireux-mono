@@ -1,6 +1,6 @@
 <!-- packages/extensions/fireux-businesses/entities/Business/components/Workspace/Detail.vue -->
 <template>
-  <WorkspaceDetail
+  <WorkspaceIdentityDetail
     label="Business"
     :logo-path="business && `/api/business/${encodeURIComponent(business.id)}/logo`"
     :entity="business"
@@ -12,7 +12,7 @@
     <template #title>
       <BusinessPill v-if="business" :business="business" />
     </template>
-  </WorkspaceDetail>
+  </WorkspaceIdentityDetail>
 </template>
 
 <script setup lang="ts">

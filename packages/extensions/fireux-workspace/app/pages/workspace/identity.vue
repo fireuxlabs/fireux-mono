@@ -1,6 +1,6 @@
 <!-- packages/extensions/fireux-workspace/app/pages/workspace/identity.vue -->
 <template>
-  <WorkspaceDetail
+  <WorkspaceIdentityDetail
     :label="label"
     :initial-name="`My ${label}`"
     :entity="entity"

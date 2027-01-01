@@ -1,4 +1,4 @@
-<!-- packages/extensions/fireux-workspace/app/components/Workspace/Detail.vue -->
+<!-- packages/extensions/fireux-workspace/app/components/Workspace/Identity/Detail.vue -->
 <template>
   <section class="workspace-surface">
     <UProgress v-if="user === undefined || (user && membership === 'pending')" aria-label="Loading Workspace" />
@@ -37,7 +37,7 @@
             <slot v-else name="title">{{ entity.name }}</slot>
           </h1>
         </header>
-        <WorkspaceEdit
+        <WorkspaceIdentityEdit
           v-if="update"
           ref="editor"
           :key="`${user.uid}:${entityId}`"
@@ -55,8 +55,8 @@
 </template>
 
 <script setup lang="ts">
-import type { WorkspaceEntity } from '../../../shared/entity'
-import type { IdentityFields } from '../../../shared/identity'
+import type { WorkspaceEntity } from '../../../../shared/entity'
+import type { IdentityFields } from '../../../../shared/identity'
 
 const { label, initialName, entity, fields, status, refresh, create, update } = defineProps<{
   label: string

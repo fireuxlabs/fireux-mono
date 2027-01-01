@@ -2,8 +2,11 @@
 import { propertyIdentityFields } from '../shared/property.model'
 
 export function usePropertyWorkspace() {
-  const { entity: property, status, refresh } = useWorkspaceRecord('property', propertyIdentityFields)
-  const { create, update } = useProperty()
+  const { app } = useAppConfig()
+  const { workspace, entityId, refresh } = useWorkspace()
+  const { read, create, update } = useProperty()
+  const id = () => app.workspace === 'property' && workspace.value === 'property' ? entityId.value : undefined
+  const { data: property, status } = read(id, 'live')
   return { property, fields: propertyIdentityFields, status, refresh, create, update }
 }
 

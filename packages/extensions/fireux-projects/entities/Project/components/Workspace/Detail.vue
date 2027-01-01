@@ -1,6 +1,6 @@
 <!-- packages/extensions/fireux-projects/entities/Project/components/Workspace/Detail.vue -->
 <template>
-  <WorkspaceDetail
+  <WorkspaceIdentityDetail
     label="Project"
     :logo-path="project && `/api/project/${encodeURIComponent(project.id)}/logo`"
     :entity="project"
@@ -13,7 +13,7 @@
     <template #title>
       <ProjectPill v-if="project" :project="project" />
     </template>
-  </WorkspaceDetail>
+  </WorkspaceIdentityDetail>
 </template>
 
 <script setup lang="ts">

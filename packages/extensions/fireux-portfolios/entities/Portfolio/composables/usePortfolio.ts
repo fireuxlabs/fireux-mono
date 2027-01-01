@@ -1,6 +1,9 @@
 // packages/extensions/fireux-portfolios/entities/Portfolio/composables/usePortfolio.ts
 import type { MaybeRefOrGetter } from 'vue'
-import type { PortfolioCreate, PortfolioUpdate } from '../shared/portfolio.model'
+import { readIdentity } from 'fireux-workspace/identity'
+import { portfolioIdentityFields, type PortfolioCreate, type PortfolioUpdate } from '../shared/portfolio.model'
+
+type Source = MaybeRefOrGetter<string | undefined>
 
 export function usePortfolio() {
   const { $firebaseFetch } = useNuxtApp()
@@ -12,7 +15,7 @@ export function usePortfolio() {
     return useFetch('/api/portfolio', { key: collectionKey, credentials: 'omit', retry: 0 })
   }
 
-  function detail(source: MaybeRefOrGetter<string | undefined>) {
+  function detail(source: Source) {
     const id = computed(() => toValue(source))
     return useFetch(() => path(id.value ?? ''), {
       key: () => detailKey(id.value ?? ''),
@@ -23,10 +26,17 @@ export function usePortfolio() {
     })
   }
 
+  function live(source: Source) {
+    return useFirestoreDocument('portfolios', source, (id, data) =>
+      readIdentity(id, data, portfolioIdentityFields))
+  }
+
   function read(): ReturnType<typeof collection>
-  function read(id: MaybeRefOrGetter<string | undefined>): ReturnType<typeof detail>
-  function read(...args: [] | [MaybeRefOrGetter<string | undefined>]) {
-    return args.length ? detail(args[0]) : collection()
+  function read(id: Source): ReturnType<typeof detail>
+  function read(id: Source, mode: 'live'): ReturnType<typeof live>
+  function read(...args: [] | [Source, 'live'?]) {
+    if (!args.length) return collection()
+    return args[1] === 'live' ? live(args[0]) : detail(args[0])
   }
 
   async function create(input: PortfolioCreate, signal?: AbortSignal) {

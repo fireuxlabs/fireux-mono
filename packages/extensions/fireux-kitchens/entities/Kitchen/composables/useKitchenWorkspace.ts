@@ -2,8 +2,11 @@
 import { kitchenIdentityFields } from '../shared/kitchen.model'
 
 export function useKitchenWorkspace() {
-  const { entity: kitchen, status, refresh } = useWorkspaceRecord('kitchen', kitchenIdentityFields)
-  const { create, update } = useKitchen()
+  const { app } = useAppConfig()
+  const { workspace, entityId, refresh } = useWorkspace()
+  const { read, create, update } = useKitchen()
+  const id = () => app.workspace === 'kitchen' && workspace.value === 'kitchen' ? entityId.value : undefined
+  const { data: kitchen, status } = read(id, 'live')
   return { kitchen, fields: kitchenIdentityFields, status, refresh, create, update }
 }
 

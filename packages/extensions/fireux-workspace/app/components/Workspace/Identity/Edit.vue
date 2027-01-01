@@ -1,4 +1,4 @@
-<!-- packages/extensions/fireux-workspace/app/components/Workspace/Edit.vue -->
+<!-- packages/extensions/fireux-workspace/app/components/Workspace/Identity/Edit.vue -->
 <template>
   <template v-if="!draft">
     <p v-if="entity.description" class="workspace-description">{{ entity.description }}</p>
@@ -73,8 +73,8 @@
 </template>
 
 <script setup lang="ts">
-import type { WorkspaceEntity, WorkspaceLogo } from '../../../shared/entity'
-import { contactFields, identityError, type IdentityFields } from '../../../shared/identity'
+import type { WorkspaceEntity, WorkspaceLogo } from '../../../../shared/entity'
+import { contactFields, identityError, type IdentityFields } from '../../../../shared/identity'
 
 const { id, entity, update, logoPath, label, fields } = defineProps<{
   id: string

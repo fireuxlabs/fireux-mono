@@ -23,13 +23,14 @@ export function identityError(key: string, value: string) {
   if (key === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'Enter a valid email address.'
 }
 
-export function readIdentity(stored: unknown, fields: IdentityFields) {
-  if (!stored || typeof stored !== 'object') return {}
-  const values = stored as Record<string, unknown>
+export function readIdentity(id: string, data: Record<string, unknown>, fields: IdentityFields) {
+  const { name, description, identity: stored } = data
+  if (typeof name !== 'string' || !name.trim() || typeof description !== 'string') return
+  const values = stored && typeof stored === 'object' ? stored as Record<string, unknown> : {}
   const identity = readRegional(values)
   for (const key of Object.keys({ ...contactFields, ...fields })) {
     const value = values[key]
     if (typeof value === 'string') identity[key] = value
   }
-  return identity
+  return { id, name, description, identity }
 }

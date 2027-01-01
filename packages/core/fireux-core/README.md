@@ -77,9 +77,10 @@ in the [Misebox test](../../../tests/misebox.test.js).
 
 The [Core client plugin](app/plugins/firebase.client.ts) installs VueFire and
 Auth on one Firebase App. It exposes the named database as `$firestore`.
-Pass document and query
-references directly to VueFire where Security Rules authorize the operation
-and the full document. For authenticated Nitro reads, [useFirebaseFetch](app/composables/useFirebaseFetch.ts)
+[useFirestoreDocument](app/composables/useFirestoreDocument.ts) follows one
+document for the signed-in account and applies the caller’s projection to
+server-confirmed snapshots. The caller supplies the collection and reactive ID.
+Security Rules must authorise access to the entire document. For authenticated Nitro reads, [useFirebaseFetch](app/composables/useFirebaseFetch.ts)
 uses the plugin's transport on the client, skips payload serialization and shares
 pending requests by default. Core cancels requests and clears authenticated
 reads on account changes. Automatic and string keys include account identity.

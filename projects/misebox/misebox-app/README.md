@@ -24,8 +24,8 @@ and the signed-in account’s Kitchen reference. Hosted private requests return 
 
 ## Kitchen operations
 
-Workspace home and [Identity](app/pages/workspace/identity.vue) share
-[Kitchen Workspace Detail](../../../packages/extensions/fireux-kitchens/entities/Kitchen/components/Workspace/Detail.vue)
+[Identity](../../../packages/extensions/fireux-workspace/app/pages/workspace/identity.vue) uses the
+[shared editor](../../../packages/extensions/fireux-workspace/app/components/Workspace/Identity/Detail.vue)
 for first creation and the selected Kitchen’s name and description. With the Storage emulator, Edit also
 supports a [private logo](../../../packages/extensions/fireux-workspace/README.md#private-logos).
 [Settings](app/pages/workspace/settings.vue)

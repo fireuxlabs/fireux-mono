@@ -33,10 +33,11 @@ The shared [Identity page](../../packages/extensions/fireux-workspace/app/pages/
 uses the layout’s selected record and actions for Project, Kitchen, Property,
 Portfolio, Client, Supplier and Agency. [Live reads](../../packages/extensions/fireux-workspace/README.md#live-records-and-tasks)
 follow the authorised selection across all seven families. The
-[listener](../../packages/extensions/fireux-workspace/app/composables/useWorkspaceRecord.ts)
-uses the App’s named database and projects the selected record’s
-[Identity fields](../../packages/extensions/fireux-workspace/shared/identity.ts).
-The [editor](../../packages/extensions/fireux-workspace/app/components/Workspace/Edit.vue)
+[Core listener](../../packages/core/fireux-core/app/composables/useFirestoreDocument.ts)
+uses the App’s named database. Each Entity’s `read(id, 'live')` supplies its
+collection and permitted [Identity fields](../../packages/extensions/fireux-workspace/shared/identity.ts).
+The Workspace adapter supplies the ID only for the matching App and route type.
+The [editor](../../packages/extensions/fireux-workspace/app/components/Workspace/Identity/Edit.vue)
 supports website, email, telephone, address, the selected type’s details and
 a [private logo](../../packages/extensions/fireux-workspace/README.md#private-logos)
 with an initials fallback. Only a successful read matching the selected ID

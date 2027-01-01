@@ -1,9 +1,12 @@
 // packages/extensions/fireux-suppliers/entities/Supplier/composables/useSupplierWorkspace.ts
-import { isSupplierWorkspace, supplierIdentityFields } from '../shared/supplier.model'
+import { supplierIdentityFields } from '../shared/supplier.model'
 
 export function useSupplierWorkspace() {
-  const { entity: supplier, status, refresh } = useWorkspaceRecord('supplier', supplierIdentityFields, isSupplierWorkspace)
-  const { create, update } = useSupplier()
+  const { app } = useAppConfig()
+  const { workspace, entityId, refresh } = useWorkspace()
+  const { read, create, update } = useSupplier()
+  const id = () => app.workspace === 'supplier' && workspace.value === 'supplier' ? entityId.value : undefined
+  const { data: supplier, status } = read(id, 'live')
   return { supplier, fields: supplierIdentityFields, status, refresh, create, update }
 }
 

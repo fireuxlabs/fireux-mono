@@ -1,6 +1,9 @@
 // packages/extensions/fireux-suppliers/entities/Supplier/composables/useSupplier.ts
 import type { MaybeRefOrGetter } from 'vue'
-import type { SupplierCreate, SupplierUpdate } from '../shared/supplier.model'
+import { readIdentity } from 'fireux-workspace/identity'
+import { isSupplierWorkspace, supplierIdentityFields, type SupplierCreate, type SupplierUpdate } from '../shared/supplier.model'
+
+type Source = MaybeRefOrGetter<string | undefined>
 
 export function useSupplier() {
   const { $firebaseFetch } = useNuxtApp()
@@ -10,7 +13,7 @@ export function useSupplier() {
     return useFetch('/api/supplier', { key: 'supplier:collection', credentials: 'omit', retry: 0 })
   }
 
-  function detail(source: MaybeRefOrGetter<string | undefined>) {
+  function detail(source: Source) {
     const id = computed(() => toValue(source))
     return useFetch(() => path(id.value ?? ''), {
       enabled: () => isFirestoreDocumentId(id.value),
@@ -19,10 +22,17 @@ export function useSupplier() {
     })
   }
 
+  function live(source: Source) {
+    return useFirestoreDocument('suppliers', source, (id, data) =>
+      isSupplierWorkspace(data) ? readIdentity(id, data, supplierIdentityFields) : undefined)
+  }
+
   function read(): ReturnType<typeof collection>
-  function read(id: MaybeRefOrGetter<string | undefined>): ReturnType<typeof detail>
-  function read(...args: [] | [MaybeRefOrGetter<string | undefined>]) {
-    return args.length ? detail(args[0]) : collection()
+  function read(id: Source): ReturnType<typeof detail>
+  function read(id: Source, mode: 'live'): ReturnType<typeof live>
+  function read(...args: [] | [Source, 'live'?]) {
+    if (!args.length) return collection()
+    return args[1] === 'live' ? live(args[0]) : detail(args[0])
   }
 
   async function create(input: SupplierCreate, signal?: AbortSignal) {

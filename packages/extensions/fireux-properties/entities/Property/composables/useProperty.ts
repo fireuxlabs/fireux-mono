@@ -1,6 +1,9 @@
 // packages/extensions/fireux-properties/entities/Property/composables/useProperty.ts
 import type { MaybeRefOrGetter } from 'vue'
-import type { PropertyCreate, PropertyUpdate } from '../shared/property.model'
+import { readIdentity } from 'fireux-workspace/identity'
+import { propertyIdentityFields, type PropertyCreate, type PropertyUpdate } from '../shared/property.model'
+
+type Source = MaybeRefOrGetter<string | undefined>
 
 export function useProperty() {
   const { $firebaseFetch } = useNuxtApp()
@@ -12,7 +15,7 @@ export function useProperty() {
     return useFetch('/api/property', { key: collectionKey, credentials: 'omit', retry: 0 })
   }
 
-  function detail(source: MaybeRefOrGetter<string | undefined>) {
+  function detail(source: Source) {
     const id = computed(() => toValue(source))
     return useFetch(() => path(id.value ?? ''), {
       key: () => detailKey(id.value ?? ''),
@@ -23,10 +26,17 @@ export function useProperty() {
     })
   }
 
+  function live(source: Source) {
+    return useFirestoreDocument('properties', source, (id, data) =>
+      readIdentity(id, data, propertyIdentityFields))
+  }
+
   function read(): ReturnType<typeof collection>
-  function read(id: MaybeRefOrGetter<string | undefined>): ReturnType<typeof detail>
-  function read(...args: [] | [MaybeRefOrGetter<string | undefined>]) {
-    return args.length ? detail(args[0]) : collection()
+  function read(id: Source): ReturnType<typeof detail>
+  function read(id: Source, mode: 'live'): ReturnType<typeof live>
+  function read(...args: [] | [Source, 'live'?]) {
+    if (!args.length) return collection()
+    return args[1] === 'live' ? live(args[0]) : detail(args[0])
   }
 
   async function create(input: PropertyCreate, signal?: AbortSignal) {

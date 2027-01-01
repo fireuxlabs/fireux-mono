@@ -1,6 +1,9 @@
 // packages/extensions/fireux-agencies/entities/Agency/composables/useAgency.ts
 import type { MaybeRefOrGetter } from 'vue'
-import type { AgencyCreate, AgencyUpdate } from '../shared/agency.model'
+import { readIdentity } from 'fireux-workspace/identity'
+import { agencyIdentityFields, type AgencyCreate, type AgencyUpdate } from '../shared/agency.model'
+
+type Source = MaybeRefOrGetter<string | undefined>
 
 export function useAgency() {
   const { $firebaseFetch } = useNuxtApp()
@@ -12,7 +15,7 @@ export function useAgency() {
     return useFetch('/api/agency', { key: collectionKey, credentials: 'omit', retry: 0 })
   }
 
-  function detail(source: MaybeRefOrGetter<string | undefined>) {
+  function detail(source: Source) {
     const id = computed(() => toValue(source))
     return useFetch(() => path(id.value ?? ''), {
       key: () => detailKey(id.value ?? ''),
@@ -23,10 +26,17 @@ export function useAgency() {
     })
   }
 
+  function live(source: Source) {
+    return useFirestoreDocument('agencies', source, (id, data) =>
+      readIdentity(id, data, agencyIdentityFields))
+  }
+
   function read(): ReturnType<typeof collection>
-  function read(id: MaybeRefOrGetter<string | undefined>): ReturnType<typeof detail>
-  function read(...args: [] | [MaybeRefOrGetter<string | undefined>]) {
-    return args.length ? detail(args[0]) : collection()
+  function read(id: Source): ReturnType<typeof detail>
+  function read(id: Source, mode: 'live'): ReturnType<typeof live>
+  function read(...args: [] | [Source, 'live'?]) {
+    if (!args.length) return collection()
+    return args[1] === 'live' ? live(args[0]) : detail(args[0])
   }
 
   async function create(input: AgencyCreate, signal?: AbortSignal) {

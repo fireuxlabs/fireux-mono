@@ -54,7 +54,7 @@ Selection and reads never create records. Explicit [Identity](app/pages/workspac
 entry uses the existing first-creation operation with “My” and the Entity label
 when permitted and no matching reference exists. It stays on Identity.
 FireUX also requests its first Project on explicit Project Workspace entry.
-[Detail](app/components/Workspace/Detail.vue) uses [Edit](app/components/Workspace/Edit.vue)
+[Detail](app/components/Workspace/Identity/Detail.vue) uses [Edit](app/components/Workspace/Identity/Edit.vue)
 for the selected record. Pages without a starter name can still supply the
 [Create form](app/components/Workspace/Create.vue).
 Each model names its optional domain fields. The [private projection](shared/identity.ts)
@@ -69,8 +69,13 @@ See [Workspace home and creation](../../../docs/concepts/workspace.md#workspace-
 
 ## Live records and Tasks
 
-[The selected record](app/composables/useWorkspaceRecord.ts) and [Task collection and detail](../fireux-tasks/entities/Task/composables/useTask.ts)
-subscribe to the configured named database after typed selection. Snapshot
+Each [Workspace adapter](../fireux-kitchens/entities/Kitchen/composables/useKitchenWorkspace.ts)
+passes its selected ID to the [Entity](../fireux-kitchens/entities/Kitchen/composables/useKitchen.ts)
+with `read(id, 'live')`. The Entity supplies the collection and Identity projection
+to the [Core listener](../../core/fireux-core/app/composables/useFirestoreDocument.ts).
+Ordinary `read()` and `read(id)` use the public HTTP projections.
+[Task collection and detail](../fireux-tasks/entities/Task/composables/useTask.ts)
+subscribe to the same named database after typed selection. Snapshot
 listeners discard cached emissions and close when the scope changes. Rules
 must permit reading entire documents. A field projection limits display only.
 All seven families use the same listeners. Errors clear the displayed data.
@@ -103,7 +108,7 @@ dates. The selected time zone determines the current day.
 ## Private logos
 
 The seven default families and the isolated Business editor pass a fixed logo endpoint
-to the [editor](app/components/Workspace/Edit.vue) for an existing record.
+to the [editor](app/components/Workspace/Identity/Edit.vue) for an existing record.
 Each route binds its Entity type and Firestore collection. The
 [handler](server/logo.ts) uses the [Core bucket](../../core/fireux-core/server/utils/firebase-storage.ts)
 and checks the signed-in AppUser’s exact reference.

@@ -2,8 +2,11 @@
 import { portfolioIdentityFields } from '../shared/portfolio.model'
 
 export function usePortfolioWorkspace() {
-  const { entity: portfolio, status, refresh } = useWorkspaceRecord('portfolio', portfolioIdentityFields)
-  const { create, update } = usePortfolio()
+  const { app } = useAppConfig()
+  const { workspace, entityId, refresh } = useWorkspace()
+  const { read, create, update } = usePortfolio()
+  const id = () => app.workspace === 'portfolio' && workspace.value === 'portfolio' ? entityId.value : undefined
+  const { data: portfolio, status } = read(id, 'live')
   return { portfolio, fields: portfolioIdentityFields, status, refresh, create, update }
 }
 
